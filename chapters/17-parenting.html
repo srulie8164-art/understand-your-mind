@@ -2,13 +2,217 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 17: Whole-Brain Parenting and Discipline (coming soon)</title>
-<meta name="claude:search" content="Chapter 17 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Whole-Brain Parenting and Discipline. Part 2, go deeper: read these in any order. This chapter isn't written yet; the page says so and links to the chapters around it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 17: Whole-Brain Parenting and Discipline</title>
+<meta name="claude:search" content="Chapter 17 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Whole-Brain Parenting and Discipline. Part 2, go deeper. One Saturday, two tantrums: your daughter screams for sparkly slippers at the shoe shop, then again at bath time. Each moment freezes in 3D; an X-ray shows the books' two-storey brain above her head, with a staircase and a baby gate that the alarm can latch. Discipline means teaching (a disciple is a student), with two goals: cooperation now, and skills and brain connections for later. An upstairs tantrum is chosen and gets a calm, firm limit; a downstairs tantrum is a lost lid and gets comfort first, talk later. The twelve whole-brain strategies from The Whole-Brain Child as twelve magnets on your fridge, in five groups. Extras: Ignore it?, Ten bites, Can't or won't?, The lifeguard. Turn the X-ray on yourself: do no harm, collect yourself, repair. Challenge: stock the fridge.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
+<style>
+/* Chapter 17 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.c{display:none;align-items:center;gap:5px}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.now{border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab i{width:8px;height:8px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(17px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 11 and 0 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.piece{border:1.5px solid var(--head);border-radius:12px;padding:10px 12px;font:700 17px/1.35 var(--hf);color:var(--head);background:var(--panel)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tally span{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.tally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.wk{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0}
+.wk b{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+
+/* the phone sheet and the sideways side panel are shared in style.css (Fix 1); on a phone turned sideways this chapter's tools sit higher */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){.tools{top:8px;right:8px}}
+
+/* buttons that set the model */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.pick button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.what{min-height:24px;font-size:16px;color:var(--ink);margin:4px 0 10px}
+.what b{color:var(--head)}
+/* read the body */
+.mom{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.mom .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 2px!important}
+.mom h3{font:700 19px/1.2 var(--hf);color:var(--head);margin:0 0 8px}
+.mom .story{font-size:16px}
+.mbook{border-left:3px solid var(--head);padding:6px 0 6px 12px;margin:10px 0 4px}
+.mbook p{font-size:16px;margin:0 0 6px!important}
+.mtally{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mtally span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.mtally span.on{border-color:var(--clay);color:var(--claytext)}
+.mtally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.signs .opt{width:auto;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.signs .opt.right{border-color:var(--head);background:var(--panel);color:var(--head)}
+.found{font-size:15px;color:var(--soft);margin:2px 0 6px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:6px 0}
+.zones .opt{justify-content:center;text-align:center;min-height:48px;font-weight:700;font-size:15px}
+.zones .opt i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* the end */
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.choice{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.checks{display:grid;gap:6px;margin:8px 0}
+.checks button{display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.checks button i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--head)}
+.checks button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.checks button[aria-pressed=true] i{background:var(--head)}
+.moves{list-style:none;padding:0;margin:8px 0 12px}
+.moves li{border-left:3px solid var(--clay);padding:2px 0 2px 12px;margin:0 0 10px}
+.moves li b{display:block;font:700 17px/1.25 var(--hf);color:var(--head)}
+.hsw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);text-align:left;cursor:pointer;margin:10px 0}
+.hsw .knob{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
+.hsw .knob::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.hsw[aria-checked=true]{border-style:solid;border-color:var(--head)}
+.hsw[aria-checked=true] .knob{background:var(--head)}
+.hsw[aria-checked=true] .knob::after{transform:translateX(18px)}
+.hsw b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.hard{border:1.5px solid var(--clay);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
+.hard p,.hard li{font-size:16px}
+.hard ul{margin:0 0 8px;padding-left:20px}
+
+
+/* Chapter 17's own pieces */
+.full .scene{background:#EAEFE7}
+:root[data-theme=dark] .full .scene{background:#11201E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#11201E}}
+.flat text{font-family:var(--tf)}
+.lab.who{font:700 14px/1.15 var(--hf);border-color:var(--head);color:var(--head)}
+.lab.hs{font:700 13px/1.1 var(--tf);border-color:var(--head);color:var(--head)}
+.lab.hs.now{border:2px solid var(--clay);color:var(--claytext)}
+.lab.hs.off{border-style:dashed;color:var(--soft);border-color:var(--line)}
+.lab.say{font:700 15px/1.25 var(--hf);padding:6px 12px;border-radius:12px;white-space:normal;max-width:230px;text-align:center}
+.lab.say.hot{border:2px solid var(--clay);color:var(--claytext)}
+.lab.big{font:700 16px/1.1 var(--hf);padding:5px 12px;border-width:2px}
+.lab.calm{font:700 14px/1.1 var(--hf);border:2px solid #3E8E74;color:#2C6E59}
+:root[data-theme=dark] .lab.calm{color:#A9D6CB}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lab.calm{color:#A9D6CB}}
+.lab.pause{display:none;align-items:center;gap:6px;font:700 14px/1 var(--tf);border:2px solid var(--clay);color:var(--claytext)}
+.lab.pause svg{width:14px;height:14px}
+.lab.mg{font:700 13px/1.15 var(--tf);border-width:2px}
+@media(max-width:860px){.lab.who{font-size:12px;padding:2px 8px}.lab.hs{font-size:11px;padding:2px 7px}.lab.say{font-size:13px;max-width:170px;padding:4px 9px}.lab.big{font-size:13px;padding:3px 9px}.lab.calm{font-size:12px}.lab.mg{font-size:11px}}
+/* the twelve magnets in the panel */
+.fridge{display:grid;gap:8px;margin:8px 0}
+.fgrp{border-left:5px solid var(--gc);padding:2px 0 2px 10px}
+.fgrp>small{display:block;font:700 14px/1.2 var(--tf);color:var(--soft);margin:0 0 4px}
+.fgrp .mrow{display:flex;flex-wrap:wrap;gap:6px}
+.mgb{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 12px 4px 6px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--head);font:700 15px/1.15 var(--tf);cursor:pointer;text-align:left}
+.mgb .nm{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--gc);color:#fff;font:700 14px var(--tf)}
+.mgb[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.mgb.right{border-color:var(--head);box-shadow:inset 0 0 0 1.5px var(--head)}
+.mgb.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.mgb.stuck .nm::after{content:"✓";margin-left:1px}
+.mgb[disabled]{opacity:.55;cursor:default}
+.mgb.right[disabled]{opacity:1}
+.gsw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.gsw button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.gsw button i{width:12px;height:12px;border-radius:50%;background:var(--gc)}
+.gsw button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.tool{border-left:4px solid var(--gc,var(--clay));padding:6px 0 6px 12px;margin:10px 0}
+.tool b{display:block;font:700 18px/1.2 var(--hf);color:var(--head);margin-bottom:4px}
+.tool p{margin:0 0 6px!important;font-size:16px}
+.tool .ch{font-size:15px;color:var(--soft)}
+/* the clothespin chart */
+.chart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.chart div{border-radius:10px;padding:8px 6px 10px;min-height:96px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.chart div small{font:700 14px var(--tf)}
+.chart .g{background:#DCEBDD;color:#24533F}.chart .y{background:#F3E6BE;color:#6B5313}.chart .r{background:#F2D2C4;color:#8A3A1C}
+.chart span{display:inline-block;padding:3px 8px;border-radius:6px;background:#F6F1E7;border:1px solid #9AA5A1;font:700 14px var(--tf);color:#1B2422}
+.chart span.rub{color:#9AA5A1;border-style:dashed}
+:root[data-theme=dark] .chart .g{background:#203A31;color:#BFE3D2}:root[data-theme=dark] .chart .y{background:#3A3320;color:#EEDCA2}:root[data-theme=dark] .chart .r{background:#40271F;color:#F0C2AE}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chart .g{background:#203A31;color:#BFE3D2}:root:not([data-theme=light]) .chart .y{background:#3A3320;color:#EEDCA2}:root:not([data-theme=light]) .chart .r{background:#40271F;color:#F0C2AE}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.two div{border:1.5px solid var(--head);border-radius:12px;padding:8px 10px}
+.two div b{display:block;font:700 16px/1.2 var(--hf);color:var(--head);margin-bottom:2px}
+.two div p{margin:0!important;font-size:15px}
+.two div.on{background:var(--panel);border-color:var(--clay)}
+.mline{font:700 18px/1.35 var(--hf);color:var(--head);border-left:4px solid var(--clay);padding:4px 0 4px 12px;margin:8px 0 10px}
+.mcount{font:700 15px var(--tf);color:var(--claytext);margin:0 0 4px!important}
+</style>
 </head>
-<body data-soon>
+<body class="lesson full">
 <div class="leaf">
 <nav class="bar" aria-label="Book">
   <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
@@ -16,20 +220,1546 @@
   <a class="pn" href="16-teen.html" data-turn="prev" data-num="16" data-title="The Teenage Brain" aria-label="Previous: Chapter 16, The Teenage Brain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
   <a class="pn" href="18-yes-brain.html" data-turn="next" data-num="18" data-title="The Yes Brain" aria-label="Next: Chapter 18, The Yes Brain"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
-<main class="soon">
-  <p class="num" aria-hidden="true">17</p>
-  <p class="part">Part 2, go deeper: read these in any order</p>
-  <h1><span class="sr">Chapter 17: </span>Whole-Brain Parenting and Discipline</h1>
-  <p class="scene"><b>What it covers</b>Discipline as teaching, and whole-brain strategies for real moments.</p>
-  <svg class="river" viewBox="0 0 1200 300" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M-40 110C180 40 360 190 600 120S1000 40 1240 120" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 220C180 150 360 300 600 230S1000 150 1240 230" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 165C180 95 360 245 600 175S1000 95 1240 175" style="stroke:var(--line)" stroke-width="7" stroke-dasharray="70 200 30 240 100 180"/></svg>
-  <p class="note"><b>Coming soon.</b> This chapter isn’t written yet.</p>
-  <div class="lean">
-    <h2>It leans on</h2>
-    <p>This chapter stands on its own. If these ideas are new to you, these chapters give the background.</p>
-    <ul><li><b>3</b><a href="03-hand.html" data-turn="prev" data-num="3" data-title="The Hand Model">The Hand Model</a></li><li><b>5</b><a href="05-left-right.html" data-turn="prev" data-num="5" data-title="Left and Right">Left and Right</a></li><li><b>9</b><a href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Memory and Your Story</a></li></ul>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D scene. One Saturday with your daughter: a shoe shop, a bathroom at bath time, your kitchen with twelve magnets on the fridge, and a small pool. A tantrum can freeze in mid-air, and an X-ray shows a small two-storey house above a head: a downstairs with an alarm, an upstairs still under construction, and a staircase with a baby gate at the bottom. Drag to turn the view; the arrow keys and the buttons also turn it."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="labels"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Discipline</dt><dd>To teach. It shares its root with <i>disciple</i>, which means a student.</dd>
+      <dt>The two goals of discipline</dt><dd>Cooperation now (stop a behavior, or start a good one), and skills and brain connections for later.</dd>
+      <dt>Upstairs brain</dt><dd>The thinking, planning, calming part of the brain, behind the forehead. Still being built until the mid-twenties.</dd>
+      <dt>Downstairs brain</dt><dd>The lower parts: breathing, instincts, quick reactions, and strong feelings like anger and fear. Well built at birth.</dd>
+      <dt>The stairs</dt><dd>The links between upstairs and downstairs, so the upstairs can calm what comes from below.</dd>
+      <dt>Amygdala</dt><dd>A small almond-shaped part downstairs. The brain’s watchdog: it spots danger and can make us act before we think.</dd>
+      <dt>The baby gate</dt><dd>The books’ picture for what happens when the alarm fires: the stairs are blocked, and the upstairs can’t be reached for a while.</dd>
+      <dt>Flipping your lid</dt><dd>From Chapter 3: the downstairs takes over and the upstairs goes offline.</dd>
+      <dt>Upstairs tantrum</dt><dd>A tantrum a child chooses, to get something. She could stop at once if she got it.</dd>
+      <dt>Downstairs tantrum</dt><dd>A tantrum where the child has lost control. She can’t stop on command.</dd>
+      <dt>Consequence</dt><dd>What follows a behavior. Here: a limit you name calmly, and then keep.</dd>
+      <dt>Connect and redirect</dt><dd>Comfort first, with touch, face and voice. Talk, plan and set limits after.</dd>
+      <dt>Co-regulation</dt><dd>Helping someone back to calm by staying steady and connected with them.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked, so they work as a team.</dd>
+      <dt>Whole-brain strategies</dt><dd>Twelve ways, from <i>The Whole-Brain Child</i>, to help a child’s brain parts work together.</dd>
+      <dt>Refrigerator Sheet</dt><dd>A one-page summary of the twelve strategies at the end of <i>The Whole-Brain Child</i>, meant for the fridge.</dd>
+      <dt>Implicit memory</dt><dd>From Chapter 9: a memory that shapes how you feel now, without the sense that you’re remembering.</dd>
+      <dt>Hub and rim</dt><dd>From Chapter 6: the rim is everything you can notice; the hub is the calm place you notice it from.</dd>
+      <dt>SIFT</dt><dd>From Chapter 8: sensations, images, feelings and thoughts.</dd>
+      <dt>Mindsight</dt><dd>Siegel’s word for seeing inside your own mind and someone else’s.</dd>
+      <dt>Executive functioning</dt><dd>The upstairs job of weighing options and what each might lead to.</dd>
+      <dt>Psychiatrist, psychotherapist</dt><dd>Dan Siegel is a psychiatrist, a medical doctor for the mind. Tina Payne Bryson is a psychotherapist for children and teens.</dd>
+    </dl>
   </div>
-  <div class="go"><a class="btn" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a><a class="btn ghost" href="18-yes-brain.html" data-turn="next" data-num="18" data-title="The Yes Brain">Next: Chapter 18</a></div>
-</main>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the view.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
 </div>
+</div>
+<script src="sheet.js"></script>
+<script type="module">
+/* ================= Chapter 17: Whole-Brain Parenting and Discipline =================
+   One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
+   reader's place in the book (book.js, on this device). What you type or pick stays only while the page is open.
+   Taught in three layers (gist, shape, real thing), in six parts.
+   The model: one Saturday in four small sets (a shoe shop, a bathroom, your kitchen, a pool). A tantrum can freeze;
+   the X-ray shows the books' own picture of the brain above a head: a two-storey house with a downstairs and an
+   upstairs (WBC-0107, YB-0076), a staircase between them (WBC-0118), an upstairs still under construction with tools
+   and patches of sky (WBC-0121), an alarm downstairs, the amygdala (WBC-0124), and a baby gate at the bottom of the
+   stairs that the alarm can latch (WBC-0128). Siegel and Bryson hold the house as a teaching model, not literal
+   anatomy (WB2-0008). The twelve magnets on the fridge are the twelve strategies of the Refrigerator Sheet
+   (WBC-0415), in its five groups. The shop, the bathroom, the kitchen, the pool, the slippers, the duck and every
+   timing in the 3D are written for the book: none of them is an amount. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => Sheet.sideways();
+const phone = () => Sheet.phone();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+/* ---------------- colours (a design choice; none of them is a claim) ---------------- */
+const COL = { clay: '#C2603A', head: '#1E4D47', green: '#3E8E74', blue: '#4F6C8C', gold: '#D9A43A', plum: '#8C6A8E', grey: '#9AA5A1', you: '#6E8F86', kid: '#C9A77E' };
+/* the Refrigerator Sheet's five groups and twelve strategies (WBC-0415 to WBC-0432) */
+const GROUPS = [
+  { n: 'Left + right', c: '#4F6C8C', l: 'logic and feelings' },
+  { n: 'Upstairs + downstairs', c: '#C2603A', l: 'thinking and instinct' },
+  { n: 'Memory', c: '#8C6A8E', l: 'past and present' },
+  { n: 'Many parts of me', c: '#B0841E', l: 'all of you, not one part' },
+  { n: 'Me + we', c: '#3E8E74', l: 'you and others' }
+];
+const MAGS = [
+  { n: 'Connect and redirect', g: 0, s: 'Comfort first, right brain to right brain; then talk, plan and set limits.' },
+  { n: 'Name it to tame it', g: 0, s: 'Help them tell the story of what upset them, so it makes sense.' },
+  { n: 'Engage, don’t enrage', g: 1, s: 'Invite thinking (questions, ideas, even a deal) instead of a command.' },
+  { n: 'Use it or lose it', g: 1, s: 'Give the upstairs practice: choices, dilemmas, “What would you do?”' },
+  { n: 'Move it or lose it', g: 1, s: 'Lost the upstairs? Move the body to get it back.' },
+  { n: 'Use the remote of the mind', g: 2, s: 'Replay a painful memory with pause, rewind and fast-forward.' },
+  { n: 'Remember to remember', g: 2, s: 'Practice recalling: in the car, at dinner, anywhere.' },
+  { n: 'Let the clouds of emotion roll by', g: 3, s: 'Feelings come and go: “I feel”, not “I am”.' },
+  { n: 'SIFT', g: 3, s: 'Notice sensations, images, feelings and thoughts.' },
+  { n: 'Exercise mindsight', g: 3, s: 'Practices that calm and focus, back to the hub.' },
+  { n: 'Increase the family fun factor', g: 4, s: 'Build fun together, on purpose.' },
+  { n: 'Connection through conflict', g: 4, s: 'Use a fight to practice: their eyes, the unsaid, repair.' }
+];
+
+/* ---------------- poses: hands and feet in the figure's own space (it faces +z) ---------------- */
+const FEET = { feet: [[0.1, 0.05, 0.02], [-0.1, 0.05, 0.02]] };
+const SIT = { rootY: -0.42, feet: [[0.11, 0.47, 0.6], [-0.11, 0.47, 0.6]] };
+const KNEEL = { rootY: -0.42, feet: [[0.12, 0.06, -0.45], [-0.12, 0.06, -0.45]] };
+const P = {
+  stand: { hands: [[0.27, 0.86, 0.04], [-0.27, 0.86, 0.04]], ...FEET },
+  walk: { hands: [[0.25, 0.9, -0.12], [-0.25, 0.92, 0.14]], feet: [[0.1, 0.05, 0.2], [-0.1, 0.12, -0.18]] },
+  crouch: { hands: [[0.2, 0.66, 0.36], [-0.2, 0.66, 0.36]], feet: [[0.14, 0.05, 0.25], [-0.14, 0.05, -0.08]], rootY: -0.36, lean: 0.22 },
+  kneel: { hands: [[0.25, 0.78, 0.16], [-0.25, 0.78, 0.16]], ...KNEEL, lean: 0.1 },
+  hug: { hands: [[0.17, 1.02, 0.44], [-0.17, 1.02, 0.44]], ...KNEEL, lean: 0.22 },
+  kneelCup: { hands: [[0.12, 1.75, 0.5], [-0.25, 0.8, 0.16]], ...KNEEL, lean: 0.12 },
+  kneelTalk: { hands: [[0.22, 1.02, 0.36], [-0.22, 0.86, 0.2]], ...KNEEL, lean: 0.1 },
+  open: { hands: [[0.27, 1.05, 0.3], [-0.27, 1.05, 0.3]], ...FEET, lean: 0.08 },
+  firm: { hands: [[0.12, 1.3, 0.48], [-0.27, 0.86, 0.04]], ...FEET, lean: 0.04 },
+  handsBack: { hands: [[0.12, 0.92, -0.22], [-0.12, 0.92, -0.22]], ...FEET },
+  breathe: { hands: [[0.08, 1.02, 0.2], [-0.08, 1.02, 0.2]], ...FEET },
+  away: { hands: [[-0.1, 1.22, 0.17], [0.1, 1.19, 0.19]], ...FEET, yaw: 2.6 },
+  swim: { hands: [[0.24, 1.3, 0.58], [-0.24, 1.3, 0.58]], ...FEET, lean: 0.5 },
+  carry: { hands: [[0.18, 1.12, 0.42], [-0.18, 1.12, 0.42]], ...FEET, lean: 0.06 },
+  call: { hands: [[0.08, 1.5, 0.3], [-0.27, 0.86, 0.04]], ...FEET, lean: 0.04 },
+  /* the child */
+  scream: { hands: [[0.32, 0.8, 0.12], [-0.32, 0.8, 0.12]], ...FEET, headX: -0.38, lean: -0.08 },
+  flail: { hands: [[0.32, 1.86, 0.26], [-0.34, 1.42, 0.4]], ...FEET, headX: -0.22 },
+  tub: { hands: [[0.25, 0.78, 0.26], [-0.25, 0.78, 0.26]], ...SIT },
+  tubFlail: { hands: [[0.3, 1.78, 0.3], [-0.32, 1.42, 0.44]], ...SIT, headX: -0.25 },
+  tubHug: { hands: [[0.2, 1.08, 0.3], [-0.2, 1.08, 0.3]], ...SIT, lean: 0.1 },
+  armsUp: { hands: [[0.3, 1.9, 0.12], [-0.3, 1.88, 0.14]], ...FEET, headX: -0.2 },
+  hold: { hands: [[0.08, 1.12, 0.26], [-0.08, 1.12, 0.26]], ...FEET },
+  hugged: { hands: [[0.2, 1.12, 0.26], [-0.2, 1.12, 0.26]], ...FEET, lean: 0.1 },
+  peek: { hands: [[0.27, 1.05, 0.1], [-0.27, 0.86, 0.04]], ...FEET, lean: 0.2 },
+  think: { hands: [[0.06, 1.52, 0.18], [-0.27, 0.86, 0.04]], ...FEET, headX: -0.1 },
+  down: { hands: [[0.27, 0.86, 0.04], [-0.27, 0.86, 0.04]], ...FEET, headX: 0.45 }
+};
+
+/* ---------------- what the scene shows right now (shared by the 3D and the flat picture) ---------------- */
+/* house: alarm 1 = firing; gate 'open' or 'latched'; up 1 = the upstairs lit and working; plan 1 = using a plan */
+const H_CALM = () => ({ alarm: 0, gate: 'open', up: 1, plan: 0 });
+const H_UP = () => ({ alarm: 0, gate: 'open', up: 1, plan: 1 });
+const H_DOWN = () => ({ alarm: 1, gate: 'latched', up: 0, plan: 0 });
+const SETS = {
+  kitchen: { kidX: 0.35, kidZ: 0.75, kidY: 0, kidYaw: -0.45, youX: -0.85, youZ: 0.7, youYaw: 0.5 },
+  shop: { kidX: 0.35, kidZ: 0.55, kidY: 0, kidYaw: -0.55, youX: -0.75, youZ: 0.4, youYaw: 0.75 },
+  bath: { kidX: 0.62, kidZ: -0.3, kidY: 0.12, kidYaw: -1.05, youX: -0.5, youZ: -0.12, youYaw: 1.35 },
+  pool: { kidX: 0.45, kidZ: 0, kidY: -0.6, kidYaw: -1.2, youX: -2.15, youZ: 0.25, youYaw: 1.3 }
+};
+const mkF = (set = 'kitchen') => Object.assign({
+  set, cam: 'wide', who: 1, kidName: 'Your daughter',
+  kid: 'stand', you: 'stand', kf: 'flat', yf: 'flat',
+  frozen: 0, tears: 0, xray: '', house: H_CALM(), hlab: 1, hpart: '',
+  slip: 'shelf', duck: 'water', water: 0, cup: 0, pillar: 0, kidHide: 0,
+  calm: 0, storm: 0, mag: [], mgrp: -1, magStuck: [], magPick: -1,
+  say: null, say2: null, tag: '', tag2: ''
+}, SETS[set]);
+const ST = { F: mkF(), yaw: 0, pitch: 0, zoom: 1 };
+const X = { ready: false, render() {}, anim() { return false; }, turned: false, token() {}, clearTokens() {} };
+let isDirty = true; const dirty = () => { isDirty = true; };
+
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+/* the part the camera frames: below the Words and turn buttons */
+function viewRect() { const v = visibleRect(), top = 56; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top) }; }
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- turning: drag, wheel, pinch, buttons, keys ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+function nudge(dy, dp) { ST.yaw = clamp(ST.yaw + dy, -1.2, 1.2); ST.pitch = clamp(ST.pitch + dp, -0.25, 0.5); turned(); dirty(); }
+function wireDrag(el) {
+  let drag = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { ST.zoom = clamp(pinch.z * d / pinch.d, 0.6, 1.8); turned(); dirty(); } return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    nudge(-dx * 0.006, dy * 0.004);
+  });
+  const end = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.6, 1.8); turned(); dirty(); }, { passive: false });
+}
+wireDrag($('#gl')); wireDrag(flat);
+$('#turnL').onclick = () => nudge(-0.3, 0);
+$('#turnR').onclick = () => nudge(0.3, 0);
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+});
+
+/* ---------------- the camera's resting places ---------------- */
+const KS = 0.62;                       /* the child's size next to an adult: a picture, not a measure */
+const HOUSE_S = 0.8;                   /* the X-ray house above a head */
+function houseBase() {                 /* where the X-ray house stands: above whoever's head */
+  const F = ST.F;
+  if (F.xray === 'you') return [F.youX, 2.05, F.youZ];
+  return [F.kidX, F.kidY + 1.32, F.kidZ];
+}
+function camFor() {
+  const F = ST.F;
+  if (F.xray) {
+    /* the house fills the view; the head peeks in at the bottom, joined to it by the beam */
+    const b = houseBase(), midY = b[1] + 0.42 * HOUSE_S;
+    return { tgt: [b[0] + 0.05, midY, b[2]], pos: [b[0] + 0.45, midY + 0.3, b[2] + 3.0], need: phone() ? [1.2, 0.95 * HOUSE_S + 0.22] : [1.35, 1.0 * HOUSE_S + 0.55] };
+  }
+  if (F.set === 'kitchen') {
+    if (F.cam === 'fridge') return { tgt: [1.95, 1.05, -0.8], pos: [1.75, 1.3, 1.7], need: [1.45, 1.8] };
+    if (F.cam === 'pillar') return { tgt: [0.6, 0.8, 0.5], pos: [0.45, 1.5, 3.6], need: [2.8, 1.8] };
+    return { tgt: [0.3, 0.95, -0.2], pos: [0.3, 1.9, 4.6], need: phone() ? [4.0, 2.3] : [4.6, 2.4] };
+  }
+  if (F.set === 'shop') return { tgt: [0.05, 0.75, 0.2], pos: [0.25, 1.55, 4.0], need: phone() ? [2.8, 1.9] : [3.4, 2.0] };
+  if (F.set === 'bath') return { tgt: [0.15, 0.6, -0.2], pos: [0.3, 1.55, 3.5], need: phone() ? [2.5, 1.7] : [3.0, 1.8] };
+  return { tgt: [-0.8, 0.3, 0.1], pos: [-0.5, 2.2, 4.2], need: phone() ? [3.3, 1.7] : [4.0, 1.9] };
+}
+
+/* two-bone reach: from shoulder (or hip) s toward t, with the joint bending toward pole p */
+function reach(V, s, t, L1, L2, p) {
+  const d = V(t[0] - s[0], t[1] - s[1], t[2] - s[2]); let D = d.length(); D = clamp(D, 0.05, L1 + L2 - 0.002); d.normalize();
+  const a = (L1 * L1 - L2 * L2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const pv = V(p[0], p[1], p[2]); pv.sub(d.clone().multiplyScalar(pv.dot(d))).normalize();
+  const e = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(a)).add(pv.multiplyScalar(h));
+  const end = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(D));
+  return { e: [e.x, e.y, e.z], h: [end.x, end.y, end.z] };
+}
+
+/* ================= the 3D ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!R.getContext()) return false; } catch (e) { return false; }
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+  const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const UP = V(0, 1, 0);
+  const cylG = new THREE.CylinderGeometry(1, 1, 1, 10, 1);
+  function rod(r, m, parent) { const o = new THREE.Mesh(cylG, m); o.userData.r = r; parent.add(o); return o; }
+  const tA = V(0, 0, 0);
+  function setRod(o, a, b, rs = 1) { tA.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const L = Math.max(0.001, tA.length()); o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); o.quaternion.setFromUnitVectors(UP, tA.normalize()); o.scale.set(o.userData.r * rs, L, o.userData.r * rs); }
+
+  const main = new THREE.Scene();
+  main.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8f86, 1.8));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(3, 6, 6); main.add(sun);
+  const woodM = toon(0xB08A62), darkWood = toon(0x8A6A4A), creamM = toon(0xEDE8DC), wallM = toon(0xDCE6E0), clayM = toon(0xC2603A), greyM = toon(0x9AA5A1);
+
+  /* ---------------- four sets (written for the book) ---------------- */
+  const SET = { kitchen: grp(main), shop: grp(main), bath: grp(main), pool: grp(main) };
+  /* the kitchen, with the fridge */
+  {
+    const K = SET.kitchen;
+    box(9, 0.1, 6, toon(0xD9C7A6), 0, -0.05, 0.6, K);
+    box(9, 3, 0.1, wallM, 0, 1.5, -1.6, K);
+    add(new THREE.PlaneGeometry(1.0, 0.7), basic(0xCFE3E6), -0.6, 1.75, -1.54, K);
+    box(1.6, 0.9, 0.6, toon(0xB9C7C0), -2.1, 0.45, -1.2, K); box(1.7, 0.05, 0.66, creamM, -2.1, 0.92, -1.2, K);
+    box(1.2, 0.06, 0.8, woodM, -0.35, 0.72, 0.1, K);
+    [[-0.88, -0.22], [0.18, -0.22], [-0.88, 0.42], [0.18, 0.42]].forEach(([x, z]) => box(0.06, 0.7, 0.06, darkWood, x, 0.35, z, K));
+  }
+  const FR = grp(SET.kitchen, 1.7, 0, -1.15);
+  box(0.8, 1.9, 0.7, creamM, 0, 0.95, 0, FR);
+  box(0.8, 0.012, 0.01, toon(0xB6AFA0), 0, 1.3, 0.355, FR);
+  box(0.04, 0.3, 0.04, greyM, -0.33, 1.55, 0.37, FR); box(0.04, 0.3, 0.04, greyM, -0.33, 1.0, 0.37, FR);
+  const ROWS = [1.68, 1.42, 1.16, 0.9, 0.64];
+  const magM = MAGS.map((m) => toon(GROUPS[m.g].c));
+  const magMesh = MAGS.map((m, i) => {
+    const inG = MAGS.filter((q) => q.g === m.g), j = inG.indexOf(m), n = inG.length;
+    const o = box(0.15, 0.1, 0.03, magM[i], (j - (n - 1) / 2) * 0.2 + 0.05, ROWS[m.g], 0.37, FR);
+    o.userData.home = o.position.clone(); return o;
+  });
+  const magRingM = basic(0xC2603A, { transparent: true, opacity: 0, depthWrite: false });
+  const magRing = add(new THREE.TorusGeometry(0.12, 0.012, 8, 30), magRingM, 0, 0, 0.39, FR);
+  const PILLAR = add(new THREE.CylinderGeometry(0.17, 0.19, 2.6, 18), toon(0xCFC4B0), 0.95, 1.3, 0.45, SET.kitchen);
+  /* the shoe shop */
+  {
+    const S = SET.shop;
+    box(8, 0.1, 6, toon(0xE3DCCF), 0, -0.05, 0.6, S);
+    box(8, 3, 0.1, toon(0xEFE6D6), 0, 1.5, -1.6, S);
+    const shelfX = -1.2;
+    [0.35, 0.85, 1.35].forEach((y, r) => { box(1.6, 0.04, 0.42, woodM, shelfX, y, -1.33, S); for (let k = 0; k < 5; k++) box(0.24, 0.18, 0.34, toon([0xB9C7C0, 0xD9B98A, 0x8C9A86, 0xC9A77E, 0xA9BFD0][(k + r) % 5]), shelfX - 0.6 + k * 0.3, y + 0.11, -1.33, S); });
+    box(0.75, 0.34, 0.5, toon(0xF1E9DA), 1.05, 0.17, -0.25, S);
+    box(1.1, 0.06, 0.4, woodM, -1.75, 0.42, 0.35, S); [-2.2, -1.3].forEach((x) => box(0.06, 0.4, 0.34, darkWood, x, 0.2, 0.35, S));
+  }
+  const SLIP = grp(main);
+  const slipM = toon(0xE7A2AE), sparkM = basic(0xF2C86B);
+  [-0.06, 0.06].forEach((x) => { const s = add(new THREE.CapsuleGeometry(0.035, 0.09, 4, 10), slipM, x, 0, 0, SLIP); s.rotation.x = Math.PI / 2; for (let k = 0; k < 3; k++) add(new THREE.SphereGeometry(0.012, 6, 5), sparkM, x + (k - 1) * 0.02, 0.035, (k - 1) * 0.04, SLIP); });
+  /* the bathroom */
+  {
+    const B = SET.bath;
+    box(7, 0.1, 5, toon(0xDCE6E0), 0, -0.05, 0.4, B);
+    box(7, 3, 0.1, toon(0xEEF3F0), 0, 1.5, -1.3, B);
+    for (let r = 1; r < 6; r++) box(7, 0.012, 0.01, toon(0xCBD8D1), 0, r * 0.32, -1.24, B);
+    box(0.06, 0.06, 0.9, greyM, -1.6, 1.2, -1.2, B); box(0.5, 0.6, 0.04, toon(0xC9A77E), -1.6, 0.92, -1.17, B);
+    const T = grp(B, 0.62, 0, -0.32), tubM = toon(0xF6F3EC);
+    box(1.5, 0.08, 0.76, tubM, 0, 0.04, 0, T);
+    box(1.5, 0.52, 0.06, tubM, 0, 0.26, 0.35, T); box(1.5, 0.52, 0.06, tubM, 0, 0.26, -0.35, T);
+    box(0.06, 0.52, 0.76, tubM, 0.72, 0.26, 0, T); box(0.06, 0.52, 0.76, tubM, -0.72, 0.26, 0, T);
+    add(new THREE.PlaneGeometry(1.4, 0.66).rotateX(-Math.PI / 2), toon(0x9CC6C3, { transparent: true, opacity: 0.85 }), 0, 0.42, 0, T);
+    box(0.9, 0.02, 0.5, toon(0xB9C7C0), -0.6, 0.01, 0.4, B);
+  }
+  const DUCK = grp(main);
+  const duckM = toon(0xE8C14A);
+  add(new THREE.SphereGeometry(0.07, 12, 10), duckM, 0, 0, 0, DUCK).scale.set(1.3, 0.8, 1);
+  add(new THREE.SphereGeometry(0.045, 12, 10), duckM, 0.06, 0.07, 0, DUCK);
+  const beak = add(new THREE.ConeGeometry(0.018, 0.05, 8), clayM, 0.12, 0.065, 0, DUCK); beak.rotation.z = -Math.PI / 2;
+  const CUP = add(new THREE.CylinderGeometry(0.04, 0.032, 0.09, 12), toon(0x4F6C8C), 0, 0, 0, main);
+  const streamM = basic(0x9CC6C3, { transparent: true, opacity: 0.7, depthWrite: false });
+  const STREAM = rod(0.018, streamM, main);
+  /* the pool */
+  {
+    const Pl = SET.pool;
+    add(new THREE.RingGeometry(1.62, 7, 48).rotateX(-Math.PI / 2), toon(0xB9C9A3), 0, 0.04, 0, Pl);
+    add(new THREE.CircleGeometry(1.62, 48).rotateX(-Math.PI / 2), toon(0x9CC6C3), 0, 0.0, 0, Pl);
+    const rim = add(new THREE.TorusGeometry(1.62, 0.07, 8, 56), toon(0xA8A296), 0, 0.05, 0, Pl); rim.rotation.x = Math.PI / 2;
+    [[-3.2, -1.6], [2.9, -1.9], [-2.6, 1.9], [3.3, 1.2]].forEach(([x, z]) => { add(new THREE.CylinderGeometry(0.07, 0.1, 0.9, 8), woodM, x, 0.45, z, Pl); add(new THREE.SphereGeometry(0.5, 14, 10), toon(0x6F8F6A), x, 1.15, z, Pl); });
+  }
+
+  /* ---------------- a figure: legs in the root's space, the upper body tilting at the hips; a simple face ---------------- */
+  const HIP = [[0.1, 0.9, 0], [-0.1, 0.9, 0]], SHL = [[0.21, 0.48, 0], [-0.21, 0.48, 0]];
+  const faceM = basic(0x24302D), tearM = basic(0x7FB7D6), tongueM = basic(0xC2603A);
+  function makeFig(parent, col, scale) {
+    const root = grp(parent); root.rotation.order = 'YXZ'; root.scale.setScalar(scale);
+    const m = toon(col);
+    const upper = grp(root, 0, 0.9, 0);
+    const torso = add(new THREE.CapsuleGeometry(0.17, 0.32, 4, 12), m, 0, 0.25, 0, upper); torso.scale.set(1.12, 1, 0.72);
+    add(new THREE.SphereGeometry(0.16, 14, 10), m, 0, 0, 0, upper).scale.set(1.1, 0.62, 0.82);
+    add(new THREE.CylinderGeometry(0.05, 0.055, 0.12, 10), m, 0, 0.58, 0, upper);
+    const head = grp(upper, 0, 0.72, 0);
+    add(new THREE.SphereGeometry(scale < 1 ? 0.17 : 0.15, 22, 16), m, 0, 0, 0, head).scale.set(1, 1.07, 0.96);
+    const fz = scale < 1 ? 0.152 : 0.134;
+    [-1, 1].forEach((s) => add(new THREE.SphereGeometry(0.021, 8, 6), faceM, s * 0.055, 0.03, fz, head));
+    const smile = add(new THREE.TorusGeometry(0.042, 0.009, 6, 14, Math.PI), faceM, 0, -0.045, fz + 0.003, head); smile.rotation.z = Math.PI;
+    const frown = add(new THREE.TorusGeometry(0.042, 0.009, 6, 14, Math.PI), faceM, 0, -0.09, fz, head);
+    const flatM = box(0.07, 0.013, 0.012, faceM, 0, -0.07, fz + 0.005, head);
+    const mouthO = add(new THREE.SphereGeometry(0.04, 12, 10), faceM, 0, -0.07, fz - 0.01, head); mouthO.scale.set(0.9, 1.15, 0.5);
+    const tongue = add(new THREE.SphereGeometry(0.022, 10, 8), tongueM, 0, -0.085, fz + 0.01, head);
+    const brows = [1, -1].map((s) => box(0.05, 0.012, 0.012, faceM, s * 0.057, 0.085, fz - 0.006, head));
+    const tears = [1, -1].map((s) => add(new THREE.SphereGeometry(0.014, 8, 6), tearM, s * 0.07, -0.03, fz - 0.01, head));
+    const ringM = basic(0x3E8E74, { transparent: true, opacity: 0, depthWrite: false });
+    const ring = add(new THREE.TorusGeometry(0.36, 0.03, 8, 36), ringM, 0, 0.28, 0, upper); ring.rotation.x = Math.PI / 2;
+    const legs = [[rod(0.07, m, root), rod(0.062, m, root)], [rod(0.07, m, root), rod(0.062, m, root)]];
+    const knees = [0, 1].map(() => add(new THREE.SphereGeometry(0.066, 10, 8), m, 0, 0, 0, root));
+    const feet = [0, 1].map(() => { const f = add(new THREE.SphereGeometry(0.068, 10, 8), m, 0, 0, 0, root); f.scale.set(0.9, 0.55, 1.4); return f; });
+    const arms = [[rod(0.048, m, upper), rod(0.043, m, upper)], [rod(0.048, m, upper), rod(0.043, m, upper)]];
+    const elb = [0, 1].map(() => add(new THREE.SphereGeometry(0.046, 10, 8), m, 0, 0, 0, upper));
+    const hands = [0, 1].map(() => add(new THREE.SphereGeometry(0.054, 10, 8), m, 0, 0, 0, upper));
+    const cur = { hands: P.stand.hands.map((h) => h.slice()), feet: P.stand.feet.map((f) => f.slice()), rootY: 0, lean: 0, yaw: 0, headX: 0 };
+    const f = { root, upper, head, m, ring, ringM, hands, cur, pose: 'stand', base: [0, 0, 0], yawNow: 0, scale, inited: false };
+    f.setFace = (k, tearsOn) => {
+      smile.visible = k === 'smile' || k === 'soft' || k === 'tongue'; frown.visible = k === 'frown' || k === 'sad';
+      mouthO.visible = k === 'scream'; tongue.visible = k === 'tongue';
+      flatM.visible = !smile.visible && !frown.visible && !mouthO.visible;
+      const b = k === 'sad' || k === 'soft' ? -0.32 : (k === 'cross' || k === 'scream') ? 0.4 : 0;
+      brows[0].rotation.z = b; brows[1].rotation.z = -b; smile.scale.set(k === 'soft' ? 0.7 : 1, k === 'soft' ? 0.7 : 1, 1);
+      tears.forEach((t) => (t.visible = !!tearsOn));
+    };
+    f.update = (dt, snap) => {
+      const p = P[f.pose] || P.stand, k = RM || snap ? 1 : 1 - Math.exp(-dt * 6);
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) { cur.hands[i][j] = lerp(cur.hands[i][j], p.hands[i][j], k); cur.feet[i][j] = lerp(cur.feet[i][j], p.feet[i][j], k); }
+      cur.rootY = lerp(cur.rootY, p.rootY || 0, k); cur.lean = lerp(cur.lean, p.lean || 0, k); cur.yaw = lerp(cur.yaw, p.yaw || 0, k); cur.headX = lerp(cur.headX, p.headX || 0, k);
+      root.position.set(f.base[0], f.base[1] + cur.rootY * scale, f.base[2]);
+      root.rotation.set(0, f.yawNow + cur.yaw, 0);
+      upper.rotation.x = cur.lean; head.rotation.x = cur.headX;
+      for (let i = 0; i < 2; i++) {
+        const hT = [cur.hands[i][0], cur.hands[i][1] - 0.9, cur.hands[i][2]];
+        const ra = reach(V, SHL[i], hT, 0.3, 0.3, [i ? -0.9 : 0.9, -0.5, -0.8]);
+        setRod(arms[i][0], SHL[i], ra.e); setRod(arms[i][1], ra.e, ra.h); elb[i].position.set(...ra.e); hands[i].position.set(...ra.h);
+        const rl = reach(V, HIP[i], cur.feet[i], 0.43, 0.43, [0, 0, 1]);
+        setRod(legs[i][0], HIP[i], rl.e); setRod(legs[i][1], rl.e, rl.h); knees[i].position.set(...rl.e); feet[i].position.set(rl.h[0], rl.h[1], rl.h[2] + 0.04);
+      }
+    };
+    return f;
+  }
+  const you = makeFig(main, 0x6E8F86, 1);
+  const kid = makeFig(main, 0xC9A77E, KS);
+  const FIG = { you, kid };
+
+  /* ---------------- the X-ray house: the books' picture of the brain (WBC-0107, WBC-0121, WBC-0124, WBC-0128) ---------------- */
+  const HOUSE = grp(main);
+  const hWood = toon(0xB08A62), downM = toon(0xE6D3B0), upM = toon(0xF1EADB), scafM = toon(0x7D8A86);
+  box(1.04, 0.04, 0.64, hWood, 0, 0.02, 0, HOUSE);
+  box(1.0, 0.42, 0.03, downM, 0, 0.25, -0.3, HOUSE);
+  [-0.5, 0.5].forEach((x) => box(0.03, 0.42, 0.6, downM, x, 0.25, 0, HOUSE));
+  box(0.72, 0.04, 0.64, hWood, -0.14, 0.48, 0, HOUSE);
+  box(1.0, 0.42, 0.03, upM, 0, 0.71, -0.3, HOUSE);
+  box(0.03, 0.42, 0.6, upM, -0.5, 0.71, 0, HOUSE);
+  const winM = basic(0x5E6B68);
+  add(new THREE.PlaneGeometry(0.22, 0.15), winM, -0.18, 0.74, -0.28, HOUSE);
+  const roof = box(0.6, 0.03, 0.72, hWood, -0.25, 1.03, 0, HOUSE); roof.rotation.z = 0.33;
+  [-0.25, 0.25].forEach((z) => { const r = rod(0.012, scafM, HOUSE); setRod(r, [0.05, 0.92, z], [0.5, 1.12, z]); });
+  [-0.3, 0.3].forEach((z) => { const r = rod(0.012, scafM, HOUSE); setRod(r, [0.58, 0, z], [0.58, 1.12, z]); });
+  [0.48, 0.96].forEach((y) => { const r = rod(0.01, scafM, HOUSE); setRod(r, [0.58, y, -0.3], [0.58, y, 0.3]); });
+  for (let i = 0; i < 6; i++) box(0.2, 0.075, 0.09, hWood, 0.37, 0.04 + 0.075 * (i + 0.5), 0.22 - i * 0.085, HOUSE);
+  const GATE = grp(HOUSE, 0.26, 0.04, 0.31);
+  const gateM = toon(0xF6F1E7);
+  box(0.22, 0.016, 0.016, gateM, 0.11, 0.02, 0, GATE); box(0.22, 0.016, 0.016, gateM, 0.11, 0.2, 0, GATE);
+  for (let k = 0; k < 5; k++) box(0.012, 0.18, 0.012, gateM, 0.02 + k * 0.045, 0.11, 0, GATE);
+  const latch = box(0.035, 0.05, 0.035, clayM, 0.21, 0.11, 0.01, GATE);
+  const alarmM = toon(0x3E8E74);
+  const alarm = add(new THREE.SphereGeometry(0.06, 14, 10), alarmM, -0.2, 0.18, 0.02, HOUSE); alarm.scale.set(1.35, 0.9, 0.9);
+  const alarmGlowM = basic(0xC2603A, { transparent: true, opacity: 0, depthWrite: false });
+  add(new THREE.SphereGeometry(0.15, 14, 10), alarmGlowM, -0.2, 0.18, 0.02, HOUSE);
+  const stormM = basic(0xC2603A, { transparent: true, opacity: 0, depthWrite: false });
+  box(0.94, 0.4, 0.56, stormM, -0.02, 0.25, 0, HOUSE);
+  box(0.03, 0.12, 0.03, darkWood, -0.2, 0.56, 0.02, HOUSE);
+  const lampM = basic(0x7D8A86);
+  add(new THREE.SphereGeometry(0.05, 14, 10), lampM, -0.2, 0.64, 0.02, HOUSE);
+  const lampGlowM = basic(0xF2C86B, { transparent: true, opacity: 0, depthWrite: false });
+  add(new THREE.SphereGeometry(0.14, 14, 10), lampGlowM, -0.2, 0.64, 0.02, HOUSE);
+  const shadeM = basic(0x1B2422, { transparent: true, opacity: 0, depthWrite: false });
+  box(0.7, 0.4, 0.56, shadeM, -0.14, 0.71, 0, HOUSE);
+  const beamM = basic(0x3E8E74, { transparent: true, opacity: 0, depthWrite: false });
+  const beam = [0, 1, 2, 3, 4].map(() => add(new THREE.SphereGeometry(0.022, 8, 6), beamM, 0, 0, 0, main));
+  const HL = { down: [-0.3, 0.06, 0.34], up: [-0.3, 0.52, 0.34], alarm: [-0.2, 0.2, 0.12], stairs: [0.37, 0.32, 0.1], gate: [0.37, 0.06, 0.4], build: [0.58, 1.14, 0], plan: [-0.15, 0.95, 0.2] };
+
+  /* ---------------- tokens: words that fly, land, or stop at a latched gate ---------------- */
+  const tokens = [];
+  const wordG = new THREE.BoxGeometry(0.2, 0.12, 0.025), wordM = toon(0xF6F1E7);
+  const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0);
+  function endp(name) {
+    if (Array.isArray(name)) return name.slice();
+    if (name === 'gate') { tmp.set(0.37, 0.12, 0.34); HOUSE.localToWorld(tmp); return [tmp.x, tmp.y, tmp.z + 0.05]; }
+    if (name === 'up') { tmp.set(-0.2, 0.64, 0.1); HOUSE.localToWorld(tmp); return [tmp.x, tmp.y, tmp.z]; }
+    const f = FIG[name]; f.head.getWorldPosition(tmp); return [tmp.x, tmp.y, tmp.z];
+  }
+  X.token = (o) => { const mesh = new THREE.Mesh(wordG, wordM); main.add(mesh); const t = { o, mesh, a: endp(o.from), b: endp(o.to), t: 0, dur: o.dur || 1.1 }; mesh.position.set(...t.a); tokens.push(t); dirty(); };
+  X.clearTokens = () => { tokens.splice(0).forEach((t) => main.remove(t.mesh)); };
+  function stepTokens(dt) {
+    for (let i = tokens.length - 1; i >= 0; i--) {
+      const k = tokens[i], o = k.o; k.t += dt / k.dur;
+      const u = clamp(k.t, 0, 1), e = RM ? (u < 0.5 ? 0 : 1) : ease(u);
+      const p = [lerp(k.a[0], k.b[0], e), lerp(k.a[1], k.b[1], e) + (RM ? 0 : Math.sin(u * Math.PI) * 0.25), lerp(k.a[2], k.b[2], e)];
+      k.mesh.position.set(p[0], p[1], p[2]);
+      if (!RM) k.mesh.rotation.set(0, u * 2, 0);
+      if (k.t >= 1) {
+        if (o.kind === 'stop' && !o.fell) { o.fell = true; k.a = k.mesh.position.toArray(); k.b = [k.a[0] - 0.1, ST.F.set === 'pool' ? 0 : 0.02, k.a[2] + 0.2]; k.t = 0; k.dur = 0.8; continue; }
+        main.remove(k.mesh); tokens.splice(i, 1);
+      }
+    }
+  }
+
+  /* ---------------- camera ---------------- */
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.03, 400);
+  const camPos = V(0.3, 2.5, 7.2), camTgt = V(0, 0.75, 0); let camNeed = [4.6, 2.4], camInit = false;
+  function frame(rect, W, Hh, tv) { cam.aspect = W / Hh; cam.fov = 2 * Math.atan(tv * Hh / rect.h) / D2R; cam.setViewOffset(W, Hh, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - Hh / 2), W, Hh); cam.updateProjectionMatrix(); }
+  function wantCam() {
+    const c = camFor(), d = [c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]];
+    const cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), rx = d[0] * cy + d[2] * sy, rz = -d[0] * sy + d[2] * cy;
+    const L = Math.hypot(d[0], d[1], d[2]);
+    return { pos: [c.tgt[0] + rx, c.tgt[1] + d[1] + ST.pitch * L * 0.6, c.tgt[2] + rz], tgt: c.tgt, need: c.need };
+  }
+
+  /* ---------------- labels over the 3D ---------------- */
+  const labRoot = $('#labels'), labEls = {};
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function put(key, cls, html, world, used, border) {
+    const e = lab(key); tmp.set(world[0], world[1], world[2]).project(cam); used.add(key);
+    if (tmp.z > 1 || Math.abs(tmp.x) > 1.25 || Math.abs(tmp.y) > 1.25) { e.style.display = 'none'; return; }
+    const Wd = sceneEl.clientWidth, Hd = sceneEl.clientHeight; let x = (tmp.x + 1) / 2 * Wd, y = (1 - tmp.y) / 2 * Hd;
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    if (e.dataset.s !== (border || '')) { e.style.borderColor = border || ''; e.style.color = border ? (isDark() ? '' : border) : ''; e.dataset.s = border || ''; }
+    e.style.display = cls.startsWith('pause') ? 'inline-flex' : 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect();
+    x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(y - h / 2, v.y + 56, v.y + v.h - h - 4);
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+  const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Paused';
+
+  /* ---------------- drawing a frame ---------------- */
+  let lastW = 0, lastH = 0, clock = 0, busy = false;
+  const sm = { xr: 0, alarm: 0, gate: 0, up: 1, ring: 0, storm: 0, mag: 0 };
+  const cDim = new THREE.Color(0x7D8A86), cGold = new THREE.Color(0xF2C86B), cGreen = new THREE.Color(0x3E8E74), cClay = new THREE.Color(0xC2603A), cWin = new THREE.Color(0x5E6B68), cA = new THREE.Color();
+  X.render = (dt = 0) => {
+    const W = sceneEl.clientWidth, Hh = sceneEl.clientHeight; if (!W || !Hh) return;
+    if (W !== lastW || Hh !== lastH) { R.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); R.setSize(W, Hh, false); lastW = W; lastH = Hh; }
+    clock += RM ? 0 : dt; busy = false;
+    const F = ST.F, used = new Set(), snap = !!X.snap;
+    const settle = (cur, want, rate) => { if (RM || snap) return want; const n = lerp(cur, want, 1 - Math.exp(-dt * rate)); if (Math.abs(n - want) > 0.002) busy = true; return Math.abs(n - want) < 0.002 ? want : n; };
+    for (const k in SET) SET[k].visible = F.set === k;
+    PILLAR.visible = F.set === 'kitchen' && !!F.pillar;
+
+    /* ---- the two people ---- */
+    kid.root.visible = !F.kidHide;
+    for (const w of ['you', 'kid']) {
+      const f = FIG[w], wx = F[w + 'X'], wz = F[w + 'Z'], wy = F[w + 'Y'] || 0;
+      if (snap || !f.inited) { f.base = [wx, wy, wz]; f.inited = true; }
+      const dx = wx - f.base[0], dz = wz - f.base[2], dist = Math.hypot(dx, dz), moving = dist > 0.03 && !RM;
+      if (RM) { f.base[0] = wx; f.base[2] = wz; } else if (dist > 0) { const st = Math.min(dist, dt * 1.6); f.base[0] += dx / dist * st; f.base[2] += dz / dist * st; }
+      f.base[1] = settle(f.base[1], wy, 4);
+      if (moving) busy = true;
+      const wantYaw = moving ? Math.atan2(dx, dz) : F[w + 'Yaw'];
+      f.yawNow = snap ? wantYaw : settle(f.yawNow, wantYaw, 6);
+      f.pose = moving && wy > -0.2 ? 'walk' : (F[w] || 'stand');
+      f.setFace(w === 'you' ? F.yf : F.kf, w === 'kid' && F.tears); f.update(dt, snap);
+    }
+    sm.ring = settle(sm.ring, F.calm ? 1 : 0, 4); sm.storm = settle(sm.storm, F.storm ? 1 : 0, 4);
+    kid.ringM.color.set(F.storm ? '#C2603A' : '#3E8E74');
+    kid.ringM.opacity = Math.max(sm.ring, sm.storm) * 0.85 * (!RM && (F.calm || F.storm) ? 0.75 + 0.25 * Math.sin(clock * (F.storm ? 7 : 3)) : 1);
+    kid.ring.scale.setScalar(F.storm && !RM ? 1 + 0.06 * Math.sin(clock * 9) : 1);
+    if ((F.calm || F.storm) && !RM) busy = true;
+
+    /* ---- props ---- */
+    SLIP.visible = F.set === 'shop';
+    if (F.slip === 'kid') { kid.hands[0].getWorldPosition(tmp); kid.hands[1].getWorldPosition(tmp2); tmp.add(tmp2).multiplyScalar(0.5); SLIP.position.set(tmp.x, tmp.y + 0.02, tmp.z + 0.03); SLIP.rotation.set(0, kid.yawNow, 0.3); }
+    else { SLIP.position.set(1.05, 0.38, -0.22); SLIP.rotation.set(0, 0.4, 0); }
+    DUCK.visible = F.set === 'bath';
+    if (F.duck === 'air') { DUCK.position.set(0.12, 0.98, -0.05); DUCK.rotation.set(0.5, 0.6, 0.8); } else { DUCK.position.set(1.05, 0.45, -0.18); DUCK.rotation.set(0, 2.4, 0); }
+    CUP.visible = !!F.cup;
+    if (F.cup) { you.hands[0].getWorldPosition(tmp); CUP.position.set(tmp.x + 0.02, tmp.y + 0.06, tmp.z); CUP.rotation.set(0, 0, -1.1); }
+    STREAM.visible = !!F.water;
+    if (F.water) { CUP.getWorldPosition(tmp); kid.head.getWorldPosition(tmp2); setRod(STREAM, [tmp.x + 0.05, tmp.y - 0.02, tmp.z], [tmp2.x, tmp2.y + 0.1, tmp2.z]); }
+
+    /* ---- the fridge magnets ---- */
+    sm.mag = settle(sm.mag, 1, 5);
+    magMesh.forEach((o, i) => {
+      const on = F.mag.includes(i), dim = F.mgrp >= 0 && MAGS[i].g !== F.mgrp && !on, stuck = F.magStuck.includes(i);
+      const want = on && F.mag.length <= 3 ? 1.45 : 1; o.scale.setScalar(settle(o.scale.x, want, 6));
+      cA.set(GROUPS[MAGS[i].g].c); if (dim) cA.lerp(cDim, 0.7); magM[i].color.copy(cA);
+      o.position.z = o.userData.home.z + (on ? 0.03 : 0) + (stuck ? 0.0 : 0);
+    });
+    const pick = F.magPick >= 0 ? magMesh[F.magPick] : null;
+    magRing.visible = !!pick; magRingM.opacity = settle(magRingM.opacity, pick ? 0.95 : 0, 5);
+    if (pick) magRing.position.set(pick.position.x, pick.position.y, 0.41);
+
+    /* ---- the X-ray house ---- */
+    sm.xr = settle(sm.xr, F.xray ? 1 : 0, 5);
+    HOUSE.visible = sm.xr > 0.02;
+    const hb = houseBase();
+    HOUSE.position.set(hb[0], hb[1], hb[2]); HOUSE.scale.setScalar(HOUSE_S * (0.55 + 0.45 * sm.xr));
+    HOUSE.rotation.y = -0.18;
+    const H = F.house;
+    sm.alarm = settle(sm.alarm, H.alarm ? 1 : 0, 4);
+    sm.gate = settle(sm.gate, H.gate === 'latched' ? 0 : 1, 4);
+    sm.up = settle(sm.up, H.up ? 1 : 0, 3);
+    const pulse = H.alarm && !RM ? 0.75 + 0.25 * Math.sin(clock * 8) : 1; if (H.alarm && !RM) busy = true;
+    alarmM.color.copy(cGreen).lerp(cClay, sm.alarm); alarmGlowM.opacity = 0.4 * sm.alarm * pulse; stormM.opacity = 0.16 * sm.alarm;
+    GATE.rotation.y = -1.45 * sm.gate; latch.visible = sm.gate < 0.5;
+    lampM.color.copy(cDim).lerp(cGold, sm.up); lampGlowM.opacity = 0.45 * sm.up; winM.color.copy(cWin).lerp(cGold, sm.up); shadeM.opacity = 0.32 * (1 - sm.up);
+    beamM.opacity = 0.75 * sm.xr;
+    if (F.xray) {
+      const who = F.xray === 'you' ? you : kid; who.head.getWorldPosition(tmp); tmp.y += who.scale * 0.2;
+      beam.forEach((b, i) => { const t = (i + 1) / 6; b.position.set(lerp(tmp.x, hb[0], t), lerp(tmp.y, hb[1], t), lerp(tmp.z, hb[2], t)); });
+    }
+    beam.forEach((b) => (b.visible = sm.xr > 0.05));
+
+    /* ---- tokens ---- */
+    stepTokens(dt); if (tokens.length) busy = true;
+
+    /* ---- camera: glide toward where it wants to be ---- */
+    const w = wantCam(); const jump = !camInit || RM || snap;
+    const k = jump ? 1 : 1 - Math.exp(-dt * 3.5);
+    camPos.lerp(tmp.set(w.pos[0], w.pos[1], w.pos[2]), k); camTgt.lerp(tmp.set(w.tgt[0], w.tgt[1], w.tgt[2]), k);
+    camNeed = [lerp(camNeed[0], w.need[0], k), lerp(camNeed[1], w.need[1], k)]; camInit = true;
+    if (camPos.distanceTo(tmp.set(...w.pos)) > 0.01) busy = true;
+    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(camTgt);
+    const vr = viewRect(), asp = vr.w / vr.h, dist = Math.max(0.3, camPos.distanceTo(camTgt)), tv = Math.max(camNeed[1], camNeed[0] / asp) / dist / ST.zoom;
+    frame(vr, W, Hh, tv);
+    main.updateMatrixWorld(); cam.updateMatrixWorld();   /* so labels use this frame's camera, also with reduced motion */
+
+    /* ---- labels ---- */
+    const pu = (key, c, h, wld, b) => put(key, c, h, wld, used, b);
+    const headAt = (f, dy) => { f.head.getWorldPosition(tmp); return [tmp.x, tmp.y + dy, tmp.z]; };
+    const hw = (p) => { tmp.set(p[0], p[1], p[2]); HOUSE.localToWorld(tmp); return [tmp.x, tmp.y, tmp.z]; };
+    if (F.who && !F.xray) {
+      pu('ly', 'who', 'You', headAt(you, 0.34));
+      if (!F.kidHide) pu('lk', 'who', F.kidName, headAt(kid, 0.3));
+    }
+    if (F.xray && sm.xr > 0.6) {
+      const now = (p) => (F.hpart === p ? ' now' : '');
+      pu('xw', 'who', F.xray === 'you' ? 'Inside you' : 'Inside her', hw([0, 1.32, 0]));
+      if (F.hlab >= 1) {
+        pu('hu', 'hs' + now('up') + (H.up ? '' : ' off'), H.up ? 'Upstairs: working' : 'Upstairs: out of reach', hw(HL.up));
+        pu('hd', 'hs' + now('down'), H.alarm ? 'Downstairs: alarm ringing' : 'Downstairs', hw(HL.down), H.alarm ? COL.clay : undefined);
+        pu('hg', 'hs' + now('gate'), H.gate === 'latched' ? 'Baby gate: latched' : 'Baby gate: open', hw(HL.gate), H.gate === 'latched' ? COL.clay : undefined);
+      }
+      if (F.hlab >= 2) {
+        pu('ha', 'hs' + now('alarm'), 'Alarm (amygdala)', hw(HL.alarm));
+        pu('hs', 'hs' + now('stairs'), 'Stairs', hw(HL.stairs));
+        pu('hb', 'hs' + now('build'), 'Under construction', hw(HL.build));
+      }
+      if (H.plan) pu('hp', 'say', 'Using a plan', hw(HL.plan), COL.head);
+    }
+    if (F.frozen && !F.xray) pu('pz', 'pause', PAUSE, F.set === 'bath' ? [0.1, 1.55, -0.3] : [0.05, 1.95, -0.2]);
+    if (F.say) pu('say', 'say' + (F.say.hot ? ' hot' : ''), F.say.t, headAt(FIG[F.say.who], F.say.who === 'kid' ? 0.42 : 0.62));
+    if (F.say2) pu('say2', 'say' + (F.say2.hot ? ' hot' : ''), F.say2.t, headAt(FIG[F.say2.who], F.say2.who === 'kid' ? 0.42 : 0.62));
+    if (F.calm && !F.xray) pu('calm', 'calm', F.calm === 2 ? 'Calm again' : 'Calming', headAt(kid, -0.62));
+    if (F.storm && !F.xray) pu('storm', 'calm', 'Still in the storm', headAt(kid, -0.62), COL.clay);
+    if (F.tag) pu('tag', 'big', F.tag, F.set === 'kitchen' && F.cam === 'fridge' ? [1.7, 2.05, -0.8] : F.set === 'bath' ? [0.1, 1.75, -0.3] : [0.05, 2.2, -0.3], COL.head);
+    if (F.tag2) pu('tag2', 'big', F.tag2, F.set === 'bath' ? [0.1, 1.45, -0.3] : [0.05, 1.85, -0.3], COL.clay);
+    if (F.set === 'kitchen' && F.cam === 'fridge' && F.mag.length <= 3) F.mag.forEach((i) => { const o = magMesh[i]; tmp.copy(o.position); FR.localToWorld(tmp); pu('mg' + i, 'mg', `${i + 1}. ${MAGS[i].n}`, [2.3, tmp.y, tmp.z + 0.05], GROUPS[MAGS[i].g].c); });
+    /* labels never pile up: a label that would cover an earlier one moves up */
+    const placed = [];
+    for (const key of Object.keys(labEls)) {
+      const e = labEls[key]; if (!used.has(key) || e.style.display === 'none') continue;
+      let r = e.getBoundingClientRect(), dy = 0; const down = key.startsWith('h') || key.startsWith('mg');
+      for (let n = 0; n < 4; n++) {
+        const hit = placed.find((q) => r.left < q.right + 3 && q.left < r.right + 3 && r.top < q.bottom + 2 && q.top < r.bottom + 2);
+        if (!hit) break;
+        const step = down ? hit.bottom - r.top + 3 : -(r.bottom - hit.top + 3);
+        dy += step; r = { left: r.left, right: r.right, top: r.top + step, bottom: r.bottom + step };
+      }
+      const vTop = sceneEl.getBoundingClientRect().top + visibleRect().y + 56; if (r.top < vTop) { dy += vTop - r.top; r = { left: r.left, right: r.right, top: vTop, bottom: r.bottom + vTop - r.top }; }
+      if (dy) e.style.transform += ` translateY(${Math.round(dy)}px)`;
+      placed.push(r);
+    }
+    X.snap = false;
+    R.setClearColor(isDark() ? 0x11201E : 0xEAEFE7, 1); R.clear(); R.render(main, cam);
+    for (const key in labEls) if (!used.has(key)) labEls[key].style.display = 'none';
+    X.busy = busy;
+  };
+  X.anim = () => X.busy || tokens.length > 0;
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+
+/* ================= the flat picture, when 3D isn't available: the same states, drawn in 2D ================= */
+const ftxt = (x, y, t, col = isDark() ? '#EEE8DC' : '#1E4D47', size = 12, w = 700, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${w}" fill="${col}">${esc(t)}</text>`;
+let FW = 9999;
+function fpill(x, y, t, col = '#1E4D47', size = 12, dash) { const w = t.length * size * 0.56 + 16; x = clamp(x, w / 2 + 4, FW - w / 2 - 4); return `<rect x="${x - w / 2}" y="${y - size - 3}" width="${w}" height="${size + 10}" rx="${(size + 10) / 2}" fill="${isDark() ? '#11201E' : '#F6F1E7'}" stroke="${col}" stroke-width="1.5"${dash ? ' stroke-dasharray="4 3"' : ''}/>${ftxt(x, y, t, col, size)}`; }
+/* one figure, front view, from the same pose table the 3D uses */
+function ffig(cx, base, u, pose, col, face) {
+  const p = P[pose] || P.stand, ry = p.rootY || 0, X = (x) => cx + x * u, Y = (y) => base - (y + ry) * u;
+  const lean = (p.lean || 0) * 0.5 * u;
+  const sh = [[0.21, 1.38], [-0.21, 1.38]], hp = [[0.1, 0.9], [-0.1, 0.9]];
+  let s = `<g stroke="${col}" stroke-linecap="round" fill="none">`;
+  s += `<line x1="${X(0) + lean}" y1="${Y(1.42)}" x2="${X(0)}" y2="${Y(0.9)}" stroke-width="${0.3 * u}"/>`;
+  for (let i = 0; i < 2; i++) {
+    const f = p.feet[i], h = p.hands[i];
+    const kneeX = (hp[i][0] + f[0]) / 2, kneeY = f[1] > 0.3 ? hp[i][1] - 0.02 : (hp[i][1] + f[1]) / 2;
+    s += `<polyline points="${X(hp[i][0])},${Y(hp[i][1])} ${X(kneeX)},${Y(kneeY)} ${X(f[0])},${Y(f[1])}" stroke-width="${0.12 * u}"/>`;
+    s += `<line x1="${X(sh[i][0]) + lean}" y1="${Y(sh[i][1])}" x2="${X(h[0]) + lean}" y2="${Y(h[1])}" stroke-width="${0.09 * u}"/>`;
+  }
+  const hx = X(0) + lean * 1.3, hy = Y(1.62 - (p.headX || 0) * 0.15), hr = 0.16 * u;
+  s += `</g><circle cx="${hx}" cy="${hy}" r="${hr}" fill="${col}"/>`;
+  if (face === 'scream') s += `<ellipse cx="${hx}" cy="${hy + hr * 0.35}" rx="${hr * 0.25}" ry="${hr * 0.32}" fill="#24302D"/>`;
+  else if (face === 'smile' || face === 'soft' || face === 'tongue') s += `<path d="M${hx - hr * 0.3} ${hy + hr * 0.25} q${hr * 0.3} ${hr * 0.3} ${hr * 0.6} 0" stroke="#24302D" stroke-width="1.5" fill="none"/>`;
+  else if (face === 'sad' || face === 'frown') s += `<path d="M${hx - hr * 0.3} ${hy + hr * 0.45} q${hr * 0.3} ${-hr * 0.3} ${hr * 0.6} 0" stroke="#24302D" stroke-width="1.5" fill="none"/>`;
+  return { s, hx, hy, hr };
+}
+/* the books' house, drawn flat: bottom-left corner at (x, y), s pixels per house unit */
+function fhouse(x, y, s, H, ink) {
+  const g0 = y - 0.44 * s, g1 = y - 0.88 * s;
+  let o = '';
+  o += `<rect x="${x}" y="${g0}" width="${s}" height="${0.44 * s}" fill="${H.alarm ? '#F0C9B6' : '#E6D3B0'}" stroke="${ink}" stroke-width="1.5"/>`;
+  o += `<rect x="${x}" y="${g1}" width="${0.78 * s}" height="${0.44 * s}" fill="${H.up ? '#F1EADB' : '#8C938F'}" stroke="${ink}" stroke-width="1.5"/>`;
+  o += `<path d="M${x - 0.04 * s} ${g1} L${x + 0.35 * s} ${g1 - 0.18 * s} L${x + 0.6 * s} ${g1 - 0.06 * s}" stroke="${ink}" stroke-width="2" fill="none"/>`;
+  [0.86, 0.98].forEach((k) => (o += `<line x1="${x + k * s}" y1="${y}" x2="${x + k * s}" y2="${g1 - 0.15 * s}" stroke="#7D8A86" stroke-width="2"/>`));
+  o += `<line x1="${x + 0.8 * s}" y1="${g1}" x2="${x + 1.02 * s}" y2="${g1}" stroke="#7D8A86" stroke-width="2"/>`;
+  let st = `M${x + 0.5 * s} ${y}`; for (let i = 0; i < 6; i++) st += ` v${-0.073 * s} h${0.05 * s}`;
+  o += `<path d="${st}" stroke="${ink}" stroke-width="2" fill="none"/>`;
+  const gx = x + 0.44 * s;
+  if (H.gate === 'latched') { o += `<rect x="${gx}" y="${y - 0.22 * s}" width="${0.12 * s}" height="${0.2 * s}" fill="none" stroke="#C2603A" stroke-width="2"/>`; for (let k = 1; k < 4; k++) o += `<line x1="${gx + k * 0.03 * s}" y1="${y - 0.22 * s}" x2="${gx + k * 0.03 * s}" y2="${y - 0.02 * s}" stroke="#C2603A" stroke-width="1.5"/>`; }
+  else o += `<line x1="${gx}" y1="${y - 0.02 * s}" x2="${gx - 0.1 * s}" y2="${y - 0.2 * s}" stroke="${ink}" stroke-width="2" stroke-dasharray="3 2"/>`;
+  o += `<ellipse cx="${x + 0.22 * s}" cy="${y - 0.2 * s}" rx="${0.07 * s}" ry="${0.05 * s}" fill="${H.alarm ? '#C2603A' : '#3E8E74'}"/>`;
+  o += `<circle cx="${x + 0.25 * s}" cy="${g0 - 0.22 * s}" r="${0.05 * s}" fill="${H.up ? '#F2C86B' : '#5E6B68'}"/>`;
+  return { o, mid: x + 0.4 * s, top: g1 - 0.2 * s, g0, y };
+}
+const SETC = { kitchen: { cx: 0.1, w: 5.0 }, shop: { cx: 0.0, w: 4.0 }, bath: { cx: 0.1, w: 3.8 }, pool: { cx: -0.7, w: 5.4 } };
+function drawFlat() {
+  const fe = flat; if (!fe.clientWidth) return;
+  const vw = fe.clientWidth, vh = fe.clientHeight; FW = vw;
+  const F = ST.F, dark = isDark(), ink = dark ? '#EEE8DC' : '#1E4D47', line = dark ? '#55706A' : '#B9C7C0';
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg">`;
+  const top = 64, floorY = vh - 46;
+  const KC = '#C9A77E', YC = '#6E8F86';
+  let ty = top + 14;
+  const pills = [];
+  if (F.xray) {
+    /* the X-ray: the person small on the left, the house large on the right */
+    const who = F.xray, u = Math.max(16, Math.min((vh - top - 60) / 2.0, vw / 7));
+    const fx = vw * 0.22, fb = floorY;
+    const fig = who === 'you' ? ffig(fx, fb, u, F.you, YC, F.yf) : ffig(fx, fb, u * KS * 1.25, F.kid === 'tub' || F.kid === 'tubFlail' || F.kid === 'tubHug' ? 'stand' : F.kid, KC, F.kf);
+    s += `<line x1="0" y1="${floorY}" x2="${vw}" y2="${floorY}" stroke="${line}" stroke-width="2"/>` + fig.s;
+    const hs = Math.min(vw * 0.5, (vh - top - 50) / 1.15), hx = vw * 0.42, hy = floorY - 8;
+    const h = fhouse(hx, hy, hs, F.house, ink);
+    for (let i = 1; i <= 5; i++) { const t = i / 6; s += `<circle cx="${lerp(fig.hx, hx, t)}" cy="${lerp(fig.hy, h.g0, t)}" r="3" fill="#3E8E74"/>`; }
+    s += h.o;
+    s += fpill(hx + 0.4 * hs, h.top - 8, who === 'you' ? 'Inside you' : 'Inside her', ink, 13);
+    if (F.hlab >= 1) {
+      s += fpill(hx + 0.4 * hs, h.g0 - 0.22 * hs, F.house.up ? 'Upstairs: working' : 'Upstairs: out of reach', F.house.up ? ink : '#7D8A86', 11, !F.house.up);
+      s += fpill(hx + 0.25 * hs, hy - 0.08 * hs, F.house.alarm ? 'Downstairs: alarm ringing' : 'Downstairs', F.house.alarm ? '#C2603A' : ink, 11);
+      s += fpill(hx + 0.55 * hs, hy + 30, F.house.gate === 'latched' ? 'Baby gate: latched' : 'Baby gate: open', F.house.gate === 'latched' ? '#C2603A' : ink, 11);
+    }
+    if (F.hlab >= 2) { s += fpill(hx + 0.95 * hs, h.top - 10, 'Under construction', ink, 11); s += fpill(hx + 0.2 * hs, hy - 0.34 * hs, 'Alarm', ink, 11); s += fpill(hx + 0.78 * hs, hy - 0.5 * hs, 'Stairs', ink, 11); }
+    if (F.house.plan) s += fpill(hx + 0.4 * hs, h.top - 34, 'Using a plan', ink, 12);
+  } else if (F.set === 'kitchen' && F.cam === 'fridge') {
+    const fh = vh - top - 40, fw2 = Math.min(fh * 0.45, vw * 0.4), fx = vw * 0.08, fy = top + 10;
+    s += `<rect x="${fx}" y="${fy}" width="${fw2}" height="${fh}" rx="10" fill="#EDE8DC" stroke="${ink}" stroke-width="1.5"/>`;
+    const counts = [2, 3, 2, 3, 2];
+    MAGS.forEach((m, i) => {
+      const inG = MAGS.filter((q) => q.g === m.g), j = inG.indexOf(m), n = counts[m.g];
+      const cx = fx + fw2 / 2 + (j - (n - 1) / 2) * fw2 * 0.26, cy = fy + fh * (0.12 + m.g * 0.17);
+      const on = F.mag.includes(i), dim = F.mgrp >= 0 && m.g !== F.mgrp && !on, sz = fw2 * (on ? 0.22 : 0.17);
+      s += `<rect x="${cx - sz / 2}" y="${cy - sz * 0.35}" width="${sz}" height="${sz * 0.7}" rx="4" fill="${GROUPS[m.g].c}" opacity="${dim ? 0.3 : 1}"${F.magPick === i ? ' stroke="#C2603A" stroke-width="3"' : ''}/>${ftxt(cx, cy + 4, String(i + 1), '#fff', 11)}`;
+    });
+    let ly = fy + 18;
+    (F.mag.length <= 3 ? F.mag : []).forEach((i) => { s += ftxt(fx + fw2 + 16, ly, `${i + 1}. ${MAGS[i].n}`, GROUPS[MAGS[i].g].c, 13, 700, 'start'); ly += 22; });
+  } else {
+    const c = SETC[F.set], u = Math.max(16, Math.min((vh - top - 60) / 2.4, vw / c.w)), xs = (x) => vw / 2 + (x - c.cx) * u;
+    s += `<rect x="0" y="${floorY}" width="${vw}" height="${vh - floorY}" fill="${dark ? '#2A3D2F' : (F.set === 'pool' ? '#B9C9A3' : '#E3DCCF')}"/>`;
+    if (F.set === 'kitchen') {
+      s += `<rect x="${xs(1.3)}" y="${floorY - 1.9 * u}" width="${0.8 * u}" height="${1.9 * u}" rx="6" fill="#EDE8DC" stroke="${ink}" stroke-width="1.5"/>`;
+      MAGS.forEach((m, i) => { const inG = MAGS.filter((q) => q.g === m.g), j = inG.indexOf(m); s += `<rect x="${xs(1.62 + (j - 1) * 0.2)}" y="${floorY - (1.68 - m.g * 0.26) * u}" width="${0.14 * u}" height="${0.1 * u}" fill="${GROUPS[m.g].c}"/>`; });
+      s += `<rect x="${xs(-0.95)}" y="${floorY - 0.75 * u}" width="${1.2 * u}" height="${0.06 * u}" fill="#B08A62"/>`;
+      if (F.pillar) s += `<rect x="${xs(0.78)}" y="${top}" width="${0.36 * u}" height="${floorY - top}" fill="#CFC4B0"/>`;
+    } else if (F.set === 'shop') {
+      [0.35, 0.85, 1.35].forEach((y) => (s += `<rect x="${xs(-2.0)}" y="${floorY - y * u}" width="${1.6 * u}" height="${0.05 * u}" fill="#B08A62"/>`));
+      s += `<rect x="${xs(0.7)}" y="${floorY - 0.34 * u}" width="${0.75 * u}" height="${0.34 * u}" fill="#F1E9DA" stroke="${line}"/>`;
+      if (F.slip !== 'kid') s += `<ellipse cx="${xs(1.05)}" cy="${floorY - 0.4 * u}" rx="${0.12 * u}" ry="${0.05 * u}" fill="#E7A2AE"/>`;
+    } else if (F.set === 'bath') {
+      s += `<rect x="${xs(-0.12)}" y="${floorY - 0.52 * u}" width="${1.5 * u}" height="${0.52 * u}" rx="10" fill="#F6F3EC" stroke="${line}" stroke-width="2"/>`;
+      if (F.duck === 'air') s += `<circle cx="${xs(0.12)}" cy="${floorY - 0.98 * u}" r="${0.07 * u}" fill="#E8C14A"/>`;
+    } else {
+      s += `<ellipse cx="${xs(0)}" cy="${floorY + 4}" rx="${1.62 * u}" ry="${0.3 * u}" fill="#9CC6C3"/>`;
+    }
+    const kp = ['tub', 'tubFlail', 'tubHug'].includes(F.kid);
+    const ky = floorY - (F.kidY || 0) * u - (kp ? 0.1 * u : 0);
+    if (!F.kidHide) { const k = ffig(xs(F.kidX), ky, u * KS, kp ? ({ tub: 'stand', tubFlail: 'flail', tubHug: 'hugged' })[F.kid] : F.kid, KC, F.kf); s += k.s; if (F.who) pills.push([F.kidName, k.hx, k.hy - k.hr - 10]); if (F.calm) pills.push([F.calm === 2 ? 'Calm again' : 'Calming', k.hx, k.hy + 0.9 * u, '#3E8E74']); if (F.storm) pills.push(['Still in the storm', k.hx, k.hy + 0.9 * u, '#C2603A']); if (F.slip === 'kid') s += `<ellipse cx="${k.hx}" cy="${k.hy + 0.5 * u}" rx="${0.12 * u}" ry="${0.05 * u}" fill="#E7A2AE"/>`; }
+    const yb = floorY - (F.youY || 0) * u;
+    const y = ffig(xs(F.youX), yb, u, F.you, YC, F.yf); s += y.s; if (F.who) pills.push(['You', y.hx, y.hy - y.hr - 10]);
+    if (F.set === 'pool') s += `<ellipse cx="${xs(0)}" cy="${floorY + 0.3 * u}" rx="${1.62 * u}" ry="${0.28 * u}" fill="#9CC6C3" opacity=".75"/>`;
+  }
+  pills.forEach(([t, x, y, c]) => (s += fpill(x, y, t, c || ink, 12)));
+  if (F.frozen && !F.xray) { s += fpill(vw / 2, ty, 'Paused', '#C2603A', 13); ty += 26; }
+  if (F.tag) { s += fpill(vw / 2, ty, F.tag, ink, 14); ty += 26; }
+  if (F.tag2) { s += fpill(vw / 2, ty, F.tag2, '#C2603A', 13); ty += 26; }
+  [F.say, F.say2].forEach((q) => { if (q) { s += fpill(q.who === 'you' ? Math.max(vw * 0.3, 90) : Math.min(vw * 0.7, vw - 90), ty, q.t.replace(/<[^>]+>/g, ''), q.hot ? '#C2603A' : ink, 12); ty += 24; } });
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = s + '</svg>';
+}
+/* ================= lesson helpers (shared with Chapters 19 to 24) ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 6;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.innerHTML = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else if (o[2] === false) { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function reflect(el, q, opts, onAny) { quiz(el, q, opts.map((o) => [o[0], o[1]]), null, onAny); }
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex (or several), rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    const ok = Array.isArray(r[1]) ? r[1].includes(+b.dataset.j) : +b.dataset.j === r[1];
+    if (ok) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.innerHTML = r[2]; onEach && onEach(+row.dataset.i, +b.dataset.j); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.innerHTML = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+
+
+/* ---------------- setting the scene for a screen ---------------- */
+function stage(set, o = {}) {
+  ST.F = Object.assign(mkF(set), o);
+  ST.yaw = 0; ST.pitch = 0; ST.zoom = 1;
+  X.clearTokens(); X.snap = true; placeOverlays(); dirty();
+}
+const setF = (o) => { Object.assign(ST.F, o); placeOverlays(); dirty(); };
+const pickBind = (sel, fn) => screenEl.querySelectorAll(sel + ' button').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset.k, b); }));
+const reset = () => { clearTimers(); X.clearTokens(); hideCap(); };
+
+/* the two frozen moments of the scene (the books' own examples: WBC-0135, WBC-0138) */
+const SHOP_FROZEN = () => ({ kid: 'scream', kf: 'scream', tears: 1, frozen: 1, you: 'stand', yf: 'flat' });
+const BATH_FROZEN = () => ({ kid: 'tubFlail', kf: 'scream', tears: 1, frozen: 1, you: 'kneelCup', yf: 'flat', cup: 1, water: 1, duck: 'air' });
+const xrayUp = () => ({ xray: 'kid', house: H_UP() });
+const xrayDown = () => ({ xray: 'kid', house: H_DOWN() });
+
+/* the shop, played (WBC-0135 to WBC-0137; PSU-0505 for soothing while the no holds) */
+function playShop(k) {
+  reset(); stage('shop', { kid: 'scream', kf: 'scream', tears: 1 });
+  if (k === 'firm') {
+    setF({ you: 'crouch', youX: -0.3, youZ: 0.55, say: { who: 'you', t: '“I know you really want them. Screaming won’t get them.”' } });
+    later(() => setF({ say: { who: 'you', t: '“If it keeps up, no playdate this afternoon.”' } }), 3000);
+    later(() => setF({ kid: 'stand', kf: 'sad', tears: 0, say: null, tag: 'The plan didn’t pay off' }), 6000);
+    later(() => caption('<b>A calm, firm limit, kept.</b> If upstairs tantrums never work, children stop using them.', 6000), 6400);
+  } else if (k === 'give') {
+    setF({ you: 'open', say: { who: 'you', t: '“OK, OK. Here.”' } });
+    later(() => setF({ slip: 'kid', kid: 'hold', kf: 'smile', tears: 0, say: null, tag: 'The plan worked' }), 1600);
+    later(() => caption('<b>The screaming stops, and the plan paid off.</b> The books: don’t bargain with an upstairs tantrum.', 6000), 2000);
+  } else if (k === 'ignore') {
+    setF({ youYaw: -2.4, youX: -1.2, youZ: 0.2 });
+    later(() => setF({ tag: 'Ignored' }), 1200);
+    later(() => caption('<b>Not rewarding it is right.</b> The books ask for more: name the limit calmly, and follow through.', 6000), 1500);
+  } else if (k === 'comfort') {
+    setF({ youX: 0.0, youZ: 0.72, youYaw: 0.9, you: 'hug', say: { who: 'you', t: '“You really wanted them. It’s still no.”' } });
+    later(() => setF({ kid: 'hugged', kf: 'sad', tears: 0, calm: 1, tag: 'Soothed, and the no still holds' }), 2400);
+  }
+}
+/* the bath, played (WBC-0138 to WBC-0140; PSU-0503) */
+function playBath(k, then) {
+  reset(); stage('bath', Object.assign(BATH_FROZEN(), { frozen: 0, water: 0, cup: 0 }, xrayDown(), { hlab: 1 }));
+  if (k === 'comfort') {
+    setF({ you: 'hug', youX: -0.12, youZ: -0.15, say: { who: 'you', t: '“I’ve got you. That water was a surprise.”' } });
+    later(() => setF({ kid: 'tubHug', kf: 'sad', duck: 'water' }), 1200);
+    later(() => setF({ house: { alarm: 0, gate: 'latched', up: 0, plan: 0 } }), 2600);
+    later(() => setF({ house: { alarm: 0, gate: 'open', up: 0, plan: 0 } }), 4000);
+    later(() => setF({ house: H_CALM(), kf: 'soft', tears: 0, say: null }), 5200);
+    later(() => setF({ xray: '', you: 'kneelTalk', kid: 'tub', calm: 2, say: { who: 'you', t: '“Did you not like the water on your head? What could we try next time?”' } }), 6800);
+    later(() => { setF({ say: { who: 'you', t: '“And it’s not OK to hit. You can say, ‘Stop, I don’t like that.’”' } }); then && then(); }, 10200);
+  } else if (k === 'conseq' || k === 'explain') {
+    setF({ you: 'kneelTalk', say: { who: 'you', t: k === 'conseq' ? '“If you hit, there’s no story tonight!”' : '“Hair has to be washed so it’s clean.”' } });
+    [0, 500, 1000].forEach((ms) => later(() => X.token({ from: 'you', to: 'gate', kind: 'stop', dur: 1.2 }), 400 + ms));
+    later(() => setF({ tag2: 'The words stop at the latched gate' }), 1900);
+    later(() => caption(k === 'conseq' ? '<b>Mid-storm, she can’t take in consequences.</b> First, calm the alarm. The limit comes later, when the upstairs is back.' : '<b>Reasoning won’t land while the gate is latched.</b> Comfort first; explain after.', 6500), 2200);
+  } else if (k === 'ignore') {
+    setF({ you: 'stand', youX: -1.0, youZ: 0.2, youYaw: -2.2, xray: '' });
+    later(() => setF({ storm: 1, tag: 'Left alone in the storm' }), 1200);
+    later(() => caption('<b>She can’t stop on her own.</b> Young children’s tantrums are often true loss of control, more can’t than won’t. She may need you to get back in control.', 7000), 1500);
+  }
+}
+
+/* ================= the lesson ================= */
+const done = {};
+let shopPick = -1, bathPick = -1, weekPick = -1;   /* your choices; kept only while the page is open */
+const SHOP_PICK = [
+  { t: '“I know you want them. No screaming. If it keeps up, no playdate today.” Then you keep to it.', k: 'firm' },
+  { t: 'Buy the slippers, so the screaming stops.', k: 'give' },
+  { t: 'Ignore her and keep shopping.', k: 'ignore' },
+  { t: 'Kneel down, hold her and soothe her.', k: 'comfort' }
+];
+const BATH_PICK = [
+  { t: 'Hold her close, in a soft voice. Talk about it once she’s calm.', k: 'comfort' },
+  { t: '“If you hit, there’s no story tonight!”', k: 'conseq' },
+  { t: 'Explain calmly why hair has to be washed.', k: 'explain' },
+  { t: 'Ignore it until she stops.', k: 'ignore' }
+];
+const S = [];
+const NSTEP = 11;
+const stepTag = (n) => layer(3, `step ${n} of ${NSTEP}`);
+const magGrid = (id) => `<div class="fridge" id="${id}">${GROUPS.map((g, gi) => `<div class="fgrp" style="--gc:${g.c}"><small>${g.n}</small><div class="mrow">${MAGS.map((m, i) => (m.g === gi ? `<button type="button" class="mgb" data-i="${i}" aria-pressed="false" style="--gc:${g.c}"><span class="nm">${i + 1}</span>${m.n}</button>` : '')).join('')}</div></div>`).join('')}</div>`;
+const toolCard = (i, html, ch) => `<div class="tool" style="--gc:${GROUPS[MAGS[i].g].c}"><b>${i + 1}. ${MAGS[i].n}</b>${html}${ch ? `<p class="ch">${ch}</p>` : ''}</div>`;
+
+/* ---------------- Part 1: one Saturday, the gist and the shape ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'To Saturday', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 3, before your Saturday starts.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Four things you need</b>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws mostly on <i>The Whole-Brain Child</i>, which he wrote with Tina Payne Bryson, a psychotherapist for children and teens, and on their later books, <i>The Yes Brain</i> and <i>The Power of Showing Up</i>.</p>
+   <p><b>Chapter 3, the hand model.</b> Your brain has a downstairs (alarm, quick reactions, big feelings) and an upstairs (thinking, planning, calming). When the alarm takes over, you “flip your lid”: the upstairs goes offline for a while.</p>
+   <p><b>Chapter 5, left and right.</b> The right side of the brain reads faces, tone and touch; the left handles words and logic. When someone is upset, connect with the right first, then use words.</p>
+   <p><b>Chapter 9, memory.</b> Some memories shape how we feel now without our knowing it. Telling the story of a hard moment helps it make sense.</p></div>`,
+  enter() { stage('kitchen', { kid: 'stand', kf: 'smile', you: 'stand', yf: 'smile' }); },
+  bind() { quiz($('#q'), 'In Chapter 3, what does “flipping your lid” mean?', [
+    ['The downstairs takes over, and the upstairs goes offline for a while.', 'Yes. Hold on to that picture: today you’ll see what it means for a child, and what it means for discipline.', true],
+    ['You decide you don’t care anymore.', 'Not quite. It isn’t a decision; it’s what happens when the alarm takes over. Try again.', false],
+    ['Your memory switches off.', 'Not quite. It’s about the upstairs going offline. Try again.', false]], () => pass()); } });
+
+S.push({ id: 'scene', part: 1, name: 'The shoe shop', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Saturday, 11:00: the shoe shop</h2>
+  <p class="key">You’re out with your daughter. She’s four.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>It’s frozen. What do you do?</b>
+   <p class="small">There’s no wrong answer. Your choice comes back at the end, with what the books say. Nothing is saved.</p>
+   <div class="opts" id="pk">${SHOP_PICK.map((p, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${p.t}</button>`).join('')}</div>
+   <p class="fb" id="pfb" role="status"></p></div>`,
+  enter() { stage('shop', { kid: 'stand', kf: 'smile', kidYaw: 0.9 }); },
+  bind() {
+    paced($('#pc'), [
+      ['Saturday, 11:00. The shoe shop, with your daughter.', 3200],
+      ['She spots them: sparkly princess slippers.', 3200, () => setF({ kidYaw: 1.2, kf: 'smile' })],
+      ['You say, “Not today.”', 3000, () => setF({ say: { who: 'you', t: '“Not today.”' } })],
+      ['She screams. Loud. People turn to look.', 3600, () => setF(Object.assign(SHOP_FROZEN(), { frozen: 0, kidYaw: SETS.shop.kidYaw, say: null }))],
+      ['Freeze.', 3000, () => setF({ frozen: 1 })]
+    ], () => { setF(SHOP_FROZEN()); $('#q').hidden = false; reveal($('#q')); });
+    screenEl.querySelectorAll('#pk .opt').forEach((b) => (b.onclick = () => {
+      shopPick = +b.dataset.i; screenEl.querySelectorAll('#pk .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#pfb').innerHTML = 'Noted. Hold on to it; it comes back at the end.'; reveal($('#pfb')); pass();
+    }));
+  } });
+
+S.push({ id: 'scene2', part: 1, name: 'Bath time', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>6:30 the same day: bath time</h2>
+  <p class="key">Same girl, same day, a few hours later.</p>
+  <div class="try" id="pc">${pacedBox('One line at a time again.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>Frozen again. What do you do this time?</b>
+   <p class="small">This one comes back at the end too. Nothing is saved.</p>
+   <div class="opts" id="pk">${BATH_PICK.map((p, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${p.t}</button>`).join('')}</div>
+   <p class="fb" id="pfb" role="status"></p></div>`,
+  enter() { stage('bath', { kid: 'tub', kf: 'smile' }); },
+  bind() {
+    paced($('#pc'), [
+      ['6:30. Bath time.', 2800],
+      ['You pour a cup of water over her hair.', 3200, () => setF({ you: 'kneelCup', cup: 1, water: 1 })],
+      ['She screams, throws the duck and swings at you.', 3800, () => setF(Object.assign(BATH_FROZEN(), { frozen: 0 }))],
+      ['Just as loud as the shop. Freeze.', 3200, () => setF({ frozen: 1 })]
+    ], () => { setF(BATH_FROZEN()); $('#q').hidden = false; reveal($('#q')); });
+    screenEl.querySelectorAll('#pk .opt').forEach((b) => (b.onclick = () => {
+      bathPick = +b.dataset.i; screenEl.querySelectorAll('#pk .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#pfb').innerHTML = 'Noted. Two screams, one day. By the end you’ll see why they’re not the same.'; reveal($('#pfb')); pass();
+    }));
+  } });
+
+S.push({ id: 'known', part: 1, name: 'A word you know', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Something everyone knows: a disciple</h2>
+  <p class="key">You know the word <i>disciple</i>: a student who learns from a teacher.</p>
+  <div class="try" id="q"></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Discipline means to teach, not to punish. A disciple is a student, not someone on the receiving end of consequences. Siegel and Bryson build everything in this chapter on that one idea.</p></div>`,
+  enter() { stage('kitchen', { kid: 'stand', kf: 'flat', you: 'stand' }); },
+  bind() { quiz($('#q'), '“Discipline” comes from the same root. What do you think it means?', [
+    ['To punish.', 'That’s how most people use it today. Look at its cousin, disciple, and try again.', false],
+    ['To teach.', 'Yes. Discipline means teaching.', true],
+    ['To control.', 'Not quite. Think of a disciple. Try again.', false]], () => { got(); pass(); }); } });
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The gist</h2>
+  <p class="gist">Discipline means teaching. It has two goals: help your child cooperate now, and build the skills to do better on her own later. To teach well, first read which part of her brain is running the show.</p>
+  <p>The two goals come from Siegel and Bryson’s book <i>No-Drama Discipline</i>, as they sum it up in <i>The Yes Brain</i>.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage('kitchen', { kid: 'stand', kf: 'soft', you: 'crouch', youX: -0.2, yf: 'soft' }); },
+  bind() { quiz($('#q'), 'Checkpoint. Which pair are the two goals of discipline?', [
+    ['Obedience now, and fear of getting caught later.', 'Not in these books. Fear isn’t one of the goals. Try again.', false],
+    ['Cooperation now, and skills and brain connections for later.', 'Yes. Now, and later.', true],
+    ['Never upset her, and never say no.', 'No. Limits stay; you’ll see that soon. Try again.', false]], () => pass()); } });
+
+const SHAPE_TXT = {
+  shop: '<b>The shop:</b> the gate is open and the upstairs lights are on. She’s using a plan.',
+  bath: '<b>The bath:</b> the alarm is ringing, the gate is latched, the upstairs is out of reach.',
+  parts: 'All the parts, with their names.'
+};
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape: same scream, two brains</h2>
+  <div class="shape"><p><b>A house with two floors.</b> Downstairs runs the alarm, instincts and big feelings; it’s well built at birth. Upstairs does the thinking, planning and calming; it’s still being built until the mid-twenties.</p>
+  <p><b>Stairs link the floors,</b> with a baby gate at the bottom. When the alarm rings, the gate latches and the upstairs can’t be reached.</p>
+  <p><b>So the same scream can come from two places,</b> and each needs a different answer.</p></div>
+  <div class="pick" id="pk"><button type="button" data-k="shop" aria-pressed="false">X-ray the shop</button><button type="button" data-k="bath" aria-pressed="false">X-ray the bath</button><button type="button" data-k="parts" aria-pressed="false">Name the parts</button></div>
+  <p class="what" id="wt">From the outside, the two screams look alike. Tap to look inside.</p>
+  <p class="small">The house is the books’ own picture. Siegel and Bryson keep it as a teaching model, not a map of real brain anatomy.</p>
+  <div class="try"><b>Checkpoint: match each part to its job</b><div id="srt"></div></div>
+  <p class="small">Only need the gist today? <button type="button" class="link" id="jump">Jump to the wrap-up</button></p>`,
+  enter() { stage('shop', Object.assign(SHOP_FROZEN(), xrayUp())); },
+  bind() {
+    pickBind('#pk', (k) => {
+      reset();
+      if (k === 'shop') stage('shop', Object.assign(SHOP_FROZEN(), xrayUp()));
+      else if (k === 'bath') stage('bath', Object.assign(BATH_FROZEN(), xrayDown()));
+      else stage('bath', Object.assign(BATH_FROZEN(), xrayDown(), { hlab: 2 }));
+      $('#wt').innerHTML = SHAPE_TXT[k];
+    });
+    sortRows($('#srt'), [
+      ['Thinking, planning, calming', 0, 'Upstairs.', 'Not quite. Which floor does the thinking?'],
+      ['The alarm, instincts, big feelings', 1, 'Downstairs.', 'Not quite. Which floor is built first?'],
+      ['Links the two floors', 2, 'The stairs.', 'Not quite. What connects one floor to the other?'],
+      ['Latches when the alarm rings', 3, 'The baby gate.', 'Not quite. What blocks the way up?']
+    ], ['Upstairs', 'Downstairs', 'Stairs', 'Baby gate'], () => pass());
+    $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'wrap'));
+  } });
+
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'Discipline means teaching, with two goals: cooperation now and skills for later. The same scream can come from upstairs or downstairs.'),
+  enter() { stage('kitchen', { kid: 'stand', kf: 'smile', you: 'crouch', youX: -0.2, yf: 'smile', calm: 2 }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2: the two tantrums ---------------- */
+S.push({ id: 'teach', part: 2, name: 'Teaching', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(1)}<h2>Teaching, not punishing</h2>
+  <p class="key">Discipline teaches and builds skills, so that over time a child becomes self-disciplined and needs less discipline.</p>
+  <div class="two"><div><b>Goal 1: now</b><p>Cooperation: stop a behavior, or start a good one.</p></div><div><b>Goal 2: later</b><p>Skills and brain connections, for better choices next time.</p></div></div>
+  <p>Learning needs a calm, open child. Very little learning happens until she’s calm again.</p>
+  <p>Teaching isn’t giving in. Clear, firm limits stay, especially about respect. You say no to the behavior and yes to the child and what she feels.</p>
+  <div class="try"><b>Which goal does each one serve?</b><div id="srt"></div></div>
+  ${deeper(`<p>A time-out might stop a behavior. On its own, it doesn’t build a skill the child can use again.</p>
+   <p><b>Authority without harshness.</b> You stay in charge, and respect comes most from staying in charge of your own feelings: calm, thoughtful, fair. Screaming may win quick obedience, but it can change whether a child comes to you later.</p>
+   <p><b>Survive and thrive.</b> <i>The Whole-Brain Child</i> looks at every hard moment two ways: get through it now, and use it to help the child grow.</p>
+   <p><b>With a teenager,</b> Siegel names two basic goals: at the very least, do no harm, so everyone gets through without serious harm; and keep the lines of communication open.</p>`)}`,
+  enter() { stage('kitchen', { kid: 'stand', kf: 'flat', you: 'crouch', youX: -0.2 }); },
+  bind() { sortRows($('#srt'), [
+    ['She stops throwing sand.', 0, 'Goal 1: a behavior stops, now.', 'Not quite. Is this about right now, or about next time?'],
+    ['Next time she’s mad, she uses words instead of fists.', 1, 'Goal 2: a skill for later.', 'Not quite. Is this about right now, or about next time?'],
+    ['She puts her shoes on so you can leave.', 0, 'Goal 1: a good behavior, now.', 'Not quite. Is this about right now, or about next time?'],
+    ['She starts to notice her feelings before she reacts.', 1, 'Goal 2: awareness that grows into better choices.', 'Not quite. Is this about right now, or about next time?']
+  ], ['Goal 1: now', 'Goal 2: later'], () => pass()); } });
+
+const SHOP_FB = {
+  firm: ['A calm, firm limit, and you follow through. That’s the books’ answer for an upstairs tantrum.', true],
+  give: ['It stops the screaming, and it rewards the plan. The books: don’t bargain. Try another.', false],
+  ignore: ['Not rewarding it is right, but the books ask for more than ignoring: name the limit and follow through. Try another.', false],
+  comfort: ['Kind. A later book, <i>The Power of Showing Up</i>, says you can soothe either kind of tantrum, as long as the no still holds. For this kind, the key is the limit. Try the books’ first answer too.']
+};
+S.push({ id: 'up', part: 2, name: 'Upstairs tantrum', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(2)}<h2>The upstairs tantrum</h2>
+  <p class="key">An upstairs tantrum is chosen. Her upstairs is working: she’s pushing buttons to get what she wants.</p>
+  <p>The tell: she could stop at once if you gave in, or if you warned her she’d lose a privilege.</p>
+  <p>The books’ answer: don’t bargain. Hold a calm, firm limit.</p>
+  <ul class="moves"><li><b>Name what she wants.</b>“I know you really want them.”</li><li><b>Say the behavior isn’t OK.</b>“Screaming won’t get them.”</li><li><b>Name the consequence.</b>“If it keeps up, no playdate this afternoon.”</li><li><b>Follow through.</b>If it keeps up, the playdate is off.</li></ul>
+  <p>If an upstairs tantrum never works, children stop using it.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage('shop', Object.assign(SHOP_FROZEN(), xrayUp())); },
+  bind() {
+    const opts = SHOP_PICK.map((p) => [p.t, SHOP_FB[p.k][0], SHOP_FB[p.k][1]]);
+    quiz($('#q'), 'Press play: what do you do?', opts, () => pass(), (i) => playShop(SHOP_PICK[i].k));
+  } });
+
+const BATH_FB = {
+  comfort: ['Yes. Comfort first; watch the alarm quiet down and the gate open. Then you talk, and the limit is still there.', true],
+  conseq: ['The limit matters, and it comes later. Mid-storm she can’t take it in: watch the words stop at the gate. Try another.', false],
+  explain: ['Reasoning won’t land while the gate is latched. Try another.', false],
+  ignore: ['She can’t stop on her own; she may need you. Try another.', false]
+};
+S.push({ id: 'down', part: 2, name: 'Downstairs tantrum', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(3)}<h2>The downstairs tantrum</h2>
+  <p class="key">A downstairs tantrum isn’t chosen. The alarm has taken over, and the upstairs can’t be reached.</p>
+  <p>The alarm is the <b>amygdala</b>, the brain’s watchdog. When it senses danger, it can make us act before we think, and it latches the gate. Stress hormones flood her body. She can’t control her body or her feelings, think about consequences, solve problems or consider anyone else.</p>
+  <p><b>The books’ answer: comfort first.</b> A loving touch, a soothing voice. If she might hurt herself or someone, hold her close and calmly move her away. Don’t talk about consequences yet. First, calm the alarm.</p>
+  <p>Then, once her upstairs is back: what happened, ideas for next time, and the limit: it’s not OK to hit.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>When acting first is right.</b> Hiking with his young son, Siegel shouted “Stop!” before he knew there was a rattlesnake ahead. In real danger the watchdog saves us. In daily life, acting before thinking usually causes trouble.</p>
+   <p><b>No orange Popsicles.</b> A three-year-old erupts because the orange ones are gone. Reasoning (“you liked purple better”) won’t land. Soothe him and shift his attention: pick him up, show him something interesting, do something silly. The gate opens again.</p>
+   <p><b>Two reasons children get stuck downstairs:</b> the upstairs is still under construction, and the alarm can take it over. They’re often doing the best they can with the brain they have.</p>`)}`,
+  enter() { stage('bath', Object.assign(BATH_FROZEN(), xrayDown(), { hlab: 2 })); },
+  bind() {
+    const opts = BATH_PICK.map((p) => [p.t, BATH_FB[p.k][0], BATH_FB[p.k][1]]);
+    quiz($('#q'), 'Press play: what do you do?', opts, () => pass(), (i) => playBath(BATH_PICK[i].k));
+  } });
+
+/* the outcome try-it: tell them apart, then choose (WBC-0135, WBC-0138, WBC-0129, WBC-0130, WBC-0139) */
+const TELL = [
+  { t: 'Screaming in the mall for princess slippers.', kind: 0, opts: [['Hold a calm, firm limit and follow through.', 'Yes: the books’ answer for an upstairs tantrum.', true], ['Hold her and soothe her until the storm passes.', 'That’s for a latched gate. Here the gate is open. Try again.', false]], set: 'shop' },
+  { t: 'A toddler at bath time, furious at water poured on his head: screaming, throwing toys, swinging at you.', kind: 1, opts: [['Name the consequence of hitting, right now.', 'He can’t take it in yet. Try again.', false], ['Comfort and calm him first; talk and limits once he’s calm.', 'Yes: the books’ answer for a downstairs tantrum.', true]], set: 'bath' },
+  { t: 'A three-year-old erupts because the orange Popsicles are gone.', kind: 1, opts: [['Explain that he liked the purple ones better anyway.', 'Reasoning won’t land with a latched gate. Try again.', false], ['Soothe him and shift his attention: pick him up, show him something interesting.', 'Yes. That’s the books’ answer: the stairway opens again.', true]], set: 'kitchen' }
+];
+let tellDone = [false, false, false];
+S.push({ id: 'tell', part: 2, name: 'Tell them apart', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'checkpoint')}<h2>Upstairs or downstairs?</h2>
+  <p class="key">First the signs, then three moments from the books.</p>
+  <div class="try"><b>Which kind of tantrum does each sign point to?</b><div id="srt"></div></div>
+  <div id="moms" hidden>${TELL.map((m, i) => `<div class="mom" id="m${i}"><p class="mn">Moment ${i + 1} of 3</p><p class="story">${m.t}</p><div class="try" id="mk${i}"></div><div class="try" id="mr${i}" hidden></div></div>`).join('')}</div>
+  ${deeper(`<p><b>At every age.</b> A ten-year-old’s lid flip, or an adult’s, looks different from a toddler’s, but anyone can be taken over by the downstairs. Knowing which kind it is tells you when to draw a line and when to bring comfort.</p>
+   <p><b>A later book adds:</b> whichever kind it is, you can hold the boundary while you soothe the feelings. Giving in and ignoring aren’t the only options.</p>`)}`,
+  enter() { tellDone = [false, false, false]; stage('shop', Object.assign(SHOP_FROZEN(), { frozen: 0 })); },
+  bind() {
+    sortRows($('#srt'), [
+      ['She could stop at once if she got what she wanted.', 0, 'Upstairs: she’s choosing it.', 'Not quite. Could she stop if she chose to?'],
+      ['She can’t think about what happens next.', 1, 'Downstairs: the upstairs is out of reach.', 'Not quite. Is her thinking part available?'],
+      ['She’s using a plan to get what she wants.', 0, 'Upstairs: plans happen upstairs.', 'Not quite. Where do plans come from?'],
+      ['Her body is out of her control: throwing, swinging.', 1, 'Downstairs: she can’t control her body.', 'Not quite. Is she in control?']
+    ], ['Upstairs', 'Downstairs'], () => { $('#moms').hidden = false; reveal($('#m0')); });
+    TELL.forEach((m, i) => {
+      quiz($('#mk' + i), 'Upstairs or downstairs?', [
+        ['Upstairs', m.kind === 0 ? 'Yes, upstairs: chosen, with a plan.' : 'Look again: could she stop if she chose?', m.kind === 0],
+        ['Downstairs', m.kind === 1 ? 'Yes, downstairs: the alarm took over.' : 'Look again: she’s working toward something.', m.kind === 1]
+      ], () => {
+        if (m.set === 'shop') stage('shop', Object.assign(SHOP_FROZEN(), xrayUp())); else if (m.set === 'bath') stage('bath', Object.assign(BATH_FROZEN(), xrayDown())); else stage('kitchen', Object.assign({ kid: 'flail', kf: 'scream', tears: 1 }, xrayDown()));
+        $('#mr' + i).hidden = false; reveal($('#mr' + i));
+      });
+      quiz($('#mr' + i), 'What helps?', m.opts, () => { tellDone[i] = true; if (tellDone.every(Boolean)) pass(); const n = $('#m' + (i + 1)); if (n) reveal(n); });
+    });
+  } });
+
+S.push({ id: 'ignore', part: 2, name: 'Extra: Ignore it?', next: 'Next', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: ignore it?</h2>
+  ${extraNote}
+  <p class="key">The usual advice: ignore every tantrum, or she’ll learn it’s a weapon. Test it on both.</p>
+  <div class="pick" id="pk"><button type="button" data-k="shop" aria-pressed="false">Ignore the shop tantrum</button><button type="button" data-k="bath" aria-pressed="false">Ignore the bath tantrum</button></div>
+  <p class="what" id="wt">Tap one to play it.</p>
+  <div class="aha"><b>What the books want her to hear</b><p>“If you get overwhelmed, I’ll help you, and we’ll get back to calm together. You may not get what you want, but it’s going to be okay, and I’m here.”</p></div>`,
+  enter() { stage('shop', SHOP_FROZEN()); },
+  bind() { pickBind('#pk', (k) => {
+    if (k === 'shop') { playShop('ignore'); $('#wt').innerHTML = '<b>Upstairs:</b> not rewarding it is right. The books ask for more than ignoring: name the limit calmly and follow through. That’s the teaching.'; }
+    else { playBath('ignore'); $('#wt').innerHTML = '<b>Downstairs:</b> ignoring leaves her alone in a storm she can’t stop. Young children’s tantrums are often true loss of control, more can’t than won’t. Don’t give in or let her do something dangerous; do stay with her.'; }
+  }); } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, 'Upstairs tantrum: chosen, so a calm, firm limit and follow-through. Downstairs tantrum: a latched gate, so comfort first, then talk and limits.'),
+  enter() { stage('bath', { kid: 'tub', kf: 'soft', you: 'kneelTalk', calm: 2 }); BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 3: beneath the behavior, the fridge, the first two groups ---------------- */
+S.push({ id: 'why', part: 3, name: 'Chase the why', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(4)}<h2>Chase the why</h2>
+  <p class="key">Behavior is the surface. The mind is underneath. Before you teach, look beneath.</p>
+  <p>Ask why she’s doing it, instead of only calling it bad. Behavior is a message: listen to it, then build skills. Much of what children get punished for happens when they’ve lost control and aren’t fully choosing.</p>
+  <p>So ask: <b>won’t, or can’t?</b> The right response is very different.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>Check the basics first: HALT.</b> Before you dig into a meltdown over a missing Lego piece, ask: is she hungry, angry, lonely or tired? A snack, a listening ear, a few minutes together or an earlier bedtime may be all it takes.</p>`)}`,
+  enter() { stage('kitchen', { kidName: 'Your son', kid: 'down', kf: 'sad', you: 'crouch', youX: -0.2 }); },
+  bind() { quiz($('#q'), 'Your son squirts the puppy with window cleaner. His upstairs is still under construction. So do you let it go?', [
+    ['Yes. His brain isn’t finished, so it isn’t his fault.', 'Not in these books. Try again.', false],
+    ['No. An unfinished brain isn’t a free pass. It’s a reason to build the skills, and to have a plan for heated moments.', 'Yes. That’s the books’ own example and answer.', true]], () => pass()); } });
+
+S.push({ id: 'cant', part: 3, name: 'Extra: Can’t or won’t?', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: can’t or won’t?</h2>
+  ${extraNote}
+  <p class="key">A teacher, Debra, keeps a clothespin chart. Misbehave, and your pin moves from green to yellow (a warning) to red (parents told, no recess).</p>
+  <div class="chart" aria-label="A green, yellow and red chart with clothespins"><div class="g"><small>Green</small><span>Ana</span><span>Ben</span><span>Mia</span></div><div class="y"><small>Yellow</small><span>Leo</span></div><div class="r"><small>Red</small><span class="rub">his name rubbed off</span></div></div>
+  <p>It works for most children. One boy’s pin moves so often, for the same things, that his name rubs off. His classmates are annoyed, and there are consequences at home too. Nothing changes.</p>
+  <div class="try" id="q"></div>
+  <div class="aha" id="got" hidden><b>Same lens as learning</b><p>When a child keeps doing what gets him in trouble with nearly everyone, it’s likely not a choice: he may not have the skills yet. The behavior still gets addressed, with curiosity, empathy, trial and error, and by working with him on what would help him succeed.</p></div>
+  ${deeper('<p>A can’t can come from a learning challenge, trouble processing the senses, a developmental difference, too little sleep night after night, or adjusting to a divorce or a move. It doesn’t mean the child can’t grow. Right now, what’s asked of him is more than he can do.</p>')}
+  <p class="small">The names on the chart are made up for this page.</p>`,
+  enter() { stage('kitchen', { who: 0, kid: 'down', kf: 'sad', you: 'stand' }); },
+  bind() { quiz($('#q'), 'Tina Payne Bryson asked Debra: would you punish a child with dyslexia for reading slowly? Of course not. So what might this boy’s behavior be?', [
+    ['A can’t, treated as a won’t.', 'Yes. That was Bryson’s point.', true],
+    ['Proof he needs a stricter chart.', 'The chart already isn’t working for him. Try again.', false],
+    ['Proof he doesn’t care.', 'Look again: he keeps getting in trouble with everyone, at an age when that matters a lot. Try again.', false]], () => got()); } });
+
+S.push({ id: 'guard', part: 3, name: 'Extra: The lifeguard', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: the lifeguard</h2>
+  ${extraNote}
+  <p class="key">Your daughter has swum out too far and is panicking.</p>
+  <div class="pick" id="pk"><button type="button" data-k="shout" aria-pressed="false">Teach from the edge</button><button type="button" data-k="swim" aria-pressed="false">Swim out first</button></div>
+  <p class="what" id="wt">Try both.</p>
+  <div class="aha"><b>The books’ picture</b><p>A lifeguard swims out, holds the child and brings him to shore. Only then: “Don’t swim out so far next time.” Connection first, the lesson after. And connecting keeps you from being pulled under too.</p></div>`,
+  enter() { stage('pool', { kid: 'armsUp', kf: 'scream', you: 'stand', yf: 'flat' }); },
+  bind() { pickBind('#pk', (k) => {
+    reset(); stage('pool', { kid: 'armsUp', kf: 'scream', you: 'stand', yf: 'flat' });
+    if (k === 'shout') {
+      setF({ you: 'call', say: { who: 'you', t: '“Kick your legs! And next time, stay near the edge!”' } });
+      [0, 500].forEach((ms) => later(() => X.token({ from: 'you', to: 'kid', kind: 'stop', dur: 1.3 }), 300 + ms));
+      later(() => setF({ tag2: 'The lesson can’t land mid-panic' }), 1800);
+      $('#wt').innerHTML = 'Logic thrown at a flooded child doesn’t land. It can leave her feeling misunderstood, and the gap gets wider.';
+    } else {
+      setF({ you: 'swim', youX: -0.1, youY: -0.55, youZ: 0.1 });
+      later(() => setF({ kid: 'hugged', kf: 'sad', you: 'carry', kidX: -1.85, kidY: 0, kidZ: 0.55, youX: -2.15, youY: 0, youZ: 0.2, youYaw: 0.9, kidYaw: -0.6 }), 2800);
+      later(() => setF({ kid: 'stand', kf: 'soft', calm: 2, you: 'crouch', say: { who: 'you', t: '“You’re safe. Now, about swimming out so far…”' }, tag: 'Connection first, lesson after' }), 6000);
+      $('#wt').innerHTML = 'First the rescue, then the lesson. Now it can land.';
+    }
+  }); } });
+
+S.push({ id: 'fridge', part: 3, name: 'Twelve tools', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(5)}<h2>Twelve tools on the fridge</h2>
+  <p class="key"><i>The Whole-Brain Child</i> gathers twelve strategies on one page, meant for the fridge, so every grown-up in a child’s life can see them.</p>
+  <p>They come in five groups. Each group helps two parts of the brain work as a team. That’s integration, from Chapter 1: parts kept different and linked.</p>
+  <div class="gsw" id="gs">${GROUPS.map((g, i) => `<button type="button" data-k="${i}" aria-pressed="false" style="--gc:${g.c}"><i></i>${g.n}</button>`).join('')}</div>
+  <p class="what" id="wt">Tap a group to light its magnets.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage('kitchen', { cam: 'fridge', who: 0 }); },
+  bind() {
+    pickBind('#gs', (k) => { const g = +k, ids = MAGS.map((m, i) => (m.g === g ? i : -1)).filter((i) => i >= 0); setF({ mgrp: g, mag: ids }); $('#wt').innerHTML = `<b>${GROUPS[g].n}:</b> linking ${GROUPS[g].l}. ${ids.map((i) => `${i + 1}. ${MAGS[i].n}`).join('; ')}.`; });
+    quiz($('#q'), 'Checkpoint. Why are the twelve grouped this way?', [
+      ['From easiest to hardest.', 'Not quite. Look at the group names. Try again.', false],
+      ['Each group helps two parts work better together.', 'Yes. Left and right, upstairs and downstairs, past and present, the parts of you, you and others.', true],
+      ['By the child’s age.', 'The books do have a chart by age, but the groups aren’t ages. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'g1', part: 3, name: 'Left + right', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(6)}<h2>Group 1: left + right</h2>
+  ${toolCard(0, '<p>When a child is flooded with feeling, connect first, right brain to right brain: touch, a kind face, a warm voice, listening. Once she feels felt, redirect with the left: explain, plan, set limits. Soothe before you solve.</p>', 'More in Chapter 5.')}
+  ${toolCard(1, '<p>When something painful or scary floods her, help her tell the story. Words put it in order, and the feelings join in. Naming a feeling helps calm it.</p><p>Jack, ten, got nervous about biking after his wheel caught in a grate. His mom asked, “What happened? Then what?” and let him tell it, scary part and all.</p>', 'More in Chapters 8 and 9.')}
+  <div class="try" id="q"></div>
+  ${deeper('<p><b>Making a book together.</b> In their newer course, Siegel and Bryson say a homemade story book about a hard moment needs three things: the facts of what happened, the child’s real feelings, and something empowering: what she did, or can do next time.</p>')}`,
+  enter() { stage('kitchen', { cam: 'fridge', who: 0, mgrp: 0, mag: [0, 1] }); },
+  bind() { quiz($('#q'), 'Tina’s four-year-old raged that he couldn’t walk on the ceiling like Spider-Man. What comes first?', [
+    ['A short explanation of gravity.', 'Logic first lands on a brain that isn’t ready. Try again.', false],
+    ['Connect: hold him, and show you get how frustrating it is.', 'Yes. Connect first; the talking can come later.', true]], () => { setF({ magPick: 0 }); pass(); }); } });
+
+S.push({ id: 'g2', part: 3, name: 'Upstairs + downstairs', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(7)}<h2>Group 2: upstairs + downstairs</h2>
+  ${toolCard(2, '<p>In a heated moment, ask which part you’re speaking to. A command from above can trigger a fight. Instead: get to eye level, name the feeling you see, ask what’s behind it, and invite a plan, even a deal. Sometimes no still means no.</p>')}
+  ${toolCard(3, '<p>The upstairs is like a muscle: used, it grows stronger. Give it practice: choices (which shoes today?), real dilemmas, “What would you do?” games. Don’t rush to rescue her from small mistakes.</p>')}
+  ${toolCard(4, '<p>When a child loses the upstairs, get the body moving. Changing the body’s state changes the emotional state. Liam, ten, overwhelmed by homework, ran around the block and came back ready for help.</p>', 'More on upstairs and downstairs in Chapter 3.')}
+  <div class="try" id="q"></div>
+  ${deeper('<p><b>Five upstairs jobs to exercise:</b> sound decisions, control of feelings and body, understanding yourself, empathy, and morality. Morality grows out of the other four.</p>')}`,
+  enter() { stage('kitchen', { cam: 'fridge', who: 0, mgrp: 1, mag: [2, 3, 4] }); },
+  bind() { quiz($('#q'), 'Which one gives the upstairs practice?', [
+    ['Letting a little one choose which shoes to wear.', 'Yes. Even a choice between two is practice.', true],
+    ['Doing her homework for her so it’s right.', 'That’s rescuing. The goal isn’t a perfect choice today; it’s a well-built upstairs later. Try again.', false]], () => { setF({ magPick: 3 }); pass(); }); } });
+
+S.push({ id: 'bites', part: 3, name: 'Extra: Ten bites', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: ten bites</h2>
+  ${extraNote}
+  <p class="key">Out for lunch, your four-year-old stands behind a pillar, sticking his tongue out at the table. Other diners are watching. He has to eat half his quesadilla before dessert.</p>
+  <div class="try" id="q"></div>
+  <div class="try" id="q2" hidden></div>
+  <p class="small">From Tina Payne Bryson’s own family, in <i>The Whole-Brain Child</i>.</p>`,
+  enter() { stage('kitchen', { kidName: 'Your son', cam: 'pillar', pillar: 1, kidX: 1.75, kidZ: 0.35, kidYaw: -1.3, kid: 'peek', kf: 'tongue', youX: -0.5, youZ: 0.6, youYaw: 1.0, tag: 'At a restaurant' }); },
+  bind() {
+    quiz($('#q'), 'Which do you try?', [
+      ['A stern threat: “Get back here now, or no dessert!”', 'That would likely trigger his downstairs: watch it want to fight back. Tina chose the other one. Try it.', false],
+      ['Get down to his eye level, and get him thinking.', 'Watch: eye level, name the feeling, ask what’s behind it, invite a plan.', true]],
+      () => {
+        reset(); setF({ house: H_CALM(), xray: '', youX: 1.35, youZ: 0.8, youYaw: 0.9, you: 'crouch', say: { who: 'you', t: '“You look like you feel angry. Is that right?”' } });
+        later(() => setF({ kf: 'cross', kid: 'stand', say2: { who: 'kid', t: '(a nod)' } }), 2600);
+        later(() => setF({ say: { who: 'you', t: '“Mad about eating half before dessert? What seems fair? Make Dad an offer.”' }, say2: null, kid: 'think', kf: 'flat' }), 5000);
+        later(() => setF({ say: null, say2: { who: 'kid', t: '“Ten bites!”' }, kf: 'smile', xray: 'kid', house: H_CALM(), hlab: 1, tag: '', tag2: 'His upstairs is doing the work' }), 9000);
+        later(() => { $('#q2').hidden = false; reveal($('#q2')); }, 9400);
+      },
+      (i, ok) => { if (!ok) { reset(); setF(Object.assign({ you: 'firm', youX: -0.5, say: { who: 'you', t: '“Get back here now, or no dessert!”', hot: true } }, xrayDown())); } });
+    quiz($('#q2'), 'After some visible hard thinking, he offers ten bites. Dad agrees. Was ten bites more or less than half?', [
+      ['Less than half.', 'Look again: it was more. Try again.', false],
+      ['More than half.', 'Yes. His upstairs did the work, and lunch went on in peace. Later, calm, they talked about manners.', true]]);
+  } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, 'Look beneath the behavior: won’t, or can’t? Twelve tools in five groups; the first two link left and right, and upstairs and downstairs.'),
+  enter() { stage('kitchen', { cam: 'fridge', who: 0, mag: [0, 1, 2, 3, 4], mgrp: -1 }); BK && BK.finish(3, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 4: the other three groups, and you ---------------- */
+S.push({ id: 'g3', part: 4, name: 'Memory', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(8)}<h2>Group 3: memory</h2>
+  ${toolCard(5, '<p>Some memories are too painful to tell all at once. Give her a remote: play, pause, rewind, fast-forward. She can skip the scary part at first; later you rewind, until the whole story has been told.</p>')}
+  ${toolCard(6, '<p>Memory grows with use. Ask about the day, in the car, at dinner. If every answer is “School was OK,” play two truths and a fib: she tells you two things that happened and one that didn’t, and you guess. One family shares a high point, a low point and a kind act each night at dinner.</p>', 'More in Chapter 9.')}
+  <div class="try" id="q"></div>`,
+  enter() { stage('kitchen', { cam: 'fridge', who: 0, mgrp: 2, mag: [5, 6] }); },
+  bind() { quiz($('#q'), 'Why help a child tell a hard moment, instead of hoping she’ll forget it?', [
+    ['Telling the story helps the memory make sense, so it stops working on her from the shadows.', 'Yes. Telling it turns hidden pieces into a story she can understand.', true],
+    ['So she learns to be tougher.', 'Not the reason the books give. Try again.', false]], () => { setF({ magPick: 5 }); pass(); }); } });
+
+S.push({ id: 'g4', part: 4, name: 'Many parts of me', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(9)}<h2>Group 4: many parts of me</h2>
+  ${toolCard(7, '<p>Feelings are like weather: real, and passing. Teach “I feel lonely right now” instead of “I am lonely,” so a passing state doesn’t become who she thinks she is. On average, the books say, an emotion comes and goes in about ninety seconds.</p>')}
+  ${toolCard(8, '<p>Help her notice what’s going on inside: sensations, images, feelings, thoughts. Play it in the car, taking turns.</p>', 'More in Chapter 8.')}
+  ${toolCard(9, '<p>Practices that calm and focus: lie still, listen, follow the breath. For a four- or five-year-old, a toy boat on the belly that rises and falls with each breath.</p>', 'More in Chapter 6.')}
+  <div class="try" id="q"></div>
+  ${deeper('<p><b>Attention can be trained,</b> at any age: you can choose what to focus on, stay with it, and switch when you need to. That turns intention into action.</p>')}`,
+  enter() { stage('kitchen', { cam: 'fridge', who: 0, mgrp: 3, mag: [7, 8, 9] }); },
+  bind() { quiz($('#q'), 'Your nine-year-old says, “I’m stupid. I’ll never get this homework.” Which reply lets the clouds roll by?', [
+    ['“Don’t say that. Just try harder.”', 'It skips the feeling and argues with her. Try again.', false],
+    ['“You’re feeling frustrated right now. It’s hard, and you’re smart.”', 'Yes. A feeling now, not who she is.', true]], () => { setF({ magPick: 7 }); pass(); }); } });
+
+S.push({ id: 'g5', part: 4, name: 'Me + we', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(10)}<h2>Group 5: me + we</h2>
+  ${toolCard(10, '<p>Have fun together, on purpose: play, joke, be silly, take an interest in what they love. It teaches that relationships are rewarding. Research found the best predictor of close siblings later in life was how much fun they had together as kids.</p>')}
+  ${toolCard(11, '<p>Use a fight to practice three skills: see through the other person’s eyes, listen to what isn’t being said, and repair. This is where the book says it plainly: discipline means to teach.</p>', 'More in Chapters 10 and 23.')}
+  <div class="try" id="q"></div>
+  ${deeper(`${propLine('Siegel proposes that schools add three new R’s to reading, writing and arithmetic: <b>reflection</b>, <b>relationships</b> and <b>resilience</b>. He calls this teaching about the mind itself “internal education”, and says parents, as children’s first teachers, can start it at home.')}`)}`,
+  enter() { stage('kitchen', { cam: 'fridge', who: 0, mgrp: 4, mag: [10, 11] }); },
+  bind() { quiz($('#q'), 'Your seven-year-old took down his little brother’s pictures to hang his own. A time-out would stop it. What would it miss?', [
+    ['Nothing. Stopping it is the whole job.', 'Stopping it is goal 1. There’s a goal 2. Try again.', false],
+    ['A skill he can use again: seeing his brother’s side, reading his face, making it right.', 'Yes. Then a repair: maybe new pictures, made together, for the shared wall.', true]], () => { setF({ magPick: 11 }); pass(); }); } });
+
+const ME = {
+  harm: ['Do no harm', 'Close your mouth so you don’t say what you’ll regret. Put your hands behind your back.'],
+  collect: ['Collect yourself', 'Tell her you need a break to calm down, so she doesn’t feel rejected. Move, stretch, take slow breaths.'],
+  repair: ['Repair, quickly', 'As soon as you’re calm, reconnect. That may mean an apology and taking responsibility.']
+};
+let meDone = {};
+S.push({ id: 'you', part: 4, name: 'X-ray yourself', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(11)}<h2>Turn the X-ray on yourself</h2>
+  <p class="key">Grown-ups flip their lids too. In hard moments every parent does.</p>
+  <p>Your child is watching how you get back to calm. The books give three steps. Play them in order.</p>
+  <div class="pick" id="pk">${Object.entries(ME).map(([k, v], i) => `<button type="button" data-k="${k}" aria-pressed="false">${i + 1}. ${v[0]}</button>`).join('')}</div>
+  <p class="what" id="wt">Your lid has flipped: the alarm is ringing in you.</p>
+  <div class="aha" id="got" hidden><b>Not perfect. Present.</b><p>Raising your voice now and then doesn’t do lasting harm; repair as soon as you can. You don’t need to be a perfect parent. Cut yourself some slack, show up, and apologize when you miss.</p></div>
+  ${deeper(`<p><b>Five anchors for parents,</b> from <i>Parenting from the Inside Out</i>: mindfulness (present, and aware of you and your child), lifelong learning, response flexibility (a pause before you respond), mindsight, and joyful living: enjoying your child, not just managing her.</p>
+   <p><b>Wherever you are as a parent.</b> <i>The Power of Showing Up</i> was written for four kinds of parents: the worried ones who blame themselves, parents of a child who is struggling, new parents, and parents pulled away by work and screens.</p>
+   <p>If your own reactions feel much bigger than the moment, Chapter 9 and someone you trust, or a therapist, can help you make sense of where they come from.</p>`)}`,
+  enter() { meDone = {}; stage('kitchen', Object.assign({ you: 'firm', yf: 'cross', kid: 'down', kf: 'sad', xray: 'you', house: H_DOWN(), hlab: 1 })); },
+  bind() { pickBind('#pk', (k) => {
+    reset(); const order = ['harm', 'collect', 'repair'], need = order.find((x) => !meDone[x]);
+    if (k !== need) { $('#wt').innerHTML = `Start with <b>${ME[need][0]}</b>.`; wobble($('#pk')); return; }
+    meDone[k] = true; $('#wt').innerHTML = `<b>${ME[k][0]}.</b> ${ME[k][1]}`;
+    if (k === 'harm') setF({ you: 'handsBack', yf: 'flat', xray: 'you', house: H_DOWN() });
+    else if (k === 'collect') { setF({ xray: 'you', house: H_DOWN(), you: 'breathe', yf: 'flat', youX: -1.6, youZ: 0.3, say: { who: 'you', t: '“I need a minute to calm down.”' } }); later(() => setF({ house: { alarm: 0, gate: 'latched', up: 0, plan: 0 } }), 2200); later(() => setF({ house: { alarm: 0, gate: 'open', up: 0, plan: 0 } }), 3600); later(() => setF({ house: H_CALM(), say: null }), 4800); }
+    else { setF({ xray: '', house: H_CALM(), youX: 0.0, youZ: 0.75, youYaw: 1.0, you: 'crouch', yf: 'soft', say: { who: 'you', t: '“I’m sorry I yelled. Can we try again?”' } }); later(() => setF({ kid: 'stand', kf: 'soft', calm: 2 }), 2200); got(); pass(); }
+  }); } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, 'All twelve tools, in five groups. And when your own lid flips: do no harm, collect yourself, repair quickly.'),
+  enter() { stage('kitchen', { cam: 'fridge', who: 0, magStuck: MAGS.map((m, i) => i) }); BK && BK.finish(4, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 5: the challenge, stock the fridge (each moment and answer from the books) ---------------- */
+const MOMS = [
+  { t: 'After bedtime, your seven-year-old comes out upset that you never leave him notes at night. Then the complaints pile up: you never do anything nice, his birthday is ages away, he hates homework.', a: [0], b: 'Connect and redirect. Tina Payne Bryson didn’t argue. She pulled him close, rubbed his back and said in a warm voice how hard things felt. He opened up, relaxed, and was back in bed within five minutes; the rest could wait until morning.' },
+  { t: 'Your nine-year-old won’t flush the toilet since she watched it overflow.', a: [1], b: 'Name it to tame it. Her father told the story with her several times, letting her tell what she could and filling in the rest, the fear included. Her fear faded, then disappeared.' },
+  { t: 'Your toddler is hitting the mirror with a stick.', a: [2], b: 'Engage, don’t enrage. Instead of one more “no”, the books suggest going outside and asking what she could do with the stick in the yard.' },
+  { t: 'A Girl Scout campout and a soccer playoff land on the same Saturday. Your ten-year-old wants both.', a: [3], b: 'Use it or lose it. Let her make the choice herself. Having been part of the decision, she’ll be more at ease giving one up.' },
+  { t: 'You coach your child’s Little League team. After giving up early runs in a championship, the players slump in the dugout.', a: [4], b: 'Move it or lose it. A coach who knew the idea had his players jump up and down in the dugout. The team came back to win.' },
+  { t: 'Months after a friend was hurt with his pocketknife (the friend is fine), your ten-year-old suddenly won’t build his derby car and avoids tools with blades. He doesn’t want to talk about it.', a: [5], b: 'The remote of the mind. His father, David, told the story like a movie. Eli said “Pause” before the scary part and fast-forwarded to the happy ending. Then they rewound and went through it all. They built one of their best cars ever, and named it Fear Factor.' },
+  { t: 'Every day you ask how school was. Every day: “OK.”', a: [6], b: 'Remember to remember. Two truths and a fib: she tells you two things that really happened and one that didn’t, and you guess. It’s fun, and it builds the habit of looking back.' },
+  { t: 'Your son says, “I’m dumb.”', a: [7], b: 'Let the clouds of emotion roll by. One boy who had learned it corrected himself: not dumb, just feeling dumb right now.' },
+  { t: 'A long car ride. You’d like the kids to notice what’s going on inside them, without a big talk.', a: [8], b: 'SIFT. Take turns: what is your body telling you, what pictures are in your mind, what are you feeling, what are you thinking? It can get silly, and it still builds attention to the inner world.' },
+  { t: 'The morning of her violin recital, your nine-year-old is nervous about playing in front of everyone.', a: [9], b: 'Exercise mindsight. Her mother had her lie still, listen, and follow her breath, coming back to it whenever her mind wandered. She could use it again before she played. She relaxed and played beautifully.' },
+  { t: 'Your two kids hardly ever fight. They also hardly ever play together.', a: [10], b: 'Increase the family fun factor. The real danger isn’t fighting; it’s siblings ignoring each other. Help the fun along: chalk, a project, a team against Mom.' },
+  { t: 'Your seven-year-old took down his little brother’s pictures and hung up his own.', a: [11], b: 'Connection through conflict. Notice his brother’s hurt face, talk about how he saw it, then repair: an apology, and new pictures made together for the shared wall.' },
+  { t: 'Twist. Your seven-year-old is furious: her brother called her stupid “for no reason.” Two magnets both work. Find both.', a: [0, 11], b: 'Connect and redirect, then connection through conflict. Skip “What did you do to him?” First show you understand her feelings, which lowers her guard. Then ask how her brother felt, and why he said it.' }
+];
+let momDone = MOMS.map(() => false), momI = 0, momHit = [];
+S.push({ id: 'chal', part: 5, name: 'Challenge', next: 'Next', gate: true,
+  html: () => `${ptag(5)}<h2>Challenge: stock the fridge</h2>
+  <p class="key">Thirteen moments from the books. For each, tap the magnet that fits. Then see what the book’s own parent did.</p>
+  <div class="tally" id="tl">${MOMS.map((m, i) => `<span class="${momDone[i] ? 'done' : ''}">${i + 1}</span>`).join('')}</div>
+  <div class="mom" id="mom"></div>`,
+  enter() { momI = Math.max(0, momDone.indexOf(false)); stage('kitchen', { cam: 'fridge', who: 0, magStuck: MAGS.map((m, i) => i).filter((i) => momDone.some((d, k) => d && MOMS[k].a.includes(i))) }); },
+  bind() { showMom(momI); } });
+function showMom(i) {
+  momI = i; momHit = []; const m = MOMS[i];
+  $('#mom').innerHTML = `<p class="mn">Moment ${i + 1} of ${MOMS.length}</p><p class="story">${m.t}</p>${magGrid('mg')}<p class="fb" id="mfb" role="status"></p><div class="mbook" id="mbk" hidden><p>${m.b}</p></div><div class="row" id="mnx" hidden><button type="button" class="btn ghost" id="mnb">${momDone.every(Boolean) ? 'All done' : 'Next moment'}</button></div>`;
+  setF({ mag: [], mgrp: -1, magPick: -1 });
+  screenEl.querySelectorAll('#mg .mgb').forEach((b) => (b.onclick = () => {
+    const j = +b.dataset.i;
+    if (momDone[i] && !momHit.length) return;
+    if (m.a.includes(j)) {
+      if (!momHit.includes(j)) momHit.push(j);
+      b.classList.add('right'); b.disabled = true; setF({ mag: momHit.slice(), magPick: j, magStuck: [...new Set([...ST.F.magStuck, j])] });
+      if (momHit.length < m.a.length) { $('#mfb').innerHTML = 'Yes. And there’s a second one.'; reveal($('#mfb')); return; }
+      momDone[i] = true; $('#mfb').innerHTML = `Yes: ${m.a.map((x) => MAGS[x].n).join(' and ')}.`;
+      screenEl.querySelectorAll('#mg .mgb').forEach((x) => (x.disabled = true));
+      $('#mbk').hidden = false; $('#mnx').hidden = false; $('#tl').children[i].classList.add('done');
+      if (momDone.every(Boolean)) { pass(); $('#mnb').textContent = 'All done'; }
+      reveal($('#mbk'));
+      $('#mnb').onclick = () => { const n = momDone.indexOf(false); if (n < 0) { go(cur + 1); return; } showMom(n); inner.scrollTop = 0; };
+    } else {
+      b.classList.add('wrong'); wobble(b);
+      const g = MAGS[m.a[0]].g;
+      $('#mfb').innerHTML = `Not that one. Hint: look in <b>${GROUPS[g].n}</b>.`; setF({ mgrp: g }); reveal($('#mfb'));
+    }
+  }));
+}
+
+S.push({ id: 'stop5', part: 5, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(5, 'Thirteen moments, twelve magnets: each tool matched to a moment from the books.'),
+  enter() { stage('kitchen', { cam: 'fridge', who: 0, magStuck: MAGS.map((m, i) => i) }); BK && BK.finish(5, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 6: back to Saturday, say it, the week ---------------- */
+const SHOP_BACK = {
+  firm: 'That’s the books’ answer for an upstairs tantrum: name what she wants, say the behavior isn’t OK, name the consequence, and follow through.',
+  give: 'Very human when people are staring. But it rewards the plan, and if an upstairs tantrum never works, children stop using it.',
+  ignore: 'Not rewarding it is right. The books ask for a little more: a calm limit, and follow-through. That’s the teaching.',
+  comfort: 'Kind. A later book says you can soothe either kind of tantrum, as long as the no still holds.'
+};
+const BATH_BACK = {
+  comfort: 'That’s the books’ answer for a downstairs tantrum: calm the alarm first; talk and limits once she’s back.',
+  conseq: 'The limit matters, and it comes later. Mid-storm, the words stop at the latched gate.',
+  explain: 'Reasoning won’t land while the gate is latched. Comfort first, explain after.',
+  ignore: 'She can’t stop on her own. Young children’s tantrums are often more can’t than won’t; she may need you to get back to calm.'
+};
+S.push({ id: 'back', part: 6, name: 'Back to Saturday', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Back to Saturday</h2>
+  <p class="key">${shopPick >= 0 || bathPick >= 0 ? 'Here’s what you picked, and what the books say.' : 'You didn’t pick, so here are the books’ answers.'}</p>
+  <div class="mom"><p class="mn">11:00, the shoe shop: an upstairs tantrum</p>${shopPick >= 0 ? `<p class="mline">${SHOP_PICK[shopPick].t}</p><p>${SHOP_BACK[SHOP_PICK[shopPick].k]}</p>` : `<p>${SHOP_BACK.firm}</p>`}</div>
+  <div class="mom"><p class="mn">6:30, bath time: a downstairs tantrum</p>${bathPick >= 0 ? `<p class="mline">${BATH_PICK[bathPick].t}</p><p>${BATH_BACK[BATH_PICK[bathPick].k]}</p>` : `<p>${BATH_BACK.comfort}</p>`}</div>
+  <div class="row"><button type="button" class="btn ghost" id="play">Play 6:30 the books’ way</button></div>
+  <p class="fb" id="pfb" role="status"></p>`,
+  enter() { stage('bath', Object.assign(BATH_FROZEN(), xrayDown())); },
+  bind() { $('#play').onclick = () => { playBath('comfort', () => { $('#pfb').innerHTML = 'Comfort first, so the gate opened. Then the talk, and the limit, landed.'; reveal($('#pfb')); }); }; } });
+
+S.push({ id: 'say', part: 6, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Say it in your own words</h2>
+  <p class="key">What does discipline mean, and what are its two goals?</p>
+  <textarea class="say" id="sayT" aria-label="Your words" placeholder="Discipline means…"></textarea>
+  <p class="small">Nothing you type is saved or sent.</p>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <div class="fb" id="cFb" role="status"></div>
+  <div id="chk" hidden><p class="small">Did yours include these? Tap the ones you said.</p><div class="checks">${['Discipline means teaching', 'Not punishing: a disciple is a student', 'Goal 1: cooperation now', 'Goal 2: skills and brain connections for later', 'Teach when she’s calm and open', 'Limits stay: no to the behavior, yes to the child', 'First read the tantrum: upstairs or downstairs'].map((t) => `<button type="button" aria-pressed="false"><i></i>${t}</button>`).join('')}</div></div>`,
+  enter() { stage('kitchen', { kid: 'stand', kf: 'smile', you: 'crouch', youX: -0.2, yf: 'smile', calm: 2 }); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').innerHTML = '<b>The book:</b> discipline means to teach, not to punish; a disciple is a student. It has two goals: get cooperation now, by stopping a behavior or starting a good one, and build skills and brain connections so the child makes better choices later and, over time, needs less discipline. Learning needs a calm, open child, so connect first. Limits stay. And read the tantrum: a chosen, upstairs one gets a calm, firm limit; a downstairs one gets comfort first. How close were you?'; $('#chk').hidden = false; reveal($('#cFb')); };
+    screenEl.querySelectorAll('.checks button').forEach((b) => (b.onclick = () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+  } });
+
+S.push({ id: 'wrap', part: 6, name: 'Wrap-up', next: 'Your week', gate: false,
+  html: () => `${ptag(6)}<h2>What you now know</h2>
+  ${layer(1)}<p>Discipline means teaching. Two goals: cooperation now, and skills for later. Read which part of the brain is running the show before you teach.</p>
+  ${layer(2)}<p>A house with two floors: a downstairs with the alarm, built at birth; an upstairs for thinking and calming, built into the mid-twenties; stairs between, and a baby gate the alarm can latch. The same scream can come from either floor.</p>
+  ${layer(3)}<ul class="take"><li><b>Teaching, not punishing.</b> Limits stay: no to the behavior, yes to the child. A calm, open child can learn.</li><li><b>Upstairs tantrum:</b> chosen. Name the want, say it isn’t OK, name the consequence, follow through.</li><li><b>Downstairs tantrum:</b> a latched gate. Comfort first; talk and limits once she’s calm.</li><li><b>Chase the why:</b> won’t, or can’t?</li><li><b>Twelve tools in five groups:</b> left + right, upstairs + downstairs, memory, many parts of me, me + we.</li><li><b>When your own lid flips:</b> do no harm, collect yourself, repair quickly.</li></ul>`,
+  enter() { stage('kitchen', { cam: 'fridge', who: 0, magStuck: MAGS.map((m, i) => i) }); } });
+
+S.push({ id: 'end', part: 6, name: 'Your week', next: null, gate: false,
+  html: () => `${ptag(6)}<h2>Your week: one magnet</h2>
+  <p class="key">Pick one tool to use this week. Your fridge sheet holds all twelve, with yours circled.</p>
+  ${magGrid('wk')}
+  <div class="wk" id="wkc" hidden></div>
+  <div class="row"><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+  <p class="fb" id="wfb" role="status"></p>
+  <div class="picbox" id="pic" hidden><img id="picImg" alt="Your fridge sheet: the twelve whole-brain strategies in five groups, with the one you picked circled"><p class="small">Press and hold the picture to save or share it.</p></div>
+  ${deeper(`<p><i>The Whole-Brain Child</i> has six chapters, twelve strategies, a one-page Refrigerator Sheet, and a chart of the strategies by age, up to twelve.</p><p><i>Parenting from the Inside Out</i>, by Siegel and Mary Hartzell, gives each chapter stories, reflection exercises for you, and an optional science section. <i>The Power of Showing Up</i> was written for parents wherever they are.</p>`, 'The books behind this chapter')}
+  <p class="bridge">Every tool here builds something inside a child. What does a brain that stays open to the world look like, and how do you grow one?</p>
+  <div class="go2"><a class="btn" href="18-yes-brain.html" data-turn="next" data-num="18" data-title="The Yes Brain">Next: Chapter 18 ${ARR}</a><a class="link" href="sources.html#ch17" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { stage('kitchen', { cam: 'fridge', who: 0, magPick: weekPick, mag: weekPick >= 0 ? [weekPick] : [] }); BK && BK.finish(6); },
+  bind() {
+    const card = () => { if (weekPick < 0) return; const m = MAGS[weekPick]; $('#wkc').hidden = false; $('#wkc').innerHTML = `<b>This week: ${weekPick + 1}. ${m.n}</b><p>${m.s}</p><p class="small">From the ${GROUPS[m.g].n} group: linking ${GROUPS[m.g].l}.</p>`; };
+    screenEl.querySelectorAll('#wk .mgb').forEach((b) => { if (+b.dataset.i === weekPick) b.setAttribute('aria-pressed', 'true'); b.onclick = () => { weekPick = +b.dataset.i; screenEl.querySelectorAll('#wk .mgb').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); setF({ magPick: weekPick, mag: [weekPick] }); card(); reveal($('#wkc')); }; });
+    card();
+    const txt = () => 'My fridge sheet: the twelve whole-brain strategies\n' + GROUPS.map((g, gi) => `\n${g.n}\n` + MAGS.map((m, i) => (m.g === gi ? `${i === weekPick ? '>> ' : ''}${i + 1}. ${m.n}: ${m.s}\n` : '')).join('')).join('') + (weekPick >= 0 ? `\nThis week: ${MAGS[weekPick].n}\n` : '') + '\nFrom Understanding Your Mind, Chapter 17: Whole-Brain Parenting and Discipline';
+    $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt().replace(/[“”]/g, '"').replace(/’/g, "'")); $('#wfb').textContent = 'Copied. Paste it wherever you keep your plans.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { const u = await picture(); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; shopPick = -1; bathPick = -1; weekPick = -1; momDone = MOMS.map(() => false); go(0); };
+  } });
+
+/* the fridge sheet, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrap(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture() {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1500, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); if (!g) return null;
+  const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
+  g.fillStyle = '#F6F1E7'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, 230);
+  g.fillStyle = '#A9D6CB'; g.font = `400 32px ${TF}`; g.fillText('My fridge sheet', 70, 90);
+  g.fillStyle = '#F6F1E7'; g.font = `700 62px ${HF}`; g.fillText('Twelve whole-brain tools', 70, 170);
+  let y = 300;
+  GROUPS.forEach((gr, gi) => {
+    g.fillStyle = gr.c; g.fillRect(70, y - 34, 10, 40 + MAGS.filter((m) => m.g === gi).length * 74);
+    g.fillStyle = '#1E4D47'; g.font = `700 34px ${HF}`; g.fillText(gr.n, 100, y); y += 52;
+    MAGS.forEach((m, i) => {
+      if (m.g !== gi) return;
+      if (i === weekPick) { g.strokeStyle = '#C2603A'; g.lineWidth = 5; g.beginPath(); g.roundRect ? g.roundRect(92, y - 40, W - 160, 66, 14) : g.rect(92, y - 40, W - 160, 66); g.stroke(); }
+      g.fillStyle = gr.c; g.fillRect(110, y - 30, 46, 40); g.fillStyle = '#fff'; g.font = `700 26px ${TF}`; g.fillText(String(i + 1), i + 1 > 9 ? 113 : 122, y - 2);
+      g.fillStyle = '#1B2422'; g.font = `700 30px ${TF}`; g.fillText(m.n, 176, y); y += 74;
+    });
+    y += 12;
+  });
+  g.fillStyle = '#C2603A'; g.font = `700 34px ${HF}`; wrap(g, weekPick >= 0 ? `This week: ${MAGS[weekPick].n}` : 'This week: pick one', 70, H - 120, W - 140, 42);
+  g.fillStyle = '#5E6B68'; g.font = `400 24px ${TF}`; g.fillText('From Understanding Your Mind, Chapter 17: Whole-Brain Parenting and Discipline', 70, H - 50);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PARTS = [1, 2, 3, 4, 5, 6];
+const PART_START = {}; PARTS.forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap(); X.clearTokens();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  sheet.screen();
+  $('#hint').style.opacity = ['gist', 'shape'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => { placeOverlays(); dirty(); } }), setMin = sheet.setMin;
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now(), busyUntil = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  const moving = isDirty; isDirty = false;
+  if (moving) busyUntil = now + 1600;   /* poses and the camera settle for a moment after each change */
+  if (X.ready) { if (now < busyUntil || X.anim()) X.render(dt); }
+  else if (moving) drawFlat();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = PARTS.every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); placeOverlays(); dirty(); if (['gist', 'shape'].includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+<script src="review.js" defer data-ch="17" data-skip="3"></script>
 </body>
 </html>

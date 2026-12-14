@@ -2,13 +2,206 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 25: Presence: The Science of Awareness (coming soon)</title>
-<meta name="claude:search" content="Chapter 25 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Presence: The Science of Awareness. Part 2, go deeper: read these in any order. This chapter isn't written yet; the page says so and links to the chapters around it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 25: Presence: The Science of Awareness</title>
+<meta name="claude:search" content="Chapter 25 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Presence: The Science of Awareness. Part 2, go deeper. Presence is being wide awake and open to what is happening now, inside you and with others. A 3D sea, calm deep down whatever the weather on top, teaches the three pillars: focused attention, open awareness and kind intention. A short paced practice, what research links presence and kindness to, showing up, and daily time-in.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
+<style>
+/* Chapter 25 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.c{display:none;align-items:center;gap:5px}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.now{border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab i{width:8px;height:8px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(17px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 11 and 0 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.piece{border:1.5px solid var(--head);border-radius:12px;padding:10px 12px;font:700 17px/1.35 var(--hf);color:var(--head);background:var(--panel)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tally span{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.tally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.wk{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0}
+.wk b{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+
+/* the phone sheet and the sideways side panel are shared in style.css (Fix 1); on a phone turned sideways this chapter's tools sit higher */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){.tools{top:8px;right:8px}}
+
+/* buttons that set the model */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.pick button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.what{min-height:24px;font-size:16px;color:var(--ink);margin:4px 0 10px}
+.what b{color:var(--head)}
+/* read the body */
+.mom{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.mom .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 2px!important}
+.mom h3{font:700 19px/1.2 var(--hf);color:var(--head);margin:0 0 8px}
+.mom .story{font-size:16px}
+.mbook{border-left:3px solid var(--head);padding:6px 0 6px 12px;margin:10px 0 4px}
+.mbook p{font-size:16px;margin:0 0 6px!important}
+.mtally{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mtally span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.mtally span.on{border-color:var(--clay);color:var(--claytext)}
+.mtally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.signs .opt{width:auto;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.signs .opt.right{border-color:var(--head);background:var(--panel);color:var(--head)}
+.found{font-size:15px;color:var(--soft);margin:2px 0 6px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:6px 0}
+.zones .opt{justify-content:center;text-align:center;min-height:48px;font-weight:700;font-size:15px}
+.zones .opt i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* the end */
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.choice{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.checks{display:grid;gap:6px;margin:8px 0}
+.checks button{display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.checks button i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--head)}
+.checks button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.checks button[aria-pressed=true] i{background:var(--head)}
+.moves{list-style:none;padding:0;margin:8px 0 12px}
+.moves li{border-left:3px solid var(--clay);padding:2px 0 2px 12px;margin:0 0 10px}
+.moves li b{display:block;font:700 17px/1.25 var(--hf);color:var(--head)}
+.hsw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);text-align:left;cursor:pointer;margin:10px 0}
+.hsw .knob{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
+.hsw .knob::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.hsw[aria-checked=true]{border-style:solid;border-color:var(--head)}
+.hsw[aria-checked=true] .knob{background:var(--head)}
+.hsw[aria-checked=true] .knob::after{transform:translateX(18px)}
+.hsw b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.hard{border:1.5px solid var(--clay);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
+.hard p,.hard li{font-size:16px}
+.hard ul{margin:0 0 8px;padding-left:20px}
+
+
+/* Chapter 25's own pieces */
+.full .scene{background:#E9EFEA}
+:root[data-theme=dark] .full .scene{background:#11201E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#11201E}}
+.flat text{font-family:var(--tf)}
+.lab.who{font:700 14px/1.15 var(--hf);border-color:var(--head);color:var(--head)}
+.lab.say{font:700 15px/1.25 var(--hf);padding:6px 12px;border-radius:12px;white-space:normal;max-width:210px;text-align:center}
+.lab.say.hot{border:2px solid var(--clay);color:var(--claytext)}
+.lab.ttl{font:700 16px/1.1 var(--hf);padding:5px 12px;border-width:2px}
+.lab.area{font:700 13px/1.15 var(--tf);border-color:var(--head);color:var(--head)}
+.lab.area.now{border:2px solid var(--clay);color:var(--claytext)}
+.lab.boat{font:700 12px/1.15 var(--tf);border-color:var(--line);color:var(--soft)}
+.lab.lamp{font:700 13px/1.15 var(--tf);border:2px solid #D9A43A;color:var(--head)}
+@media(max-width:860px){.lab.who{font-size:12px;padding:2px 8px}.lab.say{font-size:13px;max-width:160px;padding:4px 9px}.lab.ttl{font-size:13px;padding:3px 9px}.lab.area{font-size:11px}.lab.boat{font-size:11px}.lab.lamp{font-size:11px}}
+/* the breath pad: hold while you breathe in */
+.padrow{display:flex;align-items:center;gap:14px;margin:10px 0}
+.pad{flex:none;width:88px;height:88px;border-radius:50%;border:2px solid var(--head);background:var(--panel);color:var(--head);font:700 14px/1.2 var(--tf);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;place-items:center;text-align:center;padding:8px;transition:transform .9s ease,background .3s}
+.pad.on{background:var(--band);color:#F6F1E7;transform:scale(1.08)}
+.padrow p{margin:0!important;font-size:15px;color:var(--soft)}
+/* catch your mind wandering */
+.drift{width:100%;min-height:64px;border-radius:16px;border:2px solid var(--clay);background:transparent;color:var(--claytext);font:700 19px/1.2 var(--hf);cursor:pointer}
+.drift:active{background:var(--panel)}
+.count{font:700 40px/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums;margin:6px 0 4px}
+.tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0}
+.tbar i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+/* five seconds, slowed down */
+.tl{position:relative;height:56px;margin:12px 4px 6px}
+.tl .rail{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:3px;background:var(--line)}
+.tl .fill{position:absolute;left:0;top:12px;height:6px;border-radius:3px;background:var(--clay);width:0}
+.tl .mk{position:absolute;top:4px;transform:translateX(-50%);display:grid;justify-items:center;gap:4px;font:700 14px/1.1 var(--tf);color:var(--soft);white-space:nowrap}
+.tl .mk::before{content:"";width:2px;height:22px;background:var(--head)}
+.tl .mk.on{color:var(--claytext)}
+.tl .mk:first-of-type{transform:none;justify-items:start}.tl .mk:last-of-type{transform:translateX(-100%);justify-items:end}
+.tlnow{min-height:48px;font-size:16px;margin:6px 0 10px}
+.tlnow b{color:var(--head)}
+/* the research lab */
+.finds{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}
+.finds li{border-left:3px solid var(--clay);padding:2px 0 2px 12px;font-size:16px}
+.finds li b{color:var(--head)}
+/* the practice */
+.voice{display:flex;align-items:center;gap:10px;margin:6px 0}
+.note2{font-size:15px;color:var(--soft)}
+/* the week */
+.plan{border:2px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--panel)}
+.plan p{margin:0 0 6px!important}.plan p:last-child{margin:0!important}
+.plan b{color:var(--head)}
+</style>
 </head>
-<body data-soon>
+<body class="lesson full">
 <div class="leaf">
 <nav class="bar" aria-label="Book">
   <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
@@ -16,20 +209,1519 @@
   <a class="pn" href="24-hard-things.html" data-turn="prev" data-num="24" data-title="When Hard Things Happen" aria-label="Previous: Chapter 24, When Hard Things Happen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
   <a class="pn" href="26-me-we.html" data-turn="next" data-num="26" data-title="Me, We and Belonging" aria-label="Next: Chapter 26, Me, We and Belonging"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
-<main class="soon">
-  <p class="num" aria-hidden="true">25</p>
-  <p class="part">Part 2, go deeper: read these in any order</p>
-  <h1><span class="sr">Chapter 25: </span>Presence: The Science of Awareness</h1>
-  <p class="scene"><b>What it covers</b>Focused attention, open awareness and kind intention.</p>
-  <svg class="river" viewBox="0 0 1200 300" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M-40 110C180 40 360 190 600 120S1000 40 1240 120" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 220C180 150 360 300 600 230S1000 150 1240 230" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 165C180 95 360 245 600 175S1000 95 1240 175" style="stroke:var(--line)" stroke-width="7" stroke-dasharray="70 200 30 240 100 180"/></svg>
-  <p class="note"><b>Coming soon.</b> This chapter isn’t written yet.</p>
-  <div class="lean">
-    <h2>It leans on</h2>
-    <p>This chapter stands on its own. If these ideas are new to you, these chapters give the background.</p>
-    <ul><li><b>6</b><a href="06-wheel.html" data-turn="prev" data-num="6" data-title="The Wheel of Awareness">The Wheel of Awareness</a></li><li><b>7</b><a href="07-plane.html" data-turn="prev" data-num="7" data-title="The Plane of Possibility">The Plane of Possibility</a></li></ul>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D scene. A café table with you and a friend, a phone on the table. Other views: a cut-away block of sea, with boats on a surface that can be calm, choppy or stormy, a lantern for your awareness on a line that runs down to the calm, clear water at the bottom, and other lanterns in the water; a see-through figure with what research links presence and kindness to; a seated figure breathing; and an open plane with a raised plateau, a peak and doorways around it. Drag to turn the view; the arrow keys and the buttons also turn it."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="labels"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Presence</dt><dd>Being wide awake and open to what is happening right now, inside you and between you and the world. Your body can be somewhere while your mind is elsewhere; presence is when both are here.</dd>
+      <dt>Attention</dt><dd>What steers the flow of energy and information in you, with or without your knowing. Where you point it.</dd>
+      <dt>Awareness</dt><dd>The felt sense of knowing something, right now. Not facts: the knowing itself.</dd>
+      <dt>Intention</dt><dd>The way you set yourself to do something, for example to be kind while you do it.</dd>
+      <dt>The three pillars</dt><dd>Three skills research shows build well-being: focused attention, open awareness and kind intention.</dd>
+      <dt>Focused attention</dt><dd>Aiming your attention, keeping it there, noticing when it drifts, and bringing it back.</dd>
+      <dt>Open awareness</dt><dd>Resting in the knowing itself, open to whatever comes, without getting lost in it.</dd>
+      <dt>Kind intention</dt><dd>Setting your mind toward care, compassion and love, for others and for yourself.</dd>
+      <dt>Hub, rim, spoke</dt><dd>From Chapter 6, the Wheel of Awareness: the hub is the knowing, the rim is what you know, the spoke is where you aim attention.</dd>
+      <dt>Peak, plateau, plane</dt><dd>From Chapter 7: a peak is one thought, here for certain; a plateau is a mood that makes some thoughts more likely; the plane is open possibility. Siegel’s proposal.</dd>
+      <dt>Mindfulness</dt><dd>Being aware of what is happening as it happens, without being swept up by judgments, memories or feelings. There’s no single agreed definition.</dd>
+      <dt>Meditation</dt><dd>Any practice of focusing attention to train the mind.</dd>
+      <dt>Time-in</dt><dd>Siegel’s word for time you choose to spend, a minute or longer, noticing your inner world.</dd>
+      <dt>Salience monitoring</dt><dd>The scientific name for noticing that a distraction isn’t what you meant to focus on.</dd>
+      <dt>Empathy</dt><dd>Feeling with someone and understanding what it’s like for them.</dd>
+      <dt>Compassion</dt><dd>Sensing someone’s suffering, imagining how to ease it, and trying to help.</dd>
+      <dt>Inner and inter compassion</dt><dd>Siegel’s names for compassion toward yourself (usually called self-compassion) and toward others.</dd>
+      <dt>Common humanity</dt><dd>Knowing that mistakes and pain are part of being human. You’re not the only one.</dd>
+      <dt>RAIN</dt><dd>A way to meet a hard feeling: Recognize it, Accept it, Investigate it, and don’t let it define who you are.</dd>
+      <dt>COAL</dt><dd>Curiosity, openness, acceptance and love: Siegel’s four features of presence.</dd>
+      <dt>Immune system</dt><dd>The body’s defense against infection.</dd>
+      <dt>Telomeres and telomerase</dt><dd>Telomeres are caps on the ends of your chromosomes, the packages your genes come in. Telomerase is the enzyme that repairs and keeps them.</dd>
+      <dt>Inflammation</dt><dd>The body’s swelling response. Too much of it can harm your health.</dd>
+      <dt>Epigenetic</dt><dd>About how genes get switched on or off by experience, without the genes themselves changing.</dd>
+      <dt>Cortisol</dt><dd>A stress hormone.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked. In the brain, separate areas working together.</dd>
+      <dt>Gamma waves</dt><dd>Fast brain rhythms that show far-apart brain areas working together.</dd>
+      <dt>Heart-rate variability</dt><dd>How the time between heartbeats changes. It shows the balance between the body’s accelerator and brakes.</dd>
+      <dt>Accelerator and brakes</dt><dd>The two branches of the nervous system that rev the body up and calm it down.</dd>
+      <dt>State and trait</dt><dd>A state is how you are for a while. A trait is how you tend to be. Repeated states can become traits.</dd>
+      <dt>Centering prayer, tai chi, qigong</dt><dd>A form of prayer, and two movement practices. All three are among the mindful awareness practices taught at Siegel’s UCLA center.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor for the mind. Dan Siegel is one.</dd>
+    </dl>
   </div>
-  <div class="go"><a class="btn" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a><a class="btn ghost" href="26-me-we.html" data-turn="next" data-num="26" data-title="Me, We and Belonging">Next: Chapter 26</a></div>
-</main>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the view.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
 </div>
+</div>
+<script src="sheet.js"></script>
+<script type="module">
+/* ================= Chapter 25: Presence: The Science of Awareness =================
+   One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
+   reader's place in the book (book.js, on this device). What you type, tap or pick stays only while the page is open.
+   Taught in three layers (gist, shape, real thing), in six parts.
+   The model: a café table where a phone buzzes (written for the book), then the ancient image Siegel uses in his breath
+   practice, the mind as an ocean, calm and clear deep down whatever the weather on top (BS-0540, MT-0378, MT-0379),
+   as a cut-away block of sea: boats are thoughts and feelings on the surface, a lantern is your awareness on a line
+   down to the calm. The three pillars (AW-0160) are three moves in it. Other sets: a see-through figure for what research
+   links presence and kindness to (AW-0006, AW-0013, IPCP-0098), a seated figure breathing (CC-0283, AW-0364), and the
+   plane of possibility with a plateau, a peak and doorways (MT-0055, MT-0064, AW-1090).
+   Nothing in the 3D is an amount or a timing: things are "calmer", "fuller", "warmer", never a number. The only
+   numbers on screen are the books' own (half a second, two seconds, about five seconds: CC-0106; twelve minutes and
+   three minutes: BS-0523, BS-0592). */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => Sheet.sideways();
+const phone = () => Sheet.phone();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+/* ---------------- colours (a design choice; none of them is a claim) ---------------- */
+const COL = { clay: '#C2603A', head: '#1E4D47', green: '#3E8E74', blue: '#4F6C8C', gold: '#D9A43A', sand: '#D9B98A', mist: '#DCE6E0', plum: '#8C6A8E', grey: '#7D8A86' };
+
+/* ---------------- poses: hands and feet in the figure's own space (it faces +z; its left side is +x) ---------------- */
+const SIT = { rootY: -0.42, feet: [[0.11, 0.47, 0.44], [-0.11, 0.47, 0.44]] };
+const P = {
+  stand: { hands: [[0.27, 0.86, 0.04], [-0.27, 0.86, 0.04]], feet: [[0.1, 0.05, 0.02], [-0.1, 0.05, 0.02]] },
+  sit: { hands: [[0.15, 1.05, 0.34], [-0.15, 1.05, 0.34]], ...SIT },
+  sitIn: { hands: [[0.12, 1.08, 0.4], [-0.12, 1.08, 0.4]], lean: 0.16, ...SIT },
+  sitBack: { hands: [[0.27, 0.93, 0.06], [-0.27, 0.93, 0.06]], lean: -0.16, ...SIT },
+  sitGlance: { hands: [[0.08, 1.06, 0.4], [-0.16, 1.06, 0.34]], lean: 0.08, headX: 0.55, ...SIT },
+  sitTalk: { hands: [[0.2, 1.18, 0.36], [-0.12, 1.07, 0.4]], lean: 0.1, ...SIT },
+  sitCalm: { hands: [[0.13, 0.99, 0.3], [-0.13, 0.99, 0.3]], ...SIT },
+  sitHeart: { hands: [[0.02, 1.36, 0.16], [-0.13, 0.99, 0.3]], ...SIT },
+  sitTense: { hands: [[0.24, 1.0, 0.2], [-0.24, 1.0, 0.2]], lean: 0.05, ...SIT, stiff: 1 }
+};
+
+/* ---------------- what the scene shows right now (shared by the 3D and the flat picture) ---------------- */
+const mkF = () => ({
+  you: 'sit', friend: 'sitTalk', buzz: 0, say: null, who: 1, phone: 0,          /* the café */
+  weather: 1, lamp: 'line', open: 0, kind: 0, others: 0, tags: null, under: 0, lampTag: 1,   /* the sea */
+  lit: '', practice: 1,                                                   /* the lab */
+  reason: '', steer: 0, wish: '',                                         /* the breath */
+  lampAt: 'plane', move: 0, stuck: '', doors: 0, door: ''                 /* the plane */
+});
+const ST = { mode: 'cafe', F: mkF(), yaw: 0, pitch: 0, zoom: 1, pullAt: -99, buzzAt: -99, ringAt: -99 };
+const sm = { weather: 1, lampY: -1.3, lampX: 0, open: 0, kind: 0, others: 0, practice: 1, warm: 0, steer: 0, wish: 0, doors: 0 };
+const BRE = { hold: false, v: 0, padUsed: false };      /* your own breath, if you hold the pad */
+const X = { ready: false, render() {}, anim() { return false; }, turned: false, now: 0 };
+let isDirty = true; const dirty = () => { isDirty = true; };
+
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+/* the part the camera frames: below the Words and turn buttons */
+function viewRect() { const v = visibleRect(), top = 56; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top) }; }
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- turning: drag, wheel, pinch, buttons, keys ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+function nudge(dy, dp) { ST.yaw = clamp(ST.yaw + dy, -1.3, 1.3); ST.pitch = clamp(ST.pitch + dp, -0.3, 0.5); turned(); dirty(); }
+function wireDrag(el) {
+  let drag = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { ST.zoom = clamp(pinch.z * d / pinch.d, 0.6, 1.8); turned(); dirty(); } return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    nudge(-dx * 0.006, dy * 0.004);
+  });
+  const end = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.6, 1.8); turned(); dirty(); }, { passive: false });
+}
+wireDrag($('#gl')); wireDrag(flat);
+$('#turnL').onclick = () => nudge(-0.3, 0);
+$('#turnR').onclick = () => nudge(0.3, 0);
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+});
+
+/* ---------------- where each set stands ---------------- */
+const SET = { cafe: [0, 0, 0], sea: [60, 0, 0], lab: [120, 0, 0], breath: [160, 0, 0], plane: [200, 0, 0] };
+const YOU = [0, 0, 0.78], FRIEND = [0, 0, -0.78];
+const LAMPY = { lost: -0.3, line: -1.2, deep: -2.15 };
+function camFor() {
+  const m = ST.mode, F = ST.F;
+  if (m === 'cafe') return { tgt: [0, 0.82, 0], pos: [3.4, 1.75, 0.9], need: [2.6, 1.6] };
+  if (m === 'sea' && F.under) return { tgt: [60.25, 0, -0.55], pos: [60.5, -2.8, 1.4], need: [3.6, 3.2] };
+  if (m === 'sea') return { tgt: [60, -1.05, 0], pos: [60.6, 0.85, 6.6], need: phone() ? [5.7, 3.8] : [6.4, 4.1] };
+  if (m === 'lab') return { tgt: [120, 1.0, 0], pos: [120.35, 1.55, 4.7], need: [3.3, 2.3] };
+  if (m === 'breath') return { tgt: [160, 0.95, 0], pos: [163.1, 1.45, 1.7], need: [2.5, 1.9] };
+  return { tgt: [200, 0.7, 0], pos: [201.4, 3.9, 6.9], need: [6.6, 3.6] };
+}
+
+/* two-bone reach: from shoulder (or hip) s toward t, with the joint bending toward pole p */
+function reach(V, s, t, L1, L2, p) {
+  const d = V(t[0] - s[0], t[1] - s[1], t[2] - s[2]); let D = d.length(); D = clamp(D, 0.05, L1 + L2 - 0.002); d.normalize();
+  const a = (L1 * L1 - L2 * L2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const pv = V(p[0], p[1], p[2]); pv.sub(d.clone().multiplyScalar(pv.dot(d))).normalize();
+  const e = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(a)).add(pv.multiplyScalar(h));
+  const end = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(D));
+  return { e: [e.x, e.y, e.z], h: [end.x, end.y, end.z] };
+}
+
+/* ---------------- the sea's surface: one height function, shared by the 3D and the flat picture ---------------- */
+const SW = 7, SD = 3.2, SH = 3;   /* the sea block: width, depth, height */
+const AMP = [0.015, 0.09, 0.22];   /* calm, choppy, stormy: positions, not measurements */
+function seaH(x, z, t, w) {
+  const a = w <= 1 ? lerp(AMP[0], AMP[1], w) : lerp(AMP[1], AMP[2], w - 1);
+  return a * (Math.sin(x * 1.3 + t * 1.1) + 0.6 * Math.sin(z * 2.1 + t * 1.7) + 0.4 * Math.sin((x + z) * 3.1 + t * 2.4));
+}
+const BOATS = [
+  { x: -2.4, z: 0.7, c: '#C2603A', v: 0.16 }, { x: -0.7, z: -0.8, c: '#D9A43A', v: 0.11 }, { x: 1.2, z: 0.95, c: '#8C6A8E', v: 0.14 },
+  { x: 2.7, z: -0.35, c: '#7D8A86', v: 0.09 }, { x: 0.3, z: 0.15, c: '#4F6C8C', v: 0.12 }
+];
+const BOAT_TAGS = ['The phone', 'Did she mind?', 'Tomorrow’s list', 'A worry', 'A memory'];
+const OTHERS = [[-1.7, -1.55, 0.75], [1.8, -1.45, -0.55], [-2.9, -2.15, -0.95], [3.0, -2.0, 0.95], [0.6, -2.6, -1.15]];
+
+/* ================= the 3D ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!R.getContext()) return false; } catch (e) { return false; }
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+  const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const UP = V(0, 1, 0);
+  const cylG = new THREE.CylinderGeometry(1, 1, 1, 10, 1);
+  function rod(r, m, parent) { const o = new THREE.Mesh(cylG, m); o.userData.r = r; parent.add(o); return o; }
+  const tA = V(0, 0, 0);
+  function setRod(o, a, b, rs = 1) { tA.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const L = Math.max(0.001, tA.length()); o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); o.quaternion.setFromUnitVectors(UP, tA.normalize()); o.scale.set(o.userData.r * rs, L, o.userData.r * rs); }
+  /* a soft round glow, drawn once */
+  const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,236,180,1)'); gr.addColorStop(0.35, 'rgba(242,200,110,.55)'); gr.addColorStop(1, 'rgba(242,200,110,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  function lantern(parent, r = 0.13, glow = 0.95, top = false) {
+    const g = grp(parent);
+    const core = add(new THREE.SphereGeometry(r, 20, 14), basic(0xFFD873, { depthTest: !top }), 0, 0, 0, g);
+    const ringL = add(new THREE.TorusGeometry(r * 1.25, r * 0.12, 8, 28), toon(0xB08A62, { depthTest: !top }), 0, 0, 0, g); ringL.rotation.x = Math.PI / 2;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, depthTest: !top, opacity: 0.9 }));
+    sp.scale.set(glow * r / 0.13, glow * r / 0.13, 1); g.add(sp);
+    if (top) { core.renderOrder = 12; ringL.renderOrder = 12; sp.renderOrder = 11; }
+    g.userData = { core, ringL, sp, base: glow * r / 0.13 };
+    return g;
+  }
+
+  const main = new THREE.Scene();
+  main.fog = new THREE.Fog(0x2E6B62, 400, 500);
+  const hemi = new THREE.HemisphereLight(0xfffaf0, 0x8a8f86, 1.8); main.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(3, 6, 6); main.add(sun);
+
+  /* ---------------- a figure: legs in the root's space, the upper body tilting at the hips ---------------- */
+  const HIP = [[0.1, 0.9, 0], [-0.1, 0.9, 0]], SHL = [[0.21, 0.48, 0], [-0.21, 0.48, 0]];
+  function makeFig(parent, col, x, z, yaw = 0) {
+    const root = grp(parent, x, 0, z); root.rotation.order = 'YXZ';
+    const m = toon(col, { transparent: true, opacity: 1 });
+    const upper = grp(root, 0, 0.9, 0);
+    const torso = add(new THREE.CapsuleGeometry(0.17, 0.32, 4, 12), m, 0, 0.25, 0, upper); torso.scale.set(1.12, 1, 0.72);
+    add(new THREE.SphereGeometry(0.16, 14, 10), m, 0, 0, 0, upper).scale.set(1.1, 0.62, 0.82);
+    add(new THREE.CylinderGeometry(0.05, 0.055, 0.12, 10), m, 0, 0.58, 0, upper);
+    const head = grp(upper, 0, 0.72, 0);
+    add(new THREE.SphereGeometry(0.15, 22, 16), m, 0, 0, 0, head).scale.set(1, 1.07, 0.96);
+    const inside = grp(upper);    /* lungs, heart, brain: shown on the see-through figures only */
+    inside.visible = false;
+    const legs = [[rod(0.07, m, root), rod(0.062, m, root)], [rod(0.07, m, root), rod(0.062, m, root)]];
+    const knees = [0, 1].map(() => add(new THREE.SphereGeometry(0.066, 10, 8), m, 0, 0, 0, root));
+    const feet = [0, 1].map(() => { const f = add(new THREE.SphereGeometry(0.068, 10, 8), m, 0, 0, 0, root); f.scale.set(0.9, 0.55, 1.4); return f; });
+    const arms = [[rod(0.048, m, upper), rod(0.043, m, upper)], [rod(0.048, m, upper), rod(0.043, m, upper)]];
+    const elb = [0, 1].map(() => add(new THREE.SphereGeometry(0.046, 10, 8), m, 0, 0, 0, upper));
+    const hands = [0, 1].map(() => add(new THREE.SphereGeometry(0.054, 10, 8), m, 0, 0, 0, upper));
+    const cur = { hands: P.stand.hands.map((h) => h.slice()), feet: P.stand.feet.map((f) => f.slice()), rootY: 0, lean: 0, headX: 0 };
+    const f = { root, upper, head, inside, m, col: new THREE.Color(col), feet, hands, cur, pose: 'stand', baseYaw: yaw, base: [x, 0, z] };
+    f.see = (k) => { m.opacity = 1 - 0.6 * k; m.depthWrite = k < 0.5; inside.visible = k > 0.3; };
+    f.update = (dt) => {
+      const p = P[f.pose] || P.stand, k = RM ? 1 : 1 - Math.exp(-dt * 6);
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) { cur.hands[i][j] = lerp(cur.hands[i][j], p.hands[i][j], k); cur.feet[i][j] = lerp(cur.feet[i][j], p.feet[i][j], k); }
+      ['rootY', 'lean', 'headX'].forEach((q) => (cur[q] = lerp(cur[q], p[q] || 0, k)));
+      root.position.set(f.base[0], cur.rootY, f.base[2]);
+      root.rotation.set(0, f.baseYaw, 0);
+      upper.rotation.x = cur.lean; head.rotation.x = cur.headX;
+      for (let i = 0; i < 2; i++) {
+        const hT = [cur.hands[i][0], cur.hands[i][1] - 0.9, cur.hands[i][2]];
+        const ra = reach(V, SHL[i], hT, 0.3, 0.3, [i ? -0.9 : 0.9, -0.5, -0.8]);
+        setRod(arms[i][0], SHL[i], ra.e); setRod(arms[i][1], ra.e, ra.h); elb[i].position.set(...ra.e); hands[i].position.set(...ra.h);
+        const rl = reach(V, HIP[i], cur.feet[i], 0.43, 0.43, [0, 0, 1]);
+        setRod(legs[i][0], HIP[i], rl.e); setRod(legs[i][1], rl.e, rl.h); knees[i].position.set(...rl.e); feet[i].position.set(rl.h[0], rl.h[1], rl.h[2] + 0.04);
+      }
+    };
+    return f;
+  }
+
+  /* ---------------- the café: a table for two, a phone (written for the book) ---------------- */
+  const CAFE = grp(main, ...SET.cafe);
+  add(new THREE.PlaneGeometry(14, 12).rotateX(-Math.PI / 2), toon(0xE2D3BC), 0, 0, 0, CAFE);
+  add(new THREE.CircleGeometry(1.6, 40).rotateX(-Math.PI / 2), toon(0xC9D6CE), 0, 0.004, 0, CAFE);
+  box(0.12, 2.8, 8, toon(0xEDE6D8), -2.6, 1.4, 0, CAFE);
+  box(0.02, 1.2, 1.8, basic(0xD8E6EA), -2.53, 1.55, -0.4, CAFE);
+  box(0.06, 1.3, 0.05, toon(0x8E6E4A), -2.5, 1.55, -0.4, CAFE); box(0.06, 0.05, 1.9, toon(0x8E6E4A), -2.5, 1.55, -0.4, CAFE);
+  const woodM = toon(0xB08A62), ironM = toon(0x47524F);
+  add(new THREE.CylinderGeometry(0.5, 0.5, 0.04, 36), woodM, 0, 0.6, 0, CAFE);
+  add(new THREE.CylinderGeometry(0.04, 0.05, 0.58, 10), ironM, 0, 0.3, 0, CAFE);
+  add(new THREE.CylinderGeometry(0.24, 0.26, 0.03, 20), ironM, 0, 0.015, 0, CAFE);
+  [YOU, FRIEND].forEach((p) => { const s = Math.sign(p[2]); box(0.46, 0.05, 0.42, woodM, 0, 0.465, p[2] + s * 0.02, CAFE); box(0.46, 0.5, 0.05, woodM, 0, 0.74, p[2] + s * 0.24, CAFE); [[-0.19, -0.17], [0.19, -0.17], [-0.19, 0.17], [0.19, 0.17]].forEach(([a, b]) => box(0.04, 0.44, 0.04, ironM, a, 0.22, p[2] + s * 0.02 + b, CAFE)); });
+  const cup = (x, z) => { add(new THREE.CylinderGeometry(0.06, 0.05, 0.02, 16), toon(0xF6F1E7), x, 0.63, z, CAFE); add(new THREE.CylinderGeometry(0.045, 0.038, 0.08, 16), toon(0xF6F1E7), x, 0.68, z, CAFE); };
+  cup(-0.14, 0.24); cup(0.1, -0.26);
+  const phoneB = box(0.075, 0.012, 0.15, toon(0x2B3533), 0.2, 0.628, 0.28, CAFE);
+  const screenM = basic(0x3A4744), screenP = add(new THREE.PlaneGeometry(0.064, 0.13).rotateX(-Math.PI / 2), screenM, 0.2, 0.636, 0.28, CAFE);
+  const buzzM = basic(0xC2603A, { transparent: true, opacity: 0, depthWrite: false });
+  const buzz = add(new THREE.TorusGeometry(1, 0.012, 6, 32), buzzM, 0.2, 0.64, 0.28, CAFE); buzz.rotation.x = Math.PI / 2;
+  add(new THREE.CylinderGeometry(0.006, 0.006, 1.2, 6), ironM, 0, 2.2, 0, CAFE);
+  add(new THREE.ConeGeometry(0.22, 0.18, 20, 1, true), toon(0x1E4D47, { side: THREE.DoubleSide }), 0, 1.55, 0, CAFE);
+  add(new THREE.SphereGeometry(0.06, 12, 8), basic(0xF2D58A), 0, 1.47, 0, CAFE);
+  const you = makeFig(CAFE, 0x6E8F86, YOU[0], YOU[2], Math.PI);
+  const friend = makeFig(CAFE, 0xC9A77E, FRIEND[0], FRIEND[2], 0);
+
+  /* ---------------- the sea: a cut-away block, calm and clear deep down (BS-0540, MT-0379) ---------------- */
+  const SEA = grp(main, ...SET.sea);
+  box(SW + 0.3, 0.14, SD + 0.3, toon(0x8E7A62), 0, -SH - 0.07, 0, SEA);
+  add(new THREE.PlaneGeometry(SW, SD).rotateX(-Math.PI / 2), toon(0xD9C8A8), 0, -SH + 0.01, 0, SEA);
+  [[-2.4, 0.6, 0.22], [-1.1, -0.9, 0.16], [1.6, 0.8, 0.2], [2.7, -1.0, 0.26], [0.7, -0.4, 0.12]].forEach(([x, z, r]) => add(new THREE.SphereGeometry(r, 12, 8), toon(0xA89F92), x, -SH + r * 0.4, z, SEA).scale.set(1, 0.6, 1));
+  const weedM = toon(0x5E7F5F);
+  [[-2.9, -0.4], [-1.8, 1.1], [-0.4, -1.2], [1.0, 1.2], [2.2, 0.2], [3.1, 1.0]].forEach(([x, z], i) => { for (let k = 0; k < 3; k++) { const w = add(new THREE.ConeGeometry(0.045, 0.5 + 0.15 * ((i + k) % 3), 6), weedM, x + k * 0.07, -SH + 0.25, z + (k % 2) * 0.06, SEA); w.rotation.z = (k - 1) * 0.15; } });
+  /* the water: lighter at the top, clear and calm at the bottom */
+  const waterG = new THREE.BoxGeometry(SW, SH, SD); waterG.translate(0, -SH / 2, 0);
+  { const pos = waterG.attributes.position, col = []; const cTop = new THREE.Color(0x7FB0A4), cBot = new THREE.Color(0xBFE0D6); for (let i = 0; i < pos.count; i++) { const t = (pos.getY(i) + SH) / SH; const c = cBot.clone().lerp(cTop, t); col.push(c.r, c.g, c.b); } waterG.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); }
+  const waterM = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide });
+  add(waterG, waterM, 0, 0, 0, SEA);
+  const glass = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(SW, SH + 0.3, SD).translate(0, -SH / 2 + 0.15, 0)), new THREE.LineBasicMaterial({ color: 0x7D9A92, transparent: true, opacity: 0.6 }));
+  SEA.add(glass);
+  /* a soft band of calm near the bottom */
+  const calmM = basic(0xE6F4EE, { transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
+  add(new THREE.PlaneGeometry(SW - 0.04, SD - 0.04).rotateX(-Math.PI / 2), calmM, 0, -2.0, 0, SEA);
+  /* the surface */
+  const surfG = new THREE.PlaneGeometry(SW, SD, 56, 26); surfG.rotateX(-Math.PI / 2);
+  const surfM = toon(0x6FA697, { transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+  const surf = add(surfG, surfM, 0, 0, 0, SEA);
+  const sPos = surfG.attributes.position;
+  /* clouds and rain over a choppy or stormy sea */
+  const cloudM = toon(0xB9C2BE, { transparent: true, opacity: 0.9 });
+  const clouds = [[-2.2, 1.0, -0.6], [0.6, 1.15, -1.0], [2.6, 0.95, -0.3]].map(([x, y, z]) => { const g = grp(SEA, x, y, z); [[0, 0, 0, 0.34], [0.34, 0.04, 0.05, 0.27], [-0.33, 0.02, 0, 0.26], [0.12, 0.2, -0.05, 0.24]].forEach(([a, b, c, r]) => add(new THREE.SphereGeometry(r, 12, 8), cloudM, a, b, c, g)); return g; });
+  const rainN = 70, rainPos = new Float32Array(rainN * 6), rainSeed = [];
+  for (let i = 0; i < rainN; i++) rainSeed.push([(Math.random() - 0.5) * SW, Math.random(), (Math.random() - 0.5) * SD]);
+  const rainG = new THREE.BufferGeometry(); rainG.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+  const rain = new THREE.LineSegments(rainG, new THREE.LineBasicMaterial({ color: 0x7D8A86, transparent: true, opacity: 0.55 })); SEA.add(rain);
+  /* the boats: thoughts and feelings on the surface */
+  const boats = BOATS.map((b) => {
+    const g = grp(SEA, b.x, 0, b.z);
+    const hull = box(0.42, 0.09, 0.16, toon(0xF6F1E7), 0, 0.03, 0, g); hull.scale.set(1, 1, 1);
+    box(0.3, 0.05, 0.12, toon(0xEDE6D8), 0, -0.02, 0, g);
+    add(new THREE.CylinderGeometry(0.008, 0.008, 0.42, 6), ironM, 0.02, 0.28, 0, g);
+    const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(0, 0.36); sh.lineTo(-0.2, 0.02); sh.lineTo(0, 0);
+    add(new THREE.ShapeGeometry(sh), toon(b.c, { side: THREE.DoubleSide }), 0.01, 0.1, 0, g);
+    return { g, x: b.x, z: b.z, v: b.v };
+  });
+  /* the breath line, the buoy and the anchor */
+  const lineM = toon(0xB08A62);
+  const bLine = rod(0.012, lineM, SEA);
+  add(new THREE.SphereGeometry(0.16, 12, 8), toon(0xA89F92), 0, -SH + 0.06, 0, SEA).scale.set(1, 0.5, 1);
+  const buoy = add(new THREE.SphereGeometry(0.08, 14, 10), toon(0xC2603A), 0, 0, 0, SEA);
+  /* your lantern: your awareness */
+  const lamp = lantern(SEA, 0.16, 1.5, true);
+  /* other people's lanterns */
+  const others = OTHERS.map(([x, y, z]) => { const L = lantern(SEA, 0.07, 0.6); L.position.set(x, y, z); return L; });
+  /* open awareness: a wide, soft cone of light looking up */
+  const coneG = new THREE.ConeGeometry(1, 1, 40, 1, true); coneG.rotateX(Math.PI); coneG.translate(0, 0.5, 0);
+  const coneM = basic(0xF2C86E, { transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+  const cone = add(coneG, coneM, 0, 0, 0, SEA);
+  /* kind intention: warm rings spreading out, and one coming back */
+  const ringG = new THREE.TorusGeometry(1, 0.022, 6, 56);
+  const rings = [0, 1, 2].map(() => { const m = basic(0xC2603A, { transparent: true, opacity: 0, depthWrite: false }); const r = add(ringG, m, 0, 0, 0, SEA); r.rotation.x = Math.PI / 2; return r; });
+  const backM = basic(0xD9A43A, { transparent: true, opacity: 0, depthWrite: false });
+  const back = add(ringG, backM, 0, 0, 0, SEA); back.rotation.x = Math.PI / 2;
+
+  /* ---------------- the lab: what research links presence and kindness to ---------------- */
+  const LAB = grp(main, ...SET.lab);
+  add(new THREE.CircleGeometry(2.6, 48).rotateX(-Math.PI / 2), toon(0xDCE6E0), 0, 0.002, 0, LAB);
+  const me = makeFig(LAB, 0x6E8F86, 0.25, 0, 0); me.see(1);
+  const pal = makeFig(LAB, 0xC9A77E, -1.15, 0.1, 0.5); pal.see(1);
+  const heartM = basic(0xC2603A), heart = add(new THREE.SphereGeometry(0.06, 12, 10), heartM, 0.04, 0.32, 0.06, me.inside);
+  const brainM = toon(0x9DB4AA, { transparent: true, opacity: 0.9 }); const brain = add(new THREE.SphereGeometry(0.095, 16, 12), brainM, 0, 0.75, -0.01, me.inside); brain.scale.set(1, 0.8, 1.15);
+  const linkM = basic(0x3E8E74);
+  let sd = 7; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  const brainLinks = Array.from({ length: 14 }, () => { const a = [(rnd() - 0.5) * 0.17, 0.75 + (rnd() - 0.5) * 0.13, (rnd() - 0.5) * 0.2], b = [(rnd() - 0.5) * 0.17, 0.75 + (rnd() - 0.5) * 0.13, (rnd() - 0.5) * 0.2]; const r = rod(0.006, linkM, me.inside); r.userData.a = a; r.userData.b = b; return r; });
+  const immM = basic(0xF6F1E7), immune = Array.from({ length: 16 }, (_, i) => add(new THREE.SphereGeometry(0.03, 8, 6), immM, 0, 0, 0, LAB));
+  const hazeM = basic(0xC2603A, { transparent: true, opacity: 0, depthWrite: false }); const haze = add(new THREE.SphereGeometry(0.55, 20, 14), hazeM, 0.25, 1.0, 0, LAB); haze.scale.set(0.8, 1.5, 0.7);
+  const CHR = grp(LAB, 1.25, 1.35, 0.15);
+  const chrM = toon(0x8C6A8E), capM = basic(0xD9A43A);
+  [[0.5], [-0.5]].forEach(([r]) => { const c = add(new THREE.CapsuleGeometry(0.045, 0.42, 4, 10), chrM, 0, 0, 0, CHR); c.rotation.z = r; });
+  const caps = [[-0.12, 0.23], [0.12, 0.23], [-0.12, -0.23], [0.12, -0.23]].map(([x, y]) => add(new THREE.SphereGeometry(0.045, 10, 8), capM, x, y, 0, CHR));
+  const ringMind = add(new THREE.TorusGeometry(0.22, 0.012, 6, 40), basic(0xD9A43A, { transparent: true, opacity: 0.8 }), 0.25, 1.98, 0, LAB); ringMind.rotation.x = Math.PI / 2;
+  const tieM = basic(0xD9A43A, { transparent: true, opacity: 0.9 }); const ties = [0, 1, 2].map(() => rod(0.008, tieM, LAB));
+
+  /* ---------------- the breath: one seated figure, side on ---------------- */
+  const BRT = grp(main, ...SET.breath);
+  add(new THREE.CircleGeometry(1.9, 40).rotateX(-Math.PI / 2), toon(0xDCE6E0), 0, 0.002, 0, BRT);
+  add(new THREE.CylinderGeometry(0.24, 0.26, 0.46, 20), toon(0xB08A62), 0, 0.23, -0.02, BRT);
+  const sitter = makeFig(BRT, 0x6E8F86, 0, 0, 0); sitter.see(1);
+  const lungM = toon(0xE8B7A0, { transparent: true, opacity: 0.85 });
+  const lungs = [-1, 1].map((s) => { const l = add(new THREE.SphereGeometry(0.075, 14, 10), lungM, s * 0.065, 0.36, 0.0, sitter.inside); l.scale.set(0.8, 1.3, 0.8); return l; });
+  const sHeartM = basic(0xC2603A), sHeart = add(new THREE.SphereGeometry(0.035, 10, 8), sHeartM, 0.03, 0.3, 0.05, sitter.inside);
+  const airM = basic(0xF6F1E7), air = Array.from({ length: 8 }, () => add(new THREE.SphereGeometry(0.022, 8, 6), airM, 0, 0, 0, BRT));
+  const pedals = [['acc', 0xC2603A, 0.62], ['brk', 0x3E8E74, 0.2]].map(([k, c, z]) => { const g = grp(BRT, 0.5, 0.06, z); box(0.12, 0.03, 0.22, toon(c), 0, 0, 0.08, g); box(0.12, 0.06, 0.04, ironM, 0, -0.03, -0.04, g); return { k, g }; });
+  const WAVE_N = 70, GH = 16, wavePos = new Float32Array(WAVE_N * 3), waveHist = new Array(WAVE_N).fill(0.5);
+  const waveG = new THREE.BufferGeometry(); waveG.setAttribute('position', new THREE.BufferAttribute(wavePos, 3));
+  const wave = new THREE.Line(waveG, new THREE.LineBasicMaterial({ color: 0x1E4D47 })); BRT.add(wave);
+  const ghostPos = new Float32Array(GH * 6), ghostG = new THREE.BufferGeometry(); ghostG.setAttribute('position', new THREE.BufferAttribute(ghostPos, 3));
+  const ghost = new THREE.LineSegments(ghostG, new THREE.LineBasicMaterial({ color: 0xC2603A, transparent: true, opacity: 0.8 })); BRT.add(ghost);
+  add(new THREE.PlaneGeometry(2.5, 0.72), basic(0xF6F1E7, { transparent: true, opacity: 0.7, side: THREE.DoubleSide }), -0.14, 2.12, -0.45, BRT).rotation.y = Math.PI / 2;
+
+  /* ---------------- the plane: plateau, peak and doorways (MT-0055, AW-1090) ---------------- */
+  const PLN = grp(main, ...SET.plane);
+  add(new THREE.BoxGeometry(6.6, 0.06, 6.6), toon(0xDCE6E0), 0, -0.03, 0, PLN);
+  const grid = new THREE.GridHelper(6.4, 16, 0x9FB3A9, 0xB9C7C0); grid.position.y = 0.002; PLN.add(grid);
+  add(new THREE.CylinderGeometry(1.05, 1.3, 1.0, 32), toon(0xD9B98A), -1.35, 0.5, -0.8, PLN);
+  add(new THREE.ConeGeometry(0.4, 2.2, 24), toon(0xC2603A), 1.5, 1.1, -0.1, PLN);
+  const pLamp = lantern(PLN, 0.15, 1.4, true);
+  const DOORS = ['Sitting meditation', 'Walking meditation', 'Yoga', 'Tai chi', 'Qigong', 'Centering prayer', 'Compassion practice', 'A walk in nature', 'Mindful dishes'];
+  const doorM = DOORS.map(() => toon(0x1E4D47));
+  const doors = DOORS.map((d, i) => { const a = Math.PI * (0.04 + 0.92 * i / (DOORS.length - 1)), r = 3.0; const g = grp(PLN, Math.cos(a) * r, 0, -Math.sin(a) * r); g.rotation.y = Math.atan2(-g.position.x, -g.position.z); box(0.06, 0.7, 0.06, doorM[i], -0.2, 0.35, 0, g); box(0.06, 0.7, 0.06, doorM[i], 0.2, 0.35, 0, g); box(0.46, 0.07, 0.07, doorM[i], 0, 0.72, 0, g); return g; });
+  const PSPOT = { plane: [0.3, 0.2, 1.35], plateau: [-1.35, 1.18, -0.8], peak: [1.5, 2.36, -0.1] };
+
+  /* ---------------- camera ---------------- */
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.03, 400);
+  const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0);
+  const camPos = V(3.4, 1.75, 0.9), camTgt = V(0, 0.82, 0); let camNeed = [2.6, 1.6], camInit = false, lastKey = '';
+  function frame(rect, W, Hh, tv) { cam.aspect = W / Hh; cam.fov = 2 * Math.atan(tv * Hh / rect.h) / D2R; cam.setViewOffset(W, Hh, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - Hh / 2), W, Hh); cam.updateProjectionMatrix(); }
+  function wantCam() {
+    const c = camFor(), d = [c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]];
+    const cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), rx = d[0] * cy + d[2] * sy, rz = -d[0] * sy + d[2] * cy;
+    const L = Math.hypot(d[0], d[1], d[2]);
+    const under = ST.mode === 'sea' && ST.F.under;
+    return { pos: [c.tgt[0] + rx, c.tgt[1] + d[1] + (under ? 0 : ST.pitch * L * 0.6), c.tgt[2] + rz], tgt: c.tgt, need: c.need };
+  }
+
+  /* ---------------- labels over the 3D (crowded ones move apart) ---------------- */
+  const labRoot = $('#labels'), labEls = {}; let boxes = [];
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function put(key, cls, html, world, used, border) {
+    const e = lab(key); tmp.set(world[0], world[1], world[2]).project(cam); used.add(key);
+    if (tmp.z > 1 || Math.abs(tmp.x) > 1.25 || Math.abs(tmp.y) > 1.25) { e.style.display = 'none'; return; }
+    const Wd = sceneEl.clientWidth, Hd = sceneEl.clientHeight; let x = (tmp.x + 1) / 2 * Wd, y = (1 - tmp.y) / 2 * Hd;
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    if (e.dataset.s !== (border || '')) { e.style.borderColor = border || ''; e.style.color = border ? (isDark() ? '' : border) : ''; e.dataset.s = border || ''; }
+    e.style.display = 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect();
+    x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(y - h / 2, v.y + 56, v.y + v.h - h - 4);
+    for (let tries = 0; tries < 4; tries++) {
+      const hit = boxes.find((b) => x < b.x + b.w + 3 && x + w + 3 > b.x && y < b.y + b.h + 3 && y + h + 3 > b.y);
+      if (!hit) break;
+      const down = hit.y + hit.h + 4, up = hit.y - h - 4;
+      y = (down + h <= v.y + v.h - 4) ? down : Math.max(v.y + 56, up);
+    }
+    boxes.push({ x, y, w, h });
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+  const wp = (o, dy = 0, dx = 0, dz = 0) => { o.getWorldPosition(tmp2); return [tmp2.x + dx, tmp2.y + dy, tmp2.z + dz]; };
+  const at = (set, p) => [SET[set][0] + p[0], SET[set][1] + p[1], SET[set][2] + p[2]];
+
+  /* ---------------- drawing a frame ---------------- */
+  let lastW = 0, lastH = 0, clock = 0, autoBreath = 0, waveAcc = 0, brtWas = false;
+  const cSurfCalm = new THREE.Color(0x7FB3A6), cSurfStorm = new THREE.Color(0x587A74), cTmp = new THREE.Color();
+  const bgFor = () => {
+    const m = ST.mode, dark = isDark();
+    if (m === 'sea' && ST.F.under) return dark ? 0x173F3A : 0x5E9C90;
+    if (dark) return 0x11201E;
+    if (m === 'sea') return sm.weather > 1.2 ? 0xD8DEDA : 0xE9EFEA;
+    return { cafe: 0xEDE7DB, lab: 0xEEF0E6, breath: 0xEEF0E6, plane: 0xE7ECE0 }[m] || 0xEEF0E6;
+  };
+  X.render = (dt = 0) => {
+    const W = sceneEl.clientWidth, Hh = sceneEl.clientHeight; if (!W || !Hh) return;
+    if (W !== lastW || Hh !== lastH) { R.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); R.setSize(W, Hh, false); lastW = W; lastH = Hh; }
+    clock += RM ? 0 : dt; X.now = clock;
+    const used = new Set(), LQ = [], pq = (...a) => LQ.push(a), m = ST.mode, F = ST.F, s = sm, now = performance.now();
+    boxes = [];
+    CAFE.visible = m === 'cafe'; SEA.visible = m === 'sea'; LAB.visible = m === 'lab'; brtWas = BRT.visible; BRT.visible = m === 'breath'; PLN.visible = m === 'plane';
+    const under = m === 'sea' && F.under;
+    main.fog.color.set(isDark() ? 0x173F3A : 0x5E9C90); main.fog.near = under ? 0.6 : 400; main.fog.far = under ? 7.5 : 500;
+    /* your breath: the pad if you hold it; otherwise, on the breath set, the body breathing on its own */
+    autoBreath = 0.5 - 0.5 * Math.cos(clock * 2 * Math.PI / 5.2);
+    const bre = (m === 'breath' && F.reason === 'neuro') ? (RM ? 0.5 : autoBreath) : BRE.padUsed ? BRE.v : (m === 'breath' && !F.steer ? (RM ? 0.5 : autoBreath) : 0.5);
+
+    /* ---- the café ---- */
+    if (CAFE.visible) {
+      you.pose = F.you; friend.pose = F.friend; you.update(dt); friend.update(dt);
+      const sinceB = (now - ST.buzzAt) / 1000, bz = sinceB >= 0 && sinceB < 1.6;
+      buzzM.opacity = bz ? 0.75 * (1 - sinceB / 1.6) : 0; buzz.scale.setScalar(0.06 + (bz ? (RM ? 0.08 : sinceB * 0.12) : 0));
+      phoneB.position.x = 0.2 + (bz && !RM ? Math.sin(now / 18) * 0.004 : 0);
+      screenM.color.set(F.phone || bz ? 0xDCEFF2 : 0x3A4744);
+      if (F.who) { pq('ly', 'who', 'You', wp(you.head, 0.3)); pq('lf', 'who', 'Your friend', wp(friend.head, 0.3)); }
+      if (bz) pq('bz', 'ttl', 'Bzzz', [0.2, 0.9, 0.28], COL.clay);
+      if (F.say) pq('say', 'say' + (F.say.hot ? ' hot' : ''), F.say.t, wp(F.say.who === 'you' ? you.head : friend.head, 0.58));
+    }
+
+    /* ---- the sea ---- */
+    if (SEA.visible) {
+      const w = s.weather;
+      for (let i = 0; i < sPos.count; i++) sPos.setY(i, seaH(sPos.getX(i), sPos.getZ(i), clock, w));
+      sPos.needsUpdate = true; surfG.computeVertexNormals();
+      surfM.color.copy(cSurfCalm).lerp(cSurfStorm, clamp(w / 2, 0, 1));
+      clouds.forEach((c, i) => { const show = w > 0.4 + i * 0.5; c.visible = show; c.children.forEach((k) => (k.material.color.set(w > 1.4 ? 0x8C9692 : 0xB9C2BE))); c.position.x = [-2.2, 0.6, 2.6][i] + (RM ? 0 : Math.sin(clock * 0.15 + i) * 0.3); });
+      rain.visible = w > 1.5 && !under;
+      if (rain.visible) { for (let i = 0; i < rainN; i++) { const r = rainSeed[i]; const y = 1.0 - ((r[1] + (RM ? 0 : clock * 0.9)) % 1) * 1.05; rainPos.set([r[0], y, r[2], r[0] - 0.03, y - 0.16, r[2]], i * 6); } rainG.attributes.position.needsUpdate = true; }
+      boats.forEach((b, i) => {
+        if (!RM) { b.x += b.v * dt * (0.5 + w * 0.5); if (b.x > SW / 2 - 0.25) b.x = -SW / 2 + 0.25; }
+        const h = seaH(b.x, b.z, clock, w), hx = seaH(b.x + 0.2, b.z, clock, w);
+        b.g.position.set(b.x, h + 0.02, b.z); b.g.rotation.z = Math.atan2(hx - h, 0.2) * 0.9;
+        b.g.visible = true;
+      });
+      /* the lantern: where it wants to be, plus a tug when something pulls it up */
+      const sinceP = (now - ST.pullAt) / 1000, tug = sinceP >= 0 && sinceP < 2.2 ? Math.sin(Math.min(1, sinceP / 2.2) * Math.PI) : 0;
+      const bob = (BRE.padUsed ? (bre - 0.5) * 0.16 : 0);
+      const lx = s.lampX, ly = Math.min(-0.2, s.lampY + tug * (LAMPY.lost - s.lampY) + bob);
+      lamp.position.set(lx + tug * 0.6, ly, 0.05);
+      const buoyH = seaH(0, 0, clock, w); buoy.position.set(0, buoyH, 0);
+      setRod(bLine, [0, -SH + 0.06, 0], [0, buoyH, 0]);
+      /* open awareness */
+      coneM.opacity = 0.16 * s.open; cone.visible = s.open > 0.02;
+      cone.position.set(lamp.position.x, ly, lamp.position.z); cone.scale.set(lerp(0.3, 3.0, s.open), Math.max(0.05, -ly), lerp(0.3, 1.5, s.open));
+      /* kind intention */
+      rings.forEach((r, i) => { const f = ((RM ? 0.35 : clock * 0.32) + i / 3) % 1; r.position.set(lamp.position.x, ly, lamp.position.z); r.scale.setScalar(0.2 + f * 4.4); r.material.opacity = s.kind * 0.65 * (1 - f); r.visible = s.kind > 0.02; });
+      const fb = ((RM ? 0.5 : clock * 0.4) % 1); back.position.set(lamp.position.x, ly, lamp.position.z); back.scale.setScalar(0.2 + (1 - fb) * 1.3); backM.opacity = s.warm * 0.85 * fb; back.visible = s.warm > 0.02;
+      others.forEach((o, i) => { o.visible = s.others > 0.05; const k = s.kind; o.userData.core.material.color.set(k > 0.5 ? 0xFBE7B0 : 0xC9C4B8); o.userData.sp.material.opacity = 0.15 + 0.75 * k; o.userData.sp.scale.setScalar(o.userData.base * (0.6 + 0.6 * k)); });
+      lamp.userData.sp.material.opacity = 0.7 + 0.3 * s.warm; lamp.userData.sp.scale.setScalar(lamp.userData.base * (1 + 0.35 * s.warm + (BRE.padUsed ? (bre - 0.5) * 0.3 : 0)));
+      /* labels */
+      if (F.tags) { const few = phone() && sceneEl.clientWidth < 420; F.tags.forEach((t, i) => { if (t && !(few && F.tags.filter(Boolean).length > 3 && (i === 1 || i === 4))) pq('bt' + i, 'boat', t, wp(boats[i].g, 0.55)); }); }
+      if (F.lampTag) pq('lamp', 'lamp', F.lampTag === 2 ? 'You' : 'You: your awareness', [lamp.position.x + SET.sea[0] + 1.05, ly + 0.05, 0.05]);
+      if (!under && F.sides) { pq('top', 'area', 'Up top: ' + ['calm', 'choppy', 'stormy'][Math.round(w)], at('sea', [-SW / 2 + 0.9, 0.55, SD / 2])); pq('deep', 'area now', 'Deep down: calm and clear', at('sea', [-SW / 2 + 1.1, -SH + 0.35, SD / 2])); }
+      if (s.others > 0.5 && F.otherTags) { pq('o0', 'area', 'People near you', wp(others[0], 0.24)); pq('o3', 'area', 'Everyone, everywhere', wp(others[3], 0.22)); }
+    }
+
+    /* ---- the lab ---- */
+    if (LAB.visible) {
+      me.pose = 'stand'; pal.pose = 'stand'; me.update(dt); pal.update(dt);
+      const pr = s.practice, lit = F.lit;
+      const dim = (k) => (!lit || lit === k ? 1 : 0.25);
+      heartM.color.set(pr > 0.5 ? 0xC2603A : 0x9A6A58); heart.scale.setScalar((1 + (RM ? 0 : 0.12 * Math.max(0, Math.sin(clock * 6))) * (pr > 0.5 ? 1 : 0.6)) * (lit === 'body' ? 1.4 : 1));
+      brainM.opacity = 0.35 + 0.55 * dim('brain');
+      brainLinks.forEach((r, i) => { setRod(r, r.userData.a, r.userData.b, 0.35 + 1.1 * pr); r.visible = i < 6 || pr > 0.5; });
+      linkM.color.set(dim('brain') > 0.5 ? 0x3E8E74 : 0x9FB3A9);
+      immune.forEach((d, i) => { const a = (RM ? 0 : clock * 0.6) + i / immune.length * Math.PI * 2, y = 0.45 + (i % 4) * 0.33; d.position.set(0.25 + Math.cos(a) * 0.42, y, Math.sin(a) * 0.36); d.scale.setScalar((0.7 + 0.6 * pr) * (lit === 'body' ? 1.3 : 1)); d.visible = dim('body') > 0.5 || !lit; });
+      hazeM.opacity = 0.2 * (1 - pr) * dim('body');
+      caps.forEach((c) => { c.scale.setScalar(0.55 + 0.6 * pr); c.material.color.set(pr > 0.5 ? 0xD9A43A : 0xB9A98A); });
+      CHR.visible = dim('body') > 0.5; CHR.rotation.y = RM ? 0.3 : clock * 0.4;
+      ringMind.material.opacity = (0.25 + 0.65 * pr) * dim('mind'); ringMind.scale.setScalar(0.8 + 0.4 * pr); ringMind.rotation.z = RM ? 0 : clock * 0.5;
+      pal.root.visible = !lit || lit === 'rel';
+      me.root.updateMatrixWorld(); pal.root.updateMatrixWorld();
+      const h1 = wp(me.inside, 0.3, 0.04, 0.05), h2 = wp(pal.inside, 0.3, 0, 0.05);
+      h1[0] -= SET.lab[0]; h2[0] -= SET.lab[0];
+      const mid = [(h1[0] + h2[0]) / 2, (h1[1] + h2[1]) / 2 + 0.12, (h1[2] + h2[2]) / 2 + 0.1];
+      setRod(ties[0], h1, mid, 0.5 + pr); setRod(ties[1], mid, h2, 0.5 + pr); ties[2].visible = false;
+      ties.forEach((t) => (t.visible = t !== ties[2] && pal.root.visible && pr > 0.2)); tieM.opacity = 0.3 + 0.6 * pr;
+      const L = (k, t, wld) => pq(k, 'area' + (lit ? ' now' : ''), t, wld);
+      if (!lit || lit === 'body') { L('hb', 'Heart', at('lab', [0.6, 1.3, 0.3])); L('cb', 'Chromosome caps', at('lab', [1.25, 1.75, 0.15])); if (lit) L('ib', 'Immune system', at('lab', [0.75, 0.5, 0.4])); }
+      if (!lit || lit === 'brain') L('bb', 'Brain', at('lab', [0.25, 1.95, 0.2]));
+      if (!lit || lit === 'rel') L('rb', 'Relationships', at('lab', [-1.15, 1.95, 0.1]));
+      if (!lit || lit === 'mind') L('mb', 'Mind', at('lab', [0.7, 2.05, 0]));
+      pq('pr', 'ttl', pr > 0.5 ? 'With practice' : 'Without practice', at('lab', [0, 2.45, 0]), pr > 0.5 ? COL.green : COL.grey);
+    }
+
+    /* ---- the breath ---- */
+    if (BRT.visible) {
+      sitter.pose = F.wish ? 'sitHeart' : 'sitCalm'; sitter.update(dt);
+      lungs.forEach((l) => l.scale.set(0.8 + 0.25 * bre, 1.3 + 0.35 * bre, 0.8 + 0.25 * bre));
+      sitter.upper.scale.set(1, 1, 1 + 0.06 * bre);
+      if (!brtWas) { waveHist.fill(bre); waveAcc = 0; }   /* coming back to this set: start the line fresh */
+      if (!RM) { waveAcc += dt; while (waveAcc >= 0.1) { waveAcc -= 0.1; waveHist.shift(); waveHist.push(bre); } }
+      for (let i = 0; i < WAVE_N; i++) { const z = 0.6 - (i / (WAVE_N - 1)) * 1.9; wavePos.set([-0.05, 1.92 + waveHist[i] * 0.4, z], i * 3); }
+      waveG.attributes.position.needsUpdate = true;
+      /* the brain's guess at the next breath (CC-0285, Siegel's proposal): a dashed line running ahead */
+      ghost.visible = F.reason === 'neuro';
+      if (ghost.visible) { for (let j = 0; j < GH; j++) { const ta = clock + j * 0.1, tb = ta + 0.05, yv = (t) => 0.5 - 0.5 * Math.cos(t * 2 * Math.PI / 5.2), za = -1.3 - j * 0.0275; ghostPos.set([-0.05, 1.92 + yv(ta) * 0.4, za, -0.05, 1.92 + yv(tb) * 0.4, za - 0.0138], j * 6); } ghostG.attributes.position.needsUpdate = true; }
+      /* air beads: outside becomes inside, inside becomes outside (CC-0286) */
+      sitter.root.updateMatrixWorld(); const nose = wp(sitter.head, -0.02, 0, 0.17); nose[0] -= SET.breath[0];
+      const chest = wp(sitter.inside, 0.36); chest[0] -= SET.breath[0];
+      air.forEach((a, i) => { const k = clamp(bre * 1.25 - i * 0.03, 0, 1), out = [nose[0], nose[1] + 0.05 - i * 0.015, nose[2] + 0.18 + i * 0.05]; const p = k < 0.5 ? [lerp(out[0], nose[0], k * 2), lerp(out[1], nose[1], k * 2), lerp(out[2], nose[2], k * 2)] : [lerp(nose[0], chest[0], (k - 0.5) * 2), lerp(nose[1], chest[1], (k - 0.5) * 2), lerp(nose[2], chest[2], (k - 0.5) * 2)]; a.position.set(...p); a.visible = F.reason === 'phil'; a.material.color.set(k > 0.5 ? 0xE8B7A0 : 0xF6F1E7); });
+      /* accelerator and brakes */
+      const harm = F.wish === 'harm', inB = bre, jit = harm && !RM ? Math.sin(now / 47) * 0.12 + Math.sin(now / 13) * 0.06 : 0;
+      const pa = harm ? 0.32 + jit : (F.reason === 'phys' || F.wish === 'well' ? inB * 0.28 : 0.08), pb = harm ? 0.04 : (F.reason === 'phys' || F.wish === 'well' ? (1 - inB) * 0.28 : 0.08);
+      pedals[0].g.rotation.x = pa; pedals[1].g.rotation.x = pb;
+      sHeartM.color.set(harm ? 0xA54A2A : 0xC2603A); sHeart.scale.setScalar(1 + (RM ? 0 : (harm ? 0.25 * Math.abs(Math.sin(now / 160)) : 0.12 * Math.max(0, Math.sin(clock * 6)))));
+      const showP = F.reason === 'phys' || F.wish; pedals.forEach((p) => (p.g.visible = !!showP));
+      if (showP) { pq('pa', 'area' + (harm ? ' now' : ''), 'Accelerator', at('breath', [0.5, 0.36, 0.72])); pq('pb', 'area', 'Brakes', at('breath', [0.5, 0.36, 0.22])); }
+      pq('wv', 'area', F.reason === 'neuro' ? 'Your breath, and the brain’s guess at the next one' : 'Your breath', at('breath', [-0.05, 2.6, -0.35]));
+      if (F.reason === 'phil') pq('ai', 'area now', 'Outside air, now inside you', at('breath', [0, 1.25, 0.55]));
+      if (F.reason === 'psych') pq('st', 'ttl', F.steer ? 'You steer it' : 'It breathes on its own', at('breath', [0, 0.05, 0.7]), F.steer ? COL.clay : COL.green);
+      if (F.wish) pq('ws', 'ttl', harm ? 'Wishing harm: out of step' : 'Wishing well: in step', at('breath', [0, 0.05, 0.75]), harm ? COL.clay : COL.green);
+    }
+
+    /* ---- the plane ---- */
+    if (PLN.visible) {
+      let p = PSPOT[F.lampAt] || PSPOT.plane;
+      if (F.move && !RM) { const T = 9, t = (clock % T) / T, seg = [PSPOT.plane, PSPOT.plateau, PSPOT.peak, PSPOT.plane]; const k = t * 3, i = Math.min(2, Math.floor(k)), f = ease(k - i); p = [lerp(seg[i][0], seg[i + 1][0], f), lerp(seg[i][1], seg[i + 1][1], f) + Math.sin(f * Math.PI) * 0.4, lerp(seg[i][2], seg[i + 1][2], f)]; }
+      else if (F.move && RM) p = PSPOT.plane;
+      if (F.stuck === 'peak') p = [PSPOT.peak[0], PSPOT.peak[1] + (RM ? 0 : Math.abs(Math.sin(clock * 2.5)) * 0.3), PSPOT.peak[2]];
+      if (F.stuck === 'plateau') { const a = RM ? 0 : clock * 1.2; p = [PSPOT.plateau[0] + Math.cos(a) * 0.6, PSPOT.plateau[1], PSPOT.plateau[2] + Math.sin(a) * 0.6]; }
+      const di = DOORS.indexOf(F.door);
+      if (di >= 0) { const sinceD = (now - ST.ringAt) / 1000, k = clamp(RM ? 1 : sinceD / 2.2, 0, 1), d = doors[di].position; p = [lerp(d.x, PSPOT.plane[0], ease(k)), 0.2 + Math.sin(k * Math.PI) * 0.3, lerp(d.z, PSPOT.plane[2], ease(k))]; }
+      pLamp.position.set(...p);
+      doors.forEach((d, i) => { d.visible = s.doors > 0.3; doorM[i].color.set(i === di ? 0xD9A43A : 0x1E4D47); });
+      pq('pp', 'area', 'The plane: open possibility', at('plane', [-1.6, 0.15, 2.2]));
+      pq('pt', 'area', 'A plateau: a mood', at('plane', [-1.35, 1.35, -0.8]));
+      pq('pk', 'area', 'A peak: one thought', at('plane', [1.5, 2.6, -0.1]));
+      if (F.stuck) pq('su', 'ttl', F.stuck === 'peak' ? 'Stuck on a peak' : 'Stuck on a plateau', at('plane', [0.2, 0.1, 2.6]), COL.clay);
+      else if (F.move) pq('su', 'ttl', 'Moving freely: presence', at('plane', [0.2, 0.1, 2.6]), COL.green);
+      if (di >= 0) pq('dr', 'area now', DOORS[di], [doors[di].position.x + SET.plane[0], 1.05, doors[di].position.z]);
+    }
+
+    /* ---- camera: glide toward where it wants to be ---- */
+    const w = wantCam(), key = m + (under ? 'u' : ''); const jump = !camInit || RM || (lastKey && lastKey !== key && !(lastKey.startsWith('sea') && key.startsWith('sea')));
+    const k = jump ? 1 : 1 - Math.exp(-dt * 3.2); lastKey = key;
+    camPos.lerp(tmp.set(w.pos[0], w.pos[1], w.pos[2]), k); camTgt.lerp(tmp.set(w.tgt[0], w.tgt[1], w.tgt[2]), k);
+    camNeed = [lerp(camNeed[0], w.need[0], k), lerp(camNeed[1], w.need[1], k)]; camInit = true;
+    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(camTgt);
+    const vr = viewRect(), asp = vr.w / vr.h, dist = Math.max(0.3, camPos.distanceTo(camTgt)), tv = Math.max(camNeed[1], camNeed[0] / asp) / dist / ST.zoom;
+    frame(vr, W, Hh, tv);
+    main.updateMatrixWorld(); cam.updateMatrixWorld();   /* so labels use this frame's camera, also with reduced motion */
+    LQ.forEach((a) => put(a[0], a[1], a[2], a[3], used, a[4]));
+    R.setClearColor(bgFor(), 1); R.clear(); R.render(main, cam);
+    for (const key2 in labEls) if (!used.has(key2)) labEls[key2].style.display = 'none';
+  };
+  X.anim = () => !RM && (ST.mode === 'sea' || ST.mode === 'lab' || ST.mode === 'breath' || (ST.mode === 'plane' && (ST.F.move || ST.F.stuck || ST.F.door)) || (performance.now() - ST.buzzAt) < 1800 || BRE.hold);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+
+/* ================= the flat picture, when 3D isn't available: the same states, drawn in 2D ================= */
+const ftxt = (x, y, t, col = isDark() ? '#EEE8DC' : '#1E4D47', size = 12, w = 700, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${w}" fill="${col}">${esc(t)}</text>`;
+let FW = 9999;
+function fpill(x, y, t, col = '#1E4D47', size = 12) { const w = t.length * size * 0.56 + 16; x = clamp(x, w / 2 + 4, FW - w / 2 - 4); return `<rect x="${x - w / 2}" y="${y - size - 3}" width="${w}" height="${size + 10}" rx="${(size + 10) / 2}" fill="#F6F1E7" stroke="${col}" stroke-width="1.5"/>${ftxt(x, y, t, col, size)}`; }
+/* one figure, front view, from the same pose table the 3D uses */
+function ffig(cx, base, u, pose, col, o = {}) {
+  const p = P[pose] || P.stand, ry = p.rootY || 0, X = (x) => cx + (o.flip ? -x : x) * u, Y = (y) => base - (y + ry) * u;
+  const lean = (p.lean || 0) * 0.5 * u * (o.flip ? -1 : 1);
+  const sh = [[0.21, 1.38], [-0.21, 1.38]], hp = [[0.1, 0.9], [-0.1, 0.9]];
+  let s = `<g stroke="${col}" stroke-linecap="round" fill="none" opacity="${o.op || 1}">`;
+  s += `<line x1="${X(0) + lean}" y1="${Y(1.42)}" x2="${X(0)}" y2="${Y(0.9)}" stroke-width="${0.3 * u}"/>`;
+  for (let i = 0; i < 2; i++) {
+    const f = p.feet[i], h = p.hands[i];
+    const kneeX = (hp[i][0] + f[0]) / 2, kneeY = f[1] > 0.3 ? hp[i][1] - 0.02 : (hp[i][1] + f[1]) / 2;
+    s += `<polyline points="${X(hp[i][0])},${Y(hp[i][1])} ${X(kneeX)},${Y(kneeY)} ${X(f[0])},${Y(f[1])}" stroke-width="${0.12 * u}"/>`;
+    s += `<line x1="${X(sh[i][0]) + lean}" y1="${Y(sh[i][1])}" x2="${X(h[0]) + lean}" y2="${Y(h[1])}" stroke-width="${0.09 * u}"/>`;
+  }
+  s += `</g><circle cx="${X(0) + lean * 1.3}" cy="${Y(1.6 - (p.headX || 0) * 0.25)}" r="${0.15 * u}" fill="${col}" opacity="${o.op || 1}"/>`;
+  return s;
+}
+const flamp = (x, y, r = 9, k = 1) => `<circle cx="${x}" cy="${y}" r="${r * 2.4}" fill="rgba(242,200,110,${0.28 * k})"/><circle cx="${x}" cy="${y}" r="${r}" fill="${k > 0.5 ? '#FBE7B0' : '#C9C4B8'}" stroke="#B08A62" stroke-width="2"/>`;
+function drawFlat() {
+  const fe = flat; if (!fe.clientWidth) return;
+  const vw = fe.clientWidth, vh = fe.clientHeight; FW = vw;
+  const m = ST.mode, F = ST.F, dark = isDark(), ink = dark ? '#EEE8DC' : '#1E4D47', line = dark ? '#55706A' : '#B9C7C0';
+  const bre = BRE.padUsed ? BRE.v : 0.5;
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg">`;
+  const top = 64, floorY = vh - 40, mid = vw / 2;
+  if (m === 'cafe') {
+    const u = Math.min((vh - top - 50) / 2.0, vw / 3.6), base = floorY;
+    s += `<line x1="0" y1="${floorY}" x2="${vw}" y2="${floorY}" stroke="${line}" stroke-width="2"/>`;
+    s += `<rect x="${mid - 0.55 * u}" y="${base - 0.62 * u}" width="${1.1 * u}" height="${0.05 * u}" rx="3" fill="#B08A62"/><line x1="${mid}" y1="${base - 0.6 * u}" x2="${mid}" y2="${base}" stroke="#47524F" stroke-width="3"/>`;
+    const sinceB = performance.now() - ST.buzzAt, bz = sinceB >= 0 && sinceB < 1600;
+    s += `<rect x="${mid - 0.32 * u}" y="${base - 0.66 * u}" width="${0.16 * u}" height="${0.035 * u}" rx="2" fill="${F.phone || bz ? '#DCEFF2' : '#2B3533'}" stroke="#2B3533"/>`;
+    if (bz) s += fpill(mid - 0.24 * u, base - 0.9 * u, 'Bzzz', '#C2603A', 13);
+    s += ffig(mid - 0.95 * u, base, u, F.you, '#6E8F86');
+    s += ffig(mid + 0.95 * u, base, u, F.friend, '#C9A77E', { flip: 1 });
+    if (F.who) { s += fpill(mid - 0.95 * u, base - 1.75 * u, 'You', '#1E4D47', 12); s += fpill(mid + 0.95 * u, base - 1.75 * u, 'Your friend', '#1E4D47', 12); }
+    if (F.say) s += fpill(F.say.who === 'you' ? mid - 0.9 * u : mid + 0.9 * u, top + 22, F.say.t.replace(/<[^>]+>/g, ''), F.say.hot ? '#C2603A' : '#1E4D47', 13);
+  } else if (m === 'sea') {
+    const bx = 16, bw = vw - 32, sy = top + Math.min(70, (vh - top) * 0.22), by = vh - 26, bh = by - sy;
+    const XS = (x) => bx + (x / SW + 0.5) * bw;   /* y 0 at the surface, -SH at the bottom */
+    const Yd = (y) => sy + (-y / SH) * bh;
+    const w = sm.weather;
+    s += `<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB0A4" stop-opacity=".55"/><stop offset="1" stop-color="#BFE0D6" stop-opacity=".45"/></linearGradient></defs>`;
+    let path = `M${bx} ${by}`; for (let i = 0; i <= 60; i++) { const x = -SW / 2 + i / 60 * SW; path += ` L${XS(x)} ${sy - seaH(x, 0, 0, w) * bh / SH * 3}`; } path += ` L${bx + bw} ${by} Z`;
+    s += `<path d="${path}" fill="url(#wg)" stroke="#5E8F84" stroke-width="2"/>`;
+    s += `<rect x="${bx}" y="${by}" width="${bw}" height="6" fill="#8E7A62"/>`;
+    s += `<rect x="${bx + 2}" y="${Yd(-2.0)}" width="${bw - 4}" height="${by - Yd(-2.0)}" fill="#E6F4EE" opacity=".35"/>`;
+    if (w > 0.4) [[-2.2, 0.35], [0.6, 0.5], [2.6, 0.3]].forEach(([x, yy], i) => { if (w > 0.4 + i * 0.5) s += `<ellipse cx="${XS(x)}" cy="${sy - 26 - yy * 20}" rx="34" ry="13" fill="${w > 1.4 ? '#8C9692' : '#B9C2BE'}"/>`; });
+    BOATS.forEach((b, i) => { const x = XS(b.x), y = sy - seaH(b.x, 0, 0, w) * bh / SH * 3; s += `<path d="M${x - 14} ${y - 2} L${x + 14} ${y - 2} L${x + 9} ${y + 5} L${x - 9} ${y + 5} Z" fill="#F6F1E7" stroke="#47524F"/><path d="M${x} ${y - 4} L${x} ${y - 26} L${x - 12} ${y - 5} Z" fill="${b.c}"/>`; if (F.tags && F.tags[i]) s += fpill(x, y - 32, F.tags[i], '#47524F', 11); });
+    const ly = Yd(Math.min(-0.2, sm.lampY)), lx = XS(sm.lampX);
+    s += `<line x1="${XS(0)}" y1="${sy}" x2="${XS(0)}" y2="${by - 4}" stroke="#B08A62" stroke-width="2"/><circle cx="${XS(0)}" cy="${sy}" r="5" fill="#C2603A"/>`;
+    if (sm.open > 0.05) s += `<path d="M${lx} ${ly} L${lx - bw * 0.4 * sm.open} ${sy + 4} L${lx + bw * 0.4 * sm.open} ${sy + 4} Z" fill="#F2C86E" opacity="${0.25 * sm.open}"/>`;
+    if (sm.kind > 0.05) [1, 2, 3].forEach((k) => (s += `<ellipse cx="${lx}" cy="${ly}" rx="${k * 40}" ry="${k * 14}" fill="none" stroke="#C2603A" stroke-width="2" opacity="${sm.kind * (0.8 - k * 0.2)}"/>`));
+    if (sm.warm > 0.05) s += `<circle cx="${lx}" cy="${ly}" r="22" fill="none" stroke="#D9A43A" stroke-width="3" opacity="${sm.warm}"/>`;
+    if (sm.others > 0.05) OTHERS.forEach(([x, y]) => (s += flamp(XS(x), Yd(y), 5, sm.kind)));
+    s += flamp(lx, ly, 9, 1);
+    if (F.lampTag) s += fpill(lx, ly + 34, F.lampTag === 2 ? 'You' : 'You: your awareness', '#1E4D47', 11);
+    if (F.sides) { s += ftxt(bx + 6, sy - 8, 'Up top: ' + ['calm', 'choppy', 'stormy'][Math.round(w)], ink, 12, 700, 'start'); s += ftxt(bx + 6, by - 10, 'Deep down: calm and clear', '#A54A2A', 12, 700, 'start'); }
+    if (F.under) s += fpill(mid, top + 10, 'Looking up from the deep', '#1E4D47', 12);
+  } else if (m === 'lab') {
+    const u = Math.min((vh - top - 30) / 2.3, vw / 3.6), base = floorY, pr = sm.practice, lit = F.lit, on = (k) => !lit || lit === k;
+    const cx = mid + 0.25 * u;
+    if (on('body')) s += `<ellipse cx="${cx}" cy="${base - 1.0 * u}" rx="${0.42 * u}" ry="${0.85 * u}" fill="#C2603A" opacity="${0.16 * (1 - pr)}"/>`;
+    s += ffig(cx, base, u, 'stand', '#6E8F86', { op: 0.55 });
+    if (on('rel')) { s += ffig(mid - 1.0 * u, base, u, 'stand', '#C9A77E', { op: 0.55 }); s += `<path d="M${cx} ${base - 1.25 * u} Q ${mid - 0.4 * u} ${base - 1.5 * u} ${mid - 1.0 * u} ${base - 1.25 * u}" stroke="#D9A43A" stroke-width="${1 + 3 * pr}" fill="none"/>`; }
+    if (on('body')) { s += `<circle cx="${cx + 3}" cy="${base - 1.25 * u}" r="${0.05 * u * (0.7 + 0.5 * pr)}" fill="#C2603A"/>`; for (let i = 0; i < 10; i++) s += `<circle cx="${cx + Math.cos(i) * 0.45 * u}" cy="${base - (0.4 + (i % 4) * 0.35) * u}" r="${2 + 2 * pr}" fill="#F6F1E7" stroke="#B9C2BE"/>`; const chx = cx + 0.95 * u, chy = base - 1.5 * u; s += `<path d="M${chx - 10} ${chy - 14} L${chx + 10} ${chy + 14} M${chx + 10} ${chy - 14} L${chx - 10} ${chy + 14}" stroke="#8C6A8E" stroke-width="7" stroke-linecap="round"/>` + [[-10, -14], [10, -14], [-10, 14], [10, 14]].map(([a, b]) => `<circle cx="${chx + a}" cy="${chy + b}" r="${2 + 4 * pr}" fill="#D9A43A"/>`).join(''); }
+    if (on('brain')) { s += `<ellipse cx="${cx}" cy="${base - 1.62 * u}" rx="${0.11 * u}" ry="${0.08 * u}" fill="#9DB4AA"/>`; for (let i = 0; i < (pr > 0.5 ? 8 : 3); i++) s += `<line x1="${cx - 0.08 * u + i * 3}" y1="${base - 1.66 * u}" x2="${cx + 0.08 * u - i * 2}" y2="${base - 1.58 * u}" stroke="#3E8E74" stroke-width="${1 + pr}"/>`; }
+    if (on('mind')) s += `<ellipse cx="${cx}" cy="${base - 1.95 * u}" rx="${0.22 * u}" ry="${0.05 * u}" fill="none" stroke="#D9A43A" stroke-width="${1 + 2 * pr}"/>`;
+    s += fpill(mid, top + 10, pr > 0.5 ? 'With practice' : 'Without practice', pr > 0.5 ? '#3E8E74' : '#7D8A86', 13);
+    if (lit) s += fpill(mid, vh - 14, { body: 'Body', brain: 'Brain', rel: 'Relationships', mind: 'Mind' }[lit], '#C2603A', 12);
+  } else if (m === 'breath') {
+    const u = Math.min((vh - top - 70) / 1.6, vw / 3.2), base = floorY, b = BRE.padUsed ? BRE.v : 0.5;
+    s += ffig(mid, base, u, F.wish ? 'sitHeart' : 'sitCalm', '#6E8F86', { op: 0.6 });
+    [-1, 1].forEach((k) => (s += `<ellipse cx="${mid + k * 0.07 * u}" cy="${base - 1.05 * u}" rx="${(0.06 + 0.03 * b) * u}" ry="${(0.1 + 0.04 * b) * u}" fill="#E8B7A0" opacity=".85"/>`));
+    s += `<rect x="${mid - 1.0 * u}" y="${top + 6}" width="${2.0 * u}" height="44" rx="8" fill="#F6F1E7" stroke="${line}"/>` + ftxt(mid, top + 64, 'Your breath', ink, 12);
+    if (F.reason === 'phys' || F.wish) { const harm = F.wish === 'harm'; s += `<rect x="${mid + 0.7 * u}" y="${base - 22}" width="40" height="10" rx="3" fill="#C2603A" transform="rotate(${harm ? -18 : -6} ${mid + 0.7 * u} ${base - 17})"/><rect x="${mid + 0.7 * u + 48}" y="${base - 22}" width="40" height="10" rx="3" fill="#3E8E74" transform="rotate(${harm ? 0 : -6} ${mid + 0.7 * u + 48} ${base - 17})"/>` + ftxt(mid + 0.7 * u + 20, base + 4, 'Accelerator', ink, 11) + ftxt(mid + 0.7 * u + 68, base + 18, 'Brakes', ink, 11); if (F.wish) s += fpill(mid, base - 2.0 * u, harm ? 'Wishing harm: out of step' : 'Wishing well: in step', harm ? '#C2603A' : '#3E8E74', 12); }
+    if (F.reason === 'phil') s += fpill(mid + 0.6 * u, base - 1.35 * u, 'Outside air, now inside you', '#C2603A', 11);
+    if (F.reason === 'neuro') s += fpill(mid, top + 82, 'And the brain’s guess at the next one', '#C2603A', 11);
+    if (F.reason === 'psych') s += fpill(mid, base - 2.0 * u, F.steer ? 'You steer it' : 'It breathes on its own', F.steer ? '#C2603A' : '#3E8E74', 12);
+  } else if (m === 'plane') {
+    const pw = Math.min(vw - 40, 440), py = vh - 70;
+    s += `<polygon points="${mid - pw / 2},${py + 34} ${mid + pw / 2},${py + 34} ${mid + pw / 2 - 50},${py - 24} ${mid - pw / 2 + 50},${py - 24}" fill="#DCE6E0" stroke="${line}"/>`;
+    const plt = [mid - pw * 0.2, py - 4], pk = [mid + pw * 0.22, py];
+    s += `<rect x="${plt[0] - 46}" y="${plt[1] - 44}" width="92" height="44" fill="#D9B98A"/><ellipse cx="${plt[0]}" cy="${plt[1] - 44}" rx="46" ry="10" fill="#E5CBA2"/>`;
+    s += `<polygon points="${pk[0] - 20},${pk[1]} ${pk[0] + 20},${pk[1]} ${pk[0]},${pk[1] - 110}" fill="#C2603A"/>`;
+    s += ftxt(mid, py + 56, 'The plane: open possibility', ink, 12) + ftxt(plt[0], plt[1] - 62, 'A plateau: a mood', ink, 11) + ftxt(pk[0], pk[1] - 118, 'A peak: one thought', ink, 11);
+    if (sm.doors > 0.3) DOORS2D.forEach((d, i) => { const x = mid - pw / 2 + 40 + i * (pw - 80) / (DOORS2D.length - 1); s += `<path d="M${x - 9} ${py - 24} L${x - 9} ${py - 50} L${x + 9} ${py - 50} L${x + 9} ${py - 24}" fill="none" stroke="${F.door === d ? '#D9A43A' : '#1E4D47'}" stroke-width="3"/>`; });
+    let lp = [mid, py + 16];
+    if (F.stuck === 'peak' || F.lampAt === 'peak') lp = [pk[0], pk[1] - 118 + 8 + 14];
+    if (F.stuck === 'plateau' || F.lampAt === 'plateau') lp = [plt[0], plt[1] - 54];
+    s += flamp(lp[0], lp[1], 8, 1);
+    if (F.stuck) s += fpill(mid, top + 12, F.stuck === 'peak' ? 'Stuck on a peak' : 'Stuck on a plateau', '#C2603A', 13);
+    else if (F.move) s += fpill(mid, top + 12, 'Moving freely: presence', '#3E8E74', 13);
+    if (F.door) s += fpill(mid, top + 36, F.door, '#C2603A', 12);
+  }
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = s + '</svg>';
+}
+const DOORS2D = ['Sitting meditation', 'Walking meditation', 'Yoga', 'Tai chi', 'Qigong', 'Centering prayer', 'Compassion practice', 'A walk in nature', 'Mindful dishes'];
+
+/* ================= lesson helpers (shared with Chapters 19 to 24) ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 6;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.innerHTML = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else if (o[2] === false) { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function reflect(el, q, opts, onAny) { quiz(el, q, opts.map((o) => [o[0], o[1]]), null, onAny); }
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex (or several), rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    const ok = Array.isArray(r[1]) ? r[1].includes(+b.dataset.j) : +b.dataset.j === r[1];
+    if (ok) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.innerHTML = r[2]; onEach && onEach(+row.dataset.i, +b.dataset.j); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.innerHTML = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* the browser's own voice, for the practice only; off unless you turn it on, and every line is on the screen too */
+let voiceOn = false;
+const canSpeak = 'speechSynthesis' in window;
+function speak(html) { if (!voiceOn || !canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(html.replace(/<[^>]+>/g, '').replace(/[“”]/g, '')); u.rate = 0.86; speechSynthesis.speak(u); } catch (_) {} }
+const hush = () => { try { canSpeak && speechSynthesis.cancel(); } catch (_) {} };
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx(); speak(t);
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); hush(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+/* the breath pad: hold it while you breathe in, let go as you breathe out; the scene follows your own breath */
+const padRow = (txt) => `<div class="padrow"><button type="button" class="pad" id="pad" aria-pressed="false">Hold while you breathe in</button><p>${txt || 'Optional. Hold the circle while you breathe in, let go as you breathe out. The lantern rides your own breath.'}</p></div>`;
+function bindPad() {
+  const p = $('#pad'); if (!p) return;
+  const on = (e) => { e.preventDefault(); if (ST.mode === 'breath' && ST.F.reason === 'psych' && !ST.F.steer) { ST.F.steer = 1; screenEl.querySelectorAll('#sw button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === '1'))); } BRE.hold = true; BRE.padUsed = true; p.classList.add('on'); p.setAttribute('aria-pressed', 'true'); p.textContent = 'Breathing in… let go to breathe out'; dirty(); };
+  const off = () => { if (!BRE.hold) return; BRE.hold = false; p.classList.remove('on'); p.setAttribute('aria-pressed', 'false'); p.textContent = 'Hold while you breathe in'; dirty(); };
+  p.addEventListener('pointerdown', (e) => { on(e); try { p.setPointerCapture(e.pointerId); } catch (_) {} });
+  p.addEventListener('pointerup', off); p.addEventListener('pointercancel', off); p.addEventListener('lostpointercapture', off);
+  p.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) on(e); });
+  p.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') off(); });
+  p.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
+/* ---------------- setting the scene for a screen ---------------- */
+function stage(o = {}) {
+  ST.mode = o.mode || 'cafe'; ST.F = Object.assign(mkF(), o.F || {});
+  ST.yaw = 0; ST.pitch = 0; ST.zoom = 1;
+  placeOverlays(); dirty();
+}
+const setF = (o) => { Object.assign(ST.F, o); placeOverlays(); dirty(); };
+function buzzNow() { ST.buzzAt = performance.now(); dirty(); later(dirty, 1900); }
+function pull() { ST.pullAt = performance.now(); dirty(); later(dirty, 2400); }
+const pickBind = (sel, fn) => screenEl.querySelectorAll(sel + ' button').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset.k, b); }));
+const SEA_LOST = { lamp: 'lost', weather: 2, tags: BOAT_TAGS };
+const SEA3 = { lamp: 'deep', open: 1, kind: 2, others: 1, weather: 1 };
+
+/* ================= the lesson ================= */
+const done = {};
+let sayPick = -1;     /* what you did at the café; kept only while the page is open */
+const SAY = [
+  { t: '“Sorry, go on.” You leave the phone where it is.' },
+  { t: 'Put the phone away. “Sorry, I got distracted. Can we start over? I want to hear this.”' },
+  { t: 'Check the message quickly, then listen.' },
+  { t: 'Nod. She said it’s nothing.' }
+];
+const S = [];
+const NSTEP = 10;
+const stepTag = (n) => layer(3, `step ${n} of ${NSTEP}`);
+const AFTER = { you: 'sit', friend: 'sitBack', say: { who: 'friend', t: '“Anyway. It’s nothing.”' } };
+
+/* ---------------- Part 1: the café, the gist and the shape ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Go to the café', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 6, before you sit down.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws mostly on his book <i>Aware: The Science and Practice of Presence</i>, and on <i>The Mindful Therapist</i>, <i>Brainstorm</i>, <i>The Power of Showing Up</i>, his <i>Pocket Guide</i> and his course.</p>
+   <p><b>Chapter 6, the Wheel of Awareness.</b> Picture your mind as a wheel. The hub in the middle is the knowing: being aware. The rim holds everything you can know: your senses, your body, your thoughts and feelings, your connections. The spoke is your attention, aimed at one point on the rim.</p>
+   <p><b>Chapter 7, the plane of possibility.</b> A thought is a peak, here for certain. A mood is a plateau that makes some thoughts more likely. Underneath is the plane, open possibility, which Siegel proposes is where the hub’s awareness comes from.</p></div>`,
+  enter() { stage({ mode: 'cafe', F: { who: 0, friend: 'sit' } }); },
+  bind() { quiz($('#q'), 'In the Wheel of Awareness, what is the hub?', [
+    ['The knowing: being aware itself.', 'Yes. Hold on to that; this chapter goes down to it.', true],
+    ['Everything you’re aware of: sounds, feelings, thoughts.', 'That’s the rim, the things you know. Try again.', false],
+    ['Where you aim your attention.', 'That’s the spoke. Try again.', false]], () => pass()); } });
+
+S.push({ id: 'scene', part: 1, name: 'The café', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Saturday, at a café</h2>
+  <p class="key">You and a friend, over coffee.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>What do you do?</b>
+   <p class="small">There’s no wrong answer. Your choice comes back at the end, and nothing is saved.</p>
+   <div class="opts" id="pk">${SAY.map((p, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${p.t}</button>`).join('')}</div>
+   <p class="fb" id="pfb" role="status"></p></div>`,
+  enter() { stage({ mode: 'cafe', F: { friend: 'sit' } }); },
+  bind() {
+    paced($('#pc'), [
+      ['Saturday afternoon. A café. Your friend sits across from you.', 3600],
+      ['She leans in. “I haven’t told anyone this yet.”', 4200, () => setF({ friend: 'sitIn', say: { who: 'friend', t: '“I haven’t told anyone this yet.”' } })],
+      ['“I think I’m going to leave my job.”', 4200, () => setF({ say: { who: 'friend', t: '“I think I’m going to leave my job.”' } })],
+      ['Your phone buzzes on the table.', 3200, () => { setF({ say: null }); buzzNow(); }],
+      ['You glance at it. Just for a second.', 3600, () => setF({ you: 'sitGlance', phone: 1 })],
+      ['When you look up, she’s leaning back.', 3800, () => setF({ you: 'sit', phone: 0, friend: 'sitBack' })],
+      ['“Anyway,” she says. “It’s nothing.”', 4600, () => setF(AFTER)]
+    ], () => { setF(AFTER); $('#q').hidden = false; later(() => reveal($('#q')), 150); });
+    screenEl.querySelectorAll('#pk .opt').forEach((b) => (b.onclick = () => {
+      sayPick = +b.dataset.i; screenEl.querySelectorAll('#pk .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#pfb').textContent = 'Hold on to that. We’ll come back to the café at the end.'; reveal($('#pfb')); pass();
+    }));
+  } });
+
+S.push({ id: 'known', part: 1, name: 'Something you know', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Start from something you know</h2>
+  <p class="key">Your body can be in one place while your mind is somewhere else.</p>
+  <p>You’ve read a whole page and taken in nothing. You’ve nodded through a story you didn’t hear. At the café, for one second, your body was at the table and your mind was in your phone.</p>
+  <div class="try" id="q"></div>
+  <div class="aha" id="got" hidden><b>A word for having both here</b><p>Siegel calls it <b>presence</b>: showing up in awareness. This chapter is about what presence is, how to grow it, and what it does for you and for the people around you.</p></div>`,
+  enter() { stage({ mode: 'cafe', F: AFTER }); },
+  bind() {
+    quiz($('#q'), 'When you glanced at the phone, where were you?', [
+      ['My body was at the table; my mind was on the phone.', 'Yes. Two places at once, and she could tell.', true],
+      ['Fully at the table. It was only a second.', 'Look at her: she leaned back. Even a second can say “not now”. Try again.', false],
+      ['Nowhere at all.', 'You were somewhere: your mind went to the phone. Try again.', false]], () => { got(); pass(); });
+  } });
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The gist</h2>
+  <p class="gist">Presence is being here, wide awake and open to what’s happening now, inside you and with the people around you. You can grow it with three skills: focused attention, open awareness and kind intention.</p>
+  <p>Siegel teaches an ancient picture with his breath practice: the mind is like the ocean. On top, the water may be calm, choppy or stormy. Deep down, it’s calm and clear.</p>
+  <div class="row"><button type="button" class="btn ghost" id="dive">See the café as the sea</button></div>
+  <div class="try" id="q"></div>
+  <p class="small">Not a fan of water? Siegel notes that some people prefer the Wheel’s hub to the ocean. The calm deep and the hub are the same idea.</p>`,
+  enter() { stage({ mode: 'cafe', F: AFTER }); },
+  bind() {
+    $('#dive').onclick = () => { clearTimers(); stage({ mode: 'sea', F: Object.assign({}, SEA_LOST) }); caption('<b>Your mind at the café:</b> a storm up top, and you, the lantern, pulled up among the boats.', 6000); later(() => caption('<b>Deep down, it’s still calm and clear.</b> This chapter is about getting there.', 5600), 6400); };
+    quiz($('#q'), 'Checkpoint: which one is presence?', [
+      ['Your friend talks; you nod while you plan what to say next.', 'Your body’s there, but your mind is busy with your reply. Try again.', false],
+      ['You wash the dishes, feeling the warm water; when your mind drifts, you bring it back.', 'Yes. Here, now, and open: that’s presence, even at the sink.', true],
+      ['You sit very still and try to think of nothing at all.', 'Presence isn’t an empty mind. It’s being open to whatever is happening. Try again.', false]], () => pass());
+  } });
+
+const SHAPE = {
+  fa: ['<b>Focused attention: hold the line.</b> Aim your attention, at your breath for example, notice when it drifts, and bring it back.', () => { stage({ mode: 'sea', F: { lamp: 'line', weather: 2, tags: BOAT_TAGS } }); later(() => setF({ lamp: 'deep' }), 900); }],
+  oa: ['<b>Open awareness: look up from the deep.</b> Rest in the knowing, and let thoughts and feelings pass overhead like boats.', () => stage({ mode: 'sea', F: { lamp: 'deep', open: 1, weather: 2, tags: BOAT_TAGS } })],
+  ki: ['<b>Kind intention: send warmth.</b> Set your mind toward care, for other people and for yourself.', () => stage({ mode: 'sea', F: { lamp: 'deep', open: 1, kind: 2, others: 1, weather: 2, otherTags: 1 } })],
+  all: ['<b>All three, together: presence.</b> Steady, open and warm, whatever the weather up top.', () => stage({ mode: 'sea', F: Object.assign({}, SEA3, { weather: 2 }) })]
+};
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape</h2>
+  <div class="shape"><p>Siegel calls them the <b>three pillars of mind training</b>. Research reviews find all three build well-being, and they help each other.</p>
+  <p><b>Focused attention:</b> hold the line.</p><p><b>Open awareness:</b> look up from the deep.</p><p><b>Kind intention:</b> send warmth.</p></div>
+  <p class="small">Tap each one to see it in the sea.</p>
+  <div class="pick" id="pk"><button type="button" data-k="fa" aria-pressed="false">Hold the line</button><button type="button" data-k="oa" aria-pressed="false">Look up</button><button type="button" data-k="ki" aria-pressed="false">Send warmth</button><button type="button" data-k="all" aria-pressed="false">All three</button></div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  <div class="try"><b>Checkpoint: which pillar is this?</b><div id="srt"></div></div>
+  <p class="small">Only need the gist today? <button type="button" class="link" id="jump">Jump to the wrap-up</button></p>`,
+  enter() { stage({ mode: 'sea', F: Object.assign({}, SEA_LOST) }); },
+  bind() {
+    pickBind('#pk', (k) => { clearTimers(); SHAPE[k][1](); $('#wt').innerHTML = SHAPE[k][0]; });
+    sortRows($('#srt'), [
+      ['Your mind drifts to tomorrow; you notice, and come back to your breath.', 0, 'Yes: focused attention. Noticing and coming back is the skill.', 'This one is about aiming and coming back. Look again.'],
+      ['A worry passes. You see it, and let it go by without following it.', 1, 'Yes: open awareness, watching from the deep.', 'This one is about watching without climbing aboard. Look again.'],
+      ['You wish the people near you well, and yourself too.', 2, 'Yes: kind intention.', 'This one is about warmth. Look again.']
+    ], ['Focused attention', 'Open awareness', 'Kind intention'], () => pass());
+    $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'wrap'));
+  } });
+
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'Presence is being here and open, right now. Three skills build it: focused attention holds the line, open awareness watches from the deep, and kind intention sends warmth.'),
+  enter() { stage({ mode: 'sea', F: Object.assign({}, SEA3) }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2: presence, focused attention, open awareness ---------------- */
+S.push({ id: 'what', part: 2, name: 'Step 1: what presence is', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(1)}<h2>What presence is</h2>
+  <p class="key">Wide awake and receptive to what’s unfolding now, within you and between you and the world.</p>
+  <p>That’s Siegel’s definition. His short version: showing up in awareness. It isn’t a special mood. You can be present in a storm.</p>
+  <p class="small">Change the weather up top. Watch the deep.</p>
+  <div class="pick" id="wx"><button type="button" data-k="0" aria-pressed="false">Calm</button><button type="button" data-k="1" aria-pressed="false">Choppy</button><button type="button" data-k="2" aria-pressed="false">Stormy</button></div>
+  <p><b>Two things presence is not.</b> Not giving up: being present doesn’t mean “anything goes”; it lets you see clearly, so you can choose. And not relaxation: you may or may not feel relaxed. The aim is to be steady and clear, even when it’s choppy.</p>
+  <div class="try"><b>Presence, or not?</b><div id="srt"></div></div>
+  ${deeper(`<p><b>COAL.</b> Siegel’s four features of presence: <b>curiosity</b>, <b>openness</b>, <b>acceptance</b> and <b>love</b>. In COAL, he says, we are present for life.</p><p><b>Presence without words.</b> Sometimes we are simply present, and other people feel it, with nothing said at all.</p>`)}`,
+  enter() { stage({ mode: 'sea', F: { lamp: 'deep', weather: 1, sides: 1 } }); },
+  bind() {
+    pickBind('#wx', (k) => { setF({ weather: +k }); caption(`<b>${['Calm', 'Choppy', 'Stormy'][+k]} up top.</b> Deep down, still calm and clear.`, 3600); });
+    sortRows($('#srt'), [
+      ['Letting a hard feeling be there, and noticing it.', 0, 'Yes. Siegel says presence welcomes whatever comes, instead of avoiding it.', 'Noticing what’s there, even when it’s hard, is exactly it. Look again.'],
+      ['Shrugging “whatever” and never deciding anything.', 1, 'Right: presence isn’t passivity. It’s actively open, so you can see clearly and choose.', 'Presence is open, not passive. Look again.'],
+      ['Waiting until you feel completely relaxed before you can be present.', 1, 'Right: reflection isn’t relaxation. You can be present whether or not you feel calm.', 'You don’t need to feel relaxed first. Look again.']
+    ], ['Presence', 'Not presence'], () => pass());
+  } });
+
+S.push({ id: 'fa', part: 2, name: 'Step 2: focused attention', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(2)}<h2>Pillar 1: focused attention</h2>
+  <p class="key">Aim your attention, keep it there, notice when it wanders, and bring it back.</p>
+  <p>In the Wheel, this is the spoke. In the sea, it’s the line down to the calm. Siegel names four parts: directing, sustaining, noticing a drift, and redirecting. Noticing a drift even has a scientific name: <b>salience monitoring</b>.</p>
+  <div class="row"><button type="button" class="btn ghost" id="pull">Send a distraction</button></div>
+  <p>Here’s the part most people miss. Drifting isn’t failure. Focusing is like tightening a muscle, drifting is like letting it relax, and coming back is the next tightening. You don’t need to make distractions; the mind does that by itself. Your job is the kind return.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>Three skills, three circuits.</b> Staying focused, noticing a distraction, and steering back each rely on different brain circuits, and breath practice trains all three.</p><p><b>It grows the brain.</b> With repetition, breath practice has been shown to grow brain areas tied to attention, emotion and empathy.</p><p><b>Guided and pulled.</b> Sometimes you choose where attention goes; sometimes something pulls it, like a bear crossing the trail. You need both, and the skill is moving between them.</p>`)}`,
+  enter() { stage({ mode: 'sea', F: { lamp: 'deep', weather: 1, tags: ['', '', 'Tomorrow’s list', '', ''] } }); },
+  bind() {
+    $('#pull').onclick = () => { pull(); caption('<b>Pulled up</b> by a thought… <b>noticed</b>… and back down the line.', 3800); };
+    quiz($('#q'), 'In one minute of resting on your breath, your mind wanders ten times, and ten times you come back. In Siegel’s terms, what happened?', [
+      ['Ten reps of the workout.', 'Yes. Every notice-and-return strengthens attention. That’s the training.', true],
+      ['Ten failures.', 'Wandering is what minds do. What counts is coming back. Try again.', false],
+      ['Proof you can’t do this.', 'It’s proof you’re human, and that you’re practising. Try again.', false]], () => pass());
+  } });
+
+let driftN = 0, driftOn = false;
+S.push({ id: 'xdrift', part: 2, name: 'Extra: catch your mind wandering', next: 'Next', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: catch your mind wandering</h2>${extraNote}
+  <p class="key">For one minute, rest your attention on your breath. Each time you notice you’ve drifted, tap the button, then come back.</p>
+  <p class="small">Keep your eyes open, softly. There’s no right number.</p>
+  <div class="row"><button type="button" class="btn" id="dgo">Start one minute</button><button type="button" class="link" id="dend" hidden>End early</button></div>
+  <div id="drun" hidden><div class="tbar"><i id="dbar"></i></div><button type="button" class="drift" id="dtap">I drifted, and I’m back</button><p class="count" id="dn" aria-live="polite">0</p></div>
+  <div class="aha" id="got" hidden><b>What you just did</b><p id="dres"></p></div>`,
+  enter() { driftOn = false; stage({ mode: 'sea', F: { lamp: 'deep', weather: 1 } }); },
+  leave() { driftOn = false; },
+  bind() {
+    const finish = () => {
+      if (!driftOn) return; driftOn = false; $('#drun').hidden = true; $('#dend').hidden = true; $('#dgo').hidden = false; $('#dgo').textContent = 'Try another minute';
+      $('#dres').innerHTML = driftN ? `You caught your mind <b>${driftN}</b> ${driftN === 1 ? 'time' : 'times'}. Each catch was one rep: noticing a drift and coming back is the workout. In Siegel’s words, the mind has a mind of its own; your job is the kind return.` : 'No catches this time. Sometimes the mind stays put, and sometimes it wanders without our noticing. Both are human. Either way, no judging.';
+      $('#got').hidden = false; reveal($('#got'));
+    };
+    $('#dgo').onclick = () => {
+      clearTimers(); driftN = 0; driftOn = true; $('#dn').textContent = '0'; $('#got').hidden = true; $('#drun').hidden = false; $('#dend').hidden = false; $('#dgo').hidden = true;
+      const bar = $('#dbar'); bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth; bar.style.transition = 'transform 60000ms linear'; bar.style.transform = 'scaleX(1)';
+      later(finish, 60000); reveal($('#drun'));
+    };
+    $('#dend').onclick = () => { clearTimers(); finish(); };
+    $('#dtap').onclick = () => { if (!driftOn) return; driftN++; $('#dn').textContent = String(driftN); pull(); };
+  } });
+
+S.push({ id: 'oa', part: 2, name: 'Step 3: open awareness', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(3)}<h2>Pillar 2: open awareness</h2>
+  <p class="key">Rest in the knowing itself, open to whatever comes, without getting lost in it.</p>
+  <p>The breath has brought you down to the calm. From here you can watch the surface: thoughts, feelings and memories pass overhead like boats. You see them. You don’t have to climb aboard.</p>
+  <div class="row"><button type="button" class="btn ghost" id="up">Look up from the deep</button><button type="button" class="link" id="side" hidden>Back to the side view</button></div>
+  <p>In Chapter 6’s words, the knowing (the hub) is different from what you know (the rim). Telling them apart, Siegel writes, is a deep source of freedom: you stop mistaking yourself for whatever is passing through.</p>
+  <div class="try"><b>Lost on the surface, or watching from the deep?</b><div id="srt"></div></div>
+  ${deeper(`<p><b>RAIN, for a hard feeling.</b> Before leaving home for college, Siegel’s patient Sara used RAIN with her anxiety: <b>Recognize</b> it, <b>Accept</b> it, <b>Investigate</b> it, and <b>Not identify</b> with it. It was a point on the rim, not who she was. RAIN comes from the psychologists Tara Brach and Jack Kornfield.</p>`)}
+  <div class="soft"><p><b>Go gently.</b> For some people, especially after hard times, the open deep can feel unfamiliar or unsettling at first. It’s fine to open your eyes, change the practice, or stop. If something hard comes up, talk to someone you trust, or a therapist.</p></div>`,
+  enter() { stage({ mode: 'sea', F: { lamp: 'deep', open: 1, weather: 1, tags: ['A sound', 'A feeling', 'A memory', 'A worry', 'A plan'] } }); },
+  bind() {
+    $('#up').onclick = () => { setF({ under: 1, lampTag: 0 }); $('#up').hidden = true; $('#side').hidden = false; caption('<b>From the deep:</b> boats pass overhead. You see them. They don’t carry you off.', 5600); };
+    $('#side').onclick = () => { setF({ under: 0, lampTag: 1 }); $('#up').hidden = false; $('#side').hidden = true; };
+    sortRows($('#srt'), [
+      ['“I’m anxious. I’m just an anxious person.”', 0, 'Yes: lost on the surface. The feeling has become “who I am”.', 'Here the feeling has become an identity. Look again.'],
+      ['“There’s anxiety here. I can feel it in my chest.”', 1, 'Yes: watching from the deep. You have a feeling; you’re not the feeling.', 'This one notices the feeling from a little distance. Look again.'],
+      ['“That worry again. I see it. I don’t have to follow it.”', 1, 'Yes: from the deep, a worry is a boat going by.', 'This one sees the worry without boarding it. Look again.']
+    ], ['Lost on the surface', 'From the deep'], () => pass());
+  } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, 'Focused attention holds the line, and comes back kindly each time the mind wanders. Open awareness watches thoughts and feelings pass, from the calm below.'),
+  enter() { stage({ mode: 'sea', F: { lamp: 'deep', open: 1, weather: 1 } }); BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 3: kind intention, inward, and the practice ---------------- */
+S.push({ id: 'ki', part: 3, name: 'Step 4: kind intention', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(4)}<h2>Pillar 3: kind intention</h2>
+  <p class="key">Set your mind toward care, compassion and love, for others and for yourself.</p>
+  <p>Siegel calls it a state of mind: a caring motivation that readies you to be kind, not only to people you know or who seem like you, but to a widening circle.</p>
+  <div class="row"><button type="button" class="btn ghost" id="warm">Send warmth</button></div>
+  <p>He names three ingredients. <b>Kindness</b> readies you to be open and caring. <b>Empathy</b> readies you to feel with someone and understand. <b>Compassion</b> readies you to connect around suffering: you sense it, imagine what might ease it, and try to help.</p>
+  <p>Kindness, in his words, honors each other’s vulnerability. It’s a strength, not a weakness.</p>
+  <div class="try"><b>Which ingredient is this?</b><div id="srt"></div></div>
+  ${deeper(`<p><b>Empathy alone can overwhelm.</b> The social neuroscientist Tania Singer found that training empathic resonance alone can lead to distress, while compassion training activates circuits of care, and keeps balance.</p><p><b>Two questions.</b> In studies with a photo of a terrible accident, people who asked “What if that were me?” could be overwhelmed and shut down. People who asked “How does that person feel?” had more inner resources to help.</p>`)}
+  ${deeper(`<p><b>The three G’s.</b> Siegel names three natural outcomes of living with integration: being <b>grateful</b> for life, <b>generous</b> to yourself and others, and <b>giving back</b> to those in need.</p><p><b>3G-2P.</b> His reminder for connecting time: bring those three G’s to two P’s, <b>people</b> and the <b>planet</b>.</p>`, 'Go deeper: the three G’s')}`,
+  enter() { stage({ mode: 'sea', F: { lamp: 'deep', open: 1, others: 1, weather: 1, otherTags: 1 } }); },
+  bind() {
+    $('#warm').onclick = () => { setF({ kind: 1 }); caption('<b>Warmth spreads out</b> to the people near you, and on, to everyone.', 5000); };
+    sortRows($('#srt'), [
+      ['Feeling with your friend, and understanding what it’s like for her.', 1, 'Yes: empathy.', 'Feeling with and understanding: look again.'],
+      ['Seeing she’s hurting, imagining what might help, and offering it.', 2, 'Yes: compassion. Sense it, imagine, act.', 'This one goes from noticing suffering to helping. Look again.'],
+      ['Treating her with care, expecting nothing back.', 0, 'Yes: kindness.', 'Care, with nothing expected back: look again.']
+    ], ['Kindness', 'Empathy', 'Compassion'], () => pass());
+  } });
+
+S.push({ id: 'inner', part: 3, name: 'Step 5: kindness, turned inward', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(5)}<h2>Kindness, turned inward</h2>
+  <p class="key">Kind intention includes you. Siegel calls it inner compassion.</p>
+  <p>The researcher Kristin Neff describes self-compassion in three parts, and Siegel draws on them. <b>Being mindful:</b> noticing your pain without fighting it. <b>Self-kindness:</b> treating yourself as you would a best friend. <b>Common humanity:</b> remembering that mistakes and pain are part of being human.</p>
+  <div class="try" id="q"></div>
+  <div class="try" id="t2" hidden><b>Now sort these three lines into Neff’s three parts.</b><div id="srt"></div></div>
+  <p>The same goes for practice. When your mind wanders, Siegel’s advice is to skip the beating-yourself-up and come back gently, one breath at a time.</p>`,
+  enter() { stage({ mode: 'sea', F: { lamp: 'deep', open: 1, kind: 1, others: 1, weather: 1 } }); },
+  bind() {
+    reflect($('#q'), 'You stub your toe on the table leg. What do you say to yourself?', [
+      ['“Ugh. So clumsy!”', 'Most of us do this. Siegel calls it the moment with no self-compassion. Here’s the other way: notice the pain, and treat yourself the way you’d treat a best friend.'],
+      ['“Ouch. That hurts. Anyone could do that.”', 'That’s inner compassion: noticing the pain, being gentle, and remembering it’s simply human to be distracted.']
+    ], () => { $('#t2').hidden = false; setF({ kind: 2 }); caption('<b>And warmth comes back to you.</b>', 4000); later(() => reveal($('#t2')), 150); });
+    sortRows($('#srt'), [
+      ['“Ouch. That really hurts.”', 0, 'Yes: being mindful of the pain, without resisting it.', 'This one just notices the pain. Look again.'],
+      ['“Easy now. Let me look after that.”', 1, 'Yes: self-kindness, as with a best friend.', 'This one is gentle care. Look again.'],
+      ['“Everyone bumps into things.”', 2, 'Yes: common humanity. You’re not the only one.', 'This one remembers other people. Look again.']
+    ], ['Mindful', 'Self-kindness', 'Common humanity'], () => pass());
+  } });
+
+S.push({ id: 'xwish', part: 3, name: 'Extra: wish well, wish harm', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: wish well, wish harm</h2>${extraNote}
+  <p class="key">In an informal test, Siegel measured his family members’ hearts while they held different wishes in mind.</p>
+  <p>He measured heart-rate variability, which shows how the body’s accelerator and brakes are working together. When they wished others harm, the system went out of balance. When they wished others well, it balanced: the two branches stayed different, and linked.</p>
+  <div class="pick" id="ws"><button type="button" data-k="harm" aria-pressed="false">Wishing harm</button><button type="button" data-k="well" aria-pressed="false">Wishing well</button></div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  <p class="small">It was a small, informal test, not a formal study, and the model shows only “in step” or “out of step”. Siegel’s point: the body listens to the mind’s intentions.</p>`,
+  enter() { stage({ mode: 'breath', F: { wish: 'well' } }); },
+  bind() { pickBind('#ws', (k) => { setF({ wish: k }); $('#wt').innerHTML = k === 'harm' ? '<b>Wishing harm:</b> accelerator and brakes out of step.' : '<b>Wishing well:</b> accelerator and brakes in step, each doing its part.'; }); } });
+
+const PRACTICE = [
+  ['Sit in a way that works for you. Keep your eyes open, softly, so you can read.', 7000, () => setF({ lamp: 'line', weather: 1, open: 0, kind: 0 })],
+  ['Let your attention find your breath, wherever you feel it most: the nostrils, the chest or the belly.', 9500, () => setF({ lamp: 'deep' })],
+  ['Ride the wave of the breath. In… and out.', 9500],
+  ['Your mind will wander. That’s what minds do.', 8000, () => later(pull, 1500)],
+  ['When you notice it has, gently bring it back to the breath.', 9500],
+  ['The mind is like the ocean. Up top, the water may be calm, choppy or stormy.', 8500],
+  ['Deep down, it’s calm and clear. The breath has brought you here.', 8500],
+  ['From here, let whatever comes up, a thought, a feeling, a memory, pass overhead.', 10500, () => setF({ open: 1 })],
+  ['You don’t have to follow it. Just notice it, from down here.', 9500],
+  ['Now, silently, wish others well. <small>May all living beings be happy, healthy and safe.</small>', 10500, () => setF({ kind: 1, others: 1 })],
+  ['<small>May they flourish and thrive.</small>', 7500],
+  ['Now turn it toward yourself. <small>May I be happy. May I be healthy. May I be safe. May I flourish.</small>', 12000, () => setF({ kind: 2 })],
+  ['Be present for whatever comes up as you say them. Feeling awkward is normal.', 8500],
+  ['Find the breath again, and ride its wave.', 8500],
+  ['Take a deeper, more intentional breath, and let the practice end.', 7500]
+];
+S.push({ id: 'practice', part: 3, name: 'Step 6: try it', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(6)}<h2>Try it: the three pillars</h2>
+  <p class="key">A short practice: all three pillars, one after another. About two and a half minutes.</p>
+  <p class="small"><b>Siegel’s starting tips:</b> stay awake (if you’re sleepy, open your eyes wider or sit up); reflection isn’t relaxation; let the breath fill your awareness, rather than commenting on it; and be kind to yourself. In a group, he adds, agree ahead of time to gently wake anyone who starts to snore.</p>
+  ${padRow()}
+  ${canSpeak ? '<div class="voice"><button type="button" class="hsw" role="switch" aria-checked="false" id="vsw"><span class="knob" aria-hidden="true"></span><span><b>Read it to me</b>Your browser’s voice reads each line. Every line stays on the screen too.</span></button></div>' : ''}
+  <div class="try" id="pc">${pacedBox('When you’re ready.', 'Start the practice')}</div>
+  <div class="try" id="q" hidden></div>
+  <div class="soft"><p>If anything feels like too much, open your eyes, change the practice, or stop. That’s part of practising too.</p></div>`,
+  enter() { stage({ mode: 'sea', F: { lamp: 'line', weather: 1, tags: ['', 'A thought', '', 'A feeling', ''] } }); },
+  leave() { hush(); },
+  bind() {
+    bindPad();
+    const vsw = $('#vsw'); if (vsw) { vsw.setAttribute('aria-checked', String(voiceOn)); vsw.onclick = () => { voiceOn = !voiceOn; vsw.setAttribute('aria-checked', String(voiceOn)); if (!voiceOn) hush(); }; }
+    paced($('#pc'), PRACTICE, () => {
+      hush(); $('#q').hidden = false; pass();
+      reflect($('#q'), 'What did you notice?', [
+        ['I felt calmer.', 'Lovely. Calm is welcome, though it isn’t the goal: Siegel says reflection is about being steady and clear, whether or not you feel relaxed.'],
+        ['My mind kept wandering.', 'Then you got lots of reps. Each return builds the muscle.'],
+        ['The kind wishes felt awkward.', 'Very common, Siegel says, especially turning kindness inward. For many people it gets easier once it’s less new.'],
+        ['Not much, really.', 'That’s fine. Every practice is different, and a little is better than none.']
+      ]);
+      later(() => reveal($('#q')), 150);
+    });
+  } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, 'Kind intention sends warmth outward, and back to you. You’ve tried all three pillars in one short practice.'),
+  enter() { stage({ mode: 'sea', F: Object.assign({}, SEA3) }); BK && BK.finish(3, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 4: the plane, many doors, the breath ---------------- */
+S.push({ id: 'plane', part: 4, name: 'Step 7: presence on the plane', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(7)}<h2>Presence on the plane</h2>
+  <p class="key">Presence is moving freely: from a thought, to a mood, to open possibility, and back.</p>
+  <p>On Chapter 7’s map, a peak is one thought, a plateau is a mood, and the plane is open possibility. In <i>The Mindful Therapist</i>, Siegel describes presence as that flexible, open movement: open, now, to whatever is, without getting locked in.</p>
+  <div class="pick" id="mv"><button type="button" data-k="move" aria-pressed="false">Move freely</button><button type="button" data-k="peak" aria-pressed="false">Stuck on a peak</button><button type="button" data-k="plateau" aria-pressed="false">Stuck on a plateau</button></div>
+  <p>What gets in the way? The same peaks, over and over; a mood steering you without your noticing; or judging someone before you’ve really listened.</p>
+  <p>The good news: presence is a skill. Practise the state, and it can become a trait, how you tend to be.</p>
+  ${propLine('The plane is Siegel’s proposal. So is his idea that presence is the doorway through which integration comes.')}
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>Mindful traits.</b> Researchers describe five: being aware of what’s happening as it happens; not being taken over by expectations (nonjudgmental); coming back to your baseline readily (nonreactive); being able to name and describe your inner world; and observing yourself. Some people have them naturally; others build them with practice.</p>`)}
+  ${deeper(`<p><b>Filters.</b> Siegel describes four filters that shape what reaches awareness, spelling SOCK: <b>Sensation</b>, <b>Observation</b>, <b>Conceptualization</b> (ideas and categories) and <b>Knowing</b> (a deep felt sense). When filters are flexible, he writes, that’s living with presence; when they’re rigid or chaotic, showing up fully gets harder.</p>`, 'Go deeper: filters')}`,
+  enter() { stage({ mode: 'plane', F: { move: 1 } }); },
+  bind() {
+    pickBind('#mv', (k) => { setF(k === 'move' ? { move: 1, stuck: '' } : { move: 0, stuck: k }); });
+    quiz($('#q'), 'Which of these is presence, on the plane?', [
+      ['A thought comes, a mood colors it, and you find your way back to open.', 'Yes. Moving freely, and coming back to the plane.', true],
+      ['The same worry, again and again, all day.', 'That’s stuck on a peak. Try again.', false],
+      ['A low mood you haven’t noticed, shaping everything.', 'That’s a plateau steering you. Try again.', false]], () => pass());
+  } });
+
+const DOORTXT = {
+  'Sitting meditation': 'Taught at UCLA’s Mindful Awareness Research Center.', 'Walking meditation': 'Taught at UCLA’s Mindful Awareness Research Center. Siegel’s version: feel the soles of your feet with each step.',
+  Yoga: 'Also taught at UCLA’s Mindful Awareness Research Center.', 'Tai chi': 'A movement practice, also taught at UCLA’s Mindful Awareness Research Center.', Qigong: 'Another movement practice on the same list.',
+  'Centering prayer': 'A form of prayer, on the same list.', 'Compassion practice': 'Wishing others and yourself well, on purpose.',
+  'A walk in nature': 'For poets like John O’Donohue, a walk with an awake mind was a real practice.', 'Mindful dishes': 'Siegel’s own home practice: the water, the sponge, the sound of the tap.'
+};
+S.push({ id: 'doors', part: 4, name: 'Step 8: many doors', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(8)}<h2>Many doors, one daily habit</h2>
+  <p class="key">There are many ways in. Siegel calls the habit time-in.</p>
+  <p><b>Time-in</b> is time you choose to spend, a minute a day, ten minutes, or moments through the day, noticing your inner world. The Wheel of Awareness is one door. Tap others.</p>
+  <div class="chips" id="dr">${DOORS2D.map((d) => `<button type="button" class="opt" data-k="${d}">${d}</button>`).join('')}</div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  <p><b>What every door shares:</b> attention to your intention (knowing what you meant to focus on), awareness of awareness itself, and presence with kindness.</p>
+  <div class="try"><b>Time-in, or not?</b><div id="srt"></div></div>
+  ${deeper(`<p><b>The method isn’t the point.</b> At a workshop with Siegel, the poet John O’Donohue warned that a method can become the goal instead of the way. Being here is what matters, and the test of practice is bringing presence into ordinary moments, many times a day.</p>`)}`,
+  enter() { stage({ mode: 'plane', F: { doors: 1, lampAt: 'plane' } }); },
+  bind() {
+    screenEl.querySelectorAll('#dr .opt').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll('#dr .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); ST.ringAt = performance.now(); setF({ door: b.dataset.k }); $('#wt').innerHTML = `<b>${b.dataset.k}.</b> ${DOORTXT[b.dataset.k]}`; }));
+    sortRows($('#srt'), [
+      ['Washing the dishes, letting the warm water and the plate fill your awareness.', 0, 'Yes. Siegel says time-in can happen at any moment.', 'Everyday chores can be a door. Look again.'],
+      ['Letting your mind wander on purpose, open to whatever comes.', 0, 'Yes, surprisingly. If you mean to let it wander and stay open, Siegel counts it.', 'It’s on purpose and open. Look again.'],
+      ['Meaning to rest on your breath, then drifting into tomorrow without noticing.', 1, 'Right, not yet: Siegel says unintended drifting isn’t time-in. The moment you notice and come back, it is.', 'The drifting here wasn’t meant, or noticed. Look again.'],
+      ['Scrolling your phone while you wait for the bus.', 1, 'Right: that’s attention pulled to the outer world, not time-in.', 'Where is attention going here: in, or out? Look again.']
+    ], ['Time-in', 'Not time-in'], () => pass());
+  } });
+
+const REASONS = {
+  phys: ['Body: accelerator and brakes', 'The in-breath goes with the body’s accelerator and the out-breath with its brakes. Paying attention to both seems to balance them; studies show focused breath attention makes heart-rate variability more coherent.'],
+  neuro: ['Brain: guessing the next breath', 'On the in-breath, Siegel proposes, the brain predicts the out-breath, and the other way round, so “now” and “what’s next” keep matching. A still fingertip can’t do that.'],
+  phil: ['Inside meets outside', 'A moment ago this air was outside you. Now it’s inside. Breathing in, literally inspiration, brings the outside in and the inside out.'],
+  psych: ['Steer it, or let it be', 'You can make a breath happen, or let your body breathe for you. Few things are both; blinking is another. Try both.']
+};
+S.push({ id: 'xbreath', part: 4, name: 'Extra: why the breath?', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: why the breath?</h2>${extraNote}
+  <p class="key">Nearly every culture trains attention on the breath. If any steady target would do, why not your fingernails?</p>
+  <p>Siegel offers four reasons. Tap each.</p>
+  <div class="pick" id="rs">${Object.keys(REASONS).map((k) => `<button type="button" data-k="${k}" aria-pressed="false">${REASONS[k][0]}</button>`).join('')}</div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  <div id="stp" hidden><div class="pick" id="sw"><button type="button" data-k="0" aria-pressed="true">Let it breathe on its own</button><button type="button" data-k="1" aria-pressed="false">I’ll steer</button></div>${padRow('When you steer: hold the circle to breathe in, let go to breathe out.')}</div>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ mode: 'breath', F: { reason: '' } }); },
+  bind() {
+    bindPad();
+    pickBind('#rs', (k) => { setF({ reason: k, steer: 0 }); BRE.padUsed = false; $('#wt').innerHTML = REASONS[k][1]; $('#stp').hidden = k !== 'psych'; screenEl.querySelectorAll('#sw button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === '0'))); });
+    pickBind('#sw', (k) => { setF({ steer: +k }); BRE.padUsed = +k === 1; BRE.v = 0; });
+    quiz($('#q'), 'Which of the four is Siegel’s own proposal, still to be tested?', [
+      ['The brain guessing the next breath.', 'Yes. He offers it as a musing. The others rest on studies, or on plain fact.', true],
+      ['The air from outside coming in.', 'That one is plain fact: the air really was outside you. Try again.', false],
+      ['Being able to steer your breath or let it happen.', 'That one you can check for yourself right now. Try again.', false]]);
+  } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, 'Presence is moving freely between thoughts, moods and open possibility, and with practice it becomes a trait. Many doors lead in; Siegel calls the daily habit time-in.'),
+  enter() { stage({ mode: 'plane', F: { move: 1, doors: 1 } }); BK && BK.finish(4, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 5: the research, showing up, five seconds ---------------- */
+const FINDS = {
+  body: ['Body', ['<b>Immune system</b> fights infection better.', '<b>Telomerase</b>, which repairs the caps on your chromosomes, works better.', '<b>Inflammation:</b> genes are regulated in ways that help prevent harmful inflammation.', '<b>Heart:</b> healthier cholesterol, blood pressure and heart function.', '<b>Stress:</b> lower levels of the stress hormone cortisol.', '<b>Pain:</b> less pain felt, and less of it in the brain’s map.']],
+  brain: ['Brain', ['<b>Integration:</b> more links between brain areas, in how they work and how they’re built.', '<b>Growth</b> in integrative regions, like the front of the brain and the bridge between its halves.', '<b>Compassion practice</b> brings fast gamma waves: far-apart areas working together.']],
+  rel: ['Relationships', ['<b>More empathy and compassion</b> for others.', '<b>More helping:</b> people who train compassion are more likely to reach out.', '<b>Wider circles:</b> mindfulness and compassion practice can widen whom you care about and reduce hidden bias.']],
+  mind: ['Mind', ['<b>Well-being:</b> emotional balance, resilience, meaning and ease.', '<b>Happiness:</b> when the mind wanders without meaning to, happiness drops.', '<b>Giving back</b> makes us happier and healthier.']]
+};
+S.push({ id: 'research', part: 5, name: 'Step 9: what research finds', next: 'Next', gate: true,
+  html: () => `${ptag(5)}${stepTag(9)}<h2>What the research links it to</h2>
+  <p class="key">Siegel writes that a wide range of research finds presence to be the best predictor of well-being: in the body, in relationships and in happiness.</p>
+  <p>Training the three pillars, and kindness in particular, shows up in four places. Tap each.</p>
+  <div class="pick" id="pr"><button type="button" data-k="0" aria-pressed="false">Without practice</button><button type="button" data-k="1" aria-pressed="true">With practice</button></div>
+  <div class="pick" id="ct">${Object.keys(FINDS).map((k) => `<button type="button" data-k="${k}" aria-pressed="false">${FINDS[k][0]}</button>`).join('')}</div>
+  <ul class="finds" id="fl" aria-live="polite"></ul>
+  <p class="small">The model shows directions only, “more” or “less”, never amounts. Some findings are early, and Siegel says so.</p>
+  <div class="try"><b>Checkpoint: where does each finding show up?</b><div id="srt"></div></div>
+  <div class="try" id="q" hidden></div>`,
+  enter() { stage({ mode: 'lab', F: { practice: 1 } }); },
+  bind() {
+    pickBind('#pr', (k) => setF({ practice: +k }));
+    pickBind('#ct', (k) => { setF({ lit: k }); $('#fl').innerHTML = FINDS[k][1].map((t) => `<li>${t}</li>`).join(''); });
+    sortRows($('#srt'), [
+      ['Telomerase, which repairs the caps on your chromosomes, works better.', 0, 'Yes: the body, down to your cells.', 'Chromosomes live in your cells. Look again.'],
+      ['Far-apart brain areas work together more.', 1, 'Yes: the brain. Siegel calls it integration.', 'This one happens in your head. Look again.'],
+      ['People who train compassion are more likely to help.', 2, 'Yes: relationships.', 'This one is between people. Look again.'],
+      ['More meaning, balance and ease.', 3, 'Yes: the mind, how life feels from inside.', 'This one is how life feels. Look again.'],
+      ['Less harmful inflammation.', 0, 'Yes: the body.', 'This one is in the body. Look again.']
+    ], ['Body', 'Brain', 'Relationships', 'Mind'], () => {
+      $('#q').hidden = false;
+      quiz($('#q'), 'In one sentence: what does the research link presence and kindness to?', [
+        ['A healthier body and brain, better relationships, and more happiness and balance.', 'Yes. Siegel’s summary: presence frees the mind and brings health to relationships and to the body, brain included.', true],
+        ['Mostly to feeling relaxed.', 'Calm can come, but the findings reach much further. Try again.', false],
+        ['Nothing anyone has measured.', 'Researchers have measured a lot: cells, hearts, brains and relationships. Try again.', false]], () => pass());
+      later(() => reveal($('#q')), 150);
+    });
+  } });
+
+S.push({ id: 'showup', part: 5, name: 'Step 10: showing up', next: 'Next', gate: true,
+  html: () => `${ptag(5)}${stepTag(10)}<h2>Showing up</h2>
+  <p class="key">With other people, presence is what Siegel and Tina Payne Bryson call showing up.</p>
+  <p>Showing up means bringing your whole self, your attention and awareness, so you’re there in mind as well as body.</p>
+  <p>If he had to sum up the research on good parenting in one word, Siegel says, it would be presence. And one of the best predictors of how a child turns out is having at least one person who was attuned and present.</p>
+  <p>Show up in all kinds of moments: meeting needs, showing love, setting limits, laughing together, even arguing.</p>
+  <div class="try"><b>Does showing up need this?</b><div id="srt"></div></div>
+  ${deeper(`<p><b>Presence comes first.</b> You can be present without tuning in to someone, simply open and waiting. But it’s very hard to tune in without presence.</p><p><b>The opposite of shame.</b> When someone doesn’t take in our excitement, we may feel a heavy chest, a sick feeling and an urge to look away: the body of shame. Opening to another person is its opposite.</p><p><b>When presence is blocked,</b> Siegel says, start by looking at what’s going on inside you.</p>`)}`,
+  enter() { stage({ mode: 'cafe', F: { you: 'sitIn', friend: 'sitIn' } }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['Being perfect.', 1, 'Right: the authors say you don’t need to be perfect.', 'No one manages that, and you don’t need to. Look again.'],
+      ['Reading every parenting bestseller.', 1, 'Right: not needed.', 'Not needed. Look again.'],
+      ['Knowing exactly what you’re doing.', 1, 'Right: not knowing doesn’t stop you showing up.', 'You can show up without knowing exactly what to do. Look again.'],
+      ['Your attention and awareness, in that moment.', 0, 'Yes. That’s the heart of it.', 'This one is exactly what showing up is. Look again.']
+    ], ['Needs it', 'Doesn’t need it'], () => pass());
+  } });
+
+const TL = [
+  [0, 'A glance at the phone.', { you: 'sitGlance', phone: 1, friend: 'sitIn' }],
+  [0.5, '<b>Within half a second,</b> her face and body send small protective signals.', { friend: 'sit' }],
+  [1.2, 'You look up, see her looking less interested, and start protecting yourself too.', { you: 'sitBack', phone: 0, friend: 'sitBack' }],
+  [2, '<b>By two seconds,</b> you’re both closing down.', {}],
+  [5, '<b>By about five seconds,</b> it feels uncomfortable enough to want to end the talk.', { say: { who: 'friend', t: '“Anyway…”' } }]
+];
+S.push({ id: 'xfive', part: 5, name: 'Extra: five seconds', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Extra: five seconds, slowed down</h2>${extraNote}
+  <p class="key">In his course, Siegel times what one glance at a phone can do.</p>
+  <div class="row"><button type="button" class="btn ghost" id="real">Real speed</button><button type="button" class="btn ghost" id="slowm">Slow motion</button></div>
+  <div class="tl" aria-hidden="true"><div class="rail"></div><div class="fill" id="tlf"></div>${[[0, '0'], [0.5, '½ s'], [2, '2 s'], [5, 'about 5 s']].map(([t, l]) => `<span class="mk" data-t="${t}" style="left:${t / 5 * 100}%">${l}</span>`).join('')}</div>
+  <p class="tlnow" id="tln" aria-live="polite">Press play.</p>
+  <p>With friends or a partner, Siegel says, this matters a great deal. The fix is simple.</p>
+  <div class="row"><button type="button" class="btn" id="rep">The quick repair</button></div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  <p class="small">The figures act it out; only the four times on the line are Siegel’s.</p>`,
+  enter() { stage({ mode: 'cafe', F: { you: 'sitIn', friend: 'sitIn' } }); },
+  bind() {
+    const run = (k) => {
+      clearTimers(); setF({ you: 'sitIn', friend: 'sitIn', say: null, phone: 0 }); $('#wt').innerHTML = ''; buzzNow();
+      const fill = $('#tlf'); fill.style.transition = 'none'; fill.style.width = '0'; void fill.offsetWidth; fill.style.transition = `width ${5000 * k}ms linear`; fill.style.width = '100%';
+      screenEl.querySelectorAll('.tl .mk').forEach((m) => m.classList.remove('on'));
+      TL.forEach(([t, txt, f]) => later(() => { setF(f); $('#tln').innerHTML = txt; screenEl.querySelectorAll('.tl .mk').forEach((m) => m.classList.toggle('on', +m.dataset.t <= t)); }, t * 1000 * k + 60));
+    };
+    $('#real').onclick = () => run(1);
+    $('#slowm').onclick = () => run(4);
+    $('#rep').onclick = () => { clearTimers(); setF({ you: 'sitIn', phone: 0, say: { who: 'you', t: '“Sorry, I got distracted. Can we start over?”' } }); later(() => setF({ friend: 'sitIn', say: { who: 'friend', t: '“Okay. So…”' } }), 2600); $('#wt').innerHTML = '<b>Name it right away:</b> say sorry, you didn’t mean to get distracted, and ask to start over so you can really be there. Siegel says that simple step reconnects.'; };
+  } });
+
+S.push({ id: 'stop5', part: 5, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(5, 'Research links presence and kindness to a healthier body and brain, better relationships and more happiness. With other people, presence is showing up, and a quick repair brings you back.'),
+  enter() { stage({ mode: 'cafe', F: { you: 'sitIn', friend: 'sitIn' } }); BK && BK.finish(5, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 6: the challenge, back to the café, the wrap-up ---------------- */
+const PIL = ['Focused attention', 'Open awareness', 'Kind intention', 'None: it’s working'];
+const MISSING_SEA = [{ lamp: 'lost', weather: 1, tags: ['', '', 'Monday', '', ''] }, { lamp: 'lost', weather: 2, open: 0, tags: ['', 'This is who I am', '', '', ''] }, { lamp: 'deep', open: 1, weather: 1, others: 1 }, Object.assign({}, SEA3)];
+const MOMS = [
+  { title: 'The dishes', story: 'Sunday evening. Your hands are in warm, soapy water, but your mind is on Monday. When the last plate is dry, you can’t remember washing any of them.', miss: [0], why: 'Yes: focused attention. Your body was at the sink; your mind was in Monday.',
+    q: 'What do the books suggest?', opts: [['Set an intention to let the water, the soap and each plate fill your awareness, and come back each time you drift.', true], ['Wash faster, so it’s over sooner.'], ['Plan Monday properly first, then do the dishes.']],
+    book: 'This is Siegel’s own home practice: the feel of the water, the sponge on the plate, the sound of the tap, the towel’s texture. When the mind drifts to last week or next month, he says, we’re no longer present.' },
+  { title: 'The stubbed toe', story: 'You stub your toe on the table leg. “So clumsy!” you snap at yourself.', miss: [2], why: 'Yes: kind intention, turned inward. Siegel calls this the moment with no self-compassion.',
+    q: 'What do the books suggest?', opts: [['Notice the pain, treat yourself as you would a best friend, and remember it’s human to be distracted.', true], ['Ignore the pain and push on.'], ['Promise yourself you’ll never be clumsy again.']],
+    book: 'Siegel’s example, almost word for word: instead of yelling at yourself, embrace the sensation rather than resisting it, be gentle and caring, and remember that it’s simply human to be distracted. That’s inner compassion.' },
+  { title: 'Leaving home', story: 'You’re about to move across the country for college. You’re excited, but anxiety fills everything, and it starts to feel like that’s just who you are.', miss: [1], why: 'Yes: open awareness. The anxiety has stopped being a boat and become “me”.',
+    q: 'What do the books suggest?', opts: [['Recognize the anxiety, accept it, look into it with curiosity, and don’t let it define you: it’s a point on the rim.', true], ['Fight the anxiety until it’s gone.'], ['Cancel the move.']],
+    book: 'This is Sara, Siegel’s patient. She learned breath awareness, the Wheel and RAIN, and sensed her anxiety as a point on the rim from a stronger hub. She approached leaving home with more ease and enthusiasm. Siegel adds that anxiety is natural when everything ahead is new.' },
+  { title: 'The tenth time', story: 'During your practice, your mind wanders for the tenth time. “I’m hopeless at this,” you think.', miss: [2], why: 'Yes: kind intention. And look: you noticed the drift. Focused attention is working; what’s missing is kindness in the return.', nearMiss: { 0: 'Look again: you noticed the drift. That’s focused attention working. What’s missing is in how you speak to yourself.' },
+    q: 'What do the books suggest?', opts: [['Acknowledge the wandering and gently bring your attention back, one breath at a time.', true], ['Stop. Some people just can’t do this.'], ['Grit your teeth and force your mind to stay put.']],
+    book: 'Siegel: the mind has a mind of its own, and distraction is just being human. Instead of beating yourself up, acknowledge the wandering and lovingly, gently redirect attention to the breath.' },
+  { title: 'Three under ten', story: 'You have three children under ten and little help. You’re often irritated with them, and then furious at yourself.', miss: [1, 2], why: 'Yes. Both count here: the book tells of a mother who found choice in the hub, and became kinder to herself too.',
+    q: 'What do the books suggest?', opts: [['Practise regularly, so stepping back to the hub gives you a moment of choice before you react.', true], ['Try harder never to feel irritated.'], ['Hide the irritation behind a smile.']],
+    book: 'This is Mona, from Siegel’s book <i>Aware</i>. After a workshop she practised the Wheel regularly. Reaching the hub gave her a sense of choice and resilience, and she became more present and loving with her children, and kinder to herself. Siegel calls it moving from reactive to receptive.' },
+  { title: 'Stuck on the rim', story: 'You teach five-year-olds, who draw a wheel: hub, rim, spoke. A new boy, Billy, is about to hit a classmate who took his block. Instead he tells you: “I need a break. I’m stuck on the rim. I need to get back to my hub.”', miss: [3], why: 'Yes: nothing’s missing. That’s presence at five years old.',
+    q: 'What did Billy just do?', opts: [['Noticed his urge as a point on the rim, paused, and didn’t act on it.', true], ['Ignored his feelings.'], ['Ran away from the problem.']],
+    book: 'Billy had been expelled from another school for hitting. In this class he learned the wheel, and days later he stopped himself, named where he was, and took a break. Weeks later, the book says, he was a welcome member of the class.' }
+];
+let momDone = MOMS.map(() => false);
+S.push({ id: 'challenge', part: 6, name: 'Challenge', next: 'Back to the café', gate: true,
+  html: () => `${ptag(6)}<h2>Challenge: which pillar is missing?</h2>
+  <p class="key">Six moments from the books. For each, find the missing pillar, then what the books suggest.</p>
+  <div class="mtally" id="mt" aria-hidden="true">${MOMS.map((_, i) => `<span>${i + 1}</span>`).join('')}</div>
+  <div id="mom"></div>`,
+  enter() { stage({ mode: 'sea', F: Object.assign({}, MISSING_SEA[0]) }); },
+  bind() {
+    let mi = momDone.findIndex((d) => !d); if (mi < 0) mi = 0;
+    const tally = () => screenEl.querySelectorAll('#mt span').forEach((s, i) => { s.className = momDone[i] ? 'done' : i === mi ? 'on' : ''; });
+    const show = () => {
+      const M = MOMS[mi]; tally();
+      const sea = MISSING_SEA[Math.min(3, M.miss[0])]; stage({ mode: 'sea', F: Object.assign({}, sea) });
+      $('#mom').innerHTML = `<div class="mom"><p class="mn">Moment ${mi + 1} of ${MOMS.length}</p><h3>${M.title}</h3><p class="story">${M.story}</p>
+        <div class="try" id="m1"></div><div class="try" id="m2" hidden></div>
+        <div class="mbook" id="mb" hidden><p><b>The book:</b> ${M.book}</p></div>
+        <div class="row" id="mnr" hidden><button type="button" class="btn" id="mnext">${momDone.filter(Boolean).length >= MOMS.length - 1 && !momDone[mi] ? 'Done' : 'Next moment'}</button></div></div>`;
+      const m1 = $('#m1');
+      m1.innerHTML = `<b>Which pillar is missing?</b><div class="opts">${PIL.map((p, i) => `<button type="button" class="opt" data-i="${i}">${p}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+      m1.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+        const i = +b.dataset.i, fb = $('.fb', m1);
+        if (M.miss.includes(i)) {
+          b.classList.add('right'); m1.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.innerHTML = M.why; reveal(fb);
+          setF(i === 3 ? SEA3 : Object.assign({}, SEA3, { weather: ST.F.weather }));
+          const m2 = $('#m2'); m2.hidden = false;
+          const order = M.opts.map((o, k) => k).sort((a, c) => ((a * 7 + mi * 3) % 5) - ((c * 7 + mi * 3) % 5));
+          quiz(m2, M.q, order.map((k) => [M.opts[k][0], M.opts[k][1] ? 'Yes.' : 'Not what the books suggest. Try again.', M.opts[k][1] ? true : false]), () => {
+            $('#mb').hidden = false; $('#mnr').hidden = false; momDone[mi] = true; tally(); if (momDone.every(Boolean)) pass();
+            $('#mnext').onclick = () => { const nx = momDone.findIndex((d) => !d); if (nx < 0) { go(cur + 1); return; } mi = nx; show(); reveal($('#mom'), true); };
+            reveal($('#mb'));
+          });
+          later(() => reveal(m2), 150);
+        } else { b.classList.add('wrong'); fb.innerHTML = (M.nearMiss && M.nearMiss[i]) || (i === 3 ? 'Something is missing here. Look again.' : 'Not this one. Look again at what’s happening.'); wobble(m1); reveal(fb); }
+      }));
+    };
+    show();
+  } });
+
+const SAYSAY = [
+  'A good start: you came back. Siegel’s quick repair goes one step further: name the slip and put the pull away, so you can really be there.',
+  'That’s Siegel’s quick repair, almost word for word: name it right away, say sorry, and ask to start over so you can really be present. He says that simple step reconnects.',
+  'Your body would stay at the table while your mind went to the phone. In those seconds, Siegel says, two people start closing down.',
+  'She said it was nothing, but leaning back said something else. Siegel suggests naming the slip right away and asking to start over.'
+];
+S.push({ id: 'back', part: 6, name: 'Back to the café', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Back to the café</h2>
+  ${sayPick >= 0 ? `<p>You chose:</p><p class="choice">${SAY[sayPick].t}</p><p>${SAYSAY[sayPick]}</p><p class="small">There was no wrong answer.</p>` : '<p>The café, the buzz, the glance. When you looked up, your friend was leaning back.</p>'}
+  <p class="key">Replay the moment, with what you know now.</p>
+  <div class="try" id="pc">${pacedBox('About half a minute.', 'Replay it')}</div>`,
+  enter() { stage({ mode: 'cafe', F: { friend: 'sit' } }); },
+  bind() {
+    paced($('#pc'), [
+      ['The café. She leans in. “I haven’t told anyone this yet.”', 4200, () => setF({ friend: 'sitIn', say: { who: 'friend', t: '“I haven’t told anyone this yet.”' } })],
+      ['Your phone buzzes. You glance.', 3400, () => { setF({ say: null, you: 'sitGlance', phone: 1 }); buzzNow(); }],
+      ['You notice. That’s focused attention, coming back.', 4200, () => setF({ you: 'sit', phone: 0 })],
+      ['You turn the phone over and look at her.', 3800, () => setF({ you: 'sitIn' })],
+      ['“Sorry, I got distracted. Can we start over? I want to hear this.”', 4600, () => setF({ say: { who: 'you', t: '“Can we start over? I want to hear this.”' } })],
+      ['She leans in again. You’re here: open, warm and curious.', 4400, () => setF({ friend: 'sitIn', say: null })],
+      ['“I think I’m going to leave my job.” “Tell me everything.”', 5000, () => setF({ say: { who: 'friend', t: '“I think I’m going to leave my job.”' } })]
+    ], () => {});
+  } });
+
+S.push({ id: 'say', part: 6, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Say it in your own words</h2>
+  <p class="key">What is presence? And what are its three pillars?</p>
+  <textarea class="say" id="sayT" aria-label="Your words" placeholder="Presence is…"></textarea>
+  <p class="small">Nothing you type is saved or sent.</p>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <div class="fb" id="cFb" role="status"></div>
+  <div id="chk" hidden><p class="small">Did yours include these? Tap the ones you said.</p><div class="checks">${['Being here, now', 'Wide awake and open', 'Inside you and between you and others', 'Focused attention: aim, notice the drift, come back', 'Open awareness: rest in the knowing, let things pass', 'Kind intention: care for others and for yourself', 'It can be trained, and a state can become a trait'].map((t) => `<button type="button" aria-pressed="false"><i></i>${t}</button>`).join('')}</div></div>`,
+  enter() { stage({ mode: 'sea', F: Object.assign({}, SEA3) }); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').innerHTML = '<b>The book:</b> presence is being wide awake and receptive to what’s unfolding now, within you and between you and the world. Three research-backed skills grow it, the three pillars: <b>focused attention</b> (aim your attention, notice when it drifts, bring it back kindly), <b>open awareness</b> (rest in the knowing, the hub, and let things come and go without getting lost in them) and <b>kind intention</b> (care, compassion and love for others and yourself). Practised, the state can become a trait. How close were you?'; $('#chk').hidden = false; reveal($('#cFb')); };
+    screenEl.querySelectorAll('.checks button').forEach((b) => (b.onclick = () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+  } });
+
+S.push({ id: 'wrap', part: 6, name: 'Wrap-up', next: 'Your week', gate: false,
+  html: () => `${ptag(6)}<h2>What you now know</h2>
+  ${layer(1)}<p>Presence is being here, wide awake and open to what’s happening now, inside you and with the people around you. You can grow it with three skills: focused attention, open awareness and kind intention.</p>
+  ${layer(2)}<p><b>Focused attention</b> holds the line. <b>Open awareness</b> looks up from the deep. <b>Kind intention</b> sends warmth. Together: steady, open and warm, whatever the weather up top.</p>
+  ${layer(3)}<ul class="take"><li><b>Presence</b> is not giving up and not relaxation: it’s steady, clear and open, even in a storm.</li><li><b>Focused attention:</b> every drift you notice and return from is a rep.</li><li><b>Open awareness:</b> the knowing isn’t what you know; you have a feeling, you’re not the feeling.</li><li><b>Kind intention:</b> kindness, empathy and compassion, and inner compassion: mindful, kind, and part of common humanity.</li><li><b>On the plane,</b> presence is moving freely between thoughts, moods and open possibility; with practice, a state becomes a trait.</li><li><b>Time-in:</b> many doors, all sharing attention to intention, awareness of awareness, and kindness.</li><li><b>Research</b> links it to the body, the brain, relationships and happiness.</li><li><b>With others,</b> presence is showing up, and a quick repair brings you back.</li></ul>`,
+  enter() { stage({ mode: 'sea', F: Object.assign({}, SEA3, { weather: 0 }) }); } });
+
+const WHEN = ['in the morning', 'at midday', 'in the evening', 'in a few short moments'];
+const WHAT = ['the three pillars, from this chapter', 'breath awareness', 'the Wheel of Awareness, from Chapter 6', 'a mindful walk', 'mindful dishes', 'yoga, tai chi, qigong or centering prayer'];
+const HOW = ['a couple of minutes', 'three minutes, a few times a day', 'about twelve minutes, the “daily dozen”'];
+let wk = [0, 0, 0];
+const planText = () => `Every day this week, ${WHEN[wk[0]]}, I’ll take ${HOW[wk[2]]} of time-in: ${WHAT[wk[1]]}. Each time: know what I mean to focus on, notice the knowing itself, and be kind to my wandering mind.`;
+S.push({ id: 'end', part: 6, name: 'Your week', next: null, gate: false,
+  html: () => `${ptag(6)}<h2>Your week: daily time-in</h2>
+  <p class="key">Treat time-in like brushing your teeth: a small, daily part of a healthy life.</p>
+  <p>Researchers suggest regular daily practice is what lasts. For adults, about twelve minutes a day may matter, and a couple of minutes is better than none. Many people like mornings. Even three minutes, several times a day, helps.</p>
+  <div class="wk"><b>When?</b><div class="seg" id="w0">${WHEN.map((t, i) => `<button type="button" data-k="${i}" aria-pressed="${i === wk[0]}">${t}</button>`).join('')}</div>
+  <b>Which door?</b><div class="seg" id="w1">${WHAT.map((t, i) => `<button type="button" data-k="${i}" aria-pressed="${i === wk[1]}">${t}</button>`).join('')}</div>
+  <b>How long?</b><div class="seg" id="w2">${HOW.map((t, i) => `<button type="button" data-k="${i}" aria-pressed="${i === wk[2]}">${t}</button>`).join('')}</div></div>
+  <div class="plan"><p id="plan">${planText()}</p></div>
+  <div class="row"><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+  <p class="fb" id="wfb" role="status"></p>
+  <div class="picbox" id="pic" hidden><img id="picImg" alt="Your week, daily time-in, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
+  <p class="bridge">Your kind wishes kept widening: to the people near you, to everyone, and back to you. So who is the “me”, and who is the “we”?</p>
+  <div class="go2"><a class="btn" href="26-me-we.html" data-turn="next" data-num="26" data-title="Me, We and Belonging">Next: Chapter 26 ${ARR}</a><a class="link" href="sources.html#ch25" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { stage({ mode: 'sea', F: Object.assign({}, SEA3, { weather: 0, lampTag: 2 }) }); BK && BK.finish(6); },
+  bind() {
+    [0, 1, 2].forEach((n) => pickBind('#w' + n, (k) => { wk[n] = +k; $('#plan').textContent = planText(); $('#pic').hidden = true; }));
+    const txt = () => 'This week: daily time-in\n' + planText().replace(/[“”]/g, '"') + '\n\nFrom Understanding Your Mind, Chapter 25: Presence: The Science of Awareness';
+    $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt()); $('#wfb').textContent = 'Copied. Paste it wherever you keep your plans.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { const u = await picture(); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; sayPick = -1; momDone = MOMS.map(() => false); go(0); };
+  } });
+
+/* the week's card, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrap(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture() {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); if (!g) return null;
+  const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; g.fillText('This week', 80, 120);
+  g.fillStyle = '#F6F1E7'; g.font = `700 76px ${HF}`; g.fillText('Daily time-in', 80, 215);
+  g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 270); g.bezierCurveTo(330, 220, 600, 330, 1000, 265); g.stroke();
+  g.fillStyle = '#F6F1E7'; g.font = `400 42px ${TF}`; let y = wrap(g, `Every day, ${WHEN[wk[0]]}, I’ll take ${HOW[wk[2]]} of time-in: ${WHAT[wk[1]]}.`, 80, 390, W - 160, 58) + 40;
+  g.fillStyle = '#E8A07F'; g.font = `700 46px ${HF}`; g.fillText('Each time', 80, y); y += 70;
+  ['Know what I mean to focus on.', 'Notice the knowing itself.', 'Be kind to my wandering mind.'].forEach((t, i) => { g.fillStyle = '#E8A07F'; g.font = `700 50px ${HF}`; g.fillText(String(i + 1), 80, y + 4); g.fillStyle = '#F6F1E7'; g.font = `400 38px ${TF}`; y = wrap(g, t, 150, y, W - 230, 50) + 30; });
+  g.fillStyle = '#B9C2BE'; g.font = `400 24px ${TF}`; g.fillText('From Understanding Your Mind, Chapter 25: Presence: The Science of Awareness', 80, H - 70);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; [1, 2, 3, 4, 5, 6].forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap(); hush();
+  BRE.hold = false; BRE.padUsed = false; BRE.v = 0;
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  sheet.screen();
+  $('#hint').style.opacity = ['gist', 'shape'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => { placeOverlays(); dirty(); } }), setMin = sheet.setMin;
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now(), busyUntil = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+  let moving = isDirty; isDirty = false;
+  const e1 = (k, target, r) => { const d = target - sm[k]; if (Math.abs(d) > 0.001) { sm[k] += d * kk(r); moving = true; } else sm[k] = target; };
+  const F = ST.F;
+  e1('weather', F.weather, 1.6); e1('lampY', LAMPY[F.lamp] ?? LAMPY.line, 1.4); e1('lampX', F.lamp === 'lost' ? 0.9 : 0, 1.4);
+  e1('open', F.open, 2); e1('kind', F.kind ? 1 : 0, 1.6); e1('warm', F.kind === 2 ? 1 : 0, 1.6); e1('others', F.others, 2.5);
+  e1('practice', F.practice, 2.5); e1('doors', F.doors, 3);
+  const bt = BRE.hold ? 1 : 0, bd = bt - BRE.v; if (Math.abs(bd) > 0.002) { BRE.v += bd * (1 - Math.exp(-dt * 1.4)); moving = true; } else BRE.v = bt;
+  if (moving) busyUntil = now + 1600;   /* poses and the camera settle for a moment after each change */
+  if (X.ready) { if (now < busyUntil || X.anim()) X.render(dt); }
+  else if (moving) drawFlat();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5, 6].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); placeOverlays(); dirty(); if (['gist', 'shape'].includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+<script src="review.js" defer data-ch="25" data-skip="6"></script>
 </body>
 </html>

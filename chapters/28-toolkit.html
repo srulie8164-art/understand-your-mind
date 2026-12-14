@@ -2,13 +2,228 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 28: The IPNB Toolkit in Session (coming soon)</title>
-<meta name="claude:search" content="Chapter 28 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The IPNB Toolkit in Session. Part 3, for therapists and professionals. This chapter isn't written yet; the page says so and links to the chapters around it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 28: The IPNB Toolkit in Session</title>
+<meta name="claude:search" content="Chapter 28 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The IPNB Toolkit in Session. Part 3, for therapists and professionals. You sit across from Stuart, 92, in a 3D therapy room with three instruments: the pulse (a river under the floor shows chaos, rigidity or flow, and nine lamps show which domain is blocked), the story (the Adult Attachment Interview as a stream of words through Grice's four gates) and the toolkit (Siegel's ten clinical tools). CAT: conceptualize, assess, treat. Challenge: a referral pile of six cases from the books.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
+<style>
+/* Chapter 28 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.c{display:none;align-items:center;gap:5px}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.now{border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab i{width:8px;height:8px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(17px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 24 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.piece{border:1.5px solid var(--head);border-radius:12px;padding:10px 12px;font:700 17px/1.35 var(--hf);color:var(--head);background:var(--panel)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tally span{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.tally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.wk{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0}
+.wk b{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+
+/* the phone sheet and the sideways side panel are shared in style.css (Fix 1); on a phone turned sideways this chapter's tools sit higher */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){.tools{top:8px;right:8px}}
+
+/* buttons that set the model */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.pick button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.what{min-height:24px;font-size:16px;color:var(--ink);margin:4px 0 10px}
+.what b{color:var(--head)}
+/* read the body */
+.mom{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.mom .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 2px!important}
+.mom h3{font:700 19px/1.2 var(--hf);color:var(--head);margin:0 0 8px}
+.mom .story{font-size:16px}
+.mbook{border-left:3px solid var(--head);padding:6px 0 6px 12px;margin:10px 0 4px}
+.mbook p{font-size:16px;margin:0 0 6px!important}
+.mtally{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mtally span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.mtally span.on{border-color:var(--clay);color:var(--claytext)}
+.mtally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.signs .opt{width:auto;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.signs .opt.right{border-color:var(--head);background:var(--panel);color:var(--head)}
+.found{font-size:15px;color:var(--soft);margin:2px 0 6px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:6px 0}
+.zones .opt{justify-content:center;text-align:center;min-height:48px;font-weight:700;font-size:15px}
+.zones .opt i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* the end */
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.choice{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.checks{display:grid;gap:6px;margin:8px 0}
+.checks button{display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.checks button i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--head)}
+.checks button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.checks button[aria-pressed=true] i{background:var(--head)}
+.moves{list-style:none;padding:0;margin:8px 0 12px}
+.moves li{border-left:3px solid var(--clay);padding:2px 0 2px 12px;margin:0 0 10px}
+.moves li b{display:block;font:700 17px/1.25 var(--hf);color:var(--head)}
+.hsw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);text-align:left;cursor:pointer;margin:10px 0}
+.hsw .knob{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
+.hsw .knob::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.hsw[aria-checked=true]{border-style:solid;border-color:var(--head)}
+.hsw[aria-checked=true] .knob{background:var(--head)}
+.hsw[aria-checked=true] .knob::after{transform:translateX(18px)}
+.hsw b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.hard{border:1.5px solid var(--clay);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
+.hard p,.hard li{font-size:16px}
+.hard ul{margin:0 0 8px;padding-left:20px}
+
+/* Chapter 28's own pieces */
+.full .scene{background:#DCE6E0}
+:root[data-theme=dark] .full .scene{background:#0F1C1A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#0F1C1A}}
+.flat text{font-family:var(--tf)}
+.lab.who{font:700 14px/1.15 var(--hf);border-color:var(--head);color:var(--head)}
+.lab.bank{font:700 13px/1.2 var(--tf);border-color:var(--clay);color:var(--claytext)}
+.lab.rig{font:700 13px/1.2 var(--tf);border-color:#7D8A86;color:var(--soft)}
+.lab.gate{font:700 13px/1.2 var(--tf)}
+.lab.gate.no{border-color:var(--clay);color:var(--claytext)}
+.lab.dom{font:700 13px/1.2 var(--tf)}
+@media(max-width:860px){.lab.who{font-size:12px;padding:2px 8px}.lab.bank,.lab.rig,.lab.gate,.lab.dom{font-size:11px}}
+.vname{position:absolute;z-index:3;margin:0;font:700 clamp(16px,2vw,20px)/1.1 var(--hf);color:#F6F1E7;background:rgba(30,77,71,.9);border-radius:10px;padding:6px 12px;pointer-events:none}
+/* view buttons: every view has a button, so no drag is ever needed */
+.views{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.views button{min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+/* the tools, as chips */
+.tchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0}
+.tchips button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px/1.2 var(--tf);text-align:left;cursor:pointer}
+.tchips button svg{flex:none;width:22px;height:22px;color:var(--head)}
+.tchips button[aria-pressed=true]{border-color:var(--head);background:var(--panel);color:var(--head)}
+.tchips button.right{border-color:var(--head);background:var(--panel);color:var(--head)}
+.tchips button.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.tchips button[disabled]{cursor:default}
+.tcard{border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;margin:8px 0}
+.tcard b{display:block;font:700 17px/1.25 var(--hf);color:var(--head);margin-bottom:4px}
+.tcard p{font-size:16px;margin:0 0 6px!important}
+.tcard p:last-child{margin:0!important}
+.tcard a.link{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:15px}
+/* the nine domains (Chapter 12's 3 x 3) */
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.dgrid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:52px;padding:6px 8px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px/1.15 var(--tf);text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.dgrid button small{font:400 14px/1.2 var(--tf);color:var(--soft)}
+.dgrid button .dd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
+.dgrid button[aria-pressed=true]{border-color:var(--head);background:var(--panel);color:var(--head)}
+@media(max-width:420px){.dgrid button small{display:none}}
+.dd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+/* the referral pile */
+.pile{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.pile span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.pile span.on{border-color:var(--clay);color:var(--claytext)}
+.pile span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.card{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.card .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 2px!important}
+.card h3{font:700 19px/1.2 var(--hf);color:var(--head);margin:0 0 8px}
+.card .story{font-size:16px}
+.mv{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.mv>b{display:block;font:700 16px/1.25 var(--hf);color:var(--head);margin:0 0 6px}
+.segs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.segs button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.segs button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.cmp{margin:8px 0 12px}
+.cr{border-top:1px solid var(--line);padding:9px 0 8px}
+.cr:last-child{border-bottom:1px solid var(--line)}
+.cr h4{font:700 15px/1.2 var(--tf);color:var(--head);margin:0 0 5px;display:flex;justify-content:space-between;gap:10px}
+.cr p{font-size:15px;line-height:1.45;margin:0 0 3px!important}
+.cr .who{display:inline-block;min-width:72px;font:700 14px/1.4 var(--tf);color:var(--soft)}
+.cr .ok,.cr .no{font:700 14px/1.2 var(--tf);color:var(--head);white-space:nowrap}
+.cr .no{color:var(--claytext)}
+.ours{font-size:15px;color:var(--soft);margin:2px 0 8px!important}
+/* the tellings */
+.tell{border-left:3px solid var(--head);padding:4px 0 4px 12px;margin:8px 0;font:400 16px/1.45 var(--tf);font-style:italic;color:var(--ink)}
+.tell b{font-style:normal}
+/* the weekly script */
+.script{list-style:none;padding:0;margin:8px 0 12px;counter-reset:s}
+.script li{counter-increment:s;border-left:3px solid var(--clay);padding:2px 0 2px 12px;margin:0 0 10px;font-size:16px}
+.script li b{display:block;font:700 17px/1.25 var(--hf);color:var(--head)}
+.script li b::before{content:counter(s) ". "}
+</style>
 </head>
-<body data-soon>
+<body class="lesson full">
 <div class="leaf">
 <nav class="bar" aria-label="Book">
   <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
@@ -16,20 +231,1331 @@
   <a class="pn" href="27-part.html" data-turn="prev" data-num="27" data-title="PART: Your Presence Is the Intervention" aria-label="Previous: Chapter 27, PART: Your Presence Is the Intervention"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
   <a class="pn" href="29-trauma.html" data-turn="next" data-num="29" data-title="Healing Trauma Through the Nine Domains" aria-label="Next: Chapter 29, Healing Trauma Through the Nine Domains"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
-<main class="soon">
-  <p class="num" aria-hidden="true">28</p>
-  <p class="part">Part 3, for therapists and professionals</p>
-  <h1><span class="sr">Chapter 28: </span>The IPNB Toolkit in Session</h1>
-  <p class="scene"><b>What it covers</b>Assessment, the Adult Attachment Interview and Siegel's ten tools.</p>
-  <svg class="river" viewBox="0 0 1200 300" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M-40 110C180 40 360 190 600 120S1000 40 1240 120" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 220C180 150 360 300 600 230S1000 150 1240 230" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 165C180 95 360 245 600 175S1000 95 1240 175" style="stroke:var(--line)" stroke-width="7" stroke-dasharray="70 200 30 240 100 180"/></svg>
-  <p class="note"><b>Coming soon.</b> This chapter isn’t written yet.</p>
-  <div class="lean">
-    <h2>It leans on</h2>
-    <p>This chapter stands on its own. If these ideas are new to you, these chapters give the background.</p>
-    <ul><li><b>1</b><a href="01-river.html" data-turn="prev" data-num="1" data-title="The River of Integration">The River of Integration</a></li><li><b>4</b><a href="04-window.html" data-turn="prev" data-num="4" data-title="The Window of Tolerance">The Window of Tolerance</a></li><li><b>6</b><a href="06-wheel.html" data-turn="prev" data-num="6" data-title="The Wheel of Awareness">The Wheel of Awareness</a></li><li><b>9</b><a href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Memory and Your Story</a></li><li><b>12</b><span>The Domains of Integration <small>(coming soon)</small></span></li></ul>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D scene. Your therapy room: two armchairs facing each other, Stuart in one and you in the other. Under a glass panel in the floor runs a river: a rapids bank for chaos on the left, a still grey bank for rigidity on the right, and the flow in the middle, where a small marker shows where your client is. Nine lamps on the wall stand for the nine domains of integration. Between the chairs, words travel from the client to you through four gates, the rules for judging how a story is told. On the side table sits a tray of Siegel's ten tools. Drag to turn the view; the view buttons in the lesson, the turn buttons and the arrow keys do the same."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="labels"></div>
+  <p class="vname" id="vname" hidden aria-live="polite"></p>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>IPNB</dt><dd>Interpersonal neurobiology: Siegel’s field, which joins many sciences into one picture of the mind, the brain and relationships.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked. Siegel defines health as integration.</dd>
+      <dt>Chaos, rigidity</dt><dd>The two banks of the river. Chaos: flooded, out of control. Rigidity: stuck, shut down. Either one says integration is blocked.</dd>
+      <dt>CAT</dt><dd>Siegel’s three steps: Conceptualize (what’s the idea), Assess (where is integration blocked), Treat (what helps it link).</dd>
+      <dt>DSM</dt><dd>The manual clinicians use to name mental disorders.</dd>
+      <dt>Domain</dt><dd>From Chapter 12: one of nine areas where parts can be different and linked.</dd>
+      <dt>Differentiation, linkage</dt><dd>Letting parts be different, and connecting them: the two moves of integration. Either can be blocked.</dd>
+      <dt>AAI</dt><dd>The Adult Attachment Interview: about twenty questions on how an adult remembers and makes sense of childhood.</dd>
+      <dt>Coherence</dt><dd>How well a story hangs together. In the AAI it’s judged by how the story is told, not by what happened.</dd>
+      <dt>Grice’s maxims</dt><dd>Four rules of good conversation: Quality (true, with evidence), Quantity (enough, not too much), Relation (on topic), Manner (clear and orderly).</dd>
+      <dt>State of mind with respect to attachment</dt><dd>What the AAI classifies: free (also called secure or autonomous), dismissing, preoccupied, or unresolved.</dd>
+      <dt>Strange Situation</dt><dd>The research setup that watches how a one-year-old greets a parent after a short separation.</dd>
+      <dt>Dissociation</dt><dd>A coming-apart of what is usually joined: thoughts, feelings, memories, the sense of self.</dd>
+      <dt>Window of tolerance</dt><dd>From Chapter 4: inside it you can feel and still think. Above it, chaos; below it, rigidity.</dd>
+      <dt>Hyperarousal, hypoarousal</dt><dd>Too much energy, or too little. Both are arousal that isn’t being modulated well.</dd>
+      <dt>Left mode, right mode</dt><dd>From Chapter 5: the logical, word-loving left and the feeling, picture-and-body right.</dd>
+      <dt>SNAG</dt><dd>Siegel’s word: Stimulate Neuronal Activation and Growth. Shared attention in therapy fires and wires the brain.</dd>
+      <dt>Alliance</dt><dd>How client and therapist line up their goals and work together.</dd>
+      <dt>Metacognition</dt><dd>Thinking about thinking: noticing your own mind at work.</dd>
+      <dt>Mind training</dt><dd>Practices like the Wheel of Awareness that train attention and awareness.</dd>
+      <dt>TAPP, PDP</dt><dd>Temperament, Attachment and Personality Patterns, the tool from Chapter 21. PDP: the personality patterns it maps.</dd>
+      <dt>MWe</dt><dd>From Chapter 26: a self that is both a me and a we, kept and linked.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor for the mind. Dan Siegel is one.</dd>
+      <dt>Bipolar disorder, OCD, PTSD</dt><dd>Diagnoses named in this chapter’s cases: moods that swing between highs and lows; obsessions and compulsions; lasting effects after trauma.</dd>
+    </dl>
   </div>
-  <div class="go"><a class="btn" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a><a class="btn ghost" href="29-trauma.html" data-turn="next" data-num="29" data-title="Healing Trauma Through the Nine Domains">Next: Chapter 29</a></div>
-</main>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn. The view buttons do the same.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
 </div>
+</div>
+<script src="sheet.js"></script>
+<script type="module">
+/* ================= Chapter 28: The IPNB Toolkit in Session =================
+   One file. The 3D uses the book's own three.js (lib/) and the shared tool models (tools.js). Nothing is sent
+   anywhere; the only thing kept is the reader's place in the book (book.js, on this device). What you type or pick
+   stays only while the page is open. Taught in three layers (gist, shape, real thing), in six parts.
+   The model: your therapy room (written for the book), with Siegel's CAT (CC-0006 to CC-0009) as three instruments.
+   The pulse: a river under a glass floor panel, the chaos bank, the rigidity bank and the flow (WBC-0045 to 0049,
+   DM3S-0116 to 0119); a marker shows a position only (chaos, rigidity, both, or the flow), never an amount.
+   Nine lamps on the wall are Chapter 12's nine domains in its 3 x 3 order and colours (CC-0008: which domain).
+   The story: the AAI as a stream of words through Grice's four gates (DM-0842 to DM-0846); a gate turns clay only
+   where the database names that maxim as broken (DM3S-0089, DM3S-0091); the unresolved stream breaks at a loss
+   (DM3S-0093). The toolkit: Siegel's ten tools (CT-0001) on a tray by your chair; a chosen tool is handed across. */
+import { TOOL, ICON, buildTool, animTool } from './tools.js';
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => Sheet.sideways();
+const phone = () => Sheet.phone();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const hexc = (n) => '#' + n.toString(16).padStart(6, '0');
+
+/* ---------- Chapter 12's nine domains, in its order on the sky (3 x 3) and its colours ---------- */
+const DOMS = [
+  { id: 'aware', name: 'Consciousness', short: 'the knowing, and what you know', col: 0xE59A78 },
+  { id: 'bi', name: 'Bilateral', short: 'left and right', col: 0x93C5B8 },
+  { id: 'vert', name: 'Vertical', short: 'body and head', col: 0xE2B07E },
+  { id: 'time', name: 'Temporal', short: 'what you long for, and what’s real', col: 0xB7A8E0 },
+  { id: 'ident', name: 'Identity', short: 'me, and a larger we', col: 0xE8C97A },
+  { id: 'mem', name: 'Memory', short: 'loose pieces, and memories of then', col: 0xC9A27C },
+  { id: 'between', name: 'Interpersonal', short: 'me and you, and us', col: 0xE58E7C },
+  { id: 'state', name: 'State', short: 'your many states', col: 0xA6C0DB },
+  { id: 'story', name: 'Narrative', short: 'the one telling, and what happened', col: 0xC4B5E0 }
+];
+const DOM = Object.fromEntries(DOMS.map((d) => [d.id, d]));
+const dot = (d) => `<span class="dd" style="background:${hexc(d.col)}" aria-hidden="true"></span>`;
+
+/* ---------- Siegel's ten tools (CT-0001), each with the chapter that teaches it ---------- */
+const SVG = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const T10 = [
+  { id: 'wheel', n: 1, name: 'Wheel of Awareness', job: 'attention, insight and emotional balance', ch: 6, file: '06-wheel.html', model: 'wheel', icon: ICON.wheel, col: 0xC2603A },
+  { id: 'window', n: 2, name: 'Window of Tolerance', job: 'regulation and resilience', ch: 4, file: '04-window.html', model: 'window', icon: ICON.window, col: 0x1E4D47 },
+  { id: 'sift', n: 3, name: 'SIFT', job: 'tracking sensations, images, feelings and thoughts', ch: 8, file: '08-sift.html', model: 'sifter', icon: ICON.sifter, col: 0x34425E },
+  { id: 'name', n: 4, name: 'Name It to Frame It', job: 'using words to calm a feeling and place it in a story', ch: 8, file: '08-sift.html', model: 'halves', icon: ICON.halves, col: 0x6E9C8E },
+  { id: 'hand', n: 5, name: 'Hand Model', job: 'seeing and managing reactivity', ch: 3, file: '03-hand.html', model: 'hand', icon: ICON.hand, col: 0xC9925F },
+  { id: 'river', n: 6, name: 'River of Integration', job: 'moving from chaos or rigidity toward flexibility', ch: 1, file: '01-river.html', model: 'river', icon: ICON.river, col: 0x4E7894 },
+  { id: 'tapp', n: 7, name: 'TAPP', job: 'understanding temperament, attachment and personality patterns', ch: 21, file: '21-temperament.html', model: null, icon: SVG('<circle cx="12" cy="5.5" r="2.6"/><circle cx="5.5" cy="17" r="2.6"/><circle cx="18.5" cy="17" r="2.6"/><path d="M10.6 7.8 7 14.7M13.4 7.8l3.6 6.9M8.2 17h7.6" opacity=".6"/>'), col: 0xB9A26E },
+  { id: 'plane', n: 8, name: 'Plane of Possibility', job: 'openness beyond habit', ch: 7, file: '07-plane.html', model: 'plane', icon: ICON.plane, col: 0x7E9EB6 },
+  { id: 'mwe', n: 9, name: 'Me-We Integration', job: 'identity and connection', ch: 26, file: '26-me-we.html', model: null, icon: SVG('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><circle cx="12" cy="3.5" r="1.4"/><circle cx="19.4" cy="16.2" r="1.4"/><circle cx="4.6" cy="16.2" r="1.4"/>'), col: 0x3E8E74 },
+  { id: 'whole', n: 10, name: 'Integration and Wholeness', job: 'coherence of brain, body and relationships', ch: 12, file: '12-domains.html', model: null, icon: ICON.map, col: 0x34425E }
+];
+const T = Object.fromEntries(T10.map((t) => [t.id, t]));
+const tchip = (t, attrs = '') => `<button type="button" data-k="${t.id}" aria-pressed="false" ${attrs}>${t.icon}<span>${t.name}</span></button>`;
+
+/* ---------- what the scene shows right now (shared by the 3D and the flat picture) ----------
+   view: room | pulse | lamps | story | tools | hand
+   pos: where the marker sits on the river: null, 'flow', 'chaos', 'rigid', 'both'
+   lamp: the domain that isn't linking (its lamp dims), or null; lamps: show the nine at all
+   tell: the stream between the chairs: null, 'coh', 'dis', 'pre', 'unr'
+   tool: the tool handed across, or null; hi: the tool lifted on the tray
+   who: the client's name shown on the marker and in the chair */
+const mkF = () => ({ view: 'room', pos: null, lamp: null, lamps: 1, tell: null, tool: null, hi: null, who: 'Stuart', inst: 0, play: 0, label: 1 });
+const ST = { F: mkF(), yaw: 0, pitch: 0 };
+const X = { ready: false, render() {}, turned: false, handT: 0, playT: -1 };
+let isDirty = true; const dirty = () => { isDirty = true; };
+const VIEWS = { room: 'Your room', pulse: 'The pulse', lamps: 'The nine lamps', story: 'The story', tools: 'The toolkit', hand: 'Handed across' };
+
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function viewRect() { const v = visibleRect(), top = 56; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top - 26) }; }
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint'), vn = $('#vname');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  vn.style.left = (v.x + 12) + 'px'; vn.style.top = (v.y + 12) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+function showView() {
+  const e = $('#vname'), t = ST.F.label ? VIEWS[ST.F.view] || '' : '';
+  if (e.dataset.t !== t) { e.dataset.t = t; e.textContent = t; e.hidden = !t; }
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- turning: drag, buttons, keys (no pinch needed anywhere) ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+function nudge(dy, dp) { ST.yaw = clamp(ST.yaw + dy, -1.3, 1.3); ST.pitch = clamp(ST.pitch + dp, -0.3, 0.5); turned(); dirty(); }
+function wireDrag(el) {
+  let drag = null;
+  el.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; try { el.setPointerCapture(e.pointerId); } catch (_) {} });
+  el.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (dx || dy) nudge(-dx * 0.006, dy * 0.004); });
+  const end = () => { drag = null; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}
+wireDrag($('#gl'));
+$('#turnL').onclick = () => nudge(-0.35, 0);
+$('#turnR').onclick = () => nudge(0.35, 0);
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+});
+
+/* ---------------- camera presets for each view (target, distance, elevation, half-width and half-height to show) ---------------- */
+const CAMS = {
+  room: { t: [0.35, 0.85, 0.35], d: 7.2, el: 22, hw: 3.15, hh: 1.85 },
+  pulse: { t: [0, -0.2, 1.4], d: 4.4, el: 60, hw: 1.85, hh: 1.0 },
+  lamps: { t: [0, 2.0, -2.5], d: 3.4, el: 4, hw: 0.95, hh: 0.72 },
+  story: { t: [0, 1.42, -0.3], d: 3.6, el: 9, hw: 1.5, hh: 0.62, yw: 0.42 },
+  tools: { t: [2.35, 0.62, 0.62], d: 2.6, el: 50, hw: 0.56, hh: 0.36 },
+  hand: { t: [0, 1.0, 0.35], d: 2.8, el: 12, hw: 0.62, hh: 0.55 }
+};
+const sm = { tx: 0.35, ty: 0.85, tz: 0.35, d: 7.2, el: 22, hw: 3.15, hh: 1.85, yw: 0, mk: 0, mk2: 0, lampK: 0 };
+const POSX = { flow: 0, chaos: -0.72, rigid: 0.72, both: -0.72 };
+/* the stream's four gates, in Grice's order (DM-0842): which ones each telling breaks (DM3S-0089, DM3S-0091) */
+const GATES = ['Quality', 'Quantity', 'Relation', 'Manner'];
+const GATEX = [-0.66, -0.22, 0.22, 0.66];
+const BROKEN = { dis: [0, 1], pre: [1, 2, 3] };
+
+/* ================= the 3D ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let Rr;
+  try { Rr = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!Rr.getContext()) return false; } catch (e) { return false; }
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+  const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const UP = V(0, 1, 0), tA = V(0, 0, 0);
+  const cylG = new THREE.CylinderGeometry(1, 1, 1, 10, 1);
+  function rod(r, m, parent, a, b) { const o = new THREE.Mesh(cylG, m); parent.add(o); tA.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const L = tA.length(); o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); o.quaternion.setFromUnitVectors(UP, tA.normalize()); o.scale.set(r, L, r); return o; }
+
+  const main = new THREE.Scene();
+  const hemi = new THREE.HemisphereLight(0xf4f1ea, 0x6f7f79, 1.9); main.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(-3, 7, 6); main.add(sun);
+
+  /* ---------------- the room (written for the book) ---------------- */
+  const floorM = toon(0xCDBFA6), wallM = toon(0xEDE6D6), rugM = toon(0xB9CBC3);
+  /* the floor, with a hole for the glass panel: x -1.6..1.6, z 0.7..2.1 */
+  box(8, 0.1, 3.3, floorM, 0, -0.05, -0.95, main);           /* back part, z -2.6..0.7 */
+  box(8, 0.1, 1.3, floorM, 0, -0.05, 2.75, main);            /* front part, z 2.1..3.4 */
+  box(2.4, 0.1, 1.4, floorM, -2.8, -0.05, 1.4, main);         /* left of the hole */
+  box(2.4, 0.1, 1.4, floorM, 2.8, -0.05, 1.4, main);          /* right of the hole */
+  box(3.0, 0.02, 2.0, rugM, 0, 0.005, -0.4, main);
+  box(8, 3.2, 0.1, wallM, 0, 1.6, -2.65, main);
+  /* the glass panel and its frame */
+  const glassM = basic(0xBFE3E8, { transparent: true, opacity: 0.16, depthWrite: false });
+  add(new THREE.PlaneGeometry(3.2, 1.4), glassM, 0, 0.012, 1.4, main).rotation.x = -Math.PI / 2;
+  const rimM = toon(0x1E4D47);
+  box(3.3, 0.05, 0.05, rimM, 0, 0.02, 0.7, main); box(3.3, 0.05, 0.05, rimM, 0, 0.02, 2.1, main);
+  box(0.05, 0.05, 1.45, rimM, -1.625, 0.02, 1.4, main); box(0.05, 0.05, 1.45, rimM, 1.625, 0.02, 1.4, main);
+
+  /* ---------------- the pulse: the river under the floor (WBC-0045) ---------------- */
+  const RIV = grp(main, 0, -0.42, 1.4);
+  box(3.2, 0.05, 1.4, toon(0x2E3B3A), 0, -0.06, 0, RIV);                       /* riverbed */
+  const flowM = toon(0x5B9BB0);
+  box(1.6, 0.04, 1.4, flowM, 0, 0, 0, RIV);                                      /* the flow */
+  const chaosM = toon(0xC2603A), rigM = toon(0x9AA3A0), stillM = toon(0xB9C2BE);
+  box(0.8, 0.04, 1.4, toon(0x8FB3C4), -1.2, 0.005, 0, RIV);                      /* choppy water, chaos side */
+  box(0.8, 0.04, 1.4, stillM, 1.2, 0.005, 0, RIV);                               /* still grey water, rigidity side */
+  const chops = [];
+  for (let i = 0; i < 14; i++) { const c = add(new THREE.ConeGeometry(0.07, 0.14, 4), i % 3 ? toon(0xE8A07F) : chaosM, -1.55 + (i % 4) * 0.22 + (i % 2) * 0.05, 0.08, -0.6 + Math.floor(i / 4) * 0.38, RIV); c.userData.ph = i * 1.7; chops.push(c); }
+  for (let i = 0; i < 6; i++) box(0.26, 0.03, 0.18, rigM, 1.1 + (i % 2) * 0.32, 0.04, -0.5 + Math.floor(i / 2) * 0.48, RIV);   /* flat grey slabs */
+  const ripples = [];
+  for (let i = 0; i < 6; i++) { const r = box(1.2, 0.012, 0.05, toon(0xD7ECF2), 0, 0.03, 0, RIV); r.userData.k = i / 6; ripples.push(r); }
+  /* the marker: a small boat-like disc (a position only) */
+  const mkM = toon(0xF6F1E7), mkRing = toon(0xC2603A);
+  function makeMarker() { const g = grp(RIV, 0, 0.06, 0); add(new THREE.CylinderGeometry(0.15, 0.15, 0.06, 24), mkM, 0, 0, 0, g); const r = add(new THREE.TorusGeometry(0.15, 0.025, 8, 28), mkRing, 0, 0.03, 0, g); r.rotation.x = Math.PI / 2; return g; }
+  const mk1 = makeMarker(), mk2 = makeMarker();
+
+  /* ---------------- chairs and the two of you ---------------- */
+  const chairM = toon(0x6E8A7F), chairM2 = toon(0x587266);
+  function chair(x, z, yaw) {
+    const g = grp(main, x, 0, z); g.rotation.y = yaw;
+    box(0.8, 0.42, 0.75, chairM, 0, 0.21, 0, g); box(0.8, 0.75, 0.16, chairM2, 0, 0.75, -0.32, g);
+    box(0.14, 0.26, 0.7, chairM2, -0.38, 0.52, 0, g); box(0.14, 0.26, 0.7, chairM2, 0.38, 0.52, 0, g);
+    return g;
+  }
+  function seated(col, x, z, yaw) {
+    const g = grp(main, x, 0, z); g.rotation.y = yaw; const m = toon(col);
+    const t = add(new THREE.CapsuleGeometry(0.17, 0.34, 4, 12), m, 0, 0.88, -0.12, g); t.scale.set(1.12, 1, 0.72);
+    add(new THREE.CylinderGeometry(0.05, 0.055, 0.12, 10), m, 0, 1.18, -0.12, g);
+    const head = add(new THREE.SphereGeometry(0.15, 22, 16), m, 0, 1.36, -0.1, g); head.scale.set(1, 1.07, 0.96);
+    [-1, 1].forEach((s) => {
+      rod(0.07, m, g, [0.1 * s, 0.5, -0.1], [0.12 * s, 0.48, 0.32]); rod(0.062, m, g, [0.12 * s, 0.48, 0.32], [0.12 * s, 0.05, 0.36]);
+      add(new THREE.SphereGeometry(0.066, 10, 8), m, 0.12 * s, 0.48, 0.32, g);
+      const f = add(new THREE.SphereGeometry(0.068, 10, 8), m, 0.12 * s, 0.04, 0.42, g); f.scale.set(0.9, 0.55, 1.4);
+      rod(0.048, m, g, [0.21 * s, 1.08, -0.12], [0.24 * s, 0.78, 0.04]); rod(0.043, m, g, [0.24 * s, 0.78, 0.04], [0.15 * s, 0.56, 0.28]);
+      add(new THREE.SphereGeometry(0.05, 10, 8), m, 0.15 * s, 0.56, 0.3, g);
+    });
+    return { g, head };
+  }
+  chair(-1.55, -0.3, Math.PI / 2); chair(1.55, -0.3, -Math.PI / 2);
+  const client = seated(0x8C7B6A, -1.48, -0.3, Math.PI / 2);   /* the client, facing you */
+  const you = seated(0x1E4D47, 1.48, -0.3, -Math.PI / 2);      /* you, the therapist */
+
+  /* ---------------- the side table and the tray of ten tools ---------------- */
+  const TAB = grp(main, 2.35, 0, 0.62);
+  box(1.0, 0.05, 0.62, toon(0xA8794F), 0, 0.57, 0, TAB);
+  [[-0.44, -0.26], [0.44, -0.26], [-0.44, 0.26], [0.44, 0.26]].forEach((p) => box(0.05, 0.56, 0.05, toon(0x8A6440), p[0], 0.28, p[1], TAB));
+  box(0.92, 0.02, 0.54, toon(0xEDE6D6), 0, 0.605, 0, TAB);
+  const toyMats = (c) => toon(c);
+  function ownTool(id) {
+    const g = new THREE.Group(); g.userData.id = id;
+    if (id === 'tapp') {
+      add(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 28), toyMats(0xEDE6D6), 0, 0.025, 0, g);
+      [[0, 0.32, 0.0, 0xC2603A], [-0.28, 0.12, 0.0, 0x3E8E74], [0.28, 0.12, 0.0, 0x4E7894]].forEach((p) => add(new THREE.SphereGeometry(0.13, 18, 12), basic(p[3]), p[0], p[1] + 0.12, p[2], g));
+    } else if (id === 'mwe') {
+      const r = add(new THREE.TorusGeometry(0.36, 0.035, 10, 40), toyMats(0x3E8E74), 0, 0.4, 0, g);
+      add(new THREE.SphereGeometry(0.1, 18, 12), basic(0xC2603A), 0, 0.4, 0, g);
+      for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; add(new THREE.SphereGeometry(0.05, 10, 8), basic(0xF2D58A), Math.cos(a) * 0.36, 0.4 + Math.sin(a) * 0.36, 0, g); }
+      g.userData.spin = r;
+    } else if (id === 'whole') {
+      add(new THREE.BoxGeometry(0.9, 0.9, 0.04), toyMats(0x34425E), 0, 0.45, -0.03, g);
+      DOMS.forEach((d, i) => add(new THREE.SphereGeometry(0.07, 14, 10), basic(d.col), ((i % 3) - 1) * 0.28, 0.73 - Math.floor(i / 3) * 0.28, 0.02, g));
+    }
+    return g;
+  }
+  const mkTool = (t) => (t.model ? buildTool(THREE, t.model) : ownTool(t.id));
+  const tray = {}, big = {};
+  T10.forEach((t, i) => {
+    const g = mkTool(t); const col = i % 5, row = Math.floor(i / 5);
+    g.position.set(-0.36 + col * 0.18, 0.62, -0.12 + row * 0.24); g.scale.setScalar(0.15); TAB.add(g); tray[t.id] = g; g.userData.home = g.position.clone();
+    const b = mkTool(t); b.visible = false; main.add(b); big[t.id] = b;
+  });
+
+  /* ---------------- the nine lamps on the wall (Chapter 12's 3 x 3) ---------------- */
+  const LMP = grp(main, 0, 0, -2.58);
+  box(1.55, 1.45, 0.03, toon(0xD5DED8), 0, 2.0, 0, LMP);
+  const lamps = DOMS.map((d, i) => {
+    const x = ((i % 3) - 1) * 0.48, y = 2.45 - Math.floor(i / 3) * 0.45;
+    const m = basic(d.col); const s = add(new THREE.SphereGeometry(0.1, 20, 14), m, x, y, 0.08, LMP);
+    const ring = add(new THREE.TorusGeometry(0.15, 0.015, 8, 30), basic(0xC2603A), x, y, 0.08, LMP); ring.visible = false;
+    return { d, s, m, ring, col: new THREE.Color(d.col) };
+  });
+  const greyC = new THREE.Color(0x6B7572);
+
+  /* ---------------- the story: a stream of words through four gates ---------------- */
+  const STR = grp(main, 0, 1.42, -0.3);
+  const gates = GATEX.map((x) => { const m = toon(0x3E8E74); const g = add(new THREE.TorusGeometry(0.2, 0.022, 8, 36), m, x, 0, 0, STR); g.rotation.y = Math.PI / 2; return { g, m }; });
+  const tileM = toon(0xF6F1E7), hollowM = basic(0x7D8A86, { wireframe: true }), lossM = toon(0xC2603A);
+  const tiles = Array.from({ length: 16 }, () => box(0.13, 0.085, 0.018, tileM, 0, 0, 0, STR));
+
+  /* ---------------- camera ---------------- */
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 80);
+  const tmp = V(0, 0, 0);
+  function frame(rect, W, Hh, tv) { cam.aspect = W / Hh; cam.fov = 2 * Math.atan(tv * Hh / rect.h) / D2R; cam.setViewOffset(W, Hh, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - Hh / 2), W, Hh); cam.updateProjectionMatrix(); }
+
+  /* ---------------- labels over the 3D ---------------- */
+  const labRoot = $('#labels'), labEls = {};
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function project(w) { tmp.set(w[0], w[1], w[2]).project(cam); if (tmp.z > 1 || Math.abs(tmp.x) > 1.2 || Math.abs(tmp.y) > 1.2) return null; return [(tmp.x + 1) / 2 * sceneEl.clientWidth, (1 - tmp.y) / 2 * sceneEl.clientHeight]; }
+  function put(key, cls, html, world, used, dx = 0, dy = 0) {
+    const e = lab(key); used.add(key); const p = project(world);
+    if (!p) { e.style.display = 'none'; return; }
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    e.style.display = 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect();
+    const x = clamp(p[0] - w / 2 + dx, v.x + 4, v.x + v.w - w - 4), y = clamp(p[1] - h / 2 + dy, v.y + 56, v.y + v.h - h - 4);
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+  const wp = (o, dy = 0) => { o.getWorldPosition(tmp); return [tmp.x, tmp.y + dy, tmp.z]; };
+
+  /* ---------------- drawing a frame ---------------- */
+  let lastW = 0, lastH = 0, clock = 0; const trayV = V(0, 0, 0), handV = V(0, 1.0, 0.35);
+  X.render = (dt = 0) => {
+    const W = sceneEl.clientWidth, Hh = sceneEl.clientHeight; if (!W || !Hh) return;
+    if (W !== lastW || Hh !== lastH) { Rr.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); Rr.setSize(W, Hh, false); lastW = W; lastH = Hh; }
+    clock += RM ? 0 : dt;
+    const F = ST.F, dark = isDark(), used = new Set(), q = RM ? 0.3 : clock;
+    const pu = (key, c, h, w, dx, dy) => put(key, c, h, w, used, dx, dy);
+
+    /* the river and the marker(s) */
+    chops.forEach((c) => { c.position.y = 0.08 + (RM ? 0 : Math.sin(q * 6 + c.userData.ph) * 0.035); c.rotation.y = RM ? 0 : q * 2 + c.userData.ph; });
+    ripples.forEach((r) => { const k = ((r.userData.k + q * 0.12) % 1 + 1) % 1; r.position.z = -0.65 + k * 1.3; r.material.opacity = 1; });
+    mk1.visible = !!F.pos; mk2.visible = F.pos === 'both';
+    mk1.position.x = sm.mk; mk2.position.x = sm.mk2;
+    mk1.position.y = 0.06 + (RM ? 0 : (F.pos === 'chaos' || F.pos === 'both' ? Math.sin(q * 7) * 0.03 : 0));
+
+    /* the lamps */
+    lamps.forEach((L) => {
+      const off = F.lamp === L.d.id; L.m.color.copy(L.col).lerp(greyC, off ? sm.lampK : 0);
+      L.s.scale.setScalar(off ? lerp(1, 0.7, sm.lampK) : 1); L.ring.visible = off && sm.lampK > 0.5;
+      L.s.visible = !!F.lamps;
+    });
+    LMP.visible = !!F.lamps && F.view !== 'story';
+
+    /* the story stream */
+    STR.visible = !!F.tell;
+    const broken = BROKEN[F.tell] || [];
+    gates.forEach((g, i) => g.m.color.set(broken.includes(i) ? 0xC2603A : 0x3E8E74));
+    if (F.tell) {
+      const n = { coh: 8, dis: 3, pre: 16, unr: 8 }[F.tell], sp = { coh: 0.1, dis: 0.08, pre: 0.14, unr: 0.1 }[F.tell];
+      tiles.forEach((o, i) => {
+        if (i >= n) { o.visible = false; return; }
+        o.visible = true; let s = ((i / n + q * sp) % 1 + 1) % 1; let x = lerp(-1.0, 1.0, s), y = 0, z = 0, show = true;
+        o.material = tileM;
+        if (F.tell === 'dis' && i > 0) { o.material = hollowM; if (x > GATEX[0]) show = false; }             /* claims with no examples stop at Quality */
+        if (F.tell === 'pre') { const k = clamp((x - GATEX[1]) / 1.2, 0, 1); y = Math.sin(i * 2.3 + q * 3) * 0.32 * k; z = Math.cos(i * 1.7 + q * 2) * 0.34 * k; }   /* spills around the gates */
+        if (F.tell === 'unr') { if (i === 3) o.material = lossM; if (s > 0.44 && s < 0.62) { const k = (s - 0.44) / 0.18; y = -k * 0.45; z = Math.sin(i) * 0.2 * k; } }   /* a lapse around the loss */
+        o.position.set(x, y, z); o.visible = show; o.rotation.z = F.tell === 'pre' || F.tell === 'unr' ? Math.sin(i + q) * 0.6 : 0;
+      });
+    }
+
+    /* the tools: lifted on the tray, or handed across */
+    T10.forEach((t) => {
+      const g = tray[t.id], h = g.userData.home, lift = F.hi === t.id ? 0.08 : 0, gone = F.tool === t.id;
+      g.position.set(h.x, h.y + lift, h.z); g.visible = !gone || X.handT < 0.05;
+      g.rotation.y = F.hi === t.id && !RM ? q * 0.8 : 0;
+      animTool(g, q, 0, RM);
+      const b = big[t.id]; b.visible = gone && X.handT >= 0.05;
+      if (b.visible) {
+        TAB.updateMatrixWorld(); trayV.copy(h).applyMatrix4(TAB.matrixWorld);
+        const k = X.handT; b.position.set(lerp(trayV.x, handV.x, k), lerp(trayV.y, handV.y, k) + Math.sin(k * Math.PI) * 0.4, lerp(trayV.z, handV.z, k));
+        b.scale.setScalar(lerp(0.15, 0.55, k)); b.rotation.y = RM ? 0 : (k < 1 ? 0 : Math.sin(q * 0.6) * 0.4);
+        if (t.model) animTool(b, q, X.playT >= 0 && X.playT <= 1 ? X.playT : 0, RM); else if (t.id === 'mwe') b.userData.spin.rotation.z = RM ? 0 : q * 0.4;
+      }
+    });
+
+    /* camera */
+    const el = (sm.el + ST.pitch / D2R) * D2R, yaw = ST.yaw + sm.yw, d = sm.d;
+    cam.position.set(sm.tx + Math.sin(yaw) * Math.cos(el) * d, sm.ty + Math.sin(el) * d, sm.tz + Math.cos(yaw) * Math.cos(el) * d);
+    cam.up.set(0, 1, 0); cam.lookAt(sm.tx, sm.ty, sm.tz);
+    const vr = viewRect(), asp = vr.w / vr.h;
+    frame(vr, W, Hh, Math.max(sm.hh, sm.hw / asp) / d);
+    main.updateMatrixWorld(); cam.updateMatrixWorld();   /* so labels use this frame's camera, also with reduced motion */
+
+    /* labels */
+    const v = F.view;
+    if (F.label) {
+      if (v === 'room' || v === 'hand') { pu('lc', 'who', esc(F.who), wp(client.head, 0.32)); pu('ly', 'who', 'You', wp(you.head, 0.32)); }
+      if (F.inst && v === 'room') { pu('i1', 'ttl', 'The pulse', [0, 0.1, 1.9]); pu('i2', 'ttl', 'The story', [0, 1.85, -0.3]); pu('i3', 'ttl', 'The toolkit', [2.35, 0.95, 0.62]); }
+      if (v === 'pulse' || (v === 'room' && F.pos)) {
+        if (v === 'pulse') { pu('b1', 'bank', 'Chaos bank', [-1.25, -0.25, 2.0]); pu('b2', 'rig', 'Rigidity bank', [1.25, -0.25, 2.0]); pu('b3', 'note', 'The flow', [0, -0.3, 2.0]); }
+        if (F.pos) pu('mk', 'who', esc(F.who), [sm.mk, -0.1, 1.4], 0, -18);
+        if (F.pos === 'both') pu('mk2', 'who', esc(F.who), [sm.mk2, -0.1, 1.4], 0, -18);
+      }
+      if (v === 'lamps') DOMS.forEach((d, i) => { if (d.id !== F.lamp) pu('ln' + i, 'dom', d.name, [((i % 3) - 1) * 0.48, 2.45 - Math.floor(i / 3) * 0.45 - 0.2, -2.45], 0, 8); });
+      if (v === 'lamps' || (v === 'room' && F.lamp)) { if (F.lamp) { const i = DOMS.findIndex((d) => d.id === F.lamp); pu('lm', 'dom now', v === 'lamps' ? DOM[F.lamp].name : `${DOM[F.lamp].name}: not linking`, [((i % 3) - 1) * 0.48, 2.45 - Math.floor(i / 3) * 0.45 - 0.2, -2.45], 0, 8); } }
+      if (v === 'story' && F.tell) GATES.forEach((g, i) => pu('g' + i, 'gate' + ((BROKEN[F.tell] || []).includes(i) ? ' no' : ''), g, [GATEX[i], 1.42 + (i % 2 ? -0.3 : 0.3), -0.3]));
+      if (v === 'story' && F.tell === 'unr') pu('lp', 'bank', 'A lapse, around a loss', [0.05, 0.86, -0.3]);
+      if (v === 'tools' && F.hi) { const g = tray[F.hi]; pu('th', 'ttl', T[F.hi].name, wp(g, 0.16)); }
+      if (v === 'hand' && F.tool) pu('tb', 'ttl', T[F.tool].name, [0, 1.62, 0.35]);
+    }
+
+    Rr.setClearColor(dark ? 0x0F1C1A : 0xDCE6E0, 1); Rr.clear(); Rr.render(main, cam);
+    for (const key in labEls) if (!used.has(key)) labEls[key].style.display = 'none';
+    showView();
+  };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+
+/* ================= the flat picture, when 3D isn't available: the same states, drawn in 2D ================= */
+const ftxt = (x, y, t, col, size = 12, w = 700, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${w}" fill="${col}">${esc(t)}</text>`;
+function fpill(x, y, t, col = '#1E4D47', size = 12, vw = 9999) { const w = t.length * size * 0.56 + 16; x = clamp(x, w / 2 + 4, vw - w / 2 - 4); return `<rect x="${x - w / 2}" y="${y - size - 3}" width="${w}" height="${size + 10}" rx="${(size + 10) / 2}" fill="#F6F1E7" stroke="${col}" stroke-width="1.5"/>${ftxt(x, y, t, col, size)}`; }
+function drawFlat() {
+  const fe = flat; if (!fe.clientWidth) return;
+  const vw = fe.clientWidth, vh = fe.clientHeight, F = ST.F, dark = isDark();
+  const ink = dark ? '#EEE8DC' : '#1E4D47', faint = dark ? '#3C5450' : '#B9C7C1';
+  const top = 58, W = vw - 24, x0 = 12;
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg"><rect width="${vw}" height="${vh}" fill="${dark ? '#0F1C1A' : '#DCE6E0'}"/>`;
+  const v = F.view;
+  const river = (y, h) => {
+    const cw = W * 0.25;
+    s += `<rect x="${x0}" y="${y}" width="${cw}" height="${h}" rx="8" fill="#E8A07F"/><rect x="${x0 + W - cw}" y="${y}" width="${cw}" height="${h}" rx="8" fill="#B9C2BE"/><rect x="${x0 + cw}" y="${y}" width="${W - 2 * cw}" height="${h}" fill="#5B9BB0"/>`;
+    for (let i = 0; i < 5; i++) s += `<path d="M${x0 + 8 + i * cw / 5} ${y + h * 0.55} l6 -10 l6 10" stroke="#C2603A" stroke-width="2" fill="none"/>`;
+    s += ftxt(x0 + cw / 2, y + h + 18, 'Chaos', '#9C4425', 13) + ftxt(x0 + W - cw / 2, y + h + 18, 'Rigidity', dark ? '#B9C2BE' : '#47524F', 13) + ftxt(x0 + W / 2, y + h + 18, 'The flow', ink, 13);
+    const mx = (p) => x0 + W / 2 + (p === 'chaos' ? -1 : p === 'rigid' ? 1 : 0) * (W / 2 - cw / 2);
+    if (F.pos) { const ps = F.pos === 'both' ? ['chaos', 'rigid'] : [F.pos]; ps.forEach((p) => (s += `<circle cx="${mx(p)}" cy="${y + h / 2}" r="11" fill="#F6F1E7" stroke="#C2603A" stroke-width="3"/>` + fpill(mx(p), y - 8, F.who, '#1E4D47', 12, vw))); }
+  };
+  const lampGrid = (cx, cy, r, gap, names) => {
+    DOMS.forEach((d, i) => {
+      const x = cx + ((i % 3) - 1) * gap, y = cy + (Math.floor(i / 3) - 1) * gap, off = F.lamp === d.id;
+      s += `<circle cx="${x}" cy="${y}" r="${off ? r * 0.7 : r}" fill="${off ? '#6B7572' : hexc(d.col)}"/>`;
+      if (off) s += `<circle cx="${x}" cy="${y}" r="${r + 5}" fill="none" stroke="#C2603A" stroke-width="2.5"/>`;
+      if (names) s += ftxt(x, y + r + 15, d.name, ink, 12, off ? 700 : 400);
+    });
+  };
+  if (v === 'lamps') lampGrid(vw / 2, top + (vh - top) / 2 - 8, Math.min(22, vw / 16), Math.min(110, vw / 3.4), true);
+  else if (v === 'story') {
+    const y = top + (vh - top) / 2, xa = x0 + 30, xb = x0 + W - 30, broken = BROKEN[F.tell] || [];
+    s += fpill(xa, y - 34, F.who, '#1E4D47', 12, vw) + fpill(xb, y - 34, 'You', '#1E4D47', 12, vw);
+    s += `<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}" stroke="${faint}" stroke-width="2" stroke-dasharray="4 6"/>`;
+    GATES.forEach((g, i) => { const gx = xa + (xb - xa) * (0.2 + i * 0.2), no = broken.includes(i); s += `<ellipse cx="${gx}" cy="${y}" rx="8" ry="26" fill="none" stroke="${no ? '#C2603A' : '#3E8E74'}" stroke-width="4"/>` + ftxt(gx, y + 46, g, no ? '#9C4425' : ink, 12); });
+    if (F.tell) {
+      const n = { coh: 8, dis: 3, pre: 16, unr: 8 }[F.tell];
+      for (let i = 0; i < n; i++) {
+        const k = (i + 0.5) / n, gx = xa + (xb - xa) * k; let yy = y, op = 1, fill = '#F6F1E7', st = ink;
+        if (F.tell === 'dis' && i > 0) { if (k > 0.2) continue; fill = 'none'; st = '#7D8A86'; }
+        if (F.tell === 'pre' && k > 0.4) yy = y + Math.sin(i * 2.3) * 22 * (k - 0.4) * 2.5;
+        if (F.tell === 'unr' && k > 0.44 && k < 0.62) { yy = y + 26; op = 0.5; }
+        if (F.tell === 'unr' && i === 3) fill = '#C2603A';
+        s += `<rect x="${gx - 7}" y="${yy - 5}" width="14" height="10" rx="2" fill="${fill}" stroke="${st}" stroke-width="1.5" opacity="${op}"/>`;
+      }
+      if (F.tell === 'unr') s += ftxt(xa + (xb - xa) * 0.53, y + 70, 'A lapse, around a loss', '#9C4425', 12);
+    }
+  } else if (v === 'tools' || v === 'hand') {
+    const cols = vw < 420 ? 2 : 5, cw = W / cols, rh = 44, y0 = top + 8;
+    T10.forEach((t, i) => {
+      const cx = x0 + (i % cols) * cw, cy = y0 + Math.floor(i / cols) * (rh + 6), on = F.hi === t.id || F.tool === t.id;
+      s += `<rect x="${cx + 3}" y="${cy}" width="${cw - 6}" height="${rh}" rx="10" fill="${on ? '#1E4D47' : '#F6F1E7'}" stroke="#1E4D47" stroke-width="1.5"/>` + ftxt(cx + cw / 2, cy + rh / 2 + 5, t.name, on ? '#F6F1E7' : '#1E4D47', 12);
+    });
+    if (F.tool) s += fpill(vw / 2, vh - 24, `Handed across: ${T[F.tool].name}`, '#C2603A', 13, vw);
+  } else {
+    /* room and pulse: the river, with the two chairs above it and the lamps small in the corner */
+    const ry = v === 'pulse' ? top + 40 : top + (vh - top) * 0.5, rh = v === 'pulse' ? Math.max(80, vh - top - 110) : 70;
+    if (v === 'room') { s += fpill(x0 + W * 0.25, top + 24, F.who, '#1E4D47', 13, vw) + fpill(x0 + W * 0.75, top + 24, 'You', '#1E4D47', 13, vw); if (F.inst) s += fpill(vw / 2, ry - 26, 'The pulse', '#C2603A', 12, vw) + fpill(vw / 2, top + 24, 'The story', '#C2603A', 12, vw) + fpill(x0 + W * 0.75, ry + rh + 46, 'The toolkit', '#C2603A', 12, vw); }
+    river(ry, rh);
+    if (v === 'room' && F.lamp) lampGrid(x0 + W - 40, top + 70, 7, 18, false);
+  }
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = s + '</svg>';
+  showView();
+}
+/* ================= lesson helpers (shared with Chapters 19 to 24) ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 6;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.innerHTML = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else if (o[2] === false) { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex, rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    const ok = Array.isArray(r[1]) ? r[1].includes(+b.dataset.j) : +b.dataset.j === r[1];
+    if (ok) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.innerHTML = r[2]; onEach && onEach(+row.dataset.i, +b.dataset.j); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.innerHTML = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+
+
+/* ---------------- setting the scene for a screen ---------------- */
+function stage(o = {}) { ST.F = Object.assign(mkF(), o); ST.yaw = 0; ST.pitch = 0; X.handT = o.tool ? 1 : 0; X.playT = -1; syncViews(); placeOverlays(); dirty(); }
+const setF = (o) => { const was = ST.F.tool; Object.assign(ST.F, o); if (o.tool && o.tool !== was) { X.handT = RM ? 1 : 0; X.playT = RM ? -1 : -0.01; } syncViews(); placeOverlays(); dirty(); };
+const pickBind = (sel, fn) => screenEl.querySelectorAll(sel + ' button').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset.k, b); }));
+/* the view buttons: every view has a button, so no drag is ever needed */
+const VBTN = { room: 'Room', pulse: 'Pulse', lamps: 'Lamps', story: 'Story', tools: 'Toolkit', hand: 'Handed tool' };
+const viewRow = (list) => `<div class="views" role="group" aria-label="Look at">${list.map((k) => `<button type="button" data-v="${k}" aria-pressed="false">${VBTN[k]}</button>`).join('')}</div>`;
+function syncViews() { screenEl.querySelectorAll('.views button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === ST.F.view))); }
+function bindViews() { screenEl.querySelectorAll('.views button').forEach((b) => (b.onclick = () => { setF({ view: b.dataset.v }); turned(); })); syncViews(); }
+const domGrid = (id) => `<div class="dgrid" id="${id}" role="group" aria-label="The nine domains">${DOMS.map((d) => `<button type="button" data-k="${d.id}" aria-pressed="false"><span>${dot(d)}${d.name}</span><small>${d.short}</small></button>`).join('')}</div>`;
+const toolGrid = (id) => `<div class="tchips" id="${id}" role="group" aria-label="Siegel's ten tools">${T10.map((t) => tchip(t)).join('')}</div>`;
+const toolCard = (t) => `<div class="tcard"><b>${t.n}. ${t.name}</b><p>For ${t.job}.</p><a class="link" href="${t.file}" data-turn="${t.ch < 28 ? 'prev' : 'next'}" data-num="${t.ch}" data-title="${T[t.id].name}">Taught in Chapter ${t.ch}</a></div>`;
+/* checklists after a compare */
+const checkList = (items) => `<div class="checks">${items.map((t) => `<button type="button" aria-pressed="false"><i></i>${t}</button>`).join('')}</div>`;
+const bindChecks = () => screenEl.querySelectorAll('.checks button').forEach((b) => (b.onclick = () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+/* a short sequence of views with captions, for the "watch" buttons */
+function tour(steps, done) { clearTimers(); let i = 0; const nx = () => { if (i >= steps.length) { done && done(); return; } const s = steps[i++]; setF(s[0]); caption(s[1], s[2] || 3600); later(nx, (s[2] || 3600) + 300); }; nx(); }
+
+/* ================= the lesson ================= */
+const done = {};
+let scenePick = -1;     /* your first move with Stuart; kept only while the page is open */
+const SCENE = [
+  'Ask him, “How do you feel about all this?”',
+  'Note a depression, and plan a referral for medication.',
+  'Ask about his childhood, right away.',
+  'Lay out, in a clear list, how his logical way of living has helped him.'
+];
+const S = [];
+const NSTEP = 10;
+const stepTag = (n) => layer(3, `step ${n} of ${NSTEP}`);
+const gentle = '<p class="small">If this stirs something of your own, talk to someone you trust, or a therapist.</p>';
+
+/* ---------------- Part 1: Stuart, the gist and the shape ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Meet your client', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 1, before your client walks in.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Six things you need</b>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws on his books and courses, mostly his Comprehensive IPNB Course, <i>The Developing Mind</i>, <i>The Mindful Therapist</i> and his course on ten clinical tools.</p>
+   <p><b>Chapter 1, the river.</b> A healthy mind keeps its parts different and linked. Drift toward one bank and you get chaos; toward the other, rigidity.</p>
+   <p><b>Chapter 4, the window.</b> Inside it you can feel and still think. Above it things turn chaotic; below it, rigid.</p>
+   <p><b>Chapter 6, the wheel.</b> The hub is your awareness; the rim is everything you can be aware of.</p>
+   <p><b>Chapter 9, your story.</b> Old memories can feel like now. How you tell your story, more than what happened, shapes what you pass on.</p>
+   <p><b>Chapter 12, the nine domains.</b> Nine areas of life, and one move in each: let the parts be different, then link them.</p></div>
+  <p class="small">This chapter is for therapists and other professionals. Clinical words are explained the first time, and in Words.</p>`,
+  enter() { stage({ view: 'room' }); },
+  bind() { quiz($('#q'), 'In Chapter 1, what tells you integration is blocked?', [
+    ['Chaos, rigidity, or both.', 'Yes. In this chapter that’s your first instrument: the pulse.', true],
+    ['A diagnosis from the manual.', 'A diagnosis names a pattern. The river asks something simpler. Try again.', false],
+    ['Strong feelings of any kind.', 'Strong feelings can flow well. Look for the banks. Try again.', false]], () => pass()); } });
+
+S.push({ id: 'scene', part: 1, name: 'Stuart, 92', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Stuart, 92</h2>
+  <p class="key">You’re the therapist. A new client sits down across from you.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>What’s your first move?</b>
+   <p class="small">There’s no wrong answer. Your choice comes back at the end, and nothing is saved.</p>
+   <div class="opts" id="pk2">${SCENE.map((t, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${t}</button>`).join('')}</div>
+   <p class="fb" id="pfb" role="status"></p></div>`,
+  enter() { stage({ view: 'room' }); },
+  bind() {
+    paced($('#pc'), [
+      ['Your office, a weekday afternoon. A new client sits across from you.', 3400],
+      ['Stuart is 92, a lawyer. His son, a therapist himself, brought him in.', 3800],
+      ['The son thinks his father is depressed.', 3200],
+      ['Since his wife went into the hospital, Stuart has stopped seeing the family. He reads law books all day.', 4600],
+      ['Stuart thinks they’re both nuts.', 3400],
+      ['He looks at you, waiting.', 3200]
+    ], () => { $('#q').hidden = false; later(() => reveal($('#q')), 150); });
+    screenEl.querySelectorAll('#pk2 .opt').forEach((b) => (b.onclick = () => {
+      scenePick = +b.dataset.i; screenEl.querySelectorAll('#pk2 .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#pfb').textContent = 'Hold on to that. Stuart comes back at the end.'; reveal($('#pfb')); pass();
+    }));
+  } });
+
+const INST = {
+  pulse: ['<b>The pulse:</b> is there chaos, rigidity, or both? Then, which of the nine domains isn’t linking?', { view: 'pulse', tell: null }],
+  story: ['<b>The story:</b> how does this person tell their life? Not what happened, but how it’s told.', { view: 'story', tell: 'coh' }],
+  tools: ['<b>The toolkit:</b> which of Siegel’s ten tools helps the stuck parts link?', { view: 'tools', tell: null, hi: 'wheel' }]
+};
+S.push({ id: 'known', part: 1, name: 'What you already do', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Start from what you already do</h2>
+  <p class="key">You already take a history, form a picture and make a plan. Siegel keeps those steps and gives each one a question.</p>
+  <p>He calls them CAT: Conceptualize, Assess, Treat. Here they sit by your chair as three instruments.</p>
+  <div class="try"><b>Tap each instrument to see its question.</b>
+   <div class="segs" id="ins"><button type="button" data-k="pulse" aria-pressed="false">The pulse</button><button type="button" data-k="story" aria-pressed="false">The story</button><button type="button" data-k="tools" aria-pressed="false">The toolkit</button></div>
+   <p class="what" id="iw" aria-live="polite"></p></div>
+  <div class="aha" id="got" hidden><b>Fewer than 5%</b><p>Siegel asked over 100,000 mental health professionals, face to face, whether they’d had even one lecture defining the mind. Fewer than 5% had. The same went for defining mental health.</p></div>`,
+  enter() { stage({ view: 'room', inst: 1 }); },
+  bind() { const seen = new Set(); pickBind('#ins', (k) => { seen.add(k); $('#iw').innerHTML = INST[k][0]; setF(INST[k][1]); if (seen.size === 3) { got(); pass(); } }); } });
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The gist</h2>
+  <p class="gist">In IPNB, a symptom is a signal: chaos or rigidity shows that integration is blocked. You find where it’s blocked, then choose a tool that helps those parts link.</p>
+  <p class="small">Siegel’s three steps for it: Conceptualize, Assess, Treat.</p>
+  <div class="row"><button type="button" class="btn ghost" id="play">Watch the three instruments</button></div>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ view: 'room', inst: 1 }); },
+  bind() {
+    $('#play').onclick = () => tour([
+      [{ view: 'pulse', pos: 'chaos', tell: null, who: 'A client' }, '<b>The pulse.</b> Chaos, rigidity, or the flow?'],
+      [{ view: 'lamps', lamp: 'mem' }, '<b>Which domain?</b> One lamp isn’t linking.'],
+      [{ view: 'tools', hi: 'sift' }, '<b>The toolkit.</b> Pick what helps those parts link.'],
+      [{ view: 'room', pos: null, lamp: null, hi: null }, '<b>Conceptualize, Assess, Treat.</b>']
+    ]);
+    quiz($('#q'), 'Checkpoint: in IPNB, what is a symptom?', [
+      ['A sign that integration is blocked somewhere.', 'Yes. The rest of the chapter is how to find where, and what helps.', true],
+      ['Proof that something is wrong with the person.', 'Siegel’s stance is the opposite: everyone has a natural drive toward integration, and something is blocking it. Try again.', false],
+      ['The thing therapy removes, and then it’s done.', 'Siegel aims past that: thriving, not only removing symptoms. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape</h2>
+  <div class="shape"><p><b>The pulse</b> reads the river: chaos, rigidity, or both. Then the nine lamps: which domain isn’t linking, and is it the differentiating or the linking that’s stuck?</p>
+  <p><b>The story</b> is the Adult Attachment Interview. How a person tells their childhood shows how integrated their story is, judged by how it’s told, not by what happened.</p>
+  <p><b>The toolkit</b> is Siegel’s ten tools. You choose the one that helps the stuck parts link, and you teach it.</p></div>
+  ${viewRow(['pulse', 'lamps', 'story', 'tools'])}
+  <div class="try"><b>Checkpoint: which instrument is this?</b><div id="srt"></div></div>
+  <p class="small">Only need the gist today? <button type="button" class="link" id="jump">Jump to the wrap-up</button></p>`,
+  enter() { stage({ view: 'pulse', pos: 'chaos', lamp: 'vert', tell: 'coh', who: 'A client' }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['“The memories flood in when I least expect them.”', 0, 'The pulse: intrusive memories are chaos.', 'Ask: is this the river, the telling, or what helps? Look again.'],
+      ['“My childhood was perfect.” Asked for an example, she has none.', 1, 'The story: a glowing claim with no example.', 'Look again: this is about how something is told.'],
+      ['You draw the Wheel of Awareness for him on a page.', 2, 'The toolkit: teaching a tool.', 'Look again: this is something you give.']
+    ], ['Pulse', 'Story', 'Toolkit'], () => pass(), (i) => setF([{ view: 'pulse', pos: 'chaos' }, { view: 'story', tell: 'dis' }, { view: 'tools', hi: 'wheel' }][i]));
+    $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'wrap'));
+  } });
+
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'IPNB reads a symptom as a signal that integration is blocked. Three instruments: the pulse (chaos or rigidity, and which domain), the story (how it’s told) and the toolkit (what helps it link).'),
+  enter() { stage({ view: 'room', inst: 1 }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2: the pulse ---------------- */
+S.push({ id: 'health', part: 2, name: 'Step 1: health is integration', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(1)}<h2>Health is integration</h2>
+  <p class="key">Siegel defines health as integration. So he reads every symptom of every disorder as chaos, rigidity, or both.</p>
+  <p>The DSM, the manual clinicians use to name mental disorders, never mentions integration or health. Siegel invites the field to read it as a book of impaired integration.</p>
+  ${propLine('Reading the DSM this way is Siegel’s proposal. He points to emerging findings that link several disorders to impaired integration in the brain.')}
+  <p>A visit to a bank isn’t the problem. Siegel calls it a picnic on the bank: a little chaos when you start something new, a little stuck now and then. The trouble is getting stuck there for days or weeks.</p>
+  <div class="try"><b>Picnic on the bank, or stuck?</b><div id="srt"></div></div>
+  ${deeper(`<p><b>Not blame.</b> Siegel’s stance is health-based: each of us has a natural drive toward integration, and blocks come from genes, experience, chance, or a mix. Genes and experience aren’t rivals; they shape each other. He sees integration as released, not created.</p>
+  <p><b>Past errors.</b> He names times the field wrongly blamed families: mothers of autistic children called “refrigerators”; families blamed for schizophrenia through “double binds”; thousands of therapy hours spent hunting a psychological cause of bipolar mood swings; OCD assumed to be repressed early trauma. These brought unfounded guilt, and didn’t heal.</p>`)}`,
+  enter() { stage({ view: 'pulse', pos: 'flow' }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['Scattered for an afternoon while starting a big new project.', 0, 'A picnic: some disorder is part of reorganizing. Siegel feels it starting a new book.', 'Look at how long it lasts. Try again.'],
+      ['Shut down and flat, every day for weeks.', 1, 'Stuck: weeks on a bank is what Siegel means.', 'Look at how long it lasts. Try again.'],
+      ['Cleaning the house when a task stalls, then back to it.', 0, 'A picnic: Siegel does exactly this, then gets back in the canoe.', 'Look at what happens next. Try again.']
+    ], ['Picnic on the bank', 'Stuck'], () => { setF({ pos: 'flow' }); pass(); }, (i) => setF({ pos: ['chaos', 'rigid', 'rigid'][i] }));
+  } });
+
+S.push({ id: 'dsm', part: 2, name: 'Extra: the DSM as a river', next: 'Next', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: read the DSM as a river</h2>
+  ${extraNote}
+  <p class="key">One person can sit on both banks, even in the same session.</p>
+  <div class="try"><b>Chaos or rigidity?</b><div id="srt"></div></div>
+  <div class="aha" id="got" hidden><b>Same reading, any cause</b><p>Inherited or from experience, Siegel reads the pattern the same way: impaired integration. In bipolar disorder, mania is the chaos and depression the rigid shutdown.</p></div>
+  ${deeper(`<p><b>Differentiation, linkage, or both.</b> Siegel sorts disorders by which move is impaired. Differentiation: learning challenges, and autism, where reduced differentiation helps explain difficulties with social communication. Linkage: bipolar disorder, where the regulating front of the brain and the amygdala are weakly linked, and trauma and neglect. In schizophrenia, links within the brain’s default mode network are impaired.</p>
+  <p><b>Too much linking, too.</b> PTSD studies suggest excessive coupling: linkage without differentiation.</p>`)}`,
+  enter() { stage({ view: 'pulse', pos: 'flow', who: 'One client' }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['PTSD: intrusive memories and body sensations.', 0, 'Chaos.', 'Intrusive means it floods in. Try again.'],
+      ['PTSD: not remembering, avoiding anything like it.', 1, 'Rigidity.', 'Avoiding shuts things down. Try again.'],
+      ['PTSD: disconnecting from the body.', 1, 'Rigidity.', 'Cut off is shut down. Try again.'],
+      ['Bipolar disorder: mania, racing thoughts, no sleep.', 0, 'Chaos.', 'Racing is flooded. Try again.'],
+      ['Bipolar disorder: depression, shut down.', 1, 'Rigidity.', 'Shut down is the stuck bank. Try again.']
+    ], ['Chaos', 'Rigidity'], () => { setF({ pos: 'both' }); got(); pass(); }, (i, j) => setF({ pos: j ? 'rigid' : 'chaos' }));
+  } });
+
+S.push({ id: 'pulse', part: 2, name: 'Step 2: take the pulse', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(2)}<h2>Take the pulse</h2>
+  <p class="key">Siegel says chaos and rigidity can be sensed like a pulse: they tell you when and where integration is blocked.</p>
+  <p><b>Chaos:</b> emotions out of control, impulsive behavior, intrusive memories, floods of unpredictable feeling. <b>Rigidity:</b> a shut-down mood, little vitality, feeling stuck, the same behaviors and thoughts over and over. Scan the present and the past.</p>
+  <div class="try"><b>Sort the signs.</b><div id="srt"></div></div>
+  <div class="try" id="q" hidden></div>
+  ${deeper(`<p><b>When the client is a child.</b> <i>The Yes Brain</i> lists ten sources of imbalance and frequent reactivity: developmental age, temperament, trauma, sleep problems, sensory processing challenges, health and medical issues, learning and other disabilities, caregivers who amplify distress or don’t respond, demands that don’t match capacity, and mental health disorders.</p>
+  <p>Whatever the cause, it shows as chaos, or as withdrawal and rigidity.</p>
+  <p><b>Sleep.</b> Check for a schedule that’s too full, a noisy home, late work hours, bedtime power struggles, and too little time to wind down.</p>
+  <p><b>A generous child turns self-absorbed.</b> Ask whether it’s a phase and what need it signals; check for fast change, transitions and growth spurts. Development is two steps up, one back.</p>
+  <p><b>Teens and drugs.</b> <i>Brainstorm</i> names four drives: experimentation, social connection, self-medication and addiction.</p>`, 'Go deeper: children and teens')}`,
+  enter() { stage({ view: 'pulse', pos: null, who: 'Stuart' }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['Emotions out of control.', 0, 'Chaos.', 'Out of control floods. Try again.'],
+      ['A shut-down mood.', 1, 'Rigidity.', 'Shut down is stuck. Try again.'],
+      ['Impulsive behavior.', 0, 'Chaos.', 'Impulsive is unpredictable. Try again.'],
+      ['The same thoughts, over and over.', 1, 'Rigidity.', 'Over and over is stuck. Try again.']
+    ], ['Chaos', 'Rigidity'], () => {
+      const q = $('#q'); q.hidden = false;
+      quiz(q, 'Now Stuart. He stopped seeing his family and reads law books all day. Where is his pulse?', [
+        ['Rigidity.', 'Yes. Siegel calls it rigid withdrawal.', true],
+        ['Chaos.', 'Look for floods or explosions: there aren’t any. Try again.', false],
+        ['The flow.', 'Look at what stopped: seeing his family. Try again.', false]], () => { setF({ pos: 'rigid' }); pass(); });
+      later(() => reveal(q), 150);
+    }, (i, j) => setF({ pos: j ? 'rigid' : 'chaos', who: 'A client' }));
+  } });
+
+S.push({ id: 'domain', part: 2, name: 'Step 3: find the domain', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(3)}<h2>Find the domain</h2>
+  <p class="key">Next, find which of the nine domains isn’t linking, and whether it’s the differentiating or the linking that’s stuck.</p>
+  <p>In the brain, Siegel looks first in three places: one side dominating (bilateral), being cut off from the body (vertical), and implicit memories not yet put together (memory).</p>
+  <p class="small">Tap a lamp to see it go out.</p>
+  ${domGrid('dg')}
+  <p class="what" id="dw" aria-live="polite"></p>
+  <div class="try" id="q"></div>
+  <div class="try" id="q2" hidden></div>
+  ${deeper(`<p><b>State.</b> A state of mind recruits five elements: what you notice, emotional tone, memory, mental models, and behavior. Repeated states become engrained.</p>
+  <p><b>Hidden conflict between states</b> can show up as depression, anxiety, uncontrolled rage, meaninglessness (a “false self”), loss of motivation, or trouble in relationships.</p>
+  <p><b>Identity.</b> Siegel looks at three levels: a person’s own sense of who they are, their group’s, and the wider culture’s view, and asks which shows chaos or rigidity.</p>
+  <p><b>Emotional awareness</b> grows in five levels (Lane and Schwartz): body sensations, urges to act, single emotions, blends, and blends of blends.</p>`, 'Go deeper: looking closer')}`,
+  enter() { stage({ view: 'lamps', pos: 'rigid' }); },
+  bind() {
+    pickBind('#dg', (k) => { setF({ lamp: k, view: 'lamps' }); $('#dw').innerHTML = `${dot(DOM[k])}<b>${DOM[k].name}</b>: ${DOM[k].short}.`; });
+    quiz($('#q'), 'Stuart never understood what “How do you feel?” meant. His law partner of 60 years is dying, and he feels nothing. Which domain isn’t linking?', [
+      ['Bilateral: left and right.', 'Yes. Siegel tells Stuart’s story to teach bilateral integration: a strong left mode, cut off from the right.', true],
+      ['Memory.', 'Close: he recalled no childhood. But Siegel files the case under left and right. Try again.', false],
+      ['Interpersonal.', 'That’s where it shows: he stopped seeing family. Siegel locates it inside, between the two sides. Try again.', false]], () => {
+        setF({ lamp: 'bi', view: 'lamps' }); const q2 = $('#q2'); q2.hidden = false;
+        quiz(q2, 'What did his right side need?', [
+          ['To grow, and to link with his strong left.', 'Yes: both moves. Siegel helped him develop his right side and link it to his left.', true],
+          ['To take over from the left.', 'Integration keeps both. Try again.', false],
+          ['Nothing: the left was doing fine.', 'Even his left mode judged feeling nothing as wrong. Try again.', false]], () => pass());
+        later(() => reveal(q2), 150);
+      });
+  } });
+
+S.push({ id: 'self', part: 2, name: 'Extra: your own pulse', next: 'Next', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: take your own pulse first</h2>
+  ${extraNote}
+  <p class="key">What you can’t tolerate in yourself, you can’t tolerate in a client.</p>
+  <div class="try" id="pc">${pacedBox('Half a minute. Notice, don’t judge.', 'Start')}</div>
+  <div id="after" hidden><p>Siegel calls these your narrow windows. Near their edge, presence and attunement shut off. You may project chaos or rigidity onto the client, or rush them to a safe place before they’re ready.</p>
+  <p>Your own drive for certainty can steer your assessments too. Knowing your past helps you come back to presence.</p>
+  <div class="try" id="q"></div></div>`,
+  enter() { stage({ view: 'room', who: 'Stuart' }); },
+  bind() {
+    paced($('#pc'), [
+      ['Think of the kind of story that’s hardest for you to sit with.', 4200],
+      ['Picture a client starting to tell it.', 3800],
+      ['Notice your body: your breath, your jaw, your belly.', 4600],
+      ['Is something speeding up? Or going flat and far away?', 4600]
+    ], () => {
+      $('#after').hidden = false; later(() => reveal($('#after')), 150);
+      quiz($('#q'), 'A client’s flat, dreary story leaves you bored and drifting. What does the book say your job is?', [
+        ['Notice it, steady yourself, and help them come back too.', 'Yes. Hill, writing in a book Siegel co-edited, calls it the therapist’s job to self-right first.', true],
+        ['Push them to feel something.', 'That urge to act is one way therapists react to a flat, avoidant client. Try again.', false],
+        ['Accept that they’re just boring.', 'The dullness may be theirs, soaked up by you. Try again.', false]], () => pass());
+    });
+  } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, 'Read the pulse: chaos, rigidity, or both. Then the domain that isn’t linking. Stuart: rigidity, bilateral. And take your own pulse too.'),
+  enter() { stage({ view: 'pulse', pos: 'rigid', lamp: 'bi' }); BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 3: the story ---------------- */
+S.push({ id: 'aai', part: 3, name: 'Step 4: the AAI', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(4)}<h2>The Adult Attachment Interview</h2>
+  <p class="key">The AAI asks about twenty questions about your childhood, and listens to how you answer them.</p>
+  <p>It covers growing up with each parent; being upset, apart or afraid; loss; how the relationships changed; and how it all shaped you as an adult and a parent. It takes 45 to 90 minutes, and is recorded, transcribed and rated on about twenty scales from 1 to 9.</p>
+  <p>Talking with a stranger, people often find meaningful things in their history they hadn’t realized. Like the Strange Situation, it can “surprise the unconscious.”</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>How each parent is inferred to have been:</b> loving, rejecting, involving or role-reversing, neglecting when present, and pressuring to achieve.</p>
+  <p><b>The speaker’s state of mind:</b> coherence of the transcript, idealizing a parent, insisting on not remembering, anger still active, vague speech, fear of losing one’s own child, dismissive put-downs, noticing one’s own thinking, coherence of mind, and unresolved loss or trauma.</p>
+  <p><b>One label, or many.</b> An adult gets one overall classification. A child’s attachment, seen in the Strange Situation, is specific to each relationship.</p>`, 'Go deeper: what coders rate')}`,
+  enter() { stage({ view: 'story', tell: 'coh', who: 'A client' }); },
+  bind() {
+    quiz($('#q'), 'Why is the AAI hard to answer smoothly, for anyone?', [
+      ['You search your memory and keep a conversation going at the same time.', 'Yes. Hesse calls it a dual focus. Under that strain, how a mind holds its story shows.', true],
+      ['The questions are trick questions.', 'They’re plain questions about childhood. Try again.', false],
+      ['It tests whether your memories are accurate.', 'It doesn’t assume accuracy at all. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'gates', part: 3, name: 'Step 5: the four gates', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(5)}<h2>The four gates</h2>
+  <p class="key">Coders don’t judge what happened. They judge how the story is told.</p>
+  <p>They use four rules of good conversation from the philosopher Paul Grice. <b>Quality:</b> be truthful, with evidence. <b>Quantity:</b> say enough, not too much. <b>Relation:</b> stay relevant. <b>Manner:</b> be clear and orderly.</p>
+  <p>Quality checks that the story is consistent with itself. The other three check that you’re collaborating with the listener.</p>
+  <div class="try"><b>Which gate does each line fail?</b><div id="srt"></div></div>
+  <p class="ours">These four lines are written for this book, to show each rule.</p>`,
+  enter() { stage({ view: 'story', tell: 'coh', who: 'A client' }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['“My mother was wonderful.” “Can you remember a time?” “No.”', 0, 'Quality: a glowing claim with no evidence.', 'Is it too short, off topic, tangled, or unsupported? Look again.'],
+      ['“Fine. Normal. Nothing to say.”', 1, 'Quantity: too little.', 'Count the words. Look again.'],
+      ['Asked about his father, he talks for ten minutes about his boss.', 2, 'Relation: off the question.', 'Is it on the question? Look again.'],
+      ['Long, tangled sentences that lose their thread.', 3, 'Manner: not clear or orderly.', 'Look at how it’s put together. Look again.']
+    ], GATES, () => { setF({ tell: 'coh' }); pass(); }, (i) => setF({ tell: ['dis', 'dis', 'pre', 'pre'][i] }));
+  } });
+
+const TELLS = [
+  { k: 'dis', t: '“Great. Very normal. I don’t really remember specifics. It didn’t affect me.”' },
+  { k: 'unr', t: '“Close. My grandmother lived with us too; she died when I was eight. She’s upset with me that I don’t visit.”' },
+  { k: 'coh', t: '“She was loving, and often tired. Once I came home upset and she put her work down to talk with me. I was angry with her for years; now I see how much she carried.”' },
+  { k: 'pre', t: '“She was always, well, like last week, she called, and of course she started again, the way she always does, and my sister says I shouldn’t let it get to me, but you know how she is…”' }
+];
+const SOM = ['Free', 'Dismissing', 'Preoccupied', 'Unresolved'], SOMK = { coh: 0, dis: 1, pre: 2, unr: 3 };
+S.push({ id: 'tellings', part: 3, name: 'Extra: four tellings', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: hear four tellings</h2>
+  ${extraNote}
+  <p class="key">Same question, four ways to answer it.</p>
+  <p>“Describe your relationship with your mother when you were small.” Tap a telling, and watch the stream.</p>
+  <div class="segs" id="tk">${TELLS.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="false">Telling ${i + 1}</button>`).join('')}</div>
+  <p class="tell" id="tt">Tap a telling.</p>
+  <div class="try"><b>Which state of mind is each?</b><div id="srt"></div></div>
+  <p class="ours">The four tellings are written for this book, from the books’ descriptions of each state of mind.</p>`,
+  enter() { stage({ view: 'story', tell: null, who: 'A client' }); },
+  bind() {
+    pickBind('#tk', (k) => { const x = TELLS[+k]; $('#tt').innerHTML = `<b>Telling ${+k + 1}:</b> ${x.t}`; setF({ tell: x.k }); });
+    sortRows($('#srt'), TELLS.map((x, i) => [`Telling ${i + 1}`, SOMK[x.k], `${SOM[SOMK[x.k]]}.${x.k === 'unr' ? ' A lapse: speaking of a grandmother who died as if she were alive.' : x.k === 'dis' ? ' Glowing, brief, no memories: quality and quantity.' : x.k === 'pre' ? ' Long, tangled, still caught up: manner, relation and quantity.' : ' Balanced, with examples, even about the hard parts.'}`, 'Listen to how it’s told. Try again.']), SOM, () => pass(), (i) => { setF({ tell: TELLS[i].k }); $('#tt').innerHTML = `<b>Telling ${i + 1}:</b> ${TELLS[i].t}`; });
+  } });
+
+S.push({ id: 'states', part: 3, name: 'Step 6: four states of mind', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(6)}<h2>Four states of mind</h2>
+  <p class="key">Each way of telling lines up with a pattern in the speaker’s child.</p>
+  <ul class="moves"><li><b>Free (secure, autonomous)</b>Coherent, valuing relationships. Child: secure.</li>
+  <li><b>Dismissing</b>Minimizing, little recall; breaks quality and quantity. Child: avoidant.</li>
+  <li><b>Preoccupied</b>Still caught up in the past; breaks manner, relevance and quantity. Child: ambivalent.</li>
+  <li><b>Unresolved</b>Lapses when speaking of loss or trauma. Child: disorganized.</li></ul>
+  <div class="aha"><b>Before the baby is born</b><p>The adult’s classification is the strongest predictor of how their child attaches to them. Interviews with expecting couples predicted each unborn child’s attachment at one year.</p></div>
+  <p>Incoherence shows three ways: parts that don’t fit, pieces that don’t join, and memories and feelings that don’t flow.</p>
+  <div class="try"><b>Red flag, or not?</b><div id="srt"></div></div>
+  ${deeper(`<p><b>Later risks.</b> Avoidantly attached children have been found to be controlling, aggressive and disliked by peers; ambivalently attached children may be predisposed to social anxiety; disorganized attachment is sometimes linked to dissociative symptoms, vulnerability to PTSD, and trouble with attention and impulses. These are risks, not fates: a story can still be made sense of later.</p>
+  <p><b>At reunion, in the Strange Situation:</b> secure babies seek closeness, settle quickly and go back to play; avoidant babies act as if the parent never left, though their bodies show stress; ambivalent babies cling and don’t settle.</p>`, 'Go deeper: what the patterns can lead to')}`,
+  enter() { stage({ view: 'story', tell: 'coh', who: 'A client' }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['A client remembers almost nothing before age six.', 0, 'Not a red flag. Early childhood amnesia is part of being human, not a sign of blocked trauma.', 'Think about how early memory works. Try again.'],
+      ['She remembers almost nothing up to age 14, yet knows the TV shows of those years.', 1, 'Worth noting. A dismissing claim of no recall often runs into adolescence, with factual memory intact. The books link it to distant relationships, not repressed trauma.', 'Look at how far it reaches. Try again.'],
+      ['His father yelled a lot; his story about it is balanced and clear.', 0, 'Not a red flag. A hard childhood can be told coherently.', 'Coherence is about the telling. Try again.']
+    ], ['Not a red flag', 'Worth noting'], () => pass(), (i, j) => setF({ tell: j ? 'dis' : 'coh' }));
+  } });
+
+S.push({ id: 'check', part: 3, name: 'Checkpoint: coherence', next: 'Next', gate: true,
+  html: () => `${ptag(3)}<h2>Checkpoint: judge the coherence</h2>
+  <p class="key">Two people answer the same question about a parent. Which story is coherent?</p>
+  <p class="tell"><b>A:</b> “My father yelled a lot when he was out of work. I was scared of him. Later my mother helped me see his pain, and in my twenties we got close.”</p>
+  <p class="tell"><b>B:</b> “My childhood was perfect. My parents were the best.” Asked for a memory: “I can’t think of one.”</p>
+  <p class="ours">Both are written for this book, from the books’ own examples.</p>
+  <div class="try" id="q"></div>
+  <div class="try" id="q2" hidden></div>
+  <div id="say" hidden><p class="key">Now explain to a colleague how coherence is judged.</p>
+   <textarea class="say" id="sayT" aria-label="Your explanation" placeholder="AAI coders look at…"></textarea>
+   <p class="small">Nothing you type is saved or sent.</p>
+   <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+   <div class="fb" id="cFb" role="status"></div>
+   <div id="chk" hidden><p class="small">Did yours include these? Tap the ones you said.</p>${checkList(['How it’s told, not what happened', 'Grice’s four rules', 'Quality: consistent, with evidence', 'The other three: collaborating with the listener', 'A hard past can still be coherent'])}</div></div>`,
+  enter() { stage({ view: 'story', tell: null, who: 'A client' }); },
+  bind() {
+    quiz($('#q'), 'Which story is coherent?', [
+      ['A.', 'Yes. A hard childhood, told in a balanced, reflective way, is coherent.', true],
+      ['B.', 'It sounds happier, but the claim has nothing behind it. Try again.', false]], () => {
+        setF({ tell: 'coh' }); const q2 = $('#q2'); q2.hidden = false;
+        quiz(q2, 'Which gate does B fail first?', [
+          ['Quality.', 'Yes: a glowing claim with no evidence. It’s brief too, so quantity.', true],
+          ['Manner.', 'B is clear enough. What’s missing? Try again.', false],
+          ['Relation.', 'B stays on the question. Try again.', false]], () => { setF({ tell: 'dis' }); $('#say').hidden = false; later(() => reveal($('#say')), 150); pass(); });
+        later(() => reveal(q2), 150);
+      });
+    $('#cmp').onclick = () => { $('#cFb').innerHTML = '<b>The book:</b> AAI coders look less at what happened than at how the story is told. They use Grice’s four rules: quality (truthful, with evidence), quantity (enough, not too much), relation (relevant) and manner (clear and orderly). Quality reflects the story’s internal consistency; the other three, collaboration with the listener. A hard childhood can be told coherently. How close were you?'; $('#chk').hidden = false; reveal($('#cFb')); };
+    bindChecks();
+  } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, 'The AAI listens to how a childhood is told. Coherence is judged by Grice’s four rules, not by what happened. Free, dismissing, preoccupied, unresolved.'),
+  enter() { stage({ view: 'story', tell: 'coh' }); BK && BK.finish(3, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 4: the AAI in session, and the toolkit ---------------- */
+S.push({ id: 'office', part: 4, name: 'Step 7: the AAI in your office', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(7)}<h2>The AAI in your office</h2>
+  <p class="key">You don’t need research training to use it. Use its questions to open a deeper talk, not to pin a label.</p>
+  <p>Siegel may record it and give the client a copy, keeps notes brief so he stays connected, and can review the recording a week or six months later. <i>Brainstorm</i> has a condensed, AAI-inspired section, and many clients go through their own patterns with <i>Parenting from the Inside Out</i>.</p>
+  <p>If the story shows unresolved loss or trauma, acknowledge how much that matters, and ask about dissociation as plainly as you’d ask about sleep.</p>
+  <div class="try" id="q"></div>
+  <div class="aha" id="got" hidden><b>Brought in by someone else</b><p>Dismissing adults rarely come to therapy on their own: why need a therapist if you don’t need anybody? Often a lonely partner brings them in, through couples work. Stuart came because his son brought him.</p></div>
+  ${deeper(`<p><b>“Oh, that’s too bad.”</b> A man in his early thirties who struggled to commit told his mother he was getting married. She said, “Oh, that’s too bad.” His AAI was dismissing, with little memory of childhood.</p>
+  <p>Siegel then did an AAI with each parent. For the first time ever, his mother told of finding her own mother dead when she was sixteen, and deciding never to feel anything again. His father had lost both parents in an accident as he finished high school, and swore he’d never need anyone.</p>
+  <p>Their shared “not needing” shaped a hands-off home.</p>
+  <p><b>The left mode’s calling card.</b> Iain McGilchrist describes the left mode as believing that what it knows is all there is. Siegel hears “I know relationships don’t matter” as the calling card of dismissing attachment, with the wish for connection still there underneath.</p>${gentle}`, 'Go deeper: a family’s hidden losses')}`,
+  enter() { stage({ view: 'story', tell: null, who: 'Stuart' }); },
+  bind() {
+    quiz($('#q'), 'Stuart’s AAI: no childhood memories, and “it didn’t affect me.” Which state of mind does that suggest?', [
+      ['Dismissing.', 'Yes. His wife later said his parents were the coldest people she’d ever met.', true],
+      ['Preoccupied.', 'A preoccupied story floods and tangles. His is thin. Try again.', false],
+      ['Unresolved.', 'Unresolved shows as a lapse around loss. His story is just empty. Try again.', false]], () => { setF({ tell: 'dis' }); got(); pass(); });
+  } });
+
+const JOBS = [
+  ['Sort what’s going on inside into sensations, images, feelings and thoughts.', 'sift'],
+  ['See and manage reactivity, with a picture of the brain.', 'hand'],
+  ['Understand temperament, attachment and personality patterns.', 'tapp'],
+  ['Use words to calm a feeling and place it in a story.', 'name'],
+  ['Open up beyond habit.', 'plane']
+];
+S.push({ id: 'ten', part: 4, name: 'Step 8: the ten tools', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(8)}<h2>Siegel’s ten tools</h2>
+  <p class="key">Siegel gathers his clinical approach into ten tools. Each helps a different kind of linking.</p>
+  <div class="try"><b id="jb">Tap any tool to see what it’s for.</b><p class="fb" id="jf" role="status"></p></div>
+  ${toolGrid('tg')}
+  <div id="tc"></div>
+  ${deeper(`<p><b>The plane, in session.</b> Siegel describes the changes therapy aims for on the plane: soften peaks that keep repeating; lower and widen plateaus, so painful repeating feelings, thoughts and behaviors are less likely and more states are open; and practice that bathes you in the plane, so new peaks can arise more freely.</p>`, 'Go deeper: the plane in session')}`,
+  enter() { stage({ view: 'tools' }); },
+  bind() {
+    let j = -1;
+    const nextJob = () => { j++; if (j >= JOBS.length) { $('#jb').textContent = 'All five matched. Tap any tool to read about it.'; pass(); return; } $('#jb').innerHTML = `Match ${j + 1} of ${JOBS.length}: which tool is for this? <span style="font-weight:400">${JOBS[j][0]}</span>`; };
+    $('#jb').insertAdjacentHTML('afterend', '<div class="row"><button type="button" class="btn ghost" id="mt">Match five jobs</button></div>');
+    $('#mt').onclick = () => { $('#mt').hidden = true; j = -1; nextJob(); reveal($('#jb')); };
+    pickBind('#tg', (k) => {
+      setF({ view: 'tools', hi: k }); $('#tc').innerHTML = toolCard(T[k]);
+      if (j >= 0 && j < JOBS.length) {
+        if (k === JOBS[j][1]) { $('#jf').textContent = `Yes: ${T[k].name}.`; later(nextJob, 900); }
+        else { $('#jf').textContent = `Not this one: ${T[k].name} is for ${T[k].job}. Try again.`; wobble($('#tg')); }
+        reveal($('#jf'));
+      }
+    });
+  } });
+
+S.push({ id: 'moves', part: 4, name: 'Extra: opposite moves', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: same toolkit, opposite moves</h2>
+  ${extraNote}
+  <p class="key">What the AAI shows can point two clients in opposite directions.</p>
+  <p><b>For avoidance:</b> widen the window for the right mode: body sensations and autobiographical feeling, enriching the present rather than digging for a past that may never have been encoded. <b>For ambivalence:</b> build some left-mode distance: thinking about thinking, words about the mind. <b>Unresolved states</b> need specific work for dissociation.</p>
+  <div class="try"><b>Which way for each story?</b><div id="srt"></div></div>`,
+  enter() { stage({ view: 'story', tell: null, who: 'A client' }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['A thin, glowing story with few memories.', 0, 'Widen the right: body, feeling, the present.', 'Thin and glowing is the dismissing telling. Try again.'],
+      ['A story that floods and tangles, still caught up in the past.', 1, 'Build left-mode distance: words about the mind.', 'Flooded and tangled is preoccupied. Try again.'],
+      ['A lapse whenever a loss comes up.', 2, 'Specific work for dissociation.', 'A lapse around loss is unresolved. Try again.']
+    ], ['Widen the right', 'Left-mode distance', 'Dissociation work'], () => pass(), (i) => setF({ tell: ['dis', 'pre', 'unr'][i] }));
+  } });
+
+S.push({ id: 'trust', part: 4, name: 'Step 9: trust first', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(9)}<h2>Trust first, then SNAG</h2>
+  <p class="key">A tool lands only once there’s trust. The relationship is the biggest factor in whether therapy works.</p>
+  <p>Siegel’s order: first connect in ways that build trust, so the client moves into a receptive, social state; fight, flight, freeze or faint shut learning down. Only then does SNAG take hold: Stimulate Neuronal Activation and Growth.</p>
+  <p>Norcross’s research names the ingredients: alliance, empathy (the most robust), and agreeing on goals and collaborating, which means asking for feedback and taking it in without defending.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>What helped, in Siegel’s account of the attorney:</b> parts of an attachment relationship (attunement, safety, a base for reflection), building her story together, bearing witness, and teaching and role modeling. Giving her a framework for how emotions work kept her from feeling accused of being defective.</p>
+  <p><b>The therapist matters.</b> Across studies, the largest share of outcome not due to the client comes from differences between therapists and from the relationship, whatever the technique. Norcross suggests tailoring the relationship to each client.</p>`, 'Go deeper: what helped')}`,
+  enter() { stage({ view: 'room', who: 'Stuart' }); },
+  bind() {
+    quiz($('#q'), 'A client says last week’s practice felt pointless. What do effective therapists do?', [
+      ['Take it in without defending, and change course together.', 'Yes. Asking for feedback and responding without defending is one of the strongest relationship factors.', true],
+      ['Explain why the practice works.', 'That defends the method. Try again.', false],
+      ['Call it resistance.', 'Siegel warns against exactly this. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'teach', part: 4, name: 'Step 10: teaching a tool', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(10)}<h2>Teaching a tool well</h2>
+  <p class="key">Meet the client’s mode, give a picture, practice it together, and ask how it landed.</p>
+  <ul class="moves"><li><b>Meet their mode</b>With Stuart, Siegel first honored the left mode, explaining in a clear, list-making way how it had helped him survive. Without that, dismissing clients tend to leave.</li>
+  <li><b>Give a picture</b>Kindergartners can learn the Hand Model; five-year-olds can draw the Wheel.</li>
+  <li><b>Practice it together</b>Whether or not medication is needed, Siegel suggests adding a mind-training practice.</li>
+  <li><b>Ask how it landed</b>Then change course if it didn’t.</li></ul>
+  <p class="ours">The order is ours; each move comes from the books.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>Use it with care.</b> A practice like the Wheel may not work for everyone with integrative challenges; use careful assessment and monitoring.</p>
+  <p><b>Why naming works.</b> Naming a feeling links left-side words with right-side feeling and places it in a story. Fred Rogers put it simply: what’s mentionable is manageable.</p>
+  <p><b>A teaching order for the Wheel.</b> In workshops Siegel has people do the Wheel, then hear about the plane, then do the Wheel again, then talk.</p>
+  <p><b>Measuring mindfulness.</b> Baer and colleagues found five facets: nonjudging, nonreactivity, acting with awareness, describing, and observing. Siegel notes it isn’t yet proven that practice develops them.</p>`, 'Go deeper: teaching with care')}`,
+  enter() { stage({ view: 'tools', hi: 'hand' }); },
+  bind() {
+    quiz($('#q'), 'Why give a client a picture of the brain, like the Hand Model?', [
+      ['People with a visual model of the brain grow more compassionate, to others and themselves.', 'Yes. A picture does more than inform.', true],
+      ['So they stop needing you.', 'The picture works inside the relationship, not instead of it. Try again.', false],
+      ['So you can skip the assessment.', 'Siegel pairs tools with careful assessment. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, 'Use the AAI to open a talk, not to label. Pick from ten tools; build trust first; then meet their mode, give a picture, practice, and ask how it landed.'),
+  enter() { stage({ view: 'tools' }); BK && BK.finish(4, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 5: the challenge, a referral pile ---------------- */
+const POS = [['chaos', 'Chaos'], ['rigid', 'Rigidity'], ['both', 'Both'], ['none', 'Neither']];
+const POSW = { chaos: 'chaos', rigid: 'rigidity', both: 'both', none: 'neither' };
+/* each case: the books' own story in plain words, and the answers the books give (dom/tool: any counts as the book's;
+   domSoft/toolSoft: close; ours: the book names no domain, so the domain answer is our reading, said on screen) */
+const CASES = [
+  { t: 'Jonathan, 16', story: 'A sixteen-year-old’s emotional storms are nearly ruining his life. Three child and adolescent psychiatrists, Siegel among them, have diagnosed early bipolar disorder. Between storms he’s hostile toward himself, stuck in hopeless thoughts. His parents refuse medication because of the family’s medical history.',
+    pos: 'both', posB: 'Both: storms of emotion (chaos), and rigid, hopeless plateaus of hostile inner talk (rigidity).',
+    dom: ['vert', 'aware'], domSoft: [], ours: 1, domB: 'The book names no single domain. Its brain picture for bipolar disorder is a weak link between the regulating front of the brain and the amygdala: upstairs and downstairs, vertical. Its treatment, the Wheel, integrates consciousness. Either counts.',
+    tool: ['wheel'], toolSoft: ['plane'], toolB: 'The Wheel of Awareness. He stayed more in his hub, found the plane’s clarity a sanctuary from the storms, watched his moods from a distance and chose how much attention to give them. Fifteen-plus years later he is stable, medication-free and thriving.',
+    why: [['From the hub he can hold the storms, so the moods lose their grip.', 1], ['It means no assessment or monitoring is needed.', 0], ['It works for everyone with bipolar disorder.', 0]],
+    whyB: 'Siegel adds a caution: a practice like the Wheel may not work for everyone with integrative challenges, so use it with careful assessment and monitoring. Standard treatment would almost always include medication.',
+    soft: { plane: 'Close: the plane’s clarity was his sanctuary, reached through the Wheel.' } },
+  { t: 'Amanda, 12', story: 'A twelve-year-old tells you about a painful fight with her best friend. She shrugs: she doesn’t care. Her lip quivers; her eyelids flutter.',
+    pos: 'rigid', posB: 'Rigidity: to escape the hurt of rejection she retreated to the left side’s controllable logic, an emotional desert.',
+    dom: ['bi'], domSoft: ['story'], domB: 'Bilateral: her words aren’t linking with what her body and feelings hold.',
+    tool: ['name'], toolSoft: ['sift', 'window'], toolB: 'Name It to Frame It. Siegel didn’t point out her hiding. He let himself feel what she felt and connected right to right, through face and posture, so she felt felt. Then she told the story of the fight, pausing to notice small shifts of feeling: right-side feelings linked with left-side words.',
+    why: [['It links her words with what her body and feelings hold.', 1], ['It shows her, right away, that she’s hiding.', 0], ['It argues her out of her logic.', 0]],
+    whyB: 'Connection first, then the story: once she felt felt, the words came more easily.',
+    soft: { story: 'Close: telling the story is how the linking happened. The book’s case is left and right.', sift: 'Close: she paused to notice shifts of feeling. The book’s move is naming them into a story.', window: 'Close: a desert is the rigid side of the window. The book’s move is naming.' } },
+  { t: 'The attorney', story: 'An attorney is taken off a case after an explosion of fury. In the moment she felt a burning in her head and saw the other person as evil. For the first time, she wants to look at her own part.',
+    pos: 'chaos', posB: 'Chaos: fury burst through her window of tolerance.',
+    dom: ['mem'], domSoft: ['aware'], domB: 'Memory: being ignored or misunderstood set off old shame states from her childhood, automatically, with no sense of where they came from.',
+    tool: ['sift', 'name'], toolSoft: ['window', 'wheel'], toolB: 'She learned to sense the first subtle sensations before they burst into rage, and to ask two questions: what is happening now, and how does this relate to my past? She could tell herself she was getting agitated because this resembled the old shame, and she didn’t have to react the same way. Her outbursts grew less intense and less frequent.',
+    why: [['Catch the early body signals, then ask: what’s happening now, and how is it like my past?', 1], ['Explain, mid-fury, that the other person isn’t evil.', 0], ['Wait for her to calm down on her own each time.', 0]],
+    whyB: 'In high arousal, reflection isn’t possible, so the work happened between explosions. A framework for how emotions work kept her from feeling accused of being defective.',
+    soft: { aware: 'Close: the book tells her story to show how consciousness makes regulation possible.', window: 'Close: the fury burst through her window. The book’s moves are sensing early and naming.', wheel: 'Close: the Wheel appears in the same part of the book. Her own work was sensing and naming.' } },
+  { t: 'Anthony and his wife', story: 'An engineer in his late 40s comes because his wife calls him remote. When she rages that he “disappears”, his head feels clamped, he goes blank, and her voice sounds far away. She feels abandoned and attacked, and rages more.',
+    pos: 'both', posB: 'Both, in two people: his hypoarousal (below the window, rigidity) and her hyperarousal (above it, chaos), each setting off the other.',
+    dom: ['between'], domSoft: ['mem'], ours: 1, domB: 'The book doesn’t name a domain. We read it as interpersonal: two people, each pulling the other out of their window.',
+    tool: ['window'], toolSoft: ['tapp', 'river'], toolB: 'The window of tolerance, for both. Hill, the therapist, had to keep himself alert and bring Anthony’s energy up enough to engage. Helping his wife tolerate his states was part of the treatment.',
+    why: [['It shows his shutdown below the window and her flood above it, feeding each other.', 1], ['It shows which one of them is the problem.', 0], ['It says to wait until both are calm, then use logic.', 0]],
+    whyB: 'One partner’s hypoarousal can trigger the other’s hyperarousal, in a cycle.',
+    soft: { mem: 'Close: he has few childhood memories. But the cycle runs between them.', tapp: 'Close: his avoidant pattern is part of it. The book works with both windows.', river: 'Close: both banks are here. The book’s picture is the window, in arousal.' } },
+  { t: 'Tania, 24', story: 'A biochemistry doctoral student wants a second opinion: a campus clinician diagnosed OCD and recommended medication. She has long worried that her family will be hurt, fears failing exams despite top grades, and taps each hand ten times before exams and before her parents fly.',
+    pos: 'both', posB: 'Both: the chaos of intrusive thoughts and feelings, and the rigidity of compulsions, outside her window.',
+    dom: ['time'], domSoft: ['aware'], domB: 'Temporal: Siegel ties the brain’s “checker”, which scans for danger and seeks certainty, to temporal integration: holding the longing for certainty next to real uncertainty.',
+    tool: ['wheel', 'tapp'], toolSoft: ['river', 'window'], toolB: 'The Wheel, and TAPP. Her personality survey pointed to the certainty need. In the Wheel, the hub became a dive into maximal uncertainty: frightening at first, then freedom. Her symptoms grew less intense and less frequent.',
+    why: [['In the hub, obsessive thoughts become points on the rim, not taken so personally.', 1], ['It proves to her that her family is safe.', 0], ['It helps her feel certain before each exam.', 0]],
+    whyB: 'Because she distrusted authority, Siegel laid out the information so they could build a view together. She took up his mother’s definition of mindfulness: what used to annoy me now amuses me.',
+    soft: { aware: 'Close: in the hub she saw her thoughts as points on the rim. The book ties her checker to temporal integration.', river: 'Close: she mapped her own chaos and rigidity. The book’s tools are the Wheel and TAPP.', window: 'Close: she mapped her triggers outside her window. The book’s tools are the Wheel and TAPP.' } },
+  { t: 'Zachary, 55', twist: 1, story: 'A real estate investor, 55, with a rewarding family and a successful business. You look for chaos or rigidity and find none. Yet work feels dull and meaningless, and he feels cut off from what his company is for.',
+    pos: 'none', posB: 'Neither: the book says his life seemed on track, without chaos or rigidity. Health is more than having no symptoms.',
+    dom: ['ident'], domSoft: ['aware'], ours: 1, domB: 'The book doesn’t name a domain. We read it as identity: his questions were about being part of a larger whole.',
+    tool: ['plane', 'wheel'], toolSoft: ['mwe'], toolB: 'The Wheel, and the plane. The Wheel’s fourth part, connection beyond yourself, brought surprising joy. He began asking how his work and his collaborations could serve others and a better world.',
+    why: [['It opens him to connection beyond himself, where presence and purpose grow.', 1], ['Without chaos or rigidity, there’s nothing to work on.', 0], ['He needs to change jobs.', 0]],
+    whyB: 'Not everyone can change jobs. Even without that, the sense that something’s missing can wake a more meaningful, connected life.',
+    soft: { aware: 'Close: resting in awareness, he felt connected to everyone in the room. The questions he took home were about a larger whole.', mwe: 'Close: a me linked with a we is just what he was missing. The book’s tools are the Wheel and the plane.' } }
+];
+let caseDone = CASES.map(() => false);
+S.push({ id: 'chal', part: 5, name: 'Challenge: the referral pile', next: 'Next', gate: true,
+  html: () => `${ptag(5)}<h2>Challenge: the referral pile</h2>
+  <p class="key">Six referrals from the books. For each, take the pulse, find the domain, choose a tool, and say why. Then see what the book did.</p>
+  <div class="pile" id="pl">${CASES.map((c, i) => `<span>${i + 1}</span>`).join('')}</div>
+  <div class="card" id="cs"></div>`,
+  enter() { stage({ view: 'room', who: 'Referral' }); },
+  bind() {
+    let ci = caseDone.findIndex((d) => !d); if (ci < 0) ci = 0;
+    const tally = () => screenEl.querySelectorAll('#pl span').forEach((s, i) => { s.className = caseDone[i] ? 'done' : i === ci ? 'on' : ''; });
+    const show = () => {
+      const C = CASES[ci], R = { pos: null, dom: null, tool: null, why: -1 }; tally(); clearTimers(); hideCap();
+      stage({ view: 'room', who: C.t.split(',')[0] });
+      $('#cs').innerHTML = `<p class="mn">Referral ${ci + 1} of ${CASES.length}${C.twist ? ', a twist' : ''}</p><h3>${C.t}</h3><p class="story">${C.story}</p>
+        <div class="mv"><b>1. The pulse</b><div class="segs" id="m1">${POS.map((p) => `<button type="button" data-k="${p[0]}" aria-pressed="false">${p[1]}</button>`).join('')}</div></div>
+        <div class="mv"><b>2. The domain that isn’t linking</b>${domGrid('m2')}</div>
+        <div class="mv"><b>3. The tool you hand across</b>${toolGrid('m3')}</div>
+        <div class="mv"><b>4. Why that tool?</b><div class="opts" id="m4">${C.why.map((w, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${w[0]}</button>`).join('')}</div></div>
+        <div class="row"><button type="button" class="btn" id="see" disabled>See what the book did</button></div>
+        <div id="res"></div>`;
+      const ready = () => { $('#see').disabled = !(R.pos && R.dom && R.tool && R.why >= 0); };
+      pickBind('#m1', (k) => { R.pos = k; setF({ view: 'pulse', pos: k === 'none' ? 'flow' : k }); ready(); });
+      pickBind('#m2', (k) => { R.dom = k; setF({ view: 'lamps', lamp: k }); ready(); });
+      pickBind('#m3', (k) => { R.tool = k; setF({ view: 'hand', tool: k }); ready(); });
+      screenEl.querySelectorAll('#m4 .opt').forEach((b) => (b.onclick = () => { R.why = +b.dataset.i; screenEl.querySelectorAll('#m4 .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); ready(); }));
+      $('#see').onclick = () => {
+        screenEl.querySelectorAll('#cs .segs button, #cs .dgrid button, #cs .tchips button, #m4 .opt').forEach((b) => (b.disabled = true)); $('#see').hidden = true;
+        const posOk = R.pos === C.pos, posSoft = C.pos === 'both' && (R.pos === 'chaos' || R.pos === 'rigid');
+        const domOk = C.dom.includes(R.dom), domSoft = C.domSoft.includes(R.dom);
+        const toolOk = C.tool.includes(R.tool), toolSoft = C.toolSoft.includes(R.tool), whyOk = !!C.why[R.why][1];
+        const mark = (ok, soft) => (ok ? '<span class="ok">Same as the book</span>' : soft ? '<span class="ok">Close</span>' : '<span class="no">Different</span>');
+        const row = (h, mine, m, book) => `<div class="cr"><h4>${h}${m}</h4><p><span class="who">You</span>${mine}</p><p><span class="who">The book</span>${book}</p></div>`;
+        const notes = []; if (!domOk && C.soft[R.dom]) notes.push(C.soft[R.dom]); if (!toolOk && C.soft[R.tool]) notes.push(C.soft[R.tool]);
+        if (posSoft) notes.push('Close: that’s one of the two banks here. The book sees both.');
+        $('#res').innerHTML = `<div class="cmp">${row('Pulse', POSW[R.pos], mark(posOk, posSoft), C.posB)}${row('Domain', DOM[R.dom].name, mark(domOk, domSoft), C.domB)}${row('Tool', T[R.tool].name, mark(toolOk, toolSoft), C.toolB)}${row('Why', esc(C.why[R.why][0]), mark(whyOk, false), C.whyB)}</div>
+          ${C.ours ? '<p class="ours">The domain here is our reading; the book’s own words are about the pulse and the tool.</p>' : ''}${notes.map((t) => `<div class="soft"><p>${t}</p></div>`).join('')}
+          <div class="row"><button type="button" class="btn ghost" id="cnext">${caseDone.every((d, k) => d || k === ci) ? 'All six done' : 'Next referral'}</button></div>`;
+        caseDone[ci] = true; tally(); if (caseDone.every(Boolean)) pass();
+        /* the picture shows the book's reading */
+        const bt = C.tool.includes(R.tool) ? R.tool : C.tool[0];
+        setF({ view: 'hand', pos: C.pos === 'none' ? 'flow' : C.pos, lamp: C.dom.includes(R.dom) ? R.dom : C.dom[0], tool: bt });
+        $('#cnext').onclick = () => { const nx = caseDone.findIndex((d) => !d); if (nx < 0) { go(cur + 1); return; } ci = nx; show(); reveal($('#cs'), true); };
+        later(() => reveal($('#res'), true), 150);
+      };
+    };
+    show();
+  } });
+
+S.push({ id: 'stop5', part: 5, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(5, 'Six referrals, read with three instruments: the pulse, the domain, and a tool with a reason. One had no chaos or rigidity at all, and still had somewhere to grow.'),
+  enter() { stage({ view: 'room', who: 'Stuart' }); BK && BK.finish(5, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 6: back to Stuart, say it, the wrap-up, your week ---------------- */
+const SCENEBACK = [
+  'Stuart said he never understood what “How do you feel?” meant. It wasn’t a wrong question so much as one his left mode couldn’t answer yet.',
+  'His son thought depression. Siegel sensed disconnection instead. Medication or not, Siegel suggests adding a mind-training practice.',
+  'On the AAI, Stuart recalled no childhood. Siegel worked instead with memories of that same morning: which foot left the bed first, which hand poured the milk.',
+  'That’s Siegel’s own first step: honor the left mode in its own linear way. Without that, dismissing clients tend to leave.'
+];
+S.push({ id: 'back', part: 6, name: 'Back to Stuart', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Back to Stuart</h2>
+  ${scenePick >= 0 ? `<p>Your first move:</p><p class="choice">${SCENE[scenePick]}</p><p>${SCENEBACK[scenePick]}</p><p class="small">There was no wrong answer.</p>` : '<p>Stuart, 92, across from you. His son thinks he’s depressed; Stuart thinks they’re both nuts.</p>'}
+  <p class="key">Here is how Siegel’s work with Stuart went.</p>
+  <div class="try" id="pc">${pacedBox('About half a minute.', 'Play it')}</div>
+  <div class="aha" id="got" hidden><b>Never too late</b><p>After nearly a century of living at a distance from his feelings and his body, Stuart grew his right side and linked it to his strong left. Siegel’s lesson: integration doesn’t only free us from rigid withdrawal; it can bring us to joy.</p></div>`,
+  enter() { stage({ view: 'room', who: 'Stuart', pos: 'rigid', lamp: 'bi', tell: 'dis' }); },
+  bind() {
+    paced($('#pc'), [
+      ['First, his logic. You lay out, in a clear list, how it helped him survive.', 4200, () => setF({ view: 'room', tell: null })],
+      ['Then faces. You make an expression; he copies it. Then he leads.', 4200],
+      ['Then his body. Then this morning: which hand poured the milk?', 4400, () => setF({ view: 'lamps' })],
+      ['About three months in, he worries about his granddaughter skiing.', 4000, () => setF({ view: 'room' })],
+      ['You remember from his AAI: his brother lost a leg skiing. Stuart had shrugged it off: he had another one.', 5200],
+      ['You wonder aloud whether the two connect.', 3600],
+      ['His eyes fill. Not about his brother. “I can’t believe you remembered me.”', 5400, () => setF({ pos: 'flow', lamp: null })],
+      ['Later he writes poems. He lets his wife rub his shoulders, the first time in 65 years of marriage. He asks to work on joy.', 5600]
+    ], () => { setF({ pos: 'flow', lamp: null }); got(); });
+  } });
+
+S.push({ id: 'say', part: 6, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Say it in your own words</h2>
+  <p class="key">How does IPNB assess and treat? Explain it as if to a colleague.</p>
+  <textarea class="say" id="sayT" aria-label="Your words" placeholder="IPNB starts by…"></textarea>
+  <p class="small">Nothing you type is saved or sent.</p>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <div class="fb" id="cFb" role="status"></div>
+  <div id="chk" hidden><p class="small">Did yours include these? Tap the ones you said.</p>${checkList(['Health is integration', 'Chaos or rigidity shows it’s blocked', 'Find the domain, and whether differentiation or linkage is stuck', 'The AAI: how the story is told', 'Trust first, then the tool', 'The aim is thriving, not only fewer symptoms'])}</div>`,
+  enter() { stage({ view: 'room', who: 'Stuart', pos: 'flow' }); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').innerHTML = '<b>The book:</b> Siegel’s CAT. Conceptualize the mind’s health as integration. Assess by sensing chaos or rigidity, then which of the nine domains is blocked, and whether differentiation, linkage or both. The AAI shows how integrated a person’s story is, judged by how it’s told. Treat by building trust first, then helping the blocked parts link with tools like the Wheel, aiming for thriving, not only fewer symptoms. How close were you?'; $('#chk').hidden = false; reveal($('#cFb')); };
+    bindChecks();
+  } });
+
+S.push({ id: 'wrap', part: 6, name: 'Wrap-up', next: 'Your week', gate: false,
+  html: () => `${ptag(6)}<h2>What you now know</h2>
+  ${layer(1)}<p>In IPNB, a symptom is a signal: chaos or rigidity shows that integration is blocked. You find where, then choose a tool that helps those parts link.</p>
+  ${layer(2)}<p><b>The pulse:</b> chaos, rigidity or both, then the domain. <b>The story:</b> the AAI, judged by how it’s told. <b>The toolkit:</b> Siegel’s ten tools, taught well.</p>
+  ${layer(3)}<ul class="take"><li><b>Health is integration;</b> every DSM symptom can be read as chaos, rigidity or both. A picnic on the bank is normal.</li><li><b>The pulse</b> can be sensed. Take your own, too.</li><li><b>The domain:</b> which of nine, and differentiation, linkage or both.</li><li><b>The AAI:</b> about twenty questions, a dual task, judged by Grice’s four rules.</li><li><b>Four states of mind</b> line up with four patterns in the child. A hard past can be told coherently; missing early memories are normal.</li><li><b>In session:</b> open a talk, don’t pin a label; ask about dissociation plainly.</li><li><b>Ten tools,</b> and opposite moves for different stories.</li><li><b>Trust first,</b> then SNAG. Meet their mode, give a picture, practice, ask how it landed.</li><li><b>The aim:</b> thriving and joy, never too late.</li></ul>`,
+  enter() { stage({ view: 'room', who: 'Stuart', pos: 'flow', inst: 1 }); } });
+
+/* what to draw for each tool: Siegel's own pictures, from the books */
+const PIC = {
+  wheel: 'Draw a big circle, a small circle inside it, and a line between them: the hub is awareness, the rim is what you notice, the line is where attention goes.',
+  window: 'Draw a window: inside it you can feel and still think; above it, chaos; below it, rigidity.',
+  sift: 'Four bowls: sensations, images, feelings and thoughts.',
+  name: 'A little story in three parts: what happened, what it felt like, and what helped.',
+  hand: 'Make a fist with your thumb tucked in: wrist, the spinal cord; palm, the brainstem; thumb, the limbic area; fingers, the cortex. Lift the fingers to flip the lid.',
+  river: 'Draw a river with two banks: chaos on one side, rigidity on the other, the flow between.',
+  tapp: 'Three lights for three needs: agency, bonding and certainty.',
+  plane: 'Draw a flat plane, a raised plateau and a few peaks: open possibility, a mood, a single thought.',
+  mwe: 'A dot inside a ring: a me, linked with a we.',
+  whole: 'Nine dots in a 3 × 3: the nine domains, and one move in each.'
+};
+const LINE = {
+  name: 'Naming a feeling links words with the feeling and places it in a story. What’s mentionable is manageable.',
+  tapp: 'Three needs drive us: agency, bonding and certainty. Attachment shapes how integrated a pattern becomes.',
+  mwe: 'You are a me, and part of a larger we: both, kept and linked.',
+  whole: 'Nine areas of life, one move in all of them: let the parts be different, then link them.'
+};
+const lineOf = (id) => LINE[id] || TOOL[T[id].model].line;
+let wkPick = 'hand';
+const SCRIPT = (id) => [
+  ['Meet their mode', 'Start where they are. If they live in logic, explain it in a clear list. If they’re flooded, connect before you explain.'],
+  ['Give a picture', PIC[id]],
+  ['Say the idea in one line', lineOf(id)],
+  ['Practice it together, once, in session', 'Shared attention in the room is what fires and wires.'],
+  ['Ask how it landed', 'Take the answer in without defending, and change course if it didn’t land.']
+];
+S.push({ id: 'end', part: 6, name: 'Your week', next: null, gate: false,
+  html: () => `${ptag(6)}<h2>Your week: teach one tool</h2>
+  <p class="key">Pick one tool to teach one client this week. Here’s a five-step script from the books’ own moves.</p>
+  ${toolGrid('wk')}
+  <ol class="script" id="scr"></ol>
+  <div class="row"><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+  <p class="fb" id="wfb" role="status"></p>
+  <div class="picbox" id="pic" hidden><img id="picImg" alt="Your week: one tool to teach, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
+  <p class="bridge">When the blocked domain holds a trauma, the nine domains become a map for healing. How do you use it?</p>
+  <div class="go2"><a class="btn" href="29-trauma.html" data-turn="next" data-num="29" data-title="Healing Trauma Through the Nine Domains">Next: Chapter 29 ${ARR}</a><a class="link" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a><a class="link" href="sources.html#ch28" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { stage({ view: 'hand', who: 'Stuart', tool: wkPick }); BK && BK.finish(6); },
+  bind() {
+    const paint = () => { $('#scr').innerHTML = SCRIPT(wkPick).map((s) => `<li><b>${s[0]}</b>${s[1]}</li>`).join(''); screenEl.querySelectorAll('#wk button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === wkPick))); };
+    pickBind('#wk', (k) => { wkPick = k; paint(); setF({ view: 'hand', tool: k }); $('#pic').hidden = true; });
+    paint();
+    const txt = () => `This week: teach one tool\n${T[wkPick].name}\n\n${SCRIPT(wkPick).map((s, i) => `${i + 1}. ${s[0]}: ${s[1]}`).join('\n')}\n\nFrom Understanding Your Mind, Chapter 28: The IPNB Toolkit in Session`;
+    $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt()); $('#wfb').textContent = 'Copied. Paste it wherever you keep your session notes.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { const u = await picture(); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; scenePick = -1; caseDone = CASES.map(() => false); go(0); };
+  } });
+
+/* the week's card, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrap(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture() {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1500, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); if (!g) return null;
+  const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; g.fillText('This week: teach one tool', 80, 120);
+  g.fillStyle = '#F6F1E7'; g.font = `700 70px ${HF}`; let y = wrap(g, T[wkPick].name, 80, 210, W - 160, 78);
+  g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, y - 10); g.bezierCurveTo(330, y - 60, 600, y + 40, 1000, y - 20); g.stroke();
+  y += 50;
+  SCRIPT(wkPick).forEach((s, i) => {
+    g.fillStyle = '#E8A07F'; g.font = `700 38px ${HF}`; y = wrap(g, `${i + 1}. ${s[0]}`, 80, y, W - 160, 46);
+    g.fillStyle = '#F6F1E7'; g.font = `400 32px ${TF}`; y = wrap(g, s[1], 80, y + 4, W - 160, 42) + 26;
+  });
+  g.fillStyle = '#B9C2BE'; g.font = `400 24px ${TF}`; g.fillText('From Understanding Your Mind, Chapter 28: The IPNB Toolkit in Session', 80, H - 60);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; [1, 2, 3, 4, 5, 6].forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); bindViews(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  sheet.screen();
+  $('#hint').style.opacity = ['known', 'shape'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => { placeOverlays(); dirty(); } }), setMin = sheet.setMin;
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now(), busyUntil = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+  let moving = isDirty; isDirty = false;
+  const e1 = (k, target, r) => { const d = target - sm[k]; if (Math.abs(d) > 0.0015) { sm[k] += d * kk(r); moving = true; } else sm[k] = target; };
+  const F = ST.F, C = CAMS[F.view] || CAMS.room;
+  e1('tx', C.t[0], 3); e1('ty', C.t[1], 3); e1('tz', C.t[2], 3); e1('d', C.d, 3); e1('el', C.el, 3); e1('hw', C.hw, 3); e1('hh', C.hh, 3); e1('yw', C.yw || 0, 3);
+  e1('mk', F.pos ? POSX[F.pos] : 0, 4); e1('mk2', F.pos === 'both' ? -POSX.both : 0, 4); e1('lampK', F.lamp ? 1 : 0, 4);
+  if (F.tool && X.handT < 1) { X.handT = RM ? 1 : Math.min(1, X.handT + dt / 1.1); moving = true; }
+  if (F.tool && X.handT >= 1 && X.playT > -1 && X.playT < 1) { X.playT = Math.min(1, Math.max(0, X.playT) + dt / 1.8); moving = true; if (X.playT >= 1) X.playT = -1; }
+  if (moving) busyUntil = now + 1200;
+  const live = !RM && (F.view === 'pulse' || F.tell || (F.view === 'room' && F.pos) || F.view === 'hand' || F.view === 'tools');
+  if (X.ready) { if (now < busyUntil || live) X.render(dt); }
+  else if (moving) drawFlat();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5, 6].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); placeOverlays(); dirty(); if (['known', 'shape'].includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+<script src="review.js" defer data-ch="28" data-skip="1"></script>
 </body>
 </html>

@@ -2,13 +2,206 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 30: Personality in the Therapy Room (coming soon)</title>
-<meta name="claude:search" content="Chapter 30 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Personality in the Therapy Room. Part 3, for therapists and professionals. This chapter isn't written yet; the page says so and links to the chapters around it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 30: Personality in the Therapy Room</title>
+<meta name="claude:search" content="Chapter 30 of Understanding Your Mind, an interactive book on Dan Siegel's ideas, for therapists. A client brings an online personality quiz; her mind becomes a 3D house of nine rooms laid out like Siegel's Personality Palette. Why his questionnaire was right only half the time, his guided walk-through with a story in every room, telling an adaptive override from a pattern stuck low, and choosing the growth edge. Extras and a challenge of six cases.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
+<style>
+/* Chapter 30 only. The full-screen layout itself lives in style.css (body.lesson.full).
+   The shared lesson pieces below are copied from Chapter 29. */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.c{display:none;align-items:center;gap:5px}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.now{border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab i{width:8px;height:8px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(17px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 11 and 0 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.piece{border:1.5px solid var(--head);border-radius:12px;padding:10px 12px;font:700 17px/1.35 var(--hf);color:var(--head);background:var(--panel)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tally span{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.tally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.wk{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0}
+.wk b{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+
+/* the phone sheet and the sideways side panel are shared in style.css (Fix 1); on a phone turned sideways this chapter's tools sit higher */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){.tools{top:8px;right:8px}}
+
+/* buttons that set the model */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.pick button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.what{min-height:24px;font-size:16px;color:var(--ink);margin:4px 0 10px}
+.what b{color:var(--head)}
+/* read the body */
+.mom{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.mom .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 2px!important}
+.mom h3{font:700 19px/1.2 var(--hf);color:var(--head);margin:0 0 8px}
+.mom .story{font-size:16px}
+.mbook{border-left:3px solid var(--head);padding:6px 0 6px 12px;margin:10px 0 4px}
+.mbook p{font-size:16px;margin:0 0 6px!important}
+.mtally{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mtally span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.mtally span.on{border-color:var(--clay);color:var(--claytext)}
+.mtally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.signs .opt{width:auto;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.signs .opt.right{border-color:var(--head);background:var(--panel);color:var(--head)}
+.found{font-size:15px;color:var(--soft);margin:2px 0 6px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:6px 0}
+.zones .opt{justify-content:center;text-align:center;min-height:48px;font-weight:700;font-size:15px}
+.zones .opt i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* the end */
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.choice{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.checks{display:grid;gap:6px;margin:8px 0}
+.checks button{display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.checks button i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--head)}
+.checks button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.checks button[aria-pressed=true] i{background:var(--head)}
+.moves{list-style:none;padding:0;margin:8px 0 12px}
+.moves li{border-left:3px solid var(--clay);padding:2px 0 2px 12px;margin:0 0 10px}
+.moves li b{display:block;font:700 17px/1.25 var(--hf);color:var(--head)}
+.hsw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);text-align:left;cursor:pointer;margin:10px 0}
+.hsw .knob{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
+.hsw .knob::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.hsw[aria-checked=true]{border-style:solid;border-color:var(--head)}
+.hsw[aria-checked=true] .knob{background:var(--head)}
+.hsw[aria-checked=true] .knob::after{transform:translateX(18px)}
+.hsw b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.hard{border:1.5px solid var(--clay);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
+.hard p,.hard li{font-size:16px}
+.hard ul{margin:0 0 8px;padding-left:20px}
+/* the line at the end of every screen */
+.care{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--soft);border-top:1px solid var(--line);margin-top:18px;padding-top:10px}
+.care svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--clay)}
+.inner .care p{margin:0;font-size:15px}
+
+/* Chapter 30's own pieces */
+.full .scene{background:#ECEDE4}
+:root[data-theme=dark] .full .scene{background:#11201E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#11201E}}
+.flat text{font-family:var(--tf)}
+.lab.rn{font:700 12px/1.1 var(--tf);padding:2px 8px;border-width:1.5px}
+.lab.rn.on{font-size:14px;border-width:2px;padding:3px 10px}
+.lab.tag{font:700 13px/1.2 var(--tf);border-color:var(--clay);color:var(--claytext);white-space:normal;max-width:170px;text-align:center;border-radius:12px}
+.lab.axis{font:700 13px/1 var(--tf);border-color:var(--line);color:var(--ink);background:var(--paper)}
+.lab.who{font:700 14px/1.15 var(--hf);border-color:var(--head);color:var(--head)}
+.lab.say{font:700 15px/1.25 var(--hf);padding:6px 12px;border-radius:12px;white-space:normal;max-width:220px;text-align:center}
+.lab.think{font:400 14px/1.25 var(--tf);font-style:italic;padding:6px 12px;border-radius:12px;border-style:dashed;white-space:normal;max-width:220px;text-align:center;color:var(--soft)}
+.lab.br{font:700 12px/1.1 var(--tf);padding:2px 8px}
+@media(max-width:860px){.lab.rn{font-size:10.5px;padding:1px 5px}.lab.rn.on{font-size:12px;padding:2px 7px}.lab.tag{font-size:11px;max-width:130px}.lab.who{font-size:12px;padding:2px 8px}.lab.say,.lab.think{font-size:13px;max-width:170px;padding:4px 9px}.lab.br{font-size:10.5px}}
+/* the palette as buttons: rows are the needs, columns the directions of attention */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.pgrid button{display:flex;align-items:center;gap:6px;min-height:48px;padding:6px 8px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--head);font:700 14px/1.15 var(--tf);cursor:pointer;text-align:left;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}
+.pgrid button i{flex:none;width:12px;height:12px;border-radius:50%}
+.pgrid button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.pgrid button.done{border-color:var(--head)}
+.pgrid button.done::after{content:"";margin-left:auto;flex:none;width:12px;height:7px;border-left:2.5px solid var(--head);border-bottom:2.5px solid var(--head);transform:rotate(-45deg) translate(1px,-2px)}
+.pgrid button.mark{border-color:var(--clay);background:var(--panel)}
+.pgrid button.mark2{border-color:var(--head);border-style:dashed}
+.pgh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 -2px;font:700 14px/1.15 var(--tf);color:var(--soft)}
+.newhere p a,.gloss dd a{display:inline-block;padding:12px 0;margin:-12px 0}
+@media(max-width:380px){.pgrid button{padding:6px 5px;gap:4px}.pgrid button i{width:8px;height:8px}}
+.nd{font-weight:700}.nd.a{color:#A84E2C}.nd.b{color:#8E6512}.nd.c{color:#3D6590}
+:root[data-theme=dark] .nd.a{color:#E8A07F}:root[data-theme=dark] .nd.b{color:#E6C27A}:root[data-theme=dark] .nd.c{color:#9DBCE0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nd.a{color:#E8A07F}:root:not([data-theme=light]) .nd.b{color:#E6C27A}:root:not([data-theme=light]) .nd.c{color:#9DBCE0}}
+.room{border-left:4px solid var(--head);padding:6px 0 6px 12px;margin:10px 0 12px;min-height:44px}
+.room b{display:block;font:700 17px/1.25 var(--hf);color:var(--head);margin-bottom:4px}
+.room p{margin:0 0 6px!important;font-size:16px}.room p:last-child{margin:0!important}
+.room q{font-weight:700;color:var(--head)}
+.cmp{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px;line-height:1.35}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px solid var(--line)}
+.cmp thead th{font:700 15px/1.2 var(--hf);color:var(--head)}
+.cmp tbody th{font:700 14px/1.25 var(--tf);color:var(--soft);width:24%}
+.calls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.calls .opt{width:auto;min-height:48px;padding:6px 14px;font-weight:700;font-size:15px}
+.guess{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.guess .opt{width:auto;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.num{font:700 clamp(26px,3vw,32px)/1.1 var(--hf);color:var(--claytext);margin:6px 0 2px!important}
+</style>
 </head>
-<body data-soon>
+<body class="lesson full">
 <div class="leaf">
 <nav class="bar" aria-label="Book">
   <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
@@ -16,20 +209,1389 @@
   <a class="pn" href="29-trauma.html" data-turn="prev" data-num="29" data-title="Healing Trauma Through the Nine Domains" aria-label="Previous: Chapter 29, Healing Trauma Through the Nine Domains"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
   <a class="pn" href="31-emotion.html" data-turn="next" data-num="31" data-title="Emotion and the Right Brain in Therapy" aria-label="Next: Chapter 31, Emotion and the Right Brain in Therapy"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
-<main class="soon">
-  <p class="num" aria-hidden="true">30</p>
-  <p class="part">Part 3, for therapists and professionals</p>
-  <h1><span class="sr">Chapter 30: </span>Personality in the Therapy Room</h1>
-  <p class="scene"><b>What it covers</b>The nine patterns with clients, and finding the growth edge.</p>
-  <svg class="river" viewBox="0 0 1200 300" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M-40 110C180 40 360 190 600 120S1000 40 1240 120" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 220C180 150 360 300 600 230S1000 150 1240 230" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 165C180 95 360 245 600 175S1000 95 1240 175" style="stroke:var(--line)" stroke-width="7" stroke-dasharray="70 200 30 240 100 180"/></svg>
-  <p class="note"><b>Coming soon.</b> This chapter isn’t written yet.</p>
-  <div class="lean">
-    <h2>It leans on</h2>
-    <p>This chapter stands on its own. If these ideas are new to you, these chapters give the background.</p>
-    <ul><li><b>21</b><a href="21-temperament.html" data-turn="prev" data-num="21" data-title="Temperament, Attachment and Personality">Temperament, Attachment and Personality</a></li><li><b>22</b><a href="22-nine-patterns.html" data-turn="prev" data-num="22" data-title="The Nine Patterns">The Nine Patterns</a></li></ul>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D scene. A therapy room with two armchairs: you, the therapist, in one, and a new client holding a printout in the other. The other view is a house of nine rooms with low walls, seen from above, laid out like Siegel's Personality Palette: rows for the three needs (agency, bonding, certainty), columns for the three directions of attention (inward, back and forth, outward). A flashlight beam lights one room at a time. A client's own room can shrink to a small cell, or be shut and dark while she stands in another room, pushing; arcs of light can join rooms that share something. Drag to turn the view; the arrow keys and the buttons also turn it."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="labels"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Personality pattern</dt><dd>Siegel’s word for a lasting way of meeting a core need, grown from temperament and shaped by experience. His group calls them patterns of developmental pathways (PDPs).</dd>
+      <dt>Temperament</dt><dd>What you’re born with, not learned. For therapy Siegel narrows it to sensitivity (how small a push sets you off) and intensity (how big the response is).</dd>
+      <dt>Vector (need)</dt><dd>One of three core drives: agency (getting the body’s needs met; anger when blocked), bonding (connection; sadness when blocked) and certainty (safety and predictability; fear when blocked).</dd>
+      <dt>Attendency</dt><dd>Where attention goes first: inward, outward, or back and forth between the two (Siegel’s “dyadic”).</dd>
+      <dt>Emotion-regulation mode</dt><dd>How a pattern handles its feeling: contain and channel (turn it down), experience and express (turn it up), or reframe and redirect (shift away from it).</dd>
+      <dt>Personality Palette</dt><dd>Siegel’s 3 × 3 grid of the nine patterns: needs as rows, attendencies as columns. In this chapter it’s a house of nine rooms.</dd>
+      <dt>The nine patterns</dt><dd>Mapping, Harmonizing, Directing (agency); Immersing, Producing, Caregiving (bonding); Preparing, Questioning, Seeking (certainty). <a href="22-nine-patterns.html">Chapter 22</a> meets each one.</dd>
+      <dt>Enneagram</dt><dd>An older system of nine personality types. Siegel’s model grew out of studying it with scientists, and gives each pattern an Enneagram number.</dd>
+      <dt>Baseline pattern</dt><dd>The pattern most developed in a person so far; their default, especially under stress.</dd>
+      <dt>Lead with, lean into</dt><dd>Siegel’s words: you “lead with” your main pattern and “lean into” others. Never “I am” a pattern.</dd>
+      <dt>Bridging pattern</dt><dd>A pattern that shares one thing with yours: the need, the direction of attention, or the way of handling feeling.</dd>
+      <dt>Attachment stance</dt><dd>What we learned from our early relationships: secure, or one of the nonsecure stances (avoidant, ambivalent, disorganized). Siegel says “stance,” not “style.”</dd>
+      <dt>Nonsecure</dt><dd>Siegel’s made-up word for what a less-than-optimal relationship leaves, so it isn’t heard as “I am an insecure person.”</dd>
+      <dt>Gifts level and stuck level</dt><dd>The same pattern at a high level of integration (its strengths) or a low one (its vulnerabilities, prone to chaos or rigidity).</dd>
+      <dt>Low integration</dt><dd>A pattern working on autopilot in a deep, narrow groove, prone to chaos or rigidity.</dd>
+      <dt>Adaptive override</dt><dd>Siegel’s newest working idea: living a pattern that isn’t your temperament’s at all, taken on to cope with a hard home. Swimming upstream, and exhausting.</dd>
+      <dt>Growth edge</dt><dd>Where a client works to change the parts of personality that aren’t serving her relationships and well-being. David Daniels’s term.</dd>
+      <dt>Within and among pathways</dt><dd>The growth edge’s two directions: higher integration within your own pattern, and reaching the strengths of the other patterns without becoming them.</dd>
+      <dt>“No, but” and “yes, and”</dt><dd>From improv theater: blocking an offer, or building on it. Siegel frames every growth edge as moving from the first to the second.</dd>
+      <dt>Questionnaire</dt><dd>A form that asks you to rate statements, for example from 1 to 5. Siegel’s own matched people’s pattern only about half the time.</dd>
+      <dt>Vegetative signs</dt><dd>Changes in appetite, sleep and energy that point toward a depressive disorder.</dd>
+      <dt>AAI</dt><dd>The Adult Attachment Interview: questions about a person’s childhood, read for how the story is told. Dismissing tellings play relationships down; preoccupied ones flood with detail.</dd>
+      <dt>Shift mode</dt><dd>The reframe-and-redirect patterns (harmonizing, caregiving, seeking). They move out of the core feeling so fast that it can be hard to find, for the client and the therapist.</dd>
+      <dt>Wheel of Awareness</dt><dd>Siegel’s practice. The hub is the knowing of awareness; the rim is everything you can know, including a list of shoulds or a wave of despair. <a href="06-wheel.html">Chapter 6</a> teaches it.</dd>
+      <dt>Interoception</dt><dd>Sensing the inside of your body: heartbeat, breath, gut.</dd>
+      <dt>Integration</dt><dd>From <a href="01-river.html">Chapter 1</a>: parts kept different and linked. Without it, chaos or rigidity.</dd>
+      <dt>COAL</dt><dd>Curious, open, accepting and loving: the stance Siegel says presence really is.</dd>
+      <dt>Defense mechanism</dt><dd>A psychoanalytic term for an automatic way the mind protects itself, such as denial or projection.</dd>
+      <dt>Big Five</dt><dd>The best-known research traits: openness, conscientiousness, extraversion, agreeableness and neuroticism. They describe traits but say little about how to grow.</dd>
+      <dt>Parentified child</dt><dd>A child who takes on a parent’s job in the family, such as looking after the adults.</dd>
+      <dt>IFS manager parts</dt><dd>In Richard Schwartz’s Internal Family Systems, protective parts that keep life under control.</dd>
+      <dt>PDA profile</dt><dd>A pathological-demand-avoidant profile: a child or teen whose extreme ways of avoiding demands work as survival.</dd>
+      <dt>DID</dt><dd>Dissociative identity disorder, where self-states are walled off from each other.</dd>
+      <dt>NPD and BPD</dt><dd>Narcissistic and borderline personality disorder. Siegel avoids these labels in his practice.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor for the mind. Dan Siegel is one.</dd>
+    </dl>
   </div>
-  <div class="go"><a class="btn" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a><a class="btn ghost" href="31-emotion.html" data-turn="next" data-num="31" data-title="Emotion and the Right Brain in Therapy">Next: Chapter 31</a></div>
-</main>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the view.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
 </div>
+</div>
+<script src="sheet.js"></script>
+<script type="module">
+/* ================= Chapter 30: Personality in the Therapy Room =================
+   One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
+   reader's place in the book (book.js, on this device). What you type or pick stays only while the page is open.
+   The case-details switch is not kept either. Taught in three layers (gist, shape, real thing), in seven parts.
+   The model: a therapy room (written for the book) and the client's mind as a house of nine rooms laid out like
+   Siegel's Personality Palette (TTP-0011, TTP-0038). The house is this book's picture, built on Siegel's line that
+   naming a pattern is like shining a flashlight into a room of the mind's home (PWT-0742). A room shrunk to a cell
+   stands for low integration within one's own pattern (TTP-0014, PWT-0091); a shut, dark room with the person living
+   in another stands for an adaptive override (TTP-0059), always a bridging pattern so far (TTP-0089).
+   Nothing in the 3D is an amount or a timing: a room is open or a cell, lit or dark, joined or not. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => Sheet.sideways();
+const phone = () => Sheet.phone();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+/* the part the camera frames: below the Words and turn buttons */
+function viewRect() { const v = visibleRect(), top = 56; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top) }; }
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- turning: drag, wheel, pinch, buttons, keys ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+function nudge(dy, dp) { ST.yaw = clamp(ST.yaw + dy, -1.3, 1.3); ST.pitch = clamp(ST.pitch + dp, -0.3, 0.5); turned(); dirty(); }
+function wireDrag(el) {
+  let drag = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { ST.zoom = clamp(pinch.z * d / pinch.d, 0.6, 1.8); turned(); dirty(); } return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    nudge(-dx * 0.006, dy * 0.004);
+  });
+  const end = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.6, 1.8); turned(); dirty(); }, { passive: false });
+}
+wireDrag($('#gl')); wireDrag(flat);
+$('#turnL').onclick = () => nudge(-0.3, 0);
+$('#turnR').onclick = () => nudge(0.3, 0);
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+});
+
+/* ---------------- colours (a design choice; none of them is a claim) and the nine (Chapter 22's names and colours) ---------------- */
+const COL = { clay: '#C2603A', head: '#1E4D47', green: '#3E8E74', gold: '#D9A43A', grey: '#7D8A86' };
+const NN = { a: 'Agency', b: 'Bonding', c: 'Certainty' };
+const NHEX = { a: 0xC2603A, b: 0xD9A23A, c: 0x4F7CA8 };
+const NCSS = { a: '#C2603A', b: '#D29A2E', c: '#4F7CA8' };
+const ALARM = { a: 'anger', b: 'sadness', c: 'fear' };
+const ATT = { i: 'Inward', d: 'Back and forth', o: 'Outward' };
+const MODE = { C: 'Contain and channel', E: 'Experience and express', S: 'Reframe and redirect' };
+const MPLAIN = { C: 'turn feeling down', E: 'turn feeling up', S: 'shift away from feeling' };
+const MHEX = { C: 0x1E4D47, E: 0xA33B6B, S: 0x6E5A9A };
+const MCSS = { C: '#1E4D47', E: '#A33B6B', S: '#6E5A9A' };
+const nd = (k, t) => `<span class="nd ${k}">${t || NN[k]}</span>`;
+/* the nine (TTP-0011, TTP-0107): rows are the needs, columns the directions of attention */
+const KEYS = ['Ai', 'Ad', 'Ao', 'Bi', 'Bd', 'Bo', 'Ci', 'Cd', 'Co'];
+const PT = {
+  Ai: { n: 'Mapping', v: 'a', at: 'i', m: 'C', enn: 1 }, Ad: { n: 'Harmonizing', v: 'a', at: 'd', m: 'S', enn: 9 }, Ao: { n: 'Directing', v: 'a', at: 'o', m: 'E', enn: 8 },
+  Bi: { n: 'Immersing', v: 'b', at: 'i', m: 'E', enn: 4 }, Bd: { n: 'Producing', v: 'b', at: 'd', m: 'C', enn: 3 }, Bo: { n: 'Caregiving', v: 'b', at: 'o', m: 'S', enn: 2 },
+  Ci: { n: 'Preparing', v: 'c', at: 'i', m: 'C', enn: 5 }, Cd: { n: 'Questioning', v: 'c', at: 'd', m: 'E', enn: 6 }, Co: { n: 'Seeking', v: 'c', at: 'o', m: 'S', enn: 7 }
+};
+/* what two patterns share: the need, the direction of attention, the feeling mode (PWT-0493 to PWT-0496) */
+function shared(a, b) { const p = PT[a], q = PT[b], w = []; if (p.v === q.v) w.push('v'); if (p.at === q.at) w.push('at'); if (p.m === q.m) w.push('m'); return w; }
+const SHW = { v: 'the same need', at: 'the same direction', m: 'the same feeling mode' };
+/* at camp: each pattern's low side and upside, written for the book from TTP-0039 to TTP-0047 (as in Chapter 22) */
+const BUB = {
+  Ai: { low: 'That’s not how a tent goes up.', high: 'I’ll plan the setup.' },
+  Ad: { low: 'I don’t know. Whatever you want.', high: 'What if we try it a way that works for all of us?' },
+  Ao: { low: 'Everyone, do it my way.', high: 'Follow me. Great hike today!' },
+  Bi: { low: 'Look, a butterfly! …Nobody’s looking.', high: 'Look at that sunrise.' },
+  Bd: { low: 'Nobody even noticed the meal.', high: 'Dinner’s ready!' },
+  Bo: { low: 'Let me help with your tent!', high: 'No problem.' },
+  Ci: { low: '(still reading about the river)', high: 'Here’s what I know about this river.' },
+  Cd: { low: 'It’s raining. Let’s not go.', high: 'I brought extra jackets.' },
+  Co: { low: 'Ooh, what’s over there?', high: 'There’s a waterfall up the trail!' }
+};
+
+/* ---------------- poses: hands and feet in the figure's own space (it faces +z; its left side is +x) ---------------- */
+const SIT = { rootY: -0.42, feet: [[0.11, 0.47, 0.44], [-0.11, 0.47, 0.44]] };
+const P = {
+  stand: { hands: [[0.27, 0.86, 0.04], [-0.27, 0.86, 0.04]], feet: [[0.1, 0.05, 0.02], [-0.1, 0.05, 0.02]] },
+  walk: { hands: [[0.25, 0.9, -0.12], [-0.25, 0.92, 0.14]], feet: [[0.1, 0.05, 0.2], [-0.1, 0.12, -0.18]] },
+  stiff: { hands: [[0.2, 0.88, 0.02], [-0.2, 0.88, 0.02]], feet: [[0.06, 0.05, 0.02], [-0.06, 0.05, 0.02]], headX: 0.12 },
+  push: { hands: [[0.17, 1.36, 0.34], [-0.17, 1.36, 0.34]], feet: [[0.1, 0.05, 0.22], [-0.1, 0.12, -0.3]], lean: 0.42, headX: 0.25 },
+  open: { hands: [[0.5, 1.2, 0.12], [-0.5, 1.2, 0.12]], feet: [[0.13, 0.05, 0.02], [-0.13, 0.05, 0.02]], headX: -0.1 },
+  sit: { hands: [[0.14, 0.97, 0.3], [-0.14, 0.97, 0.3]], ...SIT },
+  sitLean: { hands: [[0.08, 1.0, 0.34], [-0.2, 1.0, 0.26]], lean: 0.1, ...SIT },
+  sitHold: { hands: [[0.1, 1.08, 0.36], [-0.1, 1.08, 0.36]], headX: 0.22, ...SIT },
+  sitTired: { hands: [[0.17, 0.9, 0.28], [-0.17, 0.9, 0.28]], lean: -0.22, headX: 0.32, ...SIT }
+};
+
+/* ---------------- what the scene shows right now (shared by the 3D and the flat picture) ---------------- */
+const mkF = () => ({
+  rooms: {}, lit: [], beam: '', who: '', pose: 'stand', br: [], brLab: 0, whole: 0, focus: '', marks: {}, props: [], tag: {},
+  you: 'sit', client: 'sit', paper: 0, say: null, think: null, who0: 1
+});
+const ST = { mode: 'room', F: mkF(), yaw: 0, pitch: 0, zoom: 1 };
+const sm = { whole: 0, paper: 0, beam: 0, bx: 0, bz: 0, cell: {}, dark: {}, lit: {}, br: {}, fx: 0, fz: 0 };
+KEYS.forEach((k) => { sm.cell[k] = 0; sm.dark[k] = 0; sm.lit[k] = 0; });
+const X = { ready: false, render() {}, anim() { return false; }, turned: false, now: 0, hx: 40, hz: 4.4 };
+let isDirty = true; const dirty = () => { isDirty = true; };
+
+/* ---------------- where things stand ---------------- */
+const HX = 40, RS = 2.3, RW = 2.1;                   /* the house: centre x, room spacing, room width */
+const RC = (k) => { const r = { a: -1, b: 0, c: 1 }[PT[k].v], c = { i: -1, d: 0, o: 1 }[PT[k].at]; return [HX + c * RS, r * RS]; };
+const OUT = [HX, 4.4];                               /* where the client stands outside the house */
+const whoXZ = (w) => (w && PT[w] ? (() => { const [x, z] = RC(w); return [x, z + 0.25]; })() : OUT);
+const TH = { x: -1.05, z: 0.55 }, CL = { x: 1.05, z: 0.0 };
+TH.yaw = Math.atan2(CL.x - TH.x, CL.z - TH.z); CL.yaw = Math.atan2(TH.x - CL.x, TH.z - CL.z);
+function camFor() {
+  const m = ST.mode, F = ST.F;
+  if (m === 'house') return phone() ? { tgt: [HX, 0, 0.35], pos: [HX, 10.6, 5.4], need: [4.3, 4.0] } : { tgt: [HX, 0, 0.45], pos: [HX, 9.0, 8.2], need: [4.9, 4.2] };
+  if (m === 'focus' && PT[F.focus]) { const [x, z] = RC(F.focus); return { tgt: [x, 0.3, z + 0.15], pos: [x, 4.3, z + 4.6], need: [2.3, 1.9] }; }
+  return { tgt: [0, 0.8, 0], pos: [0.3, 2.4, 5.3], need: [2.4, 1.35] };
+}
+/* two-bone reach: from shoulder (or hip) s toward t, with the joint bending toward pole p */
+function reach(V, s, t, L1, L2, p) {
+  const d = V(t[0] - s[0], t[1] - s[1], t[2] - s[2]); let D = d.length(); D = clamp(D, 0.05, L1 + L2 - 0.002); d.normalize();
+  const a = (L1 * L1 - L2 * L2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const pv = V(p[0], p[1], p[2]); pv.sub(d.clone().multiplyScalar(pv.dot(d))).normalize();
+  const e = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(a)).add(pv.multiplyScalar(h));
+  const end = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(D));
+  return { e: [e.x, e.y, e.z], h: [end.x, end.y, end.z] };
+}
+
+/* ================= the 3D ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!R.getContext()) return false; } catch (e) { return false; }
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+  const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const UP = V(0, 1, 0);
+  const cylG = new THREE.CylinderGeometry(1, 1, 1, 10, 1);
+  function rod(r, m, parent) { const o = new THREE.Mesh(cylG, m); o.userData.r = r; parent.add(o); return o; }
+  const tA = V(0, 0, 0);
+  function setRod(o, a, b, rs = 1) { tA.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const L = Math.max(0.001, tA.length()); o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); o.quaternion.setFromUnitVectors(UP, tA.normalize()); o.scale.set(Math.max(0.0001, o.userData.r * rs), L, Math.max(0.0001, o.userData.r * rs)); }
+  const main = new THREE.Scene();
+  main.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8f86, 1.8));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(3, 6, 6); main.add(sun);
+  const cTmp = new THREE.Color(), CREAM = new THREE.Color(0xF6F1E7), WARM = new THREE.Color(0xFFE7AE), DARKF = new THREE.Color(0x3A403E), GLOW = new THREE.Color(0xFBEFD2);
+
+  /* ---------------- a figure: legs in the root's space, the upper body tilting at the hips ---------------- */
+  const HIP = [[0.1, 0.9, 0], [-0.1, 0.9, 0]], SHL = [[0.21, 0.48, 0], [-0.21, 0.48, 0]];
+  function makeFig(parent, mat, x, z, yaw = 0, scale = 1) {
+    const root = grp(parent, x, 0, z); root.rotation.order = 'YXZ'; root.scale.setScalar(scale);
+    const m = mat;
+    const upper = grp(root, 0, 0.9, 0);
+    const torso = add(new THREE.CapsuleGeometry(0.17, 0.32, 4, 12), m, 0, 0.25, 0, upper); torso.scale.set(1.12, 1, 0.72);
+    add(new THREE.SphereGeometry(0.16, 14, 10), m, 0, 0, 0, upper).scale.set(1.1, 0.62, 0.82);
+    add(new THREE.CylinderGeometry(0.05, 0.055, 0.12, 10), m, 0, 0.58, 0, upper);
+    const head = grp(upper, 0, 0.72, 0);
+    add(new THREE.SphereGeometry(0.15, 22, 16), m, 0, 0, 0, head).scale.set(1, 1.07, 0.96);
+    const legs = [[rod(0.07, m, root), rod(0.062, m, root)], [rod(0.07, m, root), rod(0.062, m, root)]];
+    const knees = [0, 1].map(() => add(new THREE.SphereGeometry(0.066, 10, 8), m, 0, 0, 0, root));
+    const feet = [0, 1].map(() => { const f = add(new THREE.SphereGeometry(0.068, 10, 8), m, 0, 0, 0, root); f.scale.set(0.9, 0.55, 1.4); return f; });
+    const arms = [[rod(0.048, m, upper), rod(0.043, m, upper)], [rod(0.048, m, upper), rod(0.043, m, upper)]];
+    const elb = [0, 1].map(() => add(new THREE.SphereGeometry(0.046, 10, 8), m, 0, 0, 0, upper));
+    const hands = [0, 1].map(() => add(new THREE.SphereGeometry(0.054, 10, 8), m, 0, 0, 0, upper));
+    const cur = { hands: P.stand.hands.map((h) => h.slice()), feet: P.stand.feet.map((f) => f.slice()), rootY: 0, lean: 0, yaw: 0, headX: 0 };
+    const f = { root, upper, head, m, cur, hands, pose: 'stand', baseYaw: yaw, base: [x, 0, z], scale };
+    f.update = (dt) => {
+      const p = P[f.pose] || P.stand, k = RM ? 1 : 1 - Math.exp(-dt * 6);
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) { cur.hands[i][j] = lerp(cur.hands[i][j], p.hands[i][j], k); cur.feet[i][j] = lerp(cur.feet[i][j], p.feet[i][j], k); }
+      ['rootY', 'lean', 'yaw', 'headX'].forEach((q) => (cur[q] = lerp(cur[q], p[q] || 0, k)));
+      root.position.set(f.base[0], cur.rootY * f.scale, f.base[2]);
+      root.rotation.set(0, f.baseYaw + cur.yaw, 0);
+      upper.rotation.x = cur.lean; head.rotation.x = cur.headX;
+      for (let i = 0; i < 2; i++) {
+        const hT = [cur.hands[i][0], cur.hands[i][1] - 0.9, cur.hands[i][2]];
+        const ra = reach(V, SHL[i], hT, 0.3, 0.3, [i ? -0.9 : 0.9, -0.5, -0.8]);
+        setRod(arms[i][0], SHL[i], ra.e); setRod(arms[i][1], ra.e, ra.h); elb[i].position.set(...ra.e); hands[i].position.set(...ra.h);
+        const rl = reach(V, HIP[i], cur.feet[i], 0.43, 0.43, [0, 0, 1]);
+        setRod(legs[i][0], HIP[i], rl.e); setRod(legs[i][1], rl.e, rl.h); knees[i].position.set(...rl.e); feet[i].position.set(rl.h[0], rl.h[1], rl.h[2] + 0.04);
+      }
+    };
+    return f;
+  }
+
+  /* ---------------- the therapy room (written for the book) ---------------- */
+  const ROOM = grp(main, 0, 0, 0);
+  add(new THREE.PlaneGeometry(10, 8).rotateX(-Math.PI / 2), toon(0xCDB89C), 0, 0, -0.4, ROOM);
+  add(new THREE.CircleGeometry(1.7, 40).rotateX(-Math.PI / 2), toon(0xC9D6CF), 0, 0.004, 0.2, ROOM);
+  add(new THREE.PlaneGeometry(10, 3.4), toon(0xE9E4D8), 0, 1.7, -2.62, ROOM);
+  const woodM = toon(0xB08A62), fabM = toon(0x8FA79C), fabM2 = toon(0xB9A58A), ironM = toon(0x47524F);
+  function chair(o, m) {
+    const g = grp(ROOM, o.x, 0, o.z); g.rotation.y = o.yaw;
+    box(0.66, 0.14, 0.6, m, 0, 0.4, 0.04, g); box(0.66, 0.66, 0.12, m, 0, 0.78, -0.27, g);
+    box(0.1, 0.26, 0.56, m, 0.36, 0.56, 0.02, g); box(0.1, 0.26, 0.56, m, -0.36, 0.56, 0.02, g);
+    [[0.28, 0.26], [-0.28, 0.26], [0.28, -0.24], [-0.28, -0.24]].forEach(([a, b]) => box(0.05, 0.34, 0.05, woodM, a, 0.17, b, g));
+  }
+  chair(TH, fabM); chair(CL, fabM2);
+  add(new THREE.CylinderGeometry(0.03, 0.03, 1.5, 8), ironM, -2.2, 0.75, -1.7, ROOM);
+  add(new THREE.CylinderGeometry(0.16, 0.26, 0.26, 16, 1, true), toon(0xF2D58A, { side: THREE.DoubleSide }), -2.2, 1.55, -1.7, ROOM);
+  add(new THREE.CylinderGeometry(0.2, 0.16, 0.34, 14), toon(0xB06A4A), 2.7, 0.17, -1.9, ROOM);
+  add(new THREE.SphereGeometry(0.42, 14, 10), toon(0x6F8F6A), 2.7, 0.72, -1.9, ROOM);
+  add(new THREE.CylinderGeometry(0.26, 0.26, 0.04, 20), woodM, 1.85, 0.55, -0.8, ROOM);
+  add(new THREE.CylinderGeometry(0.03, 0.04, 0.55, 8), woodM, 1.85, 0.27, -0.8, ROOM);
+  /* a small model of the house on the side table: the chapter's picture, waiting */
+  const mini = grp(ROOM, 1.85, 0.58, -0.8);
+  KEYS.forEach((k) => { const c = { i: -1, d: 0, o: 1 }[PT[k].at], r = { a: -1, b: 0, c: 1 }[PT[k].v]; box(0.1, 0.04, 0.1, toon(cTmp.set(NCSS[PT[k].v]).lerp(CREAM, 0.55).getHex()), c * 0.12, 0.02, r * 0.12, mini); });
+  const WG = grp(ROOM, 0, 1.55, -2.56);
+  add(new THREE.PlaneGeometry(1.6, 1.0), toon(0xCFE3EA), 0, 0, 0, WG);
+  [[0, 0.53, 1.74, 0.07], [0, -0.53, 1.74, 0.07], [0.83, 0, 0.07, 1.0], [-0.83, 0, 0.07, 1.0]].forEach(([x, y, w, h]) => box(w, h, 0.06, toon(0xF6F1E7), x, y, 0.02, WG));
+  const youM = toon(0x6E8F86);
+  const you = makeFig(ROOM, youM, TH.x, TH.z, TH.yaw); you.pose = 'sit';
+  const clientM = toon(0xA59A8C);
+  const client = makeFig(ROOM, clientM, CL.x, CL.z, CL.yaw); client.pose = 'sit';
+  const paperM = toon(0xFFFFFF, { side: THREE.DoubleSide, transparent: true, opacity: 1 });
+  const paper = add(new THREE.PlaneGeometry(0.22, 0.29), paperM, 0, 0, 0, client.upper);
+  paper.rotation.x = -0.5;
+  const lines = [0, 1, 2, 3].map((i) => add(new THREE.PlaneGeometry(0.15, 0.012), basic(0x9AA7A3), -0.01 + (i === 3 ? -0.03 : 0), 0.08 - i * 0.045, 0.002, paper));
+
+  /* ---------------- the house of nine rooms ---------------- */
+  const HOUSE = grp(main, 0, 0, 0);
+  add(new THREE.PlaneGeometry(9.4, 9.0).rotateX(-Math.PI / 2), toon(0xD8D2C2), HX, -0.01, 0.2, HOUSE);
+  const wallM = toon(0xF6F1E7), cellM = toon(0x8E9894), lidM = toon(0x2E3533, { transparent: true, opacity: 0 }), deskM = toon(0xB08A62), sheetM = toon(0xFFFFFF);
+  const glowDisk = add(new THREE.CircleGeometry(5.0, 48).rotateX(-Math.PI / 2), basic(0xFFE9B8, { transparent: true, opacity: 0, depthWrite: false }), HX, 0.012, 0, HOUSE);
+  const R9 = {};
+  const H = 0.36;
+  KEYS.forEach((k) => {
+    const [x, z] = RC(k), g = grp(HOUSE, x, 0, z), p = PT[k];
+    const base = new THREE.Color(NCSS[p.v]).lerp(CREAM, 0.62);
+    const floorM = toon(base.clone()); floorM.emissive = new THREE.Color(0x000000);
+    add(new THREE.PlaneGeometry(RW, RW).rotateX(-Math.PI / 2), floorM, 0, 0, 0, g);
+    const rug = add(new THREE.CircleGeometry(0.17, 24).rotateX(-Math.PI / 2), toon(MHEX[p.m]), 0.72, 0.006, -0.72, g);
+    const pool = add(new THREE.CircleGeometry(0.82, 36).rotateX(-Math.PI / 2), basic(0xFFF0C8, { transparent: true, opacity: 0, depthWrite: false }), 0, 0.01, 0.05, g);
+    /* outer walls: back and sides full, the front low so you can see in */
+    const walls = [
+      box(RW, H, 0.07, wallM, 0, H / 2, -RW / 2, g), box(0.07, H, RW, wallM, -RW / 2, H / 2, 0, g),
+      box(0.07, H, RW, wallM, RW / 2, H / 2, 0, g), box(RW, H * 0.45, 0.07, wallM, 0, H * 0.225, RW / 2, g)
+    ];
+    /* the cell's walls, which slide in */
+    const cw = [box(1, 1, 0.08, cellM, 0, 0, 0, g), box(0.08, 1, 1, cellM, 0, 0, 0, g), box(0.08, 1, 1, cellM, 0, 0, 0, g), box(1, 1, 0.08, cellM, 0, 0, 0, g)];
+    const lid = add(new THREE.PlaneGeometry(RW + 0.08, RW + 0.08).rotateX(-Math.PI / 2), lidM.clone(), 0, H + 0.02, 0, g);
+    const ember = add(new THREE.SphereGeometry(0.11, 16, 12), basic(NHEX[p.v], { transparent: true, opacity: 0 }), 0, H + 0.1, 0, g);
+    const desk = grp(g, -0.45, 0, -0.5); box(0.5, 0.3, 0.3, deskM, 0, 0.15, 0, desk); box(0.22, 0.03, 0.28, sheetM, 0.05, 0.32, 0, desk); desk.visible = false;
+    R9[k] = { g, floorM, base, pool, walls, cw, lid, ember, desk, rug, x, z };
+  });
+  /* the flashlight beam */
+  const beamM = basic(0xFFE6A8, { transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.03, 1, 28, 1, true), beamM); HOUSE.add(beam);
+  const beamUserR = 1; beam.userData.r = beamUserR;
+  /* bridges between rooms: arcs, built on demand */
+  const ARC = {};
+  function arcFor(a, b) {
+    const key = a + '-' + b; if (ARC[key]) return ARC[key];
+    const [x1, z1] = RC(a), [x2, z2] = RC(b), d = Math.hypot(x2 - x1, z2 - z1);
+    const curve = new THREE.QuadraticBezierCurve3(V(x1, 0.25, z1), V((x1 + x2) / 2, 0.55 + d * 0.32, (z1 + z2) / 2), V(x2, 0.25, z2));
+    const w = shared(a, b)[0], col = w === 'v' ? NHEX[PT[a].v] : w === 'at' ? 0x5E7D74 : MHEX[PT[a].m];
+    const m = basic(col, { transparent: true, opacity: 0 });
+    const o = new THREE.Mesh(new THREE.TubeGeometry(curve, 30, 0.034, 8), m); HOUSE.add(o);
+    ARC[key] = { o, m, mid: [(x1 + x2) / 2, 0.55 + d * 0.32, (z1 + z2) / 2], w };
+    return ARC[key];
+  }
+  /* the client, small, in the house */
+  const smallM = toon(0xA59A8C);
+  const her = makeFig(HOUSE, smallM, OUT[0], OUT[1], 0, 0.5);
+  const herPos = [OUT[0], OUT[1]];
+
+  /* ---------------- camera ---------------- */
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.03, 400);
+  const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0);
+  const camPos = V(0.3, 2.4, 5.3), camTgt = V(0, 0.8, 0); let camNeed = [2.4, 1.35], camInit = false, lastMode = '';
+  function frame(rect, W, Hh, tv) { cam.aspect = W / Hh; cam.fov = 2 * Math.atan(tv * Hh / rect.h) / D2R; cam.setViewOffset(W, Hh, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - Hh / 2), W, Hh); cam.updateProjectionMatrix(); }
+  function wantCam() {
+    const c = camFor(), d = [c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]];
+    const cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), rx = d[0] * cy + d[2] * sy, rz = -d[0] * sy + d[2] * cy;
+    const L = Math.hypot(d[0], d[1], d[2]);
+    return { pos: [c.tgt[0] + rx, c.tgt[1] + d[1] + ST.pitch * L * 0.6, c.tgt[2] + rz], tgt: c.tgt, need: c.need };
+  }
+
+  /* ---------------- labels over the 3D ---------------- */
+  const labRoot = $('#labels'), labEls = {};
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function put(key, cls, html, world, used, border) {
+    const e = lab(key); tmp.set(world[0], world[1], world[2]).project(cam); used.add(key);
+    if (tmp.z > 1 || Math.abs(tmp.x) > 1.25 || Math.abs(tmp.y) > 1.25) { e.style.display = 'none'; return; }
+    const Wd = sceneEl.clientWidth, Hd = sceneEl.clientHeight; let x = (tmp.x + 1) / 2 * Wd, y = (1 - tmp.y) / 2 * Hd;
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    if (e.dataset.s !== (border || '')) { e.style.borderColor = border || ''; e.style.color = border ? (isDark() ? '' : border) : ''; e.dataset.s = border || ''; }
+    e.style.display = 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect();
+    x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(y - h / 2, v.y + 56, v.y + v.h - h - 4);
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+    e._r = [x, y, w, h];
+  }
+  const headW = (f, dy = 0) => { f.head.getWorldPosition(tmp2); return [tmp2.x, tmp2.y + dy, tmp2.z]; };
+
+  /* ---------------- drawing a frame ---------------- */
+  let lastW = 0, lastH = 0, clock = 0;
+  const bgFor = () => (isDark() ? 0x11201E : 0xECEDE4);
+  X.render = (dt = 0) => {
+    const W = sceneEl.clientWidth, Hh = sceneEl.clientHeight; if (!W || !Hh) return;
+    if (W !== lastW || Hh !== lastH) { R.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); R.setSize(W, Hh, false); lastW = W; lastH = Hh; }
+    clock += RM ? 0 : dt; X.now = clock;
+    const used = new Set(), m = ST.mode, F = ST.F, s = sm;
+    const inRoom = m === 'room', inHouse = m === 'house' || m === 'focus';
+    ROOM.visible = inRoom; HOUSE.visible = inHouse;
+
+    if (inRoom) {
+      you.pose = F.you; you.update(dt);
+      client.pose = F.client; client.update(dt);
+      paper.visible = s.paper > 0.05; paperM.opacity = s.paper;
+      if (paper.visible) { const a = client.hands[0].position, b = client.hands[1].position; paper.position.set((a.x + b.x) / 2, (a.y + b.y) / 2 + 0.1, (a.z + b.z) / 2 + 0.03); }
+    }
+    if (inHouse) {
+      const wh = s.whole;
+      glowDisk.material.opacity = 0.55 * wh;
+      KEYS.forEach((k) => {
+        const r = R9[k], st = F.rooms[k] || '', c = s.cell[k], dk = s.dark[k], li = s.lit[k];
+        /* the floor: its own colour; warmer when lit; dark when shut; all one glow in wholeness */
+        cTmp.copy(r.base).lerp(WARM, li * 0.75).lerp(DARKF, dk * 0.85).lerp(GLOW, wh * 0.9); r.floorM.color.copy(cTmp);
+        r.floorM.emissive.setRGB(0.16 * li, 0.12 * li, 0.04 * li);
+        r.pool.material.opacity = 0.5 * li * (1 - dk);
+        const wy = Math.max(0.02, 1 - wh);
+        r.walls.forEach((w, i) => { w.scale.y = wy; w.position.y = (i === 3 ? H * 0.225 : H / 2) * wy; w.visible = wy > 0.03; });
+        /* the cell: walls slide in and rise */
+        const half = lerp(RW / 2 - 0.02, 0.42, c), ch = lerp(0.3, 0.78, c), show = c > 0.02 && wh < 0.5;
+        const [cb, cl, cr, cf] = r.cw;
+        cb.visible = cl.visible = cr.visible = cf.visible = show;
+        if (show) {
+          cb.scale.set(half * 2 + 0.08, ch, 1); cb.position.set(0, ch / 2, -half);
+          cl.scale.set(1, ch, half * 2); cl.position.set(-half, ch / 2, 0);
+          cr.scale.set(1, ch, half * 2); cr.position.set(half, ch / 2, 0);
+          const fh = ch * 0.5; cf.scale.set(half * 2 + 0.08, fh, 1); cf.position.set(0, fh / 2, half);
+        }
+        /* shut and dark: a lid closes; a small ember of her own need stays alight underneath */
+        r.lid.material.opacity = 0.9 * dk; r.lid.visible = dk > 0.02 && wh < 0.5;
+        r.ember.material.opacity = dk > 0.3 ? 0.9 : 0; r.ember.visible = dk > 0.3;
+        if (r.ember.visible) r.ember.scale.setScalar(RM ? 1 : 1 + 0.12 * Math.sin(clock * 2.2));
+        r.desk.visible = F.props.includes(k) && wh < 0.5; r.rug.visible = wh < 0.5;
+      });
+      /* the flashlight */
+      beamM.opacity = 0.2 * s.beam; beam.visible = s.beam > 0.02;
+      if (beam.visible) setRod(beam, [s.bx, 3.3, s.bz + 2.4], [s.bx, 0.02, s.bz], 1);
+      /* bridges */
+      const want = new Set(F.br.map(([a, b]) => a + '-' + b));
+      F.br.forEach(([a, b]) => arcFor(a, b));
+      Object.keys(ARC).forEach((key) => { const A = ARC[key], t = want.has(key) ? 1 : 0, kk = RM ? 1 : 1 - Math.exp(-dt * 4); s.br[key] = lerp(s.br[key] || 0, t, kk); A.m.opacity = 0.85 * s.br[key]; A.o.visible = s.br[key] > 0.02; });
+      /* the client: she walks to where she stands */
+      const [tx, tz] = whoXZ(F.who);
+      const kw = RM ? 1 : 1 - Math.exp(-dt * 2.6); herPos[0] = lerp(herPos[0], tx, kw); herPos[1] = lerp(herPos[1], tz, kw);
+      const moving = Math.hypot(herPos[0] - tx, herPos[1] - tz) > 0.04;
+      X.hx = herPos[0]; X.hz = herPos[1];
+      her.baseYaw = F.pose === 'push' && !moving ? Math.PI : 0;
+      her.base = [herPos[0], 0, herPos[1]]; her.pose = moving && !RM ? 'walk' : F.pose; her.update(dt);
+      her.root.visible = F.who !== '' && wh < 0.5;
+    }
+
+    /* ---- camera: glide toward where it wants to be ---- */
+    const w = wantCam(); const jump = !camInit || RM || (lastMode && ((lastMode === 'room') !== (m === 'room')));
+    const k = jump ? 1 : 1 - Math.exp(-dt * 3.2); lastMode = m;
+    camPos.lerp(tmp.set(w.pos[0], w.pos[1], w.pos[2]), k); camTgt.lerp(tmp.set(w.tgt[0], w.tgt[1], w.tgt[2]), k);
+    camNeed = [lerp(camNeed[0], w.need[0], k), lerp(camNeed[1], w.need[1], k)]; camInit = true;
+    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(camTgt);
+    const vr = viewRect(), asp = vr.w / vr.h, dist = Math.max(0.3, camPos.distanceTo(camTgt)), tv = Math.max(camNeed[1], camNeed[0] / asp) / dist / ST.zoom;
+    frame(vr, W, Hh, tv);
+    main.updateMatrixWorld(); cam.updateMatrixWorld();   /* so labels use this frame's camera, also with reduced motion */
+
+    /* ---- labels ---- */
+    const pu = (key, c, h, wld, b) => put(key, c, h, wld, used, b);
+    if (inRoom) {
+      if (F.who0) { pu('ly', 'who', 'You', headW(you, 0.34)); pu('lc', 'who', 'Your client', headW(client, 0.34)); }
+      if (F.say) pu('say', 'say', F.say.t, headW(F.say.who === 'you' ? you : client, 0.66));
+      if (F.think) pu('think', 'think', F.think, headW(you, 0.7));
+    } else if (inHouse) {
+      const small = phone() || viewRect().w < 560;
+      if (s.whole < 0.5) KEYS.forEach((k) => {
+        const [x, z] = RC(k), on = F.lit.includes(k) || F.focus === k || !!F.rooms[k] || !!F.marks[k];
+        if (m === 'focus' && F.focus !== k && !on) return;
+        const mk = F.marks[k], bc = mk === 'lead' ? '#C2603A' : mk === 'hard' ? '#1E4D47' : on ? darkerHex(NCSS[PT[k].v]) : '';
+        pu('rn' + k, 'rn' + (on ? ' on' : ''), PT[k].n, [x, H + 0.06, z - RW / 2 + 0.04], bc);
+        if (F.tag[k]) pu('tg' + k, 'tag', F.tag[k], [x, H + 0.3, z + 0.35]);
+      });
+      else pu('whole', 'tag', 'Whole: nothing yet to work for', [HX, 0.4, 0]);
+      if (m === 'house' && !small && s.whole < 0.5) {
+        ['a', 'b', 'c'].forEach((v, i) => pu('ax' + v, 'axis', NN[v], [HX - 1.5 * RS - 0.5, 0.05, (i - 1) * RS], NCSS[v]));
+        ['i', 'd', 'o'].forEach((a, i) => pu('ay' + a, 'axis', ATT[a], [HX + (i - 1) * RS, 0.05, 1.5 * RS + 0.35]));
+      }
+      if (F.brLab) F.br.forEach(([a, b]) => { const A = ARC[a + '-' + b]; if (A && s.br[a + '-' + b] > 0.5) pu('bl' + a + b, 'br', 'Bridge: ' + SHW[A.w], [A.mid[0], A.mid[1] + 0.25, A.mid[2]], A.w === 'v' ? NCSS[PT[a].v] : A.w === 'at' ? '#3F5F57' : MCSS[PT[a].m]); });
+      if (F.who && F.say) { her.head.getWorldPosition(tmp2); pu('hsay', 'say', F.say.t, [tmp2.x, tmp2.y + 0.4, tmp2.z]); }
+    }
+    /* move a label up out of the way of the ones placed before it */
+    const placed = [];
+    for (const key of used) {
+      const e = labEls[key]; if (!e || e.style.display === 'none' || !e._r) continue;
+      let [x, y, w, h] = e._r, moved = false;
+      for (let t = 0; t < 4; t++) { const hit = placed.find((r) => x < r[0] + r[2] && x + w > r[0] && y < r[1] + r[3] && y + h > r[1]); if (!hit) break; y = hit[1] - h - 3; moved = true; }
+      if (moved) { const v = visibleRect(); y = Math.max(v.y + 56, y); e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; }
+      placed.push([x, y, w, h]);
+    }
+    R.setClearColor(bgFor(), 1); R.clear(); R.render(main, cam);
+    for (const key in labEls) if (!used.has(key)) labEls[key].style.display = 'none';
+  };
+  X.anim = () => !RM && ((ST.mode === 'house' || ST.mode === 'focus') && KEYS.some((k) => sm.dark[k] > 0.3));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+function darkerHex(h) { return mixHex(h, '#1B2422', 0.35); }
+
+/* ================= the flat picture, when 3D isn't available: the same states, drawn in 2D ================= */
+function mixHex(a, b, t) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = [16, 8, 0].map((q) => Math.round(lerp((pa >> q) & 255, (pb >> q) & 255, clamp(t, 0, 1)))); return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join(''); }
+const ink = () => (isDark() ? '#EEE8DC' : '#1E4D47');
+const ftxt = (x, y, t, col = ink(), size = 12, w = 700, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${w}" fill="${col}">${esc(t)}</text>`;
+let FW = 9999;
+function fpill(x, y, t, col = '#1E4D47', size = 12) { const w = t.length * size * 0.56 + 16; x = clamp(x, w / 2 + 4, FW - w / 2 - 4); return `<rect x="${x - w / 2}" y="${y - size - 3}" width="${w}" height="${size + 10}" rx="${(size + 10) / 2}" fill="#F6F1E7" stroke="${col}" stroke-width="1.5"/>${ftxt(x, y, t, col, size)}`; }
+/* a seated person, side-on, facing right (dir 1) or left (dir -1) */
+function fsit(cx, base, u, col, dir = 1, o = {}) {
+  const lean = (o.lean || 0) * u * dir;
+  let s = `<rect x="${cx - 0.34 * u}" y="${base - 0.42 * u}" width="${0.68 * u}" height="${0.42 * u}" rx="${0.06 * u}" fill="${o.chair || '#B9A58A'}"/>`;
+  s += `<rect x="${cx - dir * 0.4 * u - 0.06 * u}" y="${base - 1.05 * u}" width="${0.12 * u}" height="${0.75 * u}" rx="${0.05 * u}" fill="${o.chair || '#B9A58A'}"/>`;
+  s += `<g stroke="${col}" stroke-linecap="round" fill="none"><line x1="${cx}" y1="${base - 0.5 * u}" x2="${cx + lean}" y2="${base - 1.05 * u}" stroke-width="${0.3 * u}"/><polyline points="${cx},${base - 0.48 * u} ${cx + dir * 0.42 * u},${base - 0.48 * u} ${cx + dir * 0.45 * u},${base - 0.05 * u}" stroke-width="${0.12 * u}"/><line x1="${cx + lean}" y1="${base - 0.95 * u}" x2="${cx + dir * 0.3 * u}" y2="${base - 0.62 * u}" stroke-width="${0.09 * u}"/></g>`;
+  s += `<circle cx="${cx + lean * 1.2}" cy="${base - 1.32 * u}" r="${0.17 * u}" fill="${col}"/>`;
+  if (o.paper) s += `<rect x="${cx + dir * 0.22 * u - 0.1 * u}" y="${base - 0.95 * u}" width="${0.2 * u}" height="${0.27 * u}" fill="#FFFFFF" stroke="#9AA7A3"/>`;
+  return s;
+}
+/* a small standing person */
+function fstand(x, base, u, col, push) {
+  const lean = push ? 0.25 * u : 0;
+  let s = `<g stroke="${col}" stroke-linecap="round" fill="none"><line x1="${x}" y1="${base - 0.45 * u}" x2="${x - lean}" y2="${base - 1.05 * u}" stroke-width="${0.26 * u}"/><line x1="${x}" y1="${base - 0.45 * u}" x2="${x - 0.12 * u}" y2="${base}" stroke-width="${0.11 * u}"/><line x1="${x}" y1="${base - 0.45 * u}" x2="${x + 0.12 * u}" y2="${base}" stroke-width="${0.11 * u}"/>`;
+  s += push ? `<line x1="${x - lean}" y1="${base - 0.95 * u}" x2="${x - lean - 0.35 * u}" y2="${base - 1.05 * u}" stroke-width="${0.08 * u}"/>` : '';
+  s += `</g><circle cx="${x - lean * 1.2}" cy="${base - 1.3 * u}" r="${0.16 * u}" fill="${col}"/>`;
+  return s;
+}
+function drawFlat() {
+  const fe = flat, W = fe.clientWidth, Hh = fe.clientHeight; if (!W || !Hh) return; FW = W;
+  const m = ST.mode, F = ST.F, s = sm, bg = isDark() ? '#11201E' : '#ECEDE4';
+  let o = `<svg viewBox="0 0 ${W} ${Hh}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flat picture of the scene"><rect width="${W}" height="${Hh}" fill="${bg}"/>`;
+  const top = 58, h = Hh - top - 26;
+  if (m === 'room') {
+    const u = Math.min(h / 2.1, W / 3.6), base = top + h * 0.95, yx = W * 0.28, cxl = W * 0.72;
+    o += fsit(yx, base, u, '#6E8F86', 1, { chair: '#8FA79C' });
+    o += fsit(cxl, base, u, '#A59A8C', -1, { paper: s.paper > 0.5, lean: F.client === 'sitTired' ? -0.2 : 0 });
+    if (F.who0) { o += fpill(yx, base - 1.62 * u, 'You', '#1E4D47', 13); o += fpill(cxl, base - 1.62 * u, 'Your client', '#1E4D47', 13); }
+    if (F.say) o += fpill(F.say.who === 'you' ? yx : cxl, base - 1.95 * u, F.say.t.replace(/[“”]/g, '"').slice(0, 46), '#1E4D47', 12);
+    if (F.think) o += fpill(yx, base - 2.25 * u, F.think.slice(0, 46), '#7D8A86', 12);
+  } else {
+    /* the house: 3 x 3 rooms, needs as rows, directions as columns */
+    const foc = m === 'focus' && PT[F.focus];
+    const gw = Math.min(W - 24, (h - 10) * 1.05), cw = (gw - 12) / 3, ch = Math.min(cw * 0.86, (h - 30) / 3), gx = (W - gw) / 2, gy = top + Math.max(4, (h - (ch * 3 + 12)) / 2);
+    const cxy = (k) => { const c = { i: 0, d: 1, o: 2 }[PT[k].at], r = { a: 0, b: 1, c: 2 }[PT[k].v]; return [gx + c * (cw + 6), gy + r * (ch + 6)]; };
+    if (s.whole > 0.5) o += `<rect x="${gx - 6}" y="${gy - 6}" width="${gw + 12}" height="${ch * 3 + 24}" rx="18" fill="#FBEFD2" stroke="#E2C88A" stroke-width="2"/>` + fpill(W / 2, gy + (ch * 3 + 12) / 2, 'Whole: nothing yet to work for', '#9A6E1C', 13);
+    else KEYS.forEach((k) => {
+      const [x, y] = cxy(k), st = F.rooms[k] || '', p = PT[k], lit = F.lit.includes(k), mk = F.marks[k];
+      const fill = st === 'dark' ? '#3A403E' : lit ? mixHex(mixHex(NCSS[p.v], '#F6F1E7', 0.62), '#FFE7AE', 0.7) : mixHex(NCSS[p.v], '#F6F1E7', 0.62);
+      const stroke = mk === 'lead' ? '#C2603A' : mk === 'hard' ? '#1E4D47' : foc && F.focus === k ? '#1E4D47' : '#B9B2A2';
+      o += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${mk || (foc && F.focus === k) ? 3 : 1.5}"${mk === 'hard' ? ' stroke-dasharray="6 4"' : ''}/>`;
+      o += `<circle cx="${x + cw - 11}" cy="${y + 11}" r="5" fill="${MCSS[p.m]}"/>`;
+      if (st === 'cell') o += `<rect x="${x + cw * 0.3}" y="${y + ch * 0.28}" width="${cw * 0.4}" height="${ch * 0.44}" rx="4" fill="none" stroke="#7D8A86" stroke-width="4"/>`;
+      if (F.props.includes(k)) o += `<rect x="${x + 8}" y="${y + 8}" width="${cw * 0.22}" height="${ch * 0.18}" fill="#FFFFFF" stroke="#B08A62" stroke-width="2"/>`;
+      o += ftxt(x + cw / 2, y + ch - 8, p.n, st === 'dark' ? '#EEE8DC' : '#1B2422', Math.max(10, Math.min(14, cw / 7.5)));
+      if (st === 'dark') o += `<circle cx="${x + cw / 2}" cy="${y + ch * 0.45}" r="${Math.min(cw, ch) * 0.09}" fill="${NCSS[p.v]}"/>`;
+      if (F.tag[k]) o += fpill(x + cw / 2, y + 18, F.tag[k], '#C2603A', 11);
+    });
+    if (s.whole < 0.5) {
+      F.br.forEach(([a, b]) => { const [x1, y1] = cxy(a), [x2, y2] = cxy(b), w = shared(a, b)[0], col = w === 'v' ? NCSS[PT[a].v] : w === 'at' ? '#5E7D74' : MCSS[PT[a].m]; const ax = x1 + cw / 2, ay = y1 + ch / 2, bx = x2 + cw / 2, by = y2 + ch / 2; o += `<path d="M${ax} ${ay}Q${(ax + bx) / 2 + (by - ay) * 0.25} ${(ay + by) / 2 - Math.abs(bx - ax) * 0.25 - 14} ${bx} ${by}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity=".85"/>`; });
+      if (F.beam && PT[F.beam]) { const [x, y] = cxy(F.beam); o += `<path d="M${W / 2 - 4} ${top - 4}L${x + 6} ${y + ch}L${x + cw - 6} ${y + ch}L${W / 2 + 4} ${top - 4}Z" fill="#FFE6A8" opacity=".35"/>`; }
+      if (F.who) { const u = Math.min(cw, ch) * 0.42; if (PT[F.who]) { const [x, y] = cxy(F.who); o += fstand(x + cw * 0.5, y + ch * 0.82, u, '#7E7466', F.pose === 'push'); } else o += fstand(W / 2, Math.min(Hh - 8, gy + ch * 3 + 12 + u * 1.5), u, '#7E7466'); }
+    }
+  }
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = o + '</svg>';
+}
+/* ================= lesson helpers (shared with Chapters 19 to 24) ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 7;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+/* the plain line at the end of every screen */
+const CARE = '<div class="care"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><p>If this stirs something of your own, talk to someone you trust, or a therapist.</p></div>';
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* the harder-topics switch: off by default, never kept */
+let hard = false;
+const hardSwitch = (what) => `<button type="button" class="hsw" role="switch" aria-checked="${hard}" id="hsw"><span class="knob" aria-hidden="true"></span><span><b>Show case details</b>${what}. Off unless you turn it on.</span></button>`;
+function bindHard(html) {
+  const b = $('#hsw'), box = $('#hardBox'); if (!b) return;
+  const show = () => { box.innerHTML = hard ? html : ''; box.hidden = !hard; b.setAttribute('aria-checked', String(hard)); if (hard) reveal(box); };
+  b.onclick = () => { hard = !hard; show(); }; show();
+}
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.innerHTML = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else if (o[2] === false) { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function reflect(el, q, opts, onAny) { quiz(el, q, opts.map((o) => [o[0], o[1]]), null, onAny); }
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex (or several), rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    const ok = Array.isArray(r[1]) ? r[1].includes(+b.dataset.j) : +b.dataset.j === r[1];
+    if (ok) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.innerHTML = r[2]; onEach && onEach(+row.dataset.i, +b.dataset.j); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.innerHTML = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+
+/* ---------------- setting the scene for a screen ---------------- */
+function stage(o = {}) {
+  ST.mode = o.mode || 'room'; ST.F = Object.assign(mkF(), o.F || {});
+  ST.yaw = 0; ST.pitch = 0; ST.zoom = 1;
+  placeOverlays(); dirty();
+}
+const setF = (o) => { Object.assign(ST.F, o); placeOverlays(); dirty(); };
+const setMode = (m, o = {}) => { ST.mode = m; setF(o); };
+const pickBind = (sel, fn) => screenEl.querySelectorAll(sel + ' button').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset.k, b); }));
+/* the palette as buttons, rows the needs, columns the directions; soft hyphens so long names break cleanly on small phones */
+const SHY = { Ad: 'Harmo&shy;nizing', Bi: 'Immers&shy;ing', Bd: 'Produc&shy;ing', Bo: 'Care&shy;giving', Ci: 'Prepar&shy;ing', Cd: 'Ques&shy;tioning', Ao: 'Direct&shy;ing' };
+const pgrid = (id, heads) => `${heads ? `<div class="pgh" aria-hidden="true"><span>Inward</span><span>Back and forth</span><span>Outward</span></div>` : ''}<div class="pgrid" id="${id}">${KEYS.map((k) => `<button type="button" data-k="${k}" aria-pressed="false" aria-label="${PT[k].n}: ${NN[PT[k].v].toLowerCase()}, ${ATT[PT[k].at].toLowerCase()}"><i style="background:${NCSS[PT[k].v]}"></i><span>${SHY[k] || PT[k].n}</span></button>`).join('')}</div>`;
+const bridgesOf = (k) => KEYS.filter((j) => j !== k && shared(k, j).length).map((j) => [k, j]);
+const pn = (k) => `<b>${PT[k].n}</b>`;
+/* the example house used in the shape and the steps: a client who leads with immersing; the override is the man in TTP-0090 */
+const EX = {
+  home: { rooms: { Bi: 'home' }, lit: ['Bi'], who: 'Bi', pose: 'stand', tag: { Bi: 'Her room' } },
+  cell: { rooms: { Bi: 'cell' }, who: 'Bi', pose: 'stiff', tag: { Bi: 'Stuck low: a cell' } },
+  ovr: { rooms: { Bi: 'dark', Ao: 'borrow' }, lit: ['Ao'], who: 'Ao', pose: 'push', br: [['Bi', 'Ao']], brLab: 1, tag: { Bi: 'Her own room: shut', Ao: 'Lived in: worn out' } },
+  grow: { rooms: { Bi: 'home' }, lit: ['Bi'], who: 'Bi', pose: 'open', br: bridgesOf('Bi'), tag: { Bi: 'Wider, with doors open' } }
+};
+const exF = (k, extra = {}) => Object.assign({ rooms: {}, lit: [], br: [], brLab: 0, tag: {}, beam: '', props: [], marks: {}, whole: 0 }, EX[k], extra);
+
+/* ================= the lesson ================= */
+const done = {};
+let firstPick = -1;      /* your first reply to the client; kept only while the page is open */
+const REPLY = [
+  { t: '“That fits what I see. Let’s work on your take-charge side.”' },
+  { t: '“Quizzes like this often miss. Let’s find out together, through your story.”' },
+  { t: '“Let’s set labels aside. They don’t help.”' },
+  { t: '“Tell me about the tired.”' }
+];
+const S = [];
+const NSTEP = 9;
+const stepTag = (n) => layer(3, `step ${n} of ${NSTEP}`);
+const WRAP_ID = 'wrap';
+
+/* ---------------- Part 1: the quiz printout, the gist and the shape ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Go to your office', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 21, before your next client arrives.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? What you need</b>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws on <i>Personality and Wholeness in Therapy</i> (2024), from his years of work with the PDP group of scientists, and on his 2025 training on how attachment, trauma and temperament shape personality.</p>
+   <p><b><a href="21-temperament.html">Chapter 21, temperament, attachment and personality</a>.</b> We’re born leaning toward one of three needs: ${nd('a', 'agency')} (anger when blocked), ${nd('b', 'bonding')} (sadness) or ${nd('c', 'certainty')} (fear). Attention leans inward, outward, or back and forth. We build a way of coping on top. Attachment shapes how well that way is integrated: the gifts level or the stuck level.</p>
+   <p><b><a href="22-nine-patterns.html">Chapter 22, the nine patterns</a>.</b> Three needs times three directions make nine patterns, from Mapping to Seeking, on Siegel’s Personality Palette. Each handles its feeling one way: turned down, turned up, or shifted aside. You “lead with” a pattern; you never “are” one.</p></div>
+  <div class="soft"><p><b>Before you start.</b> This chapter is for therapists and other professionals. A few cases mention abuse and loss; the heaviest details stay hidden unless you turn them on. Skip any extra, and stop at any part.</p></div>`,
+  enter() { stage({ mode: 'room', F: { who0: 0 } }); },
+  bind() { quiz($('#q'), 'In Chapter 21, what does attachment mostly shape in a personality pattern?', [
+    ['How integrated the pattern becomes: the gifts level or the stuck level.', 'Yes. Temperament sets the leaning; attachment shapes the level. Hold on to that: this chapter is built on it.', true],
+    ['Which of the nine patterns you end up with.', 'Mostly not. Temperament sets the leaning, and research Siegel cites found temperament and attachment are independent. Try again.', false],
+    ['Nothing. Personality is fixed at birth.', 'Siegel says the learning parts of the brain keep changing across life. Try again.', false]], () => pass()); } });
+
+S.push({ id: 'scene', part: 1, name: 'A new client', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Monday, a new client</h2>
+  <p class="key">You’re the therapist. A first session is about to start.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>What do you say first?</b>
+   <p class="small">There’s no wrong answer here. Your choice comes back at the end, and nothing is saved.</p>
+   <div class="opts" id="pk">${REPLY.map((p, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${p.t}</button>`).join('')}</div>
+   <p class="fb" id="pfb" role="status"></p></div>`,
+  enter() { stage({ mode: 'room' }); },
+  bind() {
+    paced($('#pc'), [
+      ['Monday morning. A new client sits down across from you.', 3600],
+      ['She unfolds a printout: an online personality quiz.', 3800, () => setF({ paper: 1, client: 'sitHold' })],
+      ['“It says I’m the take-charge type,” she says. “Directing. An Eight.”', 4600, () => setF({ say: { who: 'client', t: '“It says I’m the take-charge type.”' } })],
+      ['She lets out a long breath. “I’m so tired of being that.”', 4800, () => setF({ client: 'sitTired', say: { who: 'client', t: '“I’m so tired of being that.”' } })],
+      ['She looks up at you. “Is this who I am?”', 4600, () => setF({ client: 'sitHold', say: { who: 'client', t: '“Is this who I am?”' } })]
+    ], () => { setF({ paper: 1, client: 'sitHold', say: { who: 'client', t: '“Is this who I am?”' } }); $('#q').hidden = false; later(() => reveal($('#q')), 150); });
+    screenEl.querySelectorAll('#pk .opt').forEach((b) => (b.onclick = () => {
+      firstPick = +b.dataset.i; screenEl.querySelectorAll('#pk .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#pfb').textContent = 'Hold on to that. By the end of the chapter you’ll know what the books say about her question.'; reveal($('#pfb')); pass();
+    }));
+  } });
+
+S.push({ id: 'known', part: 1, name: 'Something you know', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Start from something you know</h2>
+  <p class="key">A flashlight doesn’t build a room or move a wall. It shows you the room you’re already in.</p>
+  <p>Once you can see, you can find the curtains, the switch, the door. Siegel uses this picture for naming a person’s pattern: it lights up a room of the mind’s home, so the person can open curtains, move walls, or open doors to other rooms.</p>
+  <p>Russ Hudson, an Enneagram teacher, says it another way: the map doesn’t put you in a box. It shows you the box you’re already in, so you can get out.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ mode: 'room', F: { paper: 1, client: 'sitHold', say: { who: 'client', t: '“Is this who I am?”' } } }); },
+  bind() {
+    quiz($('#q'), 'In this picture, what does naming a client’s pattern do?', [
+      ['It lights up the room she already lives in, so she can find the doors.', 'Yes. Naming is a flashlight, not a box.', true],
+      ['It puts her in the right box.', 'That’s the misuse Siegel warns about: a pattern used as a fixed type or a diagnosis. Try again.', false],
+      ['It moves her into a better room.', 'No one is moved out of her room. The work is to widen it and open doors. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The gist</h2>
+  <p class="gist">You don’t hand a client a type. Through stories, you find out whether she’s living her own pattern stuck at a low level, or a pattern she took on to survive. Then you choose the growth edge that frees her.</p>
+  <div class="row"><button type="button" class="btn ghost" id="op">Open the house</button></div>
+  <p class="small">Her mind as a house of nine rooms is this book’s picture, built on Siegel’s flashlight line.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ mode: 'room', F: { paper: 1, client: 'sitHold' } }); },
+  bind() {
+    $('#op').onclick = () => { stage({ mode: 'house', F: { who: 'out' } }); caption('<b>A house of nine rooms.</b> One for each pattern. Which one is hers, and how is she living in it?', 6200); $('#op').hidden = true; };
+    quiz($('#q'), 'Checkpoint: in Siegel’s view, what’s the therapist’s job with personality?', [
+      ['Find, through her story, which kind of stuck she’s in, and the growth edge that frees her.', 'Yes. Not a label: a way in.', true],
+      ['Tell her which of the nine types she is.', 'A type isn’t the goal, and typing from the outside is unreliable. Try again.', false],
+      ['Change her into a healthier pattern.', 'Siegel’s aim isn’t to switch or remove her pattern. It’s to free it. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape</h2>
+  <div class="shape"><p><b>Nine rooms.</b> The rows are the three needs, ${nd('a', 'agency')}, ${nd('b', 'bonding')} and ${nd('c', 'certainty')}. The columns are where attention goes first: inward, back and forth, outward. It’s Siegel’s Personality Palette.</p>
+   <p><b>Her room</b> is the pattern she leads with. <b>The flashlight</b> is his walk-through: a story in every room.</p>
+   <p><b>Two ways to be stuck.</b> Her own room shrunk to a cell: low integration in her own pattern. Or her own room shut while she lives in another: an <b>adaptive override</b>.</p>
+   <p><b>The growth edge</b> widens her room and opens doors to the others.</p></div>
+  <div class="pick" id="pk"><button type="button" data-k="home" aria-pressed="false">Her room</button><button type="button" data-k="beam" aria-pressed="false">Flashlight</button><button type="button" data-k="cell" aria-pressed="false">Stuck low</button><button type="button" data-k="ovr" aria-pressed="false">Override</button><button type="button" data-k="grow" aria-pressed="false">Growth edge</button></div>
+  <p class="what" id="what">Tap one to see it in the house. The example client leads with immersing.</p>
+  <div class="try"><b>Checkpoint: match each one</b><div id="srt"></div></div>
+  <p class="small">Only need the gist today? <button type="button" class="link" id="jump">Jump to the wrap-up</button></p>`,
+  enter() { stage({ mode: 'house', F: { who: 'out' } }); },
+  bind() {
+    let bt = 0;
+    const W = {
+      home: ['<b>Her room.</b> Immersing: bonding, inward, feeling turned up. The rug’s colour shows how each room handles feeling.', () => setF(exF('home'))],
+      beam: ['<b>The flashlight.</b> A story in each room, one at a time. Tap again to move it.', () => { const ks = ['Ai', 'Ad', 'Ao', 'Bi', 'Bd', 'Bo', 'Ci', 'Cd', 'Co']; const k = ks[bt++ % 9]; setF(exF('home', { rooms: {}, tag: {}, lit: [k], beam: k, who: k, pose: 'stand' })); }],
+      cell: ['<b>Stuck low.</b> Still her own room, but shrunk to a cell: a deep, narrow groove.', () => setF(exF('cell'))],
+      ovr: ['<b>An override.</b> Her own room shut, with a small light still on inside. She lives in a room that shares something with hers, pushing all the way.', () => setF(exF('ovr'))],
+      grow: ['<b>The growth edge.</b> Her room wide again, and doors open to every room that shares something with it.', () => setF(exF('grow'))]
+    };
+    pickBind('#pk', (k) => { $('#what').innerHTML = W[k][0]; W[k][1](); if (k !== 'beam') bt = 0; });
+    sortRows($('#srt'), [
+      ['A story in each room, one at a time', 0, 'Yes: the walk-through, Siegel’s way of assessing.', 'The stories are how you look. Try again.'],
+      ['Her own pattern, in a deep, narrow groove', 1, 'Yes: stuck low, within her own pattern.', 'Still her own room. Try again.'],
+      ['A pattern that isn’t her temperament’s, taken on to cope', 2, 'Yes: an adaptive override.', 'Not her own room at all. Try again.'],
+      ['Widening her room and opening doors', 3, 'Yes: the growth edge.', 'That’s the way forward. Try again.']
+    ], ['Walk-through', 'Stuck low', 'Override', 'Growth edge'], () => pass());
+    $('#jump').onclick = () => go(S.findIndex((x) => x.id === WRAP_ID));
+  } });
+
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'Through stories, find whether she’s stuck low in her own room or living in a borrowed one. Then widen her room and open doors.'),
+  enter() { stage({ mode: 'house', F: exF('grow') }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2: finding her room ---------------- */
+S.push({ id: 'quiz', part: 2, name: 'Step 1: why not a questionnaire?', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(1)}<h2>Why not a questionnaire?</h2>
+  <p class="key">Siegel built a careful questionnaire. It matched people’s pattern only about half the time.</p>
+  <p>He built it with statisticians and tested it with patients and workshop groups, in person and online. Because it was right only about half the time, he never released it, so no one would mistake a score for who they are. He distrusts brief online tests in general.</p>
+  <div class="aha"><b>I had no idea</b><p>Even his quick party exercise from Chapter 21 matched people’s pattern only about half the time. Stories that let people feel a pattern from the inside worked better.</p></div>
+  <div class="try"><b>Why does a questionnaire miss? Match each client to Siegel’s guess.</b><div id="srt"></div></div>
+  ${deeper(`<p><b>See the sea inside.</b> Different patterns can look the same from the outside, so typing by behavior is unreliable. Siegel calls it an inside job: looking for the motivation and emotion underneath.</p>
+   <p><b>What changed.</b> In the 2024 book, Siegel describes starting therapy with the Adult Attachment Interview and an informal survey of questions. By his 2025 training he walks clients through the nine patterns with stories, because even his careful questionnaire missed half the time.</p>
+   <p><b>Word your questions precisely.</b> When a poll was worded loosely in his training, Siegel stopped and restarted it: vague questions get answers that don’t tell you what you need.</p>`)}`,
+  enter() { stage({ mode: 'house', F: { who: 'out' } }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['She has never really looked inward, so every question feels blurry.', 0, 'Yes: a general fog. People aren’t used to looking inside.', 'Think about how clearly she can see inside. Try again.'],
+      ['He moves out of his feelings so fast that he honestly can’t say what he feels.', 1, 'Yes. The shift patterns (harmonizing, caregiving, seeking) move out of the core feeling, so they don’t readily know it.', 'Which patterns move away from their feeling? Try again.'],
+      ['She answers as the person she had to become, not who she is underneath.', 2, 'Yes. An override can mislead a questionnaire, and a quick guess too.', 'She’s describing a borrowed pattern. Try again.']
+    ], ['A fog', 'Feelings shifted aside', 'An override'], () => pass(), (i) => setF(i === 0 ? { who: 'out', rooms: {}, lit: [] } : i === 1 ? { rooms: {}, lit: ['Ad', 'Bo', 'Co'], who: 'out' } : exF('ovr')));
+  } });
+
+S.push({ id: 'rule', part: 2, name: 'Step 2: rule things out first', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(2)}<h2>Before you walk: rule things out</h2>
+  <p class="key">The low end of a pattern can look like a disorder. Check first.</p>
+  <p>When a client who leads with immersing or producing seems depressed, Siegel checks appetite, sleep, energy and thoughts of suicide. If those are absent, the despondency and longing may be the low end of the pattern, which changes the work.</p>
+  <p>With severe conditions, such as a thought disorder, OCD, or severe anxiety or depression, he first reduces the suffering, sometimes with medication, meditation or both. Then he looks for the pattern underneath.</p>
+  <div class="try" id="q"></div>
+  <div class="mbook" id="mb" hidden><p><b>What the book reports.</b> Learning the model and finding the immersing pattern brought him relief. The feeling that he would never get back something lost became a description of something universal, not a personal damnation. He said he would stop taking his despair so personally.</p></div>
+  ${deeper(`<p><b>A health-based model.</b> Siegel’s group deliberately built a model of how everyone adapts, not a model of disorders. He avoids narcissistic and borderline personality disorder labels in his practice: he has seen them used as a verdict of no hope, and as an insult.</p>
+   <p><b>His proposals for researchers to test.</b> What we call narcissism may be a missing mindsight map of one’s own and others’ inner lives. Some borderline presentations may be disorganized attachment, which his model would predict could show up in nine different ways.</p>
+   <p><b>Two more cautions.</b> Dissociation, as in disorganized attachment, isn’t one of the nine patterns; understand it on its own terms. And be careful naming a pattern for a young child: temperament shows early, but don’t lock a child in.</p>`)}`,
+  enter() { stage({ mode: 'room', F: { client: 'sitTired' } }); },
+  bind() {
+    quiz($('#q'), 'A man who writes poetry has sent his work everywhere, and no one has answered. He fears he’s depressed. His appetite, sleep and energy are fine, and he has no thoughts of suicide. He describes an emptiness that will never be filled, and a lifelong longing. What might this be?', [
+      ['Possibly the low end of the immersing pattern, not a depressive disorder.', 'Yes. The signs Siegel checks were absent, so he looked at the pattern.', true],
+      ['Clearly a major depression. Start there.', 'The signs Siegel checks for depression were absent here. Try again.', false],
+      ['Nothing much. Tell him to cheer up.', 'His longing is real and deserves care. Try again.', false]], () => { $('#mb').hidden = false; reveal($('#mb')); pass(); });
+  } });
+
+const WALK = { whole: false, seen: new Set(), ask: false };
+S.push({ id: 'walk', part: 2, name: 'Step 3: the walk-through', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(3)}<h2>Try it: run the walk-through</h2>
+  <p class="key">Siegel’s four steps. He covers all nine rooms in about an hour.</p>
+  <p>Run it with your Monday client. Each step lights the house.</p>
+  <div class="try" id="w1"><b>Step 1. Start from wholeness</b>${pacedBox('Invite her to imagine this with you.', 'Start')}</div>
+  <div class="try" id="w2" hidden><b>Steps 2 and 3. Carry the light into every room, with a story, not a question</b>
+   <p class="small">Tap each room. Siegel often uses a camping trip: each pattern’s low side, then its upside.</p>
+   ${pgrid('pg', true)}<div class="room" id="rm"><p class="small">Tap a room to light it.</p></div><p class="small" id="cnt">Rooms lit: 0 of 9.</p></div>
+  <div class="try" id="w3" hidden></div>
+  <div class="aha" id="got" hidden><b>It may take a while</b><p>Finding a client’s pattern can take one session, or six months to a year. That’s fine: you don’t need a precise typing to begin. You work with whatever pattern shows up.</p></div>
+  ${deeper(`<p><b>What it looked like with Allan.</b> By the fourth session, Siegel walked Allan, a corporate attorney, through the patterns. Allan related to sadness and fear but denied anger, and disliked directing. When he heard harmonizing described, he sat silently, taking it in.</p><p>People often feel suddenly and deeply seen when their pattern is put into words.</p>
+   <p><b>A caution.</b> Asking which of anger, sadness or fear feels most important is tricky. A client whose pattern shifts away from its core feeling may pass right over their own.</p>`, 'An example')}`,
+  enter() { stage({ mode: 'house', F: { who: 'out', whole: WALK.whole ? 0 : 0 } }); },
+  bind() {
+    const step2 = () => { $('#w2').hidden = false; setF({ whole: 0, who: 'out' }); later(() => reveal($('#w2')), 200); };
+    paced($('#w1'), [
+      ['“Imagine being whole, before you were born. Nothing yet to work for.”', 4800, () => setF({ whole: 1, who: '' })],
+      ['“Then leaving that wholeness for a do-or-die world, where needs have to be worked for.”', 5200, () => setF({ whole: 0, who: 'out' })],
+      ['“Each of us found a way through. Let’s look at nine of them.”', 4200]
+    ], () => { WALK.whole = true; step2(); });
+    const cnt = () => { $('#cnt').textContent = `Rooms lit: ${WALK.seen.size} of 9.`; };
+    screenEl.querySelectorAll('#pg button').forEach((b) => { if (WALK.seen.has(b.dataset.k)) b.classList.add('done'); });
+    pickBind('#pg', (k, b) => {
+      const p = PT[k]; WALK.seen.add(k); b.classList.add('done'); cnt();
+      $('#rm').innerHTML = `<b>${p.n}: ${nd(p.v, NN[p.v].toLowerCase())}, ${ATT[p.at].toLowerCase()}</b><p>At camp, the low side: <q>${BUB[k].low}</q></p><p>The upside: <q>${BUB[k].high}</q></p>`;
+      setF({ lit: [...WALK.seen], beam: k, who: k, pose: 'stand', say: null });
+      if (WALK.seen.size === 9 && !WALK.ask) ask();
+    });
+    cnt();
+    function ask() {
+      $('#w3').hidden = false;
+      quiz($('#w3'), 'Step 4. Let her reflect. Which question do you ask now?', [
+        ['“Which of these felt like you? Just one, or more than one? And which do you lean toward?”', 'Yes. Most people resonate with one or two. Siegel’s words help: “I lead with,” “I lean into,” “I don’t relate to.” He words the question precisely, so the answer tells you something.', true],
+        ['“So you’re Directing, like the quiz said?”', 'That puts the quiz back in charge. Let her find it. Try again.', false],
+        ['“Rate each room from 1 to 5.”', 'That turns the stories back into a questionnaire. Try again.', false]], () => { WALK.ask = true; setF({ beam: '', who: 'out' }); got(); pass(); });
+      later(() => reveal($('#w3')), 200);
+    }
+    if (WALK.whole) step2();
+    if (WALK.seen.size === 9) ask();
+  } });
+
+S.push({ id: 'walkchk', part: 2, name: 'Checkpoint: stories or scores', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'checkpoint')}<h2>Checkpoint: walk-through or questionnaire?</h2>
+  <p class="key">Sort each move.</p>
+  <div class="try"><div id="srt"></div></div>`,
+  enter() { stage({ mode: 'house', F: { who: 'out', lit: KEYS.slice() } }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['Rate how true each sentence is, from 1 to 5', 1, 'Yes: a questionnaire.', 'Ratings are the questionnaire’s way. Try again.'],
+      ['Imagine being whole before birth, first', 0, 'Yes: the walk-through’s first step.', 'That’s how Siegel opens the walk-through. Try again.'],
+      ['A camping story with a pattern’s low side and its upside', 0, 'Yes: stories, not questions.', 'A story is the walk-through’s tool. Try again.'],
+      ['A score that tells you which type you are', 1, 'Yes. Siegel never released his, so no one would mistake a score for who they are.', 'That’s the questionnaire’s promise. Try again.'],
+      ['She says which patterns she leads with and leans toward', 0, 'Yes: the reflection at the end.', 'She finds it herself, in the walk-through. Try again.']
+    ], ['Walk-through', 'Questionnaire'], () => pass());
+  } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, 'Questionnaires miss about half the time. Rule out depression and severe conditions first, then walk all nine rooms with stories, and let her say which felt like her.'),
+  enter() { stage({ mode: 'house', F: { who: 'out', lit: KEYS.slice() } }); BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 3: two kinds of stuck ---------------- */
+S.push({ id: 'low', part: 3, name: 'Step 4: stuck low in her own room', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(4)}<h2>Stuck low, in her own room</h2>
+  <p class="key">Most often the pattern really is hers, stuck at a low level.</p>
+  <p>Temperament sets the leaning. With nonsecure attachment or other adversity, the way of coping usually stays true to that temperament but sits at the stuck level, prone to chaos or rigidity: a deep, narrow groove. Siegel says attachment intensifies a pattern; it doesn’t create it.</p>
+  <div class="pick" id="pk"><button type="button" data-k="cell" aria-pressed="false">Shrink it to a cell</button><button type="button" data-k="home" aria-pressed="false">Widen it again</button></div>
+  <div class="try"><b>What set the level? Match each client from the books.</b><div id="srt"></div></div>
+  ${hardSwitch(': the loss behind the talent agent’s story')}<div class="hard" id="hardBox" hidden></div>`,
+  enter() { stage({ mode: 'house', F: exF('cell') }); },
+  bind() {
+    pickBind('#pk', (k) => setF(exF(k === 'cell' ? 'cell' : 'home')));
+    sortRows($('#srt'), [
+      ['Sue Ellen’s parents were emotionally cold. Her mapping pattern runs deep and narrow, full of shoulds.', 0, 'Yes. Her avoidant attachment intensified a mapping pattern she likely had anyway.', 'Look at her childhood. Try again.'],
+      ['Janette’s attachment was secure. Her preparing pattern suits her job, without a deep groove.', 1, 'Yes. Siegel saw simply temperament becoming personality.', 'Her attachment was secure. Try again.'],
+      ['A talent agent’s seeking pattern hit its low end after a profound loss she had never resolved.', 2, 'Yes. Siegel says the loss intensified her own pattern’s low level. It didn’t create an override.', 'What happened to her? Try again.']
+    ], ['Childhood deepened it', 'Secure: no deep groove', 'A loss intensified it'], () => pass(), (i) => setF(i === 0 ? exF('cell', { rooms: { Ai: 'cell' }, who: 'Ai', tag: { Ai: 'Sue Ellen: a cell' } }) : i === 1 ? exF('home', { rooms: { Ci: 'home' }, lit: ['Ci'], who: 'Ci', tag: { Ci: 'Janette: her own room' } }) : exF('cell', { rooms: { Co: 'cell' }, who: 'Co', tag: { Co: 'Low, after a loss' } })));
+    bindHard('<p>The agent’s mother was depressed and later took her own life, which left her with severe unresolved loss. When the pandemic and then a strike shut her industry down, she was flooded with anxiety and despair. Work included attachment and loss work, the Wheel of Awareness, body awareness and SIFT, to learn to just be.</p><p class="small">If this stirs something of your own, talk to someone you trust, or a therapist.</p>');
+  } });
+
+S.push({ id: 'ovr', part: 3, name: 'Step 5: the adaptive override', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(5)}<h2>The adaptive override</h2>
+  ${propLine('A new working idea. It isn’t in the 2024 book; Siegel is still developing it from workshops, therapy and in-depth interviews.')}
+  <p class="key">Some people live a pattern that isn’t their temperament’s at all, because the family needed it.</p>
+  <p>To cope with a hard home, such as trauma or abuse, a child takes on a pathway that isn’t theirs and becomes what the family needed. It looks like a pattern but doesn’t fit their temperament. Siegel says they’re swimming upstream, and exhausted.</p>
+  <p>Overrides and low levels both make a person prone to chaos or rigidity. But they feel different, and they call for different work. Siegel thinks overrides are the rarer case.</p>
+  <div class="pick" id="pk"><button type="button" data-k="own" aria-pressed="false">His own room</button><button type="button" data-k="lived" aria-pressed="false">The room he lived in</button><button type="button" data-k="bridge" aria-pressed="false">What joins them</button></div>
+  <p class="what" id="what">A man raised in an abusive home first felt he led with directing, an Eight. Later he sensed he was immersing, a Four. As a child he had to take charge and protect the others; he couldn’t be the vulnerable one.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>Why “adaptive override.”</b> One interviewee called it a “false self.” Siegel dislikes “false,” because the person did the best they could. He chose a neutral name, and plans to develop it in a future book.</p>
+   <p><b>Where it may show up.</b> In his training, Siegel agreed it may describe a child or teen with a pathological-demand-avoidant profile, dissociative identity disorder, protective “manager” parts in Internal Family Systems, and parentified children.</p>
+   <p><b>Abuse and loss.</b> Both override cases he described involved abuse. A loss, by contrast, intensified a person’s own pattern. After an override, he says, the work is to keep the skills the person built while nurturing the high side of their true pattern.</p>
+   <p><b>An open question: the counterphobic Six.</b> Siegel wonders whether the Enneagram’s “counterphobic Six” is a questioning person bridging into seeking: attention turned outward within the same need for certainty, losing awareness of fear and taking risks, as he admits he has sometimes done.</p>`)}
+  ${CARE}`,
+  enter() { stage({ mode: 'house', F: exF('ovr') }); },
+  bind() {
+    const W = {
+      own: ['<b>His own room: immersing.</b> Bonding, inward, feeling turned up. Shut and dark, with a small light still on.', { focus: 'Bi', brLab: 0, br: [] }],
+      lived: ['<b>The room he lived in: directing.</b> Agency, outward. He pushed against it all the way: swimming upstream.', { focus: 'Ao', brLab: 0, br: [] }],
+      bridge: ['<b>What joins them:</b> both turn feeling up. He kept that and switched the need and the direction. In every override Siegel has seen so far, the borrowed pattern is a bridge: it shares the need, the direction, or the way of handling feeling.', { focus: '', br: [['Bi', 'Ao']], brLab: 1 }]
+    };
+    pickBind('#pk', (k) => { $('#what').innerHTML = W[k][0]; setMode(W[k][1].focus ? 'focus' : 'house', Object.assign(exF('ovr'), W[k][1])); });
+    quiz($('#q'), 'What did his two rooms share?', [
+      ['The way of handling feeling: both turn it up.', 'Yes. Seeing it as a bridge on the palette helped him.', true],
+      ['The need.', 'Directing is agency; immersing is bonding. Try again.', false],
+      ['The direction of attention.', 'Directing looks outward; immersing looks inward. Try again.', false]], () => { setMode('house', exF('ovr')); pass(); });
+  } });
+
+S.push({ id: 'tell', part: 3, name: 'Step 6: telling them apart', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(6)}<h2>Telling them apart</h2>
+  <p class="key">Ask: does the pattern fit her temperament, and how does living it feel?</p>
+  <table class="cmp"><thead><tr><th scope="col"></th><th scope="col">Stuck low</th><th scope="col">An override</th></tr></thead><tbody>
+   <tr><th scope="row">Her temperament</th><td>Fits it: a low version of her own</td><td>Doesn’t fit it</td></tr>
+   <tr><th scope="row">How it feels</th><td>A deep, narrow groove</td><td>Swimming upstream, exhausted</td></tr>
+   <tr><th scope="row">Where it sits</th><td>Her own room</td><td>A bridge room: shares a need, a direction or a feeling mode</td></tr>
+   <tr><th scope="row">History so far</th><td>Nonsecure attachment, a hurtful relationship, a loss</td><td>Abuse, in both cases described</td></tr>
+   <tr><th scope="row">The work</th><td>Move to the high level of the same pattern</td><td>Keep the skills she built; nurture the high side of her true pattern</td></tr></tbody></table>
+  <div class="try" id="q"></div>
+  <div class="mbook" id="mb" hidden><p><b>Siegel’s own reading.</b> He believes he would have led with questioning anyway. This event, other hard ones and nonsecure attachment with both parents dug the groove deeper. For years he lived at its low level, as his wife and children can confirm.</p></div>
+  ${hardSwitch(': what Siegel has shared about his father')}<div class="hard" id="hardBox" hidden></div>`,
+  enter() { stage({ mode: 'house', F: exF('cell', { rooms: { Cd: 'cell' }, who: 'Cd', tag: { Cd: 'Siegel: questioning' } }) }); },
+  bind() {
+    quiz($('#q'), 'Checkpoint. Siegel leads with questioning. At about three and a half, he ran out of carrots and fed his pet rabbit oleander leaves, and it died in his arms. His childhood attachments were nonsecure. Temperament or trauma?', [
+      ['His own pattern, stuck low for years; the hard things dug the groove deeper.', 'Yes. That’s how Siegel reads his own story.', true],
+      ['An override: trauma made him a questioner.', 'He believes he’d have led with questioning anyway. Try again.', false],
+      ['Neither: he has no pattern.', 'He leads with questioning, by his own account. Try again.', false]], () => { $('#mb').hidden = false; setF({ rooms: { Cd: 'home' }, lit: ['Cd'], pose: 'open', tag: { Cd: 'Questioning, wider now' } }); reveal($('#mb')); pass(); });
+    bindHard('<p>Siegel has shared that his father raged, was inconsistent and intrusive, and denied his terrifying behavior; Siegel describes him as someone who intentionally hurt those he loved. His mother withdrew. With his father he developed a disorganized attachment, with ambivalence too, and with his mother an avoidant one. Through therapy, reflection, and his relationships with his wife, family and therapist, he moved toward security.</p><p class="small">If this stirs something of your own, talk to someone you trust, or a therapist.</p>');
+  } });
+
+const POLL = [
+  { q: 'What share of people resonate with just one pattern as their go-to?', a: 'about half', opts: ['About a quarter', 'About half', 'About three quarters'], right: 1, lit: ['Cd'], show: 'About 50 to 55%' },
+  { q: 'Counting those who resonate with two, what share lead with one or two?', a: 'nearly nine in ten', opts: ['About half', 'Nearly nine in ten', 'Everyone'], right: 1, lit: ['Cd', 'Ad'], show: 'Roughly 88 to 90%' },
+  { q: 'And what share find no single pattern, and feel they can access all of them?', a: 'about one in ten', opts: ['Almost none', 'About one in ten', 'About a third'], right: 1, lit: KEYS.slice(), show: 'Perhaps 10 to 20%; usually about 10% in his workshops' }
+];
+S.push({ id: 'poll', part: 3, name: 'Extra: guess the poll', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: guess the poll</h2>${extraNote}
+  <p class="key">How many patterns does a person lead with? Guess first.</p>
+  <p class="small">From Siegel’s workshop numbers so far. The lit rooms are just an example.</p>
+  ${POLL.map((p, i) => `<div class="try" id="p${i}"><b>${p.q}</b><div class="guess">${p.opts.map((o, j) => `<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" role="status"></div></div>`).join('')}
+  <div class="aha" id="got" hidden><b>So don’t force a fit</b><p>Siegel says we shouldn’t go on a crusade to fit every client, or ourselves, into one of the nine. In a later poll after a day of learning, most people resonated with more than one pattern. Hold the model humbly.</p></div>
+  ${deeper('<p><b>Why some find no pattern.</b> Siegel lists ideas to research: they may find it 6 to 12 months in; their lens inward may still be foggy; the questions may be poorly asked; long-time meditators may have loosened their patterns; or their pattern shifts feeling out of awareness.</p><p>Attachment work can go on either way.</p>')}`,
+  enter() { stage({ mode: 'house', F: { who: 'out' } }); },
+  bind() {
+    let n = 0;
+    POLL.forEach((p, i) => {
+      const el = $('#p' + i);
+      el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+        if (el.dataset.done) return; el.dataset.done = '1';
+        const j = +b.dataset.j; el.querySelectorAll('.opt').forEach((x) => { x.disabled = true; if (+x.dataset.j === p.right) x.classList.add('right'); });
+        $('.fb', el).innerHTML = `<p class="num">${p.show}</p><p>${j === p.right ? 'Good guess.' : 'Not quite: the answer is ' + p.a + '.'}</p>`;
+        setF({ lit: p.lit, who: 'out' }); reveal($('.fb', el));
+        if (++n === POLL.length) got();
+      }));
+    });
+  } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, 'Stuck low: her own pattern in a narrow groove. An override: a borrowed bridge pattern, lived upstream and exhausted.'),
+  enter() { stage({ mode: 'house', F: exF('ovr') }); BK && BK.finish(3, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 4: choosing the growth edge ---------------- */
+S.push({ id: 'edge', part: 4, name: 'Step 7: what a growth edge is', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(7)}<h2>What a growth edge is</h2>
+  <p class="key">A growth edge isn’t a new pattern. It frees the one she has.</p>
+  <p>It’s where a client works to change the parts of personality that aren’t serving her relationships and well-being. Siegel names two directions. <b>Within</b> her pathway: from a lower to a higher level of the same pattern. <b>Among</b> pathways: reaching the strengths of other patterns, without becoming them.</p>
+  <div class="pick" id="pk"><button type="button" data-k="w" aria-pressed="false">Within: widen her room</button><button type="button" data-k="a" aria-pressed="false">Among: open doors</button></div>
+  <div class="try"><b>Within or among?</b><div id="srt"></div></div>
+  <p>Siegel frames every growth edge as moving from improv’s “no, but” to “yes, and.” Under stress, hunger or tiredness the old pattern may come back: we widen the groove, we don’t erase it.</p>
+  ${deeper(`<p><b>Can patterns change? Four points from the book.</b> Whether each of us has one lifelong pattern is unsettled science. The model is useful either way. Patterns are default structures, so work with them carefully. And the goal is to soften a pattern, not to eliminate it or switch it.</p>
+   <p><b>Siegel’s serenity prayer for patterns.</b> Courage to reach the higher capacities of your pattern and link to others; serenity, humor and humility to accept a temperament that may change only slightly; wisdom to know that change is differentiating and linking, not getting rid of something.</p>
+   <p><b>The Big Five.</b> Research traits like openness and conscientiousness have been shown to change over time with intentional effort, such as psychotherapy.</p>`)}`,
+  enter() { stage({ mode: 'house', F: exF('cell') }); },
+  bind() {
+    pickBind('#pk', (k) => setF(k === 'w' ? exF('home', { pose: 'open', tag: { Bi: 'Within: wider' } }) : exF('grow', { tag: { Bi: 'Among: doors open' } })));
+    sortRows($('#srt'), [
+      ['A mapper learns that his map isn’t the only map.', 0, 'Yes: within his own pattern.', 'He stays in his own pattern, at a higher level. Try again.'],
+      ['An immersing poet borrows a little producing and directing to get out of his groove.', 1, 'Yes: among pathways.', 'He’s reaching other patterns’ strengths. Try again.'],
+      ['A harmonizer learns to know what he feels and wants, and to say it.', 0, 'Yes: within. A harmonizing father in Siegel’s practice came to see it as a superpower.', 'That’s the harmonizing pattern itself growing. Try again.'],
+      ['Siegel, who leads with questioning, steps in as a mediator in a conflict.', 1, 'Yes: among. Harmonizing is one of his bridges.', 'He’s using another pattern’s strength. Try again.']
+    ], ['Within', 'Among'], () => pass());
+  } });
+
+const EDGE = {
+  Ai: ['“My map isn’t the only map.”', 'Notice the list of shoulds rising, hold it in the hub of the Wheel without voicing it, and meet his own inner harshness with kindness. Siegel finds bilateral work, opening a narrow, list-making focus, very helpful.'],
+  Ad: ['“Know what I feel and want, and say it.”', 'The shift mode hides the gut’s feelings, so the first edge is noticing them; then feeling worthy of saying them. Allan called it liberation from the need to be the nice guy.'],
+  Ao: ['“Insight, vulnerability, then empathy.”', 'Insight into her own feelings instead of giving directives, owning that she needs others, and becoming empathic to their inner world. Siegel says empathy can be taught.'],
+  Bi: ['“Express my inner world clearly, without feeling so fragile when no one answers.”', 'Move from “my wholeness depends on how others respond,” and borrow a little producing and directing to leave the deep groove.'],
+  Bd: ['“I have worth in my being, not my doing.”', 'Wholeness needn’t depend on how others respond to what she produces, and she’s still free to create.'],
+  Bo: ['“I have a right to be cared for too.”', 'Name her own needs and ask for them. Body awareness, the Wheel and time for inner compassion build a sense of her own inner life.'],
+  Ci: ['“Lighten up, and begin to embrace uncertainty.”', 'Understanding that the drive to prepare comes from a need for certainty can give perspective, so the drive lightens.'],
+  Cd: ['“Uncertainty is a friend, not an enemy.”', 'Relax out of “no, but it could be this or that.” Trust, and stop questioning everything.'],
+  Co: ['“Learn to just be, not always do.”', 'Tolerate empty time and the feelings it brings. With Meg, Siegel reframed retirement as “preferment”: doing what she prefers.']
+};
+const EDGESEEN = new Set();
+S.push({ id: 'edges', part: 4, name: 'Step 8: a growth edge for each pattern', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(8)}<h2>A growth edge for each pattern</h2>
+  <p class="key">Each pattern has its own edge. Tap each room.</p>
+  ${pgrid('pg', true)}<div class="room" id="rm"><p class="small">Tap a room for its growth edge, from Siegel’s cases and training.</p></div><p class="small" id="cnt">Seen: 0 of 9.</p>
+  ${deeper(`<p><b>Problem patterns, from Beatrice Chestnut.</b> The book quotes her summaries of what brings each pattern to therapy. Three examples. Mapping: measuring everything against an ideal through an inner critic. Caregiving: denying one’s own needs and feelings to connect more easily. Questioning: seeking control and security by watching, doubting, testing and questioning.</p>
+   <p><b>Defenses that hold each pattern together, from David Daniels.</b> Mapping, reaction formation; caregiving, repression; producing, identification; immersing, introjection; preparing, isolation; questioning, projection; seeking, rationalization; directing, denial; harmonizing, narcotization. Siegel’s group doesn’t use the term, but sees it fitting how each way of coping holds its feelings, thoughts and actions together.</p>
+   <p><b>Nine headings for every pattern.</b> The book describes each pattern the same way, so you can see how clients may present and which growth-edge work suits them: expressed personality; developmental pathway and adaptive strategy; strengths and challenges; focus of attention and blind spots; emotional processing; cognitive processing; summing up; growth-edge work; integrative transformation.</p>
+   <p><b>Helping a caregiver, from the Narrative Enneagram.</b> Support a separate, true self; encourage self-appreciation and her own voice; don’t be seduced by overgiving; offer steady constancy.</p>
+   <p><b>Left out on purpose: the instinctual subtypes.</b> The Enneagram’s self-preservation, one-to-one and social subtypes aren’t part of Siegel’s model. He sees them as states of mind everyone taps, not kinds of person; his group is split on it.</p>`)}`,
+  enter() { stage({ mode: 'house', F: { who: 'out' } }); },
+  bind() {
+    const cnt = () => { $('#cnt').textContent = `Seen: ${EDGESEEN.size} of 9.`; if (EDGESEEN.size === 9) pass(); };
+    screenEl.querySelectorAll('#pg button').forEach((b) => { if (EDGESEEN.has(b.dataset.k)) b.classList.add('done'); });
+    pickBind('#pg', (k, b) => {
+      EDGESEEN.add(k); b.classList.add('done');
+      $('#rm').innerHTML = `<b>${PT[k].n}: ${EDGE[k][0]}</b><p>${EDGE[k][1]}</p>`;
+      setMode('focus', { focus: k, rooms: { [k]: 'home' }, lit: [k], who: k, pose: 'open', br: bridgesOf(k), brLab: 0, tag: {} });
+      cnt();
+    });
+    cnt();
+  } });
+
+S.push({ id: 'how', part: 4, name: 'Step 9: how Siegel works', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(9)}<h2>How Siegel works at the edge</h2>
+  <p class="key">Connection first. Then the Wheel, and every edge at once.</p>
+  <ul class="take"><li><b>He sees his role three ways:</b> an attachment figure who nurtures growth, a supportive presence, and a teacher of these ideas.</li>
+   <li><b>The Wheel of Awareness helps every pattern.</b> A list of shoulds or a wave of despair becomes something on the rim, held from the hub.</li>
+   <li><b>Several patterns, several edges.</b> When a client leads with two or three patterns, he usually works on all their growth edges at once.</li>
+   <li><b>“I lead with,” never “I am.”</b></li></ul>
+  <div class="try" id="q"></div>
+  <div class="mbook" id="mb" hidden><p><b>What the book reports.</b> Relational moments with Siegel became central. After her divorce, Sue Ellen could name her pattern as “shoulding on myself,” with humor about how it served her as a child and became a prison. Her strengths, thoroughness and care with detail, blossomed, and her pattern became more a playground than a prison.</p></div>
+  ${deeper(`<p><b>Four capacities the map helps build.</b> Focusing attention and shaping intention; attending clearly enough that driving and reactive emotions soften; reframing automatic, unhelpful appraisals; and making the map a lifelong way of integrating.</p>
+   <p><b>Daniels and Saracino’s five A’s.</b> Awareness, acceptance, appreciation, action and adherence. Siegel notes they fit COAL: curious, open, accepting and loving.</p>
+   <p><b>Four-dimensional therapy.</b> Siegel sees a pattern both in the present moment and across time: where the client has been, where they are now, and where they could go with help.</p>
+   <p><b>Questions the map opens.</b> How temperament and attachment together shape personality from childhood on; how patterns change across life, with or without therapy; whether low integration in a pattern makes some disorders more likely; and how a therapist’s own pattern, and insight into the client’s, can inform the work.</p>`)}`,
+  enter() { stage({ mode: 'house', F: exF('cell', { rooms: { Ai: 'cell' }, who: 'Ai', tag: { Ai: 'Sue Ellen' } }) }); },
+  bind() {
+    quiz($('#q'), 'Sue Ellen, 45, leads with mapping, and her Adult Attachment Interview showed a dismissing state of mind. In the room she felt logical and disconnected. What did Siegel aim for first?', [
+      ['To help her feel connected with him, and ease the dismissing strategy.', 'Yes. Then he worked to make the mapping groove less deep, tapping bonding and certainty.', true],
+      ['To teach her all nine patterns in the first session.', 'He did name her pattern and attachment directly, joining her logical side, but connection came first. Try again.', false],
+      ['To tell her to stop shoulding.', 'That would be one more should. Try again.', false]], () => { $('#mb').hidden = false; setF({ rooms: { Ai: 'home' }, lit: ['Ai'], pose: 'open', tag: { Ai: 'More playground than prison' } }); reveal($('#mb')); pass(); });
+  } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, 'The growth edge frees her own pattern, within, and reaches the others’ strengths, among. Each pattern has its own edge.'),
+  enter() { stage({ mode: 'house', F: exF('grow') }); BK && BK.finish(4, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 5: three extras for the therapist ---------------- */
+const DELAY = [
+  { line: '“I can’t start until I’ve read everything on the topic.”', k: 'Ci', why: 'Craving more information first.', edge: 'Lighten the need for certainty before starting.' },
+  { line: '“If I start, I’ll do it wrong.”', k: 'Ai', why: 'An inner critic demanding the correct way, and no mistakes.', edge: 'Kindness toward the inner critic; my map isn’t the only map.' },
+  { line: '“Whatever I choose will upset someone.”', k: 'Ad', why: 'Choosing risks confrontation and disturbs inner calm.', edge: 'Notice what he wants, and relax the urge to keep everything calm.' }
+];
+S.push({ id: 'delay', part: 5, name: 'Extra: same delay, three whys', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Extra: same delay, three whys</h2>${extraNote}
+  <p class="key">Three clients keep putting off the same report.</p>
+  <p class="small">The three reasons are from the book; the lines are written for this lesson.</p>
+  ${DELAY.map((d, i) => `<div class="try" id="d${i}"><b>${d.line}</b><p class="small">Which pattern’s why is this?</p><div class="calls">${['Ci', 'Ai', 'Ad'].map((k) => `<button type="button" class="opt" data-k="${k}">${PT[k].n}</button>`).join('')}</div><div class="fb" role="status"></div></div>`).join('')}
+  <div class="aha" id="got" hidden><b>Same behavior, different therapy</b><p>Clients come in for behavior, but the work follows the motivation underneath. Helping client and therapist reach it is the model’s main value.</p></div>`,
+  enter() { stage({ mode: 'house', F: { props: ['Ci', 'Ai', 'Ad'], lit: ['Ci', 'Ai', 'Ad'], who: 'out' } }); },
+  bind() {
+    let n = 0;
+    DELAY.forEach((d, i) => {
+      const el = $('#d' + i);
+      el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+        if (el.dataset.done) return;
+        if (b.dataset.k !== d.k) { b.classList.add('wrong'); $('.fb', el).textContent = 'Listen for what the delay protects. Try again.'; wobble(el); return; }
+        el.dataset.done = '1'; b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => (x.disabled = true));
+        $('.fb', el).innerHTML = `<p><b>${PT[d.k].n}.</b> ${d.why}</p><p><b>The focus:</b> ${d.edge}</p>`;
+        setMode('focus', { focus: d.k, props: ['Ci', 'Ai', 'Ad'], lit: [d.k], who: d.k, pose: 'stand', say: null }); reveal($('.fb', el));
+        if (++n === DELAY.length) got();
+      }));
+    });
+  } });
+
+S.push({ id: 'sayhold', part: 5, name: 'Extra: say it or hold it', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Extra: say it out loud, or hold it</h2>${extraNote}
+  <p class="key">Therapists use the map three ways.</p>
+  <ol class="take"><li><b>Hold it silently,</b> to understand the client, never naming the system.</li><li><b>Say it openly,</b> exploring her patterns and growth edge together.</li><li><b>Turn it on yourself,</b> to see how your own pattern shapes how you hear clients.</li></ol>
+  <p>Some clients want the science; others just want you present. Siegel follows their lead.</p>
+  <div class="try"><b>What did Siegel do? Sort his clients.</b><div id="srt"></div></div>`,
+  enter() { stage({ mode: 'room', F: { think: 'A harmonizing pattern, perhaps…', client: 'sit' } }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['Allan, in the early sessions: Siegel had a sense of his pattern.', 0, 'Yes. He held it inside and saw no need to share it yet.', 'Not yet. Try again.'],
+      ['Eliot, a cardiologist irritated by his wife’s success.', 1, 'Yes. Siegel judged that explaining the framework directly would help most.', 'This time he spoke up. Try again.'],
+      ['Megan and Stan, in their first couples session, with little time.', 1, 'Yes. Unusually, he told the big story of temperament and attachment in session one, and asked which feeling felt important.', 'Time was short; he went straight to it. Try again.']
+    ], ['Held it silently', 'Said it openly'], null, (i, j) => setF(j === 0 ? { think: 'Holding the map quietly…', say: null } : { think: null, say: { who: 'you', t: '“Can I tell you how I see it?”' } }));
+  } });
+
+const CHAIR = { lead: new Set(), hard: new Set(), step: 'lead' };
+S.push({ id: 'chair', part: 5, name: 'Extra: your pattern in the chair', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Extra: your pattern in the chair</h2>${extraNote}
+  <p class="key">Your own pattern sits in the room too.</p>
+  <p>Siegel finds caregiving and harmonizing are the patterns most often found among therapists. A caregiving therapist may not tend her own inner world, and he suggests the Wheel of Awareness for herself.</p>
+  <div class="seg" id="sg"><button type="button" data-k="lead" aria-pressed="true">Patterns I lead with</button><button type="button" data-k="hard" aria-pressed="false">Hard for me in others</button></div>
+  ${pgrid('pg', true)}<p class="small">Tap any rooms. Nothing is saved.</p>
+  <div class="try" id="q"></div>
+  <p class="small">Siegel’s suggestion: know the patterns you lead with and lean toward, and which people in your life have a pattern that’s hard for you. It helps you expect difficulty with clients of similar patterns.</p>`,
+  enter() { stage({ mode: 'house', F: { who: '', marks: Object.assign({}, ...[...CHAIR.lead].map((k) => ({ [k]: 'lead' })), ...[...CHAIR.hard].map((k) => ({ [k]: 'hard' }))) } }); },
+  bind() {
+    const paint = () => {
+      const marks = {}; CHAIR.hard.forEach((k) => (marks[k] = 'hard')); CHAIR.lead.forEach((k) => (marks[k] = 'lead'));
+      screenEl.querySelectorAll('#pg button').forEach((b) => { b.classList.toggle('mark', CHAIR.lead.has(b.dataset.k)); b.classList.toggle('mark2', CHAIR.hard.has(b.dataset.k) && !CHAIR.lead.has(b.dataset.k)); b.setAttribute('aria-pressed', String(CHAIR[CHAIR.step].has(b.dataset.k))); });
+      setF({ marks, lit: [...CHAIR.lead] });
+    };
+    screenEl.querySelectorAll('#sg button').forEach((b) => (b.onclick = () => { CHAIR.step = b.dataset.k; screenEl.querySelectorAll('#sg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); paint(); }));
+    screenEl.querySelectorAll('#pg button').forEach((b) => (b.onclick = () => { const set = CHAIR[CHAIR.step], k = b.dataset.k; if (set.has(k)) set.delete(k); else set.add(k); paint(); }));
+    paint();
+    quiz($('#q'), 'A client you like says she’s ending therapy. You feel a flash of resentment. If you lead with caregiving, what might it be?', [
+      ['Separation distress you hadn’t noticed, showing up as resentment.', 'Yes. Siegel says caregivers shift out of their own need for connection, so being “fired,” or a client simply finishing, can surface as resentment.', true],
+      ['Proof that the client was wrong to leave.', 'The feeling is about your pattern, not a verdict on her. Try again.', false],
+      ['Nothing to do with your pattern.', 'Siegel links it to the caregiving pattern directly. Try again.', false]]);
+  } });
+
+S.push({ id: 'stop5', part: 5, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(5, 'Same behavior, different whys. Say the map out loud or hold it, as the client prefers. And know your own pattern in the chair.'),
+  enter() { stage({ mode: 'room' }); BK && BK.finish(5, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 6: the challenge ---------------- */
+const CASES = [
+  { n: 'The man who took charge', call: 'ovr', own: 'Bi', live: 'Ao',
+    story: 'A man first felt he led with directing: take charge, push through. Later he sensed something underneath: deep feeling, and a wish to be understood, the immersing pattern. In his abusive childhood home he had to take charge and protect the others. Living as a director wore him out.',
+    edge: [['Keep the strengths he built, and nurture the high side of his true immersing pattern.', true], ['Become an even stronger director.', false], ['Drop taking charge completely.', false]],
+    book: 'Seeing directing as a bridge from immersing, both turning feeling up, helped him. After an override, Siegel says, the work is to keep the skills the person developed while nurturing the high side of their true pattern.' },
+  { n: 'The father of five', call: 'low', own: 'Ai',
+    story: 'A man in his sixties came about his struggling 17-year-old daughter. His older children avoided him: he kept telling them what they should do with careers and relationships, and he carried a held-in anger when they didn’t comply. His Adult Attachment Interview showed avoidant relationships, intrusion and much loss.',
+    edge: [['“My map isn’t the only map”: hear the shoulds in the hub without voicing them, with kindness toward his own inner harshness.', true], ['Teach him to set firmer rules.', false], ['Have him stop planning anything.', false]],
+    book: 'Siegel saw a mapping pattern he would likely have had anyway, intensified by his history. With the Wheel he learned to hold his shoulds without voicing them. When his son said he’d take time off to explore, he said it sounded exciting and asked to hear more. His relationships with all five children improved.' },
+  { n: 'A different person?', call: 'low', own: 'Ao',
+    story: 'The comedian Chelsea Handler has written about her therapy with Siegel, and he discusses it with her permission. She leads with directing. The loss of her older brother drove the pattern hard. After their work, friends said she seemed like a different person.',
+    edge: [['Insight into her own feelings, owning vulnerability and grief, then empathy.', true], ['Switch her to the caregiving pattern.', false], ['Turn her energy down for good.', false]],
+    book: 'She moved from a low to a high level within the same pattern, with empathy as her growth edge. A different person to her friends, yet still leading with directing: not an override. Siegel calls her one of the most giving, caring, empathic people imaginable.' },
+  { n: 'The writer who couldn’t stop', call: 'low', own: 'Bd',
+    story: 'An award-winning writer in her seventies decided to stop writing books and became despondent; she thought she was depressed. She had no need for money, yet one part of her kept signing on with publishers while another wanted to read, listen to music and rest. Her Adult Attachment Interview showed signs of disorganization.',
+    edge: [['“I have worth in my being, not my doing.”', true], ['Find her a bigger publisher.', false], ['Stop creating altogether.', false]],
+    book: 'Assessment showed the low end of the producing pattern, not depression, perhaps intensified by her attachment history. She now writes blog posts for love of language rather than to impress.' },
+  { n: 'Worry that wasn’t hers', call: 'ovr', own: 'Bi', live: 'Cd',
+    story: 'A woman lived with worst-case thinking and constant worry, the questioning pattern, but it never felt like her natural place. Over time she found her baseline was immersing: deep feeling, and a wish for her inner world to be seen. It had not been safe to be that way in her family.',
+    edge: [['Keep the skills she built, and nurture the high side of her immersing pattern.', true], ['Help her worry more efficiently.', false], ['Tell her the worry was never real.', false]],
+    book: 'Questioning and immersing share no need and no direction, but both turn feeling up. Seeing the grid let her recognize an override built through a bridge pattern.' },
+  { n: 'The caregiver, again', call: 'low', own: 'Bo',
+    story: 'A woman left a 20-year marriage to a forceful man. Two years later, dating a strong-willed divorced father of three, she found herself caring for all of their needs and feared she was repeating her marriage. Her Adult Attachment Interview was secure with both parents.',
+    edge: [['Name her own needs and ask for them: “I have a right to be cared for too.”', true], ['Learn to care for him better.', false], ['Stop caring for anyone.', false]],
+    book: 'Siegel’s hypothesis: the hurtful marriage, begun at about 22, pushed her caregiving pattern to a low level despite a secure childhood. He used body awareness, the Wheel and time for inner compassion, and noted a new partner may need to be part of the growth.' }
+];
+let caseDone = CASES.map(() => false);
+const caseF = (c, solved) => {
+  if (c.call === 'ovr') return solved
+    ? { rooms: { [c.own]: 'home' }, lit: [c.own, c.live], who: c.own, pose: 'open', br: [[c.own, c.live]], brLab: 1, tag: { [c.own]: 'Her true room, opening' } }
+    : { rooms: { [c.own]: 'dark', [c.live]: 'borrow' }, lit: [c.live], who: c.live, pose: 'push', br: [], tag: {} };
+  return solved ? { rooms: { [c.own]: 'home' }, lit: [c.own], who: c.own, pose: 'open', br: bridgesOf(c.own), tag: { [c.own]: 'Wider, doors open' } }
+    : { rooms: { [c.own]: 'cell' }, who: c.own, pose: 'stiff', br: [], tag: {} };
+};
+S.push({ id: 'challenge', part: 6, name: 'Challenge: two calls per case', next: 'Next', gate: true,
+  html: () => `${ptag(6)}<h2>Challenge: two calls per case</h2>
+  <p class="key">Six of Siegel’s cases. First: stuck low in her own pattern, or an override? Then: the growth edge.</p>
+  <div class="mtally" id="ct">${CASES.map((_, i) => `<span class="${caseDone[i] ? 'done' : ''}">${i + 1}</span>`).join('')}</div>
+  <div class="mom casebox" id="cs"></div>${CARE}`,
+  enter() { stage({ mode: 'house', F: { who: 'out' } }); },
+  bind() {
+    let ci = caseDone.findIndex((d) => !d); if (ci < 0) ci = 0;
+    const tally = () => { $('#ct').innerHTML = CASES.map((_, i) => `<span class="${caseDone[i] ? 'done' : ''}${i === ci ? ' on' : ''}">${i + 1}</span>`).join(''); };
+    const goNext = () => { const nx = caseDone.findIndex((d) => !d); if (nx >= 0) { ci = nx; show(); } else go(cur + 1); reveal($('#cs'), true); };
+    const show = () => {
+      tally(); const c = CASES[ci], box = $('#cs');
+      box.innerHTML = `<p class="mn">Case ${ci + 1} of ${CASES.length}</p><h3>${c.n}</h3><p class="story">${c.story}</p>
+        <p class="qn">1. Stuck low in her own pattern, or an override?</p><div class="calls" id="c1"><button type="button" class="opt" data-k="low">Stuck low, her own</button><button type="button" class="opt" data-k="ovr">An override</button></div><p class="fb" id="c1fb" role="status"></p>
+        <div id="q2"></div><div class="mbook" id="mb" hidden><p><b>What the book reports.</b> ${c.book}</p></div><div id="cn"></div>`;
+      setMode('house', Object.assign({ who: 'out', rooms: {}, lit: [], br: [], brLab: 0, tag: {}, focus: '' }));
+      const who = /^(The man|The father)/.test(c.n) ? 'his' : 'her';
+      box.querySelectorAll('#c1 .opt').forEach((b) => (b.onclick = () => {
+        if (box.dataset.c1) return;
+        if (b.dataset.k !== c.call) {
+          b.classList.add('wrong'); wobble(b);
+          $('#c1fb').textContent = c.call === 'low' ? `Look again: does the pattern fit ${who} temperament, even at its low end? A hard history alone doesn’t make an override.` : `Look again: is this pattern ${who} temperament’s at all? Notice the swimming upstream.`;
+          return;
+        }
+        box.dataset.c1 = '1'; b.classList.add('right'); box.querySelectorAll('#c1 .opt').forEach((x) => (x.disabled = true));
+        $('#c1fb').innerHTML = c.call === 'ovr' ? `Yes: an override. ${PT[c.live].n} was borrowed; ${who} own pattern is ${PT[c.own].n.toLowerCase()}. They share ${shared(c.own, c.live).map((w) => SHW[w]).join(' and ')}.` : `Yes: ${who} own pattern, ${PT[c.own].n.toLowerCase()}, stuck at a low level.`;
+        setMode('house', caseF(c, false));
+        $('#q2').innerHTML = '<p class="qn">2. Which growth edge fits?</p><div class="try" id="m2"></div>';
+        quiz($('#m2'), '', c.edge.map(([t, ok]) => [t, ok ? 'Yes.' : 'Not the edge in the book. Try again.', ok ? true : false]), () => {
+          setMode('house', caseF(c, true)); $('#mb').hidden = false; caseDone[ci] = true; tally();
+          const all = caseDone.every(Boolean); if (all) pass();
+          $('#cn').innerHTML = all ? '<p class="small">All six done. Next takes you back to your Monday client.</p>' : '<div class="row"><button type="button" class="btn" id="cnext">Next case</button></div>';
+          const nb = $('#cnext'); if (nb) nb.onclick = goNext;
+          reveal($('#mb'));
+        });
+        reveal($('#q2'));
+      }));
+      delete box.dataset.c1;
+    };
+    show();
+  } });
+
+S.push({ id: 'stop6', part: 6, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(6, 'Two overrides, four patterns stuck low, and a growth edge for each. The tell: does it fit her temperament, and is she swimming upstream?'),
+  enter() { stage({ mode: 'house', F: exF('grow') }); BK && BK.finish(6, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 7: back to Monday, and the end ---------------- */
+const REPNOTE = [
+  'Siegel distrusts online quizzes; even his own careful questionnaire matched only about half the time. And “so tired of being that” is worth exploring: an override feels like swimming upstream, though a low level of her own pattern is possible too. A printout can’t tell you which.',
+  'Close to what Siegel does: stories, not scores, and a walk through all nine rooms.',
+  'The map can help when it’s a flashlight, not a box. Siegel uses it openly or silently, as the client prefers, and teaches “I lead with,” not “I am.”',
+  'A good way in. Her exhaustion is worth exploring: Siegel describes an override as swimming upstream, exhausted. Her own pattern at a low level is possible too.'
+];
+S.push({ id: 'back', part: 7, name: 'Back to your client', next: 'Next', gate: false,
+  html: () => `${ptag(7)}<h2>Back to your client</h2>
+  ${firstPick >= 0 ? `<p>You said:</p><p class="choice">${REPLY[firstPick].t}</p><p>${REPNOTE[firstPick]}</p><p class="small">There was no wrong answer at the start.</p>` : '<p>Your new client brought a quiz that called her the take-charge type, and said she was tired of being that.</p>'}
+  <p class="key">Replay the moment, with what you know now.</p>
+  <div class="try" id="pc">${pacedBox('About half a minute.', 'Replay it')}</div>`,
+  enter() { stage({ mode: 'room', F: { paper: 1, client: 'sitHold' } }); },
+  bind() {
+    paced($('#pc'), [
+      ['“Is this who I am?”', 3400, () => setF({ say: { who: 'client', t: '“Is this who I am?”' } })],
+      ['“Quizzes like this get it right about half the time,” you say.', 4600, () => setF({ say: { who: 'you', t: '“They’re right about half the time.”' } })],
+      ['“I’d rather walk through all nine patterns with you, with stories, and see which fit from the inside.”', 5400],
+      ['“And I’m curious about the tired. Tell me about that.”', 4600, () => setF({ say: { who: 'you', t: '“Tell me about the tired.”' } })],
+      ['She folds the printout, and starts to tell you.', 4400, () => setF({ say: null, paper: 0, client: 'sit' })]
+    ], () => {});
+  } });
+
+const SAYCHK = ['Stuck low: her own pattern, in a deep, narrow groove', 'Override: a pattern that isn’t her temperament’s, taken on to cope', 'Swimming upstream, exhausted', 'Overrides so far are bridge patterns', 'Questionnaires matched about half the time', 'Rule out depression and severe conditions first', 'Walk-through: wholeness, all nine, stories, reflect', 'Growth edge: within, and among', '“I lead with,” never “I am”'];
+S.push({ id: 'say', part: 7, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(7)}<h2>Say it in your own words</h2>
+  <p class="key">How do you find a client’s pattern, tell an override from a pattern stuck low, and choose the growth edge?</p>
+  <textarea class="say" id="sayT" aria-label="Your words" placeholder="First I…"></textarea>
+  <p class="small">Nothing you type is saved or sent.</p>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <div class="fb" id="cFb" role="status"></div>
+  <div id="chk" hidden><p class="small">Did yours include these? Tap the ones you said.</p><div class="checks">${SAYCHK.map((t) => `<button type="button" aria-pressed="false"><i></i>${t}</button>`).join('')}</div></div>`,
+  enter() { stage({ mode: 'house', F: exF('ovr') }); },
+  bind() {
+    $('#cmp').onclick = () => { setF(exF('grow')); $('#cFb').innerHTML = '<b>The book, in short:</b> questionnaires, even Siegel’s careful one, matched people’s pattern only about half the time, so rule out depression and severe conditions, then walk the client through all nine patterns with stories, from wholeness, and let her say which she leads with. If it’s her own pattern, it may be stuck low in a deep, narrow groove; if it doesn’t fit her temperament and she’s swimming upstream, exhausted, it may be an override, so far always a bridge pattern. The growth edge moves her within her pattern to a higher level and among patterns to their strengths, from “no, but” to “yes, and.” How close were you?'; $('#chk').hidden = false; reveal($('#cFb')); };
+    screenEl.querySelectorAll('.checks button').forEach((b) => (b.onclick = () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+  } });
+
+S.push({ id: WRAP_ID, part: 7, name: 'Wrap-up', next: 'Your next session', gate: false,
+  html: () => `${ptag(7)}<h2>What you now know</h2>
+  ${layer(1)}<p>You don’t hand a client a type. Through stories, you find out whether she’s living her own pattern stuck at a low level, or a pattern she took on to survive, and you choose the growth edge that frees her.</p>
+  ${layer(2)}<p><b>Nine rooms</b> on the Personality Palette. <b>The flashlight:</b> a story in every room. <b>Stuck low:</b> her own room shrunk to a cell. <b>An override:</b> her own room shut while she lives in a bridge room. <b>The growth edge:</b> widen it, and open doors.</p>
+  ${layer(3)}<ul class="take"><li><b>Questionnaires</b> matched about half the time; Siegel never released his.</li><li><b>Rule out</b> depression and severe conditions before naming a pattern’s low end.</li><li><b>The walk-through:</b> wholeness, all nine, stories not questions, then her reflection.</li><li><b>Stuck low</b> fits her temperament; <b>an override</b> doesn’t, and feels like swimming upstream.</li><li><b>Growth edges</b> run within and among, each pattern with its own.</li><li><b>Hold the map</b> silently or openly, and know your own pattern in the chair.</li></ul>`,
+  enter() { stage({ mode: 'house', F: exF('grow') }); } });
+
+const WEEK = [
+  'With one client, hold the map silently: which need and which direction of attention seem to organize her life?',
+  'Ask yourself: her own room stuck low, or a borrowed one? Listen for exhaustion, and for what the two patterns might share.',
+  'Name one growth edge, within or among, and one “yes, and” for her to try.'
+];
+S.push({ id: 'end', part: 7, name: 'Your next session', next: null, gate: false,
+  html: () => `${ptag(7)}<h2>Your next session</h2>
+  <p class="key">Take the house of nine rooms into the room with you.</p>
+  <ul class="moves">${WEEK.map((w) => `<li>${w}</li>`).join('')}</ul>
+  <div class="row"><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+  <p class="fb" id="wfb" role="status"></p>
+  <div class="picbox" id="pic" hidden><img id="picImg" alt="Your next session: three steps, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
+  <p class="bridge">Under every pattern sits a feeling: anger, sadness or fear. What happens when you meet that feeling in the room, right brain to right brain?</p>
+  <div class="go2"><a class="btn" href="31-emotion.html" data-turn="next" data-num="31" data-title="Emotion and the Right Brain in Therapy">Next: Chapter 31 ${ARR}</a><a class="link" href="sources.html#ch30" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { stage({ mode: 'room', F: { you: 'sitLean' } }); BK && BK.finish(7); },
+  bind() {
+    const txt = 'Your next session: personality in the room\n' + WEEK.map((w, i) => `${i + 1}. ${w}`).join('\n') + '\n\nFrom Understanding Your Mind, Chapter 30: Personality in the Therapy Room';
+    $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt); $('#wfb').textContent = 'Copied. Paste it wherever you keep your notes.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { const u = await picture(); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; firstPick = -1; WALK.whole = false; WALK.seen.clear(); WALK.ask = false; EDGESEEN.clear(); CHAIR.lead.clear(); CHAIR.hard.clear(); caseDone = CASES.map(() => false); go(0); };
+  } });
+
+/* the card, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrap(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture() {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); if (!g) return null;
+  const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; g.fillText('Your next session', 80, 120);
+  g.fillStyle = '#F6F1E7'; g.font = `700 72px ${HF}`; g.fillText('Personality in the room', 80, 215);
+  g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 270); g.bezierCurveTo(330, 220, 600, 330, 1000, 265); g.stroke();
+  KEYS.forEach((k, i) => { const x = 80 + (i % 3) * 312, y = 310 + Math.floor(i / 3) * 62; g.fillStyle = NCSS[PT[k].v]; g.beginPath(); g.arc(x + 12, y + 18, 11, 0, Math.PI * 2); g.fill(); g.fillStyle = '#F6F1E7'; g.font = `400 30px ${TF}`; g.fillText(PT[k].n, x + 34, y + 29); });
+  let y = 560;
+  WEEK.forEach((t, i) => { g.fillStyle = '#E8A07F'; g.font = `700 54px ${HF}`; g.fillText(String(i + 1), 80, y + 6); g.fillStyle = '#F6F1E7'; g.font = `400 38px ${TF}`; y = wrap(g, t, 150, y, W - 230, 50) + 44; });
+  g.fillStyle = '#B9C2BE'; g.font = `400 24px ${TF}`; g.fillText('From Understanding Your Mind, Chapter 30: Personality in the Therapy Room', 80, H - 70);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; [1, 2, 3, 4, 5, 6, 7].forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  sheet.screen();
+  $('#hint').style.opacity = ['shape', 'walk'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => { placeOverlays(); dirty(); } }), setMin = sheet.setMin;
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now(), busyUntil = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+  let moving = isDirty; isDirty = false;
+  const e1 = (k, target, r) => { const d = target - sm[k]; if (Math.abs(d) > 0.001) { sm[k] += d * kk(r); moving = true; } else sm[k] = target; };
+  const F = ST.F;
+  e1('whole', F.whole, 1.6); e1('paper', F.paper, 4); e1('beam', F.beam ? 1 : 0, 3);
+  if (F.beam && PT[F.beam]) { const [bx, bz] = RC(F.beam); e1('bx', bx, 3.2); e1('bz', bz, 3.2); }
+  for (const k of KEYS) {
+    const st = F.rooms[k] || '', d1 = (o, key, target, r) => { const d = target - o[key]; if (Math.abs(d) > 0.001) { o[key] += d * kk(r); moving = true; } else o[key] = target; };
+    d1(sm.cell, k, st === 'cell' ? 1 : 0, 2.2); d1(sm.dark, k, st === 'dark' ? 1 : 0, 2.2);
+    d1(sm.lit, k, F.lit.includes(k) || st === 'home' || st === 'borrow' ? 1 : 0, 3);
+  }
+  if (ST.mode === 'house' || ST.mode === 'focus') { const [tx, tz] = whoXZ(F.who); if (Math.abs(X.hx - tx) + Math.abs(X.hz - tz) > 0.02) moving = true; }
+  if (moving) busyUntil = now + 1600;   /* poses and the camera settle for a moment after each change */
+  if (X.ready) { if (now < busyUntil || X.anim()) X.render(dt); }
+  else if (moving) drawFlat();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5, 6, 7].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); placeOverlays(); dirty(); if (['shape', 'walk'].includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+<script src="review.js" defer data-ch="30" data-skip="21"></script>
 </body>
 </html>

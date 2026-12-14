@@ -122,6 +122,7 @@
   </aside>
 </div>
 </div>
+<script src="sheet.js"></script>
 <script type="module">
 /* ================= Chapter 4: The Window of Tolerance =================
    One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
@@ -129,7 +130,7 @@
    so the model uses those few fixed sizes and no scale. */
 const $ = (s, r = document) => r.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const phone = () => matchMedia('(max-width:860px)').matches;
+const phone = () => Sheet.phone();   /* an upright phone: the sheet (sheet.js); a phone turned sideways gets the side panel */
 
 const WIDE = 1.05, NARROW = 0.34, NEAR = 0.12, WIDER = 0.7, TOP = 2.45, PUSH = 0.78, GAP = 3.5;
 const FEEL = ['Anger', 'Fear', 'Sadness'];
@@ -881,24 +882,14 @@ function go(i) {
   $('#stripName').textContent = s.name;
   inner.scrollTop = 0;
   const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-  if (phone() && panel.classList.contains('min')) setMin(false);
+  sheet.screen();
   if (i > 3) $('#hint').style.opacity = 0;
 }
 nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
 backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
 
-/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
-const grip = $('#grip');
-function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
-grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
-$('#strip').onclick = () => setMin(false);
-{
-  let y0 = null, h0 = 0;
-  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
-  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
-  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
-  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
-}
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => X.layout() }), setMin = sheet.setMin;
 addEventListener('pagehide', exClear);
 
 /* ---------- start ---------- */
@@ -907,5 +898,6 @@ go(0); placeOverlays();
 sceneEl.classList.add('no3d');
 start3D().then((ok) => { if (ok) { sceneEl.classList.remove('no3d'); X.layout(); } else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); new ResizeObserver(placeOverlays).observe(sceneEl); } });
 </script>
+<script src="review.js" defer data-ch="4" data-skip="3"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
 
    Every chapter page (chapters/NN-name.html and closing.html) is remembered on its own when it opens,
    so Continue works for chapters without parts too: it opens them at their start. Coming soon pages
-   (<body data-soon>) and Sources are not remembered.
+   (<body data-soon>) and the back pages (the CAT tool, the map, the glossary, Resources and Sources) are not remembered.
 
    A chapter with parts tells book.js what happens (see the stop screen and part tag in style.css):
      Book.place.part(n, m)       part n of m starts
@@ -154,22 +154,9 @@
     if (!lines.length) return;
     const done = get(DONE) || {};
 
-    /* Each chapter's parts and minutes, with a tick on the finished ones. */
-    for (const li of lines) {
-      li.querySelector('.pts')?.remove();
-      const mins = (li.dataset.parts || '').split(',').map((x) => parseInt(x, 10)).filter((x) => x > 0);
-      if (!mins.length) continue;
-      const fin = Array.isArray(done[li.dataset.file]) ? done[li.dataset.file] : [];
-      const ul = document.createElement('ul');
-      ul.className = 'pts';
-      ul.setAttribute('aria-label', mins.length + ' parts, ' + mins.reduce((a, b) => a + b, 0) + ' minutes in all');
-      ul.innerHTML = mins.map((t, i) => {
-        const d = fin.includes(i + 1);
-        return `<li${d ? ' class="done"' : ''}>${d ? TICK : ''}Part ${i + 1}, ${t} min${d ? '<span class="sr"> (finished)</span>' : ''}</li>`;
-      }).join('');
-      const st = li.querySelector('.st');
-      if (st) li.insertBefore(ul, st); else li.append(ul);
-    }
+    /* Yisroel (2026-12-13): the contents page shows just the chapter, with no parts or minutes under it.
+       data-parts stays on each line: the Continue box below still uses it to count a chapter's parts. */
+    for (const li of lines) li.querySelector('.pts')?.remove();
 
     /* Continue where you left off. */
     const box = document.getElementById('cont');
@@ -184,7 +171,7 @@
     const fin = Array.isArray(done[at.f]) ? done[at.f] : [];
     if (parts && fin.length >= parts && [...Array(parts)].every((_, i) => fin.includes(i + 1))) {
       /* That chapter is finished: offer the next chapter that's ready. */
-      li = lines.slice(lines.indexOf(li) + 1).find((x) => !x.classList.contains('later') && x.dataset.file !== 'sources.html');
+      li = lines.slice(lines.indexOf(li) + 1).find((x) => !x.classList.contains('later') && !['sources.html', 'map.html', 'glossary.html', 'resources.html'].includes(x.dataset.file));
       if (!li) return;
       part = 0;
     }

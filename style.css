@@ -137,6 +137,9 @@ a{color:var(--head)}
 .pt h3 span{display:block;font:700 15px/1.3 var(--tf);color:var(--claytext);margin-bottom:4px}
 .pt p{color:var(--soft);font-size:16px;margin-top:4px}
 .chs.back{margin-top:36px;border-top:2px solid var(--head)}
+/* Find your way: the map and the glossary, right under Continue (their full lines are at the back of the list). */
+.ways{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.ways .btn{min-height:44px;padding:10px 18px}
 /* Each chapter's parts and minutes (filled in by book.js from the line's data-parts), ticked when finished. */
 .chs .pts{grid-column:2;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0;padding:0}
 .chs .pts li{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;font-size:14px;line-height:1.3;color:var(--soft)}
@@ -204,18 +207,44 @@ textarea.say:focus{outline:3px solid var(--clay);outline-offset:2px;border-color
 .full .inner h2{font-size:clamp(25px,2.6vw,30px);margin:0 0 10px}
 .full .inner p{margin:0 0 12px;max-width:34em}
 .full .inner .key{font:700 clamp(19px,2vw,21px)/1.3 var(--hf);color:var(--head);margin-bottom:14px}
+/* The phone sheet (review Fix 1, 2026-12-14): one rule for every full-screen chapter, driven by chapters/sheet.js.
+   Three stops on an upright phone: .min (the strip: the whole model shows), half (each new screen opens here)
+   and .tall (the reading position: it rises once the text is scrolled, keeping a fifth of the screen, at least
+   156px, for the model). A 44px grip; the screen dots ride in the grip as a thin progress line, and the Part
+   and Layer tags share one line, so the title starts near the top. On a phone turned sideways the lesson
+   is a side panel instead (below). The sizes here and in sheet.js's heights() go together. */
 @media(max-width:860px){
   .full .panel{left:0;right:0;top:auto;bottom:0;width:auto;height:52%;border-radius:20px 20px 0 0;border-width:1px 0 0;box-shadow:0 -8px 24px rgba(27,36,34,.12);transition:height .3s ease}
-  .full .panel.min{height:74px}
+  .full .panel.tall{height:calc(100% - max(20%, 156px))}
+  .full .panel.min{height:92px}
   .full .panel.drag{transition:none}
-  .full .grip{display:grid;place-items:center;flex:none;width:100%;height:26px;border:0;padding:0;background:none;cursor:grab;touch-action:none}
+  .full .grip{display:grid;place-items:start center;flex:none;width:100%;height:44px;border:0;padding:12px 0 0;background:none;cursor:grab;touch-action:none}
   .full .grip::before{content:"";width:46px;height:5px;border-radius:3px;background:var(--line)}
-  .full .inner{padding:4px 18px 22px}
+  .full .inner{padding:2px 18px 22px}
+  .full .inner .dots{position:absolute;left:18px;right:18px;top:27px;height:4px;margin:0;gap:3px;pointer-events:none}
+  .full .inner .dots i{height:4px;max-width:none;border-radius:2px}
+  .full .inner .ptag{margin:0 8px 8px 0;vertical-align:middle}
+  .full .inner .ptag .pd{display:none}
+  .full .inner .ptag + .layer{display:inline-flex!important;vertical-align:middle;margin:0 0 8px!important}
+  .full .scene:has(.panel.tall) #cap,.full .scene:has(.panel.tall) #hint{visibility:hidden}  /* while tall, the band shows the model itself; the caption is back at half */
   .full .panel.min .inner,.full .panel.min .foot{visibility:hidden}
-  .full .panel.min .strip{display:flex;position:absolute;left:0;right:0;top:26px;height:44px;align-items:center;justify-content:center;gap:8px;padding:0 18px;font:700 16px/1.2 var(--hf);color:var(--head);cursor:pointer}
+  .full .panel.min .strip{display:flex;position:absolute;left:0;right:0;top:44px;height:44px;align-items:center;justify-content:center;gap:8px;padding:0 18px;font:700 16px/1.2 var(--hf);color:var(--head);cursor:pointer}
   .full .panel.min .strip small{font:400 14px var(--tf);color:var(--soft)}
 }
+/* a phone turned sideways: the lesson sits down the left side, full height, so the reading area isn't a sliver */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){
+  .full .panel,.full .panel.min,.full .panel.tall{left:8px;right:auto;top:8px;bottom:8px;width:min(380px,50vw);height:auto;border-radius:16px;border-width:1px;box-shadow:0 10px 28px rgba(27,36,34,.14)}
+  .full .grip,.full .strip,.full .panel.min .strip{display:none}
+  .full .panel.min .inner,.full .panel.min .foot{visibility:visible}
+  .full .inner{padding:12px 16px 18px}
+  .full .inner .dots{position:static;height:auto;margin:0 0 12px;gap:6px}
+  .full .inner .dots i{height:6px;max-width:44px}
+}
 @media (prefers-reduced-motion:reduce){.full .panel{transition:none}}
+/* the greyed Next ("Try it to go on") lets a tap through to the bar, where sheet.js takes the reader to the open try-it */
+.full .foot .btn[disabled]{pointer-events:none}
+.nudge{outline:3px solid var(--clay);outline-offset:4px}
+div.nudge:not(.try){border-radius:12px}
 
 /* ---------- Parts of about 15 minutes (every chapter from the three-part plan on) ----------
    Part tag, at the top of every screen, above the Layer tag:

@@ -2,13 +2,192 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 26: Me, We and Belonging (coming soon)</title>
-<meta name="claude:search" content="Chapter 26 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Me, We and Belonging. Part 2, go deeper: read these in any order. This chapter isn't written yet; the page says so and links to the chapters around it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 26: Me, We and Belonging</title>
+<meta name="claude:search" content="Chapter 26 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Me, We and Belonging. Part 2, go deeper. A blackout on your street, then a 3D zoom out from your own skin to your home, street, town, all people and all life, with your own small light always on. MWe: a self that is both a me and a we. SPA, the solo self and the fused self, the hidden story of a separate self, two caves and one Earth, many selves, how we come to belong, kindness as integration made visible, inner, inter and intra. Challenge: solo, fused or MWe.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
+<style>
+/* Chapter 26 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.c{display:none;align-items:center;gap:5px}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.now{border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab i{width:8px;height:8px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(17px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 24 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.piece{border:1.5px solid var(--head);border-radius:12px;padding:10px 12px;font:700 17px/1.35 var(--hf);color:var(--head);background:var(--panel)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tally span{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.tally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.wk{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0}
+.wk b{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+
+/* the phone sheet and the sideways side panel are shared in style.css (Fix 1); on a phone turned sideways this chapter's tools sit higher */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){.tools{top:8px;right:8px}}
+
+/* buttons that set the model */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.pick button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.what{min-height:24px;font-size:16px;color:var(--ink);margin:4px 0 10px}
+.what b{color:var(--head)}
+/* read the body */
+.mom{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.mom .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 2px!important}
+.mom h3{font:700 19px/1.2 var(--hf);color:var(--head);margin:0 0 8px}
+.mom .story{font-size:16px}
+.mbook{border-left:3px solid var(--head);padding:6px 0 6px 12px;margin:10px 0 4px}
+.mbook p{font-size:16px;margin:0 0 6px!important}
+.mtally{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mtally span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.mtally span.on{border-color:var(--clay);color:var(--claytext)}
+.mtally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.signs .opt{width:auto;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.signs .opt.right{border-color:var(--head);background:var(--panel);color:var(--head)}
+.found{font-size:15px;color:var(--soft);margin:2px 0 6px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:6px 0}
+.zones .opt{justify-content:center;text-align:center;min-height:48px;font-weight:700;font-size:15px}
+.zones .opt i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* the end */
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.choice{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.checks{display:grid;gap:6px;margin:8px 0}
+.checks button{display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.checks button i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--head)}
+.checks button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.checks button[aria-pressed=true] i{background:var(--head)}
+.moves{list-style:none;padding:0;margin:8px 0 12px}
+.moves li{border-left:3px solid var(--clay);padding:2px 0 2px 12px;margin:0 0 10px}
+.moves li b{display:block;font:700 17px/1.25 var(--hf);color:var(--head)}
+.hsw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);text-align:left;cursor:pointer;margin:10px 0}
+.hsw .knob{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
+.hsw .knob::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.hsw[aria-checked=true]{border-style:solid;border-color:var(--head)}
+.hsw[aria-checked=true] .knob{background:var(--head)}
+.hsw[aria-checked=true] .knob::after{transform:translateX(18px)}
+.hsw b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.hard{border:1.5px solid var(--clay);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
+.hard p,.hard li{font-size:16px}
+.hard ul{margin:0 0 8px;padding-left:20px}
+/* Chapter 26's own pieces */
+.full .scene{background:#1C3338}
+:root[data-theme=dark] .full .scene{background:#0F1C1A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#0F1C1A}}
+.flat text{font-family:var(--tf)}
+.lab.who{font:700 14px/1.15 var(--hf);border-color:var(--head);color:var(--head)}
+.lab.mode{font:700 13px/1.2 var(--tf);border-color:var(--line);color:var(--soft)}
+.lab.mode.we{border-color:#3E8E74;color:var(--head)}
+.lab.spa{font:700 14px/1.1 var(--hf);border:2px solid var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab.who{font-size:12px;padding:2px 8px}.lab.mode{font-size:11px}.lab.spa{font-size:12px}}
+/* your light: always on screen */
+.mepip{position:absolute;left:0;top:0;z-index:2;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#C2603A;border:3px solid #F6F1E7;pointer-events:none;transition:background .4s,border-color .4s,opacity .4s}
+.mepip.off{background:transparent;border:3px dashed #9AA3A0}
+.no3d .mepip{display:none}
+.lvl{position:absolute;z-index:3;margin:0;font:700 clamp(18px,2.2vw,22px)/1.1 var(--hf);color:#F6F1E7;background:rgba(30,77,71,.88);border-radius:10px;padding:6px 12px;pointer-events:none}
+/* the zoom buttons */
+.zoom{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.zoom button{min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.zoom button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+/* the circle across time */
+.eras{display:grid;gap:6px;margin:8px 0}
+.eras button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:52px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:400 15px/1.3 var(--tf)}
+.eras button b{font:700 16px/1.2 var(--hf);color:var(--head)}
+.eras button span{color:var(--soft);font-size:15px}
+.eras button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+/* the empathy switch */
+.facebox{margin:6px 0}
+.facesvg{width:100%;max-width:300px;height:auto;display:block}
+/* the week */
+.acts{display:grid;gap:6px;margin:8px 0}
+.acts button{display:flex;gap:10px;align-items:flex-start;text-align:left;min-height:48px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 16px/1.35 var(--tf);cursor:pointer}
+.acts button[aria-pressed=true]{border-color:var(--head);background:var(--panel);color:var(--head);font-weight:700}
+.wkme{font:700 17px/1.35 var(--hf);color:var(--claytext);margin:8px 0 12px}
+
+</style>
 </head>
-<body data-soon>
+<body class="lesson full">
 <div class="leaf">
 <nav class="bar" aria-label="Book">
   <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
@@ -16,20 +195,1145 @@
   <a class="pn" href="25-presence.html" data-turn="prev" data-num="25" data-title="Presence: The Science of Awareness" aria-label="Previous: Chapter 25, Presence: The Science of Awareness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
   <a class="pn" href="27-part.html" data-turn="next" data-num="27" data-title="PART: Your Presence Is the Intervention" aria-label="Next: Chapter 27, PART: Your Presence Is the Intervention"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
-<main class="soon">
-  <p class="num" aria-hidden="true">26</p>
-  <p class="part">Part 2, go deeper: read these in any order</p>
-  <h1><span class="sr">Chapter 26: </span>Me, We and Belonging</h1>
-  <p class="scene"><b>What it covers</b>A self that is both a me and a we.</p>
-  <svg class="river" viewBox="0 0 1200 300" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M-40 110C180 40 360 190 600 120S1000 40 1240 120" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 220C180 150 360 300 600 230S1000 150 1240 230" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 165C180 95 360 245 600 175S1000 95 1240 175" style="stroke:var(--line)" stroke-width="7" stroke-dasharray="70 200 30 240 100 180"/></svg>
-  <p class="note"><b>Coming soon.</b> This chapter isn’t written yet.</p>
-  <div class="lean">
-    <h2>It leans on</h2>
-    <p>This chapter stands on its own. If these ideas are new to you, these chapters give the background.</p>
-    <ul><li><b>6</b><a href="06-wheel.html" data-turn="prev" data-num="6" data-title="The Wheel of Awareness">The Wheel of Awareness</a></li><li><b>10</b><a href="10-repair.html" data-turn="prev" data-num="10" data-title="Rupture and Repair">Rupture and Repair</a></li><li><b>12</b><span>The Domains of Integration <small>(coming soon)</small></span></li></ul>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D scene. Your street at night: two rows of houses facing each other, you standing outside your door, neighbours on their porches. A small orange light marks you. You can zoom out from your own skin to your home, your street, your town, all people on the planet and all life. Drag to turn the view; pinch or scroll to zoom; the zoom buttons in the lesson, the arrow keys, and the plus and minus keys do the same."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="labels"></div>
+  <span class="mepip" id="me" hidden aria-hidden="true"></span>
+  <p class="lvl" id="lvl" hidden aria-live="polite"></p>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Self</dt><dd>Who you are from the inside. Siegel describes it as a center of feeling, point of view and action.</dd>
+      <dt>SPA</dt><dd>Siegel’s three parts of a self: Subjective experience (what it feels like to be you), Perspective (your point of view) and Agency (being the one who acts).</dd>
+      <dt>Identity</dt><dd>Your sense of who you are, shaped by your inner life and by the people and culture around you.</dd>
+      <dt>Belonging</dt><dd>Feeling part of something larger than yourself: a family, a community, the world.</dd>
+      <dt>MWe</dt><dd>Siegel’s word for a self that is both a “me” and a “we”, kept and linked.</dd>
+      <dt>Solo self</dt><dd>A self that lives as if it were only “me”, cut off from any we.</dd>
+      <dt>Fused</dt><dd>So merged with others that your own feelings and view get lost.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked. Health flows from it.</dd>
+      <dt>Differentiate, link</dt><dd>Let parts be different; then connect them. The two moves of integration.</dd>
+      <dt>Selfing</dt><dd>Siegel’s verb for the self: always becoming, never finished.</dd>
+      <dt>Specialized selves</dt><dd>The different sides of you that grow from states you repeat, like a work self or a home self.</dd>
+      <dt>Synaptic shadows</dt><dd>Siegel’s phrase for the traces experience leaves in the brain’s connections.</dd>
+      <dt>In-group, out-group</dt><dd>“Us” and “them”: the pull to favor your own group and be wary of others.</dd>
+      <dt>Circle of concern</dt><dd>The people (and other living things) whose well-being you care about.</dd>
+      <dt>Empathy</dt><dd>Sensing and understanding what someone else feels.</dd>
+      <dt>Compassion</dt><dd>Feeling another’s suffering and wanting to help. Siegel calls it “inner” toward yourself and “inter” toward others.</dd>
+      <dt>Kindness</dt><dd>Honoring and supporting another’s vulnerability, expecting nothing back.</dd>
+      <dt>Inner, inter, intra</dt><dd>You on your own; you between people; and the wholeness of both together.</dd>
+      <dt>Intraconnected</dt><dd>Siegel’s newer word for being connected within the whole of life, not only to it.</dd>
+      <dt>Hub and rim</dt><dd>From Chapter 6: the hub is your awareness, the rim is everything you can be aware of.</dd>
+      <dt>Seen, safe, soothed, secure</dt><dd>From Chapter 10: what a caring person offers, and what it adds up to.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor for the mind. Dan Siegel is one.</dd>
+    </dl>
   </div>
-  <div class="go"><a class="btn" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a><a class="btn ghost" href="27-part.html" data-turn="next" data-num="27" data-title="PART: Your Presence Is the Intervention">Next: Chapter 27</a></div>
-</main>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn. Pinch or scroll to zoom.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
 </div>
+</div>
+<script src="sheet.js"></script>
+<script type="module">
+/* ================= Chapter 26: Me, We and Belonging =================
+   One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
+   reader's place in the book (book.js, on this device). What you type or pick stays only while the page is open.
+   Taught in three layers (gist, shape, real thing), in five parts.
+   The model: your street in a blackout (written for the book), and a powers-of-ten zoom out from your skin:
+   you, your home, your street, your town, all people, all life (the identity lens zooms in and out, PWT-0074;
+   nested levels, IPCP-0118; widening circles of concern, PG-1196). Your own small light stays on: your "me"
+   (SPA: subjective experience, perspective, agency, IPCP-0127). Three ways a self can go, on the same model:
+   solo (light on, no links: excessive differentiation, AW-0350, PG-0567), fused (links, light gone: linkage
+   without differentiation, AW-0351, PG-0567) and MWe (both, linked: AW-1108, BS-1078).
+   Nothing in the 3D is an amount: the levels are places, not distances, and lights are on or off. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => Sheet.sideways();
+const phone = () => Sheet.phone();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+/* ---------------- the six places of the zoom (places, not distances) ---------------- */
+const LV = [
+  { k: 'you', n: 'You', d: 3.4, el: 10 },
+  { k: 'home', n: 'Your home', d: 13, el: 40 },
+  { k: 'street', n: 'Your street', d: 52, el: 48 },
+  { k: 'town', n: 'Your town', d: 560, el: 62 },
+  { k: 'people', n: 'All people', d: 9200, el: 24 },
+  { k: 'life', n: 'All life', d: 10400, el: 20 }
+];
+const R = 2400;   /* the globe's radius in scene units (a drawing choice) */
+const YOU = [0, 0, -3.6];
+const MODES = { solo: { n: 'Solo self', c: '#7D8A86' }, fused: { n: 'Fused', c: '#8C9A96' }, mwe: { n: 'MWe', c: '#3E8E74' } };
+
+/* ---------------- poses (the figure faces +z; its left side is +x) ---------------- */
+const P = {
+  stand: { hands: [[0.27, 0.86, 0.04], [-0.27, 0.86, 0.04]], feet: [[0.1, 0.05, 0.02], [-0.1, 0.05, 0.02]] },
+  hold: { hands: [[0.24, 0.9, 0.04], [-0.2, 1.15, 0.36]], feet: [[0.1, 0.05, 0.02], [-0.1, 0.05, 0.02]] },
+  wave: { hands: [[0.32, 1.86, 0.12], [-0.27, 0.86, 0.04]], feet: [[0.1, 0.05, 0.02], [-0.1, 0.05, 0.02]] },
+  open: { hands: [[0.62, 1.32, 0.18], [-0.62, 1.32, 0.18]], feet: [[0.1, 0.05, 0.02], [-0.1, 0.05, 0.02]] },
+  hug: { hands: [[-0.15, 1.34, 0.13], [0.15, 1.31, 0.15]], feet: [[0.1, 0.05, 0.02], [-0.1, 0.05, 0.02]] },
+  slump: { hands: [[0.24, 0.78, 0.06], [-0.24, 0.78, 0.06]], feet: [[0.1, 0.05, 0.02], [-0.1, 0.05, 0.02]], lean: 0.22, headX: 0.35 }
+};
+
+/* ---------------- what the scene shows right now (shared by the 3D and the flat picture) ---------------- */
+const mkF = () => ({ z: 0, self: 'mwe', power: 1, porch: 18, flash: 0, spa: 0, you: 'stand', ring: 1, label: 1 });
+const ST = { F: mkF(), yaw: 0, pitch: 0 };
+const sm = { z: 0, me: 1, links: 1, shell: 0, fuse: 0, power: 1 };
+const X = { ready: false, render() {}, anim() { return false; }, turned: false, now: 0 };
+let isDirty = true; const dirty = () => { isDirty = true; };
+const lvAt = (z) => LV[clamp(Math.round(z), 0, 5)];
+
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss'), meEl = $('#me');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function viewRect() { const v = visibleRect(), top = 56; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top - 30) }; }
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint'), lvl = $('#lvl');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  lvl.style.left = (v.x + 12) + 'px'; lvl.style.top = (v.y + 12) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+/* the level's name, top left of the free area */
+function showLevel() {
+  const L = lvAt(sm.z), e = $('#lvl'), t = ST.F.label ? L.n : '';
+  if (e.dataset.t !== t) { e.dataset.t = t; e.textContent = t; e.hidden = !t; }
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- turning and zooming: drag, wheel, pinch, buttons, keys ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+function nudge(dy, dp) { ST.yaw = ST.yaw + dy; ST.pitch = clamp(ST.pitch + dp, -0.25, 0.45); turned(); dirty(); }
+function setZ(z, fromUser) { ST.F.z = clamp(z, 0, 5); if (fromUser) { turned(); zoomed(); } dirty(); }
+let zoomed = () => {};
+function wireDrag(el) {
+  let drag = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.F.z }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) setZ(pinch.z - Math.log2(d / pinch.d) * 1.2, true); return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    nudge(-dx * 0.006, dy * 0.004);
+  });
+  const end = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); setZ(ST.F.z + (e.deltaY > 0 ? 0.25 : -0.25), true); }, { passive: false });
+}
+wireDrag($('#gl')); wireDrag(flat);
+$('#turnL').onclick = () => nudge(-0.35, 0);
+$('#turnR').onclick = () => nudge(0.35, 0);
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+  if (e.key === '-' || e.key === '_') { setZ(Math.floor(ST.F.z + 1.01), true); e.preventDefault(); }
+  if (e.key === '+' || e.key === '=') { setZ(Math.ceil(ST.F.z - 1.01), true); e.preventDefault(); }
+});
+
+/* two-bone reach: from shoulder (or hip) s toward t, with the joint bending toward pole p */
+function reach(V, s, t, L1, L2, p) {
+  const d = V(t[0] - s[0], t[1] - s[1], t[2] - s[2]); let D = d.length(); D = clamp(D, 0.05, L1 + L2 - 0.002); d.normalize();
+  const a = (L1 * L1 - L2 * L2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const pv = V(p[0], p[1], p[2]); pv.sub(d.clone().multiplyScalar(pv.dot(d))).normalize();
+  const e = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(a)).add(pv.multiplyScalar(h));
+  const end = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(D));
+  return { e: [e.x, e.y, e.z], h: [end.x, end.y, end.z] };
+}
+
+/* the street: two rows of houses (written for the book); houses are lit in order of distance from you */
+const HOUSES = [];
+for (let i = -4; i <= 4; i++) { HOUSES.push({ x: i * 6, z: -8, f: 1 }); HOUSES.push({ x: i * 6, z: 8, f: -1 }); }
+HOUSES.sort((a, b) => Math.hypot(a.x - YOU[0], a.z - YOU[2]) - Math.hypot(b.x - YOU[0], b.z - YOU[2]));
+/* neighbours on their porches: [x, z, facing +z?] */
+const NB = [[-6, -4.4, 1], [6, -4.4, 1], [-12, 4.4, -1], [-6, 4.4, -1], [6, 4.4, -1], [12, 4.4, -1]];
+
+/* ================= the 3D ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let Rr;
+  try { Rr = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone(), logarithmicDepthBuffer: true }); if (!Rr.getContext()) return false; } catch (e) { return false; }
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+  const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const UP = V(0, 1, 0);
+  const cylG = new THREE.CylinderGeometry(1, 1, 1, 8, 1);
+  function rod(r, m, parent) { const o = new THREE.Mesh(cylG, m); o.userData.r = r; parent.add(o); return o; }
+  const tA = V(0, 0, 0);
+  function setRod(o, a, b, rs = 1) { tA.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const L = Math.max(0.001, tA.length()); o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); o.quaternion.setFromUnitVectors(UP, tA.normalize()); o.scale.set(o.userData.r * rs, L, o.userData.r * rs); }
+
+  const main = new THREE.Scene();
+  const hemi = new THREE.HemisphereLight(0xe8eef6, 0x5b6b66, 1.7); main.add(hemi);
+  const moon = new THREE.DirectionalLight(0xffffff, 0.8); moon.position.set(-4, 9, 6); main.add(moon);
+
+  /* ---------------- a figure ---------------- */
+  const HIP = [[0.1, 0.9, 0], [-0.1, 0.9, 0]], SHL = [[0.21, 0.48, 0], [-0.21, 0.48, 0]];
+  function makeFig(parent, col, x, z, yaw = 0) {
+    const root = grp(parent, x, 0, z); root.rotation.order = 'YXZ';
+    const m = toon(col, { transparent: true, opacity: 1 });
+    const upper = grp(root, 0, 0.9, 0);
+    const torso = add(new THREE.CapsuleGeometry(0.17, 0.32, 4, 12), m, 0, 0.25, 0, upper); torso.scale.set(1.12, 1, 0.72);
+    add(new THREE.SphereGeometry(0.16, 14, 10), m, 0, 0, 0, upper).scale.set(1.1, 0.62, 0.82);
+    add(new THREE.CylinderGeometry(0.05, 0.055, 0.12, 10), m, 0, 0.58, 0, upper);
+    const head = grp(upper, 0, 0.72, 0);
+    add(new THREE.SphereGeometry(0.15, 22, 16), m, 0, 0, 0, head).scale.set(1, 1.07, 0.96);
+    const legs = [[rod(0.07, m, root), rod(0.062, m, root)], [rod(0.07, m, root), rod(0.062, m, root)]];
+    const knees = [0, 1].map(() => add(new THREE.SphereGeometry(0.066, 10, 8), m, 0, 0, 0, root));
+    const feet = [0, 1].map(() => { const f = add(new THREE.SphereGeometry(0.068, 10, 8), m, 0, 0, 0, root); f.scale.set(0.9, 0.55, 1.4); return f; });
+    const arms = [[rod(0.048, m, upper), rod(0.043, m, upper)], [rod(0.048, m, upper), rod(0.043, m, upper)]];
+    const elb = [0, 1].map(() => add(new THREE.SphereGeometry(0.046, 10, 8), m, 0, 0, 0, upper));
+    const hands = [0, 1].map(() => add(new THREE.SphereGeometry(0.054, 10, 8), m, 0, 0, 0, upper));
+    const cur = { hands: P.stand.hands.map((h) => h.slice()), feet: P.stand.feet.map((f) => f.slice()), lean: 0, headX: 0 };
+    const f = { root, upper, head, m, col: new THREE.Color(col), hands, cur, pose: 'stand', baseYaw: yaw };
+    f.update = (dt) => {
+      const p = P[f.pose] || P.stand, k = RM ? 1 : 1 - Math.exp(-dt * 6);
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) { cur.hands[i][j] = lerp(cur.hands[i][j], p.hands[i][j], k); cur.feet[i][j] = lerp(cur.feet[i][j], p.feet[i][j], k); }
+      ['lean', 'headX'].forEach((q) => (cur[q] = lerp(cur[q], p[q] || 0, k)));
+      root.rotation.set(0, f.baseYaw, 0); upper.rotation.x = cur.lean; head.rotation.x = cur.headX;
+      for (let i = 0; i < 2; i++) {
+        const hT = [cur.hands[i][0], cur.hands[i][1] - 0.9, cur.hands[i][2]];
+        const ra = reach(V, SHL[i], hT, 0.3, 0.3, [i ? -0.9 : 0.9, -0.5, -0.8]);
+        setRod(arms[i][0], SHL[i], ra.e); setRod(arms[i][1], ra.e, ra.h); elb[i].position.set(...ra.e); hands[i].position.set(...ra.h);
+        const rl = reach(V, HIP[i], cur.feet[i], 0.43, 0.43, [0, 0, 1]);
+        setRod(legs[i][0], HIP[i], rl.e); setRod(legs[i][1], rl.e, rl.h); knees[i].position.set(...rl.e); feet[i].position.set(rl.h[0], rl.h[1], rl.h[2] + 0.04);
+      }
+    };
+    return f;
+  }
+
+  /* ---------------- the street at night (written for the book) ---------------- */
+  const STREET = grp(main);
+  const groundM = toon(0x6F8A72, { transparent: true, opacity: 1 });
+  const ground = add(new THREE.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), groundM, 0, 0, 0, main);
+  add(new THREE.PlaneGeometry(64, 5).rotateX(-Math.PI / 2), toon(0x4E5A58), 0, 0.02, 0, STREET);
+  add(new THREE.PlaneGeometry(64, 1.6).rotateX(-Math.PI / 2), toon(0xB7B1A4), 0, 0.03, -3.3, STREET);
+  add(new THREE.PlaneGeometry(64, 1.6).rotateX(-Math.PI / 2), toon(0xB7B1A4), 0, 0.03, 3.3, STREET);
+  for (let i = -7; i <= 7; i++) box(1.2, 0.01, 0.14, basic(0xD9D2C3), i * 4, 0.035, 0, STREET);
+  const WIN_ON = new THREE.Color(0xF2D58A), WIN_OFF = new THREE.Color(0x2F3B3F);
+  const wallCols = [0xD9C8A8, 0xC9B79A, 0xB9C7C0, 0xDDD3C2, 0xC7B3A0];
+  const houses = HOUSES.map((h, i) => {
+    const g = grp(STREET, h.x, 0, h.z); g.rotation.y = h.f > 0 ? 0 : Math.PI;
+    box(4, 3, 4, toon(wallCols[i % 5]), 0, 1.5, 0, g);
+    const roof = add(new THREE.ConeGeometry(3.25, 1.7, 4), toon(0x8E5A45), 0, 3.85, 0, g); roof.rotation.y = Math.PI / 4;
+    box(0.9, 1.7, 0.08, toon(0x6E4A36), 0, 0.85, 2.02, g);
+    const wm = basic(0xF2D58A);
+    box(0.8, 0.8, 0.06, wm, -1.25, 1.9, 2.02, g); box(0.8, 0.8, 0.06, wm, 1.25, 1.9, 2.02, g);
+    const pm = basic(0xF2D58A); const porch = add(new THREE.SphereGeometry(0.16, 10, 8), pm, 0.75, 2.0, 2.2, g);
+    return { g, wm, pm, porch };
+  });
+  const lampM = basic(0xF2D58A), poleM = toon(0x47524F);
+  [-15, -3, 9, 21].forEach((x, i) => { const z = i % 2 ? 2.7 : -2.7; add(new THREE.CylinderGeometry(0.06, 0.08, 3.2, 8), poleM, x, 1.6, z, STREET); add(new THREE.SphereGeometry(0.2, 10, 8), lampM, x, 3.3, z, STREET); });
+  const you = makeFig(STREET, 0x6E8F86, YOU[0], YOU[2]);
+  const nbCols = [0xC9A77E, 0x8C9AB0, 0xB08A8A, 0x9AA87E, 0xC4A0C0, 0xA9A08C];
+  const nbs = NB.map(([x, z, f], i) => {
+    const n = makeFig(STREET, nbCols[i], x, z, f > 0 ? 0 : Math.PI);
+    const beam = add(new THREE.ConeGeometry(0.6, 3.2, 16, 1, true), basic(0xF6E7B8, { transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }), 0, 1.15, 1.7, n.root);
+    beam.rotation.x = -Math.PI / 2 - 0.45; beam.visible = false; n.beam = beam; return n;
+  });
+  /* your light shell (the solo self) */
+  const shellM = basic(0xB9D4CC, { transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+  const shell = add(new THREE.SphereGeometry(1, 28, 18), shellM, YOU[0], 1.0, YOU[2], main);
+  /* links from you to the people around you */
+  const linkM = basic(0x3E8E74, { transparent: true, opacity: 1 });
+  const links = nbs.map(() => rod(1, linkM, main));
+  /* the ring of the we you are linked to */
+  const ringM = basic(0x3E8E74, { transparent: true, opacity: 0.9, depthWrite: false });
+  const ring = add(new THREE.TorusGeometry(1, 0.012, 6, 96), ringM, 0, 0.1, 0, main);
+
+  /* ---------------- the town: many small houses beyond your street ---------------- */
+  const tPos = [];
+  for (let gx = -270; gx <= 270; gx += 11) for (let gz = -270; gz <= 270; gz += 11) {
+    if (Math.abs(gx) < 34 && Math.abs(gz) < 24) continue;
+    const jx = Math.sin(gx * 12.9 + gz * 78.2) * 2.2, jz = Math.cos(gx * 4.1 + gz * 3.7) * 2.2;
+    if (Math.hypot(gx, gz) > 280) continue;
+    tPos.push([gx + jx, gz + jz]);
+  }
+  const townM = toon(0xffffff, { transparent: true, opacity: 1 });
+  const town = new THREE.InstancedMesh(new THREE.BoxGeometry(3.4, 3, 3.4).translate(0, 1.5, 0), townM, tPos.length);
+  const mtx = new THREE.Matrix4(), tc = new THREE.Color();
+  tPos.forEach(([x, z], i) => { mtx.makeTranslation(x, 0, z); town.setMatrixAt(i, mtx); tc.set(i % 3 ? 0xE8C98A : 0xD9B98A); town.setColorAt(i, tc); });
+  main.add(town);
+  const roofG = new THREE.ConeGeometry(2.75, 1.5, 4).rotateY(Math.PI / 4).translate(0, 3.75, 0);
+  const roofs = new THREE.InstancedMesh(roofG, townM, tPos.length);
+  tPos.forEach(([x, z], i) => { mtx.makeTranslation(x, 0, z); roofs.setMatrixAt(i, mtx); tc.set(i % 4 ? 0x9E6A52 : 0x7E5A4A); roofs.setColorAt(i, tc); });
+  main.add(roofs);
+
+  /* ---------------- the globe: all people, all life ---------------- */
+  const GL = grp(main, 0, -R - 0.6, 0);
+  const gGeo = new THREE.SphereGeometry(R, 72, 48);
+  const land = (p) => Math.sin(p.x * 0.0021 + 1.3) * Math.cos(p.z * 0.0024) + Math.sin(p.y * 0.0031 + p.x * 0.0012) * 0.8 + Math.cos(p.z * 0.0011 - p.y * 0.0017) * 0.6 > 0.35;
+  const cols = [], pv = V(0, 0, 0), landPts = [];
+  for (let i = 0; i < gGeo.attributes.position.count; i++) {
+    pv.fromBufferAttribute(gGeo.attributes.position, i); const top = pv.y > R * 0.985;
+    const isLand = land(pv) || top; cols.push(...(isLand ? [0.43, 0.56, 0.45] : [0.29, 0.42, 0.55]));
+    if (isLand && i % 2 === 0) landPts.push(pv.x * 1.004, pv.y * 1.004, pv.z * 1.004);
+  }
+  gGeo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  const globeM = toon(0xffffff, { vertexColors: true, transparent: true, opacity: 1 });
+  const globe = add(gGeo, globeM, 0, 0, 0, GL);
+  const ptsGeo = new THREE.BufferGeometry(); ptsGeo.setAttribute('position', new THREE.Float32BufferAttribute(landPts, 3));
+  const ptsM = new THREE.PointsMaterial({ color: 0xF2D58A, size: 3, sizeAttenuation: false, transparent: true, opacity: 0.95 });
+  const pts = new THREE.Points(ptsGeo, ptsM); GL.add(pts);
+  const gRingM = basic(0x3E8E74, { transparent: true, opacity: 0.9, depthWrite: false });
+  const gRing = add(new THREE.TorusGeometry(R * 1.1, R * 0.012, 6, 120), gRingM, 0, 0, 0, GL);
+
+  /* ---------------- camera ---------------- */
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 50000);
+  const tmp = V(0, 0, 0), camPos = V(0, 1.6, 0), camTgt = V(0, 1.1, -3.6);
+  function frame(rect, W, Hh, tv) { cam.aspect = W / Hh; cam.fov = 2 * Math.atan(tv * Hh / rect.h) / D2R; cam.setViewOffset(W, Hh, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - Hh / 2), W, Hh); cam.updateProjectionMatrix(); }
+  /* where the camera wants to be for a zoom value z (0 = you ... 5 = all life) */
+  function camAt(z, out) {
+    const i = clamp(Math.floor(z), 0, 4), t = clamp(z - i, 0, 1), a = LV[i], b = LV[i + 1];
+    const dist = Math.exp(lerp(Math.log(a.d), Math.log(b.d), ease(t)));
+    const el = lerp(a.el, b.el, ease(t)) * D2R + ST.pitch;
+    const tYou = [YOU[0], 1.0, YOU[2]];
+    let tg;
+    if (z <= 2) tg = [lerp(tYou[0], 0, clamp(z / 2, 0, 1)), lerp(tYou[1], 0, clamp(z / 2, 0, 1)), lerp(tYou[2], 0, clamp(z / 2, 0, 1))];
+    else if (z <= 3) tg = [0, 0, 0];
+    else tg = [0, lerp(0, -R, ease(clamp(z - 3, 0, 1))), 0];
+    const yaw = ST.yaw;
+    out.tgt = tg; out.dist = dist;
+    out.pos = [tg[0] + Math.sin(yaw) * Math.cos(el) * dist, tg[1] + Math.sin(el) * dist, tg[2] + Math.cos(yaw) * Math.cos(el) * dist];
+    return out;
+  }
+
+  /* ---------------- labels over the 3D ---------------- */
+  const labRoot = $('#labels'), labEls = {};
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function project(world) { tmp.set(world[0], world[1], world[2]).project(cam); if (tmp.z > 1 || Math.abs(tmp.x) > 1.3 || Math.abs(tmp.y) > 1.3) return null; return [(tmp.x + 1) / 2 * sceneEl.clientWidth, (1 - tmp.y) / 2 * sceneEl.clientHeight]; }
+  function put(key, cls, html, world, used, dx = 0, dy = 0) {
+    const e = lab(key); used.add(key); const p = project(world);
+    if (!p) { e.style.display = 'none'; return; }
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    e.style.display = 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect();
+    const x = clamp(p[0] - w / 2 + dx, v.x + 4, v.x + v.w - w - 4), y = clamp(p[1] - h / 2 + dy, v.y + 56, v.y + v.h - h - 4);
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+  const wp = (o, dy = 0) => { o.getWorldPosition(tmp); return [tmp.x, tmp.y + dy, tmp.z]; };
+
+  /* ---------------- drawing a frame ---------------- */
+  let lastW = 0, lastH = 0, clock = 0; const cw = {};
+  X.render = (dt = 0) => {
+    const W = sceneEl.clientWidth, Hh = sceneEl.clientHeight; if (!W || !Hh) return;
+    if (W !== lastW || Hh !== lastH) { Rr.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); Rr.setSize(W, Hh, false); lastW = W; lastH = Hh; }
+    clock += RM ? 0 : dt; X.now = clock;
+    const used = new Set(), F = ST.F, s = sm, z = s.z, dark = isDark();
+
+    /* what is drawn at this zoom */
+    const streetVis = z < 3.6, townK = clamp((z - 1.2) / 0.8, 0, 1) * clamp((4.0 - z) / 0.6, 0, 1), globeK = clamp((z - 2.9) / 0.7, 0, 1);
+    STREET.visible = streetVis; ground.visible = z < 3.95; groundM.opacity = clamp((3.95 - z) / 0.5, 0, 1); groundM.depthWrite = groundM.opacity > 0.98;
+    town.visible = roofs.visible = townK > 0.02; townM.opacity = townK; townM.depthWrite = townK > 0.98;
+    GL.visible = globeK > 0.02; globeM.opacity = globeK; globeM.depthWrite = globeK > 0.98; ptsM.opacity = 0.95 * globeK;
+    ptsM.color.set(F.z >= 4.5 || z > 4.5 ? 0x9FD08A : 0xF2D58A); ptsM.size = z > 4.5 ? 2.5 : 3;
+
+    /* night and the blackout */
+    const night = dark ? 0x0F1C1A : 0x1C3338;
+    hemi.intensity = 1.7; ground.material.color.set(0x5E7A63);
+    houses.forEach((h, i) => {
+      const lit = s.power > 0.5 || i < F.porch;
+      h.wm.color.copy(s.power > 0.5 ? WIN_ON : WIN_OFF); h.pm.color.copy(lit ? WIN_ON : WIN_OFF);
+      h.porch.scale.setScalar(lit && s.power < 0.5 ? 1.4 : 1);
+    });
+    lampM.color.copy(s.power > 0.5 ? WIN_ON : WIN_OFF);
+
+    /* you, and the three ways a self can go */
+    you.pose = F.you; you.update(dt);
+    you.m.color.copy(you.col).lerp(cw.grey || (cw.grey = new THREE.Color(0x9AA3A0)), s.fuse); you.m.opacity = 1 - 0.55 * s.fuse;
+    nbs.forEach((n, i) => { n.pose = F.flash ? 'hold' : 'stand'; n.update(dt); n.beam.visible = !!F.flash && s.power < 0.5; n.m.opacity = 1 - 0.45 * s.shell; });
+
+    /* camera */
+    const w = camAt(z, {}); camPos.set(...w.pos); camTgt.set(...w.tgt);
+    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(camTgt);
+    cam.near = Math.max(0.02, w.dist * 0.004); cam.far = w.dist * 4 + 8000;
+    const vr = viewRect(), asp = vr.w / vr.h;
+    const tv = Math.max(0.36, 0.5 / asp) * (z > 3.5 ? 1.08 : 1);
+    frame(vr, W, Hh, tv);
+    main.updateMatrixWorld(); cam.updateMatrixWorld();   /* so labels use this frame's camera, also with reduced motion */
+
+    /* the shell, the links and the ring scale with the view so they stay visible */
+    const sc = Math.max(1, w.dist * 0.06);
+    shell.visible = s.shell > 0.02 && z < 3.6; shellM.opacity = 0.32 * s.shell; shell.scale.setScalar(Math.min(0.95 + 0.05 * sc, 1.05 * sc));
+    const linkR = 0.025 + w.dist * 0.0016;
+    const chest = [YOU[0], 1.25, YOU[2]];
+    const linkK = s.links * clamp((z - 0.55) / 0.35, 0, 1);
+    nbs.forEach((n, i) => { const l = links[i]; l.visible = linkK > 0.05 && z < 3.4; if (!l.visible) return; n.root.updateMatrixWorld(); const c = wp(n.upper, 0.35); setRod(l, chest, [lerp(chest[0], c[0], linkK), lerp(chest[1], c[1], linkK), lerp(chest[2], c[2], linkK)], linkR); });
+    linkM.color.set(s.fuse > 0.5 ? 0x9AA3A0 : 0x3E8E74);
+    const L = Math.round(z), ringOn = F.ring && (F.self === 'mwe' || F.self === 'fused');
+    const RR = [0, 5, 30, 300][L] || 0;
+    ring.visible = ringOn && L >= 1 && L <= 3; ringM.color.set(F.self === 'fused' ? 0x9AA3A0 : 0x3E8E74);
+    if (ring.visible) { ring.position.set(YOU[0], 0.1, L === 1 ? YOU[2] - 2.6 : 0); ring.rotation.x = Math.PI / 2; ring.scale.setScalar(RR); }
+    gRing.visible = ringOn && z > 3.6; gRingM.opacity = 0.9 * globeK; gRingM.color.set(F.self === 'fused' ? 0x9AA3A0 : 0x3E8E74);
+    if (gRing.visible) gRing.lookAt(camPos);
+
+    /* your light: always on screen, wherever the zoom is */
+    const meP = project(chest);
+    if (meP) {
+      meEl.hidden = false; meEl.style.transform = `translate(${Math.round(meP[0])}px,${Math.round(meP[1])}px)`;
+      meEl.className = 'mepip ' + (s.me > 0.5 ? 'on' : 'off') + (F.self === 'solo' ? ' solo' : '');
+    } else meEl.hidden = true;
+
+    /* labels */
+    const pu = (key, c, h, wld, dx, dy) => put(key, c, h, wld, used, dx, dy);
+    if (F.spa && z < 0.6) {
+      pu('s1', 'spa', 'Feel', [YOU[0] - 0.55, 1.75, YOU[2]]); pu('s2', 'spa', 'See', [YOU[0], 2.15, YOU[2]]); pu('s3', 'spa', 'Do', [YOU[0] + 0.55, 1.75, YOU[2]]);
+    }
+    if (F.label && z > 0.5 && z < 2.6) pu('ly', 'who', F.self === 'fused' && s.fuse > 0.5 ? 'You?' : 'You', [YOU[0], 2.0, YOU[2]], 0, -6);
+    if (F.label && F.self === 'solo' && s.shell > 0.5 && z < 2.6) pu('lsolo', 'mode', 'Only me', [YOU[0] + 0.9 * Math.min(sc, 3), 0.4, YOU[2]]);
+    if (F.label && F.self === 'fused' && s.fuse > 0.5 && z < 2.6) pu('lfused', 'mode', 'Your light faded into the crowd', [YOU[0] + 1.0, 0.3, YOU[2] + 0.5]);
+    if (F.label && z >= 3.5) pu('lhere', 'who', 'You are here', [0, 0.5, 0], 0, -26);
+    if (F.label && ringOn && z > 1.4 && z < 3.4) pu('lwe', 'mode we', F.self === 'fused' ? 'A we, without a me' : 'Your we', [YOU[0] + RR * Math.sin(ST.yaw + 0.5), 0.2, (L === 1 ? YOU[2] - 2.6 : 0) + RR * Math.cos(ST.yaw + 0.5)]);
+
+    Rr.setClearColor(night, 1); Rr.clear(); Rr.render(main, cam);
+    for (const key in labEls) if (!used.has(key)) labEls[key].style.display = 'none';
+    showLevel();
+  };
+  X.anim = () => false;
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+
+/* ================= the flat picture, when 3D isn't available: the same states, drawn in 2D ================= */
+const ftxt = (x, y, t, col, size = 12, w = 700) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="${w}" fill="${col}">${esc(t)}</text>`;
+function fpill(x, y, t, col = '#1E4D47', size = 12, vw = 9999) { const w = t.length * size * 0.56 + 16; x = clamp(x, w / 2 + 4, vw - w / 2 - 4); return `<rect x="${x - w / 2}" y="${y - size - 3}" width="${w}" height="${size + 10}" rx="${(size + 10) / 2}" fill="#F6F1E7" stroke="${col}" stroke-width="1.5"/>${ftxt(x, y, t, col, size)}`; }
+function drawFlat() {
+  const fe = flat; if (!fe.clientWidth) return;
+  const vw = fe.clientWidth, vh = fe.clientHeight, F = ST.F, dark = isDark();
+  const ink = dark ? '#EEE8DC' : '#1E4D47', faint = dark ? '#3C5450' : '#C9D3CE';
+  const top = 60, cx = vw / 2, cy = top + (vh - top - 30) / 2, maxR = Math.min(vw / 2 - 16, (vh - top - 40) / 2);
+  const L = Math.round(sm.z), self = F.self;
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg"><rect width="${vw}" height="${vh}" fill="${dark ? '#0F1C1A' : '#1C3338'}"/>`;
+  const rr = (i) => maxR * (0.16 + 0.168 * i);
+  for (let i = 1; i <= 5; i++) {
+    const on = i <= L && self !== 'solo', cur = i === L;
+    s += `<circle cx="${cx}" cy="${cy}" r="${rr(i)}" fill="none" stroke="${on ? (self === 'fused' ? '#9AA3A0' : '#3E8E74') : faint}" stroke-width="${cur ? 4 : 1.5}" ${on ? '' : 'stroke-dasharray="4 6"'}/>`;
+    if (cur || i === 5) s += fpill(cx, cy - rr(i) + 6, LV[i].n, cur ? '#1E4D47' : '#7D8A86', cur ? 13 : 11, vw);
+  }
+  /* people on your ring, and the links to them */
+  if (L >= 1) for (let k = 0; k < 6; k++) {
+    const a = -Math.PI / 2 + (k + 0.5) * Math.PI / 3, px = cx + Math.cos(a) * rr(Math.min(L, 2)), py = cy + Math.sin(a) * rr(Math.min(L, 2));
+    if (sm.links > 0.5) s += `<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="${self === 'fused' ? '#9AA3A0' : '#3E8E74'}" stroke-width="3"/>`;
+    s += `<circle cx="${px}" cy="${py}" r="7" fill="${F.power || k < F.porch ? '#F2D58A' : '#2F3B3F'}" stroke="#F6F1E7" stroke-width="1.5" opacity="${self === 'solo' ? 0.5 : 1}"/>`;
+  }
+  if (sm.shell > 0.5) s += `<circle cx="${cx}" cy="${cy}" r="26" fill="rgba(185,212,204,.25)" stroke="#B9D4CC" stroke-width="2"/>` + fpill(cx, cy + 50, 'Only me', '#7D8A86', 12, vw);
+  const meOn = sm.me > 0.5;
+  s += `<circle cx="${cx}" cy="${cy}" r="11" fill="${meOn ? '#C2603A' : 'none'}" stroke="${meOn ? '#F6F1E7' : '#9AA3A0'}" stroke-width="3" ${meOn ? '' : 'stroke-dasharray="3 3"'}/>`;
+  s += fpill(cx, cy - 22, self === 'fused' && !meOn ? 'You?' : 'You', '#1E4D47', 12, vw);
+  if (self === 'fused' && !meOn) s += fpill(cx, cy + 50, 'Your light faded into the crowd', '#7D8A86', 12, vw);
+  if (F.spa && L === 0) ['Feel', 'See', 'Do'].forEach((t, k) => (s += fpill(cx + (k - 1) * 62, cy + 46, t, '#C2603A', 13, vw)));
+  if (!F.power) s += fpill(cx, vh - 20, `Blackout${F.porch ? ': porches lighting up' : ''}`, '#47524F', 12, vw);
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = s + '</svg>';
+  $('#lvl').hidden = true;
+}
+
+/* ================= lesson helpers (shared with Chapters 19 to 24) ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 5;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.innerHTML = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else if (o[2] === false) { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex, rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    const ok = Array.isArray(r[1]) ? r[1].includes(+b.dataset.j) : +b.dataset.j === r[1];
+    if (ok) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.innerHTML = r[2]; onEach && onEach(+row.dataset.i, +b.dataset.j); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.innerHTML = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+
+/* ---------------- setting the scene for a screen ---------------- */
+function stage(o = {}) { ST.F = Object.assign(mkF(), o); ST.yaw = 0; ST.pitch = 0; zoomed(); placeOverlays(); dirty(); }
+const setF = (o) => { Object.assign(ST.F, o); zoomed(); placeOverlays(); dirty(); };
+const pickBind = (sel, fn) => screenEl.querySelectorAll(sel + ' button').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset.k, b); }));
+/* the zoom buttons in the panel: every place has a button, so no pinch is ever needed */
+const zoomRow = (max = 5) => `<div class="zoom" role="group" aria-label="Zoom to a place">${LV.slice(0, max + 1).map((l, i) => `<button type="button" data-z="${i}" aria-pressed="false">${l.n}</button>`).join('')}</div>`;
+let onZoom = null;
+zoomed = () => { const L = Math.round(ST.F.z); screenEl.querySelectorAll('.zoom button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.z === L))); onZoom && onZoom(L); };
+function bindZoom(fn) { onZoom = fn || null; screenEl.querySelectorAll('.zoom button').forEach((b) => (b.onclick = () => { clearTimers(); setZ(+b.dataset.z, true); })); zoomed(); }
+const ZCAP = ['<b>You.</b> Your own small light: what you feel, how you see, what you do.', '<b>Your home.</b> The people you live with.', '<b>Your street.</b> Neighbours, some you barely know.', '<b>Your town.</b> Thousands of homes, most of them strangers’.', '<b>All people.</b> Every light on the planet.', '<b>All life.</b> Every living thing on Earth.'];
+/* the powers-of-ten zoom, one place at a time; with reduced motion it steps without gliding */
+function playZoom(from, to, onDone, caps = true) {
+  clearTimers(); setZ(from); let z = from; const dir = to > from ? 1 : -1;
+  const step = () => {
+    if (caps) caption(ZCAP[Math.round(z)], 2600);
+    if (z === to) { onDone && later(onDone, 1400); return; }
+    later(() => { z += dir; setZ(z); zoomed(); step(); }, RM ? 2200 : 2000);
+  };
+  step();
+}
+
+/* ================= the lesson ================= */
+const done = {};
+let scenePick = -1;     /* what you did in the blackout; kept only while the page is open */
+const SCENE = [
+  'Stay inside and wait it out on your own.',
+  'Go out and help every house on the street, and leave your family waiting in the dark.',
+  'Take your flashlight, check on the older neighbour next door, then head back in to your family.',
+  'Find a working phone and post: “Anyone know what’s going on?”'
+];
+const S = [];
+const NSTEP = 10;
+const stepTag = (n) => layer(3, `step ${n} of ${NSTEP}`);
+const MODEBTN = `<div class="pick" id="pk"><button type="button" data-k="solo" aria-pressed="false"><i style="background:#7D8A86"></i>Solo</button><button type="button" data-k="fused" aria-pressed="false"><i style="background:#9AA3A0"></i>Fused</button><button type="button" data-k="mwe" aria-pressed="false"><i style="background:#3E8E74"></i>MWe</button></div><p class="what" id="wt" aria-live="polite"></p>`;
+const MODETXT = {
+  solo: '<b>Solo:</b> your light is on, but nothing links it to anyone. A glass shell at your skin.',
+  fused: '<b>Fused:</b> you’re linked to everyone, but your own light has faded into the crowd.',
+  mwe: '<b>MWe:</b> your light is on, and it’s linked: to your street, and beyond.'
+};
+const bindModes = (z = 2) => pickBind('#pk', (k) => { setF({ self: k, z }); $('#wt').innerHTML = MODETXT[k]; });
+
+/* ---------------- Part 1: the blackout, the gist and the shape ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Go to your street', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 12, before the lights go out.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Four things you need</b>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws on his books, mostly <i>Aware</i>, <i>Brainstorm</i>, the <i>Pocket Guide to Interpersonal Neurobiology</i>, <i>The Developing Mind</i> and his video course.</p>
+   <p><b>Chapter 6, the Wheel of Awareness.</b> The hub is your awareness; the rim is everything you can be aware of. Its fourth part is your connection to other people and to the planet.</p>
+   <p><b>Chapter 10, rupture and repair.</b> When someone helps you feel seen, safe and soothed, you come to feel secure with them. After a break between you, coming back to repair it is what matters.</p>
+   <p><b>Chapter 12, the domains of integration.</b> Health comes from letting parts be different and then linking them, in nine areas of life. The ninth is identity: you as a “me”, and part of a larger “we”.</p></div>`,
+  enter() { stage({ z: 0, self: 'none', label: 1 }); },
+  bind() { quiz($('#q'), 'In Chapter 12, what is the one move behind every domain of integration?', [
+    ['Let the parts be different, then link them.', 'Yes. Keep that move in mind: this chapter does it with who you are.', true],
+    ['Make all the parts the same.', 'That’s blending, and it loses the differences. Try again.', false],
+    ['Keep each part separate.', 'That loses the links. Try again.', false]], () => pass()); } });
+
+S.push({ id: 'scene', part: 1, name: 'The blackout', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>A blackout on your street</h2>
+  <p class="key">A weeknight at home. Then the power goes.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>What do you do?</b>
+   <p class="small">There’s no wrong answer. Your choice comes back at the end, and nothing is saved.</p>
+   <div class="opts" id="pk2">${SCENE.map((t, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${t}</button>`).join('')}</div>
+   <p class="fb" id="pfb" role="status"></p></div>`,
+  enter() { stage({ z: 0.6, self: 'none' }); },
+  bind() {
+    paced($('#pc'), [
+      ['A weeknight. You’re home; the house is warm and bright.', 3400],
+      ['Click. Every light goes out. The fridge stops humming.', 3800, () => setF({ power: 0, porch: 0 })],
+      ['Your phone is nearly dead. Then it’s dark too.', 3600],
+      ['You look outside. The whole street is black.', 3600, () => setZ(1.7)],
+      ['A flashlight beam swings across the road. Then another.', 3800, () => setF({ flash: 1 })],
+      ['Neighbours you barely know are stepping out of their doors.', 4400]
+    ], () => { setF({ power: 0, porch: 0, flash: 1, z: 1.7 }); $('#q').hidden = false; later(() => reveal($('#q')), 150); });
+    screenEl.querySelectorAll('#pk2 .opt').forEach((b) => (b.onclick = () => {
+      scenePick = +b.dataset.i; screenEl.querySelectorAll('#pk2 .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#pfb').textContent = 'Hold on to that. We’ll come back to the street at the end.'; reveal($('#pfb')); pass();
+    }));
+  } });
+
+S.push({ id: 'known', part: 1, name: 'Something you know', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Start from something you know</h2>
+  <p class="key">On a map on your phone, you can zoom out from your own little dot.</p>
+  <p>Your dot, your street, your town, the whole planet. As you zoom out, your dot doesn’t disappear. It becomes one point in a much bigger picture.</p>
+  <div class="try"><b>Zoom out from your skin.</b><p class="small">Tap the places in order, or play the whole zoom. You can also pinch or scroll on the picture.</p>${zoomRow()}
+   <div class="row"><button type="button" class="btn ghost" id="play">Play the zoom</button></div></div>
+  <div class="aha" id="got" hidden><b>Where this chapter goes</b><p>It zooms out from who you are, the same way. Did you notice? Your small light stayed on the whole way, even with the whole planet in view.</p></div>`,
+  enter() { stage({ z: 0, self: 'none', power: 1 }); },
+  bind() {
+    bindZoom((L) => { if (L === 5) { got(); pass(); } });
+    $('#play').onclick = () => playZoom(0, 5);
+  } });
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The gist</h2>
+  <p class="gist">You are a “me”, with your own body, feelings and story, and you are part of a “we”: your people, your street, all of life. Siegel’s word for a self that keeps both, linked, is MWe.</p>
+  <p class="small">He points out that the M of “me”, flipped upside down, becomes a W.</p>
+  <div class="row"><button type="button" class="btn ghost" id="play">Watch your light link up</button></div>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ z: 0, self: 'none' }); },
+  bind() {
+    $('#play').onclick = () => { clearTimers(); setF({ self: 'none', z: 0 }); later(() => { setF({ self: 'mwe', z: 2 }); caption('<b>Your light stays on.</b> And it links: your home, your street.', 4800); }, 600); later(() => { setZ(4); caption('<b>All the way out,</b> you’re still you, and part of it all.', 4800); }, 6200); };
+    quiz($('#q'), 'Checkpoint: which of these is MWe?', [
+      ['You care for your own life, and for people far beyond your own skin.', 'Yes: a me and a we, both kept, linked.', true],
+      ['You give yourself up completely for the group.', 'That loses the me. MWe keeps both. Try again.', false],
+      ['You need no one; you’re fine on your own.', 'That loses the we. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape</h2>
+  <div class="shape"><p><b>Your me</b> is the small light that stays on: what it feels like to be you, how you see things, and what you choose to do.</p>
+  <p><b>Your we</b> is everything that light links to, from your home out to all of life.</p>
+  <p><b>Three ways it can go:</b> solo (your light on, no links), fused (linked, but your light fades), or MWe (your light on, and linked).</p></div>
+  <p class="small">Tap each one to see it on your street.</p>
+  ${MODEBTN}
+  <div class="try"><b>Checkpoint: which one is this?</b><div id="srt"></div></div>
+  <p class="small">Only need the gist today? <button type="button" class="link" id="jump">Jump to the wrap-up</button></p>`,
+  enter() { stage({ z: 2, self: 'none' }); },
+  bind() {
+    bindModes(2);
+    sortRows($('#srt'), [
+      ['Your light is on, but nothing links it to anyone.', 0, 'Yes: solo. A me with no we.', 'Look for what’s missing: the links. Look again.'],
+      ['You’re linked to everyone, but your own light has faded.', 1, 'Yes: fused. A we with no me.', 'Look for what’s missing: your own light. Look again.'],
+      ['Your light is on, and it’s linked.', 2, 'Yes: MWe. Both kept, linked.', 'Both are here: the light and the links. Look again.']
+    ], ['Solo', 'Fused', 'MWe'], () => pass(), (i) => setF({ self: ['solo', 'fused', 'mwe'][i] }));
+    $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'wrap'));
+  } });
+
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'You’re a me and a we at the same time. Siegel’s word for keeping both, linked, is MWe. A self can also go solo (no links) or fused (no me).'),
+  enter() { stage({ z: 2, self: 'mwe' }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2: your me, your we, and losing the balance ---------------- */
+S.push({ id: 'spa', part: 2, name: 'Step 1: your me', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(1)}<h2>Your me: feel, see, do</h2>
+  <p class="key">Siegel describes the self as a center of three things: what you feel, your point of view, and what you set in motion.</p>
+  <p>He calls it SPA. <b>Subjective experience:</b> the felt texture of being you. <b>Perspective:</b> your point of view, the way you take things in. <b>Agency:</b> being the one who starts things and acts.</p>
+  <p class="small">In one workshop he spells the S as Sensation, to stress that being you starts in the body.</p>
+  <div class="try"><b>Back in the blackout: feel, see or do?</b><div id="srt"></div></div>
+  ${deeper('<p>Siegel suggests your sense of self may be these three, plus your awareness of them.</p><p>Where do trust and belonging come from? From being met, he writes: your experience honored, your point of view respected, your agency held with care.</p><p>And your me needs looking after: your body, your sleep, your own history. Belonging to a we never means letting it go.</p>')}`,
+  enter() { stage({ z: 0, self: 'none', spa: 1, power: 0, porch: 0, flash: 1 }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['The sudden cold and quiet, and how it feels to you', 0, 'Yes: subjective experience, the felt texture of being you.', 'This one is about how it feels inside. Look again.'],
+      ['To you the dark street feels eerie; to the child next door it’s an adventure', 1, 'Yes: perspective. Same street, two points of view.', 'This one is about how each person sees it. Look again.'],
+      ['You pick up the flashlight and open the door', 2, 'Yes: agency. You set something in motion.', 'This one is about acting. Look again.']
+    ], ['Feel', 'See', 'Do'], () => pass());
+  } });
+
+S.push({ id: 'we', part: 2, name: 'Step 2: your we is real too', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(2)}<h2>Your we is real too</h2>
+  <p class="key">Siegel’s view: your self lives in your body and in your relationships. It isn’t only inside your skin.</p>
+  <p>Your mind, he says, flows within you and between you and other people, so your self does too. He stresses that he means this as science, not as a nice image.</p>
+  ${propLine('Siegel’s view, built from the research he draws together. Most of us were taught to draw the line at the skin.')}
+  <div class="row"><button type="button" class="btn ghost" id="draw">Draw your links</button></div>
+  <div class="aha"><b>I had no idea</b><p>Being left out activates some of the same brain areas as physical pain. Siegel reads this as a sign that your body’s self and your social self share wiring.</p></div>
+  <p>Studies of long life, happiness and health keep finding the same thing near the top: the people who support you. Relationships, Siegel says, aren’t the icing; they’re the cake.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ z: 2, self: 'none', power: 0, porch: 0, flash: 1 }); },
+  bind() {
+    $('#draw').onclick = () => { setF({ self: 'mwe' }); caption('<b>Your we:</b> the people your light links to.', 4000); };
+    quiz($('#q'), 'A friend leaves you out, and it really hurts. Why might that be?', [
+      ['Being left out uses some of the same brain areas as a physical hurt.', 'Yes. We’re built to belong, so being left out hurts for real.', true],
+      ['You’re too sensitive.', 'Siegel would say it hurts because belonging is wired into us. Try again.', false],
+      ['It only hurts if you let it.', 'The hurt comes from how we’re wired, not from a choice. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'rats', part: 2, name: 'Extra: alone or together', next: 'Next', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: alone or together</h2>${extraNote}
+  <p class="key">A famous experiment with rats.</p>
+  <p>Some rats lived alone. Others lived with other rats. All of them were offered food and water, and also cocaine.</p>
+  <div class="try" id="q"></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>The rats living alone chose the cocaine over food and water, and died. The rats with company chose the food and water. Siegel’s point: we’re deeply social animals, and being cut off feeds addiction.</p></div>`,
+  enter() { stage({ z: 0, self: 'solo' }); },
+  bind() {
+    quiz($('#q'), 'Guess first: which rats chose the cocaine?', [
+      ['The rats living alone', 'Yes.', true],
+      ['The rats living together', 'Not these. Guess again.', false],
+      ['Both, the same', 'There was a difference. Guess again.', false]], () => { got(); setF({ self: 'mwe', z: 1 }); });
+  } });
+
+S.push({ id: 'balance', part: 2, name: 'Step 3: two ways off balance', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(3)}<h2>Two ways to lose your balance</h2>
+  <p class="key">A self can lose the we and go solo. Or it can lose the me and fuse.</p>
+  <p>Siegel pictures the two extremes. Too separate: like a rock, unaffected, cut off from feeling. Too merged: confused and always dependent, like an infant. The goal, he writes, is a solid me within a lively, supportive we.</p>
+  <p>Living “all about me” leads toward despair and meaninglessness. Connection with no me of your own shows up as burnout, or as relationships where people get lost in each other.</p>
+  <p>Linking isn’t blending: you can join a we without losing the me.</p>
+  ${MODEBTN}
+  <div class="try"><b>Solo, fused or MWe?</b><div id="srt"></div></div>`,
+  enter() { stage({ z: 2, self: 'mwe' }); },
+  bind() {
+    bindModes(2);
+    sortRows($('#srt'), [
+      ['“I don’t need anybody.”', 0, 'Yes: solo. A me cut off from the we.', 'This one has no we in it. Look again.'],
+      ['You’ve gone along with everyone for so long, you don’t know what you think any more.', 1, 'Yes: fused. The me got lost.', 'Look for what’s missing here: your own view. Look again.'],
+      ['You look after your own sleep and story, and you show up for your neighbours.', 2, 'Yes: MWe. Both kept, linked.', 'Both are here. Look again.']
+    ], ['Solo', 'Fused', 'MWe'], () => pass(), (i) => setF({ self: ['solo', 'fused', 'mwe'][i] }));
+  } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, 'Your me is what you feel, how you see and what you do. Your we is real too: belonging is wired into you. Lose the we and you go solo; lose the me and you fuse.'),
+  enter() { stage({ z: 1, self: 'mwe' }); BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 3: the solo self, two caves, a wider circle ---------------- */
+S.push({ id: 'story', part: 3, name: 'Step 4: the hidden story', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(4)}<h2>Where the solo self comes from</h2>
+  <p class="key">Siegel calls the solo self a hidden story our culture tells: that each of us is a separate self.</p>
+  <p>Messages from family, school and media say the self lives only inside your body. The brain takes them in. Over time they leave what Siegel calls “synaptic shadows”, and the story starts to feel like plain fact.</p>
+  <p>Einstein called the separate self an “optical delusion”. Siegel adds a modern twist: people can feel more and more alone while being more connected online than ever.</p>
+  <div class="soft"><p>When part of who you are isn’t welcome around you, being different can start to feel like not belonging. Siegel calls that a missing link. It hurts, and it can bring shame, as if you were the problem. You aren’t.</p></div>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ z: 2, self: 'solo' }); },
+  bind() {
+    quiz($('#q'), 'In Siegel’s view, where does the feeling that you’re only your skin come from?', [
+      ['Messages from culture, family and media, which shape the brain over time.', 'Yes. It’s a story we soak up, and it can change.', true],
+      ['It’s simply how things are.', 'Siegel argues the self is also relational. Try again.', false],
+      ['From people being selfish.', 'He doesn’t blame people: it’s a story we absorb. Try again.', false]], () => { pass(); setF({ self: 'mwe' }); });
+  } });
+
+S.push({ id: 'caves', part: 3, name: 'Step 5: two caves, one Earth', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(5)}<h2>Two caves, one Earth</h2>
+  <p class="key">Evolution gave us a pull toward our own group, and a wariness of others.</p>
+  <p>Siegel tells it as two caves. People in Cave A protected and cared for each other. People from Cave B might be danger. That instinct helped our ancestors survive.</p>
+  <p>It’s still in us. In studies, even a hidden hint of threat made people kinder to those like them and more hostile to those who weren’t.</p>
+  <p>But Siegel adds Darwin’s deeper point: survival favors the most collaborative. We’re built to cooperate too. And today we all share one cave: Earth.</p>
+  <div class="row"><button type="button" class="btn ghost" id="earth">Zoom out to one Earth</button></div>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ z: 3, self: 'mwe' }); },
+  bind() {
+    $('#earth').onclick = () => { setZ(4, true); caption('<b>One cave:</b> the same air, the same water.', 4200); };
+    quiz($('#q'), 'In Siegel’s cave story, what did evolution leave in us?', [
+      ['Both: a pull toward our own group, and a deep drive to cooperate.', 'Yes. Both are real, and awareness lets you choose which leads.', true],
+      ['Only selfishness.', 'He says we’re built to collaborate too. Try again.', false],
+      ['Nothing that matters today.', 'The pull toward our own group still shows up in studies. Try again.', false]], () => pass());
+  } });
+
+const FACE = (on, label) => `<svg viewBox="0 0 200 120" class="facesvg" role="img" aria-label="${label}"><circle cx="70" cy="62" r="40" fill="#DCE6E0" stroke="#1E4D47" stroke-width="3"/><circle cx="56" cy="56" r="4" fill="#1E4D47"/><circle cx="84" cy="56" r="4" fill="#1E4D47"/><path d="M54 78q16 10 32 0" fill="none" stroke="#1E4D47" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="40" r="16" fill="${on === 1 ? '#D9A43A' : on === 2 ? 'none' : '#2F3B3F'}" stroke="${on ? '#C2603A' : '#7D8A86'}" stroke-width="3" ${on === 2 ? 'stroke-dasharray="5 4"' : ''}/><text x="150" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#47524F">Empathy</text><text x="150" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#47524F">circuits</text></svg>`;
+S.push({ id: 'switch', part: 3, name: 'Extra: your empathy switch', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: your empathy switch</h2>${extraNote}
+  <p class="key">Brain scans show something striking about empathy.</p>
+  <div class="facebox" id="face">${FACE(0, 'A face, and the empathy circuits, off')}</div>
+  <div class="pick" id="pk"><button type="button" data-k="like" aria-pressed="false">Someone like me</button><button type="button" data-k="unlike" aria-pressed="false">Someone not like me</button><button type="button" data-k="notice" aria-pressed="false">Notice it</button></div>
+  <p class="what" id="wt" aria-live="polite">Tap each one.</p>`,
+  enter() { stage({ z: 4, self: 'mwe' }); },
+  bind() {
+    const T = {
+      like: [1, 'Seeing someone like us lights up empathy circuits in the front of the brain.'],
+      unlike: [0, 'Show the <b>same face</b> with a hint that the person isn’t like us, and that area goes quiet.'],
+      notice: [2, 'Siegel’s way out is awareness. Noticing pulls you off automatic pilot and gives your thinking brain <b>a chance</b> to step in.']
+    };
+    pickBind('#pk', (k) => { $('#face').innerHTML = FACE(T[k][0], 'A face, and the empathy circuits'); $('#wt').innerHTML = T[k][1]; });
+  } });
+
+S.push({ id: 'circle', part: 3, name: 'Step 6: widen the circle', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(6)}<h2>Widen the circle</h2>
+  <p class="key">Start with people like you. Siegel says don’t stop there.</p>
+  <p>His challenge: keep your own body-centered me, and widen your circles of concern. I live in my body, in my connections, and in others. People like me are a good starting place, not the end point.</p>
+  <p>The Yes Brain calls this growing your circle of concern: noticing what people outside your usual circle might need.</p>
+  <div class="try"><b>Widen yours: zoom out to all people.</b>${zoomRow(4)}</div>
+  <div class="aha" id="got" hidden><b>Same light, bigger circle</b><p>Your light didn’t shrink as the circle grew. That’s the point: widening the we doesn’t cost you the me.</p></div>`,
+  enter() { stage({ z: 1, self: 'mwe' }); },
+  bind() { bindZoom((L) => { if (L >= 4) { got(); pass(); } }); } });
+
+const ERAS = [
+  ['Storytelling humans, painting on cave walls', 'about 40,000 years'],
+  ['Homo sapiens, our own species', 'about 200,000 years or more; estimates vary widely'],
+  ['Hominins, our wider human family', 'about 6 million years'],
+  ['Primates', 'about 65 million years'],
+  ['Mammals', 'about 200 million years'],
+  ['All life on Earth: plants, fungi, animals', 'the widest circle']
+];
+S.push({ id: 'time', part: 3, name: 'Extra: the circle across time', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: the circle across time</h2>${extraNote}
+  <p class="key">Siegel widens the circle back through time. How far back does your we go?</p>
+  <div class="eras" id="eras">${ERAS.map((e, i) => `<button type="button" data-i="${i}" aria-pressed="false"><b>${e[0]}</b><span>${e[1]}</span></button>`).join('')}</div>
+  <p class="small">Tap each circle, from the narrowest out.</p>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>If the circle is about having a mind that’s aware, Siegel says it may have to include the octopus, whose line branched off long before animals with backbones.</p><p>Loving our children, wondering what life means: these belong to all humans. So drawing the circle narrower than that, he says, comes from a feeling, not from evolution.</p></div>`,
+  enter() { stage({ z: 4, self: 'mwe' }); },
+  bind() {
+    const seen = new Set();
+    screenEl.querySelectorAll('#eras button').forEach((b) => (b.onclick = () => {
+      const i = +b.dataset.i; seen.add(i);
+      screenEl.querySelectorAll('#eras button').forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.i <= i)));
+      setZ(i < 5 ? 4 : 5, true); caption(`<b>${ERAS[i][0]}:</b> ${ERAS[i][1]}.`, 3800);
+      if (seen.size >= 3 || i === 5) got();
+    }));
+  } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, 'Our culture teaches a solo self, and evolution gave us a pull toward our own cave, along with a drive to cooperate. Awareness, and a wider circle, let your we grow without costing your me.'),
+  enter() { stage({ z: 4, self: 'mwe' }); BK && BK.finish(3, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 4: many selves, how a we grows, kindness, inner-inter-intra ---------------- */
+S.push({ id: 'many', part: 4, name: 'Step 7: many me’s', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(7)}<h2>Many me’s</h2>
+  <p class="key">Even one person has many selves, and that’s normal.</p>
+  <p>Siegel calls the self a plural verb: “selfing”, always becoming, linked with other people. One single, never-changing self is an illusion the mind tries to create. A child has to be different with parents, with friends, with teachers.</p>
+  <p>He lists selves that grow from states we repeat: a private inner self and a public outer one, a self for belonging, one for standing, one for staying safe, one for thinking and learning, and more.</p>
+  <div class="try"><b>The pulls can clash. Whose is this?</b><div id="srt"></div></div>
+  ${deeper('<p>Siegel has a self that loves solitude: he goes to a cabin for five days to write and walk. He sees it as a side of him he’s always had, not a problem to fix.</p><p>Health, he says, isn’t having one self. It’s how your many selves link up across time and places.</p><p>Young teens often notice that their roles clash before they can settle it. That gap may simply be part of growing up.</p>')}`,
+  enter() { stage({ z: 0, self: 'mwe', spa: 1 }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['Wants to master new things, and to feel safe with what’s familiar', 0, 'Yes: Siegel’s example of a child.', 'Think of the youngest one. Look again.'],
+      ['Needs a group of friends, and to be their own person', 1, 'Yes: Siegel’s example of a teenager.', 'Think of who needs a peer group most. Look again.'],
+      ['Wants to stand out at work, and to be part of the team', 2, 'Yes: Siegel’s example of a young professional.', 'Think of work. Look again.']
+    ], ['A child', 'A teenager', 'A young professional'], () => pass());
+  } });
+
+S.push({ id: 'routes', part: 4, name: 'Step 8: how we come to belong', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(8)}<h2>How we come to belong</h2>
+  <p class="key">Siegel traces how a we grows, from before birth.</p>
+  <p>The first we is in the womb: just being, with nothing to do. After birth, most people grow into a we of family, then a wider village or culture. In some cultures a child’s we is a few people; in others, a whole village.</p>
+  <p>Some move toward a solo identity, “I’m not part of any we”, perhaps growing out of an avoidant start (Chapter 14). Some become the caregiver: a child who had to look after a struggling parent may find aliveness in meeting others’ needs, and never got to be a child with needs.</p>
+  <div class="try" id="q"></div>
+  ${deeper('<p>Siegel links identity to attachment (Chapter 14). Secure attachment tends to bring a coherent identity: at ease in your skin, sure you can reach out. Avoidant, a disconnected one: “I don’t need people.” Ambivalent, a confused one: needs are felt, but it’s unsure anyone, even you, can meet them.</p><p>These are adaptations, not verdicts. Chapter 14 shows how they can change.</p>')}`,
+  enter() { stage({ z: 1, self: 'mwe' }); },
+  bind() {
+    quiz($('#q'), 'In Siegel’s telling, where is the very first we?', [
+      ['In the womb, before birth.', 'Yes: a we of pure being, before anything needs doing.', true],
+      ['At school, with friends.', 'That comes much later. Try again.', false],
+      ['Only once you marry.', 'Much earlier than that. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'kind', part: 4, name: 'Step 9: kindness', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(9)}<h2>Kindness: the link you can see</h2>
+  <p class="key">Siegel: kindness and compassion are integration made visible.</p>
+  <p>Kindness, he writes, is how we honor and support each other’s vulnerability, offered without expecting anything back. It comes easily when you sense another person as part of a larger whole you belong to.</p>
+  <p>He even renames self-compassion “inner compassion”, and compassion for others “inter compassion”: one self, both ways.</p>
+  <p>Awe, gratitude and compassion connect us to something larger. Saying thank you, the research he cites suggests, registers that you belong to a meaningful community.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ z: 2, self: 'mwe', power: 0, porch: 6, flash: 1 }); },
+  bind() {
+    quiz($('#q'), 'Which is kindness in Siegel’s sense?', [
+      ['Helping someone, expecting nothing back, because you’re both part of a larger whole.', 'Yes. And he adds: kindness is strength, a deep source of courage and resilience.', true],
+      ['Helping someone so they owe you one.', 'Kind acts, he writes, expect nothing in return. Try again.', false],
+      ['Being soft, a kind of weakness.', 'He says the opposite: kindness is a source of strength. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'give', part: 4, name: 'Extra: spend it on whom?', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: spend it on whom?</h2>${extraNote}
+  <p class="key">In studies, people were given money. Some spent it on themselves; some spent it on others.</p>
+  <div class="try" id="q"></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>The people who spent it on others had longer-lasting happiness. Siegel: the more we help others, the healthier and happier we become. Giving helps the giver, as well as everyone around.</p></div>`,
+  enter() { stage({ z: 2, self: 'mwe' }); },
+  bind() {
+    quiz($('#q'), 'Guess first: whose happiness lasted longer?', [
+      ['Those who spent it on others', 'Yes.', true],
+      ['Those who spent it on themselves', 'Not these. Guess again.', false]], () => got());
+  } });
+
+S.push({ id: 'intra', part: 4, name: 'Step 10: inner, inter, intra', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(10)}<h2>Inner, inter, intra</h2>
+  <p class="key">Siegel names three levels: your inner self, your inter self, and the wholeness of both.</p>
+  <p><b>Inner:</b> your own feel, see and do. <b>Inter:</b> the same three for the we: what you feel, see and do together. <b>Intra:</b> both linked into one flow, each keeping its own shape. He calls that an intraconnected identity. That’s MWe.</p>
+  <p>Inner and inter, he adds, are only labels for where to look. They aren’t walls.</p>
+  ${propLine('Intraconnected is one of Siegel’s newer ideas.')}
+  <div class="row"><button type="button" class="btn ghost" id="three">Show the three</button></div>
+  <div class="try"><b>Checkpoint: inner, inter or intra?</b><div id="srt"></div></div>
+  ${deeper('<p>Siegel’s acronym for an integrated MWe is <b>SIBLING</b>, as if we were siblings in the family of all living beings: Self, Identity, Belonging, Love, Intraconnected, Noesis (knowing the facts: we have a body, and we are part of nature) and G (he offers gnosis, Gaia or generative, and invites you to choose your own).</p><p>His clinical tools ask “Who are MWe?” through three elements: self, identity and belonging.</p><p>Hope, he writes, can come from a goal, a sense of agency, people who support you, and a path with a purposeful project: a me that can act, with a we behind it.</p><p>A man named Zachary began asking: how do my connections support others? How does working with others make me part of a larger whole? How does my work make a better world, now and for those after me?</p>')}`,
+  enter() { stage({ z: 0, self: 'mwe', spa: 1 }); },
+  bind() {
+    $('#three').onclick = () => {
+      clearTimers(); setF({ z: 0, spa: 1, self: 'none' }); caption('<b>Inner:</b> your own feel, see and do.', 3600);
+      later(() => { setF({ z: 2, spa: 0, self: 'mwe' }); caption('<b>Inter:</b> the we, linked.', 3600); }, 3800);
+      later(() => { setZ(5); caption('<b>Intra:</b> both, one flow, out to all of life.', 4200); }, 7600);
+    };
+    sortRows($('#srt'), [
+      ['Knowing your own feelings, body and point of view', 0, 'Yes: inner.', 'This one is about you on your own. Look again.'],
+      ['The links between you and your people', 1, 'Yes: inter.', 'This one is about what’s between you. Look again.'],
+      ['The wholeness of both together: you, within all you’re part of', 2, 'Yes: intra, the intraconnected MWe.', 'This one holds both. Look again.']
+    ], ['Inner', 'Inter', 'Intra'], () => pass());
+  } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, 'You have many selves, and a we that grew from before birth. Kindness is the link made visible. Inner, inter, intra: you, the we, and the wholeness of both.'),
+  enter() { stage({ z: 5, self: 'mwe' }); BK && BK.finish(4, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 5: the challenge, back to the street, the wrap-up ---------------- */
+const KINDS = [['solo', 'Solo self: only me'], ['fused', 'Fused: lost in the we'], ['mwe', 'MWe: me and we, linked']];
+/* each story: the books' own example in "you" form, the answer the books give, and their reading */
+const MOMS = [
+  { t: '“I don’t need anyone”', story: 'You feel alone in the world, and you tell yourself that’s fine: “I don’t need anyone. I’m not part of any we.” When your partner wants to be close, it’s hard for both of you.',
+    right: 'solo', book: 'Siegel calls this a solo identity: “I’m not part of any we.” It can grow out of an avoidant start, as a way to cope. It makes closeness hard for a partner who wants it.' },
+  { t: 'Nothing left', story: 'You look after everyone: your family, your friends, the people at work. Their pain feels like your own pain. Lately you can’t tell what you feel, and you’re worn out.',
+    right: 'fused', book: 'Connection without a me of your own. Siegel names burnout in caregivers and in the helping professions: when you can’t tell your own inner experience from the other person’s, you get exhausted. Integration lets you feel with others and still care for yourself.' },
+  { t: 'From me to we?', story: 'You’ve worked hard to understand your own story. At a talk, the speaker says it’s time to move “from me to we”. You’re upset: do you have to give up your own self now? Then the speaker changes it: not “only we”, but “also we”.',
+    right: 'mwe', book: 'This happened to Siegel. A student objected to his talk “From Me to We”, and he saw she was right: belonging to a we doesn’t mean losing the me. Out of that exchange came the word MWe.' },
+  { t: 'The likes', story: 'You post a photo of your best moment and keep checking it. How many people liked it? Everyone else’s photos look happier than your life, and you feel not quite enough.',
+    right: 'solo', book: 'Siegel describes social media pulling attention onto a self-image: comparing, needing to be seen, feeling incomplete. Each post can give a small rush that keeps the focus on “me”. Busy with yourself, and lonelier for it.' },
+  { t: 'Five days alone', story: 'Every year you go away on your own for a few days, to write and walk. You love the quiet, and you come home glad to see everyone.',
+    right: 'mwe', twist: 1, book: 'A twist: time alone isn’t a solo self. Siegel does exactly this, five days at a cabin to write and walk, and sees it as a side of him he’s always had. MWe needs a cared-for me: your body, your rest, your story.' },
+  { t: 'Disagree, together', story: 'Your family is planning something you think is a mistake. You say so clearly, and you also say: “We’re on the same side. Let’s work it out.”',
+    right: 'mwe', book: 'The newest version of The Whole-Brain Child adds this to its strategies: have your own ideas and disagree, with a “we” in mind. Two different views, still linked.' },
+  { t: 'A whole society', story: 'Zoom out. Picture a whole society living as if each person, and people as a whole, were separate from everything else: this is mine, not yours; take what we can.',
+    right: 'solo', far: 1, book: 'Siegel says the same pattern scales up. A separate, body-defined self, multiplied, turns life into gathering things for “me and mine” and guarding them from “you and yours”, a grave risk to the planet. He sees harm to nature as people setting themselves too far apart from the rest of life.' }
+];
+let momDone = MOMS.map(() => false);
+S.push({ id: 'chal', part: 5, name: 'Challenge: solo, fused or MWe?', next: 'Next', gate: true,
+  html: () => `${ptag(5)}<h2>Challenge: solo, fused or MWe?</h2>
+  <p class="key">Seven stories from the books. For each, is it a solo self, a fused self, or MWe?</p>
+  <div class="mtally" id="tl">${MOMS.map((m, i) => `<span>${i + 1}</span>`).join('')}</div>
+  <div class="mom" id="mom"></div>`,
+  enter() { stage({ z: 2, self: 'none' }); },
+  bind() {
+    let mi = momDone.findIndex((d) => !d); if (mi < 0) mi = 0;
+    const tally = () => screenEl.querySelectorAll('#tl span').forEach((s, i) => { s.className = momDone[i] ? 'done' : i === mi ? 'on' : ''; });
+    const show = () => {
+      const M = MOMS[mi]; tally(); clearTimers(); setF({ self: 'none', z: M.far ? 4 : 2 });
+      $('#mom').innerHTML = `<p class="mn">Story ${mi + 1} of ${MOMS.length}${M.far ? ', the far one' : ''}</p><h3>${M.t}</h3><p class="story">${M.story}</p>
+        <div class="opts" id="k1">${KINDS.map((k) => `<button type="button" class="opt" data-k="${k[0]}">${k[1]}</button>`).join('')}</div>
+        <p class="fb" role="status" id="f1"></p><div id="mb"></div>`;
+      screenEl.querySelectorAll('#k1 .opt').forEach((b) => (b.onclick = () => {
+        if (b.dataset.k === M.right) {
+          b.classList.add('right'); screenEl.querySelectorAll('#k1 .opt').forEach((x) => (x.disabled = true));
+          setF({ self: M.right }); $('#f1').innerHTML = ''; finish();
+        } else {
+          b.classList.add('wrong'); b.disabled = true; wobble($('#k1'));
+          $('#f1').textContent = M.twist && b.dataset.k === 'solo' ? 'Alone isn’t the same as solo. Look at how the story ends.' : 'That’s not how the books read it. Ask: is the me there? Is the we?';
+          reveal($('#f1'));
+        }
+      }));
+      const finish = () => {
+        $('#mb').innerHTML = `<div class="mbook"><p><b>The book:</b> ${M.book}</p></div><div class="row"><button type="button" class="btn ghost" id="mnext">${momDone.every((d, k) => d || k === mi) ? 'All seven done' : 'Next story'}</button></div>`;
+        momDone[mi] = true; tally(); if (momDone.every(Boolean)) pass();
+        $('#mnext').onclick = () => { const nx = momDone.findIndex((d) => !d); if (nx < 0) { go(cur + 1); return; } mi = nx; show(); reveal($('#mom'), true); };
+        reveal($('#mb'));
+      };
+    };
+    show();
+  } });
+
+const SCENEBACK = [
+  'Fine for a while; sometimes a quiet night in is just what you need. But if it’s always “I’ll manage alone”, Siegel would say you’re missing half of who you are: the we.',
+  'Big-hearted. But a we that costs you your own me, and your family their evening together, is linking without your own light. MWe looks after both.',
+  'That’s MWe in one move: you looked after a neighbour, and came back to your own. Siegel’s word for it is kindness: integration made visible.',
+  'Good for news. Siegel notes that people can feel more alone even while more connected online. Stepping outside is a different kind of link.'
+];
+S.push({ id: 'back', part: 5, name: 'Back to your street', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Back to your street</h2>
+  ${scenePick >= 0 ? `<p>You chose:</p><p class="choice">${SCENE[scenePick]}</p><p>${SCENEBACK[scenePick]}</p><p class="small">There was no wrong answer.</p>` : '<p>The blackout. The dark street. Neighbours you barely know, stepping out with flashlights.</p>'}
+  <p class="key">Replay the evening, with what you know now.</p>
+  <div class="try" id="pc">${pacedBox('About half a minute.', 'Replay it')}</div>`,
+  enter() { stage({ z: 1.7, self: 'none', power: 0, porch: 0, flash: 1 }); },
+  bind() {
+    paced($('#pc'), [
+      ['The street is dark. Your flashlight is in your hand.', 3400, () => setF({ z: 0.6, spa: 1 })],
+      ['You step out. You’re still you: the cold air, your own thoughts.', 3800],
+      ['Next door, the older neighbour’s porch is dark. You knock.', 3800, () => setF({ spa: 0, z: 1.7, porch: 2 })],
+      ['“I’m fine,” she says. “Thanks for checking.” She lights a candle.', 4200, () => setF({ porch: 4, self: 'mwe' })],
+      ['Across the road, someone lights another. Then another.', 4000, () => setF({ porch: 10, z: 2 })],
+      ['Porch by porch, the street lights up again.', 4000, () => setF({ porch: 18 })],
+      ['You go back in to your family. Your own light stayed on the whole time.', 4800, () => setF({ z: 0.4 })]
+    ], () => {});
+  } });
+
+S.push({ id: 'say', part: 5, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Say it in your own words</h2>
+  <p class="key">What is MWe? Explain it as if to a friend.</p>
+  <textarea class="say" id="sayT" aria-label="Your words" placeholder="MWe means…"></textarea>
+  <p class="small">Nothing you type is saved or sent.</p>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <div class="fb" id="cFb" role="status"></div>
+  <div id="chk" hidden><p class="small">Did yours include these? Tap the ones you said.</p><div class="checks">${['A me: your own body, feelings, point of view and story', 'A we: the people and the wider world you belong to', 'Both kept: not only me, and not only we', 'Linked, not blended', 'Solo and fused are the two ways off balance', 'Kindness is the link made visible'].map((t) => `<button type="button" aria-pressed="false"><i></i>${t}</button>`).join('')}</div></div>`,
+  enter() { stage({ z: 2, self: 'mwe' }); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').innerHTML = '<b>The book:</b> MWe is Siegel’s word for an integrated self: a “me”, your own body, feelings, point of view and story, linked with a “we”, the people and the larger world you belong to, without giving up either. Not only me, and not only we: both, linked. Kindness is that link made visible. How close were you?'; $('#chk').hidden = false; reveal($('#cFb')); };
+    screenEl.querySelectorAll('.checks button').forEach((b) => (b.onclick = () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+  } });
+
+S.push({ id: 'wrap', part: 5, name: 'Wrap-up', next: 'Your week', gate: false,
+  html: () => `${ptag(5)}<h2>What you now know</h2>
+  ${layer(1)}<p>You are a “me”, with your own body, feelings and story, and part of a “we”: your people, your street, all of life. Siegel’s word for a self that keeps both, linked, is MWe.</p>
+  ${layer(2)}<p><b>Your me:</b> what you feel, how you see, what you do. <b>Your we:</b> what that light links to. <b>Three ways:</b> solo (no links), fused (no me), MWe (both, linked).</p>
+  ${layer(3)}<ul class="take"><li><b>SPA:</b> the self as subjective experience, perspective and agency.</li><li><b>The self is embodied and relational:</b> being left out uses pain circuits; relationships are the cake.</li><li><b>Off balance:</b> a rock (solo) or lost in the we (fused). Linking isn’t blending.</li><li><b>The hidden story</b> of a solo self is learned from culture and shapes the brain; it can change.</li><li><b>Two caves, one Earth:</b> a pull toward our own group, and a deeper drive to cooperate. Awareness lets you choose.</li><li><b>Widen the circle:</b> people like you are a start, not the end.</li><li><b>Many selves</b> are normal; health is how they link. A we grows from before birth.</li><li><b>Kindness</b> is integration made visible: inner compassion and inter compassion. Giving helps the giver too.</li><li><b>Inner, inter, intra:</b> you, the we, and the wholeness of both.</li></ul>`,
+  enter() { stage({ z: 5, self: 'mwe' }); } });
+
+const ACTS = [
+  ['thank', 'Thank someone, Siegel’s way: notice how they helped you, see the effort it took, savor how it helped, then tell them.'],
+  ['meet', 'Spend time with a friend or someone in your family, in person, not by message.'],
+  ['give', 'Give something, expecting nothing back: your time, some help, a kind word.'],
+  ['planet', 'Do one small thing for the planet: pick up litter, or step outside and look at the trees and sky.'],
+  ['circle', 'Widen your circle: notice someone outside your usual circle, and what they might need.']
+];
+const ME_ACT = 'And one act for your me: sleep, a walk, a little quiet. MWe needs both.';
+let actPick = 0;
+S.push({ id: 'end', part: 5, name: 'Your week', next: null, gate: false,
+  html: () => `${ptag(5)}<h2>Your week: one act, me to we</h2>
+  <p class="key">Pick one act this week that links your me to a we. They come from Siegel’s connecting time: gratitude, generosity and giving back, to people and to the planet.</p>
+  <div class="acts" id="acts">${ACTS.map((a, i) => `<button type="button" data-i="${i}" aria-pressed="${i === actPick}">${a[1]}</button>`).join('')}</div>
+  <p class="wkme">${ME_ACT}</p>
+  <div class="row"><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+  <p class="fb" id="wfb" role="status"></p>
+  <div class="picbox" id="pic" hidden><img id="picImg" alt="Your week, one act from me to we, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
+  <p class="bridge">Part 2 ends here. Part 3 is for therapists: the same link in the therapy room, where your own presence becomes what helps.</p>
+  <div class="go2"><a class="btn" href="27-part.html" data-turn="next" data-num="27" data-title="PART: Your Presence Is the Intervention">Next: Chapter 27 ${ARR}</a><a class="link" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a><a class="link" href="sources.html#ch26" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { stage({ z: 2, self: 'mwe', power: 0, porch: 18, flash: 1 }); BK && BK.finish(5); },
+  bind() {
+    screenEl.querySelectorAll('#acts button').forEach((b) => (b.onclick = () => { actPick = +b.dataset.i; screenEl.querySelectorAll('#acts button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('#pic').hidden = true; }));
+    const txt = () => `This week: one act, me to we\n${ACTS[actPick][1]}\n${ME_ACT}\n\nFrom Understanding Your Mind, Chapter 26: Me, We and Belonging`;
+    $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt()); $('#wfb').textContent = 'Copied. Paste it wherever you keep your plans.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { const u = await picture(); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; scenePick = -1; momDone = MOMS.map(() => false); go(0); };
+  } });
+
+/* the week's card, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrap(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture() {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); if (!g) return null;
+  const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; g.fillText('This week', 80, 120);
+  g.fillStyle = '#F6F1E7'; g.font = `700 76px ${HF}`; g.fillText('One act, me to we', 80, 215);
+  g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 270); g.bezierCurveTo(330, 220, 600, 330, 1000, 265); g.stroke();
+  /* the me light and its rings */
+  g.strokeStyle = '#3E8E74'; g.lineWidth = 4; [70, 120, 170].forEach((r) => { g.beginPath(); g.arc(W - 250, 520, r, 0, Math.PI * 2); g.stroke(); });
+  g.fillStyle = '#C2603A'; g.beginPath(); g.arc(W - 250, 520, 22, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#F6F1E7'; g.lineWidth = 5; g.stroke();
+  g.fillStyle = '#F6F1E7'; g.font = `400 44px ${TF}`; let y = wrap(g, ACTS[actPick][1], 80, 420, W - 450, 58);
+  g.fillStyle = '#E8A07F'; g.font = `700 40px ${HF}`; y = wrap(g, ME_ACT, 80, Math.max(y + 80, 820), W - 160, 54);
+  g.fillStyle = '#B9C2BE'; g.font = `400 24px ${TF}`; g.fillText('From Understanding Your Mind, Chapter 26: Me, We and Belonging', 80, H - 70);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; [1, 2, 3, 4, 5].forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap(); onZoom = null;
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  sheet.screen();
+  $('#hint').style.opacity = ['known', 'gist'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => { placeOverlays(); dirty(); } }), setMin = sheet.setMin;
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now(), busyUntil = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+  let moving = isDirty; isDirty = false;
+  const e1 = (k, target, r) => { const d = target - sm[k]; if (Math.abs(d) > 0.001) { sm[k] += d * kk(r); moving = true; } else sm[k] = target; };
+  const F = ST.F;
+  e1('z', F.z, 1.5); e1('power', F.power, 6);
+  e1('me', F.self === 'fused' ? 0 : 1, 3); e1('links', F.self === 'mwe' || F.self === 'fused' ? 1 : 0, 3);
+  e1('shell', F.self === 'solo' ? 1 : 0, 3); e1('fuse', F.self === 'fused' ? 1 : 0, 3);
+  if (moving) busyUntil = now + 1600;   /* poses and the camera settle for a moment after each change */
+  if (X.ready) { if (now < busyUntil || X.anim()) X.render(dt); }
+  else if (moving) drawFlat();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); placeOverlays(); dirty(); if (['known', 'gist'].includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; $('#me').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+<script src="review.js" defer data-ch="26" data-skip="12"></script>
 </body>
 </html>

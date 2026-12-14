@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources: Understanding Your Mind</title>
+<meta name="claude:search" content="Resources page of Understanding Your Mind, an interactive book on Dan Siegel's ideas. Practices, worksheets and questions from Siegel's books, ready to use on a phone: the full Wheel of Awareness, paced one line at a time; a longer body scan; a SIFT check-in card; a fourteen-week practice plan with the Healthy Mind Platter; Siegel's attachment reflection questions from Brainstorm; the eight 'How secure are you?' questions from The Power of Showing Up; the twelve Whole-Brain strategies as a fridge sheet; a story book to make with a child; a guide to which Siegel book to read next; and how to reach Yisroel Hirsh, LSW, of Integrate Therapy, who made the book.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Resources: practices, worksheets and questions from Siegel's books, at the back of the book (after the Glossary, before Sources).
+   No 3D and no parts; book.js doesn't remember this page, like the other back pages.
+   Every line comes from the Siegel database (codes on sources.html#resources). The one exception is the dashed
+   "Beyond the book" box at the end: Yisroel's own practice, Integrate Therapy (Yisroel, 2026-12-14).
+   Nothing typed here is saved or sent anywhere: answers live in this page's memory and are gone on reload.
+   So while any box has text, a link or the bar that leaves the page asks "Leave without copying?" first (see the end of the script).
+   Class names start with r- so they never meet a shared rule in style.css. */
+.res [hidden]{display:none!important}
+.res{max-width:780px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,20px) 56px}
+.res h1{font-size:clamp(40px,8vw,60px)}
+.r-lead{font-size:clamp(18px,2.4vw,21px);margin-top:14px;max-width:34em}
+.r-note{color:var(--soft);margin-top:10px;max-width:36em}
+.r-jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.r-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);color:var(--head);font:700 16px/1 var(--tf);text-decoration:none}
+.r-jump a:hover{border-color:var(--head)}
+.r-grp{margin-top:clamp(34px,6vw,48px);scroll-margin-top:calc(var(--bar) + 12px)}
+.r-grp>h2{font-size:clamp(28px,5vw,36px)}
+.r-grp>.r-sub{color:var(--soft);margin:4px 0 14px}
+
+/* A card: tap the title to open it */
+.r-card{border:1.5px solid var(--line);border-radius:16px;background:var(--paper);margin-top:12px;scroll-margin-top:calc(var(--bar) + 12px)}
+.r-card>h3{margin:0;font-size:inherit}
+.r-open{display:grid;grid-template-columns:40px minmax(0,1fr) 24px;gap:12px;align-items:center;width:100%;min-height:68px;padding:12px 14px;background:none;border:0;border-radius:16px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.r-open .r-ico{width:40px;height:40px;border-radius:12px;background:var(--panel);display:grid;place-items:center;color:var(--head)}
+.r-open .r-ico svg{width:24px;height:24px}
+.r-open b{display:block;font:700 21px/1.2 var(--hf);color:var(--head)}
+.r-open small{display:block;font:400 16px/1.35 var(--tf);line-height:1.35;color:var(--soft);margin-top:2px}
+.r-open .r-chev{width:24px;height:24px;color:var(--soft);transition:transform .25s}
+.r-open[aria-expanded=true] .r-chev{transform:rotate(180deg)}
+.r-body{padding:0 16px 18px}
+.r-body>*+*{margin-top:12px}
+.r-key{font:700 clamp(20px,2.6vw,22px)/1.35 var(--hf);color:var(--head)}
+.r-body h4{font:700 20px/1.25 var(--hf);color:var(--head);margin-top:20px}
+.r-list{margin:8px 0 0;padding-left:1.2em}
+.r-list li{margin:6px 0}
+.r-soft{color:var(--soft)}
+.r-small{font-size:16px;color:var(--soft)}
+.r-gentle{border-left:4px solid var(--clay);background:var(--panel);border-radius:0 12px 12px 0;padding:10px 14px}
+.r-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.r-fb{min-height:1.4em;font-size:16px;color:var(--head)}
+.res .link{min-width:44px;padding:8px 10px}
+
+/* two-way and many-way choices */
+.r-pick{display:flex;flex-wrap:wrap;gap:8px}
+.r-pick button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:400 16px/1.2 var(--tf);cursor:pointer}
+.r-pick button[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--paper);font-weight:700}
+
+/* a paced practice: one line at a time, a pause after each */
+.r-pacer{background:var(--panel);border-radius:14px;padding:14px}
+.r-pacer .r-row{margin-top:10px}
+.r-pacer .r-row:first-child{margin-top:0}
+.r-stepl{font:700 15px/1.3 var(--tf);color:var(--claytext);margin-top:14px}
+.r-lines{margin-top:8px}
+.r-lines p{font:700 21px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.r-lines p.in{opacity:1;transform:none}
+.r-lines p.in.past{opacity:.42}
+.r-lines h5{font:700 15px/1.3 var(--tf);color:var(--claytext);margin:16px 0 6px}
+.r-lines.all p{font-size:19px;opacity:1;transform:none}
+.r-bar{height:4px;background:var(--paper);border-radius:2px;overflow:hidden;margin:2px 0 6px}
+.r-bar i{display:block;height:100%;width:0;background:var(--clay)}
+.r-tog{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--soft);background:transparent;color:var(--ink);font:400 16px/1.2 var(--tf);cursor:pointer}
+.r-tog[aria-pressed=true]{border-color:var(--head);font-weight:700;color:var(--head)}
+.r-tog[aria-pressed=true]::before{content:"✓ "}
+
+/* worksheets */
+.r-q{margin-top:16px}
+.r-q>p{font-weight:700}
+.r-q textarea.say{margin-top:8px}
+.r-sift .r-q{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 12px;align-items:start}
+.r-sift .r-q>span{grid-row:span 3;width:48px;height:48px;border-radius:12px;background:var(--band);color:#F6F1E7;display:grid;place-items:center;font:700 26px/1 var(--hf)}
+.r-sift .r-q>p{margin:2px 0 0}
+.r-sift .r-q .r-small{margin:0}
+.r-sift textarea.say{min-height:64px;margin-top:4px}
+.r-num{counter-reset:q;list-style:none;padding:0;margin:0}
+.r-num>li{counter-increment:q;position:relative;padding-left:40px;margin-top:18px}
+.r-num>li::before{content:counter(q);position:absolute;left:0;top:-2px;font:700 26px/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums}
+.r-num>li>p{font-weight:700}
+
+/* the attachment questions, one group at a time */
+.r-steps{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}
+.r-where{font:700 15px/1.3 var(--tf);color:var(--claytext)}
+.r-g h4{margin-top:4px}
+.r-g .r-list li{margin:8px 0}
+.r-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px}
+.r-steps.allshown .r-g{padding-bottom:18px;border-bottom:1px dashed var(--line);margin-bottom:14px}
+
+/* the twelve strategies */
+.r-fr{margin-top:6px}
+.r-fr h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.r-fr h4 a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:700 15px/1 var(--tf)}
+.r-fr ol{list-style:none;padding:0;margin:6px 0 0}
+.r-fr li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.r-fr li>b{font:700 28px/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums}
+.r-fr li strong{display:block;color:var(--head)}
+
+/* the story book */
+.r-ex{border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px}
+.r-ex ol{margin:6px 0 0;padding-left:1.3em}
+.r-ex li{margin:6px 0}
+.r-three{counter-reset:p;list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.r-three li{counter-increment:p;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}
+.r-three li::before{content:counter(p);font:700 28px/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums}
+.r-three b{color:var(--head)}
+.r-in{width:100%;min-height:48px;font:400 17px/1.3 var(--tf);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.r-in:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:var(--head)}
+label.r-lab{display:block;font-weight:700;margin-top:14px}
+label.r-lab small{display:block;font-weight:400;color:var(--soft);font-size:16px}
+.r-book{display:grid;gap:10px}
+.r-page{border:1.5px solid var(--head);border-radius:6px 14px 14px 6px;padding:14px 16px;background:var(--paper);box-shadow:4px 4px 0 var(--panel)}
+.r-page .r-pn{font:700 14px/1 var(--tf);color:var(--claytext);letter-spacing:.03em}
+.r-page h5{font:700 24px/1.2 var(--hf);color:var(--head);margin:4px 0 0}
+.r-page p{margin-top:6px;white-space:pre-wrap}
+.r-pic img{display:block;width:100%;max-width:520px;height:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+
+/* Today's platter */
+.r-plat{display:grid;gap:8px}
+.r-plat button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:400 16px/1.4 var(--tf);cursor:pointer}
+.r-plat button::before{content:"";width:20px;height:20px;margin-top:2px;border-radius:5px;border:2px solid var(--soft)}
+.r-plat button[aria-pressed=true]{border-color:var(--head)}
+.r-plat button[aria-pressed=true]::before{background:var(--head);border-color:var(--head);box-shadow:inset 0 0 0 3px var(--paper)}
+.r-plat b{color:var(--head)}
+.r-weeks{list-style:none;padding:0;margin:8px 0 0}
+.r-weeks li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.r-weeks .r-wk{font:700 15px/1.5 var(--tf);color:var(--claytext)}
+.r-weeks a{font-weight:700}
+
+/* Which book next */
+.r-bk{list-style:none;padding:0;margin:6px 0 0}
+.r-bk li{padding:10px 0;border-top:1px solid var(--line)}
+.r-bk b{font:700 19px/1.25 var(--hf);color:var(--head)}
+.r-bk i{font-style:normal;color:var(--soft)}
+.r-bk p{margin-top:2px}
+
+/* Beyond the book: not from Siegel's books, always in a dashed clay box (as on the CAT tool page) */
+.r-beyond{margin-top:clamp(34px,6vw,48px);padding:16px;border:2px dashed var(--claytext);border-radius:16px;background:var(--paper);scroll-margin-top:calc(var(--bar) + 12px)}
+.r-beyond .r-bh{display:flex;align-items:center;gap:8px;font:700 20px/1.2 var(--hf);color:var(--claytext);margin:0}
+.r-beyond .r-bh svg{width:22px;height:22px;flex:none}
+.r-beyond .r-bn{color:var(--soft);font-size:16px;margin:4px 0 10px}
+.r-beyond img{display:block;width:min(260px,66vw);height:auto;margin:4px 0 8px -6px}
+.r-beyond .lo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .r-beyond .lo-l{display:none}:root:not([data-theme=light]) .r-beyond .lo-d{display:block}}
+:root[data-theme=dark] .r-beyond .lo-l{display:none}:root[data-theme=dark] .r-beyond .lo-d{display:block}
+.r-beyond .r-who{font:700 22px/1.25 var(--hf);color:var(--head)}
+.r-beyond .r-row{margin-top:12px}
+.r-end{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+
+/* Close, at the end of every card: folds the card and takes you back to its title (Yisroel, 2026-12-14) */
+.r-body>.r-closer{display:flex;justify-content:center;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.r-closer .btn{min-height:44px;padding:10px 20px}
+.r-g .r-gc{margin-top:10px}
+
+/* "Leave without copying?": asked before a link or the bar leaves while a box has text (Yisroel, 2026-12-14) */
+.r-dlg{width:calc(100% - 32px);max-width:440px;max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:18px;padding:22px 20px 16px;background:var(--paper);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.32)}
+.r-dlg::backdrop{background:rgba(17,32,30,.6)}
+.r-dlg h2{font-size:clamp(26px,5vw,30px)}
+.r-dlg p{margin-top:8px}
+.r-dlg .r-dlg-b{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.r-dlg .r-dlg-b .btn{width:100%}
+.r-dlg .r-dlg-b .link{align-self:center;font-size:16px}
+@media (min-width:600px){.r-dlg{max-width:540px}.r-dlg .r-dlg-b{flex-direction:row;flex-wrap:wrap;align-items:center}.r-dlg .r-dlg-b .btn{width:auto}}
+
+@media print{
+  .bar,.r-jump,.r-row,.r-pick,.r-nav,.r-pacer,.r-end,.r-closer,.r-dlg,.r-open .r-chev{display:none!important}
+  .r-body[hidden]{display:block!important}
+  .r-card{break-inside:avoid-page;border:0}
+}
+</style>
+</head>
+<body>
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>At the back</small><span>Resources</span></p>
+  <a class="pn" href="glossary.html" data-turn="prev" data-title="Glossary" aria-label="Previous: Glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="sources.html" data-turn="next" data-title="Sources" aria-label="Next: Sources"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<main class="res">
+  <h1>Resources</h1>
+  <p class="r-lead">Siegel’s practices, worksheets and questions, ready to use. Open one, try it, and come back to it whenever you like.</p>
+  <p class="r-note">Nothing you type on this page is saved or sent anywhere. It’s gone when you leave the page, so use Copy to keep your answers.</p>
+  <ul class="r-jump" aria-label="On this page">
+    <li><a href="#practices">Practices</a></li>
+    <li><a href="#reflect">Questions to reflect on</a></li>
+    <li><a href="#parents">For parents</a></li>
+    <li><a href="#books">Which book next</a></li>
+    <li><a href="#contact">Talk to someone</a></li>
+  </ul>
+
+  <!-- ================= PRACTICES ================= -->
+  <section class="r-grp" id="practices" aria-labelledby="practices-h">
+    <h2 id="practices-h">Practices</h2>
+    <p class="r-sub">To do, not just read.</p>
+
+    <article class="r-card" id="wheel">
+      <h3><button class="r-open" type="button" aria-expanded="true" aria-controls="wheel-b"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M14 10.4l4.6-3.6"/></svg></span><span class="r-t"><b>The full Wheel of Awareness</b><small>Siegel’s whole practice, one line at a time</small></span><svg class="r-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="r-body" id="wheel-b">
+        <p class="r-key">A guided tour of everything you can be aware of, from a calm place inside called the hub.</p>
+        <p>You met it in <a href="06-wheel.html" data-turn="prev" data-num="6" data-title="The Wheel of Awareness">Chapter 6</a>. The rim holds what you can notice: your five senses, the inside of your body, your mental activities, and your connections beyond your body. The hub is the knowing itself. The one spoke is your attention.</p>
+        <div class="r-pick" id="wheelKind" role="group" aria-label="Which Wheel"><button type="button" data-k="full" aria-pressed="true">Full: all seven steps</button><button type="button" data-k="basic" aria-pressed="false">Basic: five steps</button></div>
+        <p class="r-small">Siegel suggests beginners start with the Basic Wheel. The Full Wheel adds two steps: resting in the hub itself, and kind wishes.</p>
+        <h4>Before you start</h4>
+        <ul class="r-list">
+          <li>Sit, stand or lie down somewhere you won’t be interrupted for a while. Turn off your notifications.</li>
+          <li>Close your eyes, or keep them open with a soft gaze. Read each line as it comes, or have someone read the lines to you slowly.</li>
+          <li>You don’t need to picture the wheel. Knowing its shape is enough.</li>
+          <li>Your mind will wander. That just means you’re human. Notice where it went, let it go, and kindly come back.</li>
+        </ul>
+        <div class="r-pacer" id="wheelP">
+          <div class="r-row"><button type="button" class="btn r-go">Start the Wheel</button><button type="button" class="btn ghost r-pause" hidden>Pause</button><button type="button" class="link r-skip" hidden>Skip the pauses</button></div>
+          <div class="r-row"><button type="button" class="r-tog r-bell" aria-pressed="false" aria-describedby="wheelSnd">Sounds for eyes resting</button></div>
+          <p class="r-small" id="wheelSnd" style="margin-top:6px">A bell at each new step, and a softer tone at each new line, so you can rest your eyes and look down when you hear one.</p>
+          <p class="r-stepl" hidden></p>
+          <div class="r-lines" aria-live="polite"></div>
+          <div class="r-bar" hidden><i></i></div>
+        </div>
+        <div class="r-done" hidden>
+          <h4>Afterward, notice</h4>
+          <ul class="r-list">
+            <li class="r-fullonly">What was resting in the hub like? Odd, spacey, confusing, peaceful, or something else?</li>
+            <li class="r-fullonly">How did the kind wishes feel: awkward, uneasy, energizing, connecting? Many people find them awkward at first, or wonder if they deserve kindness. For many, that passes.</li>
+            <li>What do you notice in your body and mind right now?</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="r-card" id="scan">
+      <h3><button class="r-open" type="button" aria-expanded="true" aria-controls="scan-b"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2.3"/><path d="M12 7.5v7M8 10h8M12 14.5l-3 6M12 14.5l3 6"/><path d="M3 12h2M19 12h2" opacity=".6"/></svg></span><span class="r-t"><b>A longer body scan</b><small>The inside of your body, in the Wheel’s order</small></span><svg class="r-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="r-body" id="scan-b">
+        <p class="r-key">A slow tour of the inside of your body, one area at a time.</p>
+        <p>It’s the tour from <a href="20-body.html" data-turn="prev" data-num="20" data-title="Your Body Knows">Chapter 20</a>, which is the Wheel’s body step on its own, here with more time on each area. Regular body scans keep the link between your body and your awareness sharp.</p>
+        <div class="r-pick" id="scanLen" role="group" aria-label="How long on each area"><button type="button" data-k="l" aria-pressed="true">Longer: about 15 seconds each</button><button type="button" data-k="s" aria-pressed="false">Shorter: a few seconds each</button></div>
+        <p class="r-small">If it helps, imagine breathing in through each area, or breathing out to it.</p>
+        <div class="r-pacer" id="scanP">
+          <div class="r-row"><button type="button" class="btn r-go">Start the scan</button><button type="button" class="btn ghost r-pause" hidden>Pause</button><button type="button" class="link r-skip" hidden>Skip the pauses</button></div>
+          <div class="r-row"><button type="button" class="r-tog r-bell" aria-pressed="false">Soft bell at each new area</button></div>
+          <p class="r-stepl" hidden></p>
+          <div class="r-lines" aria-live="polite"></div>
+          <div class="r-bar" hidden><i></i></div>
+        </div>
+        <p class="r-gentle">If a part of your body is hard to stay with, that’s fine. Move on gently, or stop. If it keeps feeling heavy, talk it over with someone you trust, or a therapist.</p>
+        <div class="r-row"><button type="button" class="btn ghost" id="scanCopy">Copy the steps</button></div>
+        <p class="r-fb" id="scanFb" role="status"></p>
+      </div>
+    </article>
+
+    <article class="r-card r-sift" id="sift">
+      <h3><button class="r-open" type="button" aria-expanded="true" aria-controls="sift-b"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span class="r-t"><b>SIFT check-in card</b><small>Sensations, images, feelings, thoughts</small></span><svg class="r-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="r-body" id="sift-b">
+        <p class="r-key">A quick check of what’s going on inside you, in four parts.</p>
+        <p>From <a href="08-sift.html" data-turn="prev" data-num="8" data-title="SIFT: Name It to Tame It">Chapter 8</a>. Before you can change what’s going on inside, you have to notice it. Write a word or two in each box, or just think it.</p>
+        <div class="r-q"><span aria-hidden="true">S</span><p>Sensations: what is your body telling you?</p><p class="r-small">Butterflies, tight shoulders, a heavy chest, hungry, tired.</p><textarea class="say" id="siftS" aria-label="Sensations" rows="2"></textarea></div>
+        <div class="r-q"><span aria-hidden="true">I</span><p>Images: what’s in your mind’s eye?</p><p class="r-small">A memory, a scene you’re imagining, a face, a sound.</p><textarea class="say" id="siftI" aria-label="Images" rows="2"></textarea></div>
+        <div class="r-q"><span aria-hidden="true">F</span><p>Feelings: what are you feeling? Try for the exact word.</p><p class="r-small">Not just “fine” or “bad”: disappointed, worried, jealous, excited. It’s often a mix.</p><textarea class="say" id="siftF" aria-label="Feelings" rows="2"></textarea></div>
+        <div class="r-q"><span aria-hidden="true">T</span><p>Thoughts: what are you telling yourself?</p><p class="r-small">You don’t have to believe every thought. If one is unkind or untrue, argue with it.</p><textarea class="say" id="siftT" aria-label="Thoughts" rows="2"></textarea></div>
+        <p class="r-gentle"><b>Name it:</b> “I feel ___ right now”, not “I am ___”. A feeling is a passing state, not who you are. Feelings come and go, like weather.</p>
+        <div class="r-row"><button type="button" class="btn ghost" id="siftCopy">Copy my check-in</button><button type="button" class="link" id="siftClear">Clear</button></div>
+        <p class="r-fb" id="siftFb" role="status"></p>
+      </div>
+    </article>
+
+    <article class="r-card" id="plan">
+      <h3><button class="r-open" type="button" aria-expanded="true" aria-controls="plan-b"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14.5l2 2 4-4"/></svg></span><span class="r-t"><b>Your practice plan</b><small>One chapter a week, and a daily platter</small></span><svg class="r-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="r-body" id="plan-b">
+        <p class="r-key">Fourteen weeks, one small practice each week. Then start again with whichever week helped most.</p>
+        <p>This is the plan from the closing page, <a href="closing.html" data-turn="prev" data-title="Me and We">Me and We</a>. Each line is its chapter’s own weekly challenge.</p>
+        <ol class="r-weeks">
+          <li><span class="r-wk">Week 1</span><span><a href="00-ipnb.html" data-turn="prev" data-num="0" data-title="What IPNB Is">What IPNB Is</a>. Each morning before you get up, notice what’s going on in your body, and between you and the people around you. Write one line about it.</span></li>
+          <li><span class="r-wk">Week 2</span><span><a href="01-river.html" data-turn="prev" data-num="1" data-title="The River of Integration">The River of Integration</a>. Notice when you drift toward a bank, chaos or rigidity, and steer back toward the flow.</span></li>
+          <li><span class="r-wk">Week 3</span><span><a href="02-triangle.html" data-turn="prev" data-num="2" data-title="The Triangle of Well-Being">The Triangle of Well-Being</a>. At breakfast, notice who sets the mood, and where in your body you feel it first.</span></li>
+          <li><span class="r-wk">Week 4</span><span><a href="03-hand.html" data-turn="prev" data-num="3" data-title="The Hand Model">The Hand Model</a>. When you feel your lid lifting: do no harm, collect yourself, then go back and repair.</span></li>
+          <li><span class="r-wk">Week 5</span><span><a href="04-window.html" data-turn="prev" data-num="4" data-title="The Window of Tolerance">The Window of Tolerance</a>. Notice which feeling tips you out of your window fastest, and whether you go above or below.</span></li>
+          <li><span class="r-wk">Week 6</span><span><a href="05-left-right.html" data-turn="prev" data-num="5" data-title="Left and Right">Left and Right</a>. When someone you love is upset, try one connecting move before any reasons.</span></li>
+          <li><span class="r-wk">Week 7</span><span><a href="06-wheel.html" data-turn="prev" data-num="6" data-title="The Wheel of Awareness">The Wheel of Awareness</a>. Once a day, take a short spin around the rim, and try “I have…” instead of “I am…”.</span></li>
+          <li><span class="r-wk">Week 8</span><span><a href="07-plane.html" data-turn="prev" data-num="7" data-title="The Plane of Possibility">The Plane of Possibility</a>. When a mood hangs on, notice it, look for its peaks, name them, and let them soften.</span></li>
+          <li><span class="r-wk">Week 9</span><span><a href="08-sift.html" data-turn="prev" data-num="8" data-title="SIFT: Name It to Tame It">SIFT: Name It to Tame It</a>. Once a day, close your eyes and SIFT: sensations, images, feelings, thoughts.</span></li>
+          <li><span class="r-wk">Week 10</span><span><a href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Memory and Your Story</a>. When your feelings heat up, jot down what happened and what set you off.</span></li>
+          <li><span class="r-wk">Week 11</span><span><a href="10-repair.html" data-turn="prev" data-num="10" data-title="Rupture and Repair">Rupture and Repair</a>. Pick one relationship with a recent rupture, and reach out to reconnect once you’re calm.</span></li>
+          <li><span class="r-wk">Week 12</span><span><a href="11-platter.html" data-turn="prev" data-num="11" data-title="The Healthy Mind Platter">The Healthy Mind Platter</a>. Each evening, look back at your day’s platter, and add a bit of the missing slice tomorrow.</span></li>
+          <li><span class="r-wk">Week 13</span><span><a href="12-domains.html" data-turn="prev" data-num="12" data-title="The Domains of Integration">The Domains of Integration</a>. Pick the one domain of integration that would help you most, and do its practice from Chapter 12 every day.</span></li>
+          <li><span class="r-wk">Week 14</span><span><a href="13-case-lab.html" data-turn="prev" data-num="13" data-title="Case Lab">Case Lab</a>. Once a day, when a moment goes wrong, take its temperature, find the domain that isn’t linking, and pick one tool.</span></li>
+        </ol>
+        <div class="r-row"><button type="button" class="btn ghost" id="planCopy">Copy the plan</button></div>
+        <p class="r-fb" id="planFb" role="status"></p>
+        <h4>Today’s platter</h4>
+        <p>From <a href="11-platter.html" data-turn="prev" data-num="11" data-title="The Healthy Mind Platter">Chapter 11</a>. Siegel’s Healthy Mind Platter has seven daily nutrients for the mind. The idea is some of each, every day. Tap the ones today had.</p>
+        <div class="r-plat" id="plat" role="group" aria-label="Which of the seven did today have">
+          <button type="button" aria-pressed="false" data-n="Focus time"><span><b>Focus time.</b> Paying close attention to one thing at a time.</span></button>
+          <button type="button" aria-pressed="false" data-n="Play time"><span><b>Play time.</b> Being spontaneous, creative and playful, just for the fun of it.</span></button>
+          <button type="button" aria-pressed="false" data-n="Connecting time"><span><b>Connecting time.</b> Being with other people, ideally face to face, and with nature.</span></button>
+          <button type="button" aria-pressed="false" data-n="Physical time"><span><b>Physical time.</b> Moving your body, getting your heart going if you’re able to.</span></button>
+          <button type="button" aria-pressed="false" data-n="Time-in"><span><b>Time-in.</b> Quietly noticing what’s going on inside you.</span></button>
+          <button type="button" aria-pressed="false" data-n="Down time"><span><b>Down time.</b> Time with no goal: letting your mind wander or simply relax.</span></button>
+          <button type="button" aria-pressed="false" data-n="Sleep time"><span><b>Sleep time.</b> Rest for the brain and body.</span></button>
+        </div>
+        <p class="r-fb" id="platFb" role="status"></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= QUESTIONS TO REFLECT ON ================= -->
+  <section class="r-grp" id="reflect" aria-labelledby="reflect-h">
+    <h2 id="reflect-h">Questions to reflect on</h2>
+    <p class="r-sub">Take your time. Skip anything you want.</p>
+
+    <article class="r-card" id="attach">
+      <h3><button class="r-open" type="button" aria-expanded="true" aria-controls="attach-b"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c1.5-4 4.5-6 8-6s6.5 2 8 6"/><circle cx="9" cy="7" r="2.6"/><circle cx="15.5" cy="8.6" r="2"/><path d="M12 13v-1"/></svg></span><span class="r-t"><b>Your attachment story</b><small>Siegel’s reflection questions, from Brainstorm</small></span><svg class="r-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="r-body" id="attach-b">
+        <p class="r-key">Questions to help you make sense of growing up with the people who cared for you.</p>
+        <p><b>Why do it?</b> Making sense of your childhood, especially with your parents, can move you toward feeling more secure, in yourself and in your relationships. Research shows that whatever your past, making sense of it lets you give your own children secure attachment. This is called earned, or learned, security.</p>
+        <p><b>Where the questions come from.</b> Researchers use the Adult Attachment Interview to study how adults have made sense of their childhood. Siegel built on it in Mindsight and Parenting from the Inside Out, and adapted these questions for teens and adults in Brainstorm. They’re inspired by the interview, not the interview itself, and don’t sort you into a type.</p>
+        <h4>How to use them</h4>
+        <ul class="r-list">
+          <li>Go one group at a time. Skip any question you want.</li>
+          <li>Use the past or present tense, depending on whether you still live with the people who raised you.</li>
+          <li>You may have a different pattern with each person who cared for you, so go through the questions for each one.</li>
+          <li>Very early memories are hard to reach before about age five. Faint impressions are fine.</li>
+          <li>Your answers are your story as you remember it, not an exact record of the past.</li>
+          <li>Write in the boxes, keep a journal, or just think them over.</li>
+        </ul>
+        <p class="r-gentle">These questions can bring up strong feelings. Go slowly, take breaks, and stop whenever you need to. If something stays heavy, talk it over with someone you trust, or a therapist.</p>
+
+        <div class="r-steps" id="att">
+          <div class="r-g" data-name="Background">
+            <h4>Background</h4>
+            <ul class="r-list">
+              <li>What was it like growing up in your family? (Or what is it like?)</li>
+              <li>Who is in your family?</li>
+              <li>How did your parents think children should be raised?</li>
+              <li>What did you like about growing up in your family? What didn’t you like?</li>
+              <li>Would you raise children the same way, or differently? Are you?</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: Background"></textarea>
+          </div>
+          <div class="r-g" data-name="Relationships">
+            <h4>Relationships</h4>
+            <ul class="r-list">
+              <li>How do you get along with your parents and family? How do the people in your family get along with each other?</li>
+              <li>How have these relationships changed over the years?</li>
+              <li>How is your relationship with each parent alike, and how is it different?</li>
+              <li>Choose a few words for your early relationship with each parent.</li>
+              <li>In what ways have you tried to be like each parent, or not like them?</li>
+              <li>Were there other people you were attached to who cared for you, like a grandparent or a babysitter? Ask yourself these questions about them too.</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: Relationships"></textarea>
+          </div>
+          <div class="r-g" data-name="Separation">
+            <h4>Separation</h4>
+            <ul class="r-list">
+              <li>When is the first time you remember being apart from your parents? How did it affect you, and them?</li>
+              <li>Was there ever a long separation in your childhood? What was it like for everyone?</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: Separation"></textarea>
+          </div>
+          <div class="r-g" data-name="Discipline">
+            <h4>Discipline</h4>
+            <ul class="r-list">
+              <li>How did your parents respond to your behavior to teach you? Did they use punishment?</li>
+              <li>How did their way of disciplining you shape you as you grew?</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: Discipline"></textarea>
+          </div>
+          <div class="r-g" data-name="Fear and threat">
+            <h4>Fear and threat</h4>
+            <ul class="r-list">
+              <li>Did you ever feel threatened or rejected by your parents?</li>
+              <li>Were there other experiences that overwhelmed you? How did they shape you?</li>
+              <li>Do any of them still feel very alive now?</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: Fear and threat"></textarea>
+          </div>
+          <div class="r-g" data-name="Loss">
+            <h4>Loss</h4>
+            <ul class="r-list">
+              <li>Has anyone important to you died, or left?</li>
+              <li>What did that loss do to you, and to your family? How does it affect you now?</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: Loss"></textarea>
+          </div>
+          <div class="r-g" data-name="Feelings">
+            <h4>Feelings</h4>
+            <ul class="r-list">
+              <li>How did your parents respond when you were happy and excited?</li>
+              <li>What happened when you were upset, unhappy, hurt or sick?</li>
+              <li>Did each parent connect with you differently when your feelings were strong?</li>
+              <li>How do you communicate now when feelings run high?</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: Feelings"></textarea>
+          </div>
+          <div class="r-g" data-name="A safe harbor">
+            <h4>A safe harbor</h4>
+            <p class="r-small">A safe harbor is someone, or somewhere, you can come back to for comfort.</p>
+            <ul class="r-list">
+              <li>Were there people or places you could count on for comfort when things were hard, even as a child?</li>
+              <li>How did having them, or not having them, shape your life?</li>
+              <li>Did you feel seen, safe and soothed by your parents?</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: A safe harbor"></textarea>
+          </div>
+          <div class="r-g" data-name="A launching pad">
+            <h4>A launching pad</h4>
+            <p class="r-small">A launching pad is the support that lets you go out and explore.</p>
+            <ul class="r-list">
+              <li>How did your parents support you when you explored away from them?</li>
+              <li>How did they back your interests?</li>
+              <li>Did you feel secure enough as a child to go out and explore?</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: A launching pad"></textarea>
+          </div>
+          <div class="r-g" data-name="Now">
+            <h4>Now</h4>
+            <ul class="r-list">
+              <li>What is your relationship with your parents like now?</li>
+              <li>Why do you think they acted the way they did, or act the way they do?</li>
+              <li>Is there anything you avoid doing because of how they treated you?</li>
+              <li>How do these experiences shape the way you relate to others? How have they shaped who you are now?</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: Now"></textarea>
+          </div>
+          <div class="r-g" data-name="The future">
+            <h4>The future</h4>
+            <ul class="r-list">
+              <li>What do you hope for in your relationships from here on?</li>
+              <li>How might your attachment history shape who you can become?</li>
+              <li>Is anything from your past holding you back now, or limiting your future?</li>
+              <li>Where is your growth edge: the place where you’re ready to change?</li>
+              <li>Is there a question you wish had been asked? Ask it, and answer it, here.</li>
+            </ul>
+            <textarea class="say" aria-label="Your answers: The future"></textarea>
+          </div>
+          <div class="r-g" data-after="1">
+            <h4>Afterward</h4>
+            <ul class="r-list">
+              <li><b>Notice how that felt.</b> It can be draining, surprising, even shocking. Or it may all feel familiar, no big deal.</li>
+              <li><b>Don’t put yourself in a box.</b> Researchers found patterns across more than ten thousand of these interviews, but the point isn’t a label. Use what you notice to build a story of your life that makes sense to you.</li>
+              <li><b>Why it matters.</b> The more your childhood story makes sense, the more likely your children are to feel securely attached to you, and the more rewarding your relationships. It helps you give the four S’s: safe, seen, soothed and secure.</li>
+            </ul>
+            <p>More in <a href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Chapter 9, Memory and Your Story</a> and <a href="14-attachment.html" data-turn="prev" data-num="14" data-title="Attachment: How We Learn to Feel Safe">Chapter 14, Attachment</a>.</p>
+            <p class="r-small"><b>Using these with clients?</b> Siegel’s advice: go through them yourself first, because hearing a client’s answers while your own story is stirring can be hard. Clinicians may use the Adult Attachment Interview to understand people, but giving someone an attachment category takes formal training.</p>
+            <div class="r-row"><button type="button" class="btn ghost" id="attCopy">Copy all my answers</button></div>
+            <p class="r-fb" id="attFb" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="r-card" id="secure">
+      <h3><button class="r-open" type="button" aria-expanded="true" aria-controls="secure-b"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M12 15.5s-3.5-2-3.5-4.4a1.9 1.9 0 0 1 3.5-1 1.9 1.9 0 0 1 3.5 1c0 2.4-3.5 4.4-3.5 4.4z"/></svg></span><span class="r-t"><b>How secure are you?</b><small>Eight questions from The Power of Showing Up</small></span><svg class="r-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="r-body" id="secure-b">
+        <p class="r-key">Quiet questions about feeling safe, seen, soothed and secure: as a child, for yourself now, and for your children.</p>
+        <p>From The Power of Showing Up, by Siegel and Tina Payne Bryson. Many caring people are good at helping others feel safe, seen and soothed, and not so good at doing it for themselves. Slow down and sit with these.</p>
+        <h4>About you</h4>
+        <ol class="r-num" id="secQ">
+          <li><p>How secure did you feel growing up?</p><textarea class="say" aria-label="Answer 1"></textarea></li>
+          <li><p>Of safe, seen and soothed, which did your parents give you best?</p><textarea class="say" aria-label="Answer 2"></textarea></li>
+          <li><p>Where could they have done better? Do you wish you’d been kept safer, seen more, or soothed more?</p><textarea class="say" aria-label="Answer 3"></textarea></li>
+          <li><p>Did they help you find security inside yourself, or were you left to work it out alone?</p><textarea class="say" aria-label="Answer 4"></textarea></li>
+          <li><p>What could you do now to show up better for yourself, and give yourself more safety, seeing and soothing?</p><textarea class="say" aria-label="Answer 5"></textarea></li>
+          <li data-kids="1"><p>Do your children feel safe, seen and soothed when they need it, again and again? How do you feel about how quickly, sensitively and predictably you respond?</p><textarea class="say" aria-label="Answer 6"></textarea></li>
+          <li data-kids="1"><p>Are you helping them build their own inner security, for when you’re not there? How are you doing as a secure base, and a launching pad they can push off from?</p><textarea class="say" aria-label="Answer 7"></textarea></li>
+          <li data-kids="1"><p>What’s one thing you can do today to help them feel more secure? Maybe more safety. Maybe less pressure about grades or your hopes, so they feel seen for who they are. Maybe just being nearby while they go through something. Small steps make a big difference.</p><textarea class="say" aria-label="Answer 8"></textarea></li>
+        </ol>
+        <p class="r-small">Questions 6 to 8 are about your children. If you don’t have children, think of children in your care, or skip them.</p>
+        <div class="r-row"><button type="button" class="btn ghost" id="secCopy">Copy my answers</button></div>
+        <p class="r-fb" id="secFb" role="status"></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= FOR PARENTS ================= -->
+  <section class="r-grp" id="parents" aria-labelledby="parents-h">
+    <h2 id="parents-h">For parents</h2>
+    <p class="r-sub">And grandparents, teachers, and anyone who looks after a child.</p>
+
+    <article class="r-card" id="fridge">
+      <h3><button class="r-open" type="button" aria-expanded="true" aria-controls="fridge-b"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 9h14M8 5.5v1.5M8 11.5v3"/></svg></span><span class="r-t"><b>The 12 Whole-Brain strategies</b><small>One page for the fridge</small></span><svg class="r-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="r-body" id="fridge-b">
+        <p class="r-key">Twelve ways to help a child’s brain work as a whole.</p>
+        <p>From The Whole-Brain Child, by Siegel and Tina Payne Bryson. Their Refrigerator Sheet is meant to be posted where everyone who looks after a child can see it: parents, grandparents, sitters.</p>
+        <div class="r-fr" id="fr">
+          <h4>Left and right, as a team <a href="05-left-right.html" data-turn="prev" data-num="5" data-title="Left and Right">Chapter 5</a></h4>
+          <ol>
+            <li><b>1</b><span><strong>Connect and redirect.</strong> When your child is upset, connect first, feeling to feeling. Bring in the lesson and the problem-solving once they’re calmer and can take it in.</span></li>
+            <li><b>2</b><span><strong>Name it to tame it.</strong> When big feelings take over, help your child tell the story of what upset them, so it makes sense and they feel more in control.</span></li>
+          </ol>
+          <h4>Upstairs and downstairs <a href="03-hand.html" data-turn="prev" data-num="3" data-title="The Hand Model">Chapter 3</a></h4>
+          <ol>
+            <li><b>3</b><span><strong>Engage, don’t enrage.</strong> In a heated moment, reach the thinking brain instead of setting off the alarm. Instead of “Because I said so”, ask questions, ask for ideas, even negotiate.</span></li>
+            <li><b>4</b><span><strong>Use it or lose it.</strong> Give the thinking brain lots of practice. Play “What would you do?”, and don’t rescue children from hard decisions.</span></li>
+            <li><b>5</b><span><strong>Move it or lose it.</strong> When a child loses touch with the thinking brain, help them find their balance again by moving their body.</span></li>
+          </ol>
+          <h4>Memory <a href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Chapter 9</a></h4>
+          <ol>
+            <li><b>6</b><span><strong>Use the remote of the mind.</strong> When a child doesn’t want to tell a painful story, let them pause, rewind and fast-forward as they tell it, so they control how much they see.</span></li>
+            <li><b>7</b><span><strong>Remember to remember.</strong> Give lots of practice recalling important moments: in the car, at dinner, anywhere.</span></li>
+          </ol>
+          <h4>The many parts of me <a href="06-wheel.html" data-turn="prev" data-num="6" data-title="The Wheel of Awareness">Chapter 6</a></h4>
+          <ol>
+            <li><b>8</b><span><strong>Let the clouds of emotion roll by.</strong> Feelings come and go. They’re passing states, not who you are.</span></li>
+            <li><b>9</b><span><strong>SIFT.</strong> Help children notice the sensations, images, feelings and thoughts inside them.</span></li>
+            <li><b>10</b><span><strong>Exercise mindsight.</strong> Simple practices teach children to calm themselves and put their attention where they want it.</span></li>
+          </ol>
+          <h4>Me and we <a href="10-repair.html" data-turn="prev" data-num="10" data-title="Rupture and Repair">Chapter 10</a></h4>
+          <ol>
+            <li><b>11</b><span><strong>Increase the family fun factor.</strong> Build fun into family life, so time together feels good.</span></li>
+            <li><b>12</b><span><strong>Connect through conflict.</strong> Use arguments to teach how to see the other person’s side, read faces and tone, and make things right.</span></li>
+          </ol>
+        </div>
+        <p>For the whole-brain way with children, see <a href="17-parenting.html" data-turn="prev" data-num="17" data-title="Whole-Brain Parenting and Discipline">Chapter 17, Whole-Brain Parenting and Discipline</a>.</p>
+        <div class="r-row"><button type="button" class="btn" id="frPic">Make it a picture</button><button type="button" class="btn ghost" id="frCopy">Copy as text</button></div>
+        <p class="r-fb" id="frFb" role="status"></p>
+        <div class="r-pic" id="frPicBox" hidden><p class="r-small">Press and hold the picture to save, print or share it.</p><img id="frImg" alt="The 12 Whole-Brain strategies, as one page"></div>
+      </div>
+    </article>
+
+    <article class="r-card" id="story">
+      <h3><button class="r-open" type="button" aria-expanded="true" aria-controls="story-b"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span class="r-t"><b>A story book for a child</b><small>After a hard moment: what happened, how it felt, what helped</small></span><svg class="r-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="r-body" id="story-b">
+        <p class="r-key">After a hard or scary moment, make a little book with your child that tells the story from start to finish.</p>
+        <p>From The Whole-Brain Child. Telling the story lets the logical side of the brain put the events in order while the feeling side adds what it was like, and that calms big feelings. Children often want to read their book again and again.</p>
+        <h4>Every story needs three parts</h4>
+        <ol class="r-three">
+          <li><span><b>What happened.</b> The facts, in order.</span></li>
+          <li><span><b>How it felt.</b> What your child really felt inside, not what you hope they felt.</span></li>
+          <li><span><b>What helped.</b> What your child did, or can do next time, and how they got through. End on strength.</span></li>
+        </ol>
+        <div class="r-ex">
+          <p><b>An example from the book.</b> A four-year-old got sick at preschool and then cried every morning at drop-off. Her father went through the day with her, and they made a book together:</p>
+          <ol>
+            <li>You got dressed, ate breakfast, brushed your teeth and hugged Daddy goodbye. You were painting. Then you got sick.</li>
+            <li>It felt bad, and scary.</li>
+            <li>Your teacher took care of you and called Daddy, and Daddy came right away. Daddy will always come when you need him. And school has your favorite places, like the painting corner.</li>
+          </ol>
+          <p class="r-small">She read it often, and came to love school again.</p>
+        </div>
+        <h4>Make your own</h4>
+        <label class="r-lab" for="stT">Title</label>
+        <input class="r-in" id="stT" type="text" placeholder="The Day the Toilet Overflowed" autocomplete="off">
+        <label class="r-lab" for="st1">1. What happened <small>Short sentences, in order.</small></label>
+        <textarea class="say" id="st1"></textarea>
+        <label class="r-lab" for="st2">2. How it felt <small>Ask your child, and use their words.</small></label>
+        <textarea class="say" id="st2"></textarea>
+        <label class="r-lab" for="st3">3. What helped <small>What they did, who helped, what they can do next time.</small></label>
+        <textarea class="say" id="st3"></textarea>
+        <div class="r-row"><button type="button" class="btn" id="stShow">Show the book</button><button type="button" class="btn ghost" id="stCopy">Copy as text</button></div>
+        <p class="r-fb" id="stFb" role="status"></p>
+        <div class="r-book" id="stBook" hidden></div>
+        <div class="r-row" id="stPicRow" hidden><button type="button" class="btn ghost" id="stPic">Make it a picture to print and draw on</button></div>
+        <div class="r-pic" id="stPicBox" hidden><p class="r-small">Press and hold the picture to save, print or share it. Leave room for your child to draw, or add photos.</p><img id="stImg" alt="Your child’s story book, three pages with room to draw"></div>
+        <h4>Tips</h4>
+        <ul class="r-list">
+          <li>Pick a moment when you’re both calm. Children often open up more side by side, drawing, playing or in the car, than face to face.</li>
+          <li>With little ones, you tell most of the story and invite them to fill in. As children grow, let them lead.</li>
+          <li>If your child doesn’t want to, don’t push. Start the story gently and invite them in, or give them space and try again later.</li>
+          <li>If talking is hard, they can draw it, or write it if they’re old enough.</li>
+          <li>A book can also help a child get ready for something new, like a new bedtime or starting school.</li>
+        </ul>
+        <p class="r-gentle">If your child stays very upset, or what happened was frightening, talk it over with your child’s doctor or a therapist.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= WHICH BOOK NEXT ================= -->
+  <section class="r-grp" id="books" aria-labelledby="books-h">
+    <h2 id="books-h">Which Siegel book next</h2>
+    <p class="r-sub">Every book this one is built on, sorted by who it’s for.</p>
+    <article class="r-card" id="read">
+      <h3><button class="r-open" type="button" aria-expanded="true" aria-controls="read-b"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5.5M8 20V4M12.5 20V7"/><path d="M15.5 7.6l3.2-.9 1.9 13-3.2.9z"/><path d="M3 20h18"/></svg></span><span class="r-t"><b>A reading guide</b><small>For everyone, parents, teens and therapists</small></span><svg class="r-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+      <div class="r-body" id="read-b">
+        <div class="r-pick" id="bkPick" role="group" aria-label="Show books for"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="you" aria-pressed="false">For everyone</button><button type="button" data-k="par" aria-pressed="false">Parents</button><button type="button" data-k="teen" aria-pressed="false">Teens</button><button type="button" data-k="pro" aria-pressed="false">Therapists</button></div>
+        <div data-bk="you"><h4>For everyone</h4>
+        <ul class="r-bk">
+          <li><b>Aware</b><p>The Wheel of Awareness step by step, and the three skills it trains: focused attention, open awareness and kind intention.</p></li>
+          <li><b>Mindsight</b><p>Where Siegel set out his way of making sense of your life story. The Whole-Brain Child points readers here for more of the science.</p></li>
+        </ul></div>
+        <div data-bk="par"><h4>For parents</h4>
+        <ul class="r-bk">
+          <li><b>The Power of Showing Up</b> <i>with Tina Payne Bryson</i><p>The one thing that matters most: showing up, so children feel safe, seen, soothed and secure. It also works as a first book on the whole-brain ideas.</p></li>
+          <li><b>The Whole-Brain Child</b> <i>with Tina Payne Bryson</i><p>The twelve strategies above, for children from birth to twelve, with ways to use each one at every age.</p></li>
+          <li><b>The Yes Brain</b> <i>with Tina Payne Bryson</i><p>How to help children grow balance, resilience, insight and empathy.</p></li>
+          <li><b>Parenting from the Inside Out</b> <i>with Mary Hartzell</i><p>Making sense of your own childhood: the strongest predictor of how secure your child will feel with you.</p></li>
+        </ul></div>
+        <div data-bk="teen"><h4>For teens, and the adults who love them</h4>
+        <ul class="r-bk">
+          <li><b>Brainstorm</b><p>The teenage years, from about 12 to about 24. Written for teens, and for the parents, teachers and mentors who support them.</p></li>
+        </ul></div>
+        <div data-bk="pro"><h4>For therapists and professionals</h4>
+        <ul class="r-bk">
+          <li><b>The Mindful Therapist</b><p>Why the therapist’s presence matters more than any technique, and how to grow it.</p></li>
+          <li><b>Pocket Guide to Interpersonal Neurobiology</b><p>The core ideas in 43 short entries, to read in any order.</p></li>
+          <li><b>The Developing Mind</b><p>The big synthesis of science credited with launching the field of interpersonal neurobiology.</p></li>
+          <li><b>Personality and Wholeness in Therapy</b><p>Nine personality patterns, joining the Enneagram with attachment research and neuroscience.</p></li>
+          <li><b>Interpersonal Neurobiology and Clinical Practice</b> <i>edited with Allan Schore and Louis Cozolino</i><p>Clinicians and scientists, including Porges, Ogden and Hughes, turn research into practice.</p></li>
+          <li><b>The Healing Power of Emotion</b> <i>edited with Diana Fosha and Marion Solomon</i><p>Emotion as the way we connect, and as a force for healing.</p></li>
+        </ul></div>
+        <p class="r-small">This book also draws on Siegel’s courses and trainings. They’re listed with the books on the <a href="sources.html#books" data-turn="next" data-title="Sources">Sources page</a>.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= BEYOND THE BOOK ================= -->
+  <section class="r-beyond" id="contact" aria-labelledby="contact-h">
+    <p class="r-bh" id="contact-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Beyond the book</p>
+    <p class="r-bn">Not from Siegel’s books: who made this book, and how to reach him.</p>
+    <img class="lo-l" src="../lib/integrate-logo.png" alt="Integrate Therapy" width="900" height="298">
+    <img class="lo-d" src="../lib/integrate-logo-white.png" alt="Integrate Therapy" width="900" height="298">
+    <p class="r-who">Yisroel Hirsh, LSW</p>
+    <p>Integrate Therapy · Lakewood, NJ</p>
+    <p style="margin-top:10px">If something in this book stirred you, or you’d like to work on it with someone, you’re welcome to call.</p>
+    <div class="r-row"><a class="btn" href="tel:+18489867246"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 848-986-7246</a></div>
+  </section>
+
+  <div class="r-end">
+    <a class="btn ghost" href="glossary.html" data-turn="prev" data-title="Glossary">Previous: Glossary</a>
+    <a class="btn" href="sources.html#resources" data-turn="next" data-title="Sources">Next: Sources</a>
+  </div>
+</main>
+<dialog class="r-dlg" id="leave" aria-labelledby="leaveH" aria-describedby="leaveP">
+  <h2 id="leaveH">Leave without copying?</h2>
+  <p id="leaveP">What you typed on this page isn’t saved. If you leave, it’s gone.</p>
+  <p class="r-small" id="leaveWhat"></p>
+  <div class="r-dlg-b">
+    <button type="button" class="btn ghost" id="lvStay" autofocus>Stay</button>
+    <button type="button" class="btn" id="lvCopy">Copy everything, then leave</button>
+    <button type="button" class="link" id="lvGo">Leave without copying</button>
+  </div>
+  <p class="r-fb" id="lvFb" role="status"></p>
+</dialog>
+</div>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- cards: tap a title to open it; a link to #id opens that card ----------
+   One card open at a time (Yisroel, 2026-12-14): opening a card closes the others, except a card whose
+   practice is under way (started and not finished, paused or not), so a running Wheel or body scan keeps going.
+   The title you tapped stays where it was on the screen while the cards above it fold.
+   Close, at the end of every card, folds it and takes you back to its title. */
+const cards = $$('.r-card');
+const live = new Set(); /* cards whose practice is under way; the Pacer below keeps this */
+const isOpen = (c) => $('.r-open', c).getAttribute('aria-expanded') === 'true';
+function setOpen(card, open) {
+  const b = $('.r-open', card), body = $('.r-body', card);
+  b.setAttribute('aria-expanded', String(open)); body.hidden = !open;
+  if (!open) card.dispatchEvent(new Event('r-close'));
+}
+function openCard(card) {
+  const title = $('.r-open', card), before = title.getBoundingClientRect().top;
+  cards.forEach((o) => { if (o !== card && isOpen(o) && !live.has(o)) setOpen(o, false); });
+  setOpen(card, true);
+  const shift = title.getBoundingClientRect().top - before;
+  if (Math.abs(shift) > 1) scrollBy(0, shift);
+}
+function closeCard(card) {
+  setOpen(card, false);
+  const title = $('.r-open', card), top = title.getBoundingClientRect().top, bar = $('.bar') ? $('.bar').offsetHeight : 52;
+  if (top < bar + 4 || top > innerHeight - 80) card.scrollIntoView({ block: 'start' });
+  try { title.focus({ preventScroll: true }); } catch (_) {}
+}
+const UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+cards.forEach((c) => {
+  setOpen(c, false);
+  $('.r-open', c).addEventListener('click', () => (isOpen(c) ? setOpen(c, false) : openCard(c)));
+  const row = document.createElement('div'); row.className = 'r-closer';
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'btn ghost';
+  x.setAttribute('aria-label', 'Close: ' + $('.r-open b', c).textContent);
+  x.innerHTML = UP + 'Close';
+  x.addEventListener('click', () => closeCard(c));
+  row.append(x); $('.r-body', c).append(row);
+});
+function fromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  const card = el.closest('.r-card');
+  if (card && !isOpen(card)) openCard(card);
+  requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+}
+fromHash();
+addEventListener('hashchange', fromHash);
+
+/* ---------- copy, with a fallback for browsers that block the clipboard ----------
+   host: where the fallback's hidden box goes (inside the leave box while it's open, so it can be selected) */
+async function copy(text, fb, host = document.body) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {
+    try { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; host.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch (_) { ok = false; }
+  }
+  if (fb) fb.textContent = ok ? 'Copied. Paste it wherever you keep your notes.' : 'This browser didn’t allow copying. Press and hold the text to select it instead.';
+  return ok;
+}
+const FROM = '\n\nFrom Understanding Your Mind: Resources';
+
+/* ---------- a two-way or many-way choice ---------- */
+function pick(group, onPick) {
+  $$('button', group).forEach((b) => b.addEventListener('click', () => {
+    $$('button', group).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    onPick(b.dataset.k);
+  }));
+}
+
+/* ---------- keep the screen awake while a practice runs, and an optional soft bell ---------- */
+let lock = null, ac = null, running = 0;
+async function wake(on) {
+  try {
+    if (on && 'wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => (lock = null)); }
+    if (!on && lock) { await lock.release(); lock = null; }
+  } catch (_) { lock = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && running > 0) wake(true); });
+function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (_) { ac = null; } }
+function ding() {
+  if (!ac) return;
+  try {
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = 528;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 2.5);
+  } catch (_) {}
+}
+/* the softer tone at each new line of the Wheel (Yisroel, 2026-12-14): quieter, higher and shorter than the bell,
+   so with eyes resting you know a new line is there to look at */
+function tone() {
+  if (!ac) return;
+  try {
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = 660;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 1.2);
+  } catch (_) {}
+}
+
+/* ---------- a paced practice: one line at a time, a pause after each, a thin bar filling during each pause ----------
+   lines: [{t: text, s: seconds, label: step label, head: true for the first line of a new step}]
+   opts.lineTone: with the sound switch on, the bell rings at each new step and a softer tone at every other new line */
+function Pacer(root, getLines, done, opts = {}) {
+  const go = $('.r-go', root), pause = $('.r-pause', root), skip = $('.r-skip', root), bellB = $('.r-bell', root);
+  const stepl = $('.r-stepl', root), box = $('.r-lines', root), barW = $('.r-bar', root), bar = $('i', barW);
+  const card = root.closest('.r-card'), startLabel = go.textContent;
+  let L = [], i = 0, left = 0, total = 1, last = 0, timer = null, paused = false, on = false, bell = false;
+  bellB.addEventListener('click', () => { bell = !bell; bellB.setAttribute('aria-pressed', String(bell)); if (bell) audio(); });
+  function show() {
+    const l = L[i];
+    if (bell && i > 0) { if (l.head) ding(); else if (opts.lineTone) tone(); }
+    stepl.hidden = !l.label; stepl.textContent = l.label || '';
+    $$('p', box).forEach((p) => p.classList.add('past'));
+    const p = document.createElement('p'); p.textContent = l.t; box.append(p);
+    while (box.children.length > 3) box.firstElementChild.remove();
+    requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('in')));
+    total = left = l.s * 1000; bar.style.width = '0%';
+  }
+  function tick() {
+    const now = Date.now(), dt = now - last; last = now;
+    if (paused) return;
+    left -= dt; bar.style.width = Math.min(100, (1 - left / total) * 100) + '%';
+    if (left <= 0) { i++; if (i >= L.length) finish(); else show(); }
+  }
+  function stop() { clearInterval(timer); timer = null; live.delete(card); if (on) { on = false; running--; if (!running) wake(false); } }
+  function finish() {
+    stop(); pause.hidden = true; skip.hidden = true; barW.hidden = true; stepl.hidden = true;
+    go.hidden = false; go.textContent = 'Start again';
+    done && done();
+  }
+  go.addEventListener('click', () => {
+    if (bell) audio();
+    stop(); L = getLines(); i = 0; paused = false; box.classList.remove('all'); box.innerHTML = '';
+    go.hidden = true; pause.hidden = false; pause.textContent = 'Pause'; skip.hidden = false; barW.hidden = false;
+    on = true; running++; wake(true); live.add(card);
+    last = Date.now(); show(); timer = setInterval(tick, 200);
+    done && done(true);
+  });
+  pause.addEventListener('click', () => { paused = !paused; pause.textContent = paused ? 'Resume' : 'Pause'; if (!paused) last = Date.now(); });
+  skip.addEventListener('click', () => {
+    stop(); const lines = getLines(); box.innerHTML = ''; box.classList.add('all');
+    let lab = null;
+    lines.forEach((l) => { if (l.head && l.label && l.label !== lab) { const h = document.createElement('h5'); h.textContent = l.label; box.append(h); lab = l.label; } const p = document.createElement('p'); p.className = 'in'; p.textContent = l.t; box.append(p); });
+    finish();
+  });
+  card.addEventListener('r-close', () => { if (on && !paused) { paused = true; pause.textContent = 'Resume'; } });
+  return { reset() { stop(); box.innerHTML = ''; box.classList.remove('all'); go.hidden = false; go.textContent = startLabel; pause.hidden = true; skip.hidden = true; barW.hidden = true; stepl.hidden = true; } };
+}
+
+/* ---------- the Wheel of Awareness (Aware: the Full Wheel's seven steps; the Basic Wheel is steps 1 to 4 and 6) ---------- */
+const WHEEL = [
+  { name: 'The breath', lines: [
+    ['Settle in. Let the feeling of your breath fill your awareness.', 15],
+    ['Ride the wave of the breath: in, and out.', 15],
+    ['Now let the breath go. Picture yourself in the hub of a wheel: the calm place of knowing.', 10],
+    ['From the hub, send a spoke of attention out to the first part of the rim: your five senses.', 8]] },
+  { name: 'The five senses', lines: [
+    ['Hearing. Let your awareness fill with sound.', 20],
+    ['Move the spoke a little. Sight: let your awareness fill with light.', 20],
+    ['Let the light go. Smell: let any scents fill your awareness.', 20],
+    ['Taste: let whatever tastes are there fill your awareness.', 20],
+    ['Touch: skin on skin where your hands meet, skin on clothing, your body on the chair or the floor.', 20]] },
+  { name: 'Inside your body', lines: [
+    ['Take a deeper breath. Move the spoke to the second part of the rim: the inside of your body.', 8],
+    ['The muscles and bones of your face. Up to your forehead and the top of your scalp, down past your ears, to your throat and neck.', 15],
+    ['Your shoulders. Then stream down both arms to the ends of your fingers.', 15],
+    ['Your upper back and chest. Then your lower back and belly muscles.', 15],
+    ['Your hips. Then stream down both legs to the ends of your toes.', 15],
+    ['The pelvic area.', 15],
+    ['Deep in your belly. Up to your stomach, then up through the middle of your chest to your throat and the inside of your mouth.', 15],
+    ['Your breathing: behind your cheekbones, your nose and mouth, down your throat, into your lungs on both sides.', 15],
+    ['Your heart area.', 15],
+    ['The whole inside of your body, from head to toe.', 15]] },
+  { name: 'Mental activities', lines: [
+    ['Take a deeper breath. Move the spoke to the third part of the rim: your mental activities.', 8],
+    ['Invite anything into the hub: a feeling, a thought, a memory, a belief, a hope, a dream. Lots may come, or nothing. There’s no right or wrong.', 90],
+    ['Invite them again. This time, study each one. Does it arrive suddenly, or slowly? How does it stay? How does it leave? What is the gap like before the next one comes?', 90]] },
+  { name: 'The hub itself', full: true, lines: [
+    ['Take a deep breath. Before the last part of the rim, explore the hub itself.', 8],
+    ['Bend the spoke all the way around, back into the hub. Or pull it in, or just let it rest there. Let awareness rest in awareness.', 120],
+    ['Find your breath again and ride its wave. With a deeper breath, straighten the spoke.', 12]] },
+  { name: 'Your connections', lines: [
+    ['Take a deeper breath. Move the spoke to the fourth part of the rim: your connections to what’s beyond your body.', 8],
+    ['The people physically closest to you right now.', 12],
+    ['Family and friends who aren’t near you.', 12],
+    ['People you work or study with.', 12],
+    ['Your neighborhood, your community, your town or city.', 12],
+    ['Your region, your country, your continent.', 12],
+    ['All the people on Earth.', 12],
+    ['All living beings on Earth.', 12]] },
+  { name: 'Kind wishes', full: true, lines: [
+    ['Now some kind wishes. Kindness helps the one who wishes it too. Repeat each wish silently.', 10],
+    ['May all living beings be happy, healthy and safe, and may they flourish and thrive.', 15],
+    ['Take a deeper breath. Now some wishes for your inner self.', 6],
+    ['May I be happy, and live with meaning, connection and a calm, steady mind, with a playful, grateful, joyful heart.', 12],
+    ['May I be healthy, with a body that gives me energy, flexibility, strength and stability.', 12],
+    ['May I be safe and protected from harm, inside and out.', 10],
+    ['May I flourish and thrive, and live with the ease of well-being.', 10],
+    ['Take another deeper breath. You are an inner me, and also part of a connected we. Siegel joins the two in one word: MWe.', 12],
+    ['May MWe be happy, and live with meaning, connection and a calm, steady mind, with a playful, grateful, joyful heart.', 12],
+    ['May MWe be healthy, with a body that gives energy, flexibility, strength and stability.', 12],
+    ['May MWe be safe and protected from harm, inside and out.', 10],
+    ['May MWe flourish and thrive, and live with the ease of well-being.', 10]] },
+  { name: 'Closing', close: true, lines: [
+    ['Find your breath again, and ride its wave in and out.', 12],
+    ['Take a deeper breath. Open your eyes if they were closed, and let the Wheel come to a close.', 8]] }
+];
+let wheelFull = true;
+function wheelLines() {
+  const steps = WHEEL.filter((s) => wheelFull || !s.full), n = steps.filter((s) => !s.close).length;
+  const out = []; let k = 0;
+  steps.forEach((s) => { const label = s.close ? 'Closing' : `Step ${++k} of ${n} · ${s.name}`; s.lines.forEach((l, j) => out.push({ t: l[0], s: l[1], label, head: j === 0 })); });
+  return out;
+}
+const wheelDone = $('#wheel .r-done');
+const wheelP = Pacer($('#wheelP'), wheelLines, (starting) => { wheelDone.hidden = !!starting; $$('.r-fullonly', wheelDone).forEach((x) => (x.hidden = !wheelFull)); }, { lineTone: true });
+pick($('#wheelKind'), (k) => { wheelFull = k === 'full'; wheelP.reset(); wheelDone.hidden = true; });
+
+/* ---------- the longer body scan (the Wheel's body step on its own) ---------- */
+const AREAS = [
+  'Your face: the muscles and bones of your face, up to your forehead and scalp, down past your ears, to your throat and neck.',
+  'Your shoulders, then down both arms to the ends of your fingers.',
+  'Your upper back and chest, then your lower back and belly muscles.',
+  'Your hips, then down both legs to the ends of your toes.',
+  'The pelvic area.',
+  'Your gut: deep in your belly, up to your stomach, then up through your chest to your throat and mouth.',
+  'Your breathing: behind your cheekbones, your nose and mouth, your throat, your lungs.',
+  'Your heart area.',
+  'The whole inside of your body, from head to toe.'
+];
+let scanLong = true;
+function scanLines() {
+  const per = scanLong ? 15 : 5, out = [{ t: 'Sit, stand or lie down. Let your breath fill your awareness.', s: 10, label: '', head: true }];
+  AREAS.forEach((a, i) => out.push({ t: a, s: per, label: `Area ${i + 1} of ${AREAS.length}`, head: true }));
+  out.push({ t: 'Take a deeper breath. That’s the tour.', s: 6, label: '', head: true });
+  return out;
+}
+const scanP = Pacer($('#scanP'), scanLines);
+pick($('#scanLen'), (k) => { scanLong = k === 'l'; scanP.reset(); });
+$('#scanCopy').addEventListener('click', () => copy('A body scan, in the Wheel of Awareness order\nStay a few seconds, or up to about 15, on each area:\n' + AREAS.map((a, i) => `${i + 1}. ${a}`).join('\n') + '\nThen take a deeper breath.' + FROM, $('#scanFb')));
+
+/* ---------- SIFT ---------- */
+const SIFT = [['Sensations', 'siftS'], ['Images', 'siftI'], ['Feelings', 'siftF'], ['Thoughts', 'siftT']];
+const siftText = () => 'My SIFT check-in\n' + SIFT.map(([n, id]) => `${n}: ${$('#' + id).value.trim() || '—'}`).join('\n');
+$('#siftCopy').addEventListener('click', () => copy(siftText() + FROM, $('#siftFb')));
+$('#siftClear').addEventListener('click', () => { SIFT.forEach(([, id]) => ($('#' + id).value = '')); $('#siftFb').textContent = 'Cleared.'; guard(); });
+
+/* ---------- the practice plan and today's platter ---------- */
+$('#planCopy').addEventListener('click', () => copy('My practice plan: one chapter a week\n' + $$('.r-weeks li').map((li) => `${$('.r-wk', li).textContent}: ${li.lastElementChild.textContent}`).join('\n') + '\nThen start again with whichever week helped most.' + FROM, $('#planFb')));
+const plat = $$('#plat button');
+plat.forEach((b) => b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+  const had = plat.filter((x) => x.getAttribute('aria-pressed') === 'true'), miss = plat.filter((x) => x.getAttribute('aria-pressed') !== 'true').map((x) => x.dataset.n.toLowerCase());
+  $('#platFb').textContent = !had.length ? '' : !miss.length ? 'All seven today. A full platter.' : `Today had ${had.length} of 7. Missing: ${miss.join(', ')}. Tomorrow, add a little of one.`;
+}));
+
+/* ---------- the attachment questions: one group at a time ---------- */
+const att = $('#att'), groups = $$('.r-g', att);
+let gi = 0, allShown = false;
+const nav = document.createElement('div'); nav.className = 'r-nav';
+nav.innerHTML = '<button type="button" class="btn ghost" id="gPrev">Back</button><button type="button" class="btn" id="gNext">Next</button>';
+const where = document.createElement('p'); where.className = 'r-where';
+const allB = document.createElement('button'); allB.type = 'button'; allB.className = 'link'; allB.textContent = 'Show all the groups at once';
+att.prepend(where); att.append(nav, allB);
+function showGroup(n) {
+  gi = Math.max(0, Math.min(groups.length - 1, n));
+  groups.forEach((g, k) => (g.hidden = !allShown && k !== gi));
+  const qs = groups.length - 1;
+  where.hidden = allShown; nav.hidden = allShown;
+  where.textContent = gi < qs ? `Group ${gi + 1} of ${qs}` : 'Last: afterward';
+  $('#gPrev').disabled = gi === 0;
+  $('#gNext').hidden = gi === groups.length - 1;
+  $('#gNext').textContent = gi === qs - 1 ? 'I’m done' : 'Next';
+}
+$('#gPrev').addEventListener('click', () => { showGroup(gi - 1); att.scrollIntoView({ block: 'start' }); });
+$('#gNext').addEventListener('click', () => { showGroup(gi + 1); att.scrollIntoView({ block: 'start' }); });
+allB.addEventListener('click', () => { allShown = !allShown; att.classList.toggle('allshown', allShown); allB.textContent = allShown ? 'Show one group at a time' : 'Show all the groups at once'; showGroup(allShown ? gi : gi); });
+showGroup(0);
+/* filled: only the groups with an answer (for "Copy everything, then leave") */
+const attText = (filled) => 'My attachment story\n' + groups.filter((g) => !g.dataset.after && (!filled || $('textarea', g).value.trim())).map((g) => `\n${g.dataset.name}\n${$('textarea', g).value.trim() || '—'}`).join('\n');
+$('#attCopy').addEventListener('click', () => copy(attText() + FROM, $('#attFb')));
+/* a Copy button under every group (Yisroel, 2026-12-14): the group's questions and your answer */
+groups.filter((g) => !g.dataset.after).forEach((g) => {
+  const row = document.createElement('div'); row.className = 'r-row r-gc';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = 'Copy this group';
+  b.setAttribute('aria-label', 'Copy this group: ' + g.dataset.name);
+  const fb = document.createElement('p'); fb.className = 'r-fb'; fb.setAttribute('role', 'status');
+  b.addEventListener('click', () => copy(`My attachment story: ${g.dataset.name}\n\n` + $$('li', g).map((li) => '• ' + li.textContent.trim()).join('\n') + `\n\nMy answer:\n${$('textarea', g).value.trim() || '—'}` + FROM, fb));
+  row.append(b); g.append(row, fb);
+});
+
+/* ---------- How secure are you? ---------- */
+const secText = (filled) => 'How secure are you?\n' + $$('#secQ > li').map((li, k) => [li, k]).filter(([li]) => !filled || $('textarea', li).value.trim()).map(([li, k]) => `\n${k + 1}. ${$('p', li).textContent}\n${$('textarea', li).value.trim() || '—'}`).join('\n');
+$('#secCopy').addEventListener('click', () => copy(secText() + FROM, $('#secFb')));
+
+/* ---------- a picture: words drawn on a cream page, to press and hold ---------- */
+async function picture(blocks) {
+  try { await Promise.all(["700 40px Alegreya", "400 30px 'Atkinson Hyperlegible'", "700 30px 'Atkinson Hyperlegible'"].map((f) => document.fonts.load(f))); } catch (_) {}
+  const W = 1080, pad = 76, cv = document.createElement('canvas'), g = cv.getContext('2d');
+  const F = { h: "700 64px Alegreya", sub: "400 30px 'Atkinson Hyperlegible'", g: "700 40px Alegreya", n: "700 44px Alegreya", b: "700 30px 'Atkinson Hyperlegible'", t: "400 30px 'Atkinson Hyperlegible'", foot: "400 24px 'Atkinson Hyperlegible'" };
+  function wrap(text, font, w) { g.font = font; const out = []; let line = ''; for (const word of String(text).split(/\s+/)) { const tryL = line ? line + ' ' + word : word; if (g.measureText(tryL).width > w && line) { out.push(line); line = word; } else line = tryL; } if (line) out.push(line); return out; }
+  /* lay out first, to know the height */
+  const ops = []; let y = pad;
+  for (const b of blocks) {
+    if (b.k === 'h') { for (const l of wrap(b.t, F.h, W - pad * 2)) { y += 64; ops.push(['text', l, F.h, '#1E4D47', pad, y]); } y += 14; }
+    else if (b.k === 'sub') { for (const l of wrap(b.t, F.sub, W - pad * 2)) { y += 40; ops.push(['text', l, F.sub, '#47524F', pad, y]); } y += 10; }
+    else if (b.k === 'g') { y += 30; ops.push(['rule', pad, y - 2]); y += 46; ops.push(['text', b.t, F.g, '#1E4D47', pad, y]); y += 6; }
+    else if (b.k === 'item') { y += 22; const x = pad + 64, w = W - pad - x; ops.push(['text', b.n, F.n, '#C2603A', pad, y + 34]); const bl = wrap(b.b, F.b, w), tl = wrap(b.t, F.t, w); let yy = y; bl.forEach((l) => { yy += 38; ops.push(['text', l, F.b, '#1E4D47', x, yy]); }); tl.forEach((l) => { yy += 40; ops.push(['text', l, F.t, '#1B2422', x, yy]); }); y = yy; }
+    else if (b.k === 'page') { y += 28; ops.push(['text', b.n, F.b, '#A54A2A', pad, y + 30]); y += 34; const tl = wrap(b.t || ' ', F.t, W - pad * 2); tl.forEach((l) => { y += 42; ops.push(['text', l, F.t, '#1B2422', pad, y]); }); y += 18; ops.push(['box', pad, y, W - pad * 2, b.box || 300]); y += (b.box || 300); }
+  }
+  y += 56; ops.push(['text', 'Understanding Your Mind · Resources', F.foot, '#47524F', pad, y]); y += pad - 20;
+  const scale = 1; cv.width = W * scale; cv.height = Math.ceil(y) * scale; g.scale(scale, scale);
+  g.fillStyle = '#F6F1E7'; g.fillRect(0, 0, W, y);
+  g.fillStyle = '#C2603A'; g.fillRect(0, 0, W, 14);
+  for (const o of ops) {
+    if (o[0] === 'text') { g.font = o[2]; g.fillStyle = o[3]; g.fillText(o[1], o[4], o[5]); }
+    else if (o[0] === 'rule') { g.fillStyle = '#BFCBC4'; g.fillRect(o[1], o[2], W - pad * 2, 2); }
+    else if (o[0] === 'box') { g.strokeStyle = '#1E4D47'; g.lineWidth = 3; g.setLineDash([12, 10]); g.strokeRect(o[1], o[2], o[3], o[4]); g.setLineDash([]); }
+  }
+  try { return cv.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- the twelve strategies ---------- */
+function frBlocks() {
+  const out = [{ k: 'h', t: 'The 12 Whole-Brain strategies' }, { k: 'sub', t: 'From The Whole-Brain Child, by Daniel J. Siegel and Tina Payne Bryson' }];
+  $$('#fr h4').forEach((h) => { out.push({ k: 'g', t: h.firstChild.textContent.trim() }); $$('li', h.nextElementSibling).forEach((li) => { const s = li.lastElementChild; out.push({ k: 'item', n: $('b', li).textContent, b: $('strong', s).textContent, t: s.textContent.replace($('strong', s).textContent, '').trim() }); }); });
+  return out;
+}
+$('#frCopy').addEventListener('click', () => {
+  const lines = ['The 12 Whole-Brain strategies (from The Whole-Brain Child, by Siegel and Bryson)'];
+  $$('#fr h4').forEach((h) => { lines.push('', h.firstChild.textContent.trim()); $$('li', h.nextElementSibling).forEach((li) => lines.push(`${$('b', li).textContent}. ${li.lastElementChild.textContent}`)); });
+  copy(lines.join('\n') + FROM, $('#frFb'));
+});
+$('#frPic').addEventListener('click', async () => {
+  const u = await picture(frBlocks());
+  if (!u) { $('#frFb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; }
+  $('#frImg').src = u; $('#frPicBox').hidden = false; $('#frFb').textContent = ''; $('#frPicBox').scrollIntoView({ block: 'nearest' });
+});
+
+/* ---------- the story book ---------- */
+const st = () => ({ title: $('#stT').value.trim() || 'My story', p: [$('#st1').value.trim(), $('#st2').value.trim(), $('#st3').value.trim()] });
+const PN = ['What happened', 'How it felt', 'What helped'];
+$('#stShow').addEventListener('click', () => {
+  const s = st();
+  if (!s.p.some(Boolean)) { $('#stFb').textContent = 'Write a line or two on at least one page first.'; return; }
+  const book = $('#stBook'); book.innerHTML = '';
+  const cover = document.createElement('div'); cover.className = 'r-page';
+  const ct = document.createElement('h5'); ct.textContent = s.title; cover.append(ct); book.append(cover);
+  s.p.forEach((t, k) => { const d = document.createElement('div'); d.className = 'r-page'; const n = document.createElement('p'); n.className = 'r-pn'; n.textContent = `Page ${k + 1} · ${PN[k]}`; const p = document.createElement('p'); p.textContent = t || '…'; d.append(n, p); book.append(d); });
+  book.hidden = false; $('#stPicRow').hidden = false; $('#stFb').textContent = '';
+  book.scrollIntoView({ block: 'nearest' });
+});
+const stText = () => { const s = st(); return `${s.title}\n\n` + s.p.map((t, k) => `Page ${k + 1} (${PN[k]})\n${t || '…'}`).join('\n\n'); };
+$('#stCopy').addEventListener('click', () => copy(stText() + FROM, $('#stFb')));
+$('#stPic').addEventListener('click', async () => {
+  const s = st();
+  const u = await picture([{ k: 'h', t: s.title }, ...s.p.map((t, k) => ({ k: 'page', n: `Page ${k + 1}`, t: t || ' ', box: 320 }))]);
+  if (!u) { $('#stFb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; }
+  $('#stImg').src = u; $('#stPicBox').hidden = false; $('#stPicBox').scrollIntoView({ block: 'nearest' });
+});
+
+/* ---------- the reading guide ---------- */
+pick($('#bkPick'), (k) => $$('[data-bk]').forEach((d) => (d.hidden = k !== 'all' && d.dataset.bk !== k)));
+
+/* ---------- "Leave without copying?" (Yisroel, 2026-12-14) ----------
+   Nothing typed here is saved, so while any box has text, a link or the bar that would leave the page asks first:
+   Stay, Copy everything, then leave, or Leave without copying. Same-page links (#practices) and the Call link don't ask.
+   This listens before book.js (capture), so the page turn only starts once the reader has chosen.
+   The browser's own Back, reload or closing the tab get the browser's own question instead, where it allows one. */
+const dlg = $('#leave');
+let pass = null, leaving = false, target = null, guarded = false;
+const typedCards = () => cards.filter((c) => $$('textarea, input.r-in', c).some((t) => t.value.trim()));
+const PARTS = { sift: () => siftText(), attach: () => attText(true), secure: () => secText(true), story: () => stText() };
+const everything = () => 'My answers from the Resources page\n\n' + typedCards().map((c) => PARTS[c.id] && PARTS[c.id]()).filter(Boolean).join('\n\n\n') + FROM;
+const andList = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+function leaves(a) {
+  if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return false;
+  let u; try { u = new URL(a.href, location.href); } catch (_) { return false; }
+  if (!/^(https?|file):$/.test(u.protocol)) return false;
+  return !(u.origin === location.origin && u.pathname === location.pathname && u.search === location.search);
+}
+function leaveBy(a) { pass = a; leaving = true; if (dlg.open) dlg.close(); a.click(); }
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  if (pass === a) { pass = null; return; }
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !leaves(a)) return;
+  const typed = typedCards();
+  if (!typed.length) return;
+  e.preventDefault();
+  target = a;
+  $('#leaveWhat').textContent = 'You typed in ' + andList(typed.map((c) => '“' + $('.r-open b', c).textContent + '”')) + '.';
+  $('#lvFb').textContent = '';
+  if (typeof dlg.showModal === 'function') { try { dlg.showModal(); return; } catch (_) {} }
+  let yes = false; try { yes = confirm('Leave without copying? What you typed on this page isn’t saved.'); } catch (_) {}
+  if (yes) leaveBy(a);
+}, true);
+$('#lvStay').addEventListener('click', () => dlg.close());
+$('#lvGo').addEventListener('click', () => { if (target) leaveBy(target); });
+$('#lvCopy').addEventListener('click', async () => {
+  const ok = await copy(everything(), null, dlg);
+  if (!ok) { $('#lvFb').textContent = 'This browser didn’t allow copying. Choose Stay, then press and hold your text to select it.'; return; }
+  $('#lvFb').textContent = 'Copied. Paste it wherever you keep your notes.';
+  setTimeout(() => { if (target && dlg.open) leaveBy(target); }, 700);
+});
+function onUnload(e) { if (leaving) return; e.preventDefault(); e.returnValue = ''; }
+function guard() {
+  const has = typedCards().length > 0;
+  if (has === guarded) return;
+  guarded = has;
+  if (has) window.addEventListener('beforeunload', onUnload); else window.removeEventListener('beforeunload', onUnload);
+}
+$('main.res').addEventListener('input', guard);
+addEventListener('pageshow', (e) => { if (e.persisted) { leaving = false; pass = null; if (dlg.open) dlg.close(); } });
+}
+</script>
+</body>
+</html>

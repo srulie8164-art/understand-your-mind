@@ -176,19 +176,8 @@ textarea.say{width:100%;min-height:120px}
 .fact{display:flex;gap:12px;align-items:flex-start}
 .fact .num{flex:none;font:700 34px/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums;min-width:62px}
 
-/* the phone sheet: a 44px grip; on a phone turned sideways, the side panel (as Case Lab does) */
-@media(max-width:860px){
-  .full .grip{height:44px}
-  .full .panel.min{height:92px}
-  .full .panel.min .strip{top:44px}
-}
-@media(max-width:860px) and (orientation:landscape) and (max-height:520px){
-  .full .panel,.full .panel.min{left:8px;right:auto;top:8px;bottom:8px;width:min(380px,50vw);height:auto;border-radius:16px;border-width:1px;box-shadow:0 10px 28px rgba(27,36,34,.14)}
-  .full .grip,.full .strip,.full .panel.min .strip{display:none}
-  .full .panel.min .inner,.full .panel.min .foot{visibility:visible}
-  .full .inner{padding:12px 16px 18px}
-  .tools{top:8px;right:8px}
-}
+/* the phone sheet and the sideways side panel are shared in style.css (Fix 1); on a phone turned sideways this chapter's tools sit higher */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){.tools{top:8px;right:8px}}
 
 </style>
 </head>
@@ -256,6 +245,7 @@ textarea.say{width:100%;min-height:120px}
   </aside>
 </div>
 </div>
+<script src="sheet.js"></script>
 <script type="module">
 /* ================= Chapter 18: The Yes Brain =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -271,8 +261,8 @@ textarea.say{width:100%;min-height:120px}
    The park, its child and the bike are written for the book; what they teach comes from the database. */
 const $ = (s, r = document) => r.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sideways = () => matchMedia('(max-width:860px) and (orientation:landscape) and (max-height:520px)').matches;
-const phone = () => matchMedia('(max-width:860px)').matches && !sideways();   /* an upright phone: the sheet */
+const sideways = () => Sheet.sideways();
+const phone = () => Sheet.phone();   /* an upright phone: the sheet */
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -640,7 +630,7 @@ async function start3D() {
     camNeed = [lerp(camNeed[0], w.need[0], k), lerp(camNeed[1], w.need[1], k)]; camInit = true;
     cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(camTgt);
     const vr = viewRect(), asp = vr.w / vr.h, dist = Math.max(0.5, camPos.distanceTo(camTgt)), tv = Math.max(camNeed[1], camNeed[0] / asp) / dist / ST.zoom;
-    frame(vr, W, Hh, tv);
+    frame(vr, W, Hh, tv); cam.updateMatrixWorld();   /* labels below are placed with this frame's camera */
     const pulse = RM ? 1 : 0.75 + 0.25 * Math.sin(clock * 6);
     hemi.color.copy(cGreen); hemi.intensity = 1.9; redL.intensity = 0;
     if (m === 'house') {
@@ -1593,25 +1583,15 @@ function go(i) {
   $('#stripName').textContent = s.name;
   inner.scrollTop = 0;
   const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-  if (phone() && panel.classList.contains('min')) setMin(false);
+  sheet.screen();
   $('#hint').style.opacity = ['gist', 'shape'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
   placeOverlays();
 }
 nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
 backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
 
-/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
-const grip = $('#grip');
-function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => { placeOverlays(); dirty(); }, RM ? 0 : 320); }
-grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
-$('#strip').onclick = () => setMin(false);
-{
-  let y0 = null, h0 = 0;
-  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
-  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(92, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; placeOverlays(); dirty(); } });
-  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
-  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
-}
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => { placeOverlays(); dirty(); } }), setMin = sheet.setMin;
 
 /* ---------- the loop that runs with or without 3D ---------- */
 let lastL = performance.now();
@@ -1660,5 +1640,6 @@ start3D().then((ok) => {
   else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
 });
 </script>
+<script src="review.js" defer data-ch="18" data-skip="4"></script>
 </body>
 </html>

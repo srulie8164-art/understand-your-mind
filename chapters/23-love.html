@@ -2,13 +2,209 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 23: Love and Communication (coming soon)</title>
-<meta name="claude:search" content="Chapter 23 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Love and Communication. Part 2, go deeper: read these in any order. This chapter isn't written yet; the page says so and links to the chapters around it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 23: Love and Communication</title>
+<meta name="claude:search" content="Chapter 23 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Love and Communication. Part 2, go deeper. At 7:30 you tell your partner you had the worst day and they say mm-hm from their phone. A 3D bridge over a river between two minds: contingent communication means perceive the signal, make sense of it, and respond so it fits, and the other person feels felt. The seven signals beyond words, your own filters, an echo is not an answer, explore, understand and join, the seven practices of integrative communication, three kinds of love, three ways couples lean on each other, John Gottman's four horsemen (criticism, contempt, defensiveness, stonewalling) and a repair for each. Booths: sound off, parrot or partner, live or replay, what predicts a happy marriage. Challenge: name the horseman, rebuild the bridge.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
+<style>
+/* Chapter 23 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.c{display:none;align-items:center;gap:5px}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.now{border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab i{width:8px;height:8px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(17px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 11 and 0 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.piece{border:1.5px solid var(--head);border-radius:12px;padding:10px 12px;font:700 17px/1.35 var(--hf);color:var(--head);background:var(--panel)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tally span{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.tally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.wk{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0}
+.wk b{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+
+/* the phone sheet and the sideways side panel are shared in style.css (Fix 1); on a phone turned sideways this chapter's tools sit higher */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){.tools{top:8px;right:8px}}
+
+/* buttons that set the model */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.pick button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.what{min-height:24px;font-size:16px;color:var(--ink);margin:4px 0 10px}
+.what b{color:var(--head)}
+/* read the body */
+.mom{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.mom .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 2px!important}
+.mom h3{font:700 19px/1.2 var(--hf);color:var(--head);margin:0 0 8px}
+.mom .story{font-size:16px}
+.mbook{border-left:3px solid var(--head);padding:6px 0 6px 12px;margin:10px 0 4px}
+.mbook p{font-size:16px;margin:0 0 6px!important}
+.mtally{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mtally span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.mtally span.on{border-color:var(--clay);color:var(--claytext)}
+.mtally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.signs .opt{width:auto;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.signs .opt.right{border-color:var(--head);background:var(--panel);color:var(--head)}
+.found{font-size:15px;color:var(--soft);margin:2px 0 6px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:6px 0}
+.zones .opt{justify-content:center;text-align:center;min-height:48px;font-weight:700;font-size:15px}
+.zones .opt i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* the end */
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.choice{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.checks{display:grid;gap:6px;margin:8px 0}
+.checks button{display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.checks button i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--head)}
+.checks button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.checks button[aria-pressed=true] i{background:var(--head)}
+.moves{list-style:none;padding:0;margin:8px 0 12px}
+.moves li{border-left:3px solid var(--clay);padding:2px 0 2px 12px;margin:0 0 10px}
+.moves li b{display:block;font:700 17px/1.25 var(--hf);color:var(--head)}
+.hsw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);text-align:left;cursor:pointer;margin:10px 0}
+.hsw .knob{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
+.hsw .knob::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.hsw[aria-checked=true]{border-style:solid;border-color:var(--head)}
+.hsw[aria-checked=true] .knob{background:var(--head)}
+.hsw[aria-checked=true] .knob::after{transform:translateX(18px)}
+.hsw b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.hard{border:1.5px solid var(--clay);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
+.hard p,.hard li{font-size:16px}
+.hard ul{margin:0 0 8px;padding-left:20px}
+
+
+
+/* Chapter 23's own pieces */
+.full .scene{background:#E9EFE6}
+:root[data-theme=dark] .full .scene{background:#11201E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#11201E}}
+.flat text{font-family:var(--tf)}
+.lab.who{font:700 14px/1.15 var(--hf);border-color:var(--head);color:var(--head)}
+.lab.plk{font:700 13px/1.1 var(--tf);border-color:var(--head);color:var(--head);background:var(--paper)}
+.lab.plk.off{border-style:dashed;color:var(--soft);border-color:var(--line)}
+.lab.plk.now{border:2px solid var(--clay);color:var(--claytext)}
+.lab.say{font:700 15px/1.25 var(--hf);padding:6px 12px;border-radius:12px;white-space:normal;max-width:220px;text-align:center}
+.lab.say.hot{border:2px solid var(--clay);color:var(--claytext)}
+.lab.big{font:700 16px/1.1 var(--hf);padding:5px 12px;border-width:2px}
+.lab.felt{font:700 14px/1.1 var(--hf);border:2px solid #3E8E74;color:#2C6E59}
+:root[data-theme=dark] .lab.felt{color:#A9D6CB}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lab.felt{color:#A9D6CB}}
+.lab.sig{font:700 13px/1.15 var(--tf);border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab.who{font-size:12px;padding:2px 8px}.lab.plk{font-size:11px;padding:2px 7px}.lab.say{font-size:13px;max-width:160px;padding:4px 9px}.lab.big{font-size:13px;padding:3px 9px}.lab.felt{font-size:12px}.lab.sig{font-size:11px}}
+.bridgekey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.bridgekey div{border:1.5px solid var(--head);border-radius:10px;padding:6px 8px;text-align:center;font:700 15px/1.2 var(--hf);color:var(--head)}
+.bridgekey div small{display:block;font:400 13px/1.25 var(--tf);color:var(--soft);margin-top:2px}
+.bridgekey div.off{border-style:dashed;border-color:var(--line);color:var(--soft)}
+.sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.sigs button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--head);font:700 15px/1.2 var(--tf);cursor:pointer;padding:6px 10px;text-align:left}
+.sigs button[aria-pressed=true]{border-color:var(--clay);background:var(--panel);color:var(--claytext)}
+.sigs button.seen{border-color:var(--head)}
+.horse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.horse button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--head);font:700 16px/1.15 var(--hf);cursor:pointer;padding:6px 10px}
+.horse button[aria-pressed=true]{border-color:var(--clay);background:var(--panel);color:var(--claytext)}
+.horse button.seen{border-color:var(--head)}
+.hcard{border-left:4px solid var(--clay);padding:6px 0 6px 12px;margin:6px 0 12px;min-height:64px}
+.hcard b{display:block;font:700 18px/1.2 var(--hf);color:var(--head);margin-bottom:4px}
+.hcard p{margin:0 0 4px!important;font-size:16px}
+.rp{border-left:4px solid #3E8E74}
+.vs{display:grid;gap:6px;margin:8px 0}
+.vs p{margin:0!important;padding:8px 12px;border-radius:10px;font-size:16px}
+.vs .no{border:1.5px dashed var(--clay)}
+.vs .yes{border:1.5px solid var(--head);background:var(--panel)}
+.vs b{font-weight:700}
+.rounds{display:flex;gap:6px;margin:6px 0}
+.rounds i{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 14px var(--tf);font-style:normal;color:var(--soft)}
+.rounds i.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.lights button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--head);font:700 15px/1.15 var(--tf);cursor:pointer;padding:6px}
+.lights button i{display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 4px}
+.lights button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.mline{font:700 18px/1.35 var(--hf);color:var(--head);border-left:4px solid var(--clay);padding:4px 0 4px 12px;margin:8px 0 10px}
+.sub b.k{color:var(--claytext)}
+</style>
 </head>
-<body data-soon>
+<body class="lesson full">
 <div class="leaf">
 <nav class="bar" aria-label="Book">
   <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
@@ -16,20 +212,1542 @@
   <a class="pn" href="22-nine-patterns.html" data-turn="prev" data-num="22" data-title="The Nine Patterns" aria-label="Previous: Chapter 22, The Nine Patterns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
   <a class="pn" href="24-hard-things.html" data-turn="next" data-num="24" data-title="When Hard Things Happen" aria-label="Next: Chapter 24, When Hard Things Happen"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
-<main class="soon">
-  <p class="num" aria-hidden="true">23</p>
-  <p class="part">Part 2, go deeper: read these in any order</p>
-  <h1><span class="sr">Chapter 23: </span>Love and Communication</h1>
-  <p class="scene"><b>What it covers</b>Perceive, make sense, respond.</p>
-  <svg class="river" viewBox="0 0 1200 300" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M-40 110C180 40 360 190 600 120S1000 40 1240 120" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 220C180 150 360 300 600 230S1000 150 1240 230" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 165C180 95 360 245 600 175S1000 95 1240 175" style="stroke:var(--line)" stroke-width="7" stroke-dasharray="70 200 30 240 100 180"/></svg>
-  <p class="note"><b>Coming soon.</b> This chapter isn’t written yet.</p>
-  <div class="lean">
-    <h2>It leans on</h2>
-    <p>This chapter stands on its own. If these ideas are new to you, these chapters give the background.</p>
-    <ul><li><b>5</b><a href="05-left-right.html" data-turn="prev" data-num="5" data-title="Left and Right">Left and Right</a></li><li><b>10</b><a href="10-repair.html" data-turn="prev" data-num="10" data-title="Rupture and Repair">Rupture and Repair</a></li></ul>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D scene. A small river with you on the left bank and your partner on the right bank, and a wooden footbridge between you made of three sections of planks: perceive, make sense and respond. Signals fly across, replies walk over the bridge, and lanterns hang on its rail. Drag to turn the view; the arrow keys and the buttons also turn it."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="labels"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Contingent communication</dt><dd>A reply that depends on what the other person actually sent. Three steps: perceive, make sense, respond.</dd>
+      <dt>Signal</dt><dd>Anything a person sends you: words, a look, a tone, a touch, even a silence.</dd>
+      <dt>Signals beyond words</dt><dd>Also called nonverbal signals: eye contact, facial expression, tone of voice, posture, gestures and touch, timing, and intensity.</dd>
+      <dt>Perceive</dt><dd>Notice the signal.</dd>
+      <dt>Make sense</dt><dd>Work out what the signal says about what’s going on inside the other person.</dd>
+      <dt>Respond</dt><dd>Answer in time, in a way that fits what they sent.</dd>
+      <dt>Feeling felt</dt><dd>Sensing that another person really gets what you feel, so you’re not alone with it.</dd>
+      <dt>Mindsight</dt><dd>Siegel’s word for seeing inside your own mind and someone else’s.</dd>
+      <dt>Insight and empathy</dt><dd>Insight: sensing what’s going on inside you. Empathy: sensing what’s going on inside the other person.</dd>
+      <dt>Attunement</dt><dd>Letting your inner state line up with someone else’s, so you can sense their inner world.</dd>
+      <dt>Filters</dt><dd>Expectations from your past (Siegel calls them mental models) that shape what you think a signal means.</dd>
+      <dt>Mirroring</dt><dd>Repeating someone’s signal back exactly, like an echo. Not the same as a reply that fits.</dd>
+      <dt>Right and left sides</dt><dd>From Chapter 5: the right side of the brain reads signals beyond words; the left side handles words and logic.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked. Two people stay two different minds, and link.</dd>
+      <dt>Integrative communication</dt><dd>Respecting each person’s inner world as different, then linking with compassion.</dd>
+      <dt>Dopamine</dt><dd>A brain chemical tied to reward and wanting.</dd>
+      <dt>Attachment love</dt><dd>The love that helps us feel safe, seen, soothed and secure. Being near the person feels like home.</dd>
+      <dt>Seen, safe, soothed, secure</dt><dd>From Chapter 10: the four S’s. Feeling seen, safe and soothed adds up to feeling secure.</dd>
+      <dt>John Gottman</dt><dd>A researcher who studies couples. He named the four horsemen.</dd>
+      <dt>The four horsemen</dt><dd>Four habits that reliably signal trouble in a couple: criticism, contempt, defensiveness and stonewalling.</dd>
+      <dt>Criticism</dt><dd>Attacking someone’s character instead of one specific thing they did.</dd>
+      <dt>Contempt</dt><dd>Communicating disdain, or that you’re above the other person.</dd>
+      <dt>Defensiveness</dt><dd>Protecting yourself in a way that pushes the responsibility away.</dd>
+      <dt>Stonewalling</dt><dd>Shutting down and pulling out of the conversation.</dd>
+      <dt>Rupture and repair</dt><dd>From Chapter 10: a break in connection, and reconnecting after it.</dd>
+      <dt>I-statement</dt><dd>Saying what happened inside you, about one specific moment, instead of what’s wrong with the other person.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor for the mind. Dan Siegel is one.</dd>
+    </dl>
   </div>
-  <div class="go"><a class="btn" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a><a class="btn ghost" href="24-hard-things.html" data-turn="next" data-num="24" data-title="When Hard Things Happen">Next: Chapter 24</a></div>
-</main>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the view.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
 </div>
+</div>
+<script src="sheet.js"></script>
+<script type="module">
+/* ================= Chapter 23: Love and Communication =================
+   One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
+   reader's place in the book (book.js, on this device). What you type or pick stays only while the page is open.
+   Taught in three layers (gist, shape, real thing), in six parts.
+   The model: you and your partner on the two banks of a small river, with a footbridge between you whose three
+   sections of planks are the three links of Siegel and Bryson's "three-link bridge" (PSU-0398): perceive, make
+   sense, respond (PSU-0387, PIO-0331). The listener lays them; a reply walks across only when all three are there.
+   The four horsemen (HPE-1345) each break the bridge in a way drawn from their definition: criticism hits the
+   person, not the one thing (HPE-1346); contempt puts one person above the other (HPE-1347); defensiveness is a
+   shield that sends things back (HPE-1348); stonewalling is a wall and a turned back (HPE-1349).
+   The river, the couch, the lanterns and every timing in the 3D are written for the book: none of them is an amount. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => Sheet.sideways();
+const phone = () => Sheet.phone();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+/* ---------------- colours (a design choice; none of them is a claim) ---------------- */
+const COL = { clay: '#C2603A', head: '#1E4D47', green: '#3E8E74', blue: '#4F6C8C', gold: '#D9A43A', sand: '#D9B98A', mist: '#DCE6E0', plum: '#8C6A8E', grey: '#9AA5A1', you: '#6E8F86', them: '#C9A77E' };
+const LOVE = [{ n: 'Romantic love', c: '#C2603A' }, { n: 'Attraction', c: '#D9A43A' }, { n: 'Attachment love', c: '#3E8E74' }];
+const HORSE = { crit: 'Criticism', cont: 'Contempt', def: 'Defensiveness', stone: 'Stonewalling' };
+
+/* ---------------- poses: hands and feet in the figure's own space (it faces +z) ---------------- */
+const SIT = { rootY: -0.42, feet: [[0.11, 0.47, 0.44], [-0.11, 0.47, 0.44]] };
+const FEET = { feet: [[0.1, 0.05, 0.02], [-0.1, 0.05, 0.02]] };
+const P = {
+  stand: { hands: [[0.27, 0.86, 0.04], [-0.27, 0.86, 0.04]], ...FEET },
+  walk: { hands: [[0.25, 0.9, -0.12], [-0.25, 0.92, 0.14]], feet: [[0.1, 0.05, 0.2], [-0.1, 0.12, -0.18]] },
+  sit: { hands: [[0.14, 0.97, 0.3], [-0.14, 0.97, 0.3]], ...SIT },
+  sitPhone: { hands: [[0.05, 1.02, 0.36], [-0.06, 1.0, 0.34]], ...SIT, headX: 0.55 },
+  sitUp: { hands: [[0.24, 1.0, 0.22], [-0.24, 1.0, 0.22]], ...SIT, lean: 0.1 },
+  sitReach: { hands: [[0.12, 1.25, 0.5], [-0.14, 0.97, 0.3]], ...SIT, lean: 0.16 },
+  slump: { hands: [[0.22, 0.78, 0.1], [-0.22, 0.78, 0.1]], ...FEET, lean: 0.28, headX: 0.45 },
+  cross: { hands: [[-0.1, 1.22, 0.17], [0.1, 1.19, 0.19]], ...FEET },
+  away: { hands: [[-0.1, 1.22, 0.17], [0.1, 1.19, 0.19]], ...FEET, yaw: 2.5 },
+  open: { hands: [[0.27, 1.1, 0.32], [-0.27, 1.1, 0.32]], ...FEET, lean: 0.14 },
+  lean: { hands: [[0.2, 1.0, 0.3], [-0.2, 1.0, 0.3]], ...FEET, lean: 0.2 },
+  reach: { hands: [[0.08, 1.22, 0.52], [-0.27, 0.86, 0.04]], ...FEET, lean: 0.12 },
+  wave: { hands: [[0.32, 1.86, 0.12], [-0.27, 0.86, 0.04]], ...FEET },
+  armsUp: { hands: [[0.3, 1.9, 0.1], [-0.3, 1.9, 0.1]], ...FEET },
+  point: { hands: [[0.06, 1.42, 0.56], [-0.27, 0.86, 0.04]], ...FEET, lean: 0.06 },
+  throw: { hands: [[0.12, 1.5, 0.52], [-0.27, 0.9, 0.0]], feet: [[0.12, 0.05, 0.16], [-0.12, 0.05, -0.12]], lean: 0.16 },
+  ears: { hands: [[0.17, 1.6, 0.02], [-0.17, 1.6, 0.02]], ...FEET, headX: 0.2 },
+  earsAway: { hands: [[0.17, 1.6, 0.02], [-0.17, 1.6, 0.02]], feet: [[0.1, 0.05, 0.2], [-0.1, 0.12, -0.18]], yaw: 2.6 },
+  flinch: { hands: [[0.2, 1.32, 0.24], [-0.2, 1.3, 0.24]], ...FEET, lean: -0.2 },
+  shield: { hands: [[0.2, 1.3, 0.38], [-0.2, 1.3, 0.38]], ...FEET, lean: -0.08 },
+  shoulder: { hands: [[0.3, 1.36, 0.36], [-0.27, 0.86, 0.04]], ...FEET, lean: 0.08 },
+  down: { hands: [[0.27, 0.86, 0.04], [-0.27, 0.86, 0.04]], ...FEET, headX: 0.5 }
+};
+
+/* ---------------- what the scene shows right now (shared by the 3D and the flat picture) ---------------- */
+const mkF = () => ({
+  cam: 'wide', listener: 'them', pk: { P: 1, M: 1, R: 1 }, plab: 1, plNow: '', who: 1,
+  you: 'stand', them: 'stand', youX: -2.5, themX: 2.5, youYaw: null, themYaw: null,
+  fy: 'flat', ft: 'flat', couch: 0, phone: 0,
+  glow: { you: null, them: null }, felt: '', lens: 0, splash: 0,
+  horse: '', hby: 'you',
+  lan: [0, 0, 0], linked: 0, lanLab: 0,
+  baby: 0, child: 0,
+  say: null, say2: null, hi: '', sigLab: '', lift: 0, tag: ''
+});
+const ST = { F: mkF(), yaw: 0, pitch: 0, zoom: 1 };
+const sm = { lens: 0, raise: 0, shield: 0, wall: 0, lan0: 0, lan1: 0, lan2: 0, linked: 0, baby: 0, child: 0, couch: 0 };
+const X = { ready: false, render() {}, anim() { return false; }, turned: false, token() {}, clearTokens() {} };
+let isDirty = true; const dirty = () => { isDirty = true; };
+const other = (w) => (w === 'you' ? 'them' : 'you');
+/* where each plank section sits, by its job, for whoever is listening (the listener lays them from their own bank) */
+const plankX = (role, listener = ST.F.listener) => (listener === 'them' ? { P: 1.07, M: 0, R: -1.07 } : { P: -1.07, M: 0, R: 1.07 })[role];
+const roleAt = (i, listener = ST.F.listener) => (listener === 'them' ? ['P', 'M', 'R'] : ['R', 'M', 'P'])[i];   /* i: 0 near your partner, 1 middle, 2 near you */
+const ROLE = { P: 'Perceive', M: 'Make sense', R: 'Respond' };
+
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+/* the part the camera frames: below the Words and turn buttons */
+function viewRect() { const v = visibleRect(), top = 56; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top) }; }
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- turning: drag, wheel, pinch, buttons, keys ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+function nudge(dy, dp) { ST.yaw = clamp(ST.yaw + dy, -1.2, 1.2); ST.pitch = clamp(ST.pitch + dp, -0.25, 0.5); turned(); dirty(); }
+function wireDrag(el) {
+  let drag = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { ST.zoom = clamp(pinch.z * d / pinch.d, 0.6, 1.8); turned(); dirty(); } return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    nudge(-dx * 0.006, dy * 0.004);
+  });
+  const end = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.6, 1.8); turned(); dirty(); }, { passive: false });
+}
+wireDrag($('#gl')); wireDrag(flat);
+$('#turnL').onclick = () => nudge(-0.3, 0);
+$('#turnR').onclick = () => nudge(0.3, 0);
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+});
+
+/* ---------------- the camera's resting places ---------------- */
+function camFor() {
+  const F = ST.F;
+  if (F.cam === 'them') return { tgt: [F.themX - 0.1, 1.3, 0], pos: [F.themX - 1.5, 1.75, 3.2], need: [1.7, 1.25] };
+  if (F.cam === 'you') return { tgt: [F.youX + 0.1, F.child ? 1.0 : 1.3, 0], pos: [F.youX + 1.5, 1.75, 3.2], need: [1.7, 1.25] };
+  if (F.cam === 'horse') return { tgt: [0, 0.85, 0], pos: [0.25, 1.85, 5.0], need: phone() ? [4.7, 2.1] : [5.0, 2.2] };
+  if (F.cam === 'pair') return { tgt: [0, 1.08, 0], pos: [0.25, 1.5, 3.8], need: [3.1, 1.95] };
+  if (F.cam === 'bridge') return { tgt: [0, 0.55, 0], pos: [0.2, 2.1, 5.0], need: [4.4, 1.9] };
+  if (F.cam === 'mid') return { tgt: [0, 0.95, 0], pos: [0.2, 1.7, 4.4], need: [3.0, 1.9] };
+  if (F.cam === 'lan') return { tgt: [0, 0.85, -0.2], pos: [0.3, 1.7, 3.9], need: [3.3, 1.6] };
+  return { tgt: [0, 0.75, 0], pos: [0.3, 2.4, 7.0], need: phone() ? [5.5, 2.2] : [6.2, 2.4] };
+}
+
+/* two-bone reach: from shoulder (or hip) s toward t, with the joint bending toward pole p */
+function reach(V, s, t, L1, L2, p) {
+  const d = V(t[0] - s[0], t[1] - s[1], t[2] - s[2]); let D = d.length(); D = clamp(D, 0.05, L1 + L2 - 0.002); d.normalize();
+  const a = (L1 * L1 - L2 * L2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const pv = V(p[0], p[1], p[2]); pv.sub(d.clone().multiplyScalar(pv.dot(d))).normalize();
+  const e = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(a)).add(pv.multiplyScalar(h));
+  const end = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(D));
+  return { e: [e.x, e.y, e.z], h: [end.x, end.y, end.z] };
+}
+
+/* ================= the 3D ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!R.getContext()) return false; } catch (e) { return false; }
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+  const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const UP = V(0, 1, 0);
+  const cylG = new THREE.CylinderGeometry(1, 1, 1, 10, 1);
+  function rod(r, m, parent) { const o = new THREE.Mesh(cylG, m); o.userData.r = r; parent.add(o); return o; }
+  const tA = V(0, 0, 0);
+  function setRod(o, a, b, rs = 1) { tA.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const L = Math.max(0.001, tA.length()); o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); o.quaternion.setFromUnitVectors(UP, tA.normalize()); o.scale.set(o.userData.r * rs, L, o.userData.r * rs); }
+
+  const main = new THREE.Scene();
+  const hemi = new THREE.HemisphereLight(0xfffaf0, 0x8a8f86, 1.8); main.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(3, 6, 6); main.add(sun);
+
+  /* ---------------- the river and its two banks (written for the book) ---------------- */
+  const grassM = toon(0xB9C9A3), earthM = toon(0xA89F80), stoneM = toon(0xA8A296), woodM = toon(0xB08A62), darkWood = toon(0x8A6A4A);
+  const bankMs = [earthM, earthM, grassM, earthM, earthM, earthM];
+  [-1, 1].forEach((sx) => add(new THREE.BoxGeometry(7.4, 1.0, 16), bankMs, sx * 5.3, -0.5, -1.5, main));
+  const waterM = toon(0x9CC6C3);
+  add(new THREE.PlaneGeometry(3.3, 16).rotateX(-Math.PI / 2), waterM, 0, -0.42, -1.5, main);
+  const ripM = basic(0xE7F2EF, { transparent: true, opacity: 0.7 });
+  const ripples = []; for (let i = 0; i < 12; i++) { const r = add(new THREE.PlaneGeometry(0.5 + (i % 3) * 0.2, 0.03).rotateX(-Math.PI / 2), ripM, -1.1 + (i * 0.71) % 2.2, -0.41, -8 + i * 1.15, main); ripples.push(r); }
+  const tree = (x, z, s = 1) => { add(new THREE.CylinderGeometry(0.07 * s, 0.1 * s, 0.9 * s, 8), woodM, x, 0.45 * s, z, main); add(new THREE.SphereGeometry(0.55 * s, 14, 10), toon(0x6F8F6A), x, 1.2 * s, z, main); };
+  tree(-4.3, -2.4, 1.2); tree(-5.6, -0.6, 1); tree(4.4, -2.6, 1.15); tree(5.7, -0.4, 0.95); tree(-3.3, -4.6, 1.3); tree(3.4, -4.4, 1.2);
+  [[-2.0, -1.6, 0.16], [-2.9, 1.3, 0.12], [2.1, 1.4, 0.14], [3.1, -1.7, 0.18], [-1.9, 2.4, 0.1]].forEach(([x, z, r]) => add(new THREE.SphereGeometry(r, 10, 8), stoneM, x, r * 0.5, z, main).scale.set(1.3, 0.7, 1));
+
+  /* ---------------- the bridge: two beams, three sections of planks, a rail, three lanterns ---------------- */
+  const BRG = grp(main);
+  [-0.44, 0.44].forEach((z) => box(3.5, 0.09, 0.07, darkWood, 0, -0.06, z, BRG));
+  const plankM = [0, 1, 2].map(() => toon(0xB08A62, { transparent: true, opacity: 1 }));
+  const plankG = [0, 1, 2].map((i) => { const g = grp(BRG, [1.07, 0, -1.07][i], 0, 0); for (let k = 0; k < 5; k++) box(0.18, 0.05, 0.94, plankM[i], -0.42 + k * 0.21, 0, 0, g); return g; });
+  const plankS = [0, 1, 2].map(() => ({ v: 1, want: 1, dir: 0 }));
+  const postM = darkWood;
+  const POSTS = [-1.62, -0.54, 0.54, 1.62];
+  POSTS.forEach((x) => [-0.44, 0.44].forEach((z) => box(0.07, 0.72, 0.07, postM, x, 0.33, z, BRG)));
+  [-0.44, 0.44].forEach((z) => box(3.3, 0.04, 0.04, postM, 0, 0.68, z, BRG));
+  const LANX = [-1.07, 0, 1.07];
+  const lanM = LANX.map(() => basic(0x7D8A86)), lanGlowM = LANX.map(() => basic(0xffffff, { transparent: true, opacity: 0, depthWrite: false }));
+  const lanterns = LANX.map((x, i) => {
+    const g = grp(BRG, x, 1.05, -0.44);
+    box(0.05, 1.0, 0.05, postM, 0, -0.56, 0, g);
+    box(0.17, 0.025, 0.17, postM, 0, 0.1, 0, g);
+    add(new THREE.CylinderGeometry(0.075, 0.075, 0.17, 12), lanM[i], 0, 0, 0, g);
+    box(0.17, 0.025, 0.17, postM, 0, -0.1, 0, g);
+    add(new THREE.SphereGeometry(0.22, 14, 10), lanGlowM[i], 0, 0, 0, g);
+    return g;
+  });
+  const linkM = basic(0x1E4D47, { transparent: true, opacity: 0 });
+  const linkRope = [rod(0.012, linkM, BRG), rod(0.012, linkM, BRG)];
+  setRod(linkRope[0], [LANX[0], 1.18, -0.44], [LANX[1], 1.18, -0.44]); setRod(linkRope[1], [LANX[1], 1.18, -0.44], [LANX[2], 1.18, -0.44]);
+  linkRope.forEach((r) => r.scale.set(0.012, r.scale.y, 0.012));
+
+  /* ---------------- the couch on your partner's bank, the plinth, the shield and the wall ---------------- */
+  const COUCH = grp(main, 2.62, 0, -0.08); COUCH.rotation.y = -0.96;
+  const couchM = toon(0x8C9A86);
+  box(1.0, 0.36, 0.56, couchM, 0, 0.2, -0.06, COUCH); box(1.0, 0.5, 0.14, couchM, 0, 0.5, -0.3, COUCH);
+  box(0.14, 0.5, 0.56, couchM, 0.52, 0.3, -0.06, COUCH); box(0.14, 0.5, 0.56, couchM, -0.52, 0.3, -0.06, COUCH);
+  const plinthM = toon(0xA89F92);
+  const plinth = box(0.85, 1.0, 0.85, plinthM, 0, -0.5, 0, main);
+  const shieldM = basic(0xC2603A, { transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+  const shield = add(new THREE.CylinderGeometry(0.55, 0.55, 1.3, 24, 1, true, -0.8, 1.6), shieldM, 0, 0.95, 0, main);
+  const wallM = toon(0x9E968A);
+  const WALL = grp(main);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) box(0.22, 0.3, 0.3, wallM, 0, 0.15 + r * 0.31, -0.32 + c * 0.32 + (r % 2) * 0.04, WALL);
+
+  /* ---------------- a figure: legs in the root's space, the upper body tilting at the hips; a simple face ---------------- */
+  const HIP = [[0.1, 0.9, 0], [-0.1, 0.9, 0]], SHL = [[0.21, 0.48, 0], [-0.21, 0.48, 0]];
+  const faceM = basic(0x24302D);
+  function makeFig(parent, col, x, z, yaw = 0) {
+    const root = grp(parent, x, 0, z); root.rotation.order = 'YXZ';
+    const m = toon(col);
+    const upper = grp(root, 0, 0.9, 0);
+    const torso = add(new THREE.CapsuleGeometry(0.17, 0.32, 4, 12), m, 0, 0.25, 0, upper); torso.scale.set(1.12, 1, 0.72);
+    add(new THREE.SphereGeometry(0.16, 14, 10), m, 0, 0, 0, upper).scale.set(1.1, 0.62, 0.82);
+    add(new THREE.CylinderGeometry(0.05, 0.055, 0.12, 10), m, 0, 0.58, 0, upper);
+    const head = grp(upper, 0, 0.72, 0);
+    add(new THREE.SphereGeometry(0.15, 22, 16), m, 0, 0, 0, head).scale.set(1, 1.07, 0.96);
+    [-1, 1].forEach((s) => add(new THREE.SphereGeometry(0.021, 8, 6), faceM, s * 0.052, 0.028, 0.134, head));
+    const smile = add(new THREE.TorusGeometry(0.042, 0.009, 6, 14, Math.PI), faceM, 0, -0.045, 0.137, head); smile.rotation.z = Math.PI;
+    const frown = add(new THREE.TorusGeometry(0.042, 0.009, 6, 14, Math.PI), faceM, 0, -0.088, 0.133, head);
+    const flatM = box(0.07, 0.013, 0.012, faceM, 0, -0.07, 0.139, head);
+    const brows = [1, -1].map((s) => box(0.05, 0.012, 0.012, faceM, s * 0.055, 0.082, 0.128, head));
+    const glowM = basic(0xffffff, { transparent: true, opacity: 0, depthWrite: false });
+    const glow = add(new THREE.SphereGeometry(0.27, 18, 12), glowM, 0, 0, 0, head);
+    const lensM = basic(0xC2603A, { transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+    const lensG = grp(head, 0, 0.02, 0.21);
+    const lensRing = add(new THREE.TorusGeometry(0.11, 0.012, 8, 28), toon(0x47524F), 0, 0, 0, lensG);
+    add(new THREE.CircleGeometry(0.105, 28), lensM, 0, 0, 0, lensG); lensG.visible = false;
+    const feltM = basic(0x3E8E74, { transparent: true, opacity: 0, depthWrite: false });
+    const felt = add(new THREE.TorusGeometry(0.34, 0.03, 8, 36), feltM, 0, 0.28, 0, upper); felt.rotation.x = Math.PI / 2;
+    const chestM = basic(0x3E8E74, { transparent: true, opacity: 0, depthWrite: false });
+    add(new THREE.SphereGeometry(0.2, 14, 10), chestM, 0, 0.28, 0.02, upper);
+    const legs = [[rod(0.07, m, root), rod(0.062, m, root)], [rod(0.07, m, root), rod(0.062, m, root)]];
+    const knees = [0, 1].map(() => add(new THREE.SphereGeometry(0.066, 10, 8), m, 0, 0, 0, root));
+    const feet = [0, 1].map(() => { const f = add(new THREE.SphereGeometry(0.068, 10, 8), m, 0, 0, 0, root); f.scale.set(0.9, 0.55, 1.4); return f; });
+    const arms = [[rod(0.048, m, upper), rod(0.043, m, upper)], [rod(0.048, m, upper), rod(0.043, m, upper)]];
+    const elb = [0, 1].map(() => add(new THREE.SphereGeometry(0.046, 10, 8), m, 0, 0, 0, upper));
+    const hands = [0, 1].map(() => add(new THREE.SphereGeometry(0.054, 10, 8), m, 0, 0, 0, upper));
+    const cur = { hands: P.stand.hands.map((h) => h.slice()), feet: P.stand.feet.map((f) => f.slice()), rootY: 0, lean: 0, yaw: 0, headX: 0 };
+    const f = { root, upper, head, m, glow, glowM, lensG, lensM, lensRing, felt, feltM, chestM, hands, cur, pose: 'stand', baseYaw: yaw, base: [x, 0, z], yawNow: yaw, x, face: 'flat', gaze: 0 };
+    f.setFace = (k) => {
+      smile.visible = k === 'smile' || k === 'soft'; frown.visible = k === 'frown' || k === 'sad'; flatM.visible = !smile.visible && !frown.visible;
+      const b = k === 'sad' || k === 'soft' ? -0.32 : k === 'cross' ? 0.36 : 0;
+      brows[0].rotation.z = b; brows[1].rotation.z = -b; smile.scale.set(k === 'soft' ? 0.7 : 1, k === 'soft' ? 0.7 : 1, 1);
+    };
+    f.update = (dt) => {
+      const p = P[f.pose] || P.stand, k = RM ? 1 : 1 - Math.exp(-dt * 6);
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) { cur.hands[i][j] = lerp(cur.hands[i][j], p.hands[i][j], k); cur.feet[i][j] = lerp(cur.feet[i][j], p.feet[i][j], k); }
+      cur.rootY = lerp(cur.rootY, p.rootY || 0, k); cur.lean = lerp(cur.lean, p.lean || 0, k); cur.yaw = lerp(cur.yaw, p.yaw || 0, k);
+      cur.headX = lerp(cur.headX, Math.max(p.headX || 0, f.gaze ? 0.5 : 0), k);
+      root.position.set(f.base[0], f.base[1] + cur.rootY, f.base[2]);
+      root.rotation.set(0, f.yawNow + cur.yaw, 0);
+      upper.rotation.x = cur.lean; head.rotation.x = cur.headX;
+      for (let i = 0; i < 2; i++) {
+        const hT = [cur.hands[i][0], cur.hands[i][1] - 0.9, cur.hands[i][2]];
+        const ra = reach(V, SHL[i], hT, 0.3, 0.3, [i ? -0.9 : 0.9, -0.5, -0.8]);
+        setRod(arms[i][0], SHL[i], ra.e); setRod(arms[i][1], ra.e, ra.h); elb[i].position.set(...ra.e); hands[i].position.set(...ra.h);
+        const rl = reach(V, HIP[i], cur.feet[i], 0.43, 0.43, [0, 0, 1]);
+        setRod(legs[i][0], HIP[i], rl.e); setRod(legs[i][1], rl.e, rl.h); knees[i].position.set(...rl.e); feet[i].position.set(rl.h[0], rl.h[1], rl.h[2] + 0.04);
+      }
+    };
+    return f;
+  }
+  const YAW = { you: 0.96, them: -0.96 };
+  const you = makeFig(main, 0x6E8F86, -2.5, 0, YAW.you);
+  const them = makeFig(main, 0xC9A77E, 2.5, 0, YAW.them);
+  const FIG = { you, them };
+  const phoneM = toon(0x2F3B39), phoneScr = basic(0xBFE3E0);
+  const phoneG = grp(main); box(0.07, 0.12, 0.012, phoneM, 0, 0, 0, phoneG); box(0.058, 0.1, 0.004, phoneScr, 0, 0, 0.008, phoneG);
+
+  /* the baby in a basket (Something you know) */
+  const BABY = grp(main, -2.45, 0, 0.12);
+  const basketM = toon(0xC9A77E);
+  box(0.8, 0.2, 0.05, basketM, 0, 0.1, 0.24, BABY); box(0.8, 0.2, 0.05, basketM, 0, 0.1, -0.24, BABY); box(0.05, 0.2, 0.5, basketM, 0.4, 0.1, 0, BABY); box(0.05, 0.2, 0.5, basketM, -0.4, 0.1, 0, BABY);
+  box(0.78, 0.04, 0.48, toon(0xEAE3D2), 0, 0.03, 0, BABY);
+  const babyM = toon(0x6E8F86);
+  const bb = add(new THREE.CapsuleGeometry(0.09, 0.22, 4, 10), babyM, -0.05, 0.16, 0, BABY); bb.rotation.z = Math.PI / 2;
+  const babyHead = add(new THREE.SphereGeometry(0.11, 16, 12), babyM, 0.24, 0.2, 0, BABY);
+  const babyGlowM = basic(0x3E8E74, { transparent: true, opacity: 0, depthWrite: false });
+  add(new THREE.SphereGeometry(0.3, 14, 10), babyGlowM, 0.05, 0.2, 0, BABY);
+
+  /* ---------------- tokens: signals that fly, replies that walk, splashes ---------------- */
+  const tokens = [], splashes = [];
+  const geo = { word: new THREE.BoxGeometry(0.24, 0.15, 0.03), ball: new THREE.SphereGeometry(0.075, 14, 10), reply: new THREE.SphereGeometry(0.085, 14, 10), stone: new THREE.DodecahedronGeometry(0.1), ring: new THREE.TorusGeometry(0.12, 0.018, 6, 24), splash: new THREE.TorusGeometry(0.2, 0.015, 6, 28) };
+  const tmp = V(0, 0, 0);
+  function endp(name) {
+    if (Array.isArray(name)) return name.slice();
+    const F = ST.F;
+    if (name === 'river') return [0.35, -0.42, 0.3];
+    if (F.baby && name === 'you') { babyHead.getWorldPosition(tmp); return [tmp.x, tmp.y + 0.05, tmp.z]; }
+    const f = name.startsWith('you') ? you : them;
+    if (name.endsWith('Chest')) { f.upper.getWorldPosition(tmp); return [tmp.x, tmp.y + 0.3, tmp.z]; }
+    f.head.getWorldPosition(tmp); return [tmp.x, tmp.y + 0.02, tmp.z];
+  }
+  X.token = (o) => {
+    let mesh;
+    const col = o.col || '#C2603A';
+    if (o.kind === 'ring') mesh = new THREE.Mesh(geo.ring, basic(col, { transparent: true, opacity: 0.9 }));
+    else if (o.kind === 'stone') mesh = new THREE.Mesh(geo.stone, toon(0x5F655F));
+    else if (o.kind === 'walk') mesh = new THREE.Mesh(geo.reply, basic(col));
+    else if (o.word) mesh = new THREE.Mesh(geo.word, toon(0xF6F1E7));
+    else mesh = new THREE.Mesh(geo.ball, basic(col));
+    if (o.size) mesh.scale.setScalar(o.size);
+    main.add(mesh);
+    const a = o.kind === 'walk' ? [o.x0, 0.14, 0] : endp(o.from), b = o.kind === 'walk' ? [o.x1, 0.14, 0] : endp(o.to);
+    const t = { o, mesh, a, b, t: 0, dur: o.dur || 1.1, h: o.h === undefined ? 0.55 : o.h };
+    mesh.position.set(...a); tokens.push(t); dirty();
+  };
+  X.clearTokens = () => { tokens.splice(0).forEach((t) => main.remove(t.mesh)); splashes.splice(0).forEach((s) => main.remove(s.mesh)); };
+  function splash(p) { const mesh = new THREE.Mesh(geo.splash, basic(0xF6F1E7, { transparent: true, opacity: 0.9 })); mesh.rotation.x = Math.PI / 2; mesh.position.set(p[0], -0.4, p[2]); main.add(mesh); splashes.push({ mesh, t: 0 }); }
+  function stepTokens(dt) {
+    for (let i = tokens.length - 1; i >= 0; i--) {
+      const k = tokens[i], o = k.o; k.t += dt / k.dur;
+      const u = clamp(k.t, 0, 1), e = RM ? (u < 0.5 ? 0 : 1) : ease(u);
+      let p;
+      if (o.kind === 'walk') {
+        p = [lerp(k.a[0], k.b[0], RM ? e : u), 0.14 + (RM ? 0 : Math.abs(Math.sin(u * 18)) * 0.05), 0];
+        if (o.fall && u >= 1) { const ft = (k.t - 1) * 2.2; p = [k.b[0], 0.14 - ft * ft * 1.2, 0]; if (p[1] < -0.42) { splash(p); main.remove(k.mesh); tokens.splice(i, 1); continue; } }
+      } else if (o.kind === 'drop') {
+        p = [lerp(k.a[0], k.b[0], e), lerp(k.a[1], k.b[1], e) + (RM ? 0 : Math.sin(u * Math.PI) * k.h), lerp(k.a[2], k.b[2], e)];
+      } else if (o.kind === 'bounce') {
+        const half = u < 0.5, uu = half ? u * 2 : (u - 0.5) * 2;
+        const mid = [lerp(k.a[0], k.b[0], 0.82), k.b[1], k.b[2]];
+        p = half ? [lerp(k.a[0], mid[0], uu), lerp(k.a[1], mid[1], uu) + Math.sin(uu * Math.PI) * 0.3, lerp(k.a[2], mid[2], uu)] : [lerp(mid[0], 0, uu), lerp(mid[1], -0.42, uu) + Math.sin(uu * Math.PI) * 0.5, lerp(mid[2], 0.2, uu)];
+        if (RM) p = half ? mid : [0, -0.42, 0.2];
+      } else {
+        p = [lerp(k.a[0], k.b[0], e), lerp(k.a[1], k.b[1], e) + (RM ? 0 : Math.sin(u * Math.PI) * (o.kind === 'ring' ? 0.05 : k.h)), lerp(k.a[2], k.b[2], e)];
+        if (o.kind === 'ring') { k.mesh.lookAt(tmp.set(k.b[0], k.b[1], k.b[2])); k.mesh.scale.setScalar((o.size || 1) * (0.6 + u * 0.8)); }
+        if (o.kind === 'stone' && !RM) k.mesh.rotation.set(u * 9, u * 7, 0);
+      }
+      if (o.kind !== 'ring') k.mesh.position.set(p[0], p[1], p[2]);
+      else { k.mesh.position.set(p[0], p[1] + (o.sharp && !RM ? Math.sin(u * 60) * 0.035 : 0), p[2]); }
+      if (k.t >= 1 && !(o.kind === 'walk' && o.fall)) {
+        if (o.kind === 'drop' || o.kind === 'bounce') splash(k.mesh.position.toArray());
+        if (o.kind === 'stone') { k.o.kind = 'drop'; k.a = k.mesh.position.toArray(); k.b = [k.a[0] * 0.7, -0.42, 0.25]; k.t = 0; k.dur = 0.7; k.h = 0.1; continue; }
+        main.remove(k.mesh); tokens.splice(i, 1);
+      }
+    }
+    for (let i = splashes.length - 1; i >= 0; i--) { const s = splashes[i]; s.t += dt / 0.9; s.mesh.scale.setScalar(0.4 + s.t * 1.6); s.mesh.material.opacity = 0.9 * (1 - s.t); if (s.t >= 1 || RM) { main.remove(s.mesh); splashes.splice(i, 1); } }
+  }
+
+  /* ---------------- camera ---------------- */
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.03, 400);
+  const camPos = V(0.3, 2.5, 7.2), camTgt = V(0, 0.75, 0); let camNeed = [6.8, 2.5], camInit = false;
+  function frame(rect, W, Hh, tv) { cam.aspect = W / Hh; cam.fov = 2 * Math.atan(tv * Hh / rect.h) / D2R; cam.setViewOffset(W, Hh, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - Hh / 2), W, Hh); cam.updateProjectionMatrix(); }
+  function wantCam() {
+    const c = camFor(), d = [c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]];
+    const cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), rx = d[0] * cy + d[2] * sy, rz = -d[0] * sy + d[2] * cy;
+    const L = Math.hypot(d[0], d[1], d[2]);
+    return { pos: [c.tgt[0] + rx, c.tgt[1] + d[1] + ST.pitch * L * 0.6, c.tgt[2] + rz], tgt: c.tgt, need: c.need };
+  }
+
+  /* ---------------- labels over the 3D ---------------- */
+  const labRoot = $('#labels'), labEls = {};
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function put(key, cls, html, world, used, border) {
+    const e = lab(key); tmp.set(world[0], world[1], world[2]).project(cam); used.add(key);
+    if (tmp.z > 1 || Math.abs(tmp.x) > 1.25 || Math.abs(tmp.y) > 1.25) { e.style.display = 'none'; return; }
+    const Wd = sceneEl.clientWidth, Hd = sceneEl.clientHeight; let x = (tmp.x + 1) / 2 * Wd, y = (1 - tmp.y) / 2 * Hd;
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    if (e.dataset.s !== (border || '')) { e.style.borderColor = border || ''; e.style.color = border ? (isDark() ? '' : border) : ''; e.dataset.s = border || ''; }
+    e.style.display = 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect();
+    x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(y - h / 2, v.y + 56, v.y + v.h - h - 4);
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+
+  /* ---------------- drawing a frame ---------------- */
+  let lastW = 0, lastH = 0, clock = 0, busy = false;
+  const cA = new THREE.Color(), cB = new THREE.Color(), cWood = new THREE.Color(0xB08A62), cMint = new THREE.Color(0x8FCBB5), cClay = new THREE.Color(0xD98C6A), cDim = new THREE.Color(0x7D8A86);
+  X.render = (dt = 0) => {
+    const W = sceneEl.clientWidth, Hh = sceneEl.clientHeight; if (!W || !Hh) return;
+    if (W !== lastW || Hh !== lastH) { R.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); R.setSize(W, Hh, false); lastW = W; lastH = Hh; }
+    clock += RM ? 0 : dt; busy = false;
+    const F = ST.F, s = sm, used = new Set();
+    const settle = (cur, want, rate) => { if (RM) return want; const n = lerp(cur, want, 1 - Math.exp(-dt * rate)); if (Math.abs(n - want) > 0.002) busy = true; return Math.abs(n - want) < 0.002 ? want : n; };
+
+    /* ---- the two people ---- */
+    BABY.visible = !!F.baby; you.root.visible = !F.baby;
+    you.root.scale.setScalar(F.child ? 0.66 : 1);
+    COUCH.visible = !!F.couch;
+    const raiseBy = F.horse === 'cont' ? F.hby : '';
+    for (const w of ['you', 'them']) {
+      const f = FIG[w], wantX = w === 'you' ? F.youX : F.themX;
+      if (X.snap) f.base[0] = wantX;
+      const dx = wantX - f.base[0], moving = Math.abs(dx) > 0.03 && !RM;
+      f.base[0] = RM ? wantX : f.base[0] + clamp(dx, -dt * 1.5, dt * 1.5);
+      if (moving) busy = true;
+      f.base[1] = raiseBy === w ? 0.95 * s.raise : 0;
+      if (w === 'them' && F.couch) { f.base[2] = -0.08; } else f.base[2] = 0;
+      const yawOver = w === 'you' ? F.youYaw : F.themYaw;
+      const wantYaw = moving ? (dx > 0 ? Math.PI / 2 : -Math.PI / 2) : (yawOver !== null ? yawOver : YAW[w]);
+      f.yawNow = X.snap ? wantYaw : settle(f.yawNow, wantYaw, 6);
+      f.pose = moving ? 'walk' : (F[w] || 'stand'); f.gaze = w === 'them' && F.phone ? 1 : 0;
+      f.setFace(w === 'you' ? F.fy : F.ft); f.update(dt);
+      const gcol = F.glow[w];
+      f.glowM.color.set(gcol || '#ffffff'); f.glowM.opacity = settle(f.glowM.opacity, gcol ? 0.38 : 0, 4);
+      const feltOn = F.felt === w || F.felt === 'both';
+      f.feltM.opacity = settle(f.feltM.opacity, feltOn ? 0.85 : 0, 4) * (feltOn && !RM ? 0.75 + 0.25 * Math.sin(clock * 3) : 1);
+      f.chestM.opacity = settle(f.chestM.opacity, feltOn ? 0.28 : (w === 'you' && F.hi === 'insight') ? 0.45 : 0, 4);
+      f.chestM.color.set(w === 'you' && F.hi === 'insight' ? '#C2603A' : '#3E8E74');
+      if (feltOn && !RM) busy = true;
+    }
+    babyGlowM.opacity = settle(babyGlowM.opacity, F.baby && F.felt === 'you' ? 0.35 : 0, 4);
+    /* the filter lens sits on whoever is listening */
+    s.lens = settle(s.lens, F.lens ? 1 : 0, 4);
+    const lf = FIG[F.listener];
+    for (const w of ['you', 'them']) { const f = FIG[w]; const on = w === F.listener; f.lensG.visible = on && s.lens > 0.05; f.lensM.opacity = 0.45 * s.lens; }
+    /* the phone in your partner's hands */
+    phoneG.visible = !!F.phone; if (F.phone) { them.hands[0].getWorldPosition(tmp); phoneG.position.copy(tmp).add(V(-0.03, 0.06, 0.02)); phoneG.rotation.set(-0.9, them.yawNow, 0); }
+
+    /* ---- the planks: laid from above, or falling into the river ---- */
+    for (let i = 0; i < 3; i++) {
+      const st = plankS[i], want = F.pk[roleAt(i)] ? 1 : 0, g = plankG[i];
+      if (want !== st.want) { st.dir = want ? 1 : -1; st.want = want; }
+      if (RM || X.snap) st.v = want; else { const n = st.v + clamp(want - st.v, -dt * 1.4, dt * 1.4); if (n !== st.v) busy = true; st.v = n; }
+      const e = ease(st.v);
+      if (st.dir >= 0) { g.position.y = lerp(1.3, 0, e); g.rotation.z = 0; plankM[i].opacity = clamp(st.v * 3, 0, 1); }
+      else { g.position.y = lerp(-0.8, 0, e); g.rotation.z = (1 - e) * (i === 1 ? 0.5 : i === 0 ? -0.6 : 0.6); plankM[i].opacity = clamp(0.2 + st.v, 0, 1); }
+      g.visible = st.v > 0.01;
+      const role = roleAt(i);
+      cA.copy(cWood); if (F.hi === 'between') cA.lerp(cMint, 0.8); else if (F.plNow === role) cA.lerp(cClay, 0.7);
+      plankM[i].color.copy(cA);
+    }
+
+    /* ---- the horsemen: plinth, shield, wall ---- */
+    s.raise = settle(s.raise, F.horse === 'cont' ? 1 : 0, 3);
+    s.shield = settle(s.shield, F.horse === 'def' ? 1 : 0, 4);
+    s.wall = settle(s.wall, F.horse === 'stone' ? 1 : 0, 3);
+    const byF = FIG[F.hby], sgn = F.hby === 'you' ? 1 : -1;
+    plinth.visible = s.raise > 0.01; plinth.position.set(byF.base[0], -0.5 + 0.95 * s.raise, 0);
+    shield.visible = s.shield > 0.02; shieldM.opacity = 0.34 * s.shield; shield.position.set(byF.base[0] - sgn * 0.1, 0.95 + byF.base[1], 0); shield.rotation.y = sgn > 0 ? Math.PI / 2 : -Math.PI / 2;
+    WALL.visible = s.wall > 0.01; WALL.position.set(F.hby === 'you' ? -1.3 : 1.3, -1.3 + 1.3 * s.wall, 0);
+
+    /* ---- the lanterns ---- */
+    for (let i = 0; i < 3; i++) {
+      const on = settle(s['lan' + i], F.lan[i] ? 1 : 0, 4); s['lan' + i] = on;
+      lanM[i].color.copy(cDim).lerp(cA.set(LOVE[i].c), on); lanGlowM[i].color.set(LOVE[i].c); lanGlowM[i].opacity = 0.3 * on;
+    }
+    s.linked = settle(s.linked, F.linked ? 1 : 0, 4); linkM.opacity = s.linked; linkRope.forEach((r) => (r.visible = s.linked > 0.05));
+
+    /* ---- the river moves a little, while anything else is moving ---- */
+    if (!RM) ripples.forEach((r, i) => { r.position.z += dt * 0.35; if (r.position.z > 6) r.position.z -= 14; });
+    stepTokens(dt); if (tokens.length || splashes.length) busy = true;
+
+    /* ---- camera: glide toward where it wants to be ---- */
+    const w = wantCam(); const jump = !camInit || RM;
+    const k = jump ? 1 : 1 - Math.exp(-dt * 3.5);
+    camPos.lerp(tmp.set(w.pos[0], w.pos[1], w.pos[2]), k); camTgt.lerp(tmp.set(w.tgt[0], w.tgt[1], w.tgt[2]), k);
+    camNeed = [lerp(camNeed[0], w.need[0], k), lerp(camNeed[1], w.need[1], k)]; camInit = true;
+    if (camPos.distanceTo(tmp.set(...w.pos)) > 0.01) busy = true;
+    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(camTgt);
+    const vr = viewRect(), asp = vr.w / vr.h, dist = Math.max(0.3, camPos.distanceTo(camTgt)), tv = Math.max(camNeed[1], camNeed[0] / asp) / dist / ST.zoom;
+    frame(vr, W, Hh, tv);
+    main.updateMatrixWorld(); cam.updateMatrixWorld();   /* so labels use this frame's camera, also with reduced motion */
+
+    /* ---- labels ---- */
+    const pu = (key, c, h, wld, b) => put(key, c, h, wld, used, b);
+    const headAt = (f, dy) => { f.head.getWorldPosition(tmp); return [tmp.x, tmp.y + dy, tmp.z]; };
+    if (F.who) {
+      if (F.baby) { babyHead.getWorldPosition(tmp); pu('lb', 'who', 'The baby', [tmp.x, tmp.y + 0.45, tmp.z]); pu('lt', 'who', 'Her parent', headAt(them, 0.34)); }
+      else { pu('ly', 'who', F.child ? 'You, seven' : 'You', headAt(you, 0.34)); pu('lt', 'who', F.child ? 'Your parent' : 'Your partner', headAt(them, 0.34)); }
+    }
+    if (F.plab) for (let i = 0; i < 3; i++) { const role = roleAt(i), on = F.pk[role]; if (plankS[i].v > 0.5 || !on) pu('pl' + i, 'plk' + (on ? '' : ' off') + (F.plNow === role ? ' now' : ''), (on ? '' : 'Missing: ') + ROLE[role], [[1.07, 0, -1.07][i], -0.12, 0.7]); }
+    if (F.say) pu('say', 'say' + (F.say.hot ? ' hot' : ''), F.say.t, F.say.who === 'you' ? headAt(F.baby ? them : you, 0.7) : headAt(them, 0.7));
+    if (F.say2) pu('say2', 'say' + (F.say2.hot ? ' hot' : ''), F.say2.t, F.say2.who === 'you' ? headAt(you, 0.7) : headAt(them, 0.7));
+    if (F.felt) { const f = F.felt === 'them' ? them : you; if (F.felt === 'both') pu('felt', 'felt', 'Both feel felt', [0, 1.35, 0]); else if (F.baby && F.felt === 'you') { babyHead.getWorldPosition(tmp); pu('felt', 'felt', 'Settled', [tmp.x + 0.2, tmp.y + 0.2, tmp.z]); } else pu('felt', 'felt', 'Feeling felt', headAt(f, -0.5)); }
+    if (F.horse) pu('horse', 'big', HORSE[F.horse], [0, 1.45, 0], COL.clay);
+    if (F.lanLab) LANX.forEach((x, i) => pu('ln' + i, 'plk', LOVE[i].n, [x, 1.45, -0.44], F.lan[i] ? LOVE[i].c : undefined));
+    if (F.hi === 'between') pu('hiB', 'big', 'Between you', [0, 0.65, 0.4], COL.green);
+    if (F.hi === 'insight') pu('hiI', 'sig', 'Inside you: insight', headAt(you, -0.62));
+    if (F.hi === 'empathy') { pu('hiE', 'sig', 'Inside them: empathy', headAt(them, -0.62)); pu('hiM', 'sig', 'Your map of their mind', headAt(you, 0.0)); }
+    if (F.sigLab) pu('sig', 'sig', F.sigLab, headAt(them, -0.95));
+    if (F.lens && s.lens > 0.5) pu('lens', 'sig', 'An old filter', headAt(lf, -0.22));
+    if (F.tag) pu('tag', 'big', F.tag, [0, 1.45, 0], COL.head);
+    /* labels never pile up: a label that would cover an earlier one moves up (plank labels move down) */
+    const placed = [];
+    for (const key of Object.keys(labEls)) {
+      const e = labEls[key]; if (!used.has(key) || e.style.display === 'none') continue;
+      let r = e.getBoundingClientRect(), dy = 0; const down = key.startsWith('pl');
+      for (let n = 0; n < 3; n++) {
+        const hit = placed.find((q) => r.left < q.right + 3 && q.left < r.right + 3 && r.top < q.bottom + 2 && q.top < r.bottom + 2);
+        if (!hit) break;
+        const step = down ? hit.bottom - r.top + 3 : -(r.bottom - hit.top + 3);
+        dy += step; r = { left: r.left, right: r.right, top: r.top + step, bottom: r.bottom + step };
+      }
+      if (dy) e.style.transform += ` translateY(${Math.round(dy)}px)`;
+      placed.push(r);
+    }
+    X.snap = false;
+    R.setClearColor(isDark() ? 0x11201E : 0xE9EFE6, 1); R.clear(); R.render(main, cam);
+    for (const key in labEls) if (!used.has(key)) labEls[key].style.display = 'none';
+    X.busy = busy;
+  };
+  X.anim = () => X.busy || tokens.length > 0 || splashes.length > 0;
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+
+/* ================= the flat picture, when 3D isn't available: the same states, drawn in 2D ================= */
+const ftxt = (x, y, t, col = isDark() ? '#EEE8DC' : '#1E4D47', size = 12, w = 700, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${w}" fill="${col}">${esc(t)}</text>`;
+let FW = 9999;
+function fpill(x, y, t, col = '#1E4D47', size = 12, dash) { const w = t.length * size * 0.56 + 16; x = clamp(x, w / 2 + 4, FW - w / 2 - 4); return `<rect x="${x - w / 2}" y="${y - size - 3}" width="${w}" height="${size + 10}" rx="${(size + 10) / 2}" fill="#F6F1E7" stroke="${col}" stroke-width="1.5"${dash ? ' stroke-dasharray="4 3"' : ''}/>${ftxt(x, y, t, col, size)}`; }
+/* one figure, front view, from the same pose table the 3D uses */
+function ffig(cx, base, u, pose, col) {
+  const p = P[pose] || P.stand, ry = p.rootY || 0, X = (x) => cx + x * u, Y = (y) => base - (y + ry) * u;
+  const lean = (p.lean || 0) * 0.5 * u;
+  const sh = [[0.21, 1.38], [-0.21, 1.38]], hp = [[0.1, 0.9], [-0.1, 0.9]];
+  let s = `<g stroke="${col}" stroke-linecap="round" fill="none">`;
+  s += `<line x1="${X(0) + lean}" y1="${Y(1.42)}" x2="${X(0)}" y2="${Y(0.9)}" stroke-width="${0.3 * u}"/>`;
+  for (let i = 0; i < 2; i++) {
+    const f = p.feet[i], h = p.hands[i];
+    const kneeX = (hp[i][0] + f[0]) / 2, kneeY = f[1] > 0.3 ? hp[i][1] - 0.02 : (hp[i][1] + f[1]) / 2;
+    s += `<polyline points="${X(hp[i][0])},${Y(hp[i][1])} ${X(kneeX)},${Y(kneeY)} ${X(f[0])},${Y(f[1])}" stroke-width="${0.12 * u}"/>`;
+    s += `<line x1="${X(sh[i][0]) + lean}" y1="${Y(sh[i][1])}" x2="${X(h[0]) + lean}" y2="${Y(h[1])}" stroke-width="${0.09 * u}"/>`;
+  }
+  s += `</g><circle cx="${X(0) + lean * 1.3}" cy="${Y(1.6 - (p.headX || 0) * 0.2)}" r="${0.15 * u}" fill="${col}"/>`;
+  return s;
+}
+function drawFlat() {
+  const fe = flat; if (!fe.clientWidth) return;
+  const vw = fe.clientWidth, vh = fe.clientHeight; FW = vw;
+  const F = ST.F, dark = isDark(), ink = dark ? '#EEE8DC' : '#1E4D47', line = dark ? '#55706A' : '#B9C7C0';
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg">`;
+  const top = 64, floorY = vh - 58, mid = vw / 2;
+  const u = Math.max(18, Math.min((vh - top - 70) / 2.3, vw / 6.6));
+  const xs = (x) => mid + x * u;
+  /* banks and river */
+  s += `<rect x="0" y="${floorY}" width="${xs(-1.6)}" height="${vh - floorY}" fill="${dark ? '#2A3D2F' : '#B9C9A3'}"/><rect x="${xs(1.6)}" y="${floorY}" width="${vw - xs(1.6)}" height="${vh - floorY}" fill="${dark ? '#2A3D2F' : '#B9C9A3'}"/>`;
+  s += `<rect x="${xs(-1.6)}" y="${floorY + 0.38 * u}" width="${3.2 * u}" height="${vh}" fill="${dark ? '#24444A' : '#9CC6C3'}"/>`;
+  if (F.splash) s += `<ellipse cx="${xs(0.35)}" cy="${floorY + 0.42 * u}" rx="${0.3 * u}" ry="${0.06 * u}" fill="none" stroke="#F6F1E7" stroke-width="2"/>`;
+  /* the bridge: three sections */
+  for (let i = 0; i < 3; i++) {
+    const role = roleAt(i), on = F.pk[role], x0 = xs([1.07, 0, -1.07][i] - 0.52);
+    const col = F.hi === 'between' ? '#8FCBB5' : F.plNow === role ? '#D98C6A' : '#B08A62';
+    s += on ? `<rect x="${x0}" y="${floorY - 0.06 * u}" width="${1.04 * u}" height="${0.09 * u}" fill="${col}"/>` : `<rect x="${x0}" y="${floorY - 0.06 * u}" width="${1.04 * u}" height="${0.09 * u}" fill="none" stroke="${line}" stroke-dasharray="4 3"/>`;
+    if (F.plab) s += fpill(x0 + 0.52 * u, floorY + 0.36 * u, (on ? '' : 'Missing: ') + ROLE[role], on ? '#1E4D47' : '#7D8A86', 11, !on);
+  }
+  /* lanterns */
+  if (F.lan.some((v) => v) || F.lanLab) {
+    if (F.linked) s += `<line x1="${xs(-1.07)}" y1="${floorY - 1.2 * u}" x2="${xs(1.07)}" y2="${floorY - 1.2 * u}" stroke="${ink}" stroke-width="2"/>`;
+    [-1.07, 0, 1.07].forEach((x, i) => { s += `<line x1="${xs(x)}" y1="${floorY}" x2="${xs(x)}" y2="${floorY - 1.0 * u}" stroke="${line}" stroke-width="2"/><circle cx="${xs(x)}" cy="${floorY - 1.08 * u}" r="${0.11 * u}" fill="${F.lan[i] ? LOVE[i].c : '#7D8A86'}" opacity="${F.lan[i] ? 1 : 0.5}"/>`; if (F.lanLab) s += fpill(xs(x), floorY - 1.32 * u - (i % 2) * 18, LOVE[i].n, F.lan[i] ? LOVE[i].c : '#7D8A86', 11); });
+  }
+  /* the horsemen */
+  const by = F.hby, bx = by === 'you' ? F.youX : F.themX;
+  if (F.horse === 'cont') s += `<rect x="${xs(bx - 0.42)}" y="${floorY - 0.95 * u}" width="${0.84 * u}" height="${0.95 * u}" fill="#A89F92"/>`;
+  if (F.horse === 'stone') s += `<rect x="${xs(by === 'you' ? -1.42 : 1.18)}" y="${floorY - 1.2 * u}" width="${0.24 * u}" height="${1.2 * u}" fill="#9E968A"/>`;
+  if (F.horse === 'def') { const sx = xs(bx + (by === 'you' ? 0.45 : -0.45)); s += `<path d="M${sx} ${floorY - 1.6 * u} q${(by === 'you' ? 0.25 : -0.25) * u} ${0.6 * u} 0 ${1.3 * u}" stroke="#C2603A" stroke-width="5" fill="none" opacity=".6"/>`; }
+  if (F.horse === 'crit') { const ox = by === 'you' ? F.themX : F.youX; s += `<circle cx="${xs(ox)}" cy="${floorY - 1.2 * u}" r="${0.09 * u}" fill="#5F655F"/>`; }
+  /* the couch and the people */
+  if (F.couch) s += `<rect x="${xs(F.themX - 0.5)}" y="${floorY - 0.55 * u}" width="${1.0 * u}" height="${0.55 * u}" rx="6" fill="#8C9A86" opacity=".8"/>`;
+  const people = [];
+  if (F.baby) { s += `<rect x="${xs(-2.85)}" y="${floorY - 0.22 * u}" width="${0.8 * u}" height="${0.22 * u}" rx="4" fill="#C9A77E"/><circle cx="${xs(-2.2)}" cy="${floorY - 0.32 * u}" r="${0.11 * u}" fill="#6E8F86"/>`; people.push(['you', xs(-2.2), floorY - 0.32 * u]); }
+  else {
+    const uy = F.child ? 0.66 * u : u, yb = floorY - (F.horse === 'cont' && by === 'you' ? 0.95 * u : 0);
+    s += ffig(xs(F.youX), yb, uy, F.you, '#6E8F86'); people.push(['you', xs(F.youX), yb - 1.6 * uy]);
+  }
+  const tb = floorY - (F.horse === 'cont' && by === 'them' ? 0.95 * u : 0);
+  s += ffig(xs(F.themX), tb, u, F.them, '#C9A77E'); people.push(['them', xs(F.themX), tb - (1.6 + (P[F.them].rootY || 0)) * u]);
+  if (F.phone) s += `<rect x="${xs(F.themX) - 6}" y="${tb - 1.0 * u}" width="12" height="18" rx="2" fill="#2F3B39"/>`;
+  people.forEach(([w, x, y]) => {
+    const g = F.glow[w]; if (g) s += `<circle cx="${x}" cy="${y}" r="${0.27 * u}" fill="${g}" opacity=".35"/>`;
+    if (F.felt === w || F.felt === 'both') s += `<circle cx="${x}" cy="${y + 0.35 * u}" r="${0.34 * u}" fill="none" stroke="#3E8E74" stroke-width="3"/>`;
+    if (F.lens && F.listener === w) s += `<circle cx="${x + (w === 'them' ? -0.2 : 0.2) * u}" cy="${y}" r="${0.12 * u}" fill="rgba(194,96,58,.4)" stroke="#C2603A" stroke-width="2"/>`;
+  });
+  if (F.who) { s += fpill(people[0][1], people[0][2] - 0.4 * u, F.baby ? 'The baby' : F.child ? 'You, seven' : 'You', '#1E4D47', 12); s += fpill(people[1][1], people[1][2] - 0.4 * u, F.baby ? 'Her parent' : F.child ? 'Your parent' : 'Your partner', '#1E4D47', 12); }
+  let ty = top + 14;
+  if (F.horse) { s += fpill(mid, ty, HORSE[F.horse], '#C2603A', 14); ty += 26; }
+  if (F.tag) { s += fpill(mid, ty, F.tag, '#1E4D47', 13); ty += 26; }
+  [F.say, F.say2].forEach((q) => { if (q) { s += fpill(q.who === 'you' ? Math.max(mid - 1.4 * u, 80) : Math.min(mid + 1.4 * u, vw - 80), ty, q.t.replace(/<[^>]+>/g, ''), q.hot ? '#C2603A' : '#1E4D47', 12); ty += 24; } });
+  if (F.felt) { s += fpill(mid, ty, F.felt === 'both' ? 'Both feel felt' : F.baby ? 'Settled' : 'Feeling felt', '#3E8E74', 12); ty += 24; }
+  if (F.hi) { s += fpill(mid, ty, { between: 'Between you', insight: 'Inside you: insight', empathy: 'Inside them: empathy' }[F.hi], '#C2603A', 12); ty += 24; }
+  if (F.sigLab) { s += fpill(mid, ty, F.sigLab, '#C2603A', 12); ty += 24; }
+  if (F.lens) s += fpill(mid, ty, 'An old filter', '#C2603A', 11);
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = s + '</svg>';
+}
+/* ================= lesson helpers (shared with Chapters 19 to 24) ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 6;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.innerHTML = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else if (o[2] === false) { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function reflect(el, q, opts, onAny) { quiz(el, q, opts.map((o) => [o[0], o[1]]), null, onAny); }
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex (or several), rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    const ok = Array.isArray(r[1]) ? r[1].includes(+b.dataset.j) : +b.dataset.j === r[1];
+    if (ok) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.innerHTML = r[2]; onEach && onEach(+row.dataset.i, +b.dataset.j); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.innerHTML = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+
+
+/* ---------------- setting the scene for a screen ---------------- */
+function stage(o = {}) {
+  ST.F = Object.assign(mkF(), o.F || {});
+  ST.yaw = 0; ST.pitch = 0; ST.zoom = 1;
+  X.clearTokens(); X.snap = true; placeOverlays(); dirty();
+}
+const setF = (o) => { Object.assign(ST.F, o); placeOverlays(); dirty(); };
+const pickBind = (sel, fn) => screenEl.querySelectorAll(sel + ' button').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset.k, b); }));
+const GREY = '#9AA5A1', REPLY = '#3E8E74';
+const bankEnd = (w) => (w === 'you' ? -1.62 : 1.62);
+const ALL = () => ({ P: 1, M: 1, R: 1 }), NONE = () => ({ P: 0, M: 0, R: 0 });
+const HSET = { cam: 'horse', youX: -2.0, themX: 2.0 };   /* closer, so the horsemen read clearly */
+
+/* a signal crosses; the listener's planks decide what happens (PSU-0398): no Perceive plank, it falls in the river;
+   no Make sense plank, it's misread (grey) and the reply falls in the middle; no Respond plank, the reply falls short */
+function send(o) {
+  const to = other(o.from);
+  setF({ listener: to, glow: { you: null, them: null }, felt: '', splash: 0 });
+  const perceived = !!ST.F.pk.P;
+  X.token({ kind: perceived ? 'arc' : 'drop', from: o.from, to: perceived ? to : 'river', col: o.col || COL.clay, word: o.word, dur: 1.1 });
+  later(() => {
+    if (!perceived) { setF({ splash: 1 }); o.onEnd && o.onEnd('P'); return; }
+    const g = { you: null, them: null }; g[to] = ST.F.pk.M ? (o.col || COL.clay) : GREY; setF({ glow: g });
+    if (o.reply === false) { o.onEnd && o.onEnd(null); return; }
+    later(() => {
+      const miss = !ST.F.pk.M ? 'M' : !ST.F.pk.R ? 'R' : null, d = miss ? 1.0 : 1.6;
+      X.token({ kind: 'walk', x0: bankEnd(to), x1: miss ? plankX(miss, to) : bankEnd(o.from), col: ST.F.pk.M ? REPLY : GREY, fall: !!miss, dur: d });
+      later(() => { if (!miss) setF({ felt: o.from }); else setF({ splash: 1 }); o.onEnd && o.onEnd(miss); }, d * 1000 + (miss ? 700 : 0));
+    }, 700);
+  }, 1150);
+}
+/* lay the planks one by one, from the listener's bank */
+function lay(listener, then) {
+  setF({ listener, pk: NONE() });
+  later(() => setF({ pk: { P: 1, M: 0, R: 0 } }), 350); later(() => setF({ pk: { P: 1, M: 1, R: 0 } }), 750); later(() => setF({ pk: ALL() }), 1150);
+  if (then) later(then, 1700);
+}
+/* a horseman breaks the bridge (HPE-1345 to HPE-1349); "by" is the one who uses it */
+function horseman(kind, by = 'you') {
+  const o = other(by); clearTimers(); X.clearTokens();
+  setF({ horse: '', hby: by, felt: '', glow: { you: null, them: null }, you: 'stand', them: 'stand', fy: 'flat', ft: 'flat', youYaw: null, themYaw: null, pk: ALL(), listener: o, splash: 0, say: null, say2: null });
+  const face = by === 'you' ? 'fy' : 'ft';
+  later(() => {
+    if (kind === 'crit') { setF({ [by]: 'throw', [face]: 'cross' }); X.token({ kind: 'stone', from: by, to: o + 'Chest', dur: 1.1, h: 0.3, size: 1.6 }); later(() => setF({ horse: 'crit', [o]: 'flinch', [by]: 'point', [o === 'you' ? 'fy' : 'ft']: 'sad' }), 1100); }
+    else if (kind === 'cont') setF({ horse: 'cont', [by]: 'cross', [face]: 'cross' });
+    else if (kind === 'def') { setF({ horse: 'def', [by]: 'shield', [face]: 'cross' }); X.token({ kind: 'bounce', from: o, to: by, col: COL.clay, dur: 1.4 }); }
+    else if (kind === 'stone') setF({ horse: 'stone', [by]: 'away', [face]: 'flat' });
+    later(() => setF({ pk: NONE() }), kind === 'crit' ? 1500 : 1100);
+  }, 200);
+}
+/* repair: the horseman's mark goes, the planks are laid again, a reply crosses, and both feel felt */
+function repair(by = 'you', onDone) {
+  const o = other(by); clearTimers();
+  setF({ horse: '', you: 'stand', them: 'stand', fy: 'flat', ft: 'flat', youYaw: null, themYaw: null });
+  later(() => lay(o), 400);
+  later(() => X.token({ kind: 'walk', x0: bankEnd(o), x1: bankEnd(by), col: REPLY, dur: 1.5 }), 2000);
+  later(() => { setF({ felt: 'both', fy: 'soft', ft: 'soft' }); onDone && onDone(); }, 3600);
+}
+
+/* ================= the lesson ================= */
+const done = {};
+let sayPick = -1;     /* your line at 7:30; kept only while the page is open */
+const SAY = [
+  { t: '“You never listen to me.”', h: 'crit' },
+  { t: 'Say nothing. Go to another room.', h: 'stone' },
+  { t: '“Wow. Must be a really important phone.”', h: 'cont' },
+  { t: '“I need you for a minute. Could you put the phone down?”', h: '' }
+];
+const S = [];
+const NSTEP = 11;
+const stepTag = (n) => layer(3, `step ${n} of ${NSTEP}`);
+const SCENE730 = { couch: 1, phone: 1, them: 'sitPhone', themX: 2.62, pk: NONE(), plab: 0, fy: 'sad' };
+
+/* ---------------- Part 1: 7:30, the gist and the shape ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Walk in the door', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 5, before you walk in the door.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws mostly on <i>Parenting from the Inside Out</i> (with Mary Hartzell) and <i>The Power of Showing Up</i> (with Tina Payne Bryson), on his other books and his course, and on chapters by couples therapists in <i>The Healing Power of Emotion</i>, which he co-edited.</p>
+   <p><b>Chapter 5, left and right.</b> The right side of your brain reads the signals beyond words: faces, tone of voice, touch. The left side handles words and logic. When someone is upset, connect with the right first, then use words.</p>
+   <p><b>Chapter 10, rupture and repair.</b> Feeling seen, safe and soothed adds up to feeling secure. Every close relationship has breaks. Repairing them, by calming down, owning your part and reaching out, can leave you closer than before.</p></div>`,
+  enter() { stage({ F: { who: 0, pk: ALL(), plab: 0 } }); },
+  bind() { quiz($('#q'), 'Someone you love is upset. In Chapter 5, what comes first?', [
+    ['Connect: a kind face, a soft voice, maybe a hand on the arm. Then words.', 'Yes. Connect, then redirect. The signals beyond words are the heart of this chapter too.', true],
+    ['Explain calmly why it isn’t so bad.', 'That’s words and logic first. In Chapter 5, logic bounced off a flooded right side. Try again.', false],
+    ['Leave them alone until they calm down.', 'Space can help, but Chapter 5’s first move was to connect. Try again.', false]], () => pass()); } });
+
+S.push({ id: 'scene', part: 1, name: '7:30', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>7:30, the worst day</h2>
+  <p class="key">You walk in after the worst day you’ve had in weeks.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>What do you say next?</b>
+   <p class="small">There’s no wrong answer. Your line comes back at the end, with what the books say about it. Nothing is saved.</p>
+   <div class="opts" id="pk">${SAY.map((p, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${p.t}</button>`).join('')}</div>
+   <p class="fb" id="pfb" role="status"></p></div>`,
+  enter() { stage({ F: SCENE730 }); },
+  bind() {
+    paced($('#pc'), [
+      ['7:30. You open the door after the worst day you’ve had in weeks.', 3600],
+      ['Your partner is on the couch, scrolling their phone.', 3200],
+      ['You say it: “I had the worst day.”', 3400, () => { setF({ say: { who: 'you', t: '“I had the worst day.”' } }); send({ from: 'you', col: COL.clay, word: true }); }],
+      ['Without looking up: “Mm-hm.”', 3400, () => setF({ say2: { who: 'them', t: '“Mm-hm.”' } })],
+      ['Your words drop into the river between you.', 3800, () => setF({ splash: 1 })]
+    ], () => { $('#q').hidden = false; reveal($('#q')); });
+    screenEl.querySelectorAll('#pk .opt').forEach((b) => (b.onclick = () => {
+      sayPick = +b.dataset.i; screenEl.querySelectorAll('#pk .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#pfb').innerHTML = 'Noted. Hold on to it; it comes back at the end.'; setF({ say: { who: 'you', t: SAY[sayPick].t.startsWith('“') ? SAY[sayPick].t : '(silence)', hot: !!SAY[sayPick].h }, say2: null });
+      reveal($('#pfb')); pass();
+    }));
+  } });
+
+S.push({ id: 'known', part: 1, name: 'Something you know', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Something everyone knows: a baby cries</h2>
+  <p class="key">A baby can’t say what’s wrong. All she can do is send a signal: a cry.</p>
+  <p>Her parent has to work out what the cry means. Here, the reason is a wet diaper.</p>
+  <div class="try" id="q"></div>
+  <div class="aha" id="got" hidden><b>What the baby gets</b><p>When the answer fits, she gets more than a dry diaper. She senses herself as changed by the other person, and over time that builds a self that holds together. Siegel and Hartzell call this a contingent response. If the parent misreads the cry and rocks, feeds or plays instead, she stays upset and alone with it.</p></div>`,
+  enter() { stage({ F: { baby: 1, listener: 'them', pk: NONE(), plab: 1 } }); },
+  bind() {
+    const miss = () => { clearTimers(); X.clearTokens(); setF({ felt: '', glow: { you: null, them: null } }); setF({ pk: { P: 1, M: 0, R: 0 } }); later(() => send({ from: 'you', col: COL.clay }), 600); };
+    quiz($('#q'), 'What helps her?', [
+      ['Rock her.', 'Kind, but it doesn’t fit what she sent. The cry was heard, then misread, so the answer misses. Try again.', false],
+      ['Feed her.', 'Kind, but it doesn’t fit what she sent: she isn’t hungry. Try again.', false],
+      ['Play with her.', 'It doesn’t fit what she sent. Try again.', false],
+      ['Notice the cry, work out that it’s the diaper, and change it.', 'Yes. The answer fits, so she settles. Watch the bridge: heard, understood, answered.', true]],
+      () => { clearTimers(); X.clearTokens(); lay('them', () => send({ from: 'you', col: COL.clay })); got(); pass(); },
+      (i, ok) => { if (!ok) miss(); });
+  } });
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The gist</h2>
+  <p class="gist">Love runs on a simple loop: someone sends a signal, and you notice it, make sense of what it means inside them, and answer in a way that fits. Then they feel felt.</p>
+  <p>Siegel calls this <b>contingent communication</b>. <i>Contingent</i> means “depending on”: your reply depends on what they actually sent, not on a script in your head or on the past.</p>
+  <p>It works the same way between partners, friends, parents and children.</p>
+  <div class="try" id="q"></div>
+  <p class="small">The three replies are written for this lesson.</p>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0 } }); },
+  bind() { quiz($('#q'), 'Checkpoint. A friend says quietly, “My interview didn’t go well.” Which reply is contingent?', [
+    ['“Want to get pizza tonight?”', 'Friendly, but it doesn’t answer what she sent. Try again.', false],
+    ['“You’ll get the next one, you always do!”', 'Kind, but it skips over how she feels right now. Contingent means it fits, not just that it’s nice. Try again.', false],
+    ['“Oh no. You sound low. What happened?”', 'Yes. It answers her words and her quiet voice, and it invites more.', true]],
+    () => { send({ from: 'them', col: COL.blue }); pass(); }); } });
+
+const SHAPE = {
+  all: ['All three planks: the signal is noticed, understood and answered. The reply walks across and the sender feels felt.', ALL()],
+  P: ['No <b>Perceive</b> plank: the signal is never noticed. It drops into the river, like your words at 7:30.', { P: 0, M: 1, R: 1 }],
+  M: ['No <b>Make sense</b> plank: the signal arrives but is misread (grey), so the answer misses and falls in the middle.', { P: 1, M: 0, R: 1 }],
+  R: ['No <b>Respond</b> plank: they understood, but no answer that fits ever reaches you.', { P: 1, M: 1, R: 0 }]
+};
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape: a bridge with three planks</h2>
+  <div class="shape"><p><b>Two banks:</b> two different minds. They stay different; the bridge links them.</p>
+  <p><b>Signals fly across:</b> words, and the signals beyond words.</p>
+  <p><b>Three planks, laid by the listener:</b> perceive, make sense, respond. With all three, the reply walks across and lands. The sender feels felt.</p>
+  <p><b>Four habits break the bridge.</b> Repair lays it again.</p></div>
+  <p>The picture is the books’ own: Siegel and Bryson call perceive, make sense and respond a three-link bridge. If any link is missing, the other person doesn’t feel seen.</p>
+  <div class="pick" id="pk"><button type="button" data-k="all" aria-pressed="false">All three</button><button type="button" data-k="P" aria-pressed="false">Pull out Perceive</button><button type="button" data-k="M" aria-pressed="false">Pull out Make sense</button><button type="button" data-k="R" aria-pressed="false">Pull out Respond</button></div>
+  <p class="what" id="wt">Tap a button to send a signal across.</p>
+  <div class="try"><b>Checkpoint: which plank is it?</b><div id="srt"></div></div>
+  <p class="small">Only need the gist today? <button type="button" class="link" id="jump">Jump to the wrap-up</button></p>`,
+  enter() { stage({ F: { pk: ALL(), cam: 'bridge' } }); },
+  bind() {
+    pickBind('#pk', (k) => { clearTimers(); X.clearTokens(); setF({ pk: SHAPE[k][1], felt: '', glow: { you: null, them: null }, splash: 0, plNow: k === 'all' ? '' : k }); $('#wt').innerHTML = SHAPE[k][0]; later(() => send({ from: 'you', col: COL.clay }), 500); });
+    sortRows($('#srt'), [
+      ['Your partner looks up and sees your face.', 0, 'Perceive: they noticed the signal.', 'Not quite. Did they notice it, work out what it means, or answer it?'],
+      ['They guess you’re hurt, not angry.', 1, 'Make sense: they worked out what’s inside you.', 'Not quite. This one is about what the signal means.'],
+      ['They put the phone down: “Come sit.”', 2, 'Respond: an answer that fits.', 'Not quite. This one is the answer itself.']
+    ], ['Perceive', 'Make sense', 'Respond'], () => pass());
+    $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'wrap'));
+  } });
+
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'Love runs on a loop: notice the signal, make sense of it, answer so it fits. Three planks on a bridge between two minds.'),
+  enter() { stage({ F: { pk: ALL(), felt: 'you' } }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2: the three planks ---------------- */
+const SIG = {
+  eye: ['Eye contact', 'Eyes on the phone, then eyes on you.'],
+  face: ['Facial expression', 'The same face can go flat, sad or warm.'],
+  tone: ['Tone of voice', 'The same words, said sharp, then said soft.'],
+  posture: ['Posture', 'Turned away with arms crossed, then turned toward you, open.'],
+  gesture: ['Gestures and touch', 'A hand reaching out says something words can’t.'],
+  timing: ['Timing', 'An answer after a long pause, then one right away.'],
+  intensity: ['Intensity', 'A small, faint signal, then a big, strong one.']
+};
+function sigDemo(k) {
+  clearTimers(); X.clearTokens();
+  setF({ them: 'stand', ft: 'flat', phone: 0, sigLab: SIG[k][0], glow: { you: null, them: null }, felt: '' });
+  if (k === 'eye') { setF({ phone: 1, them: 'down' }); later(() => setF({ phone: 0, them: 'stand', ft: 'soft' }), 1800); }
+  if (k === 'face') { setF({ ft: 'flat' }); later(() => setF({ ft: 'sad' }), 1200); later(() => setF({ ft: 'smile' }), 2600); }
+  if (k === 'tone') { [0, 1, 2].forEach((i) => later(() => X.token({ kind: 'ring', from: 'them', to: 'you', col: COL.clay, sharp: 1, dur: 1.2 }), i * 260)); [0, 1, 2].forEach((i) => later(() => X.token({ kind: 'ring', from: 'them', to: 'you', col: COL.green, dur: 1.8, size: 1.3 }), 1900 + i * 420)); }
+  if (k === 'posture') { setF({ them: 'away', ft: 'cross' }); later(() => setF({ them: 'open', ft: 'soft' }), 1900); }
+  if (k === 'gesture') { setF({ them: 'reach', ft: 'soft' }); }
+  if (k === 'timing') { later(() => X.token({ kind: 'arc', from: 'them', to: 'you', col: COL.clay, dur: 1.0 }), 2200); later(() => X.token({ kind: 'arc', from: 'them', to: 'you', col: COL.green, dur: 1.0 }), 3800); }
+  if (k === 'intensity') { X.token({ kind: 'arc', from: 'them', to: 'you', col: COL.clay, dur: 1.8, size: 0.5, h: 0.2 }); later(() => X.token({ kind: 'arc', from: 'them', to: 'you', col: COL.clay, dur: 0.7, size: 2.2, h: 0.8 }), 2000); }
+}
+S.push({ id: 'perceive', part: 2, name: 'Step 1: perceive', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(1)}<h2>Perceive: what crosses the river</h2>
+  <p class="key">Perceive means noticing the signals, and most of them aren’t words.</p>
+  <p>Words cross in one lane. Beside them cross seven signals beyond words. Siegel and Hartzell say these may show what’s going on inside more directly than words do.</p>
+  <div class="sigs" id="sg">${Object.keys(SIG).map((k) => `<button type="button" data-k="${k}" aria-pressed="false">${SIG[k][0]}</button>`).join('')}</div>
+  <p class="what" id="wt">Tap a signal to see your partner send it.</p>
+  <div class="try" id="pc"><b>Seven signals on one hand</b>${pacedBox('Siegel and Bryson use your own hand to remember the seven. Try it, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden></div>
+  ${deeper(`<p><b>Right to right, left to left.</b> Signals beyond words travel from one person’s right side to the other’s right side; words travel left to left. When the two match, the message makes sense. When they clash, like “I’m fine” with a sad face, it’s a double message, and it confuses.</p>
+  <p>Siegel names three ways a secure relationship between parent and child links the two sides: sharing feelings beyond words (right to right), paying attention to the same thing together (left to left), and reflective dialogue, talking together about what’s going on in your minds, which may link the two sides in both of them.</p>
+  <p>Texting leaves most of the seven signals out, which is one reason Siegel suggests meeting in person.</p>`)}`,
+  enter() { stage({ F: { cam: 'pair', youX: -1.1, themX: 1.1, pk: ALL(), plab: 0 } }); },
+  bind() {
+    pickBind('#sg', (k, b) => { b.classList.add('seen'); $('#wt').innerHTML = `<b>${SIG[k][0]}.</b> ${SIG[k][1]}`; sigDemo(k); });
+    paced($('#pc'), [
+      ['Circle your face with one finger: <b>facial expression</b>.', 3200],
+      ['Point to your eyes: <b>eye contact</b>.', 2800],
+      ['Point to your throat: <b>tone of voice</b>.', 2800],
+      ['Touch your shoulders: <b>posture</b>.', 2800],
+      ['Move your hands and arms: <b>gestures</b>, and touch.', 3000],
+      ['Tap your wrist, where a watch would be: <b>timing</b>.', 3000],
+      ['Make two fists: <b>intensity</b>.', 3200]
+    ], () => {
+      const q = $('#q'); q.hidden = false;
+      quiz(q, 'At 7:30, which of your signals never reached your partner?', [
+        ['My face: they never looked up.', 'Yes. Their eyes stayed on the phone, so your face, your tired posture and most of your tone never landed.', true],
+        ['My words: they didn’t hear them.', 'They heard something; they said “Mm-hm.” What they missed was everything beyond the words. Try again.', false],
+        ['None: it all got through.', 'Your words dropped into the river. Try again.', false]], () => pass());
+      reveal(q);
+    });
+  } });
+
+const CLIPS = [
+  { pose: 'away', face: 'flat', gaze: 1, words: '“I’m fine.”', note: 'The words say fine; the signals say something else. That’s a double message.' },
+  { pose: 'open', face: 'smile', gaze: 0, words: '“Wait, tell me everything.”', note: 'Words and signals match: leaning in, eyes on you, open hands.' },
+  { pose: 'slump', face: 'sad', gaze: 1, words: '“It’s nothing. I’m just tired.”', note: 'Low, slow and turned down. The words play it small; the signals say more.' }
+];
+const FEEL = ['Hurt', 'Interested', 'Low', 'Annoyed', 'Calm', 'Excited'];
+S.push({ id: 'sound', part: 2, name: 'Extra: sound off', next: 'Next', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: sound off</h2>
+  <p class="key">Turn the sound off and read the signals.</p>
+  <p>Siegel’s practice: watch a film with the sound off and imagine what’s going on inside each person. Being right isn’t the point. Imagining another mind is what strengthens the brain’s circuits for seeing someone else’s point of view.</p>
+  ${extraNote}
+  <div class="pick" id="cl">${CLIPS.map((c, i) => `<button type="button" data-k="${i}" aria-pressed="false">Clip ${i + 1}</button>`).join('')}</div>
+  <div id="cq"><p class="small">Pick a clip. Your partner will act it out, with no words.</p></div>
+  <p class="small">The three clips are written for this lesson. Every guess counts here.</p>`,
+  enter() { stage({ F: { cam: 'pair', youX: -1.1, themX: 1.1, pk: ALL(), plab: 0 } }); },
+  bind() {
+    pickBind('#cl', (k) => {
+      const c = CLIPS[+k]; clearTimers(); setF({ them: 'stand', ft: 'flat', say2: null, phone: 0, sigLab: 'Sound off' });
+      later(() => setF({ them: c.pose, ft: c.face, phone: 0 }), 300);
+      $('#cq').innerHTML = `<div class="try"><b>What might they be feeling?</b><div class="chips">${FEEL.map((f) => `<button type="button" class="opt" aria-pressed="false">${f}</button>`).join('')}</div><p class="fb" role="status"></p><div class="row" hidden><button type="button" class="btn ghost" id="son">Sound on</button></div></div>`;
+      const box = $('#cq .try');
+      box.querySelectorAll('.chips .opt').forEach((b) => (b.onclick = () => { box.querySelectorAll('.chips .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('.fb', box).textContent = `“${b.textContent}”: a fair guess. Now turn the sound on.`; $('.row', box).hidden = false; reveal($('.row', box)); }));
+      $('#son').onclick = () => { setF({ say2: { who: 'them', t: c.words }, sigLab: '' }); $('.fb', box).innerHTML = `<b>${c.words}</b> ${c.note}`; $('.row', box).hidden = true; reveal($('.fb', box)); };
+      reveal($('#cq'));
+    });
+  } });
+
+S.push({ id: 'sense', part: 2, name: 'Step 2: make sense', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(2)}<h2>Make sense: what does it mean inside?</h2>
+  <p class="key">Make sense means asking what the signal says about what’s going on inside the other person.</p>
+  <p>Behavior is the surface. Underneath is a mind: a feeling, a need, a worry. Siegel’s word for seeing it is mindsight.</p>
+  <p>You make sense through your own filters too: expectations from your past shape what you think a signal means. So check your filter as well as their signal.</p>
+  <div class="pick" id="pk"><button type="button" data-k="clear" aria-pressed="false">Clear view</button><button type="button" data-k="filter" aria-pressed="false">With an old filter</button></div>
+  <p class="what" id="wt">Tap to send the same signal through each.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>Your own body can help you make sense.</b> Siegel once asked a patient about a visit with her mother. She went silent, looked down, covered her eyes, breathed fast and tapped her foot. He noticed his own heart racing and his own foot tapping, and said softly, “It was a hard weekend.” She burst out, “Horrible!”, and they both relaxed.</p>
+  <p>His point: full emotional communication is more than reading signals. You let your own state be shaped by the other person’s.</p>
+  <p>And with children: even when a message doesn’t make sense, they’re trying to get their needs met in the best way they can at that moment.</p>`)}`,
+  enter() { stage({ F: { pk: ALL(), plab: 1, plNow: 'M', cam: 'bridge' } }); },
+  bind() {
+    pickBind('#pk', (k) => {
+      clearTimers(); X.clearTokens(); const f = k === 'filter';
+      setF({ lens: f ? 1 : 0, pk: f ? { P: 1, M: 0, R: 1 } : ALL(), felt: '', glow: { you: null, them: null }, splash: 0 });
+      $('#wt').innerHTML = f ? 'Through an old filter, the same signal is read as something else (grey). The answer misses.' : 'Clear: the signal is read for what it is, and the answer fits.';
+      later(() => send({ from: 'you', col: COL.clay }), 500);
+    });
+    quiz($('#q'), 'From the books: a 22-month-old runs to greet his mother after work. She gives a quick hug and goes to change her clothes. He follows her, crying, kicks the wall and swings at her. What was his signal saying?', [
+      ['“I’m being naughty. I need a firm limit.”', 'That’s how his mother read it. She held back attention so as not to reward “bad behavior”, and it got worse. Try again.', false],
+      ['“I missed you. I need to reconnect.”', 'Yes. His need to reconnect after being apart wasn’t received, so he looked for connection in negative ways. The book’s advice: sit and cuddle, talk or read for a few minutes first. When a child doesn’t feel understood, little things become big issues.', true],
+      ['“I’m hungry.”', 'Possible for any toddler, but the book reads it as a need to reconnect after being apart. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'respond', part: 2, name: 'Step 3: respond', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(3)}<h2>Respond: answer so it fits</h2>
+  <p class="key">Respond means answering in time, in a way that fits what they sent.</p>
+  <p>Siegel and Hartzell: in a contingent response, the quality, strength and timing clearly reflect the signal. It isn’t an echo, and it isn’t always a yes.</p>
+  <p>You can honor a wish without granting it. And your own mind counts too: attending only to the other person, and never to yourself, leaves you resentful and them without limits.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ F: { pk: { P: 1, M: 1, R: 0 }, plab: 1, plNow: 'R', cam: 'bridge' } }); },
+  bind() {
+    const tryIt = (ok) => { clearTimers(); X.clearTokens(); setF({ pk: ok ? ALL() : { P: 1, M: 1, R: 0 }, felt: '', glow: { you: null, them: null } }); later(() => send({ from: 'you', col: COL.clay }), 400); };
+    quiz($('#q'), 'From the books: a five-year-old wants to paint at the kitchen counter while her mother gets ready for guests. Which reply fits?', [
+      ['“No. Not now.”', 'An abrupt no risks frustration and an argument. Try again.', false],
+      ['“Sure, paint wherever you like.”', 'That can leave her mother irritated while she works; it leaves out the mother’s mind. Try again.', false],
+      ['“You love painting! I’m busy getting ready and I’d get cranky. Where could we set you up so we’re both happy?”', 'Yes. Her wish is seen, her mother says what’s going on inside her, and they look for a plan that works for both.', true]],
+      () => { tryIt(true); pass(); }, (i, ok) => { if (!ok) tryIt(false); });
+  } });
+
+S.push({ id: 'parrot', part: 2, name: 'Extra: parrot or partner', next: 'Next', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: parrot or partner</h2>
+  <p class="key">An echo isn’t an answer.</p>
+  <p>From the books: a boy can’t go to the park after all. His parent says, “You feel mad you can’t go to the park.” He covers his ears and stomps off.</p>
+  ${extraNote}
+  <div class="try"><b>You’re seven, and the park trip is off. What does your parent say?</b>
+   <div class="opts" id="pp"><button type="button" class="opt" data-k="parrot" aria-pressed="false">“You feel mad you can’t go to the park.”</button><button type="button" class="opt" data-k="partner" aria-pressed="false">“You really wanted to go. I wish we could go too. It’s so disappointing when plans change.”</button></div>
+   <p class="fb" id="pfb" role="status"></p></div>
+  <div class="try" id="q2"></div>
+  <p class="small">The 7:30 replies are written for this lesson.</p>`,
+  enter() { stage({ F: { child: 1, pk: ALL(), plab: 0, cam: 'wide', fy: 'sad' } }); },
+  bind() {
+    screenEl.querySelectorAll('#pp .opt').forEach((b) => (b.onclick = () => {
+      screenEl.querySelectorAll('#pp .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      clearTimers(); X.clearTokens(); setF({ you: 'stand', fy: 'sad', felt: '', glow: { you: null, them: null }, youYaw: null });
+      if (b.dataset.k === 'parrot') {
+        X.token({ kind: 'arc', from: 'you', to: 'them', col: COL.clay, dur: 1.0 });
+        later(() => X.token({ kind: 'arc', from: 'them', to: 'you', col: COL.clay, dur: 1.0 }), 1100);
+        later(() => setF({ you: 'earsAway', fy: 'cross' }), 2200);
+        $('#pfb').innerHTML = 'The same signal comes straight back, like a mirror. It shows the words were heard, not that you were.';
+      } else {
+        send({ from: 'you', col: COL.clay, onEnd: () => setF({ fy: 'soft' }) });
+        $('#pfb').innerHTML = 'This reply shows your signal was taken in and thought about: what you wanted, how it feels, and that they feel it too.';
+      }
+      reveal($('#pfb'));
+    }));
+    quiz($('#q2'), 'Now your 7:30 line, “I had the worst day.” Which is the partner, not the parrot?', [
+      ['“You had the worst day.”', 'That’s the echo. Try again.', false],
+      ['“Oh no, you look wiped out. Come sit. What happened?”', 'Yes. It takes in your tired face and invites more.', true]]);
+  } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, 'Perceive the signals, most of them beyond words. Make sense of what’s inside, minding your own filter. Respond so it fits: not an echo, and not always a yes.'),
+  enter() { stage({ F: { pk: ALL(), felt: 'you', fy: 'soft', ft: 'soft' } }); BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 3: why it lands, and how to listen ---------------- */
+const LIVE = { wave: ['Wave hello', 'wave', 'smile', 'wave', 'smile'], slump: ['Slump: bad day', 'slump', 'sad', 'reach', 'soft'], up: ['Arms up: good news', 'armsUp', 'smile', 'armsUp', 'smile'], reach: ['Reach out a hand', 'reach', 'soft', 'reach', 'soft'] };
+S.push({ id: 'live', part: 3, name: 'Extra: live or replay', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: live or replay</h2>
+  <p class="key">Send six signals across the river and watch how your partner answers.</p>
+  <p>Pick a different signal each time. After six, there’s one question.</p>
+  ${extraNote}
+  <div class="pick" id="lv">${Object.keys(LIVE).map((k) => `<button type="button" data-k="${k}" aria-pressed="false">${LIVE[k][0]}</button>`).join('')}</div>
+  <div class="rounds" id="rd" aria-label="Rounds">${[1, 2, 3, 4, 5, 6].map((n) => `<i>${n}</i>`).join('')}</div>
+  <div class="try" id="q" hidden></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Colwyn Trevarthen tested this with babies of 3 to 4 months and their mothers, talking live over video screens. Live, they had their usual back-and-forth. Then each baby was shown a replay of the mother’s smiling face from a minute before: still positive, just no longer answering. The babies became restless, upset and disorganized, and turned away.</p>
+  <p>Babies need contingency, not just positivity. In the still-face study, a parent holds a blank face: the baby first tries harder to connect, then protests, falls apart and withdraws. Siegel and Hartzell think we likely need contingency all through life.</p></div>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0, cam: 'pair', youX: -1.1, themX: 1.1 } }); },
+  bind() {
+    let round = 0; const sent = [];
+    pickBind('#lv', (k) => {
+      if (round >= 6) return; round++; sent.push(k); clearTimers(); X.clearTokens();
+      const ans = round <= 3 ? k : sent[round - 2], L = LIVE[k], A = LIVE[ans];
+      setF({ you: L[1], fy: L[2], felt: '', them: 'stand', ft: 'flat' });
+      X.token({ kind: 'arc', from: 'you', to: 'them', col: COL.clay, dur: 0.9 });
+      later(() => { setF({ them: A[3], ft: A[4] }); X.token({ kind: 'arc', from: 'them', to: 'you', col: COL.green, dur: 0.9 }); }, 1000);
+      later(() => { if (round <= 3) setF({ felt: 'you' }); }, 1950);
+      screenEl.querySelectorAll('#rd i').forEach((x, i) => x.classList.toggle('done', i < round));
+      screenEl.querySelectorAll('#lv button').forEach((x) => { x.disabled = round >= 6 || x.dataset.k === k; });
+      if (round === 6) later(() => {
+        const q = $('#q'); q.hidden = false;
+        reflect(q, 'Did anything change?', [
+          ['Their answers stopped fitting what I sent.', 'You caught it. From round 4 on, your partner was a replay: always answering the signal before this one. Still friendly. Just not answering you.'],
+          ['Nothing changed.', 'Look again at rounds 4 to 6: your partner was a replay, always answering the signal before this one. Still friendly. Just not answering you.'],
+          ['They got less friendly.', 'They stayed just as friendly. From round 4 on, they were a replay, always answering the signal before this one.']], () => got());
+        reveal(q);
+      }, 2400);
+    });
+  } });
+
+S.push({ id: 'felt', part: 3, name: 'Step 4: feeling felt', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(4)}<h2>Why it lands: feeling felt</h2>
+  <p class="key">When a reply fits, the sender feels felt: less alone, and more themselves.</p>
+  <p>With contingent communication, the self you are with that person feels right and good: understood, not alone, connected beyond your skin. Inside, you sense yourself as changed by the other person. Repeated, this builds a self that holds together across past, present and future.</p>
+  <p>When a reply doesn’t fit, a person can feel misunderstood, dismissed, even invisible, and start doubting their own experience, or the other person.</p>
+  <p>No one gets it right all the time. A sincere try at each plank, plus repair when you miss, gives the best chance.</p>
+  <div class="aha"><b>The main course</b><p>Siegel puts it this way: relationships aren’t the icing in a good life, or even the dessert. They’re the main course of mental health.</p></div>
+  ${deeper(`<p>That line is one of the five foundations Siegel names for interpersonal neurobiology (IPNB, the field from Chapter 0):</p><ol><li>Link research from many fields to practice.</li><li>Relationships are the main course of mental health.</li><li>What happens between us is directly linked to what happens inside the body.</li><li>Neuroscience, and science more broadly, is a starting point for understanding the mind.</li><li>It’s an open framework that keeps testing itself and growing.</li></ol>`)}
+  <div class="try" id="q"></div>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0 } }); later(() => send({ from: 'you', col: COL.clay }), 500); },
+  bind() { quiz($('#q'), 'Which one is feeling felt?', [
+    ['Hearing the other person agree with you.', 'Agreeing isn’t needed. In the painting example, the mother didn’t simply say yes, and her reply still fit. Try again.', false],
+    ['Sensing that the other person really gets what you feel.', 'Yes. Siegel calls it one of the most important parts of a close, supportive relationship.', true],
+    ['Getting good advice.', 'Advice can help later, but feeling felt comes first. Try again.', false]], () => pass()); } });
+
+const THREE = { between: ['Between you', 'Is the other person really hearing you, or distracted? Are they making sense of your mind, not just your behavior?'], insight: ['Inside you: insight', 'What’s going on inside you as you talk.'], empathy: ['Inside them: empathy', 'Mapping what’s going on inside them from their words and signals. Tuning in like this builds a map of their mind inside you.'] };
+S.push({ id: 'three', part: 3, name: 'Step 5: three places', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(5)}<h2>Three places to sense at once</h2>
+  <p class="key">In any conversation, sense three places: between you, inside you, inside them.</p>
+  <p>Siegel: relational communication means sensing what’s happening between you, having insight into what’s happening inside you, and empathy for what’s happening inside the other person.</p>
+  <div class="pick" id="pk">${Object.keys(THREE).map((k) => `<button type="button" data-k="${k}" aria-pressed="false">${THREE[k][0]}</button>`).join('')}</div>
+  <p class="what" id="wt">Tap each place.</p>
+  <div class="try"><b>Where are you sensing?</b><div id="srt"></div></div>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0, cam: 'wide' } }); },
+  bind() {
+    pickBind('#pk', (k) => { setF({ hi: k, glow: { you: k === 'empathy' ? COL.clay : null, them: k === 'empathy' ? COL.clay : null } }); $('#wt').innerHTML = `<b>${THREE[k][0]}.</b> ${THREE[k][1]}`; });
+    sortRows($('#srt'), [
+      ['“Is he even hearing me, or is he distracted?”', 0, 'Between: is the signal landing?', 'Not quite. This one asks whether the signal is landing.'],
+      ['“My jaw is getting tight.”', 1, 'Inside me: insight.', 'Not quite. Whose jaw is it?'],
+      ['“She sounds scared under the anger.”', 2, 'Inside them: empathy.', 'Not quite. This one maps her inner world.'],
+      ['“Are my words landing the way I meant?”', 0, 'Between again.', 'Not quite. This is about what happens between you.']
+    ], ['Between', 'Inside me', 'Inside them'], () => pass());
+  } });
+
+S.push({ id: 'join', part: 3, name: 'Step 6: explore, understand, join', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(6)}<h2>Explore, understand, join</h2>
+  <p class="key">Three moves open the channels. Three moves close them.</p>
+  <div class="vs"><p class="yes"><b>Open:</b> <b>explore</b> their experience, <b>understand</b> their state of mind and point of view, and <b>join</b> it before you fix.</p><p class="no"><b>Close:</b> <b>interrogate</b> (questions with your answer already in mind), <b>judge</b> (deciding right and wrong about their experience), <b>fix</b> (rushing to solve before joining).</p></div>
+  <p>Siegel and Hartzell’s example: a worried parent asks a shy ten-year-old who she played with, tells her to be more like cousin Susie, and sets up playdates without asking her. Each one makes her feel more inadequate.</p>
+  <div class="pick" id="pk"><button type="button" data-k="close" aria-pressed="false">Interrogate, judge, fix</button><button type="button" data-k="open" aria-pressed="false">Explore, understand, join</button></div>
+  <div class="try"><b>Opens or closes?</b><div id="srt"></div></div>
+  <p>Their one-line rule: instead of trying to fix, try to join.</p>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0, fy: 'sad' } }); },
+  bind() {
+    pickBind('#pk', (k) => { clearTimers(); if (k === 'open') setF({ themX: -1.85, them: 'shoulder', ft: 'soft', felt: '' }); else setF({ themX: 2.5, them: 'point', ft: 'cross', felt: '' }); if (k === 'open') later(() => setF({ felt: 'you' }), RM ? 300 : 2900); });
+    sortRows($('#srt'), [
+      ['“Who did you sit with? Why not anyone else?”', 1, 'Closes: interrogating.', 'Listen to the second question: it already has an answer in mind.'],
+      ['“What was lunch like for you today?”', 0, 'Opens: exploring.', 'Not quite. It’s an open question about her experience.'],
+      ['“You should just be friendlier.”', 1, 'Closes: judging.', 'Not quite. It decides what she’s doing wrong.'],
+      ['“That sounds lonely.”', 0, 'Opens: understanding and joining.', 'Not quite. It joins her feeling.'],
+      ['“I’ll call some parents and set up playdates.”', 1, 'Closes: fixing before joining.', 'Not quite. It jumps to solving, without her.']
+    ], ['Opens', 'Closes'], () => pass());
+  } });
+
+const SEVEN = [['Awareness', 'Notice your own feelings and body, and their signals.'], ['Attunement', 'Let your state line up with theirs.'], ['Empathy', 'Open to their experience and point of view.'], ['Expression', 'Say what’s inside you, respectfully.'], ['Joining', 'Share the back-and-forth, in words and beyond them.'], ['Clarification', 'Help make sense of their experience.'], ['Individuality', 'Respect the dignity and uniqueness of each mind.']];
+S.push({ id: 'seven', part: 3, name: 'Step 7: seven practices', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(7)}<h2>Seven practices that join two minds</h2>
+  <p class="key">Siegel and Hartzell name seven practices that help two people feel joined.</p>
+  <ul class="moves">${SEVEN.map((x) => `<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul>
+  <p>This is integration between people: each mind stays itself, and the two are linked with compassion.</p>
+  <div class="try"><b>Checkpoint: which practice?</b><div id="srt"></div></div>
+  ${deeper(`<p><b>Three ingredients of a relationship that helps a brain grow.</b> From attachment research, Siegel names sensitivity to the other’s signals, reflecting on what’s going on in their mind, and tuning in to their state beyond words. He says working through a relationship like this is the most productive route to lasting change. Notice how closely they follow the three planks.</p>`)}`,
+  enter() { stage({ F: { pk: ALL(), plab: 0, felt: 'both', fy: 'soft', ft: 'soft' } }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['You notice your shoulders creeping up.', 0, 'Awareness: of your own body.', 'Not quite. This is noticing inside yourself.'],
+      ['You tell him, calmly, that you felt hurt.', 1, 'Expression: the inside made outside, respectfully.', 'Not quite. This is saying what’s inside you.'],
+      ['You help her find words for what happened.', 2, 'Clarification: helping make sense of her experience.', 'Not quite. This helps her make sense.'],
+      ['You don’t need her to feel what you feel.', 3, 'Individuality: two minds, each respected.', 'Not quite. This respects that her mind is her own.']
+    ], ['Awareness', 'Expression', 'Clarification', 'Individuality'], () => pass());
+  } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, 'A reply that fits leaves the other person feeling felt. Sense between you, inside you and inside them, and explore, understand and join before you fix.'),
+  enter() { stage({ F: { pk: ALL(), felt: 'both', fy: 'soft', ft: 'soft' } }); BK && BK.finish(3, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 4: love, and when the bridge breaks ---------------- */
+const LOVETXT = [
+  'Longing to be with someone and thinking of them when you’re apart. Scientists think dopamine, a reward chemical, may drive it. Siegel calls it a healthy addiction that brings happiness, and real pain when the relationship is uncertain or ending.',
+  'Being drawn to someone physically. It doesn’t always come with romance.',
+  'The love of close friends and family: helping each other feel safe, seen, soothed and secure. Being near the person feels like home.'
+];
+S.push({ id: 'loves', part: 4, name: 'Step 8: three kinds of love', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(8)}<h2>Three kinds of love</h2>
+  <p class="key">Researchers like Helen Fisher describe at least three kinds of love. They can come alone or together.</p>
+  <div class="lights" id="lt">${LOVE.map((l, i) => `<button type="button" data-k="${i}" aria-pressed="false"><i style="background:${l.c}"></i>${l.n}</button>`).join('')}</div>
+  <p class="what" id="wt">Tap each lantern to light it.</p>
+  <p>When one person is all three for you, Siegel calls it the relationship jackpot.</p>
+  <div class="pick" id="pk"><button type="button" data-k="blur" aria-pressed="false">Blur them together</button><button type="button" data-k="link" aria-pressed="false">Tell apart, then link</button></div>
+  <p class="what" id="wt2"></p>
+  <div class="aha"><b>I had no idea</b><p>Falling in love naturally gets less intense over time, which Siegel calls a relief, because it’s exhausting. Staying in love is different: people still in love after decades show a strong reward response in the brain just seeing a photo of their partner. His advice: tend it like a garden.</p></div>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0, lanLab: 1, cam: 'lan' } }); },
+  bind() {
+    const lit = [0, 0, 0];
+    pickBind('#lt', (k) => { lit[+k] = 1; setF({ lan: lit.slice(), linked: 0, tag: '' }); $('#wt').innerHTML = `<b>${LOVE[+k].n}.</b> ${LOVETXT[+k]}`; });
+    pickBind('#pk', (k) => {
+      clearTimers(); setF({ lan: [1, 1, 1], linked: k === 'link' ? 1 : 0, tag: '' });
+      if (k === 'blur') { $('#wt2').innerHTML = 'Blurred, a dip in one layer is read as the end of all three: a partner who isn’t in the mood can be heard as “you don’t love me”.'; later(() => setF({ lan: [0, 0, 0], tag: 'One dipped. All three went dark.' }), 1300); }
+      else { $('#wt2').innerHTML = 'Told apart and then linked, each layer gets its own care, and a dip in one doesn’t put out the others. Siegel calls this integration in a couple.'; later(() => setF({ lan: [1, 0, 1], tag: 'One dipped. The others stay lit.' }), 1300); }
+    });
+    quiz($('#q'), 'Your partner isn’t in the mood tonight. Which thought tells the layers apart?', [
+      ['“They don’t love me anymore.”', 'That reads one evening’s dip as the end of everything. Try again.', false],
+      ['“One layer dipped tonight. The rest is still here.”', 'Yes. Different layers, still linked.', true],
+      ['“We’re not even friends.”', 'That reads one dip as the end of a different layer. Try again.', false]], () => pass());
+  } });
+
+const LEAN = {
+  me: ['I need soothing', 'Your vulnerable side comes up, and your partner is there for you, instead of saying “grow up”.', { you: 'slump', fy: 'sad', themX: -1.85, them: 'shoulder', ft: 'soft', youX: -2.5, cam: 'wide' }],
+  them: ['You need soothing', 'The roles swap: now you’re the one who steadies them.', { them: 'slump', ft: 'sad', youX: 1.85, you: 'shoulder', fy: 'soft', themX: 2.5, cam: 'wide' }],
+  friends: ['Friend to friend', 'Neither of you is in need. You meet as equals and friends.', { youX: -0.55, themX: 0.55, you: 'stand', them: 'stand', fy: 'smile', ft: 'smile', youYaw: 0.5, themYaw: -0.5, cam: 'mid' }]
+};
+S.push({ id: 'lean', part: 4, name: 'Step 9: three ways to lean', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(9)}<h2>Three ways to lean on each other</h2>
+  <p class="key">In a couple, the attachment layer takes turns: sometimes you need soothing, sometimes they do, and sometimes you’re two friends.</p>
+  <div class="pick" id="pk">${Object.keys(LEAN).map((k) => `<button type="button" data-k="${k}" aria-pressed="false">${LEAN[k][0]}</button>`).join('')}</div>
+  <p class="what" id="wt">Tap each one.</p>
+  <p>Siegel: being flexible enough to move between these, and to ask for support when you need it, is healthy. Having a vulnerable side is simply human. Some couples dislike the words “parent” and “child” here, so find words that fit you.</p>
+  <p>A partner is a safe haven when you’re upset and a launching pad for growth. Too much linking turns it into a prison; too much apart sounds like “do whatever you want”.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0 } }); },
+  bind() {
+    pickBind('#pk', (k) => { const L = LEAN[k]; setF(Object.assign({ you: 'stand', them: 'stand', youX: -2.5, themX: 2.5, youYaw: null, themYaw: null, fy: 'flat', ft: 'flat' }, L[2])); $('#wt').innerHTML = `<b>${L[0]}.</b> ${L[1]}`; });
+    quiz($('#q'), 'At 7:30, which way were you leaning?', [
+      ['I needed soothing; they could have been there for me.', 'Yes. Your vulnerable side was up after the worst day, and you needed them to notice.', true],
+      ['They needed soothing.', 'Maybe later. At 7:30, you were the one who’d had the worst day. Try again.', false],
+      ['We were two friends with no need.', 'Not at 7:30. Try again.', false]], () => pass());
+  } });
+
+const HCARD = {
+  crit: ['Criticism', 'Attacking the person’s character instead of one specific thing they did. The stone flies past the phone and hits the person.', '“You never listen” aims at them. “When you kept scrolling, I felt alone” aims at one moment.'],
+  cont: ['Contempt', 'Communicating disdain, or that you’re above the other person. You literally look down on them, and the bridge can’t reach.', ''],
+  def: ['Defensiveness', 'Protecting yourself in a way that pushes the responsibility away. A shield goes up, and whatever they send bounces into the river.', ''],
+  stone: ['Stonewalling', 'Shutting down and pulling out of the conversation. A wall goes up, and a back turns.', '']
+};
+const horseBtns = () => `<div class="horse" id="hs">${Object.keys(HCARD).map((k) => `<button type="button" data-k="${k}" aria-pressed="false">${HCARD[k][0]}</button>`).join('')}</div>`;
+S.push({ id: 'horse', part: 4, name: 'Step 10: four horsemen', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(10)}<h2>Four horsemen</h2>
+  <p class="key">Researcher John Gottman found four habits that reliably signal trouble in a couple. He calls them the four horsemen.</p>
+  <p>Each one breaks the bridge in its own way. Tap all four to see them.</p>
+  ${horseBtns()}
+  <div class="hcard" id="hc"><b>Tap a horseman</b><p>You’re the one who uses it here.</p></div>
+  <p>Everyone slips into these sometimes. Siegel: contributing to a disconnection is simply part of being human. Treat each one as a signal to repair.</p>
+  <div class="soft"><p>These are everyday slips. If you ever feel unsafe with someone, talk to someone you trust, or a therapist.</p></div>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0, ...HSET } }); },
+  bind() {
+    const seen = new Set();
+    pickBind('#hs', (k, b) => { b.classList.add('seen'); seen.add(k); const h = HCARD[k]; $('#hc').innerHTML = `<b>${h[0]}</b><p>${h[1]}</p>${h[2] ? `<p class="small">${h[2]}</p>` : ''}`; horseman(k, 'you'); if (seen.size === 4) pass(); });
+  } });
+
+S.push({ id: 'hcheck', part: 4, name: 'Checkpoint: the horsemen', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(10)}<h2>Checkpoint: name the horseman</h2>
+  <p class="key">Four lines. Which horseman is each?</p>
+  <div class="try"><div id="srt"></div></div>
+  <p class="small">The four lines are written for this lesson.</p>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0, ...HSET } }); },
+  bind() {
+    const K = ['crit', 'cont', 'def', 'stone'];
+    sortRows($('#srt'), [
+      ['“You’re so selfish. You always do this.”', 0, 'Criticism: it attacks who they are, “always”.', 'Not quite. Is it about one thing they did, or about who they are?'],
+      ['An eye roll: “Oh, here we go. The expert.”', 1, 'Contempt: disdain, from above.', 'Not quite. Listen for the looking down.'],
+      ['“That’s not my fault. You didn’t remind me.”', 2, 'Defensiveness: protect yourself, hand the blame back.', 'Not quite. Where does the responsibility end up?'],
+      ['Goes silent and turns to the TV.', 3, 'Stonewalling: shutting down and pulling out.', 'Not quite. This one says nothing at all.']
+    ], ['Criticism', 'Contempt', 'Defensiveness', 'Stonewalling'], () => pass(), (i) => horseman(K[i], 'you'));
+  } });
+
+S.push({ id: 'predict', part: 4, name: 'Extra: what predicts a happy marriage?', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: what predicts a happy marriage?</h2>
+  <p class="key">A study followed newlyweds for five years. Guess what best predicted how satisfied they were.</p>
+  ${extraNote}
+  <div class="try" id="q"></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>That was a study by Huston and colleagues. Other findings from the same chapter of <i>The Healing Power of Emotion</i>, a book Siegel co-edited:</p><ul class="take"><li>In John Gottman’s research, positive emotion appears to be the best predictor of a stable, satisfying marriage.</li><li>Angry contempt or fear on a partner’s face powerfully predicts a harder road ahead.</li><li>One partner’s critical, angry blaming, followed by the other’s withdrawal, strongly predicts divorce.</li><li>More contemptuous conflict is tied to higher stress hormones, a weaker immune system and slower wound healing.</li></ul></div>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0, felt: 'both', fy: 'smile', ft: 'smile', youX: -0.55, themX: 0.55, youYaw: 0.5, themYaw: -0.5, cam: 'mid' } }); },
+  bind() { quiz($('#q'), 'After five years, the strongest predictor was…', [
+    ['How rarely they argued.', 'Not this one. Research also shows that keeping conflict down isn’t the heart of a long relationship. Try again.', false],
+    ['How much they had in common.', 'Not in this study. Try again.', false],
+    ['How in love they felt at the wedding.', 'Not in this study. Try again.', false],
+    ['Emotional responsiveness: answering each other’s feelings.', 'Yes. Emotional responsiveness was the strongest predictor of satisfaction after five years. That’s contingent communication between partners.', true]], () => got()); } });
+
+const RCARD = {
+  crit: ['Say what happened inside you, about one moment', 'Siegel’s example of an I-statement, shortened: “I felt sad and raw when I was telling you about losing the promotion, and you took the call and kept going for minutes.” The listener can sense whether you mean to join or to attack.'],
+  cont: ['Respect their mind, and look for what you appreciate', 'One of the seven practices is respecting the dignity and uniqueness of each person’s mind. A couples therapist’s homework: keep a list of what you appreciate about your partner.'],
+  def: ['Own your part, without excuses', 'Look beneath your behavior instead of explaining it away. Say you didn’t mean the hurt, and ask forgiveness. Defensive blaming shuts a repair down fast.'],
+  stone: ['Pause, then come back', 'Take a time-out when feelings get overwhelming, calm your body, then reach out again: “I’d like to reconnect. Is now a good time?”']
+};
+S.push({ id: 'repair', part: 4, name: 'Step 11: repair', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(11)}<h2>Repair: lay the planks again</h2>
+  <p class="key">For each horseman, the books give a repair move.</p>
+  <p>Pick a horseman, then repair it.</p>
+  ${horseBtns()}
+  <div class="row" id="rrow" hidden><button type="button" class="btn ghost" id="rbtn">Repair it</button></div>
+  <div class="hcard rp" id="hc"><b>Pick a horseman</b><p>Then watch the bridge come back.</p></div>
+  <div class="try"><b>Match each horseman to its repair</b><div id="srt"></div></div>
+  <p class="small">Each pairing puts one of the books’ repair moves next to the horseman it answers best.</p>
+  ${deeper(`<ul class="take"><li><b>Three conflict skills</b> (Siegel and Bryson): see through the other person’s eyes, listen to what’s not being said, and repair.</li><li><b>In the middle of an argument,</b> a couples therapist teaches partners to ask, “What is happening between us?” instead of building a story to explain their own upset.</li><li><b>When someone reaches out to repair with you,</b> stay open. Attacking their openness (“I don’t care about your father, you always do this”) breaks the repair.</li><li><b>A simple start:</b> “I’m sorry for what happened.”</li></ul>`, 'More repair moves')}`,
+  enter() { stage({ F: { pk: ALL(), plab: 0, ...HSET } }); },
+  bind() {
+    let pickK = '';
+    pickBind('#hs', (k) => { pickK = k; horseman(k, 'you'); $('#rrow').hidden = false; $('#hc').innerHTML = `<b>${HCARD[k][0]}</b><p>The bridge is down. Tap “Repair it”.</p>`; });
+    $('#rbtn').onclick = () => { if (!pickK) return; const r = RCARD[pickK]; $('#hc').innerHTML = `<b>${r[0]}</b><p>${r[1]}</p>`; repair('you'); reveal($('#hc')); };
+    sortRows($('#srt'), [
+      ['Criticism', 0, 'Yes: one moment, from the inside.', 'Not quite. Criticism attacks the person; its repair talks about one moment instead.'],
+      ['Contempt', 1, 'Yes: respect and appreciation.', 'Not quite. Contempt looks down; its repair looks for what you value.'],
+      ['Defensiveness', 2, 'Yes: own your part.', 'Not quite. Defensiveness pushes the blame away; its repair takes a share.'],
+      ['Stonewalling', 3, 'Yes: pause, then come back.', 'Not quite. Stonewalling pulls out; its repair comes back.']
+    ], ['Say what’s inside, about one moment', 'Respect and appreciate', 'Own your part', 'Pause, then come back'], () => pass());
+  } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, 'Three kinds of love, three ways to lean. Four horsemen break the bridge: criticism, contempt, defensiveness and stonewalling. Each one has a repair.'),
+  enter() { stage({ F: { pk: ALL(), felt: 'both', fy: 'soft', ft: 'soft' } }); BK && BK.finish(4, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 5: the challenge ---------------- */
+const HN = ['Criticism', 'Contempt', 'Defensiveness', 'Stonewalling', 'None of them'], HK = ['crit', 'cont', 'def', 'stone', ''];
+/* six moments from the books, in "you" form. h: the horseman (index in HN); ok: other answers accepted, with their own note.
+   Which horseman each moment shows is our reading of the books' accounts, using the books' definitions (HPE-1346 to HPE-1349). */
+const MOMS = [
+  { t: 'You never understand me', story: 'You’re frustrated with your partner. You tell them they never understand you, they only know what they’ve read in books, and they can’t even read your face.',
+    h: 0, hfb: ['Criticism: “never” attacks who they are, not one moment.', 'There’s no looking down in it; it’s an attack on who they are. Try again.', 'You’re not protecting yourself here; you’re going after them. Try again.', 'You’re saying a lot, not shutting down. Try again.', 'There is one here. Listen to “never”. Try again.'],
+    rq: 'Which repair do the books point to?', r: [['Say what happened inside you, about one moment.', 'Yes. An I-statement about one specific moment lets them hear a wish to join, not an attack.', true], ['List more of the things they get wrong.', 'That adds more stones. Try again.', false], ['Walk out and let them think about it.', 'That’s stonewalling’s move. Try again.', false]],
+    book: 'In the book, this couple saw the same moments in two very different ways: she wanted him to read her face; he went by her words.' },
+  { t: 'Two kinds of people', story: 'Your partner has just said you never understand them. You answer: “There are two kinds of people: the too needy, and those who aren’t.” They leave the room.',
+    h: 1, hfb: ['Contempt: it puts you above them, among the people who aren’t “too needy”.', 'It doesn’t attack one thing they did; it ranks you above them. Try again.', 'It does protect you, but listen for the looking down. Try again.', 'Leaving the room is their move. Your line is the horseman here. Try again.', 'There is one here. Listen for “too needy”. Try again.'],
+    rq: 'Which repair answers it?', r: [['Explain once more why you’re right.', 'That keeps you on the plinth. Try again.', false], ['Respect their mind, and remember what you appreciate about them.', 'Yes. Two minds, both respected, and a look at what you value in them.', true], ['Say nothing and wait for it to blow over.', 'That’s stonewalling’s move. Try again.', false]],
+    book: 'The book: this husband read his wife’s words and not her face. In another of Siegel’s cases, a husband who mostly used words and logic grew, over months, into noticing his body and his wife’s face, and one day bought her roses just because it felt right.' },
+  { t: 'The chores', story: 'You and your partner argue about chores. You want the kids to do more; your partner thinks they’re too busy already. You both get furious, each guarding your own side.',
+    h: 2, hfb: ['Defensiveness: each of you protects your side and pushes the problem back.', 'Neither of you attacks who the other is. Try again.', 'Defensiveness, yes. Each of you guards your own side.', 'You’re both still talking, hard. Try again.', 'There is one here: “guarding your own side”. Try again.'],
+    rq: 'What does the book suggest?', r: [['Prove the kids really aren’t that busy.', 'More guarding. Try again.', false], ['Give in, so the fight ends.', 'That drops your own mind; the book has you keep your position. Try again.', false], ['Notice what’s stirring in you, then sense the feelings driving them.', 'Yes. Mindsight inward, then outward. The argument becomes a discussion, with sensitivity instead of defensiveness, and you still hold your position.', true]],
+    book: 'The book: inward mindsight brings awareness of your own frustration and anger, and of old issues with your partner or your parents shaping your view. Outward mindsight senses the fear or feelings driving your partner.' },
+  { t: 'The anniversary', story: 'It’s your anniversary. You’ve given a gift and planned a trip. At dinner your partner is warm, but at home they fall asleep right away. You say nothing, and turn cold and distant.',
+    h: 3, hfb: ['Stonewalling: shutting down and pulling away, without a word.', 'You haven’t said anything at all. Try again.', 'There’s no looking down, just silence. Try again.', 'Stonewalling: shutting down and pulling away, without a word.', 'Turning cold and distant is one. Try again.'],
+    rq: 'Which repair do the books point to?', r: [['Tell them they ruined the evening.', 'That swaps the wall for a stone. Try again.', false], ['Stop, notice your body, breathe, then check in with yourself.', 'Yes. Then come back and reconnect.', true], ['Act as if nothing happened, for good.', 'That keeps the wall up. Try again.', false]],
+    book: 'In the book, this man had learned in therapy to stop, notice his body and breathe, and to check in with himself instead of blaming. Years later, the couple hug often and look into each other’s eyes when they talk.' },
+  { t: 'Bulldozing', story: 'You get so desperate for a response that you go after your partner hard, blaming and pushing. They go quiet and pull back.',
+    h: 0, ok: [3], hfb: ['Criticism: angry blaming. And their quiet pulling back is stonewalling. Gottman found this blame-then-withdraw cycle strongly predicts divorce.', 'Blaming and pushing, not looking down. Try again.', 'You’re not guarding yourself; you’re pushing them. Try again.', 'Their pulling back is stonewalling, yes. But your own move, blaming and pushing, is criticism. Both count here.', 'There’s one here, maybe two. Try again.'],
+    rq: 'What helps, from the books?', r: [['Push harder until they answer.', 'More of the same cycle. Try again.', false], ['Give up asking for anything.', 'That loses the need underneath. Try again.', false], ['Say the softer feeling underneath.', 'Yes. Couples therapists call moments like this softenings, and they’re turning points.', true]],
+    book: 'In a couples session, a woman named Sarah tells her husband she gets so desperate for a response that she bulldozes him and misses his efforts, that she’s scared and can’t bear feeling alone, that asking is hard, and asks him to hold her.' },
+  { t: 'A hard thing, said well', story: 'Someone close took a call while you were telling them something painful. Later you say: “I felt sad and raw when I was telling you about losing the promotion, and you took the call and kept going for minutes.” <span class="small">(Siegel’s example, shortened.)</span>',
+    h: 4, hfb: ['Criticism attacks who someone is. This names one moment and what happened inside you. Try again.', 'There’s no looking down in it. Try again.', 'You’re not guarding yourself; you’re opening up. Try again.', 'You’re reaching out, not pulling away. Try again.', 'None. It names one specific moment and what happened inside you: the repair move for criticism, not criticism.'],
+    rq: 'How do they keep the repair going?', r: [['Explain that the call was important.', 'That’s defensiveness: it pushes the hurt away. Try again.', false], ['“You’re so sensitive.”', 'That blames you for the hurt. Try again.', false], ['Own their part: look beneath why they escaped into the call.', 'Yes. In Siegel’s own example, the story was so close to his own that he left his window of tolerance and escaped into the call. He owned it, said he didn’t mean the hurt, and asked forgiveness.', true]],
+    book: 'Siegel adds that repair is a fragile moment for both people. Each one has to stay open.' }
+];
+let momDone = MOMS.map(() => false), momAt = 0;
+S.push({ id: 'chal', part: 5, name: 'Challenge', next: 'Next', gate: true,
+  html: () => `${ptag(5)}<h2>Challenge: name the horseman, rebuild the bridge</h2>
+  <p class="key">Six moments from the books, in your shoes. Which horseman is it, if any? Then pick the repair the books point to.</p>
+  <div class="mtally" id="mt">${MOMS.map((m, i) => `<span>${i + 1}</span>`).join('')}</div>
+  <div id="mom"></div>`,
+  enter() { stage({ F: { pk: ALL(), plab: 0, ...HSET } }); },
+  bind() { showMom(momDone.indexOf(false) < 0 ? 0 : momDone.indexOf(false)); } });
+function showMom(i) {
+  momAt = i; const m = MOMS[i], box = $('#mom');
+  screenEl.querySelectorAll('#mt span').forEach((s, j) => { s.className = momDone[j] ? 'done' : j === i ? 'on' : ''; });
+  clearTimers(); X.clearTokens(); stage({ F: { pk: ALL(), plab: 0, ...HSET } });
+  box.innerHTML = `<div class="mom"><p class="mn">Moment ${i + 1} of ${MOMS.length}</p><h3>${m.t}</h3><p class="story">${m.story}</p>
+    <p class="qq">Which horseman is it?</p><div class="signs" id="hq">${HN.map((n, j) => `<button type="button" class="opt" data-j="${j}">${n}</button>`).join('')}</div><p class="fb" id="hfb" role="status"></p>
+    <div id="rpart" hidden><p class="qq">${m.rq}</p><div class="opts" id="rq">${m.r.map((o, j) => `<button type="button" class="opt" data-j="${j}">${o[0]}</button>`).join('')}</div><p class="fb" id="rfb" role="status"></p></div>
+    <div class="mbook" id="mb" hidden><p><b>What the books say.</b> ${m.book}</p></div>
+    <div class="row" id="mnext" hidden></div></div>`;
+  box.querySelectorAll('#hq .opt').forEach((b) => (b.onclick = () => {
+    const j = +b.dataset.j, ok = j === m.h || (m.ok || []).includes(j);
+    $('#hfb').innerHTML = m.hfb[j]; reveal($('#hfb'));
+    if (HK[j]) horseman(HK[j], j === 3 && i === 4 ? 'them' : 'you'); else { clearTimers(); X.clearTokens(); setF({ horse: '', pk: ALL(), felt: 'both', fy: 'soft', ft: 'soft', you: 'stand', them: 'stand' }); }
+    if (ok) { b.classList.add('right'); box.querySelectorAll('#hq .opt').forEach((x) => (x.disabled = true)); $('#rpart').hidden = false; later(() => reveal($('#rpart')), 250); }
+    else { b.classList.add('wrong'); wobble(b); }
+  }));
+  box.querySelectorAll('#rq .opt').forEach((b) => (b.onclick = () => {
+    const o = m.r[+b.dataset.j]; $('#rfb').innerHTML = o[1]; reveal($('#rfb'));
+    if (!o[2]) { b.classList.add('wrong'); wobble(b); return; }
+    b.classList.add('right'); box.querySelectorAll('#rq .opt').forEach((x) => (x.disabled = true));
+    repair(m.h === 4 ? 'them' : 'you'); momDone[i] = true; $('#mb').hidden = false;
+    screenEl.querySelectorAll('#mt span').forEach((s, j) => { s.className = momDone[j] ? 'done' : j === i ? 'on' : ''; });
+    const nx = momDone.indexOf(false), row = $('#mnext'); row.hidden = false;
+    if (nx >= 0) { row.innerHTML = `<button type="button" class="btn ghost" id="nm">Next moment ${ARR}</button>`; $('#nm').onclick = () => { showMom(nx); reveal($('#mom'), true); }; }
+    else { row.innerHTML = '<p class="fb"><b>All six done.</b> You named the horsemen and rebuilt the bridge each time. Tap Next.</p>'; pass(); }
+    later(() => reveal(row), 300);
+  }));
+}
+
+S.push({ id: 'stop5', part: 5, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(5, 'Six moments: you named the horseman, or saw there was none, and picked the repair the books point to.'),
+  enter() { stage({ F: { pk: ALL(), felt: 'both', fy: 'soft', ft: 'soft' } }); BK && BK.finish(5, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 6: back to 7:30, say it, the week ---------------- */
+const BACK = [
+  '“Never” aims at the person, not at the phone: that’s criticism’s shape, and very human on a worst day. The books’ repair: say what happened inside you, about this moment.',
+  'Shutting down and pulling away is stonewalling’s shape, and very human when you’re worn out. The books’ repair: pause, then come back and reconnect.',
+  'A jab like that carries disdain: contempt’s shape. The books’ repair: respect their mind, and say what you need.',
+  'That’s expression, one of the seven practices: the inside made outside, respectfully, with a clear ask. It gives them a signal they can perceive.'
+];
+S.push({ id: 'back', part: 6, name: 'Back to 7:30', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Back to 7:30</h2>
+  <p class="key">${sayPick >= 0 ? 'Here’s the line you picked, and what the books say about it.' : 'You didn’t pick a line at 7:30, so here are all four, with what the books say.'}</p>
+  ${sayPick >= 0 ? `<p class="mline">${SAY[sayPick].t}</p><p>${BACK[sayPick]}</p>` : `<ul class="moves">${SAY.map((p, i) => `<li><b>${p.t}</b>${BACK[i]}</li>`).join('')}</ul>`}
+  <div class="try" id="pc"><b>Now play 7:30 with all three planks</b>${pacedBox('One line at a time.', 'Play it')}</div>
+  <div class="aha" id="got" hidden><b>And if they’d slipped?</b><p>Repair is always open: “Sorry, I wasn’t really listening. What happened?” Repair means saying what happened and reaching out to reconnect.</p></div>`,
+  enter() { stage({ F: SCENE730 }); },
+  bind() {
+    paced($('#pc'), [
+      ['You: “I need you for a minute. I had the worst day.”', 3400, () => { setF({ say: { who: 'you', t: '“I need you for a minute.”' }, say2: null }); }],
+      ['They look up and see your face. <small>Perceive</small>', 3200, () => setF({ phone: 0, them: 'sitUp', ft: 'soft', pk: { P: 1, M: 0, R: 0 }, plNow: 'P', plab: 1 })],
+      ['“You look wiped out.” <small>Make sense</small>', 3200, () => setF({ pk: { P: 1, M: 1, R: 0 }, plNow: 'M', glow: { you: null, them: COL.clay }, say2: { who: 'them', t: '“You look wiped out.”' } })],
+      ['They put the phone down. “Come sit. What happened?” <small>Respond</small>', 3600, () => { setF({ pk: ALL(), plNow: 'R', them: 'sitReach', say2: { who: 'them', t: '“Come sit. What happened?”' } }); later(() => X.token({ kind: 'walk', x0: 1.62, x1: -1.62, col: REPLY, dur: 1.6 }), 400); }],
+      ['The reply walks across. You feel felt.', 3600, () => setF({ felt: 'you', fy: 'soft', plNow: '' })]
+    ], () => got());
+  } });
+
+S.push({ id: 'say', part: 6, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Say it in your own words</h2>
+  <p class="key">What is contingent communication?</p>
+  <textarea class="say" id="sayT" aria-label="Your words" placeholder="Contingent communication means…"></textarea>
+  <p class="small">Nothing you type is saved or sent.</p>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <div class="fb" id="cFb" role="status"></div>
+  <div id="chk" hidden><p class="small">Did yours include these? Tap the ones you said.</p><div class="checks">${['Perceive the other person’s signals', 'Especially the signals beyond words', 'Make sense of what’s going on inside them', 'Mind your own filters', 'Respond in time, in a way that fits', 'They feel felt', 'Not an echo, and not just being nice', 'Repair when it misses'].map((t) => `<button type="button" aria-pressed="false"><i></i>${t}</button>`).join('')}</div></div>`,
+  enter() { stage({ F: { pk: ALL(), plab: 1, felt: 'you', fy: 'soft', ft: 'soft' } }); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').innerHTML = '<b>The book:</b> contingent communication has three steps. Perceive the other person’s signals, especially the ones beyond words. Make sense of what they mean about what’s going on inside them, aware of your own filters from the past. Respond in a timely way that fits. Then the other person feels felt. It isn’t an echo, and it isn’t just being positive: the reply depends on what they actually sent. When it misses, repair brings it back. How close were you?'; $('#chk').hidden = false; reveal($('#cFb')); };
+    screenEl.querySelectorAll('.checks button').forEach((b) => (b.onclick = () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+  } });
+
+S.push({ id: 'wrap', part: 6, name: 'Wrap-up', next: 'Your week', gate: false,
+  html: () => `${ptag(6)}<h2>What you now know</h2>
+  ${layer(1)}<p>Love runs on a simple loop: someone sends a signal, and you notice it, make sense of it, and answer so it fits. Then they feel felt.</p>
+  ${layer(2)}<p>Two banks, two different minds. Signals fly across, in words and beyond words. The listener lays three planks: perceive, make sense, respond. Four horsemen break the bridge; repair lays it again.</p>
+  ${layer(3)}<ul class="take"><li><b>Perceive</b> words and seven signals beyond them: eye contact, facial expression, tone of voice, posture, gestures and touch, timing, intensity.</li><li><b>Make sense</b> of the mind beneath the behavior, through your own filters.</li><li><b>Respond</b> in time, so it fits: not an echo, not always a yes. Contingency, not just positivity.</li><li><b>Feeling felt:</b> you sense yourself changed by the other. Relationships are the main course.</li><li><b>Sense three places:</b> between you, inside you, inside them. Explore, understand and join; don’t interrogate, judge and fix. Seven practices join two minds.</li><li><b>Love</b> comes as romantic love, attraction and attachment love: tell them apart, then link them. Couples take turns leaning on each other.</li><li><b>Four horsemen:</b> criticism, contempt, defensiveness, stonewalling, each with a repair. Emotional responsiveness predicted a happy marriage.</li></ul>`,
+  enter() { stage({ F: { pk: ALL(), plab: 1, felt: 'both', fy: 'soft', ft: 'soft', lan: [1, 1, 1], linked: 1 } }); } });
+
+const WEEK = [
+  'Pick one moment when someone sends you a signal: a sigh, a look, “I had a day.”',
+  'Perceive: notice one signal beyond words. Use your hand: face, eyes, throat, shoulders, hands, wrist, fists.',
+  'Make sense: ask yourself what might be going on inside them, and check your own filter.',
+  'Respond so it fits: explore and join before you fix. Not an echo.',
+  'If it misses, repair: “I’d like to reconnect. Is now a good time?”'
+];
+S.push({ id: 'end', part: 6, name: 'Your week', next: null, gate: false,
+  html: () => `${ptag(6)}<h2>Your week: one contingent reply</h2>
+  <p class="key">This week, give one reply that fits.</p>
+  <ul class="moves">${WEEK.map((w) => `<li>${w}</li>`).join('')}</ul>
+  <p>Siegel suggests using perceive, make sense and respond as a simple check on how well you’re tuned in.</p>
+  <div class="row"><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+  <p class="fb" id="wfb" role="status"></p>
+  <div class="picbox" id="pic" hidden><img id="picImg" alt="Your week, one contingent reply: five steps, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
+  <p class="bridge">Some bridges are hard to rebuild because of something that happened long before. What can a hard thing leave behind, and how does it heal?</p>
+  <div class="go2"><a class="btn" href="24-hard-things.html" data-turn="next" data-num="24" data-title="When Hard Things Happen">Next: Chapter 24 ${ARR}</a><a class="link" href="sources.html#ch23" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { stage({ F: { pk: ALL(), plab: 1, felt: 'both', fy: 'soft', ft: 'soft' } }); BK && BK.finish(6); },
+  bind() {
+    const txt = 'This week: one contingent reply\n' + WEEK.map((w, i) => `${i + 1}. ${w.replace(/[“”]/g, '"').replace(/’/g, "'")}`).join('\n') + '\n\nFrom Understanding Your Mind, Chapter 23: Love and Communication';
+    $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt); $('#wfb').textContent = 'Copied. Paste it wherever you keep your plans.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { const u = await picture(); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; sayPick = -1; momDone = MOMS.map(() => false); go(0); };
+  } });
+
+/* the week's card, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrap(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture() {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); if (!g) return null;
+  const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; g.fillText('This week', 80, 120);
+  g.fillStyle = '#F6F1E7'; g.font = `700 72px ${HF}`; g.fillText('One contingent reply', 80, 215);
+  g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 270); g.bezierCurveTo(330, 220, 600, 330, 1000, 265); g.stroke();
+  let y = 370;
+  WEEK.forEach((t, i) => { g.fillStyle = '#E8A07F'; g.font = `700 54px ${HF}`; g.fillText(String(i + 1), 80, y + 6); g.fillStyle = '#F6F1E7'; g.font = `400 36px ${TF}`; y = wrap(g, t, 150, y, W - 230, 48) + 40; });
+  g.fillStyle = '#A9D6CB'; g.font = `400 30px ${TF}`; wrap(g, 'Perceive. Make sense. Respond so it fits.', 80, H - 160, W - 160, 40);
+  g.fillStyle = '#B9C2BE'; g.font = `400 24px ${TF}`; g.fillText('From Understanding Your Mind, Chapter 23: Love and Communication', 80, H - 70);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PARTS = [1, 2, 3, 4, 5, 6];
+const PART_START = {}; PARTS.forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap(); X.clearTokens();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  sheet.screen();
+  $('#hint').style.opacity = ['gist', 'shape'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => { placeOverlays(); dirty(); } }), setMin = sheet.setMin;
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now(), busyUntil = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  const moving = isDirty; isDirty = false;
+  if (moving) busyUntil = now + 1600;   /* poses and the camera settle for a moment after each change */
+  if (X.ready) { if (now < busyUntil || X.anim()) X.render(dt); }
+  else if (moving) drawFlat();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = PARTS.every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); placeOverlays(); dirty(); if (['gist', 'shape'].includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+<script src="review.js" defer data-ch="23" data-skip="5"></script>
 </body>
 </html>

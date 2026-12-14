@@ -168,6 +168,7 @@
   </aside>
 </div>
 </div>
+<script src="sheet.js"></script>
 <script type="module">
 /* ================= Chapter 10: Feeling Felt, and Rupture and Repair =================
    One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
@@ -179,7 +180,7 @@
    A film stage to the side holds the two research extras (HPE-0540, IPCP-0587). */
 const $ = (s, r = document) => r.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const phone = () => matchMedia('(max-width:860px)').matches;
+const phone = () => Sheet.phone();   /* an upright phone: the sheet (sheet.js); a phone turned sideways gets the side panel */
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -1268,7 +1269,7 @@ function go(i) {
   $('#stripName').textContent = s.name;
   inner.scrollTop = 0;
   const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
-  if (phone() && panel.classList.contains('min')) setMin(false);
+  sheet.screen();
   $('#hint').style.opacity = ['check', 'scene'].includes(s.id) && !X.turned ? 1 : 0;
   if (ST.their && theirNote) caption(`<b>${ST.film ? 'From the baby’s side.' : 'From your child’s pillow.'}</b> ${theirNote}`, 7000, false, true);
   X.layout();
@@ -1276,18 +1277,8 @@ function go(i) {
 nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
 backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
 
-/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
-const grip = $('#grip');
-function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
-grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
-$('#strip').onclick = () => setMin(false);
-{
-  let y0 = null, h0 = 0;
-  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
-  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
-  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
-  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
-}
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => X.layout() }), setMin = sheet.setMin;
 
 /* ---------- the loop that runs with or without 3D ---------- */
 let lastL = performance.now();
@@ -1308,5 +1299,6 @@ start3D().then((ok) => {
   else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); dirty(); }
 });
 </script>
+<script src="review.js" defer data-ch="10" data-skip="9"></script>
 </body>
 </html>

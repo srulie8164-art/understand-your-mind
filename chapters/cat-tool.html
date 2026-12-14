@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For therapists: The CAT Assessment Tool</title>
+<meta name="claude:search" content="Understanding Your Mind, Part 3 tool page for therapists: The CAT Assessment Tool. A clinician-rated walk through Siegel's CAT (conceptualize, assess, treat): check safety and the window of tolerance, rate chaos and rigidity, score the nine domains of integration for adults, teens, children or parents, and get a plan. Not sure on any sign opens questions to ask the client and yourself. Marked Beyond the book boxes add IFS, EMDR, DIR/Floortime and outside research with evidence labels. Live river gauge; nothing is saved.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* The CAT Assessment Tool: a "For therapists" tool page after Chapter 33.
+   Siegel's material sits in the page itself; research from outside his books sits only in
+   dashed "Beyond the book" boxes, with its own list on the Sources page (sources.html#cat-beyond).
+   Nothing is stored: the ratings live in this page's memory and are gone on reload. */
+:root{--rig:#6F7C78;--rigt:#4F5B57}
+@supports (color:light-dark(red,red)){:root{--rig:light-dark(#6F7C78,#9AA3A0);--rigt:light-dark(#4F5B57,#B9C2BE)}}
+
+.cat{max-width:860px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,20px) 56px}
+.cat .part{font:700 15px/1.3 var(--tf);color:var(--claytext)}
+.cat h1{font-size:clamp(36px,7vw,56px);margin-top:6px}
+.cat .lead{font-size:clamp(18px,2.4vw,21px);margin-top:14px;max-width:34em}
+.cat3{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px;max-width:38em}
+.cat3 li{padding-left:16px;border-left:3px solid var(--clay)}
+.cat3 b{display:block;font:700 20px/1.25 var(--hf);color:var(--head)}
+.cat3 span{color:var(--soft)}
+.howto{margin-top:20px;max-width:36em}
+.howto p+p{margin-top:10px}
+.cat .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.cat .go .btn{text-align:left}
+.soft{color:var(--soft)}
+
+/* The river gauge */
+.gauge{margin-top:34px;background:var(--band);color:#F6F1E7;border-radius:18px;padding:16px 16px 14px;scroll-margin-top:calc(var(--bar) + 12px)}
+.gauge h2{color:#F6F1E7;font-size:22px}
+#river{display:block;width:100%;height:150px;margin-top:10px}
+.rcap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:16px;color:#DCE6E0;margin-top:8px}
+.rcap b{color:#fff}
+#exlabel{margin-top:10px;font-size:16px;color:#F3D3A6}
+.gbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.gbtns button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #DCE6E0;background:transparent;color:#F6F1E7;font:700 16px/1 var(--tf);cursor:pointer}
+.gbtns button.solid{background:#F6F1E7;color:#1E4D47;border-color:#F6F1E7}
+
+/* Steps, sticky under the book bar */
+.steps{position:sticky;top:var(--bar);z-index:4;background:var(--paper);border-bottom:1px solid var(--line);margin:16px calc(-1 * max(5vw,20px)) 0;padding:8px max(5vw,20px)}
+#steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#steps::-webkit-scrollbar{display:none}
+#steps button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 16px/1 var(--tf);cursor:pointer}
+#steps button[aria-current=step]{background:var(--head);border-color:var(--head);color:var(--paper)}
+#steps .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--clay);margin-left:7px;vertical-align:1px}
+
+/* One step */
+.pane{padding-top:24px}
+.pane h2{font-size:clamp(28px,5vw,36px)}
+.pane .lead2{color:var(--soft);margin:8px 0 18px;max-width:36em}
+.box{background:var(--panel);border-radius:14px;padding:16px;margin-bottom:14px}
+.box h3{font-size:21px;margin-bottom:8px}
+.q{margin:14px 0 8px;font-weight:700}
+.q:first-child{margin-top:0}
+.hint{font-size:16px;color:var(--soft);margin:2px 0 10px}
+.seg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.seg button{min-height:46px;padding:8px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:400 16px/1.2 var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--paper);font-weight:700}
+.seg.warn button[aria-pressed=true]{background:var(--claytext);border-color:var(--claytext)}
+.seg button.ns{border-style:dashed}
+.seg button.ns[aria-pressed=true]{border-style:solid}
+.seg.four{--n:4}
+@media(max-width:520px){.seg.four{--n:2}}
+.checks{display:grid;gap:8px}
+.checks button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;min-height:48px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:400 16px/1.4 var(--tf);cursor:pointer}
+.checks button::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:5px;border:2px solid var(--soft)}
+.checks button[aria-pressed=true]{border-color:var(--head)}
+.checks button[aria-pressed=true]::before{background:var(--head);border-color:var(--head);box-shadow:inset 0 0 0 3px var(--paper)}
+.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:24px}
+.banner{border-radius:14px;padding:14px 16px;margin-bottom:14px;border:2px solid var(--claytext);background:var(--paper)}
+.banner>b{color:var(--claytext)}
+.note{border-left:4px solid var(--clay);padding:10px 14px;background:var(--panel);border-radius:0 12px 12px 0;margin:12px 0}
+.note .btn{margin-top:10px}
+
+/* The nine domains */
+.dom{border:1px solid var(--line);border-radius:14px;background:var(--paper);margin-bottom:10px;overflow:hidden}
+.dom>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:14px 16px;min-height:60px;color:var(--ink);font:inherit;cursor:pointer}
+.dom>button strong{font:700 20px/1.2 var(--hf);color:var(--head);display:block}
+.dom>button small{color:var(--soft);font-size:15px;display:block;line-height:1.35;margin-top:2px}
+.chips{display:grid;justify-items:end;gap:5px}
+.chip{font:700 15px/1 var(--tf);border-radius:999px;padding:6px 11px;background:var(--panel);color:var(--head);white-space:nowrap}
+.chip.hot{background:var(--claytext);color:var(--paper)}
+.chip.no{background:transparent;color:var(--soft);font-weight:400}
+.chip.u{background:transparent;border:1.5px dashed var(--soft);color:var(--soft);font-size:14px;padding:4px 9px}
+.dbody{padding:0 16px 16px}
+.item{padding:12px 0;border-top:1px dashed var(--line)}
+.item>p{margin:0 0 10px}
+.tag{display:inline-block;font:700 14px/1.2 var(--tf);border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:1px;border:1.5px solid}
+.tag.c{color:var(--claytext);border-color:var(--clay)}
+.tag.r{color:var(--rigt);border-color:var(--rig)}
+.unsure{margin-top:10px;padding:12px 14px;background:var(--panel);border-radius:12px}
+.unsure .uh{font:700 18px/1.25 var(--hf);color:var(--head);margin:0}
+.unsure .ul{font-weight:700;margin:10px 0 2px}
+.unsure ul{margin:0;padding-left:1.2em}
+.unsure li{margin:4px 0}
+
+/* The plan */
+.bars{display:grid;gap:8px;margin:10px 0 4px}
+.brow{display:grid;grid-template-columns:8.6em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:16px}
+.brow .sc{text-align:right}
+.track{height:18px;border-radius:9px;background:var(--paper);display:flex;overflow:hidden;border:1px solid var(--line)}
+.track i{display:block;height:100%}
+.track .ci{background:var(--clay)}.track .ri{background:var(--rig)}
+.brow.top span:first-child{font-weight:700;color:var(--head)}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.plan{border:2px solid var(--head);border-radius:16px;background:var(--paper);padding:16px;margin-bottom:16px}
+.plan h3{font-size:clamp(24px,4vw,28px)}
+.plan .sub{color:var(--soft);margin:4px 0 8px}
+.prow{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.prow>b{color:var(--head)}
+.prow p{margin:0}
+.ev{display:inline-block;font:700 14px/1.25 var(--tf);border-radius:6px;padding:1px 8px;margin:0 6px 2px 0;color:#fff;vertical-align:1px}
+.ev.strong{background:#1E4D47}.ev.good{background:#3F6B55}.ev.early{background:#86601A}.ev.mixed{background:#7A4D6B}.ev.clinical{background:#5B6662}
+.other{margin:0;padding-left:1.1em}.other li{margin-bottom:8px}
+
+/* Beyond the book: research from outside Siegel's books, always in a dashed clay box */
+.beyond{margin-top:14px;padding:12px 14px 4px;border:2px dashed var(--claytext);border-radius:14px;background:var(--paper)}
+.beyond .bh{display:flex;align-items:center;gap:8px;font:700 18px/1.2 var(--hf);color:var(--claytext);margin:0}
+.beyond .bh svg{width:20px;height:20px;flex:none}
+.beyond .bn{color:var(--soft);font-size:15px;margin:3px 0 6px}
+.beyond .bp{margin:0 0 10px}
+.beyond .prow{grid-template-columns:7.2em minmax(0,1fr)}
+.banner .beyond{margin-top:12px}
+.evl{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px}
+.legendbox{margin-top:36px;padding-bottom:12px}
+.legendbox p{margin:0 0 10px}
+@media(max-width:560px){.prow,.beyond .prow{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:6.8em minmax(0,1fr) 2.8em}}
+
+.endnav{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+#copyBox{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;background:var(--paper);border:2px solid var(--head);border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:720px;margin:0 auto}
+#copyBox[hidden],#toast[hidden]{display:none}
+#copyBox p{margin:0 0 8px;font-weight:700}
+#copyBox textarea{width:100%;height:40vh;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+#copyBox .btn{margin-top:10px}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--head);color:var(--paper);padding:12px 20px;border-radius:999px;font-weight:700;z-index:21;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>For therapists</small><span>The CAT Assessment Tool</span></p>
+  <a class="pn" href="33-couples.html" data-turn="prev" data-num="33" data-title="Couples Therapy Through IPNB" aria-label="Previous: Chapter 33, Couples Therapy Through IPNB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="map.html" data-turn="next" data-title="The Map of the Book" aria-label="Next: The Map of the Book"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<main class="cat">
+  <p class="part">Part 3, for therapists and professionals</p>
+  <h1>The CAT Assessment Tool</h1>
+  <p class="lead">Siegel gives therapists three moves for any client. He calls them CAT. This page walks you through all three, one client at a time.</p>
+  <ol class="cat3">
+    <li><b>Conceptualize</b><span>Understand what you’re seeing. Chaos and rigidity are signs that integration is blocked somewhere.</span></li>
+    <li><b>Assess</b><span>Find where the chaos or rigidity shows up, which of the nine domains is blocked, and whether separation (differentiation), connection (linkage) or both are missing.</span></li>
+    <li><b>Treat</b><span>Take steps that help that domain integrate, then check again later for more flow.</span></li>
+  </ol>
+  <div class="howto">
+    <p>Rate only what you’ve seen and heard yourself. When you can’t tell, tap <b>Not sure</b> on any sign and you’ll get questions to ask the client, and questions to ask yourself.</p>
+    <p>The tool is a guide built on Siegel’s CAT, not a validated test, so let your own clinical judgment lead. Nothing you rate is saved or sent anywhere.</p>
+  </div>
+  <div class="go">
+    <a class="btn" href="#tool" id="startBtn">Start rating</a>
+    <button class="btn ghost" type="button" id="exBtn">See an example</button>
+  </div>
+
+  <section class="gauge" id="tool" aria-labelledby="gauge-h">
+    <h2 id="gauge-h">Where this client is on the river</h2>
+    <svg id="river" role="img" aria-label="River of integration: where this client's ratings place them between the bank of chaos and the bank of rigidity"></svg>
+    <p class="rcap"><span id="rpos">Position: —</span><span id="rtop">Start here: —</span></p>
+    <p id="exlabel" hidden>Example: a made-up adult client. Five domains were rated; the other four say “Not rated.” One sign in Consciousness is marked Not sure, to show its questions. Tap “New client” to start fresh.</p>
+    <div class="gbtns">
+      <button type="button" id="newBtn" class="solid">New client</button>
+      <button type="button" id="copyBtn">Copy summary</button>
+    </div>
+  </section>
+
+  <nav class="steps" aria-label="Steps of the assessment"><div id="steps"></div></nav>
+  <div class="pane" id="view"></div>
+
+  <aside class="beyond legendbox" aria-labelledby="leg-h">
+    <p class="bh" id="leg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Beyond the book</p>
+    <p class="bn">About the dashed boxes on this page</p>
+    <p>The dashed boxes bring in research from outside Siegel’s books (IFS, EMDR, DIR/Floortime, other treatments and measures) so you can weigh each option. Their sources have their own list on the <a href="sources.html#cat-beyond" data-turn="next" data-title="Sources">Sources page</a>. Each option carries a label:</p>
+    <ul class="evl">
+      <li><span class="ev strong">Strong</span>treatment guidelines or several meta-analyses</li>
+      <li><span class="ev good">Good</span>several randomized trials</li>
+      <li><span class="ev early">Early</span>one randomized trial, or pilot studies</li>
+      <li><span class="ev mixed">Mixed</span>trials disagree</li>
+      <li><span class="ev clinical">Clinical</span>from clinical practice, not yet tested as a treatment</li>
+    </ul>
+    <p>Siegel’s own moves on this page come from his books and teaching. Most haven’t been tested as stand-alone treatments in trials.</p>
+  </aside>
+
+  <div class="endnav">
+    <a class="btn ghost" href="33-couples.html" data-turn="prev" data-num="33" data-title="Couples Therapy Through IPNB">Previous: Chapter 33</a>
+    <a class="btn" href="map.html" data-turn="next" data-title="The Map of the Book">Next: The Map of the Book</a>
+  </div>
+</main>
+</div>
+<div id="copyBox" hidden role="dialog" aria-label="Copy the summary"><p>Copy didn’t work here. Select the text and copy it:</p><textarea id="copyText" readonly></textarea><button class="btn" type="button" id="copyClose">Close</button></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+{
+const AGES=[["a","Adult"],["t","Teen"],["c","Child"],["p","Parent (parenting)"]];
+const STEPS=["Who","Safety","River","Domains","Plan"];
+const EV={strong:"Strong",good:"Good",early:"Early",mixed:"Mixed",clinical:"Clinical"};
+const ASK={a:"Ask the client",t:"Ask the client",c:"Ask the parent, or watch in play",p:"Ask the parent"};
+const LEVELS=[[0,"Not seen"],[1,"Sometimes"],[2,"Clearly"],["u","Not sure"]];
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+
+const DIS=[
+ {a:"Things sometimes feel unreal, or “not really me”",c:"Spaces out and seems far away"},
+ {a:"Feels numb to the body",c:"Doesn’t seem to feel pain or the body when upset"},
+ {a:"Trouble remembering stretches of time",c:"Doesn’t remember things others clearly saw happen"},
+ {a:"Finds signs of things done with no memory of doing them",c:"Denies things they plainly did, and seems to mean it"}
+];
+const GCHAOS=["Floods of emotion or explosions","Intrusive images, sensations or memories","Impulsive actions","Scattered, racing or random thinking"];
+const GRIGID=["Shut down, flat or depleted","Stuck in the same patterns, again and again","Avoiding people, places or feelings","A narrow life with little vitality"];
+const AREAS=["Home","Work or school","Friends","Family of origin","Inside themselves"];
+
+/* Each domain: k key, n name, s one line, c and r two signs each (wording by age: a adult, t teen, c child, p parent;
+   q = Not sure questions for the client or parent, y = questions to ask yourself), dh/lh what separation or connection
+   looks like when missing, sg Siegel's move, sx another point from Siegel's books, sm a check from Siegel's books.
+   Everything below "Beyond the book" (ifs, emdr, dir, ot other options, m measures) is outside research. */
+const D=[
+{k:"con",n:"Consciousness",s:"Awareness told apart from what’s in it: hub and rim",
+ c:[{a:"Gets swept away by thoughts or feelings and can’t notice it happening",c:"Gets lost inside a big feeling and can’t see past it",p:"Gets swept into their own reactions with the child and can’t step back",
+     q:{a:["When a strong feeling comes, can you notice it while it’s happening, or only afterward?","What’s it like right before you get swept away?"],c:["When she’s upset, can she ever say “I’m mad” while it’s happening, or only later?","Watch: when a big feeling hits in play, can anything you say reach her?"],p:["When your child pushes your buttons, can you catch your reaction as it starts?","How long does it take before you notice you’ve been swept in?"]},
+     y:["When a feeling rises in session, can they pause and look at it with me?","Does one feeling seem to fill all the room inside them?"]},
+    {a:"Talks as if a feeling is who they are (“I am anxious”)",c:"Can’t imagine feeling different later (“I’ll be sad forever”)",p:"Reads a passing mood in the child as who the child is",
+     q:{a:["Is there a difference for you between “I feel anxious” and “I am anxious”?","When you’re down, does it feel as if it will last forever?"],c:["When he’s sad, does he say he’ll be sad forever?","Watch: after a hard moment passes, does he notice he feels better?"],p:["When your child is in a bad mood, what do you tell yourself about who they are?","Do you think “he’s so angry” or “he’s angry right now”?"]},
+     y:["Listen to their words: “I feel” or “I am”?","Do they talk about feelings as weather that passes, or as who they are?"]}],
+ r:[{a:"Stuck on the same few thoughts or beliefs, round and round",c:"Fixed on one thing and can’t shift attention",p:"Stuck on one story about the child",
+     q:{a:["Are there thoughts that keep coming back, whatever you do?","When you try to think about something else, what happens?"],c:["Once something grabs him, can he move on to something else?","Watch: can you shift his attention to a new toy or idea?"],p:["Is there one way you’ve come to see your child that’s hard to shake?","Can you think of times your child didn’t fit that picture?"]},
+     y:["Do we circle the same few topics every session?","Do I feel stuck or bored in a familiar loop with them?"]},
+    {a:"Watches their inner life from a cold distance, with little curiosity or kindness",c:"Very hard to notice anything inside (“I don’t know” to every check-in)",p:"Little curiosity about the child’s inner world; sees only behavior",
+     q:{a:["When you notice what you’re feeling, how do you treat yourself?","Are you curious about what goes on inside you, or does it feel pointless?"],c:["When you ask how he feels, what does he usually say?","Watch: can he name anything inside, like hungry, tired or worried?"],p:["When your child misbehaves, what do you think is going on inside them?","What do you wonder about your child’s feelings?"]},
+     y:["When they describe their inner life, is there warmth, or a flat report?","Do I hear curiosity, openness, acceptance and kindness in how they treat themselves?"]}],
+ dh:"Awareness and its contents are blurred: the feeling fills the whole hub.",
+ lh:"They can observe, but the pieces of inner life stay separate and unwarmed.",
+ sg:{a:"Wheel of Awareness, breath first, then open monitoring. Practice “I feel sad” instead of “I am sad.” Bring COAL (curiosity, openness, acceptance, love) to whatever arises.",c:"Short calm breathing, like a toy boat rising and falling on the belly. Teach that feelings are clouds that roll by.",p:"The parent practices the Wheel first, then models “I feel” language. Shift from managing behavior to wondering about the child’s inner world."},
+ sxl:"Siegel on IFS",sx:"Richard Schwartz, who created IFS, told Siegel he sees the hub of the Wheel as the same as his Self.",
+ ifs:"Unblending: notice the part, ask it to step back, and sense who is noticing.",
+ emdr:"Preparation-phase resourcing builds the steadiness needed before processing. A support, not a main target.",
+ dir:"Level 1, shared attention and regulation: follow the child’s lead to lengthen time together.",
+ ot:[{n:"Mindfulness-Based Cognitive Therapy (MBCT)",e:"strong",d:"Lowers relapse risk in recurrent depression (individual patient data meta-analysis, 2016).",g:"a"}],
+ m:{a:"Five Facet Mindfulness Questionnaire (FFMQ)",t:"Child and Adolescent Mindfulness Measure (CAMM)",c:"CAMM for school-age children",p:"FFMQ for the parent"}},
+
+{k:"bil",n:"Bilateral",s:"Left mode (words, logic) and right mode (body, images, feeling) working together",
+ c:[{a:"Flooded by feelings, images or memories with no words to name them",c:"Big feelings come out as meltdowns, with no words for them yet",p:"Floods with feeling when the child is upset; can’t explain or plan in the moment",
+     q:{a:["When feelings come up strongly, can you find words for them?","Do images or memories rush in faster than you can describe them?"],c:["After she melts down, can she tell you what it was about?","Watch: when she’s upset, does she have any words, or only actions?"],p:["When your child is upset, can you still think and plan, or does feeling take over?","Afterward, can you explain to yourself what happened?"]},
+     y:["When they’re upset in session, do their words disappear?","Do I feel flooded myself, trying to follow them? My own body’s reaction is information too."]},
+    {a:"The story jumps around, swept by emotion, hard to follow",c:"Can’t say what happened in order when upset",p:"Talks about the child in a rush of feeling and blame",
+     q:{a:["Can you walk me through what happened, from start to finish?","When you tell an upsetting story, do you lose the thread?"],c:["When something upsets him, can he tell you what happened first, next and last?","Watch: retell a small event together. Does he keep the order?"],p:["Tell me about the last hard moment with your child, step by step.","Can you describe it without the feeling taking over the story?"]},
+     y:["Could I write down the order of events they just told me?","Did I get lost following the story?"]}],
+ r:[{a:"Retreats into facts, logic or lists; “How do you feel?” makes little sense to them",c:"Sticks to rules and literal meanings; misses tone and context",p:"Lectures and explains when the child needs comfort first",
+     q:{a:["When I ask how you feel, what comes up?","Is it easier to tell me what happened than how it felt?"],c:["Does he take jokes or teasing literally?","Watch: does he notice your tone, or only your words?"],p:["When your child is upset, what do you usually do first?","Do you find yourself explaining while they’re still crying?"]},
+     y:["Do I get facts but no feeling?","Do I feel shut out, as if I’m listening to a report?"]},
+    {a:"Few nonverbal signals: flat face and voice, little eye contact",c:"Few facial expressions or gestures when sharing",p:"Little warmth in face and voice with the child",
+     q:{a:["Do people ever say it’s hard to read how you feel?","How easy is it to look at someone while you talk about feelings?"],c:["Does his face show what he feels?","Watch: does he share delight with you through his eyes and face?"],p:["How do you show your child you’re happy to see them?","Watch them together: is there warmth in face and voice?"]},
+     y:["Do I see their feelings on their face, or only hear them in words?","How alive does the contact between us feel?"]}],
+ dh:"One mode is barely developed, so there’s little to link yet. Grow it first.",
+ lh:"Both modes are there, but they take turns instead of working together: flooding, then lecturing.",
+ sg:{a:"Name both modes and honor the left; then go with the client into right-mode body feeling and memory. If they flood, add left-mode distance with naming and journaling. If they lean left, widen the window for body sensation and autobiographical feeling.",c:"Connect and redirect: right-brain comfort first, then left-brain words and problem solving. Name it to tame it with a story or a homemade book.",p:"Connect, then redirect. Lead with tone, face and touch before reasons."},
+ ifs:"Invite a part to show itself in images and body sensations, then let the client witness it and put it into words.",
+ emdr:"The eye movements are bilateral, but research points to working-memory load as the active ingredient, not linking the hemispheres. Don’t pick EMDR for this domain alone.",
+ dir:"Levels 5–6: pretend play gives feelings ideas, then logical bridges link feeling and words.",
+ ot:[{n:"Expressive writing",e:"early",d:"Small average effects in meta-analyses (Frattaroli 2006). Best as an add-on.",g:"a t p"}],
+ m:{a:"Toronto Alexithymia Scale (TAS-20)",t:"TAS-20, studied in young teens",c:"Alexithymia Questionnaire for Children (AQC), parent form AQC-P",p:"TAS-20 for the parent"}},
+
+{k:"ver",n:"Vertical",s:"Body, brainstem and limbic signals reaching awareness",
+ c:[{a:"Flooded by body sensations without knowing what they mean (panic, constant alarm)",c:"Overwhelmed by sensations: noise, touch or hunger turns into a meltdown",p:"The body goes into alarm with the child (racing heart, tight chest) without noticing",
+     q:{a:["Do strong body feelings come up that you can’t make sense of?","When your heart races or your chest tightens, what do you think it means?"],c:["Do noise, clothing tags, crowds or hunger set off meltdowns?","Watch: what happens in a loud or busy room?"],p:["What happens in your body when your child melts down?","When do you first notice it: early, or only once you’ve blown up?"]},
+     y:["Do I see body alarm in the room: fast breathing, flushing, restlessness?","Do they seem afraid of their own body sensations?"]},
+    {a:"Startles easily; the body stays on high alert",c:"Always on guard; jumpy, can’t settle the body",p:"Startles easily; the body stays on high alert",
+     q:{a:["Do you startle easily?","Is it hard for your body ever to fully relax?"],c:["Does she jump at sudden sounds or touches?","Watch: can her body settle when she’s safe and calm?"],p:["Do you startle easily, or feel on edge most of the day?","Is there ever a time your body fully lets go?"]},
+     y:["Do they scan the room or jump at sounds here?","Do they ever settle back into the chair?"]}],
+ r:[{a:"Numb to the body: “I don’t know what I feel,” no gut sense",c:"Doesn’t notice hunger, tiredness, pain or needing the bathroom",p:"Doesn’t notice their own exhaustion or tension until it explodes",
+     q:{a:["What is your relationship with your body?","When you have a gut feeling, do you notice it?"],c:["Does he notice when he’s hungry, tired or hurt?","Watch: does he notice a scrape, or needing the bathroom, in time?"],p:["How do you know when you’re running on empty?","What does your body tell you before you lose it?"]},
+     y:["When I ask about the body, do I get a blank?","Do they talk as if they live only from the neck up?"]},
+    {a:"Treats the body as a vehicle for the head; awkward in it or unaware of it",c:"Seems unaware of where the body is in space",p:"Ignores a gut sense that something is off with the child",
+     q:{a:["How do you feel in your body from day to day?","Do you look after your body, or just use it?"],c:["Does he bump into things or misjudge his space?","Watch: how does he move: at ease, clumsy, stiff?"],p:["Have you ever had a gut sense that something was off with your child? What did you do?","Do you trust those gut feelings, or push them aside?"]},
+     y:["How do they sit and move in the room?","Do they mention the body at all, unless I ask?"]}],
+ dh:"Sensations blur together: tight, scared and angry all feel the same.",
+ lh:"Signals happen in the body but never reach awareness or words.",
+ sg:{a:"Ask, “What is your relationship with your body?” Try the No–Yes exercise. Do the body scan in the Wheel, with kind attention to signals. If attention to the body floods them, work through the grief or fear first and come back to the body later.",c:"Move it or lose it: name the feeling, then get moving. SIFT, starting with sensations. Practice noticing one body signal on purpose, like the boy Siegel helped learn to sense his bladder in time.",p:"The parent tracks their own body signals before reacting; move it or lose it for the child."},
+ sxl:"Also from the books",sx:"Pat Ogden: when arousal nears the edge of the window, track only body sensations until it settles back inside.",
+ ifs:"“Where do you feel this part in your body?” Locating parts in the body links sensation and meaning.",
+ emdr:"The body scan phase checks for leftover sensation after processing.",
+ dir:"The I in DIR: map the child’s sensory profile (over- or under-responsive) and build regulation at Level 1.",
+ ot:[{n:"Somatic Experiencing",e:"early",d:"One RCT (63 people with PTSD) found large drops in symptoms compared with a waitlist (Brom 2017).",g:"a t"},
+     {n:"Trauma-sensitive yoga",e:"early",d:"One RCT in women with chronic PTSD: 52% no longer met criteria, against 21% (van der Kolk 2014).",g:"a t"}],
+ m:{a:"MAIA-2 (interoceptive awareness)",t:"MAIA-Y (ages 7–17)",c:"MAIA-Y (ages 7–17)",p:"MAIA-2 for the parent"}},
+
+{k:"mem",n:"Memory",s:"Implicit memory linked into explicit, so the past feels like the past",
+ c:[{a:"Intrusive images, sensations or flashbacks that feel like now",c:"Sudden fears, nightmares or sleep problems after an event",p:"Old reactions from their own childhood flood in with the child",
+     q:{a:["Do images or feelings from the past ever come back as if they’re happening now?","Are there nightmares, or moments when you feel you’re back there?"],c:["Since that event, any new fears, nightmares or trouble sleeping?","Watch: does her play keep going back to that event?"],p:["With your child, do you ever feel like the child you once were?","Do you hear your own parent’s voice coming out of you?"]},
+     y:["When they describe it, do they slip into the present tense?","Do they look as if they’re reliving it rather than remembering it?"]},
+    {a:"Big reactions out of proportion, with no idea where they come from",c:"Big reactions to small cues (a smell, a place) with no clear reason",p:"Overreacts to one particular behavior of the child without knowing why",
+     q:{a:["Are there reactions that surprise you by how big they are?","Do they come with certain places, smells, voices or times of year?"],c:["Are there places, sounds or people that set her off for no reason you can see?","Watch: what was happening just before the big reaction?"],p:["Is there one thing your child does that gets to you more than anything else?","Does that behavior remind you of anything from your own past?"]},
+     y:["Does the reaction fit the trigger, or is it far bigger?","Is there a pattern in what sets it off?"]}],
+ r:[{a:"Avoids reminders; says they remember little of childhood",c:"Avoids places, people or topics linked to what happened",p:"Can’t recall much of their own childhood when asked",
+     q:{a:["How much do you remember from before you were ten?","Are there places, people or topics you steer clear of?"],c:["Does he avoid anything linked to what happened?","Watch: does he change the subject or walk away when it comes up?"],p:["What do you remember of being your child’s age?","Are there parts of your childhood you’d rather not think about?"]},
+     y:["When we get near a topic, do they steer away?","Are whole years missing from their story?"]},
+    {a:"Fixed expectations from the past (“people always leave”) shape the present",c:"Plays out the same scene again and again, with no change",p:"Fixed beliefs from their own past shape how they see the child",
+     q:{a:["What do you expect from people when you get close to them?","Where did you learn that?"],c:["Does she play out the same scene over and over?","Watch: does the story in her play ever change or end differently?"],p:["What do you expect your child to become?","Where did that expectation come from?"]},
+     y:["Do I hear “always” and “never” about people?","Am I being treated as if I’ll act like someone from their past?"]}],
+ dh:"Past and present are blurred: the memory has no “this was then” tag.",
+ lh:"Implicit pieces were never linked by the hippocampus into a story that feels like recall.",
+ sg:{a:"Shine attention on the implicit pieces so the hippocampus links them into explicit memory. Name it to tame it, knowing a feeling may be an implicit memory. Work through the body and the relationship, not alone.",c:"Remote of the mind: retell, pause and fast-forward, but tell the whole story eventually. Remember to remember: talk through the day.",p:"Parenting from the Inside Out exercises to name leftover and unresolved issues."},
+ ifs:"Witnessing and unburdening: the exiled part shows what it carries and is freed from that time.",
+ emdr:"A first-line treatment for PTSD in adults and children, with 30+ RCTs and a strong WHO recommendation for young people.",
+ dir:"Level 5 play lets a child re-create the experience and change its ending.",
+ ot:[{n:"Trauma-focused CBT (TF-CBT)",e:"strong",d:"Guideline treatment of choice for PTSD in children and teens; gains held at 12 months.",g:"c t p"},
+     {n:"Trauma-focused CBT for adults",e:"strong",d:"Cognitive processing therapy and prolonged exposure are front-line treatments in APA guidance.",g:"a"}],
+ m:{a:"PCL-5 (PTSD checklist)",t:"A youth PTSD screen",c:"A youth PTSD screen, with parent report",p:"PCL-5 for the parent, if their own trauma is in play"}},
+
+{k:"nar",n:"Narrative",s:"Making sense of the life story: observer and experiencer woven together",
+ c:[{a:"The story is flooded, tangled or wanders off topic",c:"Can’t tell a beginning, middle and end about upsetting things",p:"Anger at their own parents is still alive in the telling",
+     q:{a:["Tell me about growing up with each of your parents.","How have those relationships changed over time?"],c:["When he tells you about something upsetting, does it have a beginning, middle and end?","Watch: ask him to tell a story about a hard day. Can he finish it?"],p:["What was it like growing up with your parents?","How does it feel to talk about them now?"]},
+     y:["Did they answer my question, or drift off into the past?","Does old anger flare as they talk, as if it’s happening now?"]},
+    {a:"Gets disoriented talking about a loss or trauma",c:"Gets confused or shuts down partway through a scary story",p:"Gets disoriented talking about a loss or trauma",
+     q:{a:["Did you lose anyone important? How did that affect you and your family?","Were you ever frightened or threatened growing up?"],c:["When a scary or sad topic comes up, does she get confused or go quiet?","Watch: what happens partway through a story about something scary?"],p:["Did you lose anyone important growing up? How did it affect your family?","Were you ever frightened by a parent?"]},
+     y:["Did their reasoning or sense of time slip while they talked about the loss?","Did they suddenly lose the thread, or fall silent for a long time?"]}],
+ r:[{a:"The story is sparse: “a good childhood,” with no memories to back it up",c:"Answers “fine” or “I don’t know” to every story question",p:"Idealizes or dismisses their own parents, with few examples",
+     q:{a:["Give me five words for your relationship with your mother, then a memory for each word. Then the same for your father.","Can you remember a time you were upset as a child? What happened?"],c:["When you ask about his day, what do you get?","Watch: with a puppet or a drawing, does more of the story come out?"],p:["Five words for your relationship with each parent, and a memory for each word.","When you were hurt or upset as a child, what happened?"]},
+     y:["Did general words come without memories to back them up?","Did they insist they don’t remember?"]},
+    {a:"The same restrictive theme every time (“I’m no good,” “no one can be trusted”)",c:"Tells the same negative story about themselves (“I’m the bad kid”)",p:"A fixed story about the child (“he’s just like his father”)",
+     q:{a:["What’s the story you tell yourself about who you are?","Is there a theme that shows up in every chapter of your life?"],c:["What does he say about himself when things go wrong?","Watch: in play, is the hero always the bad one?"],p:["Who does your child remind you of?","What’s the story you tell about this child?"]},
+     y:["Underneath the details, what theme keeps repeating between the lines?","Does every story end the same way?"]}],
+ dh:"No narrator stands apart: they live inside the story and can’t look at it.",
+ lh:"Facts without feelings, or feelings without order: left and right aren’t woven.",
+ sg:{a:"Attachment-history questions, such as five words for each parent and a memory for each word. Journaling. Honor what happened while taking it less personally.",c:"Name it to tame it: you start the story and the child continues. A homemade book for hard events.",p:"Self-reflection questions: write the answers, wait a day, then read them aloud. With couples, attachment interviews with the partner present."},
+ sxl:"Siegel on IFS",sx:"How the exiled, managing and protecting parts relate shapes which story shows up.",
+ sm:{a:"The Adult Attachment Interview, Siegel’s main window on narrative",t:"The Adult Attachment Interview, which is used with teens too",p:"The Adult Attachment Interview"},
+ ifs:"Help the client hear which part is telling the story, and give the exiled parts a chance to tell theirs.",
+ emdr:"Reprocessing often leaves a more coherent account, and installing a new belief is part of the protocol.",
+ dir:"Level 6, emotional thinking: linking ideas with reasons (“I was sad because…”).",
+ ot:[{n:"Expressive writing",e:"early",d:"Small average effects; best as an add-on, not a treatment on its own.",g:"a t p"}],
+ m:{a:"Formal AAI coding needs certified training",t:"Formal AAI coding needs certified training",c:"No brief measure; watch play and storytelling",p:"Parental Reflective Functioning Questionnaire (PRFQ), parents of children 0–5"}},
+
+{k:"sta",n:"State",s:"Each self-state honored, working well, and linked across time",
+ c:[{a:"Abrupt switches between states that don’t seem to know each other",c:"A very different child from one hour to the next, with no bridge between",p:"Swings between warm and harsh parenting modes",
+     q:{a:["Do you feel like a different person in different situations?","Do the different sides of you know about each other?"],c:["Does he switch quickly from one way of being to another?","Afterward, does he seem to remember how he was?"],p:["There may be times you’re warm with your child and times you’re harsh. What switches you?","Afterward, how do you see the harsh moment?"]},
+     y:["Do I meet a different person from one session to the next?","Do the shifts come with a change in voice or posture?"]},
+    {a:"Gaps: lost time, things done with no memory, “that wasn’t me”",c:"Spaces out and doesn’t remember things others saw",
+     q:{a:["Do you ever find things you bought or wrote and don’t remember doing it?","Do you find yourself somewhere, or mid-conversation, without knowing how you got there?"],c:["Does she space out and not answer to her name?","Does she deny things others clearly saw her do, and seem to mean it?"]},
+     y:["Did they seem to go far away for a moment here?","Have they ever forgotten something from a past session that mattered to them?"]}],
+ r:[{a:"One state runs everything (always “work mode”), and others are shut out",c:"Can only be one way (always serious, or always silly); stuck at transitions",p:"Stuck in one parenting mode: always the enforcer, or always the friend",
+     q:{a:["When were you last playful, or truly rested?","Is there one mode you’re in almost all the time?"],c:["How does he handle moving from one activity to the next?","Is he ever silly? Ever serious?"],p:["What role do you usually play with your child: the enforcer, the friend, something else?","Do you ever get to be the other one?"]},
+     y:["Have I ever seen another side of them?","Do they get stuck at the edges of our time together, starting or stopping?"]},
+    {a:"Some needs are never honored: rest, play, solitude or connection",c:"Play, rest or alone time get squeezed out",p:"Their own needs as a person disappear into the parent role",
+     q:{a:["Which needs get time in your week: rest, play, being alone, being with others?","Which one always gets pushed aside?"],c:["Does she get time to play freely, to rest and to be alone?","Which of these gets squeezed out most?"],p:["When do you get time for yourself, not as a parent?","What did you love doing before you had children?"]},
+     y:["Which part of their life is missing from what they tell me?","Do they seem tired in a way that rest doesn’t touch?"]}],
+ dh:"Needs blur together: they can’t tell which state wants what.",
+ lh:"States are walled off, with no narrator across them.",
+ sg:{a:"Honor each state, and “share the calendar” for states that can’t blend. Build a narrator who can see across states. PALS: uncover the aspects and layers inside a part. Screen for dissociation.",c:"Plan for transitions. Teach “I feel scared” as well as “I’m scared,” and ask how they’ll feel later. Give play and rest their own time.",p:"Name the parent’s own states and give each its time."},
+ sxl:"Siegel on IFS",sx:"Parts work is close to state integration, but Siegel asks for evidence that people with secure attachment still have truly divided parts. Not every side of a person is a part.",
+ ifs:"Getting to know each part, its role and its fears is everyday IFS work.",
+ emdr:"Screen for dissociation before processing, and stabilize first when states are walled off.",
+ dir:"Levels 3–4: keep the back-and-forth flowing through shifts of state.",
+ ot:[{n:"DBT skills",e:"strong",d:"Meta-analysis supports DBT for adolescents who self-harm; the skills target emotional state swings.",g:"a t"},
+     {n:"Specialized dissociation care",e:"clinical",d:"Strong dissociation signs call for a trauma and dissociation specialist.",g:"a t c p"}],
+ m:{a:"Dissociative Experiences Scale (DES-II)",t:"Adolescent DES (A-DES, ages 11–18)",c:"Child Dissociative Checklist (CDC, parent report)",p:"DES-II for the parent"}},
+
+{k:"int",n:"Interpersonal",s:"Differences honored, linked through attuned, kind communication",
+ c:[{a:"Explosions over small misunderstandings; can’t tolerate differences",c:"Fights, can’t take turns or let others have a different idea",p:"Parent–child conflicts escalate fast into yelling cycles",
+     q:{a:["What happens when someone close to you sees things differently?","How do small misunderstandings go in your relationships?"],c:["How does he handle a friend wanting to play a different game?","Watch: can he take turns and let another child lead?"],p:["Walk me through the last fight with your child. How did it build?","Who usually calms down first?"]},
+     y:["How do they react when I see something differently?","Do I feel I have to agree to keep things calm?"]},
+    {a:"Fused: other people’s feelings flood them; can’t stay “me” inside a “we”",c:"Clings and can’t separate; panics when apart",p:"Over-linked: rushes to fix every upset, leaving no room for the child’s own feelings",
+     q:{a:["When someone close to you is upset, can you stay yourself?","Do you lose track of what you want when you’re with others?"],c:["How does she manage separations, like drop-off or bedtime?","Watch: can she play near you without needing to check in constantly?"],p:["When your child is upset, how quickly do you step in?","What happens in you if you let them feel it for a while?"]},
+     y:["Do they take on my mood?","Do they seem to need my approval for every step?"]}],
+ r:[{a:"Distance, dullness or deadness in close relationships",c:"Plays alone; doesn’t seek comfort when hurt",p:"Disengaged, with little shared joy or play",
+     q:{a:["Who are you closest to? What’s it like to be with them?","When did you last feel really connected to someone?"],c:["When he gets hurt, does he come to you?","Watch: does he bring things to show you, or play on his own?"],p:["When do you and your child have fun together?","What do you enjoy about your child?"]},
+     y:["How does the connection between us feel: alive or flat?","Do I feel shut out, or unneeded?"]},
+    {a:"“I don’t need anyone”: avoids depending on others",c:"Doesn’t come back to make up after a conflict",p:"Ruptures without repair",
+     q:{a:["When you’re struggling, who do you turn to?","What’s it like to need help from someone?"],c:["After a fight, does he come back to make up?","Who makes the first move to repair?"],p:["After a blowup with your child, what happens next?","How do the two of you come back together?"]},
+     y:["If I’m late or miss something, how do they respond?","Do they let me help, or keep me at arm’s length?"]}],
+ dh:"Fusion: there’s no room for two different minds.",
+ lh:"Two separate lives, with little attuned communication between them.",
+ sg:{a:"Find where differentiation and linkage fail: home, work, friends, family of origin. Honor differences, then link through curious, kind communication. Agree ahead of time on space to get back into the window, then repair.",c:"Connection through conflict: model sharing, taking turns and repair. Raise the family fun factor.",p:"Rupture and repair. PACE: playfulness, acceptance, curiosity, empathy. Stay linked but differentiated."},
+ sm:{a:"Ask where it shows up: home, work, friends, family of origin",t:"Ask where it shows up: home, school, friends, family",p:"Ask where it shows up: with this child, the other children, their partner, their own parents"},
+ ifs:"“Speak for” a part instead of “from” it, so the other person can hear what each part needs.",
+ emdr:"Target the relational memories that fire in today’s conflicts.",
+ dir:"Levels 2–3, engagement and two-way communication: coach parents to open and close circles of communication.",
+ ot:[{n:"Emotionally Focused Couple Therapy",e:"strong",d:"Meta-analysis: about 70% of couples symptom-free at the end of treatment.",g:"a"},
+     {n:"Parent–Child Interaction Therapy (PCIT)",e:"strong",d:"Large effect on behavior problems compared with controls (d about 0.87), ages 2–7.",g:"c p"},
+     {n:"Video-feedback parenting (VIPP-SD)",e:"good",d:"25 RCTs: more sensitive parenting and more secure child attachment.",g:"c p"},
+     {n:"Circle of Security–Parenting",e:"mixed",d:"Popular, but a 2026 meta-analysis of 8 RCTs found no robust effects.",g:"p"}],
+ m:{c:"Functional Emotional Assessment Scale (FEAS, 7 months–4 years)",p:"Parental Reflective Functioning Questionnaire (PRFQ), parents of children 0–5"}},
+
+{k:"tem",n:"Temporal",s:"Longings for certainty, permanence and immortality held next to life’s realities",
+ c:[{a:"Floods of worry or dread about the future",c:"Constant “what if” worries; surprises cause meltdowns",p:"Constant worry about the child’s future",
+     q:{a:["How much of your day goes to worrying about what might happen?","What do you most fear could happen?"],c:["Does she ask lots of “what if” questions?","What happens when plans change suddenly?"],p:["What do you worry about most for your child’s future?","How often does that worry come up?"]},
+     y:["Do they keep coming back to what might go wrong?","Does any reassurance last more than a moment?"]},
+    {a:"The “checker” system stays on high alert, scanning for danger",c:"Can’t stop checking that everyone is safe",p:"Hypervigilant about the child’s safety",
+     q:{a:["Do you check things again and again: locks, messages, people’s moods?","What do you fear would happen if you didn’t check?"],c:["Does he keep checking that you’re there, or that doors are locked?","Does he need to know where everyone is?"],p:["How do you keep your child safe, and how much of your energy goes to it?","What do you fear would happen if you checked less?"]},
+     y:["Has their checker system stayed on high alert since something that happened?","Do they scan me for signs of danger or disapproval?"]}],
+ r:[{a:"Rituals or rigid control to create certainty",c:"Rituals, like tapping or counting, to stop something bad from happening",p:"Over-controls plans and routines to avoid any surprise",
+     q:{a:["Are there things you must do a certain way, or something bad might happen?","How do you feel when plans change?"],c:["Does she have rituals she must do, like tapping, counting or arranging?","What happens if she’s stopped?"],p:["How do you handle changes in your family’s routine?","What happens when plans fall through?"]},
+     y:["Do they need things to happen a set way here?","How do they handle it when I change our time?"]},
+    {a:"Denies change, loss or mortality; stays busy to avoid them",c:"Can’t cope with endings or changes, like moving or losing a pet",p:"Can’t talk with the child about loss or death",
+     q:{a:["What changes or losses are you facing right now?","When things go quiet, what comes up?"],c:["How did he handle the last ending: a move, a teacher leaving, a pet dying?","Watch: what happens at the end of a game or a session?"],p:["How do you talk with your child about death or loss?","What makes those talks hard?"]},
+     y:["How have I faced uncertainty, change and death in my own life?","Do we both steer away from endings?"]}],
+ dh:"Longing and reality are fused: wanting certainty becomes expecting it.",
+ lh:"They know the reality in theory but can’t hold it next to the longing; one side gets pushed away.",
+ sg:{a:"Hold longings and realities side by side. Use the Wheel and journaling, and normalize these struggles as common humanity. Explore the checker system. Face your own existential questions first.",c:"Predictable routines with room for small surprises. Talk through changes ahead of time with a story.",p:"Normalize worry as common humanity, and practice tolerating not knowing together with the child."},
+ ifs:"Ask the protective part what it fears would happen if it stopped checking.",
+ emdr:"The future template rehearses facing a feared situation after processing.",
+ dir:"Level 4: problem solving inside a predictable but flexible routine.",
+ ot:[{n:"Exposure and response prevention (ERP)",e:"strong",d:"First-line psychotherapy for OCD, with large effects compared with waitlist and placebo.",g:"a t c"},
+     {n:"Meaning-Centered Psychotherapy",e:"good",d:"RCTs in advanced cancer: less depression and hopelessness, more spiritual well-being.",g:"a"}],
+ m:{a:"Intolerance of Uncertainty Scale (IUS-12)",t:"IUS-12",c:"IUSC-12, child and parent forms",p:"IUS-12 for the parent"}},
+
+{k:"idn",n:"Identity (MWe)",s:"A cherished “me” inside a widening “we”",
+ c:[{a:"Lost in others’ expectations; no sense of who they are",t:"Swings between fitting in with peers and pulling away",c:"Goes along with whoever is around; no sense of their own likes",p:"Their own identity disappears into the parent role",
+     q:{a:["If no one was watching, what would you choose?","How do you decide what you want?"],t:["What do your friends expect of you? What do you want for yourself?","Do you ever feel you have to choose between fitting in and being you?"],c:["What does she love, even when her friends don’t?","Watch: does she bring her own ideas to play, or follow others?"],p:["Who were you before you became a parent?","What part of you is still yours?"]},
+     y:["Do they ask me what they should want?","Do I have a sense of who they are apart from their roles?"]},
+    {a:"Belonging to a group costs them their own view",c:"Copies a friend’s every choice to stay close",p:"Lets family or community expectations override what they see in the child",
+     q:{a:["Do you keep quiet about what you think to stay part of a group?","What would happen if you disagreed?"],c:["Does he copy a friend’s choices to stay close?","Can he say no to a friend?"],p:["What do your family or community expect of your child?","Is that ever different from what you see in them?"]},
+     y:["Do they hold back their own view with me?","Whose voice do I hear when they talk about what’s right?"]}],
+ r:[{a:"Life feels narrow, purely self-focused or meaningless",c:"Hard to feel part of the family or the class",p:"Parenting feels like a job with no larger meaning",
+     q:{a:["What gives your life meaning?","What are you part of that’s bigger than you?"],c:["Does she feel part of the family? Of her class?","Watch: does she join in group play, or stay outside it?"],p:["What does being a parent mean to you, beyond the work?","What do you hope you’re giving your child?"]},
+     y:["Have I heard them speak of anything bigger than themselves?","Is there any awe, gratitude or giving in their life?"]},
+    {a:"Fear of difference turns into anger at people who are different",c:"Rejects kids who are different",p:"Rigid expectations of who the child must be",
+     q:{a:["How do you feel about people who live very differently from you?","What happens inside you when you meet someone very different?"],c:["How does he treat kids who are different?","Watch: who does he leave out, and why?"],p:["Who must your child become?","What if your child turned out very different from what you hoped?"]},
+     y:["Could the anger at others be covering something vulnerable inside?","How do they respond to the differences between us?"]}],
+ dh:"The me dissolves into the we: belonging costs the self.",
+ lh:"Me without we: a separate self with little belonging or purpose.",
+ note:"Identity often widens on its own after work in the other eight domains. If other domains score high too, start there.",
+ sg:{a:"Cherish the me while widening the circle: MWe. Awe, gratitude and compassion widen identity, and so do gratitude, generosity and giving back.",t:"Build interoception as an inner compass for choices, weighed as information, not absolute truth.",c:"Belonging first: family rituals and fun.",p:"Hold the parent’s own me alongside the family we, and give the parent role its larger meaning."},
+ sm:{a:"No brief measure; listen for belonging and purpose",t:"No brief measure; listen for belonging and purpose",c:"No brief measure; watch belonging at home and school",p:"No brief measure; listen for meaning in the parent role"},
+ ifs:"Self-leadership: compassion and connectedness are qualities of Self.",
+ emdr:"Not a main fit for this domain.",
+ dir:"Level 2: engagement and belonging in the family.",
+ ot:[{n:"Mindful Self-Compassion",e:"early",d:"RCT: gains in self-compassion and well-being kept at one year (Neff & Germer 2013).",g:"a t p"},
+     {n:"Meaning-Centered Psychotherapy",e:"good",d:"RCTs in advanced cancer: more meaning and spiritual well-being.",g:"a"}],
+ m:{}}
+];
+
+const SETTLE={sg:"Build trust first, so the client’s social engagement system comes online before you stimulate growth. Your own spacious presence helps the client hold what feels unbearable. The first task is skills to bring arousal back into the window.",
+ a:"Work at the edge of the window, not past it.",t:"Work at the edge of the window, not past it.",
+ c:"Connect and redirect. Move it or lose it.",
+ p:"Agree ahead of time on space to get back into the window, then repair. Help the parent settle themselves first.",
+ bx:{a:["strong","DBT skills: strong evidence for teens who self-harm, and widely used with adults."],t:["strong","DBT skills: strong evidence for teens who self-harm."],c:["early","DIR Level 1: regulation built around the child’s sensory profile."]},
+ m:"Difficulties in Emotion Regulation Scale, short form (DERS-SF), for teens and adults; parent ratings exist."};
+
+const MOD={ifs:["IFS","early"],emdr:["EMDR","strong"],dir:["DIR/Floortime","early"]};
+const MODNOTE={ifs:"one RCT and pilot studies",emdr:"first-line for PTSD; other uses are less tested",dir:"reviews call it a possible evidence-based practice, not yet an evidence-based treatment"};
+
+let S;
+const emptyD=()=>Object.fromEntries(D.map(x=>[x.k,{c:[null,null],r:[null,null],miss:null}]));
+function blank(){return{age:"a",step:0,safety:null,win:null,dis:[0,0,0,0],gc:[0,0,0,0],gr:[0,0,0,0],faces:null,areas:[0,0,0,0,0],d:emptyD(),open:null,ex:false}}
+function example(){const s=blank();s.ex=true;s.step=4;s.safety="no";s.win="in";s.gr=[1,1,1,0];s.faces="some";s.areas=[1,0,0,1,1];
+ Object.assign(s.d.bil,{c:[0,0],r:[2,2],miss:"l"});Object.assign(s.d.ver,{c:[0,0],r:[2,1],miss:"l"});Object.assign(s.d.nar,{c:[0,0],r:[2,1]});
+ Object.assign(s.d.int,{c:[0,1],r:[1,1]});Object.assign(s.d.con,{c:[0,"u"],r:[1,0]});return s}
+
+const $=id=>document.getElementById(id);
+const tx=o=>o[S.age]??o.a;
+const pick=o=>o?(o[S.age]??(S.age==="t"?o.a:null))??null:null;
+const num=v=>typeof v==="number"?v:0;
+const sum=a=>a.reduce((x,y)=>x+num(y),0);
+const sc=k=>{const v=S.d[k],all=[...v.c,...v.r];return{c:sum(v.c),r:sum(v.r),t:sum(all),u:all.filter(z=>z==="u").length,rated:all.filter(z=>z!==null).length}};
+const ranked=()=>D.map(x=>({x,...sc(x.k)})).sort((a,b)=>b.t-a.t||b.c-a.c||b.rated-a.rated);
+function tops(){const r=ranked().filter(o=>o.t>=3);const t=r.slice(0,3);
+ const i=t.findIndex(o=>o.x.k==="idn");if(i>0){const [id]=t.splice(i,1);t.push(id)}return t}
+const unsure=()=>D.map(x=>[x,sc(x.k).u]).filter(z=>z[1]);
+
+const pressed=b=>b?"true":"false";
+function seg(id,opts,val,cls=""){return `<div class="seg ${cls}"${cls.includes("four")?"":` style="--n:${opts.length}"`} role="group">${opts.map(([v,l])=>`<button type="button" data-act="${id}" data-v="${v}" aria-pressed="${pressed(val===v)}">${l}</button>`).join("")}</div>`}
+function checks(id,labels,arr){return `<div class="checks">${labels.map((l,i)=>`<button type="button" data-act="${id}" data-i="${i}" aria-pressed="${pressed(arr[i])}">${l}</button>`).join("")}</div>`}
+function beyond(inner,lead="Outside research, not from Siegel’s books. Its sources have their own list on the Sources page."){return `<div class="beyond"><p class="bh">${ICON}Beyond the book</p><p class="bn">${lead}</p>${inner}</div>`}
+
+function renderSteps(){const t=tops()[0];$("steps").innerHTML=STEPS.map((s,i)=>`<button type="button" data-act="step" data-v="${i}" ${S.step===i?'aria-current="step"':""}>${s}${i===4&&t?'<span class="dot" aria-hidden="true"></span>':""}</button>`).join("")}
+
+function vWho(){return `<h2>Who are you rating?</h2><p class="lead2">The wording of every sign changes with the age group. For a parent, you rate them in the parenting role.</p>
+ <div class="box">${seg("age",AGES,S.age,"four")}</div>
+ <div class="note">Rate only what you’ve actually seen or heard. “Not seen” is a real answer. When you can’t tell, tap “Not sure” and you’ll get questions that help you find out.</div>${nav()}`}
+
+function vSafety(){const dl=DIS.map(o=>S.age==="c"?o.c:o.a);return `<h2>Safety and the window</h2><p class="lead2">CAT starts only when the person is safe enough to learn. Siegel builds trust first, because a brain on alert can’t take in something new.</p>
+ <div class="box"><p class="q">Any immediate risk right now? Harm to self or others, abuse, a medical issue, or losing touch with reality.</p>${seg("safety",[["yes","Yes"],["no","No"]],S.safety,"warn")}
+ ${S.safety==="yes"?'<div class="banner" style="margin:12px 0 0"><b>Pause CAT.</b> Follow your safety and reporting protocol first, then come back to this.</div>':""}</div>
+ <div class="box"><p class="q">How much of the session is the client inside their window of tolerance?</p>${seg("win",[["in","Mostly inside"],["mixed","In and out"],["out","Mostly outside"]],S.win)}
+ <p class="hint" style="margin-top:10px">Outside the window means flooded (chaos) or shut down (rigidity) in the room.</p></div>
+ <div class="box"><p class="q">Dissociation signs${S.age==="c"?" (from the parent, or what you see)":""}</p><p class="hint">Siegel’s screening questions, in simple form. Tick what applies.</p>${checks("dis",dl,S.dis)}</div>${nav()}`}
+
+function vRiver(){return `<h2>River check</h2><p class="lead2">First get the big picture: where does this person spend their time, on the bank of chaos, the bank of rigidity, or both?</p>
+ <div class="box"><h3>Chaos</h3>${checks("gc",GCHAOS,S.gc)}</div>
+ <div class="box"><h3>Rigidity</h3>${checks("gr",GRIGID,S.gr)}</div>
+ <div class="box"><p class="q">Are there stretches of FACES flow: flexible, adaptive, coherent, energized, stable?</p>${seg("faces",[["often","Often"],["some","Sometimes"],["rare","Rarely"]],S.faces)}
+ <p class="q">Where does the chaos or rigidity show up?</p><p class="hint">These red flags point to where integration is impaired. From there, trace which domain is involved.</p>${checks("areas",AREAS,S.areas)}</div>${nav()}`}
+
+function chips(k){const s=sc(k);return `<span class="chips">${s.rated?`<span class="chip ${s.t>=3?"hot":""}">${s.t} / 8</span>`:'<span class="chip no">Not rated</span>'}${s.u?`<span class="chip u">${s.u} not sure</span>`:""}</span>`}
+function vDomains(){
+ return `<h2>The nine domains</h2><p class="lead2">Rate two signs of chaos and two of rigidity in each domain, then say what’s missing: separation (differentiation), connection (linkage) or both. Open a domain to rate it.</p>`+
+ D.map(x=>{const o=S.open===x.k,v=S.d[x.k];return `<div class="dom"><button type="button" data-act="open" data-v="${x.k}" aria-expanded="${o}"><span><strong>${x.n}</strong><small>${x.s}</small></span>${chips(x.k)}</button>
+ ${o?`<div class="dbody">${x.c.map((it,i)=>item(x.k,"c",i,it,v.c[i])).join("")}${x.r.map((it,i)=>item(x.k,"r",i,it,v.r[i])).join("")}
+ <div class="item"><p><b>What’s missing here?</b></p><p class="hint">Separation: ${x.dh}<br>Connection: ${x.lh}</p>${segM(x.k,v.miss)}</div>
+ ${x.note?`<div class="note">${x.note}</div>`:""}</div>`:""}</div>`}).join("")+nav()}
+function item(k,side,i,it,val){
+ const lab=side==="c"?'<span class="tag c">Chaos</span>':'<span class="tag r">Rigidity</span>';
+ let h=`<div class="item"><p>${lab}${tx(it)}</p><div class="seg four" role="group" aria-label="How clearly you’ve seen this">${LEVELS.map(([v,l])=>`<button type="button" class="${v==="u"?"ns":""}" data-act="rate" data-k="${k}" data-s="${side}" data-i="${i}" data-v="${v}" aria-pressed="${pressed(val===v)}">${l}</button>`).join("")}</div>`;
+ if(val==="u"){const q=it.q[S.age]??it.q.a;h+=`<div class="unsure"><p class="uh">Questions to help you decide</p><p class="ul">${ASK[S.age]}</p><ul>${q.map(z=>`<li>${z}</li>`).join("")}</ul><p class="ul">Ask yourself</p><ul>${it.y.map(z=>`<li>${z}</li>`).join("")}</ul></div>`}
+ return h+"</div>"}
+function segM(k,val){return `<div class="seg four" role="group" aria-label="What’s missing">${[["d","Separation"],["l","Connection"],["b","Both"],["u","Not sure"]].map(([v,l])=>`<button type="button" data-act="miss" data-k="${k}" data-v="${v}" aria-pressed="${pressed(val===v)}">${l}</button>`).join("")}</div>`}
+
+function pattern(o){if(o.c>=o.r*2&&o.c>0)return"mostly chaos";if(o.r>=o.c*2&&o.r>0)return"mostly rigidity";return"both chaos and rigidity"}
+function missTxt(m){return{d:"Separation (differentiation): grow the missing piece first, then link.",l:"Connection (linkage): the parts are there; link them, keeping each one distinct.",b:"Both: differentiate first, then link.",u:"Not sure yet: start by differentiating, then link."}[m]||"Not chosen yet. Siegel’s order is differentiate first, then link."}
+const dirOn=()=>S.age==="c"||S.age==="p";
+const ev=e=>`<span class="ev ${e}">${EV[e]}</span>`;
+
+function vPlan(){const t=tops(),r=ranked(),max=8,dis=S.dis.reduce((a,b)=>a+b,0),ages=Object.fromEntries(AGES),uns=unsure();
+ let h=`<h2>Your CAT plan</h2><p class="lead2">${ages[S.age]}. The highest-scoring domains are where integration looks most blocked. Start with the first, and keep the others in view.</p>`;
+ if(S.safety==="yes")h+=`<div class="banner"><b>Safety first.</b> You marked an immediate risk. Pause the plan below and follow your protocol.</div>`;
+ if(dis>=2)h+=`<div class="banner"><b>Strong dissociation signs (${dis} of 4).</b> Siegel screens for dissociation before going deeper, since switches between self-states are more common than we think.${beyond(`<p class="bp">Screen with ${S.age==="t"?"the Adolescent DES (A-DES)":S.age==="c"?"the Child Dissociative Checklist":"the DES-II"}, stabilize before any trauma processing, and consider a dissociation specialist.</p>`)}</div>`;
+ if(S.win==="mixed"||S.win==="out"){const bx=SETTLE.bx[S.age];h+=`<div class="plan"><h3>Settle first</h3><p class="sub">The client is ${S.win==="out"?"mostly outside":"in and out of"} the window, so regulation comes before domain work.</p>
+  <div class="prow"><b>Siegel</b><p>${SETTLE.sg}</p></div>
+  <div class="prow"><b>For this age</b><p>${SETTLE[S.age]}</p></div>
+  ${beyond((bx?`<div class="prow"><b>Skills</b><p>${ev(bx[0])}${bx[1]}</p></div>`:"")+`<div class="prow"><b>Measure</b><p>${SETTLE.m}</p></div>`)}</div>`}
+ h+=`<div class="box"><h3>All nine domains</h3><div class="legend"><span><i style="background:var(--clay)"></i>Chaos</span><span><i style="background:var(--rig)"></i>Rigidity</span><span>— not rated yet</span></div><div class="bars">${r.map(o=>`<div class="brow ${t.some(z=>z.x.k===o.x.k)?"top":""}"><span>${o.x.n}</span><div class="track" aria-hidden="true"><i class="ci" style="width:${o.c/max*100}%"></i><i class="ri" style="width:${o.r/max*100}%"></i></div><span class="sc">${o.rated?o.t+"/8":'<span class="soft" aria-label="not rated">—</span>'}</span></div>`).join("")}</div></div>`;
+ if(uns.length)h+=`<div class="note"><b>Not sure:</b> ${uns.map(([x,n])=>`${x.n} (${n})`).join(", ")}. These count as not seen for now. Open them on the Domains step for questions to ask, then rate them again.<br><button type="button" class="btn ghost" data-act="step" data-v="3">Go to Domains</button></div>`;
+ if(!t.length)return h+`<div class="box"><p>No domain has reached 3 of 8 yet. Rate more signs on the Domains step. If things look mostly like FACES flow, keep building on what’s working.</p></div>`+nav();
+ h+=t.map((o,i)=>{const x=o.x,v=S.d[x.k],sm=pick(x.sm),m=pick(x.m),ot=x.ot.filter(z=>z.g.includes(S.age));
+  const mods=["ifs","emdr"].concat(dirOn()?["dir"]:[]).map(k=>{const e=k==="emdr"?(x.k==="mem"?"strong":"clinical"):MOD[k][1];return `<div class="prow"><b>${MOD[k][0]}</b><p>${ev(e)}${x[k]} <span class="soft">(${MOD[k][0]} overall: ${MODNOTE[k]}.)</span></p></div>`}).join("");
+  return `<div class="plan"><h3>${i===0?"Start here: ":""}${x.n}</h3><p class="sub">${o.t} of 8, ${pattern(o)}. ${x.s}.</p>
+  <div class="prow"><b>What’s missing</b><p>${missTxt(v.miss)}</p></div>
+  <div class="prow"><b>Siegel’s move</b><p>${tx(x.sg)}</p></div>
+  ${x.sx?`<div class="prow"><b>${x.sxl}</b><p>${x.sx}</p></div>`:""}
+  ${sm?`<div class="prow"><b>To check</b><p>${sm}</p></div>`:""}
+  ${beyond(mods+(ot.length?`<div class="prow"><b>Other options</b><ul class="other">${ot.map(z=>`<li>${ev(z.e)}<b>${z.n}.</b> ${z.d}</li>`).join("")}</ul></div>`:"")+(m?`<div class="prow"><b>Measures</b><p>${m}</p></div>`:""))}
+  ${x.note&&i>0?`<div class="note">${x.note}</div>`:""}</div>`}).join("");
+ h+=`<div class="note">Siegel teaches integration of consciousness to every client, whatever the domain, so the Wheel of Awareness is a good base practice. Reassess in a few weeks: the aim is less chaos and rigidity, and more FACES flow.</div>`;
+ return h+nav()}
+
+function nav(){return `<div class="next">${S.step>0?`<button type="button" class="btn ghost" data-act="step" data-v="${S.step-1}">Back</button>`:"<span></span>"}${S.step<4?`<button type="button" class="btn" data-act="step" data-v="${S.step+1}">Next: ${STEPS[S.step+1]}</button>`:""}</div>`}
+
+const VIEWS=[vWho,vSafety,vRiver,vDomains,vPlan];
+function render(){
+ const a=document.activeElement,key=a&&a.dataset&&a.dataset.act?["act","k","s","i","v"].map(n=>a.dataset[n]??"").join("|"):null;
+ renderSteps();$("view").innerHTML=VIEWS[S.step]();$("exlabel").hidden=!S.ex;drawRiver();
+ if(key){const b=[...document.querySelectorAll("[data-act]")].find(n=>["act","k","s","i","v"].map(z=>n.dataset[z]??"").join("|")===key);if(b)b.focus({preventScroll:true})}}
+
+const river=$("river");
+function drawRiver(){const w=river.clientWidth||600,h=150;let C=S.gc.reduce((a,b)=>a+b,0)*2,R=S.gr.reduce((a,b)=>a+b,0)*2;D.forEach(x=>{C+=sum(S.d[x.k].c);R+=sum(S.d[x.k].r)});
+ const tot=C+R,off=tot?((R-C)/Math.max(14,tot)):0,y=75+Math.max(-1,Math.min(1,off))*40,inten=Math.min(1,tot/30),bx=Math.round(w*0.66);
+ river.setAttribute("viewBox",`0 0 ${w} ${h}`);
+ const wave=(y0,a)=>{let d=`M0 ${y0}`;for(let x=0;x<=w;x+=w/8)d+=` Q ${x+w/16} ${y0+a} ${x+w/8} ${y0}`;return d};
+ const F="font-family=\"Atkinson Hyperlegible, system-ui, sans-serif\"";
+ river.innerHTML=`<path d="${wave(26,-10)} L ${w} 0 L 0 0 Z" fill="#C2603A"/>
+ <path d="M0 ${h} L0 124 L ${w} 124 L ${w} ${h} Z" fill="#9AA3A0"/>
+ <path d="${wave(26,-10)} L ${w} 124 L 0 124 Z" fill="#2F6A61"/>
+ <path d="M0 75 H ${w}" stroke="#DCE6E0" stroke-width="2" stroke-dasharray="6 8" opacity=".55"/>
+ <text x="12" y="48" fill="#F6F1E7" font-size="14" font-weight="700" ${F}>Bank of chaos</text>
+ <text x="12" y="114" fill="#F6F1E7" font-size="14" font-weight="700" ${F}>Bank of rigidity</text>
+ <text x="${w-12}" y="68" fill="#DCE6E0" font-size="14" text-anchor="end" ${F}>FACES flow</text>
+ <g transform="translate(${bx},${y})"><ellipse cx="0" cy="9" rx="${22+inten*6}" ry="5" fill="#000" opacity=".2"/><path d="M-34 -4 Q0 18 34 -4 L26 -6 Q0 8 -26 -6 Z" fill="#F6F1E7"/><path d="M0 -6 V-30 L16 -10 Z" fill="#F6F1E7"/><path d="M-26 -6 Q0 8 26 -6" fill="none" stroke="#1E4D47" stroke-width="2"/></g>`;
+ const pos=!tot?"No ratings yet":Math.abs(off)<.15?"Near the middle: both banks, or flow":off<0?"Toward the bank of chaos":"Toward the bank of rigidity";
+ $("rpos").innerHTML=`Position: <b>${pos}</b>`;const t=tops()[0];$("rtop").innerHTML=`Start here: <b>${t?t.x.n:"—"}</b>`}
+new ResizeObserver(()=>drawRiver()).observe(river);
+
+function summary(){const ages=Object.fromEntries(AGES),t=tops(),d=new Date(),ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,uns=unsure();
+ const L=[`CAT summary (${ages[S.age]}), ${ds}`,`Safety: ${S.safety==="yes"?"IMMEDIATE RISK marked":S.safety==="no"?"no immediate risk":"not rated"}`,
+ `Window: ${({in:"mostly inside",mixed:"in and out",out:"mostly outside"})[S.win]||"not rated"}`,`Dissociation signs: ${S.dis.reduce((a,b)=>a+b,0)} of 4`,
+ `River: chaos ${S.gc.reduce((a,b)=>a+b,0)}/4, rigidity ${S.gr.reduce((a,b)=>a+b,0)}/4; FACES flow ${S.faces||"not rated"}; shows up in: ${AREAS.filter((a,i)=>S.areas[i]).join(", ")||"not rated"}`,
+ `Domains (chaos + rigidity, of 8): `+ranked().map(o=>`${o.x.n} ${o.rated?o.t:"not rated"}`).join(", ")];
+ if(uns.length)L.push(`Not sure: `+uns.map(([x,n])=>`${x.n} (${n})`).join(", "));
+ t.forEach((o,i)=>{const x=o.x;L.push("",`${i+1}. ${x.n}: ${o.t}/8, ${pattern(o)}`,`   Missing: ${missTxt(S.d[x.k].miss)}`,`   Siegel: ${tx(x.sg)}`,`   Beyond the book: IFS, EMDR${dirOn()?", DIR/Floortime":""}${x.ot.filter(z=>z.g.includes(S.age)).map(z=>", "+z.n).join("")}`)});
+ if(S.win==="mixed"||S.win==="out")L.push("","Settle first: "+SETTLE[S.age]);
+ L.push("","A guide built on Siegel’s CAT, not a validated test.");return L.join("\n")}
+
+function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
+function toView(){const g=$("tool").getBoundingClientRect().bottom+scrollY,bar=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar"))||52;window.scrollTo({top:Math.max(0,g+16-bar)})}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+ if(a==="step"){S.step=+v;render();toView();return}
+ if(a==="open"){S.open=S.open===v?null:v;const y0=scrollY;render();window.scrollTo(0,y0);return}
+ S.ex=false;
+ if(a==="age")S.age=v;
+ else if(a==="safety")S.safety=v;
+ else if(a==="win")S.win=v;
+ else if(a==="faces")S.faces=v;
+ else if(["dis","gc","gr","areas"].includes(a)){const i=+b.dataset.i;S[a][i]=S[a][i]?0:1}
+ else if(a==="rate"){const arr=S.d[b.dataset.k][b.dataset.s],i=+b.dataset.i,val=v==="u"?"u":+v;arr[i]=arr[i]===val?null:val}
+ else if(a==="miss"){const d=S.d[b.dataset.k];d.miss=d.miss===v?null:v}
+ const y=scrollY;render();window.scrollTo(0,y)});
+
+$("exBtn").addEventListener("click",()=>{S=example();render();$("tool").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+$("newBtn").addEventListener("click",()=>{S=blank();render();toast("Cleared. Ready for a new client.")});
+$("copyBtn").addEventListener("click",()=>{const s=summary();try{navigator.clipboard.writeText(s).then(()=>toast("Summary copied"),()=>showCopy(s))}catch(err){showCopy(s)}});
+function showCopy(s){$("copyText").value=s;$("copyBox").hidden=false;$("copyText").focus();$("copyText").select()}
+$("copyClose").addEventListener("click",()=>{$("copyBox").hidden=true;$("copyBtn").focus()});
+
+S=blank();render();
+}
+</script>
+</body>
+</html>

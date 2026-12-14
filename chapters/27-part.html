@@ -2,13 +2,210 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 27: PART: Your Presence Is the Intervention (coming soon)</title>
-<meta name="claude:search" content="Chapter 27 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: PART: Your Presence Is the Intervention. Part 3, for therapists and professionals. This chapter isn't written yet; the page says so and links to the chapters around it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 27: PART: Your Presence Is the Intervention</title>
+<meta name="claude:search" content="Chapter 27 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: PART: Your Presence Is the Intervention. Part 3, for therapists and professionals. Two see-through bodies in a therapy room show presence, attunement, resonance and trust: an open plane under the therapist's chair, the client's signals moving through the therapist's own body, a loop back to the client, and the client opening up. Which part is missing in a session moment, repair, PART over a screen, and a pre-session presence practice.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
+<style>
+/* Chapter 27 only. The full-screen layout itself lives in style.css (body.lesson.full).
+   The first block below is shared, word for word, with Chapters 19 to 26. */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.c{display:none;align-items:center;gap:5px}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.now{border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab i{width:8px;height:8px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(17px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 11 and 0 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.piece{border:1.5px solid var(--head);border-radius:12px;padding:10px 12px;font:700 17px/1.35 var(--hf);color:var(--head);background:var(--panel)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tally span{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.tally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.wk{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0}
+.wk b{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+
+/* the phone sheet and the sideways side panel are shared in style.css (Fix 1); on a phone turned sideways this chapter's tools sit higher */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){.tools{top:8px;right:8px}}
+
+/* buttons that set the model */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.pick button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.what{min-height:24px;font-size:16px;color:var(--ink);margin:4px 0 10px}
+.what b{color:var(--head)}
+/* read the body */
+.mom{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.mom .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 2px!important}
+.mom h3{font:700 19px/1.2 var(--hf);color:var(--head);margin:0 0 8px}
+.mom .story{font-size:16px}
+.mbook{border-left:3px solid var(--head);padding:6px 0 6px 12px;margin:10px 0 4px}
+.mbook p{font-size:16px;margin:0 0 6px!important}
+.mtally{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mtally span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.mtally span.on{border-color:var(--clay);color:var(--claytext)}
+.mtally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.signs .opt{width:auto;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.signs .opt.right{border-color:var(--head);background:var(--panel);color:var(--head)}
+.found{font-size:15px;color:var(--soft);margin:2px 0 6px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:6px 0}
+.zones .opt{justify-content:center;text-align:center;min-height:48px;font-weight:700;font-size:15px}
+.zones .opt i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* the end */
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.choice{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.checks{display:grid;gap:6px;margin:8px 0}
+.checks button{display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.checks button i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--head)}
+.checks button[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.checks button[aria-pressed=true] i{background:var(--head)}
+.moves{list-style:none;padding:0;margin:8px 0 12px}
+.moves li{border-left:3px solid var(--clay);padding:2px 0 2px 12px;margin:0 0 10px}
+.moves li b{display:block;font:700 17px/1.25 var(--hf);color:var(--head)}
+.hsw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);text-align:left;cursor:pointer;margin:10px 0}
+.hsw .knob{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
+.hsw .knob::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.hsw[aria-checked=true]{border-style:solid;border-color:var(--head)}
+.hsw[aria-checked=true] .knob{background:var(--head)}
+.hsw[aria-checked=true] .knob::after{transform:translateX(18px)}
+.hsw b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.hard{border:1.5px solid var(--clay);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
+.hard p,.hard li{font-size:16px}
+.hard ul{margin:0 0 8px;padding-left:20px}
+
+
+/* Chapter 27's own pieces */
+.full .scene{background:#ECE6DA}
+:root[data-theme=dark] .full .scene{background:#11201E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#11201E}}
+.flat text{font-family:var(--tf)}
+.lab.who{font:700 14px/1.15 var(--hf);border-color:var(--head);color:var(--head)}
+.lab.say{font:700 15px/1.25 var(--hf);padding:6px 12px;border-radius:12px;white-space:normal;max-width:220px;text-align:center}
+.lab.say.hot{border:2px solid var(--clay);color:var(--claytext)}
+.lab.think{font:italic 700 14px/1.25 var(--hf);padding:6px 12px;border-radius:14px;white-space:normal;max-width:220px;text-align:center;border-style:dashed}
+.lab.ttl{font:700 15px/1.1 var(--hf);padding:5px 12px;border-width:2px}
+.lab.area{font:700 13px/1.15 var(--tf);border-color:var(--head);color:var(--head)}
+.lab.area.now{border:2px solid var(--clay);color:var(--claytext)}
+.lab.sig{font:700 12px/1.15 var(--tf);border-color:#C2603A;color:var(--claytext)}
+.lab.sign{font:700 12px/1.15 var(--tf);border:2px solid #C2603A;color:var(--claytext)}
+@media(max-width:860px){.lab.who{font-size:12px;padding:2px 8px}.lab.say,.lab.think{font-size:13px;max-width:160px;padding:4px 9px}.lab.ttl{font-size:13px;padding:3px 9px}.lab.area{font-size:11px}.lab.sig,.lab.sign{font-size:11px}}
+/* the four letters of PART, over the scene */
+.partbar{position:absolute;z-index:3;display:flex;gap:6px;pointer-events:none;margin:0;padding:0;list-style:none}
+.partbar[hidden]{display:none}
+.partbar li{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px 0 4px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:700 14px var(--tf);color:var(--soft);transition:opacity .4s,border-color .3s}
+.partbar li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--paper);font:700 15px/1 var(--hf);transition:background .3s}
+.partbar li.on{border-color:var(--head);color:var(--head)}
+.partbar li.on b{background:var(--band);color:#F6F1E7}
+.partbar li.broke{border:2px solid var(--clay);color:var(--claytext)}
+.partbar li.broke b{background:var(--clay);color:#F6F1E7}
+.partbar li.broke span{text-decoration:line-through;text-decoration-thickness:2px}
+.partbar li.dim{opacity:.4}
+@media(max-width:860px){.partbar{gap:4px}.partbar li{padding:0 3px;height:32px}.partbar li span{display:none}}
+/* which part is missing? */
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;margin:8px 0}
+.letters .opt{justify-content:center;text-align:center;min-height:48px;font-weight:700;font-size:15px;gap:8px}
+.letters .opt b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--band);color:#F6F1E7;font:700 15px/1 var(--hf)}
+.letters .opt.none b{background:var(--line)}
+/* the twelve */
+.twelve{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:6px}
+.twelve li{font-size:16px;border-left:3px solid var(--line);padding:2px 0 2px 10px}
+.twelve li b{color:var(--head)}
+.twelve li.now{border-left-color:var(--clay)}
+/* the week */
+.plan{border:2px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--panel)}
+.plan p{margin:0 0 6px!important}.plan p:last-child{margin:0!important}
+.plan ol{margin:6px 0 8px;padding-left:22px}.plan li{margin:0 0 6px;font-size:16px}
+.plan b{color:var(--head)}
+.voice{display:flex;align-items:center;gap:10px;margin:6px 0}
+.note2{font-size:15px;color:var(--soft)}
+.finds{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}
+.finds li{border-left:3px solid var(--clay);padding:2px 0 2px 12px;font-size:16px}
+.finds li b{color:var(--head)}
+.onoff{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.onoff[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+</style>
 </head>
-<body data-soon>
+<body class="lesson full">
 <div class="leaf">
 <nav class="bar" aria-label="Book">
   <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
@@ -16,20 +213,1476 @@
   <a class="pn" href="26-me-we.html" data-turn="prev" data-num="26" data-title="Me, We and Belonging" aria-label="Previous: Chapter 26, Me, We and Belonging"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
   <a class="pn" href="28-toolkit.html" data-turn="next" data-num="28" data-title="The IPNB Toolkit in Session" aria-label="Next: Chapter 28, The IPNB Toolkit in Session"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
-<main class="soon">
-  <p class="num" aria-hidden="true">27</p>
-  <p class="part">Part 3, for therapists and professionals</p>
-  <h1><span class="sr">Chapter 27: </span>PART: Your Presence Is the Intervention</h1>
-  <p class="scene"><b>What it covers</b>Presence, attunement, resonance and trust in the session.</p>
-  <svg class="river" viewBox="0 0 1200 300" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M-40 110C180 40 360 190 600 120S1000 40 1240 120" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 220C180 150 360 300 600 230S1000 150 1240 230" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 165C180 95 360 245 600 175S1000 95 1240 175" style="stroke:var(--line)" stroke-width="7" stroke-dasharray="70 200 30 240 100 180"/></svg>
-  <p class="note"><b>Coming soon.</b> This chapter isn’t written yet.</p>
-  <div class="lean">
-    <h2>It leans on</h2>
-    <p>This chapter stands on its own. If these ideas are new to you, these chapters give the background.</p>
-    <ul><li><b>6</b><a href="06-wheel.html" data-turn="prev" data-num="6" data-title="The Wheel of Awareness">The Wheel of Awareness</a></li><li><b>10</b><a href="10-repair.html" data-turn="prev" data-num="10" data-title="Rupture and Repair">Rupture and Repair</a></li></ul>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D therapy room. Two see-through people sit in armchairs facing each other: you, the therapist, and your client. Inside each you can see the heart, lungs, gut, spine and brain. An open round plane on the floor under your chair shows presence; beads carry her signals into your body and up to your brain, and your reply back to her; a ring forms around you both; she opens up. Other views: a laptop for a video session, and a two-coloured bowl. Drag to turn the view; the arrow keys and the buttons also turn it."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="labels"></div>
+  <ul class="partbar" id="partbar" hidden aria-hidden="true"><li data-k="P"><b>P</b><span>Presence</span></li><li data-k="A"><b>A</b><span>Attunement</span></li><li data-k="R"><b>R</b><span>Resonance</span></li><li data-k="T"><b>T</b><span>Trust</span></li></ul>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>PART</dt><dd>Siegel’s name for the part a therapist plays: Presence, Attunement, Resonance and Trust.</dd>
+      <dt>Presence</dt><dd>Being open to whatever is happening right now, grounded in yourself and open to others, without getting locked into a first idea or a mood.</dd>
+      <dt>Attunement</dt><dd>Focusing your attention on another person and taking their inner world into your own: their face, voice, posture and timing, not only their words.</dd>
+      <dt>Resonance</dt><dd>When what one person feels changes the other, and they can see it. Two people become one system, each still themselves.</dd>
+      <dt>Trust</dt><dd>The safe, open state that grows from presence, attunement and resonance: letting go enough to rely on someone.</dd>
+      <dt>Feeling felt</dt><dd>Sensing that someone has taken you into their mind.</dd>
+      <dt>COAL</dt><dd>Curiosity, openness, acceptance and love: what presence looks like in practice.</dd>
+      <dt>Mindsight</dt><dd>From Chapter 6: seeing the inner world, your own and other people’s.</dd>
+      <dt>Plane, plateau, peak</dt><dd>From Chapter 7: a peak is one fixed thought; a plateau is a mood or habit that makes some thoughts more likely; the plane is open possibility. Siegel’s proposal.</dd>
+      <dt>Neuroception</dt><dd>Stephen Porges’s word for the body’s constant check, below awareness: safe or dangerous?</dd>
+      <dt>Reactive and receptive</dt><dd>Reactive is braced for danger: fight, flight or freeze. Receptive is open. Presence needs receptive.</dd>
+      <dt>Window of tolerance</dt><dd>From Chapter 4: the range of feeling you can handle and still think clearly. It can be wide for one feeling and narrow for another.</dd>
+      <dt>Interoception</dt><dd>Sensing the inside of your body: heartbeat, breath, gut. Siegel calls it the sixth sense.</dd>
+      <dt>Insula</dt><dd>A part of the brain that carries body signals up to awareness, and carries other people’s signals down into the body.</dd>
+      <dt>Mirror neurons</dt><dd>Brain cells that fire both when you do something and when you watch someone do it. Siegel calls them “sponge” cells. Some scientists doubt them.</dd>
+      <dt>Middle prefrontal area</dt><dd>The part of the brain behind the forehead that links body, feelings and thinking. Here “I feel sad” and “I wonder if you are” get worked out.</dd>
+      <dt>Social engagement system</dt><dd>Porges’s name for the open, connecting state of the nervous system, when we feel safe with someone.</dd>
+      <dt>Rupture and repair</dt><dd>A break in connection, and mending it. In a session, any part of PART can break.</dd>
+      <dt>Alliance</dt><dd>The working bond between client and therapist.</dd>
+      <dt>Empathy</dt><dd>Feeling with someone and understanding things from their side.</dd>
+      <dt>Compassion</dt><dd>Sensing someone’s suffering, imagining what would ease it, and acting to help.</dd>
+      <dt>Burnout</dt><dd>Being worn out by caring work. Siegel ties it to feeling another’s pain without staying yourself.</dd>
+      <dt>Teletherapy</dt><dd>Therapy over video.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor for the mind. Dan Siegel is one.</dd>
+    </dl>
   </div>
-  <div class="go"><a class="btn" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a><a class="btn ghost" href="28-toolkit.html" data-turn="next" data-num="28" data-title="The IPNB Toolkit in Session">Next: Chapter 28</a></div>
-</main>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the view.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
 </div>
+</div>
+<script src="sheet.js"></script>
+<script type="module">
+/* ================= Chapter 27: PART: Your Presence Is the Intervention =================
+   One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
+   reader's place in the book (book.js, on this device). What you type, tap or pick stays only while the page is open.
+   Taught in three layers (gist, shape, real thing), in six parts. Part 3 of the book: for therapists and professionals.
+   The model: a therapy room with two see-through people in armchairs, you (the therapist) and your client. Siegel's
+   PART (MT-0020, BS-0821, PWT-1360) is shown on them: presence as an open plane under your chair, where a fixed first
+   idea rises as a peak and a mood as a plateau (MT-0064, MT-0065); attunement as her signals (MT-0144) coming in and
+   moving through your own body in four phases (MT-0160 to MT-0164); resonance as the loop back to her (CC-0121,
+   MT-0216); trust as her opening up (MT-0295, MT-0298). The opening session is Siegel's own (DM-0747).
+   Nothing in the 3D is an amount or a timing: hearts beat "faster" or "slower", things are "open" or "closed", never a
+   number. The heart traces in the extra are a picture, not a measurement (MT-0229 says heart rates can line up). */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => Sheet.sideways();
+const phone = () => Sheet.phone();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+/* ---------------- colours (a design choice; none of them is a claim) ---------------- */
+const COL = { clay: '#C2603A', head: '#1E4D47', green: '#3E8E74', blue: '#4F6C8C', gold: '#D9A43A', sand: '#D9B98A', mist: '#DCE6E0', plum: '#8C6A8E', grey: '#7D8A86', you: '#6E8F86', her: '#C9A77E' };
+
+/* ---------------- poses: hands and feet in the figure's own space (it faces +z; its left side is +x) ---------------- */
+const SIT = { rootY: -0.42, feet: [[0.11, 0.47, 0.44], [-0.11, 0.47, 0.44]] };
+const P = {
+  sit: { hands: [[0.15, 1.05, 0.34], [-0.15, 1.05, 0.34]], ...SIT },
+  sitIn: { hands: [[0.12, 1.08, 0.4], [-0.12, 1.08, 0.4]], lean: 0.16, ...SIT },
+  sitBack: { hands: [[0.27, 0.93, 0.06], [-0.27, 0.93, 0.06]], lean: -0.16, ...SIT },
+  sitDown: { hands: [[0.13, 1.04, 0.34], [-0.13, 1.04, 0.34]], lean: 0.1, headX: 0.5, ...SIT },
+  sitCover: { hands: [[0.07, 1.67, 0.21], [-0.07, 1.67, 0.21]], lean: 0.24, headX: 0.22, ...SIT },
+  sitClosed: { hands: [[-0.1, 1.22, 0.17], [0.1, 1.18, 0.19]], lean: -0.12, headX: 0.12, ...SIT },
+  sitOpen: { hands: [[0.2, 1.08, 0.38], [-0.2, 1.08, 0.38]], lean: 0.14, headX: -0.04, ...SIT },
+  sitHeart: { hands: [[0.02, 1.36, 0.16], [-0.14, 1.05, 0.34]], lean: 0.12, ...SIT },
+  sitTense: { hands: [[0.24, 1.0, 0.2], [-0.24, 1.0, 0.2]], lean: 0.04, ...SIT },
+  sitNotes: { hands: [[0.08, 1.02, 0.36], [-0.1, 1.02, 0.38]], lean: 0.08, headX: 0.55, ...SIT },
+  sitTalk: { hands: [[0.2, 1.18, 0.36], [-0.12, 1.07, 0.4]], lean: 0.1, ...SIT },
+  sitSlump: { hands: [[0.24, 0.92, 0.12], [-0.24, 0.92, 0.12]], lean: -0.06, headX: 0.38, ...SIT },
+  sitDesk: { hands: [[0.14, 1.1, 0.42], [-0.14, 1.1, 0.42]], lean: 0.1, ...SIT }
+};
+
+/* ---------------- what the scene shows right now (shared by the 3D and the flat picture) ---------------- */
+const mkF = () => ({
+  you: 'sit', her: 'sit', who: 1, herAway: 0, say: null, think: null, tag: null, signs: null, herSigns: null,
+  hrYou: 0, hrHer: 0, brYou: 0, brHer: 0, tapYou: 0, tapHer: 0, press: 0, notes: 0, tear: 0,   /* heart and breath: -1 slower, 0 as usual, 1 faster */
+  plane: 0, open: 0, plateau: 0, peak: 0, plateauTag: '', peakTag: '',
+  beam: 0,             /* your attention: 0 none, 1 on her, 2 down at your notes */
+  flows: '',           /* which beads run: in, miss, bounce, sim, up, out, herIn, echo, mine, screen */
+  phase: '', sig: 0,
+  we: 0, felt: 0, herFelt: 0, trust: 0, fuse: 0, alarm: 0, shut: 0, comp: 0,
+  bar: 0, lit: 0, broke: '',
+  ecg: 0, sync: 0, scr: '', bowl: 0
+});
+const ST = { mode: 'room', F: mkF(), yaw: 0, pitch: 0, zoom: 1 };
+const sm = { open: 0, plane: 0, plateau: 0, peak: 0, beam: 0, we: 0, felt: 0, herFelt: 0, trust: 0, fuse: 0, alarm: 0, shut: 0, comp: 0, press: 0, notes: 0, tear: 0 };
+const X = { ready: false, render() {}, anim() { return false; }, turned: false };
+let isDirty = true; const dirty = () => { isDirty = true; };
+
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss'), barEl = $('#partbar');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+/* the part the camera frames: below the Words and turn buttons (and, when shown, the PART letters) */
+function viewRect() { const v = visibleRect(), top = (ST.F.bar && phone()) ? 100 : 60; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top) }; }
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + (ST.F.bar ? 58 : 64)) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  barEl.style.left = (v.x + 12) + 'px'; barEl.style.top = (v.y + (phone() ? 60 : 12)) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+/* the four letters: lit in order; a broken one turns clay and the ones after it dim */
+function partBar() {
+  const F = ST.F; barEl.hidden = !F.bar;
+  const order = 'PART', bi = F.broke ? order.indexOf(F.broke) : -1;
+  [...barEl.children].forEach((li, i) => {
+    li.classList.toggle('on', i < F.lit && (bi < 0 || i < bi));
+    li.classList.toggle('broke', i === bi);
+    li.classList.toggle('dim', bi >= 0 && i > bi);
+  });
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- turning: drag, wheel, pinch, buttons, keys ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+function nudge(dy, dp) { ST.yaw = clamp(ST.yaw + dy, -1.3, 1.3); ST.pitch = clamp(ST.pitch + dp, -0.3, 0.5); turned(); dirty(); }
+function wireDrag(el) {
+  let drag = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { ST.zoom = clamp(pinch.z * d / pinch.d, 0.6, 1.8); turned(); dirty(); } return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    nudge(-dx * 0.006, dy * 0.004);
+  });
+  const end = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.6, 1.8); turned(); dirty(); }, { passive: false });
+}
+wireDrag($('#gl')); wireDrag(flat);
+$('#turnL').onclick = () => nudge(-0.3, 0);
+$('#turnR').onclick = () => nudge(0.3, 0);
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+});
+
+/* ---------------- where things stand ---------------- */
+const YOU = [-0.72, 0, 0.02], HER = [0.72, 0, 0.02];
+const YAW_YOU = Math.atan2(1, 0.25), YAW_HER = Math.atan2(-1, 0.25);
+const BOWL_AT = [40, 0, 0];
+function camFor() {
+  /* need: half the width and half the height the camera must show around its target */
+  const m = ST.mode, F = ST.F;
+  if (m === 'you') return { tgt: [-0.58, 0.86, 0.06], pos: [-0.45, 1.2, 1.95], need: [0.6, 0.7] };
+  if (m === 'screen') return { tgt: [-0.3, 0.88, 0.12], pos: [-1.75, 1.62, 1.4], need: [0.7, 0.55] };
+  if (m === 'bowl') return { tgt: [BOWL_AT[0], 0.72, 0], pos: [BOWL_AT[0] + 0.05, 1.2, 1.25], need: [0.34, 0.26] };
+  if (F.ecg) return { tgt: [0, 1.25, 0.02], pos: [0.2, 1.7, 3.4], need: [1.35, 1.08] };
+  return { tgt: [0, 0.82, 0.05], pos: [0.18, 1.45, 3.15], need: phone() ? [1.32, 0.78] : [1.55, 0.8] };
+}
+
+/* two-bone reach: from shoulder (or hip) s toward t, with the joint bending toward pole p */
+function reach(V, s, t, L1, L2, p) {
+  const d = V(t[0] - s[0], t[1] - s[1], t[2] - s[2]); let D = d.length(); D = clamp(D, 0.05, L1 + L2 - 0.002); d.normalize();
+  const a = (L1 * L1 - L2 * L2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const pv = V(p[0], p[1], p[2]); pv.sub(d.clone().multiplyScalar(pv.dot(d))).normalize();
+  const e = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(a)).add(pv.multiplyScalar(h));
+  const end = V(s[0], s[1], s[2]).add(d.clone().multiplyScalar(D));
+  return { e: [e.x, e.y, e.z], h: [end.x, end.y, end.z] };
+}
+
+/* the heart's trace: a small bump, a spike, a slow wave (a picture of a heartbeat, not a recording) */
+function ecgShape(ph) {
+  const g = (c, w) => Math.exp(-(((ph - c) / w) ** 2));
+  return 0.12 * g(0.12, 0.03) + 1.0 * g(0.25, 0.012) - 0.3 * g(0.28, 0.012) + 0.22 * g(0.5, 0.05);
+}
+const rateOf = (v) => (v > 0 ? 1.7 : v < 0 ? 0.8 : 1.15);    /* beats per second, for the picture only */
+const HB = { pY: 0, pH: 0.4, rY: 1.15, rH: 1.15, histY: new Array(140).fill(0), histH: new Array(140).fill(0), acc: 0, bY: 0, bH: 0 };
+
+/* ================= the 3D ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!R.getContext()) return false; } catch (e) { return false; }
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+  const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const UP = V(0, 1, 0);
+  const cylG = new THREE.CylinderGeometry(1, 1, 1, 10, 1);
+  function rod(r, m, parent) { const o = new THREE.Mesh(cylG, m); o.userData.r = r; parent.add(o); return o; }
+  const tA = V(0, 0, 0);
+  function setRod(o, a, b, rs = 1) { tA.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const L = Math.max(0.001, tA.length()); o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); o.quaternion.setFromUnitVectors(UP, tA.normalize()); o.scale.set(o.userData.r * rs, L, o.userData.r * rs); }
+  /* a soft white glow, drawn once and tinted per use */
+  const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const glow = (parent, col, s, x, y, z) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, depthWrite: false, opacity: 0 })); sp.scale.set(s, s, 1); sp.position.set(x, y, z); parent.add(sp); return sp; };
+
+  const main = new THREE.Scene();
+  const hemi = new THREE.HemisphereLight(0xfffaf0, 0x8a8f86, 1.8); main.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(3, 6, 6); main.add(sun);
+
+  /* ---------------- a see-through figure: legs in the root's space, the upper body tilting at the hips ---------------- */
+  const HIP = [[0.1, 0.9, 0], [-0.1, 0.9, 0]], SHL = [[0.21, 0.48, 0], [-0.21, 0.48, 0]];
+  function makeFig(parent, col, x, z, yaw) {
+    const root = grp(parent, x, 0, z); root.rotation.order = 'YXZ';
+    const base = new THREE.Color(col);
+    const m = toon(col, { transparent: true, opacity: 0.42, depthWrite: false });
+    const upper = grp(root, 0, 0.9, 0);
+    const torso = add(new THREE.CapsuleGeometry(0.17, 0.32, 4, 12), m, 0, 0.25, 0, upper); torso.scale.set(1.12, 1, 0.72);
+    add(new THREE.SphereGeometry(0.16, 14, 10), m, 0, 0, 0, upper).scale.set(1.1, 0.62, 0.82);
+    add(new THREE.CylinderGeometry(0.05, 0.055, 0.12, 10), m, 0, 0.58, 0, upper);
+    const head = grp(upper, 0, 0.72, 0);
+    add(new THREE.SphereGeometry(0.15, 22, 16), m, 0, 0, 0, head).scale.set(1, 1.07, 0.96);
+    /* inside: lungs, heart, gut, spine; in the head, the brain and four places on it */
+    const lungM = toon(0xE8B7A0, { transparent: true, opacity: 0.85 });
+    const lungs = [-1, 1].map((s) => { const l = add(new THREE.SphereGeometry(0.075, 14, 10), lungM, s * 0.065, 0.36, 0.0, upper); l.scale.set(0.8, 1.3, 0.8); return l; });
+    const heart = add(new THREE.SphereGeometry(0.048, 14, 10), basic(0xC2603A), 0.03, 0.3, 0.06, upper);
+    const gut = add(new THREE.SphereGeometry(0.07, 14, 10), toon(0xD9B98A, { transparent: true, opacity: 0.85 }), 0, 0.06, 0.05, upper); gut.scale.set(1.2, 0.7, 0.8);
+    const spineM = toon(0xB9A78E); const spine = rod(0.012, spineM, upper); setRod(spine, [0, -0.02, -0.09], [0, 0.64, -0.05]);
+    const brain = add(new THREE.SphereGeometry(0.095, 18, 12), toon(0x9DB4AA, { transparent: true, opacity: 0.85 }), 0, 0.03, -0.01, head); brain.scale.set(1, 0.82, 1.15);
+    const node = (c, x2, y2, z2, r = 0.02) => add(new THREE.SphereGeometry(r, 10, 8), basic(c), x2, y2, z2, head);
+    const nodes = { sponge: node(0xC2603A, 0.085, 0.05, 0.03), insula: node(0x8C6A8E, 0.05, 0.0, 0.0), pfc: node(0x3E8E74, 0, 0.05, 0.085), stem: node(0x7D8A86, 0, -0.08, -0.03, 0.016) };
+    const anc = (x2, y2, z2, p2) => { const o = new THREE.Object3D(); o.position.set(x2, y2, z2); p2.add(o); return o; };
+    const A = {
+      eyes: anc(0, 0.02, 0.15, head), mouth: anc(0, -0.06, 0.14, head), top: anc(0, 0.26, 0, head),
+      sponge: nodes.sponge, insula: nodes.insula, pfc: nodes.pfc, stem: nodes.stem,
+      spineTop: anc(0, 0.6, -0.055, upper), spineMid: anc(0, 0.3, -0.075, upper), spineLow: anc(0, 0.04, -0.088, upper),
+      heart, gut, chest: anc(0, 0.3, 0.13, upper), brain
+    };
+    const headGlow = glow(head, 0xC2603A, 0.46, 0, 0.03, 0);       /* pressure, or the alarm */
+    const pfcGlow = glow(head, 0xF2C86E, 0.34, 0, 0.05, 0.08);     /* compassion: the midline lights */
+    const chestGlow = glow(upper, 0xF2C86E, 0.5, 0, 0.3, 0.1);     /* feeling felt, trust */
+    const tear = add(new THREE.SphereGeometry(0.014, 8, 6), basic(0x7FB0C4), 0.05, -0.02, 0.14, head); tear.visible = false;
+    const legs = [[rod(0.07, m, root), rod(0.062, m, root)], [rod(0.07, m, root), rod(0.062, m, root)]];
+    const knees = [0, 1].map(() => add(new THREE.SphereGeometry(0.066, 10, 8), m, 0, 0, 0, root));
+    const feet = [0, 1].map(() => { const f = add(new THREE.SphereGeometry(0.068, 10, 8), m, 0, 0, 0, root); f.scale.set(0.9, 0.55, 1.4); return f; });
+    const arms = [[rod(0.048, m, upper), rod(0.043, m, upper)], [rod(0.048, m, upper), rod(0.043, m, upper)]];
+    const elb = [0, 1].map(() => add(new THREE.SphereGeometry(0.046, 10, 8), m, 0, 0, 0, upper));
+    const hands = [0, 1].map(() => add(new THREE.SphereGeometry(0.054, 10, 8), m, 0, 0, 0, upper));
+    const cur = { hands: P.sit.hands.map((h) => h.slice()), feet: P.sit.feet.map((f) => f.slice()), rootY: SIT.rootY, lean: 0, headX: 0 };
+    const f = { root, upper, head, m, base, A, lungs, heart, gut, headGlow, pfcGlow, chestGlow, tear, feet, hands, cur, pose: 'sit', tap: 0, ph: 0, br: 0, baseYaw: yaw, at: [x, 0, z] };
+    f.update = (dt, clock) => {
+      const p = P[f.pose] || P.sit, k = RM ? 1 : 1 - Math.exp(-dt * 6);
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) { cur.hands[i][j] = lerp(cur.hands[i][j], p.hands[i][j], k); cur.feet[i][j] = lerp(cur.feet[i][j], p.feet[i][j], k); }
+      ['rootY', 'lean', 'headX'].forEach((q) => (cur[q] = lerp(cur[q], p[q] || 0, k)));
+      root.position.set(f.at[0], cur.rootY, f.at[2]); root.rotation.set(0, f.baseYaw, 0);
+      upper.rotation.x = cur.lean; head.rotation.x = cur.headX;
+      for (let i = 0; i < 2; i++) {
+        const hT = [cur.hands[i][0], cur.hands[i][1] - 0.9, cur.hands[i][2]];
+        const ra = reach(V, SHL[i], hT, 0.3, 0.3, [i ? -0.9 : 0.9, -0.5, -0.8]);
+        setRod(arms[i][0], SHL[i], ra.e); setRod(arms[i][1], ra.e, ra.h); elb[i].position.set(...ra.e); hands[i].position.set(...ra.h);
+        const ft = cur.feet[i].slice(); if (i === 0 && f.tap && !RM) ft[1] += 0.035 * Math.max(0, Math.sin(clock * 11));
+        const rl = reach(V, HIP[i], ft, 0.43, 0.43, [0, 0, 1]);
+        setRod(legs[i][0], HIP[i], rl.e); setRod(legs[i][1], rl.e, rl.h); knees[i].position.set(...rl.e); feet[i].position.set(rl.h[0], rl.h[1], rl.h[2] + 0.04);
+      }
+    };
+    return f;
+  }
+
+  /* ---------------- the therapy room (written for the book) ---------------- */
+  const ROOM = grp(main, 0, 0, 0);
+  add(new THREE.PlaneGeometry(9, 7).rotateX(-Math.PI / 2), toon(0xE2D3BC), 0, 0, 0, ROOM);
+  add(new THREE.CircleGeometry(1.75, 48).rotateX(-Math.PI / 2), toon(0xC9D6CE), 0, 0.004, 0, ROOM);
+  box(7, 2.8, 0.12, toon(0xEDE6D8), 0, 1.4, -1.65, ROOM);
+  box(1.3, 0.95, 0.02, basic(0xD8E6EA), -1.6, 1.6, -1.58, ROOM);
+  const woodM = toon(0xB08A62), ironM = toon(0x47524F), clothY = toon(0x8E7A62), clothH = toon(0x7E948B);
+  box(1.38, 0.06, 0.05, woodM, -1.6, 1.1, -1.56, ROOM); box(0.06, 0.98, 0.05, woodM, -1.6, 1.6, -1.56, ROOM);
+  /* a plant, a lamp, a side table with tissues */
+  add(new THREE.CylinderGeometry(0.16, 0.12, 0.3, 16), toon(0xC2603A), 1.9, 0.15, -1.2, ROOM);
+  [[0, 0.55, 0], [0.12, 0.48, 0.05], [-0.1, 0.5, -0.05], [0.03, 0.66, -0.06]].forEach(([a, b, c]) => add(new THREE.SphereGeometry(0.16, 12, 8), toon(0x5E7F5F), 1.9 + a, b, -1.2 + c, ROOM));
+  add(new THREE.CylinderGeometry(0.012, 0.012, 1.5, 6), ironM, -2.0, 0.75, -1.0, ROOM);
+  add(new THREE.ConeGeometry(0.18, 0.2, 18, 1, true), toon(0x1E4D47, { side: THREE.DoubleSide }), -2.0, 1.55, -1.0, ROOM);
+  add(new THREE.CylinderGeometry(0.16, 0.16, 0.02, 16), ironM, -2.0, 0.01, -1.0, ROOM);
+  add(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 24), woodM, 0, 0.55, -0.72, ROOM);
+  add(new THREE.CylinderGeometry(0.03, 0.04, 0.54, 10), ironM, 0, 0.27, -0.72, ROOM);
+  box(0.16, 0.08, 0.1, toon(0xF6F1E7), 0.04, 0.6, -0.72, ROOM);
+  function chair(x, z, yaw, cm) {
+    const g = grp(ROOM, x, 0, z); g.rotation.y = yaw;
+    box(0.6, 0.14, 0.56, cm, 0, 0.36, 0.08, g); box(0.6, 0.6, 0.12, cm, 0, 0.66, -0.22, g);
+    box(0.09, 0.22, 0.54, cm, 0.32, 0.5, 0.06, g); box(0.09, 0.22, 0.54, cm, -0.32, 0.5, 0.06, g);
+    [[-0.26, -0.18], [0.26, -0.18], [-0.26, 0.3], [0.26, 0.3]].forEach(([a, b]) => box(0.05, 0.3, 0.05, woodM, a, 0.15, b, g));
+    return g;
+  }
+  const chairYou = chair(YOU[0], YOU[2], YAW_YOU, clothY), chairHer = chair(HER[0], HER[2], YAW_HER, clothH);
+  const you = makeFig(ROOM, 0x6E8F86, YOU[0], YOU[2], YAW_YOU);
+  const her = makeFig(ROOM, 0xC9A77E, HER[0], HER[2], YAW_HER);
+  const notes = box(0.2, 0.012, 0.26, toon(0xF6F1E7), 0, 1.0, 0.33, you.root); notes.rotation.x = -0.5;
+
+  /* presence: the open plane under your chair; a fixed idea rises as a peak, a mood as a plateau (MT-0064, MT-0065) */
+  const dir = V(1, 0, 0.25).normalize(), side = V(-dir.z, 0, dir.x);
+  const planeC = V(YOU[0], 0.012, YOU[2]).add(dir.clone().multiplyScalar(0.22));
+  const planeM = basic(0xA9CDBF, { transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+  const planeD = add(new THREE.CircleGeometry(0.7, 48).rotateX(-Math.PI / 2), planeM, planeC.x, 0.014, planeC.z, ROOM);
+  const rimM = basic(0x3E8E74, { transparent: true, opacity: 0, depthWrite: false });
+  const rim = add(new THREE.TorusGeometry(0.7, 0.014, 6, 64), rimM, planeC.x, 0.02, planeC.z, ROOM); rim.rotation.x = Math.PI / 2;
+  const platAt = planeC.clone().add(side.clone().multiplyScalar(0.5)).add(dir.clone().multiplyScalar(0.12));
+  const peakAt = planeC.clone().add(side.clone().multiplyScalar(0.42)).add(dir.clone().multiplyScalar(-0.42));
+  const plat = add(new THREE.CylinderGeometry(0.19, 0.24, 1, 24).translate(0, 0.5, 0), toon(0xD9B98A), platAt.x, 0, platAt.z, ROOM);
+  const peak = add(new THREE.ConeGeometry(0.12, 1, 20).translate(0, 0.5, 0), toon(0xC2603A), peakAt.x, 0, peakAt.z, ROOM);
+  /* your attention: a soft beam from your eyes */
+  const beamM = basic(0xF2C86E, { transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+  const beam = add(new THREE.CylinderGeometry(0.01, 0.13, 1, 20, 1, true), beamM, 0, 0, 0, ROOM);
+  /* resonance: a ring around you both, each still your own colour */
+  const weM = basic(0xD9A43A, { transparent: true, opacity: 0, depthWrite: false });
+  const we = add(new THREE.TorusGeometry(1, 0.02, 6, 72), weM, 0, 0.03, 0.08, ROOM); we.rotation.x = Math.PI / 2; we.scale.set(1.32, 0.72, 1);
+  /* the beads: her signals in, your reply out */
+  const beads = Array.from({ length: 44 }, () => { const b = add(new THREE.SphereGeometry(0.022, 8, 6), basic(0xC2603A), 0, 0, 0, main); b.visible = false; return b; });
+  /* the heart traces (an extra): a picture of two heartbeats, not a recording */
+  const traceN = HB.histY.length;
+  const mkTrace = (c) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(traceN * 3), 3)); const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: c })); ROOM.add(l); return l; };
+  const trY = mkTrace(0x3E6E64), trH = mkTrace(0xA4724A);
+  const trBack = add(new THREE.PlaneGeometry(1.95, 0.62), basic(0xF6F1E7, { transparent: true, opacity: 0.78 }), 0, 1.98, -0.32, ROOM);
+
+  /* ---------------- a video session: a laptop on a small table, her face on its screen ---------------- */
+  const SCR = grp(ROOM, 0, 0, 0);
+  const lapAt = V(YOU[0], 0, YOU[2]).add(dir.clone().multiplyScalar(0.78));
+  const lap = grp(SCR, lapAt.x, 0, lapAt.z); lap.rotation.y = YAW_YOU + Math.PI;
+  add(new THREE.CylinderGeometry(0.26, 0.26, 0.03, 24), woodM, 0, 0.6, 0, lap);
+  add(new THREE.CylinderGeometry(0.03, 0.04, 0.6, 10), ironM, 0, 0.3, 0, lap);
+  box(0.36, 0.015, 0.25, toon(0x47524F), 0, 0.625, 0.02, lap);
+  const scrTex = (() => {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 320; const g = c.getContext('2d');
+    g.fillStyle = '#EDE6D8'; g.fillRect(0, 0, 512, 320);
+    g.fillStyle = '#D8E6EA'; g.fillRect(36, 34, 120, 90); g.strokeStyle = '#B08A62'; g.lineWidth = 6; g.strokeRect(36, 34, 120, 90);
+    g.fillStyle = '#5E7F5F'; [[430, 170, 40], [455, 140, 32], [405, 140, 30]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
+    g.fillStyle = '#C2603A'; g.fillRect(405, 200, 52, 60);
+    g.fillStyle = '#C9A77E'; g.beginPath(); g.ellipse(256, 330, 150, 92, 0, Math.PI, 0); g.fill();
+    g.beginPath(); g.ellipse(256, 150, 68, 80, 0, 0, 7); g.fill();
+    g.fillStyle = '#1E4D47'; g.fillRect(380, 228, 112, 74); g.fillStyle = '#6E8F86'; g.beginPath(); g.ellipse(436, 302, 34, 22, 0, Math.PI, 0); g.fill(); g.beginPath(); g.arc(436, 258, 18, 0, 7); g.fill();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  })();
+  const scrG = grp(lap, 0, 0.63, -0.1); scrG.rotation.x = -0.25;
+  box(0.36, 0.24, 0.012, toon(0x2B3533), 0, 0.12, 0, scrG);
+  const screenFace = add(new THREE.PlaneGeometry(0.33, 0.21), basic(0xffffff, { map: scrTex }), 0, 0.12, 0.008, scrG);
+
+  /* ---------------- the bowl: two colours, swirled, not blended (CC-0122) ---------------- */
+  const BOWL = grp(main, ...BOWL_AT);
+  add(new THREE.CylinderGeometry(0.3, 0.34, 0.6, 32), toon(0xEDE6D8), 0, 0.3, 0, BOWL);
+  const prof = []; for (let i = 0; i <= 14; i++) { const t = i / 14; prof.push(new THREE.Vector2(0.06 + 0.17 * Math.sin(t * Math.PI / 2) ** 0.8, t * 0.16)); }
+  const bowlG = new THREE.LatheGeometry(prof, 96);
+  { const pos = bowlG.attributes.position, colA = new THREE.Color(0x6E8F86), colB = new THREE.Color(0xC2603A), cols = []; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i); const a = Math.atan2(z, x); const s = Math.sin(a * 3 + y * 26 + Math.sqrt(x * x + z * z) * 8); const c = s > 0.12 ? colA : s < -0.12 ? colB : colA.clone().lerp(colB, 0.5 - s / 0.24); cols.push(c.r, c.g, c.b); } bowlG.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); }
+  const bowl = add(bowlG, toon(0xffffff, { vertexColors: true, side: THREE.DoubleSide }), 0, 0.6, 0, BOWL);
+
+  /* ---------------- camera ---------------- */
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.03, 200);
+  const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0);
+  const camPos = V(0.25, 1.75, 3.7), camTgt = V(0, 0.9, 0.05); let camNeed = [2.75, 1.7], camInit = false, lastKey = '';
+  function frame(rect, W, Hh, tv) { cam.aspect = W / Hh; cam.fov = 2 * Math.atan(tv * Hh / rect.h) / D2R; cam.setViewOffset(W, Hh, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - Hh / 2), W, Hh); cam.updateProjectionMatrix(); }
+  function wantCam() {
+    const c = camFor(), d = [c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]];
+    const cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), rx = d[0] * cy + d[2] * sy, rz = -d[0] * sy + d[2] * cy;
+    const L = Math.hypot(d[0], d[1], d[2]);
+    return { pos: [c.tgt[0] + rx, c.tgt[1] + d[1] + ST.pitch * L * 0.6, c.tgt[2] + rz], tgt: c.tgt, need: c.need };
+  }
+
+  /* ---------------- labels over the 3D (crowded ones move apart) ---------------- */
+  const labRoot = $('#labels'), labEls = {}; let boxes = [];
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function put(key, cls, html, world, used, border) {
+    const e = lab(key); tmp.set(world[0], world[1], world[2]).project(cam); used.add(key);
+    if (tmp.z > 1 || Math.abs(tmp.x) > 1.25 || Math.abs(tmp.y) > 1.25) { e.style.display = 'none'; return; }
+    const Wd = sceneEl.clientWidth, Hd = sceneEl.clientHeight; let x = (tmp.x + 1) / 2 * Wd, y = (1 - tmp.y) / 2 * Hd;
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    if (e.dataset.s !== (border || '')) { e.style.borderColor = border || ''; e.style.color = border ? (isDark() ? '' : border) : ''; e.dataset.s = border || ''; }
+    e.style.display = 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect(), topMin = v.y + (ST.F.bar ? (phone() ? 98 : 54) : 56);
+    x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(y - h / 2, topMin, v.y + v.h - h - 4);
+    for (let tries = 0; tries < 5; tries++) {
+      const hit = boxes.find((b) => x < b.x + b.w + 3 && x + w + 3 > b.x && y < b.y + b.h + 3 && y + h + 3 > b.y);
+      if (!hit) break;
+      const down = hit.y + hit.h + 4, up = hit.y - h - 4;
+      y = (down + h <= v.y + v.h - 4) ? down : Math.max(topMin, up);
+    }
+    boxes.push({ x, y, w, h });
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+  const wp = (o, dy = 0, dx = 0, dz = 0) => { o.getWorldPosition(tmp2); return [tmp2.x + dx, tmp2.y + dy, tmp2.z + dz]; };
+  const W = (f, k) => wp(f.A[k]);
+  /* a curve between two people: up a little in the middle */
+  function arc(a, b, lift = 0.14, n = 8) { const out = []; for (let i = 0; i <= n; i++) { const t = i / n, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 + lift, mz = (a[2] + b[2]) / 2; out.push([(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * mx + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * my + t * t * b[1], (1 - t) ** 2 * a[2] + 2 * (1 - t) * t * mz + t * t * b[2]]); } return out; }
+  const FLOWS = {
+    in: { c: 0xC2603A, pts: () => arc(W(her, 'eyes'), W(you, 'eyes')) },
+    miss: { c: 0xC2603A, pts: () => { const a = W(her, 'eyes'), b = W(you, 'eyes'); const m = [(a[0] + b[0]) / 2 - 0.1, 0.35, (a[2] + b[2]) / 2 + 0.1]; return arc(a, m, 0.2, 6); } },
+    bounce: { c: 0xC2603A, pts: () => { const a = W(her, 'eyes'), b = W(you, 'eyes'); b[0] += 0.04; return arc(a, b).concat([[b[0] + 0.08, 0.7, b[2] + 0.12], [b[0] + 0.16, 0.06, b[2] + 0.2]]); } },
+    sim: { c: 0xC2603A, pts: () => ['sponge', 'insula', 'stem', 'spineTop', 'spineMid', 'heart', 'gut'].map((k) => W(you, k)) },
+    up: { c: 0x3E8E74, pts: () => ['gut', 'spineLow', 'spineMid', 'spineTop', 'insula', 'pfc'].map((k) => W(you, k)) },
+    out: { c: 0xD9A43A, pts: () => arc(W(you, 'mouth'), W(her, 'eyes')) },
+    herIn: { c: 0xD9A43A, pts: () => ['eyes', 'insula', 'spineTop', 'chest'].map((k) => W(her, k)) },
+    echo: { c: 0xC2603A, pts: () => { const a = W(her, 'mouth'), b = W(you, 'eyes'); b[0] += 0.05; return arc(a, b).concat(arc(b, W(her, 'eyes')).slice(1)); } },
+    mine: { c: 0x6E8F86, pts: () => arc(W(you, 'mouth'), W(her, 'eyes')) },
+    screen: { c: 0xC2603A, pts: () => [wp(screenFace), W(you, 'eyes')] }
+  };
+  function placeBeads(list, clock) {
+    let bi = 0;
+    for (const k of list) {
+      const fl = FLOWS[k]; if (!fl) continue; const pts = fl.pts(); const seg = []; let L = 0;
+      for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]); seg.push(d); L += d; }
+      const n = clamp(Math.round(L / 0.16), 3, 9);
+      for (let j = 0; j < n && bi < beads.length; j++, bi++) {
+        const u = RM ? (j + 0.5) / n : ((clock * 0.42 / L) + j / n) % 1; let d = u * L, s = 0;
+        while (s < seg.length - 1 && d > seg[s]) { d -= seg[s]; s++; }
+        const t = seg[s] ? d / seg[s] : 0, a = pts[s], b = pts[s + 1];
+        const bd = beads[bi]; bd.visible = true; bd.material.color.setHex(fl.c); bd.position.set(lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t));
+      }
+    }
+    for (; bi < beads.length; bi++) beads[bi].visible = false;
+  }
+
+  /* ---------------- drawing a frame ---------------- */
+  let lastW = 0, lastH = 0, clock = 0;
+  const cGrey = new THREE.Color(0x9AA3A0), cHer = new THREE.Color(0xC9A77E), cTmp = new THREE.Color();
+  const bgFor = () => { if (isDark()) return 0x11201E; return ST.mode === 'bowl' ? 0xEEF0E6 : 0xECE6DA; };
+  X.render = (dt = 0) => {
+    const Wd = sceneEl.clientWidth, Hh = sceneEl.clientHeight; if (!Wd || !Hh) return;
+    if (Wd !== lastW || Hh !== lastH) { R.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); R.setSize(Wd, Hh, false); lastW = Wd; lastH = Hh; }
+    clock += RM ? 0 : dt;
+    const used = new Set(), LQ = [], pq = (...a) => LQ.push(a), m = ST.mode, F = ST.F, s = sm;
+    boxes = [];
+    const inRoom = m === 'room' || m === 'you' || m === 'screen';
+    ROOM.visible = inRoom; BOWL.visible = m === 'bowl';
+    SCR.visible = m === 'screen'; her.root.visible = m !== 'screen' && !F.herAway; chairHer.visible = m !== 'screen';
+    if (inRoom) {
+      you.pose = F.you; her.pose = F.her; you.tap = F.tapYou; her.tap = F.tapHer;
+      you.update(dt, clock); her.update(dt, clock);
+      /* hearts and breath */
+      HB.rY = rateOf(F.hrYou); const hrH0 = rateOf(F.hrHer);
+      HB.rH = F.sync ? lerp(HB.rH, HB.rY, RM ? 1 : 1 - Math.exp(-dt * 0.35)) : hrH0 * 0.98 + 0.06;
+      HB.pY = (HB.pY + dt * HB.rY) % 1;
+      if (F.sync) { let dp = HB.pY - HB.pH; if (dp > 0.5) dp -= 1; if (dp < -0.5) dp += 1; HB.pH = (HB.pH + dt * HB.rH + dp * (RM ? 1 : 1 - Math.exp(-dt * 0.3))) % 1; } else HB.pH = (HB.pH + dt * HB.rH) % 1;
+      if (HB.pH < 0) HB.pH += 1;
+      const pulse = (ph) => Math.exp(-(((ph - 0.25) / 0.06) ** 2));
+      you.heart.scale.setScalar(1 + (RM ? 0 : 0.3 * pulse(HB.pY))); her.heart.scale.setScalar(1 + (RM ? 0 : 0.3 * pulse(HB.pH)));
+      HB.bY += dt * (F.brYou > 0 ? 0.55 : 0.25); HB.bH += dt * (F.brHer > 0 ? 0.55 : 0.25);
+      [[you, HB.bY], [her, HB.bH]].forEach(([f, b]) => { const k = RM ? 1 : 1 + 0.16 * Math.sin(b * Math.PI * 2); f.lungs.forEach((l) => l.scale.set(0.8 * k, 1.3 * k, 0.8 * k)); });
+      /* colours: fused, shut down, or your own */
+      cTmp.copy(you.base).lerp(cHer, s.fuse * 0.9).lerp(cGrey, s.shut * 0.8); you.m.color.copy(cTmp);
+      you.m.opacity = 0.42 + 0.2 * s.fuse;
+      you.headGlow.material.color.setHex(s.alarm > 0.05 ? 0xC2603A : 0xC2603A); you.headGlow.material.opacity = Math.max(s.press * 0.7, s.alarm * 0.85);
+      you.pfcGlow.material.opacity = s.comp * 0.9;
+      you.chestGlow.material.color.setHex(0xE8B27A); you.chestGlow.material.opacity = s.felt * 0.75;
+      her.chestGlow.material.color.setHex(0xF2C86E); her.chestGlow.material.opacity = Math.max(s.herFelt * 0.6, s.trust * 0.95);
+      her.headGlow.material.opacity = 0; her.pfcGlow.material.opacity = s.trust * 0.5;
+      her.tear.visible = s.tear > 0.5; if (her.tear.visible) her.tear.position.y = -0.02 - (RM ? 0.03 : ((clock * 0.12) % 0.09));
+      notes.visible = s.notes > 0.5;
+      /* the plane, the plateau, the peak */
+      planeM.opacity = s.plane * (0.35 + 0.35 * s.open); rimM.opacity = s.plane * s.open * 0.95;
+      plat.visible = s.plateau > 0.02; plat.scale.set(1, Math.max(0.001, s.plateau * 0.42), 1);
+      peak.visible = s.peak > 0.02; peak.scale.set(1, Math.max(0.001, s.peak * 0.78), 1);
+      /* the beam of attention */
+      if (s.beam > 0.02 && m !== 'screen') {
+        const a = W(you, 'eyes'), b = F.beam === 2 ? wp(notes) : W(her, 'eyes');
+        tA.set(a[0] - b[0], a[1] - b[1], a[2] - b[2]); const L = tA.length();
+        beam.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); beam.quaternion.setFromUnitVectors(UP, tA.normalize()); beam.scale.set(1, L, 1);
+        beam.visible = true; beamM.opacity = 0.2 * s.beam;
+      } else beam.visible = false;
+      weM.opacity = s.we * 0.85; we.visible = s.we > 0.02;
+      /* beads */
+      main.updateMatrixWorld();
+      placeBeads(F.flows ? F.flows.split(' ').filter((k) => !(m === 'screen' && k !== 'screen' && k !== 'sim' && k !== 'up')) : [], clock);
+      /* heart traces */
+      const showTr = !!F.ecg && m === 'room';
+      trY.visible = trH.visible = trBack.visible = showTr;
+      if (showTr) {
+        HB.acc += RM ? 1 : dt * 60;
+        while (HB.acc >= 1) { HB.acc -= 1; HB.histY.shift(); HB.histY.push(ecgShape(HB.pY)); HB.histH.shift(); HB.histH.push(ecgShape(HB.pH)); }
+        if (RM) { for (let i = 0; i < traceN; i++) { const ph = (i / 52) % 1; HB.histY[i] = ecgShape(ph); HB.histH[i] = ecgShape(F.sync ? ph : (i / 40 + 0.3) % 1); } }
+        [[trY, HB.histY, 2.12], [trH, HB.histH, 1.84]].forEach(([tr, h, y0]) => { const a = tr.geometry.attributes.position; for (let i = 0; i < traceN; i++) a.setXYZ(i, -0.92 + 1.84 * i / (traceN - 1), y0 + h[i] * 0.1, -0.3); a.needsUpdate = true; });
+        pq('tY', 'area', 'Your heart', [-0.98, 2.24, -0.3]); pq('tH', 'area', 'Her heart', [-0.98, 1.72, -0.3]);
+        pq('tS', 'ttl', F.sync ? 'Falling into step' : 'Each its own pace', [0.55, 2.42, -0.3], F.sync ? COL.green : COL.grey);
+      }
+      /* labels */
+      if (F.who && m !== 'screen') { pq('wy', 'who', 'You', W(you, 'top')); if (!F.herAway) pq('wh', 'who', 'Your client', W(her, 'top')); }
+      else if (F.who) pq('wy', 'who', 'You', W(you, 'top'));
+      if (F.say) pq('say', 'say' + (F.say.hot ? ' hot' : ''), F.say.t, F.say.who === 'you' ? wp(you.A.top, 0.2) : wp(her.A.top, 0.2));
+      if (F.think) pq('think', 'think', F.think, wp(you.A.top, 0.24, -0.15));
+      const SIGNS = { heart: ['Heart racing', you.A.heart], foot: ['Foot tapping', you.feet[0]], head: ['Pressure in your head', you.A.brain], braced: ['Braced', you.A.chest], helpless: ['Sinking', you.A.chest] };
+      (F.signs || []).forEach((k) => SIGNS[k] && pq('sg' + k, 'sign', SIGNS[k][0], wp(SIGNS[k][1])));
+      const HSIGNS = { eyes: ['Eyes covered', her.A.eyes], breath: ['Fast breathing', her.A.chest], foot: ['Foot tapping', her.feet[0]], quiet: ['Goes quiet', her.A.mouth], closed: ['Closed', her.A.chest], open: ['Opening up', her.A.chest] };
+      (F.herSigns || []).forEach((k) => HSIGNS[k] && pq('hs' + k, 'sign', HSIGNS[k][0], wp(HSIGNS[k][1])));
+      if (F.sig && m === 'room') {
+        pq('s1', 'sig', 'Eye contact', W(her, 'eyes'), null); pq('s2', 'sig', 'Face', wp(her.A.eyes, 0.08));
+        pq('s3', 'sig', 'Voice', W(her, 'mouth')); pq('s4', 'sig', 'Posture', wp(her.A.chest));
+        pq('s5', 'sig', 'Gesture', wp(her.hands[0])); if (!phone()) pq('s6', 'sig', 'Timing', arc(W(her, 'eyes'), W(you, 'eyes'))[4]);
+      }
+      const PH = { perceive: ['1 Perceive: sponge cells', you.A.sponge], simulate: ['2 Simulate: your body shifts', you.A.heart], sense: ['3 Sense: the insula’s maps', you.A.insula], attribute: ['4 “I feel sad… is she?”', you.A.pfc] };
+      if (F.phase && PH[F.phase]) pq('ph', 'area now', PH[F.phase][0], wp(PH[F.phase][1]));
+      if (s.plane > 0.5) pq('pl', 'area', s.plateau > 0.3 || s.peak > 0.3 ? 'Your plane' : 'The plane: open', [planeC.x + dir.x * 0.5, 0.02, planeC.z + dir.z * 0.5 + 0.35]);
+      if (s.plateau > 0.5 && F.plateauTag) pq('pt', 'area now', F.plateauTag, [platAt.x, s.plateau * 0.42 + 0.08, platAt.z]);
+      if (s.peak > 0.5 && F.peakTag) pq('pk', 'area now', F.peakTag, [peakAt.x, s.peak * 0.78 + 0.08, peakAt.z]);
+      if (s.we > 0.6) pq('we', 'ttl', 'We', [0, 0.04, 0.85], COL.gold);
+      if (F.tag) pq('tag', 'ttl', F.tag.t, F.tag.at === 'her' ? wp(her.A.chest, -0.35, 0, 0.25) : wp(you.A.chest, -0.35, 0, 0.25), F.tag.col || COL.clay);
+      if (m === 'screen' && F.scr) {
+        const SCRT = { loss: [['Head and shoulders only', [0, 0.2, 0]], ['Your own face, watching', [0.12, 0.05, 0]], ['A private room is hard to find', [-0.1, 0.32, 0]]], gain: [['Her face, close up', [0, 0.2, 0]], ['Her home, her world', [-0.12, 0.32, 0]]] }[F.scr] || [];
+        SCRT.forEach(([t, o], i) => pq('sc' + i, 'area now', t, wp(screenFace, o[1], o[0], o[2])));
+      }
+    }
+    if (m === 'bowl') { bowl.rotation.y = RM ? 0.6 : clock * 0.25; pq('bw', 'ttl', 'Two colours, not blended', [BOWL_AT[0], 0.98, 0], COL.green); }
+
+    /* ---- camera: glide toward where it wants to be ---- */
+    const w = wantCam(), key = m + (F.ecg ? 'e' : ''); const jump = !camInit || RM || (lastKey && (lastKey === 'bowl') !== (key === 'bowl'));
+    const k = jump ? 1 : 1 - Math.exp(-dt * 3.2); lastKey = key;
+    camPos.lerp(tmp.set(w.pos[0], w.pos[1], w.pos[2]), k); camTgt.lerp(tmp.set(w.tgt[0], w.tgt[1], w.tgt[2]), k);
+    camNeed = [lerp(camNeed[0], w.need[0], k), lerp(camNeed[1], w.need[1], k)]; camInit = true;
+    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(camTgt);
+    const vr = viewRect(), asp = vr.w / vr.h, dist = Math.max(0.3, camPos.distanceTo(camTgt)), tv = Math.max(camNeed[1], camNeed[0] / asp) / dist / ST.zoom;
+    frame(vr, Wd, Hh, tv);
+    main.updateMatrixWorld(); cam.updateMatrixWorld();   /* so labels use this frame's camera, also with reduced motion */
+    LQ.forEach((a) => put(a[0], a[1], a[2], a[3], used, a[4]));
+    R.setClearColor(bgFor(), 1); R.clear(); R.render(main, cam);
+    for (const key2 in labEls) if (!used.has(key2)) labEls[key2].style.display = 'none';
+  };
+  X.anim = () => !RM && (ST.mode === 'bowl' || !!ST.F.flows || ST.F.tapYou || ST.F.tapHer || ST.F.ecg || ST.F.hrYou > 0 || ST.F.tear || true);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+
+/* ================= the flat picture, when 3D isn't available: the same states, drawn in 2D ================= */
+const ftxt = (x, y, t, col = isDark() ? '#EEE8DC' : '#1E4D47', size = 12, w = 700, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${w}" fill="${col}">${esc(t)}</text>`;
+let FW = 9999;
+function fpill(x, y, t, col = '#1E4D47', size = 12) { const w = t.length * size * 0.56 + 16; x = clamp(x, w / 2 + 4, FW - w / 2 - 4); return `<rect x="${x - w / 2}" y="${y - size - 3}" width="${w}" height="${size + 10}" rx="${(size + 10) / 2}" fill="#F6F1E7" stroke="${col}" stroke-width="1.5"/>${ftxt(x, y, t, col, size)}`; }
+/* one seated figure, side on; dir 1 faces right, -1 faces left. Returns the drawing and its key points. */
+function fprof(cx, base, u, pose, col, dir, o = {}) {
+  const p = P[pose] || P.sit, lean = (p.lean || 0) * 1.6, hx = (p.headX || 0);
+  const hipY = base - 0.5 * u, hip = [cx, hipY];
+  const top = [cx + Math.sin(lean) * 0.6 * u * dir, hipY - Math.cos(lean) * 0.6 * u];
+  const hd = [top[0] + Math.sin(lean + hx * 0.6) * 0.22 * u * dir, top[1] - Math.cos(lean + hx * 0.6) * 0.22 * u];
+  const knee = [cx + 0.42 * u * dir, hipY + 0.02 * u], foot = [cx + 0.46 * u * dir, base - (o.tap ? 0.03 * u : 0)];
+  const sh = [top[0] - 0.02 * u * dir, top[1] + 0.06 * u];
+  const handFor = {
+    sitCover: [hd[0] + 0.12 * u * dir, hd[1] + 0.02 * u], sitClosed: [sh[0] + 0.14 * u * dir, sh[1] + 0.16 * u], sitHeart: [sh[0] + 0.1 * u * dir, sh[1] + 0.14 * u],
+    sitBack: [cx - 0.08 * u * dir, hipY + 0.02 * u], sitNotes: [cx + 0.3 * u * dir, hipY - 0.06 * u], sitTalk: [sh[0] + 0.3 * u * dir, sh[1] + 0.06 * u], sitSlump: [cx + 0.04 * u * dir, hipY + 0.06 * u]
+  };
+  const hand = handFor[pose] || [cx + 0.36 * u * dir, hipY - 0.04 * u];
+  const elbow = [(sh[0] + hand[0]) / 2 - 0.04 * u * dir, Math.max(sh[1], hand[1]) + 0.08 * u];
+  const op = o.op || 0.55, sw = (k) => (k * u).toFixed(1);
+  const fill = o.fill || col;
+  let s = `<g stroke="${fill}" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="${op}">`;
+  s += `<line x1="${hip[0]}" y1="${hip[1]}" x2="${top[0]}" y2="${top[1]}" stroke-width="${sw(0.3)}"/>`;
+  s += `<polyline points="${hip[0]},${hip[1]} ${knee[0]},${knee[1]} ${foot[0]},${foot[1]}" stroke-width="${sw(0.12)}"/>`;
+  s += `<polyline points="${sh[0]},${sh[1]} ${elbow[0]},${elbow[1]} ${hand[0]},${hand[1]}" stroke-width="${sw(0.08)}"/></g>`;
+  s += `<circle cx="${hd[0]}" cy="${hd[1]}" r="${0.15 * u}" fill="${fill}" opacity="${op}"/>`;
+  const heart = [top[0] + 0.03 * u * dir, top[1] + 0.3 * u], gut = [hip[0] + 0.02 * u * dir, hipY - 0.08 * u], brain = [hd[0] - 0.01 * u * dir, hd[1] - 0.02 * u];
+  s += `<circle cx="${brain[0]}" cy="${brain[1]}" r="${0.085 * u}" fill="#9DB4AA" opacity=".9"/><circle cx="${heart[0]}" cy="${heart[1]}" r="${0.045 * u}" fill="#C2603A"/><ellipse cx="${gut[0]}" cy="${gut[1]}" rx="${0.08 * u}" ry="${0.05 * u}" fill="#D9B98A" opacity=".9"/>`;
+  s += `<line x1="${hip[0] - 0.08 * u * dir}" y1="${hipY}" x2="${top[0] - 0.08 * u * dir}" y2="${top[1] + 0.04 * u}" stroke="#B9A78E" stroke-width="2"/>`;
+  const pts = { eyes: [hd[0] + 0.14 * u * dir, hd[1] - 0.02 * u], mouth: [hd[0] + 0.13 * u * dir, hd[1] + 0.07 * u], top: [hd[0], hd[1] - 0.24 * u], heart, gut, brain,
+    pfc: [hd[0] + 0.07 * u * dir, hd[1] - 0.03 * u], insula: [brain[0] + 0.02 * u * dir, brain[1] + 0.02 * u], spineLow: [hip[0] - 0.08 * u * dir, hipY], spineTop: [top[0] - 0.08 * u * dir, top[1] + 0.04 * u], chest: heart, foot, hand };
+  return { s, pts };
+}
+function fpath(pts, col, n = 4) {
+  let s = `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 5" opacity=".8"/>`;
+  for (let i = 1; i <= n; i++) { const t = i / (n + 1), idx = t * (pts.length - 1), a = Math.floor(idx), f = idx - a, b = Math.min(pts.length - 1, a + 1); s += `<circle cx="${lerp(pts[a][0], pts[b][0], f)}" cy="${lerp(pts[a][1], pts[b][1], f)}" r="4.5" fill="${col}"/>`; }
+  return s;
+}
+const fcurve = (a, b, lift = 26) => { const out = []; for (let i = 0; i <= 10; i++) { const t = i / 10, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - lift; out.push([(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * mx + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * my + t * t * b[1]]); } return out; };
+function drawFlat() {
+  const fe = flat; if (!fe.clientWidth) return;
+  const vw = fe.clientWidth, vh = fe.clientHeight; FW = vw;
+  const m = ST.mode, F = ST.F, dark = isDark(), ink = dark ? '#EEE8DC' : '#1E4D47', line = dark ? '#55706A' : '#B9C7C0';
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg">`;
+  const top = (F.bar && phone()) ? 100 : 64, floorY = vh - 34, mid = vw / 2;
+  if (m === 'bowl') {
+    const r = Math.min(vw * 0.3, (vh - top) * 0.45), cy = top + (vh - top) * 0.45;
+    s += `<defs><clipPath id="bc"><path d="M${mid - r} ${cy} A ${r} ${r * 0.85} 0 0 0 ${mid + r} ${cy} Z"/></clipPath></defs>`;
+    s += `<g clip-path="url(#bc)"><rect x="${mid - r}" y="${cy - 2}" width="${2 * r}" height="${r}" fill="#6E8F86"/>`;
+    for (let i = -6; i < 8; i++) s += `<path d="M${mid - r + i * r * 0.3} ${cy} q ${r * 0.25} ${r * 0.5} ${r * 0.1} ${r}" stroke="#C2603A" stroke-width="${r * 0.09}" fill="none"/>`;
+    s += `</g><ellipse cx="${mid}" cy="${cy}" rx="${r}" ry="${r * 0.18}" fill="#EDE6D8" stroke="#6E8F86" stroke-width="3"/>`;
+    s += fpill(mid, top + 16, 'Two colours, not blended', '#3E8E74', 13);
+  } else {
+    const u = Math.min((floorY - top - 30) / 1.25, vw / 3.6), base = floorY;
+    const yx = mid - 0.95 * u, hx = mid + 0.95 * u;
+    s += `<line x1="0" y1="${base}" x2="${vw}" y2="${base}" stroke="${line}" stroke-width="2"/>`;
+    /* chairs */
+    const chairF = (x, d, c) => `<rect x="${x - 0.12 * u * d - (d < 0 ? 0.5 * u : 0)}" y="${base - 0.46 * u}" width="${0.5 * u}" height="${0.1 * u}" rx="4" fill="${c}" opacity=".7" transform="translate(${d < 0 ? 0.24 * u : 0},0)"/><rect x="${x - 0.2 * u * d - 0.05 * u}" y="${base - 1.0 * u}" width="${0.1 * u}" height="${0.62 * u}" rx="4" fill="${c}" opacity=".7"/>`;
+    s += chairF(yx, 1, '#8E7A62');
+    if (m !== 'screen') s += chairF(hx, -1, '#7E948B');
+    /* the plane under your chair */
+    if (sm.plane > 0.3) {
+      s += `<ellipse cx="${yx + 0.2 * u}" cy="${base + 4}" rx="${0.85 * u}" ry="${0.1 * u}" fill="#DCEBE3" stroke="${sm.open > 0.5 ? '#D9A43A' : line}" stroke-width="${sm.open > 0.5 ? 3 : 1.5}"/>`;
+      if (sm.plateau > 0.3) { const h = sm.plateau * 0.35 * u, x0 = yx - 0.5 * u; s += `<rect x="${x0 - 0.18 * u}" y="${base - h}" width="${0.36 * u}" height="${h}" fill="#D9B98A"/>`; if (F.plateauTag) s += fpill(x0, base - h - 8, F.plateauTag, '#C2603A', 11); }
+      if (sm.peak > 0.3) { const h = sm.peak * 0.6 * u, x0 = yx - 0.82 * u; s += `<polygon points="${x0 - 0.1 * u},${base} ${x0 + 0.1 * u},${base} ${x0},${base - h}" fill="#C2603A"/>`; if (F.peakTag) s += fpill(x0, base - h - 8, F.peakTag, '#C2603A', 11); }
+    }
+    if (sm.we > 0.3 && m !== 'screen') s += `<ellipse cx="${mid}" cy="${base + 2}" rx="${1.55 * u}" ry="${0.16 * u}" fill="none" stroke="#D9A43A" stroke-width="3"/>` + fpill(mid, base + 0.16 * u + 6, 'We', '#D9A43A', 12);
+    const yc = cTmpHex(COL.you, COL.her, sm.fuse, sm.shut);
+    const Y = fprof(yx, base, u, F.you, yc, 1, { tap: F.tapYou && !RM, fill: yc });
+    let H = null;
+    if (m !== 'screen' && !F.herAway) H = fprof(hx, base, u, F.her, COL.her, -1, { tap: F.tapHer && !RM });
+    /* glows */
+    if (sm.press > 0.3 || sm.alarm > 0.3) s += `<circle cx="${Y.pts.brain[0]}" cy="${Y.pts.brain[1]}" r="${0.2 * u}" fill="#C2603A" opacity=".3"/>`;
+    if (sm.comp > 0.3) s += `<circle cx="${Y.pts.pfc[0]}" cy="${Y.pts.pfc[1]}" r="${0.12 * u}" fill="#F2C86E" opacity=".6"/>`;
+    if (sm.felt > 0.3) s += `<circle cx="${Y.pts.heart[0]}" cy="${Y.pts.heart[1]}" r="${0.16 * u}" fill="#E8B27A" opacity=".45"/>`;
+    if (H && (sm.herFelt > 0.3 || sm.trust > 0.3)) s += `<circle cx="${H.pts.heart[0]}" cy="${H.pts.heart[1]}" r="${(0.14 + 0.06 * sm.trust) * u}" fill="#F2C86E" opacity=".55"/>`;
+    s += Y.s + (H ? H.s : '');
+    if (sm.notes > 0.5) s += `<rect x="${Y.pts.hand[0] - 10}" y="${Y.pts.hand[1] - 6}" width="22" height="6" fill="#F6F1E7" stroke="#47524F"/>`;
+    if (H && sm.tear > 0.5) s += `<circle cx="${H.pts.eyes[0] - 2}" cy="${H.pts.eyes[1] + 10}" r="3" fill="#7FB0C4"/>`;
+    /* the laptop */
+    let scrPt = null;
+    if (m === 'screen') {
+      const lx = yx + 0.95 * u, sy = base - 0.62 * u;
+      s += `<line x1="${lx}" y1="${base}" x2="${lx}" y2="${sy}" stroke="#47524F" stroke-width="3"/><rect x="${lx - 0.3 * u}" y="${sy - 4}" width="${0.6 * u}" height="6" fill="#B08A62"/>`;
+      s += `<rect x="${lx - 0.04 * u}" y="${sy - 0.42 * u}" width="${0.5 * u}" height="${0.34 * u}" rx="4" fill="#EDE6D8" stroke="#2B3533" stroke-width="3"/>`;
+      s += `<circle cx="${lx + 0.21 * u}" cy="${sy - 0.3 * u}" r="${0.07 * u}" fill="#C9A77E"/><path d="M${lx + 0.08 * u} ${sy - 0.1 * u} q ${0.13 * u} ${-0.16 * u} ${0.26 * u} 0" fill="#C9A77E"/><rect x="${lx + 0.33 * u}" y="${sy - 0.18 * u}" width="${0.1 * u}" height="${0.07 * u}" fill="#1E4D47"/>`;
+      scrPt = [lx + 0.1 * u, sy - 0.26 * u];
+      if (F.scr === 'loss') ['Head and shoulders only', 'Your own face, watching', 'A private room is hard to find'].forEach((t, i) => (s += fpill(lx + 0.2 * u, top + 16 + i * 26, t, '#C2603A', 11)));
+      if (F.scr === 'gain') ['Her face, close up', 'Her home, her world'].forEach((t, i) => (s += fpill(lx + 0.2 * u, top + 16 + i * 26, t, '#3E8E74', 11)));
+    }
+    /* attention */
+    if (sm.beam > 0.3 && H) { const b = F.beam === 2 ? Y.pts.hand : H.pts.eyes; s += `<polygon points="${Y.pts.eyes[0]},${Y.pts.eyes[1]} ${b[0]},${b[1] - 12} ${b[0]},${b[1] + 12}" fill="#F2C86E" opacity=".25"/>`; }
+    /* beads */
+    const fl = (F.flows || '').split(' ').filter(Boolean);
+    const FP = {
+      in: () => H && fpath(fcurve(H.pts.eyes, Y.pts.eyes), '#C2603A'),
+      miss: () => H && fpath(fcurve(H.pts.eyes, [mid, base - 0.15 * u], 20), '#C2603A', 3),
+      bounce: () => H && fpath(fcurve(H.pts.eyes, Y.pts.eyes).concat([[Y.pts.eyes[0] + 14, Y.pts.eyes[1] + 40], [Y.pts.eyes[0] + 26, base]]), '#C2603A', 4),
+      sim: () => fpath([Y.pts.eyes, Y.pts.brain, Y.pts.spineTop, Y.pts.heart, Y.pts.gut], '#C2603A', 4),
+      up: () => fpath([Y.pts.gut, Y.pts.spineLow, Y.pts.spineTop, Y.pts.insula, Y.pts.pfc], '#3E8E74', 4),
+      out: () => H && fpath(fcurve(Y.pts.mouth, H.pts.eyes, 18), '#D9A43A'),
+      herIn: () => H && fpath([H.pts.eyes, H.pts.brain, H.pts.heart], '#D9A43A', 2),
+      echo: () => H && fpath(fcurve(H.pts.mouth, Y.pts.eyes).concat(fcurve(Y.pts.eyes, H.pts.eyes, 10).slice(1)), '#C2603A', 5),
+      mine: () => H && fpath(fcurve(Y.pts.mouth, H.pts.eyes, 18), '#6E8F86'),
+      screen: () => scrPt && fpath([scrPt, Y.pts.eyes], '#C2603A', 3)
+    };
+    fl.forEach((k) => { const r = FP[k] && FP[k](); if (r) s += r; });
+    /* heart traces: a still picture here */
+    if (F.ecg && H) {
+      const tw = Math.min(vw - 40, 2.2 * u), tx = mid - tw / 2, rows = [[top + 26, 0, COL.you, 'Your heart'], [top + 62, F.sync ? 0 : 0.37, COL.her, 'Her heart']];
+      rows.forEach(([y0, off, c, t]) => { let d = ''; for (let i = 0; i <= 120; i++) { const ph = ((i / (F.sync ? 30 : (t === 'Your heart' ? 30 : 23))) + off) % 1; d += `${i ? 'L' : 'M'}${tx + tw * i / 120} ${y0 - ecgShape(ph) * 20}`; } s += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>` + ftxt(tx, y0 + 14, t, ink, 11, 700, 'start'); });
+      s += fpill(mid, top + 8, F.sync ? 'Falling into step' : 'Each its own pace', F.sync ? '#3E8E74' : '#7D8A86', 12);
+    }
+    /* words */
+    const L = [];
+    if (F.who) { L.push(fpill(Y.pts.top[0], Y.pts.top[1], 'You', '#1E4D47', 12)); if (H) L.push(fpill(H.pts.top[0], H.pts.top[1], 'Your client', '#1E4D47', 12)); }
+    if (F.say) L.push(fpill(F.say.who === 'you' ? Y.pts.top[0] + 20 : (H ? H.pts.top[0] - 20 : mid), (F.ecg ? top + 96 : top + 18), F.say.t.replace(/<[^>]+>/g, ''), F.say.hot ? '#C2603A' : '#1E4D47', 13));
+    if (F.think) L.push(fpill(Y.pts.top[0] + 10, top + (F.say ? 44 : 18), F.think.replace(/<[^>]+>/g, ''), '#1E4D47', 12));
+    const PHT = { perceive: '1 Perceive: sponge cells', simulate: '2 Simulate: your body shifts', sense: '3 Sense: the insula’s maps', attribute: '4 “I feel sad… is she?”' };
+    if (F.phase) L.push(fpill(Y.pts.eyes[0] + 30, Y.pts.heart[1] + 0.32 * u, PHT[F.phase], '#C2603A', 12));
+    const SG = { heart: 'Heart racing', foot: 'Foot tapping', head: 'Pressure in your head', braced: 'Braced', helpless: 'Sinking' };
+    (F.signs || []).forEach((k, i) => L.push(fpill(Y.pts.heart[0] - 0.2 * u, Y.pts.heart[1] + 18 + i * 24, SG[k] || k, '#C2603A', 11)));
+    const HS = { eyes: 'Eyes covered', breath: 'Fast breathing', foot: 'Foot tapping', quiet: 'Goes quiet', closed: 'Closed', open: 'Opening up' };
+    if (H) (F.herSigns || []).forEach((k, i) => L.push(fpill(H.pts.heart[0] + 0.2 * u, H.pts.heart[1] + 18 + i * 24, HS[k] || k, '#C2603A', 11)));
+    if (F.sig && H) ['Eye contact', 'Face', 'Voice', 'Posture', 'Gesture', 'Timing'].forEach((t, i) => L.push(fpill(hx + 0.55 * u, top + 16 + i * 24, t, '#C2603A', 11)));
+    if (F.tag) L.push(fpill(F.tag.at === 'her' && H ? H.pts.heart[0] : Y.pts.heart[0], base - 0.08 * u, F.tag.t, F.tag.col || '#C2603A', 12));
+    s += L.join('');
+  }
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = s + '</svg>';
+}
+function cTmpHex(a, b, t, g) {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16), pg = 0x9AA3A0;
+  const ch = (p, sh) => (p >> sh) & 255;
+  const c = [16, 8, 0].map((sh) => Math.round(lerp(lerp(ch(pa, sh), ch(pb, sh), t * 0.9), ch(pg, sh), g * 0.8)));
+  return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+}
+/* ================= lesson helpers (shared with Chapters 19 to 26) ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 6;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.innerHTML = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else if (o[2] === false) { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function reflect(el, q, opts, onAny) { quiz(el, q, opts.map((o) => [o[0], o[1]]), null, onAny); }
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex (or several), rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    const ok = Array.isArray(r[1]) ? r[1].includes(+b.dataset.j) : +b.dataset.j === r[1];
+    if (ok) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.innerHTML = r[2]; onEach && onEach(+row.dataset.i, +b.dataset.j); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.innerHTML = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* the browser's own voice, for the practice only; off unless you turn it on, and every line is on the screen too */
+let voiceOn = false;
+const canSpeak = 'speechSynthesis' in window;
+function speak(html) { if (!voiceOn || !canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(html.replace(/<[^>]+>/g, '').replace(/[“”]/g, '')); u.rate = 0.86; speechSynthesis.speak(u); } catch (_) {} }
+const hush = () => { try { canSpeak && speechSynthesis.cancel(); } catch (_) {} };
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx(); speak(t);
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); hush(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+
+/* ---------------- setting the scene for a screen ---------------- */
+function stage(o = {}) {
+  ST.mode = o.mode || 'room'; ST.F = Object.assign(mkF(), o.F || {});
+  ST.yaw = 0; ST.pitch = 0; ST.zoom = 1;
+  partBar(); placeOverlays(); dirty();
+}
+const setF = (o) => { Object.assign(ST.F, o); partBar(); placeOverlays(); dirty(); };
+const pickBind = (sel, fn) => screenEl.querySelectorAll(sel + ' button').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll(sel + ' button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset.k, b); }));
+
+/* ---------------- states of the room ---------------- */
+const ALL = { you: 'sitIn', her: 'sitOpen', plane: 1, open: 1, beam: 1, flows: 'in sim up out herIn', we: 1, felt: 1, herFelt: 1, trust: 1, bar: 1, lit: 4 };
+const ALL_QUIET = Object.assign({}, ALL, { flows: 'in out' });
+const COVER = { her: 'sitCover', brHer: 1, hrHer: 1, tapHer: 1 };                                   /* DM-0747 */
+const SENSED = Object.assign({}, COVER, { hrYou: 1, tapYou: 1, press: 1, signs: ['heart', 'foot', 'head'] });
+const BROKEN = {
+  P: { you: 'sitNotes', notes: 1, her: 'sitClosed', plane: 1, open: 0, peak: 1, peakTag: 'My first idea', beam: 2, flows: 'miss', bar: 1, lit: 4, broke: 'P' },
+  A: { you: 'sit', her: 'sitClosed', plane: 1, open: 1, beam: 0, flows: 'bounce', bar: 1, lit: 4, broke: 'A' },
+  R: { you: 'sit', her: 'sitBack', plane: 1, open: 1, beam: 1, flows: 'in sim up', bar: 1, lit: 4, broke: 'R', tag: { at: 'you', t: 'Moved, but it doesn’t show' } }
+};
+const CAP = {
+  P: '<b>Presence:</b> the open plane under your chair. No fixed idea in the way.',
+  A: '<b>Attunement:</b> her signals come in through your eyes and move through your body.',
+  R: '<b>Resonance:</b> your face and voice carry it back to her. A loop: two become a “we”.',
+  T: '<b>Trust:</b> she opens up. Safe enough to rely on you.'
+};
+const PIECE = {
+  P: { lit: 1, plane: 1, open: 1, beam: 1, flows: '', we: 0, felt: 0, herFelt: 0, trust: 0, her: 'sitClosed', you: 'sit' },
+  A: { lit: 2, plane: 1, open: 1, beam: 1, flows: 'in sim up', we: 0, felt: 0, herFelt: 0, trust: 0, her: 'sitClosed', you: 'sit' },
+  R: { lit: 3, plane: 1, open: 1, beam: 1, flows: 'in sim up out herIn', we: 1, felt: 1, herFelt: 1, trust: 0, her: 'sit', you: 'sitIn' },
+  T: Object.assign({}, ALL)
+};
+function playPART(capt = true) {
+  clearTimers(); hideCap();
+  setF({ bar: 1, lit: 0, broke: '', plane: 1, open: 0, beam: 0, flows: '', we: 0, felt: 0, herFelt: 0, trust: 0, you: 'sit', her: 'sitClosed', tag: null, peak: 0, plateau: 0 });
+  [[500, 'P'], [3900, 'A'], [7400, 'R'], [10900, 'T']].forEach(([t, k]) => later(() => { setF(PIECE[k]); if (capt) caption(CAP[k], 3300); }, t));
+}
+
+/* ================= the lesson ================= */
+const done = {};
+let sayPick = -1;     /* what you said in the session; kept only while the page is open */
+const SAY = [
+  'Softly: “It was a hard weekend.”',
+  '“Tell me what happened.”',
+  '“Let’s pause and find a calm place first.”',
+  'Nothing yet. You wait with her.'
+];
+const S = [];
+const NSTEP = 8;
+const stepTag = (n) => layer(3, `step ${n} of ${NSTEP}`);
+
+/* ---------------- Part 1: the session, the gist and the shape ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Go to the session', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 10, before your client arrives.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? What you need</b>
+   <p>This is a Part 3 chapter, for therapists and other professionals. Clinical words are explained the first time, and the <b>Words</b> button has them all.</p>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws mostly on his book <i>The Mindful Therapist</i>, with <i>The Developing Mind</i>, his <i>Pocket Guide</i>, <i>Brainstorm</i>, <i>Aware</i>, a book he co-edited for clinicians, and his course.</p>
+   <p><b>Chapter 6, the Wheel of Awareness.</b> The hub is the knowing, the rim is everything you can know, and the spoke is your attention. Mindsight is seeing the inner world, your own and other people’s.</p>
+   <p><b>Chapter 10, Rupture and Repair.</b> A child who is seen, safe and soothed comes to feel secure. Ruptures happen in every close relationship, and a repair can leave two people closer than before.</p></div>`,
+  enter() { stage({ F: { her: 'sit', you: 'sit' } }); },
+  bind() { quiz($('#q'), 'In Chapter 10, what helps a child come to feel secure?', [
+    ['Being praised whenever they do well.', 'Praise is nice, but this is about being seen and calmed. Try again.', false],
+    ['Being seen, safe and soothed, again and again.', 'Yes. Seen, safe and soothed add up to secure. This chapter is about offering that in a therapy room.', true],
+    ['Being left to calm down alone.', 'That’s the opposite: being soothed by someone. Try again.', false]], () => pass()); } });
+
+S.push({ id: 'scene', part: 1, name: 'In session', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>In session</h2>
+  <p class="key">You’re the therapist. This moment comes from one of Siegel’s own sessions.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>What do you say?</b>
+   <p class="small">There’s no wrong answer. Your choice comes back at the end, and nothing is saved.</p>
+   <div class="opts" id="pk">${SAY.map((p, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${p}</button>`).join('')}</div>
+   <p class="fb" id="pfb" role="status"></p></div>`,
+  enter() { stage({ F: { her: 'sit', you: 'sit' } }); },
+  bind() {
+    paced($('#pc'), [
+      ['A session. Your client is thirty.', 3400],
+      ['You ask how her visit with her mother went.', 3800, () => setF({ say: { who: 'you', t: '“How was the visit with your mother?”' } })],
+      ['She falls silent. She looks down.', 3800, () => setF({ say: null, her: 'sitDown', herSigns: ['quiet'] })],
+      ['She covers her eyes. Her breathing speeds up. Her foot starts to tap.', 4800, () => setF(Object.assign({ herSigns: ['eyes', 'breath', 'foot'] }, COVER))],
+      ['Then you notice yourself.', 3000, () => setF({ herSigns: null })],
+      ['Your heart is racing. Your own foot is tapping. There’s pressure in your head.', 5400, () => setF(SENSED)],
+      ['She hasn’t said a word yet.', 3600]
+    ], () => { setF(SENSED); $('#q').hidden = false; later(() => reveal($('#q')), 150); });
+    screenEl.querySelectorAll('#pk .opt').forEach((b) => (b.onclick = () => {
+      sayPick = +b.dataset.i; screenEl.querySelectorAll('#pk .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#pfb').textContent = 'Hold on to that. We’ll come back to this session at the end.'; reveal($('#pfb')); pass();
+    }));
+  } });
+
+const KNOWN = ['Their eyes stayed with you', 'Their face moved with yours', 'Their voice softened', 'They leaned in', 'They didn’t rush you', 'The words they chose'];
+S.push({ id: 'known', part: 1, name: 'Something you know', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Start from something you know</h2>
+  <p class="key">You can tell when someone is really with you.</p>
+  <p>Think of a time someone truly listened to you. Not just heard you: listened.</p>
+  <div class="try"><b>How could you tell? Tap all that fit.</b><div class="chips" id="kc">${KNOWN.map((t, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${t}</button>`).join('')}</div></div>
+  <div class="aha" id="got" hidden><b>Most of it isn’t words</b><p>Siegel lists the signals that carry a person’s inner world: eye contact, facial expression, tone of voice, posture, gesture, and the timing and intensity of a response. When you sensed someone taking you in like that, you felt what he calls <b>feeling felt</b>.</p></div>`,
+  enter() { stage({ F: { her: 'sitTalk', you: 'sitIn', beam: 1, flows: 'in', sig: 1 } }); },
+  bind() {
+    screenEl.querySelectorAll('#kc .opt').forEach((b) => (b.onclick = () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); got(); pass(); }));
+  } });
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The gist</h2>
+  <p class="gist">In therapy, who you are in the room helps as much as anything you do. Siegel calls it PART: be Present, Attune, Resonate, and Trust grows. Each one builds on the one before.</p>
+  <p>Watch the four letters light up on the model, one after another.</p>
+  <div class="row"><button type="button" class="btn ghost" id="play">Watch PART</button></div>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ F: { bar: 1, lit: 0, her: 'sitClosed' } }); },
+  bind() {
+    $('#play').onclick = () => playPART();
+    quiz($('#q'), 'Checkpoint: your client finally opens up and trusts you. Where did that trust come from?', [
+      ['From your clear explanation of how therapy works.', 'Explaining can help later. Trust comes from something else first. Try again.', false],
+      ['From you being present, tuning in, and letting what she felt reach you.', 'Yes. Siegel says presence, attunement and resonance create trust.', true],
+      ['From staying neutral, so nothing she says moves you.', 'Being moved, and letting her see it, is part of what builds trust. Try again.', false]], () => { setF(ALL_QUIET); pass(); });
+  } });
+
+S.push({ id: 'predict', part: 1, name: 'Extra: what predicts outcome?', next: 'Next', gate: false,
+  html: () => `${ptag(1)}<h2>Extra: what predicts how clients do?</h2>
+  ${extraNote}
+  <p class="key">A guess, before the science.</p>
+  <div class="try" id="q"></div>
+  <div id="got" hidden>
+   <p>Across many studies of psychotherapy, whatever the technique, the relationship between therapist and client is among the strongest predictors of a good outcome. One review found that, apart from what clients bring, the biggest share comes from differences between therapists and from the relationship itself, whatever the school.</p>
+   <p>In John Norcross’s research, three ingredients stand out: the alliance, empathy (the most robust of the three), and agreeing on goals together, with feedback from the client.</p>
+   <div class="aha"><b>I had no idea</b><p>Patients of more empathic doctors got over a common cold faster, and their immune systems worked harder against it. Siegel’s reading: feeling felt builds trust, and trust helps the whole body.</p></div>
+   <p>So Siegel asks why the therapist’s presence, more than any technique, predicts so much. This chapter is his answer.</p>
+   ${deeper('<p>One more surprise. Siegel has asked over 85,000 therapists, across many disciplines and four continents, whether they ever had a lecture defining the mind. Fewer than 5% had had even one.</p>', 'One more surprise')}
+  </div>`,
+  enter() { stage({ F: Object.assign({}, ALL_QUIET) }); },
+  bind() {
+    const show = () => { got(); };
+    quiz($('#q'), 'Across many studies of therapy, which is among the strongest predictors of a good outcome?', [
+      ['The kind of therapy: its school and techniques.', 'A common guess. The research points somewhere else.', false],
+      ['The relationship between therapist and client.', 'Yes.', true],
+      ['How many years the therapist trained.', 'A common guess. The research points somewhere else.', false]], null, () => show());
+  } });
+
+const SHAPE_DONE = new Set();
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape</h2>
+  <div class="shape"><p><b>Presence:</b> you’re here and open, not locked onto a first idea.</p>
+  <p><b>Attunement:</b> you take in her signals, and they move through your own body.</p>
+  <p><b>Resonance:</b> what she feels changes you, she can see it, and that changes her.</p>
+  <p><b>Trust:</b> from all three, she feels safe enough to open up.</p></div>
+  <p class="small">Tap each one to see it on the model.</p>
+  <div class="pick" id="pk"><button type="button" data-k="P" aria-pressed="false">Presence</button><button type="button" data-k="A" aria-pressed="false">Attunement</button><button type="button" data-k="R" aria-pressed="false">Resonance</button><button type="button" data-k="T" aria-pressed="false">Trust</button></div>
+  <p class="what" id="wt" aria-live="polite"></p>`,
+  enter() { stage({ F: { bar: 1, lit: 0, her: 'sitClosed', plane: 1 } }); },
+  bind() {
+    pickBind('#pk', (k) => { clearTimers(); setF(Object.assign({ broke: '', tag: null, peak: 0 }, PIECE[k])); $('#wt').innerHTML = CAP[k]; SHAPE_DONE.add(k); if (SHAPE_DONE.size === 4) pass(); });
+    if (SHAPE_DONE.size === 4) pass();
+  } });
+
+const BRK = {
+  P: 'Without presence, the rest can’t start. You can be open without attuning, Siegel says, but it’s very hard to attune without being open. Her signals fall short, and everything after dims.',
+  A: 'You’re open, but you’re not taking her in. Her signals bounce off. Nothing reaches you to resonate with, so trust has nothing to grow from.',
+  R: 'You feel it, but she can’t tell. Resonance goes beyond understanding: she has to sense that she has changed you. Without that, she doesn’t feel felt, and trust stalls.',
+  all: 'All four, in order: trust grows.'
+};
+S.push({ id: 'shape2', part: 1, name: 'Break one', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>Break one</h2>
+  <p class="key">Each part needs the one before. Switch one off and watch the rest.</p>
+  <div class="pick" id="pk"><button type="button" data-k="P" aria-pressed="false">No presence</button><button type="button" data-k="A" aria-pressed="false">No attunement</button><button type="button" data-k="R" aria-pressed="false">No resonance</button><button type="button" data-k="all" aria-pressed="false">All four</button></div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  <div class="try"><b>Checkpoint: which part is this?</b><div id="srt"></div></div>
+  <p class="small">Only need the gist today? <button type="button" class="link" id="jump">Jump to the wrap-up</button></p>`,
+  enter() { stage({ F: Object.assign({}, ALL_QUIET) }); },
+  bind() {
+    pickBind('#pk', (k) => { setF(k === 'all' ? Object.assign({ broke: '', tag: null, peak: 0, notes: 0 }, ALL_QUIET) : Object.assign({ tag: null, peak: 0, notes: 0, we: 0, felt: 0, herFelt: 0, trust: 0 }, BROKEN[k])); $('#wt').innerHTML = BRK[k]; });
+    sortRows($('#srt'), [
+      ['You set aside your first idea and stay open to whatever comes.', 0, 'Yes: presence.', 'This one is about being open. Look again.'],
+      ['You notice her eyes drop, her voice go flat, her foot start to tap.', 1, 'Yes: attunement, taking in her signals.', 'This one is about taking her signals in. Look again.'],
+      ['Her sadness shows in your face, and she sees it there.', 2, 'Yes: resonance, changed and seen to be.', 'This one is about being changed, and her seeing it. Look again.'],
+      ['She lets her guard down and tells you more.', 3, 'Yes: trust, the state that grows from the other three.', 'This one is about her feeling safe. Look again.']
+    ], ['Presence', 'Attunement', 'Resonance', 'Trust'], () => pass());
+    $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'wrap'));
+  } });
+
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'PART is the part you play: be present, attune, resonate, and trust grows. Each needs the one before.'),
+  enter() { stage({ F: Object.assign({}, ALL_QUIET) }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2: presence, what shuts it off, attunement, your body ---------------- */
+const PRES = {
+  peak: ['<b>A fixed first idea:</b> a peak. It filters what comes next.', { plane: 1, open: 0, peak: 1, peakTag: 'My first idea', plateau: 0, beam: 0, you: 'sit' }],
+  plat: ['<b>A mood from earlier:</b> a plateau. It makes some thoughts likelier than others.', { plane: 1, open: 0, peak: 0, plateau: 1, plateauTag: 'A long day', beam: 0, you: 'sit' }],
+  plane: ['<b>Back to the plane:</b> both still there to visit, neither in charge. Open.', { plane: 1, open: 1, peak: 0, plateau: 0, beam: 1, you: 'sitIn' }]
+};
+S.push({ id: 'presence', part: 2, name: 'Step 1: presence', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(1)}<h2>Presence: open to what is</h2>
+  <p class="key">Presence is being open to whatever is happening now, without getting locked into your first idea or your mood.</p>
+  <p>Siegel’s words: grounded in yourself, open to others, taking part fully. On Chapter 7’s picture, presence is moving freely from the open plane of possibility up to plateaus and peaks, and back. A fixed first idea is a peak. A mood or habit is a plateau. Either can block what your client sends.</p>
+  <div class="pick" id="pk"><button type="button" data-k="peak" aria-pressed="false">A fixed first idea</button><button type="button" data-k="plat" aria-pressed="false">A mood</button><button type="button" data-k="plane" aria-pressed="false">Back to the plane</button></div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  <p>It isn’t passivity or “anything goes”. It’s an active, receptive state. In practice, Siegel says, it looks like COAL: curiosity, openness, acceptance and love.</p>
+  <div class="try" id="q"></div>
+  ${deeper('<p><b>Maria.</b> As a young doctor, Siegel saw Maria, 15, whose headaches he first put down to stress. Experts said her eyes looked fine and advised a spinal tap. As he got ready, a strong bodily “No!” rose in him. He insisted on a scan first: dangerously high pressure in her head. The tap would likely have killed her.</p><p>Presence, for Siegel, meant letting go of his first idea, being willing to think the experts wrong, and trusting his body’s signal. Gut feelings aren’t always right, he adds, but they are a real source of knowing.</p><p><b>“Don’t be too sure.”</b> Siegel’s favorite graduation gift was a button with those words. It still hangs over his computer.</p><p><b>The opposite of shame.</b> When no one takes in our excitement, we may feel shame’s body: a heavy chest, a sick belly, eyes that want to look away. Siegel calls presence its opposite.</p>')}`,
+  enter() { stage({ F: { plane: 1, open: 1, beam: 1, you: 'sit', her: 'sitTalk', flows: 'in' } }); },
+  bind() {
+    pickBind('#pk', (k) => { setF(PRES[k][1]); $('#wt').innerHTML = PRES[k][0]; });
+    quiz($('#q'), 'Which one is presence?', [
+      ['Five minutes in, you know what’s wrong and steer toward it.', 'That’s a peak: a first idea that filters everything after. Try again.', false],
+      ['You notice your first idea, hold it lightly, and keep listening for what you don’t know yet.', 'Yes. Presence isn’t having no ideas. It’s not being locked into them.', true],
+      ['You stay blank, decide nothing, and let anything happen.', 'Presence isn’t passivity. It’s open and active. Try again.', false]], () => { setF(PRES.plane[1]); pass(); });
+  } });
+
+S.push({ id: 'shutoff', part: 2, name: 'Step 2: what shuts it off', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(2)}<h2>What switches presence off</h2>
+  <p class="key">Your own nervous system can close the door before you know it.</p>
+  <p>Below awareness, your body keeps checking: safe or dangerous? Stephen Porges calls this neuroception. When it senses danger, you leave the receptive state of presence for the reactive state of fight, flight or freeze. Little helpful communication comes from there.</p>
+  <p>Siegel suggests a self-check in session: am I fighting my client? Trying to get away? Freezing up? Collapsing, helpless?</p>
+  <div class="try"><b>Which one is this?</b><div id="srt"></div></div>
+  <p>Some topics narrow your window more than others. Siegel grew up in a loud family, so screaming families in therapy feel like home to him; his narrow window is being ignored. Near the edge of a narrow window, presence shuts off.</p>
+  ${deeper('<p><b>Your history comes into the room.</b> Knowing your own attachment history is a starting point for offering presence, attunement and resonance. If your pattern is dismissing, Siegel warns, the relationship may take a back seat to methods and categories. If it’s preoccupied, the line between you and your client may blur.</p><p><b>So does your personality.</b> Siegel expects his personality framework to help therapists four ways: seeing their own biases, giving clients a framework, knowing the inner experiences clients bring, and their own growth. He notes the caregiving and harmonizing patterns are the ones most often found among therapists (Chapters 21, 22 and 30).</p><p><b>“Is this my stuff?”</b> When you feel reactive, it may be your own unresolved issue, you may be sponging up your client’s state, or both. Take a breath and stay flexible about where it’s coming from.</p><p><b>Oxygen mask first.</b> Understanding yourself and being kind to yourself come before you can offer either to a client.</p>')}`,
+  enter() { stage({ F: { plane: 1, open: 0, plateau: 1, plateauTag: 'On guard', you: 'sitTense', her: 'sitTalk', beam: 0, hrYou: 1, signs: ['braced'] } }); },
+  bind() {
+    const POSE = [{ you: 'sitTense', hrYou: 1, signs: ['braced'] }, { you: 'sitBack', hrYou: 1, signs: null }, { you: 'sitTense', hrYou: 0, signs: null }, { you: 'sitSlump', hrYou: -1, signs: ['helpless'] }];
+    sortRows($('#srt'), [
+      ['Tight jaw, tense muscles, a faster heart, anger rising.', 0, 'Yes: fight.', 'This is the body getting ready to push back. Look again.'],
+      ['An urge to change the subject, or to look away.', 1, 'Yes: flight.', 'This is the body wanting out. Look again.'],
+      ['You lock up and lose your flexibility.', 2, 'Yes: freeze.', 'This is getting stuck. Look again.'],
+      ['You feel helpless and sink.', 3, 'Yes: collapse, the body’s brakes slamming on.', 'This is giving way. Look again.']
+    ], ['Fight', 'Flight', 'Freeze', 'Collapse'], () => pass(), (i) => setF(POSE[i]));
+  } });
+
+S.push({ id: 'attune', part: 2, name: 'Step 3: attunement', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(3)}<h2>Attunement: taking her in</h2>
+  <p class="key">Attunement is focusing your attention on her, and taking her inner world into your own.</p>
+  <p>Not just her words. Her eye contact, facial expression, tone of voice, posture, gesture, and the timing and intensity of her responses. Siegel says these signals mostly travel from her brain’s right side to yours.</p>
+  <p>Your brain expects what it has seen before, so no perception is pure. Attuning means attending to what she sends, not to your preconceptions. You can be present without attuning, but it’s very hard to attune without being present.</p>
+  <p>Siegel’s keys: for presence, be open. For attunement, be willing to say <b>“I don’t know”</b> and <b>“tell me more.”</b></p>
+  <div class="try" id="q"></div>
+  ${deeper('<p>A checklist or questionnaire is easier. Attuning means not knowing what is going on inside the person and going on a journey of discovery. It can take longer and feel uncomfortable, out of control, even incompetent.</p><p>Attunement reaches for the whole mind, including feelings the other person doesn’t know they have yet.</p><p>Siegel separates four related words. <b>Tracking:</b> staying with someone’s changing signals. <b>Alignment:</b> your state shifting toward theirs. <b>Attunement:</b> broader, including knowing when not to align. <b>Resonance:</b> the change in both that results, which lasts after you part.</p>')}`,
+  enter() { stage({ F: { plane: 1, open: 1, beam: 1, you: 'sitIn', her: 'sitTalk', flows: 'in', sig: 1 } }); },
+  bind() {
+    quiz($('#q'), 'Siegel’s example, at lunch: a friend seems low and avoids your eyes. Which reply is attuned?', [
+      ['“Why are you so glum?”', 'That answers her behavior with a verdict. Try again.', false],
+      ['“You’re usually more energetic. What’s wrong?”', 'Still about her behavior, measured against what you expect. Try again.', false],
+      ['“I wonder if you’re feeling sad.”', 'Yes. You wonder about her inner world, after noticing your own body shift. In Siegel’s example, that opens the door: her cat has just died.', true]], () => pass());
+  } });
+
+const PHASE = {
+  perceive: ['<b>1 Perceive.</b> Her signals come in. Cells Siegel calls sponge cells, better known as mirror neurons, start to fire as if you were doing what she does.', { flows: 'in', phase: 'perceive', hrYou: 0, signs: null }],
+  simulate: ['<b>2 Simulate.</b> Through the insula, that firing travels down: your heart, breath, gut and muscles shift toward her state.', { flows: 'in sim', phase: 'simulate', hrYou: 1, signs: ['heart'] }],
+  sense: ['<b>3 Sense.</b> Those shifts climb back up the spinal cord to the insula: a map of your body, then a map of that map.', { flows: 'up', phase: 'sense', hrYou: 1, signs: null }],
+  attribute: ['<b>4 Whose is it?</b> Behind your forehead, one area registers “I think I feel sad.” A neighboring area asks: “I wonder if you are.”', { flows: 'up', phase: 'attribute', hrYou: 1, signs: null }]
+};
+S.push({ id: 'body', part: 2, name: 'Step 4: your body', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${stepTag(4)}<h2>Your body is the instrument</h2>
+  <p class="key">Her state reaches you through your own body, before you have words for it.</p>
+  <p>Siegel describes it in four phases, drawing on Marco Iacoboni. Tap each one to see it in your glass body.</p>
+  <div class="pick" id="pk"><button type="button" data-k="perceive" aria-pressed="false">1 Perceive</button><button type="button" data-k="simulate" aria-pressed="false">2 Simulate</button><button type="button" data-k="sense" aria-pressed="false">3 Sense</button><button type="button" data-k="attribute" aria-pressed="false">4 Whose is it?</button></div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  ${propLine('Mirror neurons are debated. Siegel calls this one possible view that needs more research, and notes some scientists doubt them.')}
+  <p>In your session, your racing heart and tapping foot were information: her state, showing up in you.</p>
+  <div class="try"><b>Put the four phases in order.</b><div id="srt"></div></div>
+  ${deeper('<p>Body signals climb the spinal cord along a pathway called lamina I to the brainstem and hypothalamus, then to the back of the insula: a first map of your body. In humans, that map is sent forward to the front of the insula, a map of the map. It gives some distance, and more say over what you feel.</p><p>Fast spindle cells link these maps to the anterior cingulate, which helps steer attention, relationships and emotion. With regular meditation, the right front insula tends not to thin with age as it usually does.</p><p><b>Whose feeling is it?</b> If you can’t tell yourself apart, you may be swamped by the sadness she stirred, tell her about your own, and take the session somewhere else. Your body is an antenna: the signal may be hers.</p><p><b>Old wounds bend the reading.</b> After unresolved trauma, a raised hand can look like a coming blow when it was only a wave.</p>')}`,
+  enter() { stage({ mode: 'you', F: Object.assign({ plane: 1, open: 1, beam: 1, you: 'sitIn', who: 0 }, COVER) }); },
+  bind() {
+    pickBind('#pk', (k) => { setF(PHASE[k][1]); $('#wt').innerHTML = PHASE[k][0]; });
+    sortRows($('#srt'), [
+      ['Your heart and breathing shift toward hers.', 1, 'Yes, second: simulate.', 'Not this one. Look again.'],
+      ['You see her cover her eyes.', 0, 'Yes, first: perceive.', 'Not this one. Look again.'],
+      ['“I feel sad… I wonder if she is.”', 3, 'Yes, last: working out whose feeling it is.', 'Not this one. Look again.'],
+      ['Your body’s signals rise to the brain’s body map.', 2, 'Yes, third: sense.', 'Not this one. Look again.']
+    ], ['1st', '2nd', '3rd', '4th'], () => pass());
+  } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, 'Presence keeps you open, with no first idea in charge. Attunement takes her in, through your eyes and your own body, and your brain works out whose feeling it is.'),
+  enter() { stage({ F: { plane: 1, open: 1, beam: 1, you: 'sitIn', her: 'sitTalk', flows: 'in sim up', bar: 1, lit: 2 } }); BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 3: resonance, two extras, trust ---------------- */
+const RES = {
+  mirror: ['<b>A mirror:</b> her words come straight back, unchanged. You weren’t changed, so she isn’t taken in.', { flows: 'echo', felt: 0, herFelt: 0, we: 0, you: 'sit', her: 'sitBack', tag: { at: 'you', t: 'A mirror' } }],
+  mine: ['<b>About you:</b> her sadness stirs yours, and the session becomes your story. She’s left on her own.', { flows: 'in mine', felt: 0, herFelt: 0, we: 0, you: 'sitTalk', her: 'sitBack', tag: { at: 'you', t: 'Your story now' } }],
+  res: ['<b>Resonance:</b> her feeling shows in you, in your own colors. She sees it, and a loop forms.', { flows: 'in sim up out herIn', felt: 1, herFelt: 1, we: 1, you: 'sitHeart', her: 'sit', tag: null }]
+};
+S.push({ id: 'resonance', part: 3, name: 'Step 5: resonance', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(5)}<h2>Resonance: changed, and seen to be</h2>
+  <p class="key">Resonance is two people becoming one system: each takes the other in, both are changed, and each stays themselves.</p>
+  <p>Siegel’s picture: pluck one guitar string and the one beside it begins to vibrate. Neither becomes the other. That’s why he dislikes “mirroring”: a mirror gives back exactly what it’s shown.</p>
+  <p>The loop matters. Through your face and voice, she senses you’ve been changed by her. That changes her, which you see. Two become a “we”, and she feels felt.</p>
+  <div class="pick" id="pk"><button type="button" data-k="mirror" aria-pressed="false">A mirror</button><button type="button" data-k="mine" aria-pressed="false">About you</button><button type="button" data-k="res" aria-pressed="false">Resonance</button></div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  <p>So let it show, honestly. If she’s lost in her feeling, you might put a hand on your heart when you’re moved. Never pretend.</p>
+  <div class="try"><b>She says: “My mother didn’t even look at me.” Which is which?</b><p class="small">These replies are written for this lesson.</p><div id="srt"></div></div>
+  ${deeper('<p>Siegel boldly calls it a healing form of love: compassionate concern, real interest, and influence that is mutual but not symmetrical. He says his patients have changed him, and still do.</p><p>Resonance can come before awareness: a listener may cry before noticing they’re sad, and the speaker sees the tears first.</p><p>You can resonate left to left, in ideas and words, or right to right, in tone, music and gesture. In deep work both come together: exploring the body, and a story that makes sense of it.</p><p>Resonance lasts. Two people can resonate even when apart.</p>')}`,
+  enter() { stage({ F: { plane: 1, open: 1, beam: 1, you: 'sit', her: 'sitTalk', flows: 'in', say: { who: 'her', t: '“My mother didn’t even look at me.”' } } }); },
+  bind() {
+    pickBind('#pk', (k) => { setF(Object.assign({ say: null }, RES[k][1])); $('#wt').innerHTML = RES[k][0]; });
+    sortRows($('#srt'), [
+      ['“Your mother didn’t look at you.”', 0, 'Yes: a mirror. Accurate, and nothing came back changed.', 'Look again: did anything in you change?'],
+      ['“My father was just like that. Let me tell you what he did…”', 1, 'Yes: about you. Her feeling stirred yours, and now it’s your story.', 'Look again: whose story is this now?'],
+      ['Quietly, your face softening: “That really hurt.”', 2, 'Yes: resonance. You’re moved, it shows, and it stays about her.', 'Look again: you’re moved, and she can see it.']
+    ], ['A mirror', 'About you', 'Resonance'], () => { setF(RES.res[1]); pass(); });
+  } });
+
+let snd = { on: false, ctx: null };
+function thump(f, v = 0.12) { if (!snd.on || document.hidden) return; try { if (!snd.ctx) snd.ctx = new (window.AudioContext || window.webkitAudioContext)(); const c = snd.ctx, o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(v, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.14); o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + 0.16); } catch (_) {} }
+S.push({ id: 'hearts', part: 3, name: 'Extra: hearts in step', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: hearts in step</h2>
+  ${extraNote}
+  <p class="key">Resonance isn’t only a feeling. It shows in two bodies.</p>
+  <div class="try" id="q"></div>
+  <div id="got" hidden>
+   <p>In resonance, Siegel writes, heart rates can synchronize, breathing falls into rhythm and nonverbal signals start to match. The body’s accelerator and brakes come into line.</p>
+   <div class="row"><button type="button" class="btn ghost" id="sync">Watch them fall into step</button><button type="button" class="onoff" id="snd" aria-pressed="false">Sound</button></div>
+   <p class="small">A picture, not a measurement: the books say heart rates can line up, not how fast or how far.</p>
+   <div class="aha"><b>I had no idea</b><p>In brain-imaging studies of counseling, synchrony on the right side of the brain between client and counselor was especially strong with experienced therapists, those with 600 to 4,000 clinical hours. More synchrony across a session went with more closeness and a better alliance.</p></div>
+   <p class="small">Even posture joins in: if you lean forward and I do too without noticing, we tend to communicate more smoothly.</p>
+  </div>`,
+  enter() { stage({ F: { ecg: 1, sync: 0, hrYou: 0, hrHer: 1, plane: 1, open: 1, beam: 1, you: 'sitIn', her: 'sit', flows: 'in' } }); },
+  leave() { snd.on = false; },
+  bind() {
+    quiz($('#q'), 'In a close conversation, can two people’s heart rates line up?', [
+      ['No: each heart keeps its own pace.', 'A fair guess. The books say otherwise.', false],
+      ['Yes, they can.', 'Yes.', true],
+      ['Only between a parent and a baby.', 'A fair guess. It isn’t only there.', false]], null, () => got());
+    $('#sync') && ($('#sync').onclick = () => { setF({ sync: 1, flows: 'in sim up out herIn', we: 1, felt: 1, herFelt: 1 }); caption('<b>Resonance:</b> two rhythms, drifting into step.', 5000); });
+    const sb = $('#snd'); if (sb) sb.onclick = () => { snd.on = !snd.on; sb.setAttribute('aria-pressed', String(snd.on)); };
+  } });
+
+const LISTEN = {
+  self: ['<b>Imagine it’s you:</b> strong activation, then a shutdown. Siegel calls it the frazzled pattern.', [{ fuse: 1, alarm: 1, comp: 0, shut: 0, you: 'sitTense', felt: 0, tag: { at: 'you', t: 'Imagining it’s you' } }, { alarm: 0, shut: 1, you: 'sitSlump', tag: { at: 'you', t: 'Shut down' } }]],
+  other: ['<b>Imagine what she feels:</b> activation, then the midline compassion circuits switch on, and the brain keeps its balance.', [{ fuse: 0, shut: 0, alarm: 0, felt: 1, you: 'sitIn', tag: { at: 'you', t: 'What is she feeling?' } }, { comp: 1, you: 'sitHeart', tag: { at: 'you', t: 'Steady, and caring', col: COL.green } }]]
+};
+S.push({ id: 'listen', part: 3, name: 'Extra: two ways to listen', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: two ways to listen</h2>
+  ${extraNote}
+  <p class="key">The same painful story, two instructions.</p>
+  <p>In brain-imaging studies, people looked at a photo of a terrible car accident with one of two instructions. Try each one on your glass body.</p>
+  <div class="pick" id="pk"><button type="button" data-k="self" aria-pressed="false">Imagine it’s you</button><button type="button" data-k="other" aria-pressed="false">Imagine what they feel</button></div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  <div class="try" id="q"></div>
+  <p class="small" id="fat" hidden>Some suggest saying “empathy fatigue” rather than “compassion fatigue”: compassion itself builds resilience.</p>`,
+  enter() { stage({ mode: 'you', F: { her: 'sitTalk', you: 'sit', flows: 'in sim', plane: 0, who: 0 } }); },
+  bind() {
+    pickBind('#pk', (k) => { clearTimers(); setF(Object.assign({ fuse: 0, shut: 0, alarm: 0, comp: 0 }, LISTEN[k][1][0])); $('#wt').innerHTML = LISTEN[k][0]; later(() => setF(LISTEN[k][1][1]), RM ? 1800 : 2600); });
+    quiz($('#q'), 'Which keeps you steady, session after session?', [
+      ['Imagining it’s happening to you.', 'That’s the pattern that frazzles, then shuts down. Try again.', false],
+      ['Imagining what she is feeling.', 'Yes. Siegel says burnout comes from resonance without differentiation: feeling her pain with no line between you. Compassion keeps enough of that line to help.', true]], () => { $('#fat').hidden = false; });
+  } });
+
+S.push({ id: 'trust', part: 3, name: 'Step 6: trust', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${stepTag(6)}<h2>Trust: safe to open</h2>
+  <p class="key">Trust is what grows when someone is present, attuned and resonant with you: a letting go, safe enough to rely on them.</p>
+  <p>Siegel likens it to Stephen Porges’s “love without fear”: a receptive state the brain’s safety checks switch on. It opens what Porges calls the social engagement system: open, connecting, ready to take things in.</p>
+  <div class="pick" id="pk"><button type="button" data-k="before" aria-pressed="false">Before</button><button type="button" data-k="after" aria-pressed="false">After presence, attunement and resonance</button></div>
+  <p>That’s why Siegel builds trust first. Reactive states, fight, flight, freeze or faint, shut learning down. Only in a receptive state does focused attention start to grow new connections.</p>
+  <p>Trust depends on the moment and the person. A client who was often unseen or betrayed watches for the next miss, and may even see one that isn’t there.</p>
+  <div class="try" id="q"></div>
+  ${deeper('<p><b>Ways to change a brain.</b> Siegel separates mechanisms (new connections, new neurons, myelin, changes in how genes are read) from strategies: where attention goes, the three pillars of mind training, a sense of trust that boosts open learning, recalling a memory so it can change, unlearning and new learning, and deep practice.</p><p><b>A relationship that changes attachment</b>, Siegel proposes, has five elements: give-and-take communication that responds to what is sent; bodies and minds in tune; sharing that lifts good states and soothes hard ones; reflecting on minds; and, from these, inner models of security.</p><p><b>When trust was betrayed</b>, people may deny feelings, cut off body sensations, decide it didn’t matter, or withdraw: “I don’t need anyone.” Repeated, these can harden into traits.</p><p><b>A fellow traveler.</b> Keep the ethical role and the boundaries, Siegel says, and know that trust, built through real presence with kindness, is your most powerful tool. The drive to heal is already there: the work releases it.</p>')}`,
+  enter() { stage({ F: { plane: 1, open: 1, beam: 1, you: 'sit', her: 'sitClosed', herSigns: ['closed'], bar: 1, lit: 3 } }); },
+  bind() {
+    pickBind('#pk', (k) => setF(k === 'before' ? { her: 'sitClosed', herSigns: ['closed'], trust: 0, we: 0, felt: 0, herFelt: 0, flows: '', lit: 3 } : Object.assign({ herSigns: ['open'] }, ALL)));
+    quiz($('#q'), 'A new client is guarded and answers in short, careful sentences. What comes first?', [
+      ['Teach her a mindfulness practice right away.', 'Teaching takes hold once she’s receptive. Siegel even advises bringing in some practices cautiously, with good timing. Try again.', false],
+      ['Tell her she’ll need to open up for therapy to work.', 'Trust can’t be ordered. It grows from feeling felt. Try again.', false],
+      ['Be present, attuned and resonant, so she can come to feel safe.', 'Yes: trust first. Then the work can take hold.', true]], () => { setF(Object.assign({ herSigns: ['open'] }, ALL)); pass(); });
+  } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, 'Resonance is being changed by her and letting it show, while staying yourself. From presence, attunement and resonance, trust grows: safe to open, ready to change.'),
+  enter() { stage({ F: Object.assign({}, ALL) }); BK && BK.finish(3, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 4: ruptures and repair, a screen, after trust ---------------- */
+S.push({ id: 'repair', part: 4, name: 'Step 7: when a part breaks', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(7)}<h2>When a part breaks</h2>
+  <p class="key">Any part of PART can break. Siegel calls that a rupture, and sees it as a chance to repair.</p>
+  <p>A yawn, a glance at your phone, a missed signal, a reply that’s about you: ruptures are part of every close relationship. Siegel says the process of repair is as important as resonance.</p>
+  <div class="pick" id="pk"><button type="button" data-k="P" aria-pressed="false">Break presence</button><button type="button" data-k="A" aria-pressed="false">Break attunement</button><button type="button" data-k="R" aria-pressed="false">Break resonance</button><button type="button" data-k="fix" aria-pressed="false">Repair</button></div>
+  <p class="what" id="wt" aria-live="polite"></p>
+  <p>In session, a miscommunication can stir an urge to deny it, or to blame the client. Instead, honor it: “I’m sorry for what happened.” Then explore together what it meant. For a lapse of presence, a quick repair: name it right away, say sorry, ask to start over.</p>
+  <div class="try" id="q"></div>
+  ${deeper('<p><b>Feedback keeps PART honest.</b> Effective therapists ask how therapy is going, take the answer in without getting defensive, and change course.</p><p><b>Security comes from repair,</b> not from perfect attunement. Misses are certain; what counts is the intention to connect, and to repair after them.</p>')}`,
+  enter() { stage({ F: Object.assign({}, ALL_QUIET) }); },
+  bind() {
+    pickBind('#pk', (k) => { if (k === 'fix') { setF(Object.assign({ broke: '', tag: null, peak: 0, notes: 0 }, ALL_QUIET)); $('#wt').innerHTML = '<b>Repaired:</b> every letter relights, and trust comes back.'; } else { setF(Object.assign({ tag: null, peak: 0, notes: 0, we: 0, felt: 0, herFelt: 0, trust: 0 }, BROKEN[k])); $('#wt').innerHTML = '<b>A rupture.</b> The letters after it go dark. Now try Repair.'; } });
+    quiz($('#q'), 'After something you said, she goes quiet and looks away. What does Siegel suggest?', [
+      ['Explain what you really meant, so she sees she misread you.', 'That defends your side first. Try again.', false],
+      ['Carry on; she’ll come back when she’s ready.', 'Left alone, a rupture tends to stay. Try again.', false],
+      ['“I’m sorry for what happened,” then explore what it meant to her.', 'Yes. Honor the rupture, then look at it together. Repair rebuilds trust.', true]], () => { setF(Object.assign({ broke: '', tag: null, peak: 0, notes: 0 }, ALL_QUIET)); pass(); });
+  } });
+
+S.push({ id: 'screen', part: 4, name: 'Extra: PART over a screen', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: PART over a screen</h2>
+  ${extraNote}
+  <p class="key">Online, the same four parts have to cross a screen.</p>
+  <div class="pick" id="pk"><button type="button" data-k="room" aria-pressed="false">In the room</button><button type="button" data-k="loss" aria-pressed="true">What a screen takes</button><button type="button" data-k="gain" aria-pressed="false">What it gives</button></div>
+  <p>Therapists describe what video takes away: often just a head and shoulders, so posture and whole-body cues are lost; your own face, watching you work; clients hunting for a private room; and more tiredness.</p>
+  <p>And what it gives: her face close up, a little like a baby’s early gaze at a parent; her home, pets and family on view.</p>
+  <p>One family therapist working online put extra effort into trust, made her own face, voice and gestures especially clear, watched whether people fell into rhythm with her, and gently checked for a rupture when they didn’t.</p>
+  <div class="try" id="q"></div>
+  <p class="small">Expect a learning curve: both people have to work harder to be present.</p>`,
+  enter() { stage({ mode: 'screen', F: { you: 'sitDesk', flows: 'screen sim', scr: 'loss', who: 1 } }); },
+  bind() {
+    pickBind('#pk', (k) => { if (k === 'room') stage({ F: Object.assign({}, ALL_QUIET) }); else stage({ mode: 'screen', F: { you: 'sitDesk', flows: 'screen sim', scr: k, who: 1 } }); });
+    quiz($('#q'), 'Which helps PART cross a screen?', [
+      ['Lean on words, since the body doesn’t show.', 'Words matter, but most of what carries her inner world is beyond words. Make yours clearer, not fewer. Try again.', false],
+      ['Keep an eye on your own face in the corner.', 'Therapists say seeing yourself distracts and dampens closeness. Try again.', false],
+      ['Make your face, voice and gestures extra clear.', 'Yes. Signals are harder to read both ways online, so send yours clearly, and watch hers closely.', true]]);
+  } });
+
+const TWELVE = [
+  ['Trust', 'this chapter'], ['Truth', 'this step'], ['Tripod', 'openness, observation and objectivity steady the mindsight lens (Chapter 6)'], ['Triception', 'perceiving the triangle of mind, brain and relationships (Chapter 2)'],
+  ['Tracking', 'following energy and information toward integration (Chapters 1 and 28)'], ['Traits', 'temperament and personality (Chapters 21, 22 and 30)'], ['Trauma', 'Chapters 24 and 29'], ['Transition', 'sensing the slide toward chaos or rigidity (Chapter 28)'],
+  ['Training', 'the mind as a muscle (Chapter 25)'], ['Transformation', 'the domains of integration (Chapters 12 and 28)'], ['Tranquility', 'the harmony and meaning integration brings (Chapter 1)'], ['Transpiration', 'breathing across all the domains, into a “we” (Chapter 26)']
+];
+S.push({ id: 'after', part: 4, name: 'Step 8: after trust', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${stepTag(8)}<h2>After trust: the rest of PART</h2>
+  <p class="key">PART is the start. Siegel’s full list adds a dozen words beginning with TR, and trust is the first.</p>
+  <p>He spells it PARTr12. Right after trust comes <b>truth</b>: as a client opens, what is really so in her memories, beliefs and longings can come out. Seeing how a story imprisons her helps set her free.</p>
+  <p>Siegel proposes that meaning lives in five strands, ABCDE: associations, beliefs, cognitions (ways of thinking), developmental phases, and emotions. Truth is when they fit together flexibly.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p>The twelve, and where to find each in this book:</p><ul class="twelve">${TWELVE.map((t, i) => `<li class="${i < 2 ? 'now' : ''}"><b>${t[0]}:</b> ${t[1]}</li>`).join('')}</ul>`, 'The twelve TRs')}`,
+  enter() { stage({ F: Object.assign({}, ALL_QUIET) }); },
+  bind() {
+    quiz($('#q'), 'A woman feared she would “fall flat on her face” at anything new. A tricycle accident as a toddler had tied excitement to dread, pain and embarrassment. Which strand is that link?', [
+      ['A: an association.', 'Yes. Siegel uses her words for the A. Once she understood how the old memory was shaping her, she could let the fear go.', true],
+      ['D: a developmental phase.', 'Close: her fear did hold back her next step. But the link itself, excitement tied to dread, is the A. Try again.', false],
+      ['E: an emotion.', 'The fear is an emotion, but the link between excitement and dread is the A. Try again.', false]], () => pass());
+  } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, 'Any part can break; repair rebuilds trust, in the room or on a screen. After trust, Siegel’s list goes on, starting with truth.'),
+  enter() { stage({ F: Object.assign({}, ALL_QUIET) }); BK && BK.finish(4, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 5: the challenge, and back to the session ---------------- */
+const LET = [['P', 'Presence'], ['A', 'Attunement'], ['R', 'Resonance'], ['T', 'Trust'], ['N', 'None missing']];
+const MOMS = [
+  { t: 'The topic you can’t hold', story: 'A relative of yours went through a terrifying drug addiction, and you’ve never made peace with it. A client starts talking about street drugs. Without noticing, you shut down.',
+    miss: ['P'], why: 'Presence. A narrow window shuts presence off, and then attunement is unlikely. You both feel the shutdown.',
+    book: 'Know your narrow windows and work to widen them. Notice when you’re near an edge, and do the inner work to come back to receptive presence.',
+    bad: { you: 'sitBack', her: 'sitTalk', plane: 1, open: 0, plateau: 1, plateauTag: 'An old fear', beam: 0, flows: 'miss', bar: 1, lit: 4, broke: 'P' } },
+  { t: 'The model you’re sure of', story: 'You’re convinced of your approach. A new client tells you what she’s going through, and you keep pressing your model on her without adjusting to what she says. To her it feels cookie-cutter. She doesn’t come back.',
+    miss: ['A', 'P'], why: 'Attunement: attending to what she sends, not to your preconceptions. Your certainty narrowed presence too, so Presence counts as well.',
+    book: 'Siegel was this client once, as a young doctor, and soon left. Therapy goes poorly, he notes from Norcross’s research, when therapists lack empathy or don’t ask for feedback and take it in without getting defensive.',
+    bad: { you: 'sitTalk', her: 'sitBack', plane: 1, open: 0, peak: 1, peakTag: 'My model', beam: 0, flows: 'bounce', bar: 1, lit: 4, broke: 'A' } },
+  { t: 'Taking it home', story: 'Six months into your internship, a client describes her abuse, and you imagine it happening to you. You go home drained, with nothing left for your own family.',
+    miss: ['R'], why: 'Resonance, gone wrong: linking without differentiating. Resonance changes you, but you stay you.',
+    book: 'Once the intern in Siegel’s story understood the science of empathy, compassion and integration, she could keep caring without burning out. Imagine what she feels, not that it’s you.',
+    bad: { you: 'sitSlump', her: 'sitTalk', fuse: 1, shut: 0.4, flows: 'in sim', bar: 1, lit: 4, broke: 'R', tag: { at: 'you', t: 'Imagining it’s you' } } },
+  { t: 'Who’s sad?', story: 'Your client’s grief stirs sadness in you. You start telling her about your own loss, and the session drifts to you.',
+    miss: ['A'], why: 'Attunement, at its last phase: whose feeling is it? Your body was an antenna picking up hers, and you took it as only yours.',
+    book: 'Notice the sadness, then take the next step: “I wonder if you’re feeling sad.” Keep her at the center.',
+    near: { R: 'Close: you do need to stay yourself to resonate. Siegel files this one under attunement, though: working out whose feeling it is. Try again.' },
+    bad: { you: 'sitTalk', her: 'sitBack', plane: 1, open: 1, beam: 1, flows: 'in mine', bar: 1, lit: 4, broke: 'A', tag: { at: 'you', t: 'Your loss now' } } },
+  { t: 'The client you dread', story: 'Every week, when one client arrives, your whole body tenses. You watch every word to fend off her anger, and privately decide she’s impossible.',
+    miss: ['P'], why: 'Presence: you’re in a reactive state. And your state reaches her: when the therapist is afraid, even below awareness, the client is more likely to feel unsafe.',
+    book: 'In this story, an intern’s nervous system settled as he learned the science, and he grew curious about what made her feel unsafe enough to need her anger. His open, relaxed body let him see more, and she needed her anger less often.',
+    bad: { you: 'sitTense', her: 'sitClosed', hrYou: 1, signs: ['braced'], plane: 1, open: 0, plateau: 1, plateauTag: 'On guard', beam: 0, flows: 'miss', bar: 1, lit: 4, broke: 'P' } },
+  { t: 'The hurt you defended', story: 'Something you say lands wrong. She goes quiet and looks away. You feel the urge to explain that she misunderstood you.',
+    miss: ['T'], why: 'Trust. This is a rupture, and defending it tends to make it worse.',
+    book: 'Honor it: “I’m sorry for what happened.” Then explore together what it meant. Repair rebuilds trust.',
+    bad: { you: 'sitTalk', her: 'sitDown', herSigns: ['quiet'], plane: 1, open: 1, beam: 1, flows: 'in', bar: 1, lit: 4, broke: 'T' } },
+  { t: 'Twist: “Too intellectual”', story: 'Six or seven weeks into talk-based work, you ask a client how it’s going. “It feels intellectual,” she says. “I’ve done this before.” You agree, and since words are her strong suit, you move to sensing the body instead.',
+    miss: ['N'], why: 'None: PART is working. You asked, took the answer in without getting defensive, and changed course.',
+    book: 'That’s Siegel’s own case. Other therapists, he notes, might insist their method is best and call the client resistant.',
+    bad: Object.assign({}, ALL_QUIET, { say: { who: 'her', t: '“It feels intellectual.”' } }) }
+];
+let momDone = MOMS.map(() => false);
+S.push({ id: 'challenge', part: 5, name: 'Challenge', next: 'Next', gate: true,
+  html: () => `${ptag(5)}<h2>Challenge: which part is missing?</h2>
+  <p class="key">Seven moments from the books, with you in the therapist’s chair. Tap the part of PART that’s missing, then put it back.</p>
+  <div class="mtally" id="tally">${MOMS.map((_, i) => `<span>${i + 1}</span>`).join('')}</div>
+  <div class="mom" id="mom"></div>`,
+  enter() { stage({ F: Object.assign({}, MOMS[0].bad) }); },
+  bind() {
+    let mi = momDone.findIndex((d) => !d); if (mi < 0) mi = 0;
+    const tally = () => $('#tally').querySelectorAll('span').forEach((sp, i) => { sp.classList.toggle('done', momDone[i]); sp.classList.toggle('on', i === mi); });
+    const show = () => {
+      const M = MOMS[mi]; stage({ F: Object.assign({}, M.bad) }); tally();
+      $('#mom').innerHTML = `<p class="mn">Moment ${mi + 1} of ${MOMS.length}</p><h3>${M.t}</h3><p class="story">${M.story}</p>
+        <div class="try" id="m1"><b>Which part is missing?</b><div class="letters">${LET.map((l, i) => `<button type="button" class="opt${l[0] === 'N' ? ' none' : ''}" data-k="${l[0]}"><b aria-hidden="true">${l[0] === 'N' ? '–' : l[0]}</b>${l[1]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+        <div id="fix" hidden><div class="row"><button type="button" class="btn ghost" id="put">${M.miss[0] === 'N' ? 'See it working' : 'Put it back'}</button></div>
+        <div class="mbook" id="mb" hidden><p><b>The book:</b> ${M.book}</p></div>
+        <div class="row" id="mnr" hidden><button type="button" class="btn" id="mnext">${momDone.filter(Boolean).length + (momDone[mi] ? 0 : 1) >= MOMS.length ? 'Done' : 'Next moment'}</button></div></div>`;
+      const m1 = $('#m1'), fb = $('.fb', m1);
+      m1.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+        const k = b.dataset.k;
+        if (M.miss.includes(k)) {
+          b.classList.add('right'); m1.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.innerHTML = M.why; reveal(fb);
+          $('#fix').hidden = false; later(() => reveal($('#fix')), 150);
+          $('#put').onclick = () => {
+            setF(Object.assign({ broke: '', tag: null, peak: 0, plateau: 0, notes: 0, fuse: 0, shut: 0, signs: null, herSigns: ['open'], hrYou: 0, say: null }, ALL));
+            $('#mb').hidden = false; $('#mnr').hidden = false; momDone[mi] = true; tally(); if (momDone.every(Boolean)) pass();
+            $('#mnext').onclick = () => { const nx = momDone.findIndex((d) => !d); if (nx < 0) { go(cur + 1); return; } mi = nx; show(); reveal($('#mom'), true); };
+            reveal($('#mb'));
+          };
+        } else { b.classList.add('wrong'); fb.innerHTML = (M.near && M.near[k]) || (k === 'N' ? 'Something is missing here. Look again.' : 'Not this one. Look again at what’s happening.'); wobble(m1); reveal(fb); }
+      }));
+    };
+    show();
+  } });
+
+const SAYSAY = [
+  'That’s what Siegel said, almost word for word. His own body had told him what she might be feeling, and he named it softly.',
+  'An open door: “tell me more” is a key to attunement. In this session, Siegel first let his own body tell him what she might be feeling, and named it softly.',
+  'A peaceful place is a real tool; Siegel uses it when a client goes beyond her window. He also warns against moving a client there too soon: it can tell her that what’s coming up can’t be borne.',
+  'Waiting, open, is presence. For her to feel felt, though, she needs to sense you’ve been moved. Siegel named what he felt, softly.'
+];
+S.push({ id: 'back', part: 5, name: 'Back to the session', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Back to the session</h2>
+  ${sayPick >= 0 ? `<p>You chose:</p><p class="choice">${SAY[sayPick]}</p><p>${SAYSAY[sayPick]}</p><p class="small">There was no wrong answer.</p>` : '<p>Your client went silent, covered her eyes, and her foot tapped. Your own heart raced.</p>'}
+  <p class="key">Replay the moment, with PART.</p>
+  <div class="try" id="pc">${pacedBox('About half a minute.', 'Replay it')}</div>
+  <p class="small" id="les" hidden>Siegel’s lesson from this session: tuning your own state to the other person’s is how full emotional communication happens.</p>`,
+  enter() { stage({ F: Object.assign({ bar: 1, lit: 0 }, COVER) }); },
+  bind() {
+    paced($('#pc'), [
+      ['She covers her eyes. Her breathing speeds up. Her foot taps.', 4200, () => setF(Object.assign({ herSigns: ['eyes', 'breath', 'foot'] }, COVER))],
+      ['You’re here, and open. No first idea in the way. <small>Presence</small>', 4400, () => setF({ herSigns: null, plane: 1, open: 1, beam: 1, lit: 1 })],
+      ['Her signals reach you and move through your body: your heart races, your foot taps. <small>Attunement</small>', 5400, () => setF({ flows: 'in sim up', hrYou: 1, tapYou: 1, press: 1, signs: ['heart', 'foot'], lit: 2 })],
+      ['“I feel this… I wonder if she does.”', 3800, () => setF({ signs: null, think: '“I wonder if she feels this too.”' })],
+      ['Softly: “It was a hard weekend.”', 4200, () => setF({ think: null, say: { who: 'you', t: '“It was a hard weekend.”' }, flows: 'in out', you: 'sitIn' })],
+      ['“Horrible!” she bursts out, and cries. You both relax. <small>Resonance</small>', 5200, () => setF({ say: { who: 'her', t: '“Horrible!”', hot: 1 }, her: 'sitDown', tear: 1, tapHer: 0, tapYou: 0, hrYou: 0, hrHer: 0, brHer: 0, press: 0, flows: 'in out herIn', we: 1, felt: 1, herFelt: 1, lit: 3 })],
+      ['Safe enough to let it out. <small>Trust</small>', 4400, () => setF({ say: null, trust: 1, lit: 4 })]
+    ], () => { $('#les').hidden = false; reveal($('#les')); });
+  } });
+
+S.push({ id: 'stop5', part: 5, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(5, 'You can spot which part of PART is missing, and the books’ way back: widen a window, say “tell me more”, stay yourself, repair.'),
+  enter() { stage({ F: Object.assign({}, ALL) }); BK && BK.finish(5, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 6: say it, the wrap-up, the practice, your week ---------------- */
+S.push({ id: 'say', part: 6, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Say it in your own words</h2>
+  <p class="key">What are presence, attunement, resonance and trust? And how does each build the next?</p>
+  <textarea class="say" id="sayT" aria-label="Your words" placeholder="Presence is…"></textarea>
+  <p class="small">Nothing you type is saved or sent.</p>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <div class="fb" id="cFb" role="status"></div>
+  <div id="chk" hidden><p class="small">Did yours include these? Tap the ones you said.</p><div class="checks">${['Presence: open now, not locked onto a first idea or a mood', 'Attunement: taking in her signals, mostly beyond words', 'Your own body as the instrument', 'Resonance: you’re changed, and she sees it', 'Each stays themselves: not a mirror, not fused', 'Trust: a safe, receptive state where change can begin', 'Each builds the next; a break in any one is a rupture to repair'].map((t) => `<button type="button" aria-pressed="false"><i></i>${t}</button>`).join('')}</div></div>`,
+  enter() { stage({ F: Object.assign({}, ALL_QUIET) }); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').innerHTML = '<b>The book:</b> PART is the part a therapist plays. <b>Presence</b> is being open to whatever is happening now, grounded in yourself and not locked into a first idea or a mood. It makes <b>attunement</b> possible: focusing on the other person and taking in their signals, through your own body. Attunement brings <b>resonance</b>: each is changed by the other and can see it, so they feel felt, while each stays themselves. From these grows <b>trust</b>: a receptive, safe state in which change can begin. How close were you?'; $('#chk').hidden = false; reveal($('#cFb')); };
+    screenEl.querySelectorAll('.checks button').forEach((b) => (b.onclick = () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+  } });
+
+S.push({ id: 'wrap', part: 6, name: 'Wrap-up', next: 'The practice', gate: false,
+  html: () => `${ptag(6)}<h2>What you now know</h2>
+  ${layer(1)}<p>In therapy, who you are in the room helps as much as anything you do. Be present, attune, resonate, and trust grows. Each builds on the one before.</p>
+  ${layer(2)}<p><b>Presence:</b> open, no first idea in charge. <b>Attunement:</b> her signals, through your body. <b>Resonance:</b> changed, and seen to be. <b>Trust:</b> safe to open.</p>
+  ${layer(3)}<ul class="take"><li><b>Presence</b> shuts off in a reactive state: know your F’s and your narrow windows.</li><li><b>Attunement</b> runs in four phases: perceive, simulate, sense, and work out whose feeling it is.</li><li><b>Resonance</b> is neither a mirror nor fusion; let it show, honestly.</li><li><b>Trust</b> comes first, then change takes hold.</li><li><b>Ruptures</b> happen; repair them. Ask for feedback, and take it in.</li><li><b>After trust</b> come truth and the rest of PARTr12.</li></ul>
+  <div class="aha"><b>The bowl</b><p>Siegel’s first long-term patient, a graduate student depressed after a terrible loss, got better, and he wasn’t sure why. At the end she told him she had never before had the experience of feeling felt.</p><p>She was becoming a potter. She gave him a bowl with swirls of two very different colors: he had brought all her parts together, she said. Not blended into one color, but different and linked. He still has it.</p></div>`,
+  enter() { stage({ mode: 'bowl' }); } });
+
+const PRACTICE = [
+  ['Before she arrives. Put down what you were doing, and turn toward the door.', 6500, () => setF({ you: 'sit', hrYou: 1, plane: 1, open: 0, plateau: 1, plateauTag: 'The last session', peak: 1, peakTag: 'What I think she needs' })],
+  ['Three slow breaths. Let the belly move out as you breathe in.', 9500],
+  ['One more. Rest wherever the breath is easiest to feel.', 8000, () => setF({ hrYou: 0 })],
+  ['Ask: which F am I in? Fighting? Wanting to get away? Frozen? Sinking?', 8500],
+  ['Whatever you find, just name it.', 6000],
+  ['Ask: where am I? On a plateau, a mood from earlier? On a peak, an idea about her I’m sure of?', 9500],
+  ['Hold it lightly. Don’t be too sure.', 6500, () => setF({ plateau: 0, peak: 0, open: 1 })],
+  ['Who is coming? Is this a topic where my window runs narrow?', 8000],
+  ['If you feel braced, picture your peaceful place, and breathe.', 8000],
+  ['Now set your intention: curious, open, accepting, caring.', 8000, () => setF({ beam: 1, you: 'sitIn' })],
+  ['Ready to say “I don’t know” and “tell me more.”', 6500],
+  ['Open the door.', 4500, () => setF({ herAway: 0, her: 'sit', who: 1 })]
+];
+S.push({ id: 'practice', part: 6, name: 'Before the door opens', next: 'Your week', gate: false,
+  html: () => `${ptag(6)}<h2>Try it: before the door opens</h2>
+  <p class="key">A practice for the two minutes before a session.</p>
+  <p class="small">Siegel doesn’t give one set routine for the minutes before a session. These steps are his own pieces, put together for this book: breath awareness, a check for fight, flight, freeze or collapse, the plane, peak and plateau, your narrow windows, a peaceful place, and COAL.</p>
+  ${canSpeak ? '<div class="voice"><button type="button" class="hsw" role="switch" aria-checked="false" id="vsw"><span class="knob" aria-hidden="true"></span><span><b>Read it to me</b>Your browser’s voice reads each line. Every line stays on the screen too.</span></button></div>' : ''}
+  <div class="try" id="pc">${pacedBox('When you’re ready.', 'Start the practice')}</div>
+  <div class="try" id="q" hidden></div>`,
+  enter() { stage({ F: { herAway: 1, who: 0, you: 'sit', plane: 1 } }); },
+  leave() { hush(); },
+  bind() {
+    const vsw = $('#vsw'); if (vsw) { vsw.setAttribute('aria-checked', String(voiceOn)); vsw.onclick = () => { voiceOn = !voiceOn; vsw.setAttribute('aria-checked', String(voiceOn)); if (!voiceOn) hush(); }; }
+    paced($('#pc'), PRACTICE, () => {
+      hush(); $('#q').hidden = false;
+      reflect($('#q'), 'What did you find?', [
+        ['An F: I was braced, or wanted out.', 'Good catch. Naming it is the first step back to receptive. Siegel says knowing your own tendencies is where presence starts.'],
+        ['A plateau or a peak: a mood, or an idea about her.', 'That’s the move: see it, hold it lightly, and come back to the plane.'],
+        ['Mostly open.', 'Lovely. The check still counts: it’s how open becomes a habit.']
+      ]);
+      later(() => reveal($('#q')), 150);
+    });
+  } });
+
+const WHEN = ['before every session', 'before my first session of the day', 'before the session I’m dreading'];
+let wkWhen = 0;
+const STEPS4 = ['Breathe: three slow breaths, belly first.', 'Which F am I in? Name it.', 'Plane, plateau or peak? Hold my first idea lightly.', 'Set COAL: curious, open, accepting, caring.'];
+S.push({ id: 'end', part: 6, name: 'Your week', next: null, gate: false,
+  html: () => `${ptag(6)}<h2>Your week: before the door opens</h2>
+  <p class="key">Use the practice this week. Pick when.</p>
+  <div class="seg" id="w0">${WHEN.map((t, i) => `<button type="button" data-k="${i}" aria-pressed="${i === wkWhen}">${t}</button>`).join('')}</div>
+  <div class="plan"><p><b>This week, <span id="when">${WHEN[wkWhen]}</span>:</b></p><ol>${STEPS4.map((t) => `<li>${t}</li>`).join('')}</ol><p class="small">If a part breaks: name it, say sorry, and ask to start over.</p></div>
+  <div class="row"><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+  <p class="fb" id="wfb" role="status"></p>
+  <div class="picbox" id="pic" hidden><img id="picImg" alt="Your week, before the door opens, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
+  <p class="bridge">PART opens the door. Once trust is there, how do you find where a client is stuck, and choose the tool that helps?</p>
+  <div class="go2"><a class="btn" href="28-toolkit.html" data-turn="next" data-num="28" data-title="The IPNB Toolkit in Session">Next: Chapter 28 ${ARR}</a><a class="link" href="sources.html#ch27" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { stage({ F: Object.assign({}, ALL_QUIET) }); BK && BK.finish(6); },
+  bind() {
+    pickBind('#w0', (k) => { wkWhen = +k; $('#when').textContent = WHEN[wkWhen]; $('#pic').hidden = true; });
+    const txt = () => `This week, ${WHEN[wkWhen]}: before the door opens\n` + STEPS4.map((t, i) => `${i + 1}. ${t}`).join('\n') + '\nIf a part breaks: name it, say sorry, and ask to start over.\n\nFrom Understanding Your Mind, Chapter 27: PART: Your Presence Is the Intervention';
+    $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt()); $('#wfb').textContent = 'Copied. Paste it wherever you keep your notes.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { const u = await picture(); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; sayPick = -1; momDone = MOMS.map(() => false); SHAPE_DONE.clear(); go(0); };
+  } });
+
+/* the week's card, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrap(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture() {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); if (!g) return null;
+  const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; g.fillText('This week, ' + WHEN[wkWhen], 80, 120);
+  g.fillStyle = '#F6F1E7'; g.font = `700 76px ${HF}`; g.fillText('Before the door opens', 80, 215);
+  g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 270); g.bezierCurveTo(330, 220, 600, 330, 1000, 265); g.stroke();
+  let y = 390;
+  STEPS4.forEach((t, i) => { g.fillStyle = '#E8A07F'; g.font = `700 56px ${HF}`; g.fillText(String(i + 1), 80, y + 6); g.fillStyle = '#F6F1E7'; g.font = `400 42px ${TF}`; y = wrap(g, t, 160, y, W - 240, 56) + 44; });
+  g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; y = wrap(g, 'If a part breaks: name it, say sorry, and ask to start over.', 80, y + 20, W - 160, 46);
+  g.fillStyle = '#B9C2BE'; g.font = `400 24px ${TF}`; g.fillText('From Understanding Your Mind, Chapter 27: PART: Your Presence Is the Intervention', 80, H - 70);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; [1, 2, 3, 4, 5, 6].forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap(); hush();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  sheet.screen();
+  $('#hint').style.opacity = ['gist', 'shape'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => { placeOverlays(); dirty(); } }), setMin = sheet.setMin;
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now(), busyUntil = 0, lastBeat = [0, 0];
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+  let moving = isDirty; isDirty = false;
+  const e1 = (k, target, r) => { const d = target - sm[k]; if (Math.abs(d) > 0.001) { sm[k] += d * kk(r); moving = true; } else sm[k] = target; };
+  const F = ST.F;
+  e1('plane', F.plane ? 1 : 0, 3); e1('open', F.open ? 1 : 0, 2); e1('plateau', F.plateau || 0, 2.2); e1('peak', F.peak || 0, 2.2); e1('beam', F.beam ? 1 : 0, 3);
+  e1('we', F.we ? 1 : 0, 2); e1('felt', F.felt ? 1 : 0, 2); e1('herFelt', F.herFelt ? 1 : 0, 2); e1('trust', F.trust ? 1 : 0, 1.6);
+  e1('fuse', F.fuse || 0, 1.6); e1('alarm', F.alarm ? 1 : 0, 3); e1('shut', F.shut || 0, 1.4); e1('comp', F.comp ? 1 : 0, 1.6); e1('press', F.press ? 1 : 0, 2.5);
+  e1('notes', F.notes ? 1 : 0, 6); e1('tear', F.tear ? 1 : 0, 6);
+  if (moving) busyUntil = now + 1600;   /* poses and the camera settle for a moment after each change */
+  if (X.ready) { if (now < busyUntil || X.anim()) X.render(dt); }
+  else if (moving) drawFlat();
+  /* optional heart sounds in the extra: one soft thump per beat, yours lower than hers */
+  if (snd.on && F.ecg && X.ready) { const b = [HB.pY, HB.pH]; b.forEach((p, i) => { if (lastBeat[i] < 0.25 && p >= 0.25) thump(i ? 70 : 56, 0.14); lastBeat[i] = p; }); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5, 6].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); placeOverlays(); dirty(); if (['gist', 'shape'].includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+<script src="review.js" defer data-ch="27" data-skip="10"></script>
 </body>
 </html>

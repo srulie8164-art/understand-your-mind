@@ -2,13 +2,162 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 15: How a Mind Grows (coming soon)</title>
-<meta name="claude:search" content="Chapter 15 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: How a Mind Grows. Part 2, go deeper: read these in any order. This chapter isn't written yet; the page says so and links to the chapters around it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 15: How a Mind Grows</title>
+<meta name="claude:search" content="Chapter 15 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: how a mind grows. You are 40, learning to shoot hoops in the driveway while your child watches. One 3D world zooms from the two of you, to the brain, to living neurons you fire and wire together, wrap in myelin, prune, and whose genes experience reads. A life line puts the books' stages of growing up in order, from before birth to the mid-twenties and beyond, and your child's mirror cells light up as they watch you shoot. Covers neurons that fire together wire together, myelin, pruning, genes and experience, the stages of growing up, mirror neurons and the brain as a social organ, and why it is never too late.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
+<style>
+/* Chapter 15 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flat text{font-family:var(--tf)}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 18 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.lk a{display:inline-flex;align-items:center;min-height:44px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b,.moment p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.moment{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.moment .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 4px!important}
+.moment p{font-size:16px}
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.choice{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.ideas{display:grid;gap:6px;margin:8px 0}
+.ideas .opt{display:block;text-align:left;min-height:52px;padding:8px 12px}
+.ideas .opt b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.ideas .opt small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.ideas .opt[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.fact{display:flex;gap:12px;align-items:flex-start}
+.fact .num{flex:none;font:700 34px/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums;min-width:62px}
+
+/* the phone sheet and the sideways side panel are shared in style.css (Fix 1); on a phone turned sideways this chapter's tools sit higher */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){.tools{top:8px;right:8px}}
+/* Chapter 15's own pieces: one world, three zoom levels (life, brain, cells) */
+.full .scene{background:#E6EDE7}
+:root[data-theme=dark] .full .scene{background:#11201E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#11201E}}
+#fade{position:absolute;inset:0;z-index:1;background:var(--paper);opacity:0;pointer-events:none}
+.zoom{position:absolute;z-index:3;display:flex;gap:0;padding:3px;border-radius:999px;background:var(--paper);border:1.5px solid var(--head);box-shadow:0 4px 14px rgba(27,36,34,.12)}
+.zoom button{min-height:44px;min-width:58px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.zoom button svg{width:16px;height:16px;flex:none}
+.zoom button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.zoom .zl{display:flex;align-items:center;padding:0 6px 0 10px;font:700 14px var(--tf);color:var(--soft)}
+@media(max-width:440px){.zoom .zl{display:none}.zoom button{min-width:52px;padding:0 10px}}
+.lab.k{border-color:var(--clay);color:var(--claytext)}
+.lab.you{background:var(--band);color:#F6F1E7;border-color:var(--band)}
+.lab.on{border-width:2.5px;box-shadow:0 0 0 3px rgba(194,96,58,.18)}
+.lab.big{font:700 15px/1.2 var(--hf);padding:5px 11px}
+@media(max-width:860px){.lab.big{font-size:13px;padding:3px 8px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ctl .btn{min-height:44px;padding:8px 18px;font-size:16px}
+.ctl .seg{margin:0}
+.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.pieces .opt{display:block;min-height:54px;padding:8px 12px}
+.pieces .opt b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.pieces .opt small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pieces .opt.seen{border-color:var(--head)}
+.readout{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0 12px;min-height:60px}
+.readout .lh{display:block;font:700 15px/1.2 var(--tf);color:var(--claytext);margin-bottom:4px}
+.readout p{margin:0!important;font-size:16px}
+.stg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.stg button{min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px var(--tf);cursor:pointer}
+.stg button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#F6F1E7}
+.stg button.seen{border-color:var(--head)}
+.age{font:700 14px var(--tf);color:var(--claytext);margin:0 0 2px!important}
+.nums{display:grid;gap:10px;margin:10px 0}
+.myans{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.chk{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.chk li::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;border-radius:4px;border:2px solid var(--clay)}
+textarea.say.sm{min-height:70px}
+input.own{width:100%;min-height:48px;font:400 16px var(--tf);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+input.own:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:var(--head)}
+.qa{display:grid;gap:4px;margin:10px 0}
+.qa label{font:700 16px/1.3 var(--hf);color:var(--head)}
+.pick{display:grid;gap:6px;margin:8px 0}
+.pick .opt{min-height:48px}
+.pick .opt small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft)}
+.tag5{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag5 span{font:700 13px/1.2 var(--tf);padding:4px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--soft)}
+.tag5 span.on{border-color:var(--clay);color:var(--claytext)}
+</style>
 </head>
-<body data-soon>
+<body class="lesson full">
 <div class="leaf">
 <nav class="bar" aria-label="Book">
   <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
@@ -16,20 +165,1629 @@
   <a class="pn" href="14-attachment.html" data-turn="prev" data-num="14" data-title="Attachment: How We Learn to Feel Safe" aria-label="Previous: Chapter 14, Attachment: How We Learn to Feel Safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
   <a class="pn" href="16-teen.html" data-turn="next" data-num="16" data-title="The Teenage Brain" aria-label="Next: Chapter 16, The Teenage Brain"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
-<main class="soon">
-  <p class="num" aria-hidden="true">15</p>
-  <p class="part">Part 2, go deeper: read these in any order</p>
-  <h1><span class="sr">Chapter 15: </span>How a Mind Grows</h1>
-  <p class="scene"><b>What it covers</b>How experience shapes the brain as we grow up.</p>
-  <svg class="river" viewBox="0 0 1200 300" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M-40 110C180 40 360 190 600 120S1000 40 1240 120" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 220C180 150 360 300 600 230S1000 150 1240 230" style="stroke:var(--clay)" stroke-width="10"/><path d="M-40 165C180 95 360 245 600 175S1000 95 1240 175" style="stroke:var(--line)" stroke-width="7" stroke-dasharray="70 200 30 240 100 180"/></svg>
-  <p class="note"><b>Coming soon.</b> This chapter isn’t written yet.</p>
-  <div class="lean">
-    <h2>It leans on</h2>
-    <p>This chapter stands on its own. If these ideas are new to you, these chapters give the background.</p>
-    <ul><li><b>2</b><a href="02-triangle.html" data-turn="prev" data-num="2" data-title="The Triangle of Well-Being">The Triangle of Well-Being</a></li><li><b>3</b><a href="03-hand.html" data-turn="prev" data-num="3" data-title="The Hand Model">The Hand Model</a></li><li><b>9</b><a href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Memory and Your Story</a></li></ul>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D world in three zoom levels. Life: a driveway with a basketball hoop, where you, at 40, practice free throws while your child watches; a path worn across the lawn; and a life line of figures from before birth to old age. Brain: a see-through brain whose parts light up stage by stage, with its front still under construction until the mid-twenties. Cells: living neurons you fire together so they wire together, wrap in myelin, prune, and open to see a gene being read. Drag to turn the view; the turn buttons, the arrow keys and the Life, Brain and Cells buttons do the same."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="fade" aria-hidden="true"></div>
+  <div id="labels"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="zoom" id="zoom" role="group" aria-label="Zoom level"><span class="zl" aria-hidden="true">Zoom</span><button type="button" data-z="life" aria-pressed="true">Life</button><button type="button" data-z="brain" aria-pressed="false">Brain</button><button type="button" data-z="cells" aria-pressed="false">Cells</button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Neuron</dt><dd>A nerve cell. It has a body, branches that receive signals (dendrites) and one long wire that sends them on (the axon).</dd>
+      <dt>Firing</dt><dd>A neuron sending its signal: a pulse of electricity down its wire, then a puff of chemicals across to the next cell.</dd>
+      <dt>Synapse</dt><dd>The tiny gap where one neuron passes its signal to the next. A connection.</dd>
+      <dt>Fire together, wire together</dt><dd>Neurons that fire at the same time grow a stronger link, so next time they’re more likely to fire together.</dd>
+      <dt>Myelin</dt><dd>A fatty wrapping around a neuron’s wire, laid down with practice. It makes the signal much faster and readier to go again.</dd>
+      <dt>Glial cells</dt><dd>Helper cells in the brain, in the trillions. Some of them make myelin.</dd>
+      <dt>Pruning</dt><dd>Use it or lose it: connections that aren’t used are cleared away, like pruning a garden so the rest can grow.</dd>
+      <dt>Neuroplasticity</dt><dd>The brain changing its connections in response to experience, including how we pay attention. It goes on all life.</dd>
+      <dt>Neurogenesis</dt><dd>New neurons growing from stem cells, found at least in the hippocampus, all through life.</dd>
+      <dt>Gene</dt><dd>A stretch of DNA you inherit. Like a book: it does nothing until it’s read.</dd>
+      <dt>Gene expression</dt><dd>A gene being read, so the cell makes proteins, for example to build a stronger connection.</dd>
+      <dt>Epigenetics</dt><dd>Experience changing which genes get read, and when, without changing the genes themselves. Siegel calls the molecules that do it librarians.</dd>
+      <dt>Experience-expectant</dt><dd>Connections genes build ahead of time, which stay only if the expected experience comes: light for the eyes, sound, care.</dd>
+      <dt>Experience-dependent</dt><dd>New connections that grow from your own particular experiences: your father’s voice, the swing at the park.</dd>
+      <dt>Hippocampus</dt><dd>A seahorse-shaped part deep in the brain that puts memories together. From Chapter 9.</dd>
+      <dt>Corpus callosum</dt><dd>The bridge of fibers between the brain’s left and right halves.</dd>
+      <dt>Upstairs brain</dt><dd>From Chapter 3: the cortex, and especially its front, the prefrontal cortex, which plans, calms and connects. The last part to finish growing.</dd>
+      <dt>Mirror neurons</dt><dd>Cells that fire both when you do a purposeful act and when you watch someone else do it.</dd>
+      <dt>Sponge neurons</dt><dd>Another name for mirror neurons: we soak up what others do and feel, and make it our own, rather than copying it exactly.</dd>
+      <dt>Social brain</dt><dd>The idea that the whole brain is the body’s social organ, built to take in other people.</dd>
+      <dt>Intersubjectivity</dt><dd>Two minds meeting. Primary: the baby’s direct back-and-forth with a caregiver. Secondary: from about nine months, through an inner picture of the other.</dd>
+      <dt>Hidden regulators</dt><dd>The ways a parent’s closeness steadies a baby’s sleep, heart rate, breathing and digestion.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked. Growing up moves the brain toward more of it.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor who works with the mind. Dan Siegel is one.</dd>
+    </dl>
   </div>
-  <div class="go"><a class="btn" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a><a class="btn ghost" href="16-teen.html" data-turn="next" data-num="16" data-title="The Teenage Brain">Next: Chapter 16</a></div>
-</main>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the view.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
 </div>
+</div>
+<script src="sheet.js"></script>
+<script type="module">
+/* ================= Chapter 15: How a Mind Grows =================
+   One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
+   reader's place in the book (book.js, on this device). What you type or pick stays only while the page is open.
+   Taught in three layers (gist, shape, real thing), in parts of about 15 minutes.
+   The model is one world at three zoom levels. Life: a driveway where you, at 40, practice free throws while your
+   child watches; a path worn across the lawn (Siegel's hillside path, DM-1290); a life line of the books' stages.
+   Brain: a see-through brain whose parts light up stage by stage (DM-0614, DM-0615, DM-1514, DM-1516, DM-0167,
+   BS-0377, BS-0375, YB-0079, WBC-0120, DM-1990). Cells: neurons that fire together and wire together (PG-0204,
+   PG-0205, DM-1291), myelin (DM-0218, PG-0174), pruning (BS-0376, BS-0378, CC-0074), a gene read when the cell
+   fires (PIO-0119, PG-0172, PG-0180), and the myelin race (DM-1992). Nothing in the 3D is an amount: links are
+   weaker or stronger, wrapped or bare, kept or pruned, and stages are shown one after another. The driveway, the
+   shots and your child are written for the book; what they teach comes from the database. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => Sheet.sideways();
+const phone = () => Sheet.phone();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const sg = (t, a, b) => ease(clamp((t - a) / (b - a), 0, 1));
+const D2R = Math.PI / 180, TAU = Math.PI * 2;
+const NOW = () => performance.now() / 1000;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+
+/* ---------------- the stages of growing up (only stages, ages only where the books give them) ---------------- */
+const STG = [
+  { n: 'Before birth', age: 'In the womb', t: 'Neurons and connections are made in huge numbers, more than will be kept. This overproduction starts in the womb.', card: 'Connections are made in huge numbers, more than will be kept.' },
+  { n: 'The first months', age: 'From birth', t: 'The downstairs brain already works. A parent’s closeness steadies the baby’s sleep, heartbeat, breathing and digestion. Baby and parent answer each other directly, back and forth. Memory is implicit only.', card: 'A parent’s closeness steadies the baby’s sleep, heartbeat and breathing. Memory is implicit only.' },
+  { n: 'About nine months', age: 'About nine months', t: 'The baby now carries an inner picture of the parent, and sees the real parent through it. That’s how we link memory with what we see, for life.', card: 'The baby carries an inner picture of the parent.' },
+  { n: 'The second year', age: 'The second year', t: 'The hippocampus comes online. Memories of facts begin, around 18 months.', card: 'The hippocampus comes online: first memories you can recall as facts.' },
+  { n: 'The third year', age: 'By the end of the third year', t: 'The bridge between the two halves can pass information across. Memories of your own life begin after the second birthday. A parent guides the toddler’s first steps in calming herself.', card: 'The bridge between the two halves can pass information across.' },
+  { n: 'After about four', age: 'After about age four', t: 'Words for feelings come much more easily. That takes both halves of the brain working together. The preschool years add more and more layers of calming yourself.', card: 'Words for feelings come much more easily.' },
+  { n: 'Childhood', age: 'To about 11 (girls) or 12½ (boys)', t: 'Connections keep being made in excess until just before puberty. The cortex matures from back to front.', card: '' },
+  { n: 'Adolescence', age: 'About 12 to 24', t: 'Pruning clears the connections that aren’t used, and myelin wraps the ones that are kept. The brain becomes more integrated, and the upstairs is remodeled.', card: 'Pruning and myelin remodel the brain.' },
+  { n: 'The mid-twenties', age: 'The mid-twenties', t: 'The upstairs brain, at the front, finishes maturing: one of the last parts to finish.', card: 'The front of the brain, the upstairs, finishes maturing.' },
+  { n: 'Adulthood, and beyond', age: 'For the rest of life', t: 'The brain keeps changing all life long, into old age. Myelin keeps being laid down in adulthood.', card: '' }
+];
+const ORDERED = [0, 1, 2, 3, 4, 5, 7, 8];   /* the eight stages the sort uses */
+
+/* ---------------- what the scene shows right now (shared by the 3D and the flat picture) ---------------- */
+const ST = {
+  view: 'drive',                     /* drive, path, kids, face, stages, stage1, lab, brain, cells, gene, race */
+  home: { life: 'drive', brain: 'brain', cells: 'cells' },
+  yaw: 0, pitch: 0, zoom: 1,
+  act: null,                         /* life: { k: 'you'|'make'|'kid'|'wave'|'cup', t0 } */
+  inside: 0, sponge: 0, threads: 0, droop: 0, copy: 0, path: 0, pathLabel: '', yawn: null,
+  stage: -1, shown: null,            /* stages: the one picked; which figures show (null = all) */
+  bstage: 8, circuit: 0, blind: 0,   /* brain: the stage it shows; the shot's circuit; blindfold before/after */
+  wire: 1, myelin: 0, pruned: 0, sparks: [], gene: 0, geneT: 0, geneMode: 'fire', race: null,
+  lab: null, names: 1, monkey: 0
+};
+const X = { ready: false, render() {}, anim: () => false, turned: false };
+let isDirty = true; const dirty = () => { isDirty = true; };
+const LEVEL = (v) => (['brain'].includes(v) ? 'brain' : ['cells', 'gene', 'race'].includes(v) ? 'cells' : 'life');
+const busy = () => !!(ST.act || ST.sparks.length || ST.race || ST.lab || ST.yawn || ST.gene === 1 || Z.on);
+
+/* ---------------- the driveway, as a pure function of time (shared by the 3D and the flat picture) ---------------- */
+const YOU = [0, 1.0], KID = [1.7, 0.35], RIM = [0, 2.58, -3.2];
+const R0 = [0, 2.22, 0.74], HOLD = [0, 1.22, 0.74], KHOLD = [1.48, 0.82, 0.28], KREL = [1.36, 1.42, 0.16];
+const ACTLEN = { you: 2.7, make: 2.7, kid: 2.4, wave: 2.4, cup: 2.6 };
+function arc(A, B, s, h) { return [lerp(A[0], B[0], s), lerp(A[1], B[1], s) + h * 4 * s * (1 - s), lerp(A[2], B[2], s)]; }
+function along(pts, t) {   /* pts: [[time, [x,y,z]], ...] linear between keys */
+  if (t <= pts[0][0]) return pts[0][1].slice();
+  for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) { const a = pts[i - 1], b = pts[i], s = ease((t - a[0]) / (b[0] - a[0])); return [lerp(a[1][0], b[1][0], s), lerp(a[1][1], b[1][1], s), lerp(a[1][2], b[1][2], s)]; }
+  return pts[pts.length - 1][1].slice();
+}
+function lifePose() {
+  const o = { you: { crouch: 0, up: 0, wave: 0, cup: 0, droop: 0 }, kid: { crouch: 0, up: ST.copy ? 1 : 0, droop: ST.droop ? 1 : 0, look: 1, ball: 0 },
+    ball: HOLD.slice(), cup: 0, dotYou: 0, dotKid: 0 };
+  const a = ST.act; if (!a) return o;
+  const t = NOW() - a.t0;
+  if (a.k === 'you' || a.k === 'make') {
+    o.you.crouch = sg(t, 0, 0.35) * (1 - sg(t, 0.35, 0.55)); o.you.up = sg(t, 0.3, 0.55) * (1 - sg(t, 1.3, 1.8));
+    const T = a.k === 'make' ? [0, 2.78, -3.2] : [0, 2.66, -2.98];
+    if (t < 0.55) o.ball = [0, lerp(HOLD[1] - 0.12 * o.you.crouch, R0[1], sg(t, 0.35, 0.55)), lerp(HOLD[2], R0[2], sg(t, 0.35, 0.55))];
+    else if (t < 1.45) o.ball = arc(R0, T, (t - 0.55) / 0.9, 1.05);
+    else if (a.k === 'make') o.ball = along([[1.45, T], [1.62, [0, 2.4, -3.2]], [1.95, [0, 0.12, -3.1]], [2.2, [0, 0.55, -2.65]], [2.45, [0, 0.12, -2.25]], [2.7, [0, 0.12, -2.05]]], t);
+    else o.ball = along([[1.45, T], [1.75, [0.5, 1.95, -2.2]], [2.1, [0.9, 0.12, -1.35]], [2.7, [1.1, 0.12, -0.8]]], t);
+    o.dotYou = t > 0.2 && t < 1.7 ? 1 : 0; o.dotKid = t > 0.3 && t < 1.7 ? 1 : 0;
+  } else if (a.k === 'kid') {
+    o.kid.crouch = sg(t, 0, 0.3) * (1 - sg(t, 0.3, 0.5)); o.kid.up = sg(t, 0.25, 0.5) * (1 - sg(t, 1.1, 1.5)); o.kid.ball = 1;
+    o.ball = t < 0.5 ? [lerp(KHOLD[0], KREL[0], sg(t, 0.25, 0.5)), lerp(KHOLD[1], KREL[1], sg(t, 0.25, 0.5)), lerp(KHOLD[2], KREL[2], sg(t, 0.25, 0.5))]
+      : t < 1.35 ? arc(KREL, [0.2, 2.35, -2.75], (t - 0.5) / 0.85, 0.9) : along([[1.35, [0.2, 2.35, -2.75]], [1.75, [0.45, 0.12, -2.2]], [2.4, [0.6, 0.12, -1.7]]], t);
+    o.kid.droop = t > 1.6 ? sg(t, 1.6, 2.1) : 0; o.dotKid = t > 0.2 && t < 1.4 ? 1 : 0;
+  } else if (a.k === 'wave') {
+    o.you.wave = t < 2.2 ? 1 : 0; o.dotYou = o.you.wave;
+  } else if (a.k === 'cup') {
+    o.you.cup = sg(t, 0.2, 0.8) * (1 - sg(t, 1.8, 2.4)); o.cup = 1; o.dotYou = t > 0.3 && t < 2.0 ? 1 : 0; o.dotKid = o.dotYou;
+  }
+  if (a.k === 'wave' || a.k === 'cup') o.ball = [0.42, 0.12, 0.55];
+  return o;
+}
+function act(k) { ST.act = { k, t0: NOW() }; if (k === 'kid') ST.droop = 0; dirty(); setTimeout(() => { if (ST.act && ST.act.k === k && NOW() - ST.act.t0 >= ACTLEN[k] - 0.05) { if (k === 'kid') ST.droop = 1; ST.act = null; dirty(); } }, ACTLEN[k] * 1000 + 30); }
+
+/* ---------------- cells: sparks along a route, as a pure function of time ---------------- */
+const sparkDur = () => lerp(1.35, 0.32, ST.myelin / 6);
+function fireA(withB) {   /* A fires; withB: B fires at the same moment (together) or later (out of sync) */
+  const t = NOW(), d = sparkDur();
+  ST.sparks.push({ r: 'A', t0: t, d, bAt: withB === 'together' ? t : withB === 'apart' ? t + d + 0.9 : t + d });
+  dirty();
+}
+function sparkState() {
+  const t = NOW(); ST.sparks = ST.sparks.filter((s) => t - s.t0 < Math.max(s.d, s.bAt - s.t0) + 0.8);
+  return ST.sparks;
+}
+
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss'), zoomEl = $('#zoom'), fadeEl = $('#fade');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function viewRect() { const v = visibleRect(), top = 56, bot = 58; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(90, v.h - top - bot) }; }
+const capEl = $('#cap');
+function caption(html, ms = 5600) { capEl.innerHTML = html; capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 62) + 'px';
+  const zw = zoomEl.offsetWidth || 220;
+  zoomEl.style.left = Math.round(v.x + Math.max(8, (v.w - zw) / 2)) + 'px'; zoomEl.style.top = Math.round(v.y + v.h - 58) + 'px';
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 90) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: (v.y + 50) + 'px', width: v.w + 'px', height: Math.max(90, v.h - 112) + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- zooming between the three levels: push in, fade, come out at the new level ---------------- */
+const Z = { on: false, to: null, t0: 0, swapped: false, dir: 1 };
+const ORDER = { life: 0, brain: 1, cells: 2 };
+function syncZoom() { const L = LEVEL(Z.on ? Z.to : ST.view); zoomEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.z === L))); }
+function zoomTo(view, quiet) {
+  if (view === ST.view && !Z.on) { syncZoom(); return; }
+  const a = LEVEL(ST.view), b = LEVEL(view);
+  const ca = camFor(), cb = (() => { const v = ST.view; ST.view = view; const c = camFor(); ST.view = v; return c; })();
+  const far = Math.hypot(ca.tgt[0] - cb.tgt[0], ca.tgt[2] - cb.tgt[2]) > 15;
+  if ((a === b && !far) || !X.ready || RM || quiet) { ST.view = view; Z.on = false; fadeEl.style.opacity = 0; X.snap = !X.ready || RM || quiet || a !== b; syncZoom(); placeOverlays(); dirty(); return; }
+  Object.assign(Z, { on: true, to: view, t0: NOW(), swapped: false, dir: ORDER[b] >= ORDER[a] ? 1 : -1 });
+  syncZoom(); dirty();
+}
+zoomEl.querySelectorAll('button').forEach((b) => (b.onclick = () => { zoomTo(ST.home[b.dataset.z]); onZoom && onZoom(b.dataset.z); }));
+let onZoom = null;
+
+/* ---------------- turning: drag, wheel, pinch, buttons, keys ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+function nudge(dy, dp) { ST.yaw = clamp(ST.yaw + dy, -1.3, 1.3); ST.pitch = clamp(ST.pitch + dp, -0.35, 0.55); turned(); dirty(); }
+function wireDrag(el, onTap) {
+  let drag = null, t0 = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; t0 = null; return; }
+    drag = { x: e.clientX, y: e.clientY }; t0 = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { ST.zoom = clamp(pinch.z * d / pinch.d, 0.6, 1.8); turned(); dirty(); } return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    if (t0) t0.moved += Math.abs(dx) + Math.abs(dy);
+    if (t0 && t0.moved < 6) return;
+    nudge(-dx * 0.006, dy * 0.004);
+  });
+  const end = (e) => {
+    if (t0 && e.type === 'pointerup' && t0.moved < 6 && performance.now() - t0.t < 600 && ptrs.size === 1 && onTap) onTap(e.clientX, e.clientY);
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) { drag = null; t0 = null; }
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.6, 1.8); turned(); dirty(); }, { passive: false });
+}
+wireDrag($('#gl'), (x, y) => X.pickAt && X.pickAt(x, y));
+wireDrag(flat, (x, y) => flatPick(x, y));
+$('#turnL').onclick = () => nudge(-0.3, 0);
+$('#turnR').onclick = () => nudge(0.3, 0);
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+});
+let onPick = null;   /* set by a screen that lets the reader tap something in the scene */
+
+/* ---------------- cameras: where each view looks, and how much it must fit ---------------- */
+const SX = 40, BX = -40, CX = 80, RX = 100, LX = 120;   /* where each set sits in the world */
+const STAGE_X = (i) => SX - 9 + i * 2;
+function camFor() {
+  switch (ST.view) {
+    case 'path': return { tgt: [-3.6, 0.4, 0.1], pos: [0.9, 5.4, 6.4], need: [3.4, 1.9] };
+    case 'kids': return { tgt: [0.75, 1.2, 0.55], pos: [3.6, 2.2, 5.6], need: [1.9, 1.15] };
+    case 'face': { const ry = Math.atan2(-KID[0], YOU[1] - KID[1]) + 0.35, h = [KID[0], 0.95, KID[1]]; return { tgt: h, pos: [h[0] + Math.sin(ry) * 1.5, h[1] + 0.1, h[2] + Math.cos(ry) * 1.5], need: [0.42, 0.34] }; }
+    case 'stages': { const r = viewRect(); if (r.w < 640) return { tgt: [SX - 2.6, 0.7, 0], pos: [SX - 15.5, 6.4, 9.6], need: [3.7, 3.2] };   /* narrow screens: look along the line, so near stages are big and it recedes */
+      return { tgt: [SX, 0.85, 0], pos: [SX, 1.9, 12.5], need: [10.4, 1.2] }; }
+    case 'stage1': { const x = STAGE_X(Math.max(0, ST.stage)); return { tgt: [x, 0.85, 0], pos: [x + 0.6, 1.8, 6.5], need: [2.6, 1.15] }; }
+    case 'lab': return { tgt: [LX + 0.1, 1.15, 0], pos: [LX + 0.4, 2.1, 5.2], need: [1.9, 1.05] };
+    case 'brain': return { tgt: [BX, 1.45, 0], pos: [BX + 4.6, 2.5, 4.4], need: [1.75, 1.6] };
+    case 'cells': return { tgt: [CX - 0.25, 0.05, 0], pos: [CX - 0.25, 1.2, 8.4], need: [3.9, 2.6] };
+    case 'gene': return { tgt: [CX + 1.8, -0.05, 0.2], pos: [CX + 2.0, 0.45, 3.0], need: [1.15, 0.8] };
+    case 'race': return { tgt: [RX, 0, 0], pos: [RX, 1.4, 8], need: [4.1, 1.55] };
+    default: return { tgt: [0.2, 1.5, -1.3], pos: [4.6, 2.8, 5.8], need: [3.3, 2.0] };
+  }
+}
+
+/* ================= the 3D: one world, three levels ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!R.getContext()) return false; } catch (e) { return false; }
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const glow = (c, o = {}) => basic(c, Object.assign({ transparent: true, depthTest: false, depthWrite: false }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+  const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const tube = (pts, r, m, parent, seg = 40) => { const c = new THREE.CatmullRomCurve3(pts.map((p) => V(...p))); const o = new THREE.Mesh(new THREE.TubeGeometry(c, seg, r, 8, false), m); parent.add(o); o.curve = c; return o; };
+  const main = new THREE.Scene();
+  main.add(new THREE.HemisphereLight(0xfffaf0, 0x8a8f86, 1.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(3, 8, 7); main.add(sun);
+  const C = { cream: toon(0xF6F1E7), deep: toon(0x1E4D47), mist: toon(0xDCE6E0), wood: toon(0xA77D58), skin: 0xD9C4A5, clay: toon(0xC2603A), white: toon(0xFFFFFF) };
+  const ground = add(new THREE.PlaneGeometry(400, 80), toon(0xB9CDB1), 30, -0.01, 0, main); ground.rotation.x = -Math.PI / 2;
+
+  /* ---------------- a person: a faceless figure with arms (as in Chapters 21 and 22) ---------------- */
+  function figure(cloth, parent, x, z, sc = 1) {
+    const g = grp(parent, x, 0, z), up = grp(g); g.scale.setScalar(sc);
+    const bm = toon(cloth), hm = toon(C.skin);
+    const body = add(new THREE.CapsuleGeometry(0.2, 0.86, 4, 12), bm, 0, 0.66, 0, up);
+    const head = add(new THREE.SphereGeometry(0.18, 20, 14), hm, 0, 1.52, 0, up);
+    const arm = (sx) => { const pv = grp(up, sx * 0.25, 1.15, 0); add(new THREE.CapsuleGeometry(0.055, 0.4, 4, 8), bm, 0, -0.26, 0, pv); return pv; };
+    return { g, up, bm, hm, body, head, armR: arm(1), armL: arm(-1), cloth };
+  }
+  function babyFig(parent, sc = 1) {
+    const g = grp(parent); g.scale.setScalar(sc); const bm = toon(0xF0E2C8), hm = toon(C.skin);
+    const b = add(new THREE.CapsuleGeometry(0.075, 0.16, 4, 10), bm, 0, 0, 0, g); b.rotation.z = Math.PI / 2;
+    add(new THREE.SphereGeometry(0.085, 14, 10), hm, -0.17, 0.01, 0, g);
+    return { g, bm, hm };
+  }
+
+  /* ================= LIFE: the driveway ================= */
+  const L = grp(main);
+  box(4.6, 0.04, 8.6, toon(0xCFC8BA), 0, 0.02, -0.3, L);                                    /* driveway */
+  box(7, 3.2, 0.3, C.cream, 0, 1.6, -4.75, L); box(3.4, 2.3, 0.06, C.mist, 0, 1.17, -4.58, L);   /* garage and door */
+  for (let i = 1; i < 5; i++) box(3.3, 0.02, 0.02, toon(0xB9C6BF), 0, i * 0.46, -4.54, L);
+  box(7.4, 0.12, 0.6, C.deep, 0, 3.26, -4.6, L);
+  add(new THREE.CylinderGeometry(0.06, 0.07, 2.95, 12), C.deep, 0, 1.47, -3.85, L);           /* hoop */
+  box(0.06, 0.06, 0.55, C.deep, 0, 2.86, -3.6, L);
+  const board = box(1.1, 0.7, 0.04, C.white, 0, 2.92, -3.36, L);
+  box(0.36, 0.26, 0.05, toon(0x1E4D47, { transparent: true, opacity: 0.5 }), 0, 2.79, -3.34, L);
+  const rim = add(new THREE.TorusGeometry(0.21, 0.015, 8, 32), C.clay, RIM[0], RIM[1], RIM[2], L); rim.rotation.x = Math.PI / 2;
+  const net = add(new THREE.CylinderGeometry(0.21, 0.14, 0.32, 12, 2, true), basic(0xffffff, { wireframe: true, transparent: true, opacity: 0.7 }), RIM[0], RIM[1] - 0.16, RIM[2], L);
+  /* the lawn path: Siegel's hillside path, worn a little more by each walk (DM-1290) */
+  const PATHC = new THREE.CatmullRomCurve3([V(-5.2, 0.015, 4.2), V(-4.2, 0.015, 2.2), V(-3.6, 0.015, 0), V(-3.4, 0.015, -2.2), V(-3.1, 0.015, -4.3)]);
+  const pathMat = toon(0xCDB892, { transparent: true, opacity: 0.1 }), pathSegs = [], tufts = [];
+  for (let i = 0; i < 18; i++) {
+    const p = PATHC.getPoint(i / 17); const m = add(new THREE.CircleGeometry(0.42, 18), pathMat, p.x, 0.016, p.z, L); m.rotation.x = -Math.PI / 2; pathSegs.push(m);
+    for (let j = 0; j < 2; j++) { const t = add(new THREE.ConeGeometry(0.05, 0.22, 5), toon(0x7FA37A), p.x + (j ? 0.18 : -0.15), 0.11, p.z + (j ? -0.1 : 0.12), L); tufts.push(t); }
+  }
+  for (let i = 0; i < 26; i++) { const x = -6.5 + Math.random() * 2.2 + (i % 2) * 4.3, z = -4 + Math.random() * 8.5; if (x > -2.3 && x < 2.3) continue; add(new THREE.ConeGeometry(0.05, 0.22, 5), toon(0x7FA37A), x, 0.11, z, L); }
+  /* you, your child, the ball, a cup */
+  const you = figure(0x5B6C8F, L, YOU[0], YOU[1]); you.g.rotation.y = Math.PI;
+  const kid = figure(0xC9922A, L, KID[0], KID[1], 0.62); kid.g.rotation.y = Math.atan2(0 - KID[0], YOU[1] - KID[1]) + 0.35;
+  const ball = add(new THREE.SphereGeometry(0.12, 18, 14), toon(0xD9773F), 0, 1.2, 0.74, L);
+  const cup = add(new THREE.CylinderGeometry(0.05, 0.04, 0.12, 12), C.white, 0, 0, 0, you.armR); cup.position.set(0, -0.5, 0.06); cup.visible = false;
+  /* faces, only for the yawn */
+  const kFace = grp(kid.head);
+  const eyeM = toon(0x2B2B2B), mouthM = toon(0x6B2B22);
+  const eyeL = add(new THREE.SphereGeometry(0.022, 10, 8), eyeM, -0.06, 0.04, 0.16, kFace), eyeR = add(new THREE.SphereGeometry(0.022, 10, 8), eyeM, 0.06, 0.04, 0.16, kFace);
+  const mouth = add(new THREE.SphereGeometry(0.04, 14, 10), mouthM, 0, -0.07, 0.165, kFace); kFace.visible = false;
+  /* inside: mirror cells, the sponge path, the threads between you (shown, not measured) */
+  const dotM = (c) => glow(c, { opacity: 0.25 });
+  const dotY = add(new THREE.SphereGeometry(0.07, 14, 10), dotM(0xC2603A), 0, 1.62, 0, you.up);
+  const dotK = add(new THREE.SphereGeometry(0.11, 14, 10), dotM(0xC2603A), 0, 1.62, 0, kid.up);
+  [dotY, dotK].forEach((d) => (d.renderOrder = 12));
+  const ringY = add(new THREE.TorusGeometry(0.15, 0.012, 6, 30), glow(0xC2603A, { opacity: 0 }), 0, 1.62, 0, you.up);
+  const ringK = add(new THREE.TorusGeometry(0.22, 0.016, 6, 30), glow(0xC2603A, { opacity: 0 }), 0, 1.62, 0, kid.up);
+  const SP = [[0, 1.54, 0.17], [0, 1.0, 0.18], [0, 0.72, 0.18], [0, 1.25, 0.12], [0, 1.6, 0.05]].map(([x, y, z]) => { const m = add(new THREE.SphereGeometry(0.055, 12, 8), glow(0x4F9F7A, { opacity: 0 }), x, y, z, you.up); m.renderOrder = 12; return m; });
+  const threadM = glow(0xC2603A, { opacity: 0 }), threadM2 = glow(0x4F9F7A, { opacity: 0 });
+  let thrA = null, thrB = null; const beads = [];
+  for (let j = 0; j < 6; j++) beads.push(add(new THREE.SphereGeometry(0.035, 8, 6), glow(j % 2 ? 0x4F9F7A : 0xC2603A, { opacity: 0.9 }), 0, 0, 0, L));
+  function buildThreads() {
+    if (thrA) { L.remove(thrA); L.remove(thrB); }
+    const a = V(YOU[0], 1.62, YOU[1]), b = V(KID[0], 0.62 * 1.62, KID[1]);
+    const m1 = a.clone().lerp(b, 0.5).add(V(0, 0.45, 0)), m2 = a.clone().lerp(b, 0.5).add(V(0, 0.25, 0.1));
+    thrA = tube([[a.x, a.y, a.z], [m1.x, m1.y, m1.z], [b.x, b.y, b.z]], 0.012, threadM, L, 30);
+    thrB = tube([[a.x, a.y - 0.05, a.z], [m2.x, m2.y, m2.z], [b.x, b.y - 0.05, b.z]], 0.012, threadM2, L, 30);
+    thrA.renderOrder = thrB.renderOrder = 11;
+  }
+  buildThreads();
+
+  /* ================= LIFE: the life line, the books' stages one after another ================= */
+  const SG = grp(main, SX, 0, 0);
+  tube([[-10.5, 0.02, 0.9], [-6, 0.02, 0.4], [-2, 0.02, 1.0], [2, 0.02, 0.4], [6, 0.02, 1.0], [10.5, 0.02, 0.5]], 0.05, C.clay, SG, 80);
+  const SF = [];
+  const stageFig = (i) => {
+    let g = grp(SG, STAGE_X(i) - SX, 0, 0);
+    const pad = add(new THREE.CylinderGeometry(0.62, 0.62, 0.04, 28), toon(0xDCE6E0), 0, 0.02, 0, g);
+    const ring = add(new THREE.TorusGeometry(0.7, 0.03, 6, 40), C.clay, 0, 0.05, 0, g); ring.rotation.x = Math.PI / 2; ring.visible = false;
+    const s = { g, ring, pad }; s.fig = grp(g); g = s.fig;
+    if (i === 0) { add(new THREE.SphereGeometry(0.42, 20, 14), toon(0xE9C9B8, { transparent: true, opacity: 0.45 }), 0, 0.6, 0, g); const b = babyFig(g, 0.9); b.g.position.set(0.05, 0.6, 0); b.g.rotation.z = 0.9; }
+    else if (i === 1) { const p = figure(0x7F8E78, g, -0.25, -0.1, 0.85); p.up.position.y = -0.34; p.g.rotation.y = 0.5; p.armR.rotation.x = -1.1; p.armL.rotation.x = -1.1; const b = babyFig(p.up, 1.2); b.g.position.set(0.02, 0.92, 0.3); }
+    else if (i === 2) { const k = figure(0xF0E2C8, g, 0, 0, 0.36); k.up.position.y = -0.4; const cl = grp(g, 0.32, 1.05, 0); [[0, 0, 0.16], [0.13, -0.03, 0.12], [-0.13, -0.03, 0.12]].forEach(([x, y, r]) => add(new THREE.SphereGeometry(r, 12, 10), toon(0xFFFFFF, { transparent: true, opacity: 0.85 }), x, y, 0, cl)); const p = figure(0x7F8E78, cl, 0, 0.12, 0.13); p.g.position.y = -0.1; }
+    else { const sc = [0, 0, 0, 0.44, 0.5, 0.56, 0.7, 0.92, 1, 0.97][i]; const col = [0, 0, 0, 0xF0D9A8, 0xF0D9A8, 0x9FC2B5, 0xC9922A, 0x5B7FA6, 0x5B6C8F, 0x8E8A80][i]; const f = figure(col, g, 0, 0, sc); f.g.rotation.y = 0.25; if (i === 9) { f.up.rotation.x = 0.12; add(new THREE.CylinderGeometry(0.02, 0.02, 0.95, 6), C.wood, 0.32, 0.47, 0.18, g); } if (i === 5) f.armR.rotation.x = -0.6; }
+    SF.push(s);
+  };
+  for (let i = 0; i < 10; i++) stageFig(i);
+
+  /* ================= LIFE: the lab where mirror neurons were found (DM-1137, WBC-0340) ================= */
+  const LB = grp(main, LX, 0, 0);
+  box(2.2, 0.08, 0.9, C.wood, 0, 0.82, 0, LB); [[-1, -0.38], [1, -0.38], [-1, 0.38], [1, 0.38]].forEach(([x, z]) => box(0.06, 0.8, 0.06, C.wood, x, 0.4, z, LB));
+  const res = figure(0x7F8E78, LB, 1.45, 0.05); res.g.rotation.y = -Math.PI / 2 - 0.25;
+  const mon = figure(0x8A6A4A, LB, -0.6, 0, 0.5); mon.g.position.y = 0.86; mon.up.position.y = -0.3; mon.g.rotation.y = Math.PI / 2 + 0.35; mon.hm.color.set(0x9C7B5A);
+  [[-0.15, 1.62], [0.15, 1.62]].forEach(([x, y]) => add(new THREE.SphereGeometry(0.07, 10, 8), toon(0x9C7B5A), x, y, 0, mon.up));
+  tube([[0, 0.35, -0.15], [0, 0.25, -0.5], [0.2, 0.5, -0.75], [0.1, 0.8, -0.8]], 0.03, toon(0x8A6A4A), mon.up, 20);
+  const nutM = toon(0xD9B98A), nut1 = add(new THREE.CapsuleGeometry(0.03, 0.05, 4, 8), nutM, -0.3, 0.9, 0.15, LB), nut2 = add(new THREE.CapsuleGeometry(0.03, 0.05, 4, 8), nutM, 0.85, 0.9, 0.05, LB);
+  const crack = []; for (let j = 0; j < 3; j++) { const m = add(new THREE.TorusGeometry(0.2, 0.018, 4, 7), glow(0xC2603A, { opacity: 0 }), 0, 0, 0, LB); crack.push(m); }
+  const monDot = add(new THREE.SphereGeometry(0.11, 12, 8), glow(0xC2603A, { opacity: 0.25 }), 0, 1.62, 0, mon.up); monDot.renderOrder = 12;
+
+  /* ================= BRAIN: a see-through brain, front toward +z ================= */
+  const B = grp(main, BX, 1.55, 0);
+  const shellM = toon(0xEAD9C9, { transparent: true, opacity: 0.36, depthWrite: false, side: THREE.DoubleSide });
+  const hemi = (sx) => { const m = add(new THREE.SphereGeometry(1, 36, 26, sx < 0 ? -Math.PI / 2 : Math.PI / 2, Math.PI), shellM, sx * 0.035, 0, 0, B); m.scale.set(0.92, 0.82, 1.22); return m; };
+  hemi(-1); hemi(1);
+  const cbl = add(new THREE.SphereGeometry(1, 20, 14), toon(0xE2CDBB, { transparent: true, opacity: 0.55 }), 0, -0.62, -0.88, B); cbl.scale.set(0.55, 0.3, 0.36);
+  const stem = add(new THREE.CylinderGeometry(0.14, 0.11, 0.95, 14), toon(0xD8C3B0), 0, -1.05, -0.42, B); stem.rotation.x = 0.25;
+  const regionM = (c) => toon(c, { transparent: true, opacity: 0, depthWrite: false });
+  const rFront = add(new THREE.SphereGeometry(1, 24, 16), regionM(0xC2603A), 0, 0.12, 0.78, B); rFront.scale.set(0.8, 0.6, 0.42);
+  const rBack = add(new THREE.SphereGeometry(1, 24, 16), regionM(0x4F7F75), 0, 0.05, -0.95, B); rBack.scale.set(0.72, 0.55, 0.32);
+  const rTouch = add(new THREE.SphereGeometry(1, 24, 16), regionM(0x5B8FC9), 0, 0.62, -0.2, B); rTouch.scale.set(0.8, 0.22, 0.36);
+  const rDown = add(new THREE.SphereGeometry(1, 20, 14), regionM(0x4F9F7A), 0, -0.48, -0.25, B); rDown.scale.set(0.42, 0.3, 0.42);
+  const callM = toon(0xDCE6E0, { transparent: true, opacity: 0.6 });
+  const call = add(new THREE.TorusGeometry(0.62, 0.07, 8, 30, Math.PI * 0.85), callM, 0, -0.05, -0.05, B); call.rotation.set(0, Math.PI / 2, 0.1);
+  const hipM = toon(0xB98A6A, { transparent: true, opacity: 0.6 });
+  [-1, 1].forEach((sx) => tube([[sx * 0.42, -0.42, -0.45], [sx * 0.48, -0.32, -0.1], [sx * 0.42, -0.38, 0.28]], 0.06, hipM, B, 16));
+  const scaff = grp(B, 0, 0, 0); const sw = toon(0xA77D58);
+  [-0.7, -0.25, 0.25, 0.7].forEach((x) => box(0.035, 1.4, 0.035, sw, x, 0.05, 1.42, scaff));
+  [-0.45, 0.1, 0.6].forEach((y) => box(1.6, 0.03, 0.03, sw, 0, y, 1.44, scaff));
+  /* connections over the surface: many and fine (childhood), or fewer and wrapped (after pruning and myelin) */
+  const surf = () => { const u = Math.random() * TAU, v = Math.acos(2 * Math.random() - 1); return V(Math.sin(v) * Math.cos(u) * 0.9, Math.cos(v) * 0.8, Math.sin(v) * Math.sin(u) * 1.2); };
+  const lineSet = (n, maxD, col, op) => { const pts = []; let k = 0; while (pts.length < n * 2 && k++ < n * 40) { const a = surf(), b = surf(); if (a.distanceTo(b) < maxD && a.distanceTo(b) > 0.15) pts.push(a, b); } const g = new THREE.BufferGeometry().setFromPoints(pts); const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: op, depthWrite: false })); B.add(l); return l; };
+  const webDense = lineSet(260, 0.5, 0xB0765A, 0.55), webFew = lineSet(60, 0.7, 0x1E4D47, 0.9);
+  const shotPath = tube([[0, 0.55, -0.6], [0.3, 0.6, 0.0], [0.15, 0.2, 0.4], [-0.2, -0.2, 0.0], [-0.1, -0.7, -0.4]], 0.03, glow(0xC2603A, { opacity: 0.0 }), B, 40);
+  const shotBead = add(new THREE.SphereGeometry(0.06, 10, 8), glow(0xF6E2A8, { opacity: 0 }), 0, 0, 0, B); shotBead.renderOrder = 12;
+  const blindPathA = tube([[0.25, -1.3, -0.4], [0.35, -0.4, -0.3], [0.2, 0.55, -0.2]], 0.025, glow(0x5B8FC9, { opacity: 0 }), B, 30);
+  const blindPathB = tube([[0.2, 0.55, -0.2], [0.25, 0.4, -0.65], [0.1, 0.1, -0.98]], 0.025, glow(0x4F7F75, { opacity: 0 }), B, 30);
+  const blindBead = add(new THREE.SphereGeometry(0.05, 10, 8), glow(0xF6E2A8, { opacity: 0 }), 0, 0, 0, B); blindBead.renderOrder = 12;
+  const glints = []; for (let j = 0; j < 8; j++) glints.push(add(new THREE.SphereGeometry(0.035, 8, 6), glow(0xF6E2A8, { opacity: 0 }), 0, 0, 0, B));
+
+  /* ================= CELLS: four neurons; A sends to B, C and D send to B too ================= */
+  const CL = grp(main, CX, 0, 0);
+  const NEU = {};
+  const somaM = (c) => toon(c, { transparent: true, opacity: 1 });
+  function neuron(key, x, y, z, col, axonPts, dendDirs) {
+    const n = { key, g: grp(CL, x, y, z), m: somaM(col), col }; n.soma = add(new THREE.SphereGeometry(0.34, 22, 16), n.m, 0, 0, 0, n.g);
+    n.dm = toon(col, { transparent: true, opacity: 1 });
+    n.dends = dendDirs.map(([dx, dy, dz]) => tube([[0, 0, 0], [dx * 0.45, dy * 0.45 + 0.05, dz * 0.45], [dx * 0.85, dy * 0.85, dz * 0.85], [dx * 1.15 + 0.05, dy * 1.15 + 0.08, dz]], 0.028, n.dm, n.g, 16));
+    if (axonPts) { n.am = toon(col, { transparent: true, opacity: 1 }); n.axon = tube(axonPts.map((p) => [p[0] - x, p[1] - y, p[2] - z]), 0.035, n.am, n.g, 60); const e = axonPts[axonPts.length - 1]; n.term = add(new THREE.SphereGeometry(0.075, 12, 10), n.am, e[0] - x, e[1] - y, e[2] - z, n.g); }
+    n.flash = add(new THREE.SphereGeometry(0.5, 18, 12), glow(0xF6E2A8, { opacity: 0 }), 0, 0, 0, n.g); n.flash.renderOrder = 9;
+    NEU[key] = n; return n;
+  }
+  const BPOS = [1.95, -0.1, 0.2];
+  const AEND = [1.08, 0.06, 0.1], BTIP = [1.2, 0.07, 0.1];
+  neuron('A', -2.4, 0.3, 0, 0x4F7F75, [[-2.4, 0.3, 0], [-1.7, 0.55, 0.05], [-0.8, 0.2, 0.15], [0.1, 0.35, 0.05], [0.7, 0.05, 0.1], AEND], [[-1, 0.6, 0], [-0.9, -0.5, 0.2], [-0.2, 1, -0.2], [-0.3, -1, -0.1]]);
+  neuron('B', ...BPOS, 0x5B7FA6, null, [[-0.95, 0.24, -0.1], [-0.7, -0.75, -0.1], [-0.4, 0.95, -0.2], [0.8, 0.6, 0], [0.9, -0.5, 0.1], [0.4, -1, 0.1]]);
+  neuron('C', -1.1, -2.0, -0.6, 0x8E8A80, [[-1.1, -2.0, -0.6], [-0.3, -1.6, -0.4], [0.5, -1.1, -0.2], [1.2, -0.95, 0]], [[-1, 0.2, 0], [-0.6, -0.8, 0.1], [0.1, -1, 0]]);
+  neuron('D', 0.1, 2.1, -0.9, 0x8E8A80, [[0.1, 2.1, -0.9], [0.8, 1.7, -0.6], [1.35, 1.1, -0.3], [1.55, 0.72, -0.1]], [[-1, 0.3, 0], [0.2, 1, 0], [-0.5, 0.8, 0.3]]);
+  for (let j = 0; j < 7; j++) { const x = -4 + Math.random() * 8, y = -2.6 + Math.random() * 5.2; const m = add(new THREE.SphereGeometry(0.2, 12, 8), toon(0xBFCBC4, { transparent: true, opacity: 0.35 }), x, y, -2.5 - Math.random() * 1.5, CL); }
+  /* the A-to-B synapse: weaker or stronger (more bridges); a gap you can see */
+  const bridges = []; for (let j = 0; j < 4; j++) { const m = add(new THREE.CylinderGeometry(0.018, 0.018, 0.14, 6), glow(0xC2603A, { opacity: 0 }), CX + 0, 0, 0, main); m.renderOrder = 10; bridges.push(m); }
+  const knobs = []; for (let j = 0; j < 4; j++) knobs.push(add(new THREE.SphereGeometry(0.045, 10, 8), toon(0x4F7F75), 0, 0, 0, CL));
+  /* myelin: six sheaths along A's wire */
+  const sheaths = []; const ac = NEU.A.axon.curve;
+  for (let j = 0; j < 6; j++) { const u = 0.14 + j * 0.13, p = ac.getPoint(u), tg = ac.getTangent(u); const m = add(new THREE.CapsuleGeometry(0.085, 0.2, 4, 12), toon(0xF4EEDF), p.x, p.y, p.z, NEU.A.g); m.quaternion.setFromUnitVectors(V(0, 1, 0), tg); m.scale.setScalar(0.001); sheaths.push(m); }
+  const sparkM = glow(0xFFE9A8, { opacity: 1 }), spark = add(new THREE.SphereGeometry(0.09, 12, 10), sparkM, 0, 0, 0, CL); spark.renderOrder = 12;
+  const puffs = []; for (let j = 0; j < 5; j++) { const m = add(new THREE.SphereGeometry(0.025, 8, 6), glow(0xC2603A, { opacity: 0 }), 0, 0, 0, CL); m.renderOrder = 12; puffs.push(m); }
+  /* inside B: the nucleus and a gene, a book that experience opens (PG-0172, PG-0180, PIO-0119) */
+  const NUC = grp(NEU.B.g, 0, 0, 0.05);
+  add(new THREE.SphereGeometry(0.17, 18, 12), toon(0xE8D5B5, { transparent: true, opacity: 0.85 }), 0, 0, 0, NUC);
+  const bookG = grp(NUC, 0, 0, 0.12); bookG.scale.setScalar(0.9);
+  box(0.02, 0.16, 0.12, toon(0x1E4D47), 0, 0, 0, bookG);
+  const coverL = grp(bookG, 0, 0, 0); box(0.11, 0.16, 0.01, toon(0x1E4D47), -0.055, 0, 0.06, coverL);
+  const coverR = grp(bookG, 0, 0, 0); box(0.11, 0.16, 0.01, toon(0x1E4D47), 0.055, 0, 0.06, coverR);
+  const pages = box(0.2, 0.14, 0.008, toon(0xF6F1E7), 0, 0, 0.05, bookG);
+  const clips = [[-0.08, 0.085], [0.0, 0.085], [0.08, 0.085]].map(([x, y]) => box(0.03, 0.025, 0.02, C.clay, x, y, 0.066, bookG));
+  const variant = box(0.2, 0.022, 0.012, toon(0x9A4A35), 0, -0.05, 0.068, bookG); variant.visible = false;
+  const prots = []; for (let j = 0; j < 6; j++) { const m = add(new THREE.SphereGeometry(0.03, 8, 6), glow(0xE0A83A, { opacity: 0 }), 0, 0, 0, CL); m.renderOrder = 12; prots.push(m); }
+
+  /* ================= CELLS: the myelin race (DM-1992) ================= */
+  const RC = grp(main, RX, 0, 0);
+  const raceRow = (y, wrapped) => {
+    const r = { y };
+    add(new THREE.SphereGeometry(0.32, 18, 12), toon(wrapped ? 0x4F7F75 : 0x8E8A80), -3.6, y, 0, RC);
+    const ax = add(new THREE.CylinderGeometry(0.035, 0.035, 6.6, 10), toon(wrapped ? 0x4F7F75 : 0x8E8A80), 0, y, 0, RC); ax.rotation.z = Math.PI / 2;
+    add(new THREE.SphereGeometry(0.09, 10, 8), toon(wrapped ? 0x4F7F75 : 0x8E8A80), 3.35, y, 0, RC);
+    if (wrapped) for (let j = 0; j < 9; j++) { const m = add(new THREE.CapsuleGeometry(0.09, 0.42, 4, 10), toon(0xF4EEDF), -2.85 + j * 0.7, y, 0, RC); m.rotation.z = Math.PI / 2; }
+    r.s = add(new THREE.SphereGeometry(0.1, 12, 10), glow(0xFFE9A8, { opacity: 0 }), -3.3, y, 0, RC); r.s.renderOrder = 12;
+    r.f = add(new THREE.SphereGeometry(0.2, 12, 10), glow(0xF6E2A8, { opacity: 0 }), 3.35, y, 0, RC); r.f.renderOrder = 11;
+    return r;
+  };
+  const raceTop = raceRow(0.75, false), raceBot = raceRow(-0.75, true);
+
+  /* ---------------- camera ---------------- */
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.03, 600);
+  const tmp = new THREE.Vector3(), tA = new THREE.Vector3(), tB = new THREE.Vector3();
+  const camPos = new THREE.Vector3(5.2, 3.1, 6.8), camTgt = new THREE.Vector3(0.5, 1.35, -1); let camNeed = [6.2, 3.9];
+  function frame(rect, W, Hh, tv) { cam.aspect = W / Hh; cam.fov = 2 * Math.atan(tv * Hh / rect.h) / D2R; cam.setViewOffset(W, Hh, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - Hh / 2), W, Hh); cam.updateProjectionMatrix(); }
+  function wantCam() {
+    const c = camFor(), d = [c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]];
+    const cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), rx = d[0] * cy + d[2] * sy, rz = -d[0] * sy + d[2] * cy;
+    const Ln = Math.hypot(d[0], d[1], d[2]);
+    return { pos: [c.tgt[0] + rx, c.tgt[1] + d[1] + ST.pitch * Ln * 0.6, c.tgt[2] + rz], tgt: c.tgt, need: c.need };
+  }
+
+  /* ---------------- tapping: a stage on the life line, or a neuron ---------------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  X.pickAt = (cx, cy) => {
+    if (!onPick) return;
+    const r = cv.getBoundingClientRect(); ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    if (ST.view === 'stages' || ST.view === 'stage1') { const hit = ray.intersectObjects(SF.map((s) => s.pad), false)[0]; if (hit) { const i = SF.findIndex((s) => s.pad === hit.object); if (i >= 0) onPick({ stage: i }); } return; }
+    if (ST.view === 'cells') { const hit = ray.intersectObjects([NEU.A.soma, NEU.B.soma], false)[0]; if (hit) onPick({ neuron: hit.object === NEU.A.soma ? 'A' : 'B' }); }
+  };
+
+  /* ---------------- labels over the 3D ---------------- */
+  const labRoot = $('#labels'), labEls = {};
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function put(key, cls, html, world, used) {
+    if (Z.on && fadeEl.style.opacity > 0.25) return;
+    const e = lab(key); tmp.set(world[0], world[1], world[2]).project(cam); used.add(key);
+    if (tmp.z > 1 || Math.abs(tmp.x) > 1.25 || Math.abs(tmp.y) > 1.25) { e.style.display = 'none'; return; }
+    const Wd = sceneEl.clientWidth, Hd = sceneEl.clientHeight; let x = (tmp.x + 1) / 2 * Wd, y = (1 - tmp.y) / 2 * Hd;
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    e.style.display = 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = viewRect();
+    x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(y - h / 2, v.y, v.y + v.h - h + 40);
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+
+  /* ---------------- posing a person ---------------- */
+  function pose(f, P) {
+    f.up.position.y = -0.14 * (P.crouch || 0) - 0.05 * (P.droop || 0);
+    f.up.rotation.x = 0.25 * (P.droop || 0) + 0.12 * (P.crouch || 0);
+    f.head.rotation.x = 0.4 * (P.droop || 0);
+    const upA = P.up || 0, w = P.wave || 0, tw = NOW() * 9;
+    let r = -0.5 - 2.4 * upA + 0.3 * (P.droop || 0), l = r;
+    if (w) { r = -1.5 + Math.sin(tw) * 1.3; l = -1.3 + Math.sin(tw * 1.37 + 1) * 1.4; }
+    if (P.cup) r = lerp(r, -2.15, P.cup);
+    if (P.yawn) { r = lerp(r, -2.9, P.yawn); l = lerp(l, -2.9, P.yawn); }
+    f.armR.rotation.set(r, 0, 0.1 + (w ? Math.cos(tw) * 0.4 : 0)); f.armL.rotation.set(l, 0, -0.1 - (w ? Math.sin(tw * 1.2) * 0.4 : 0));
+  }
+  let lastW = 0, lastH = 0;
+  const bgCol = () => (isDark() ? 0x11201E : 0xE6EDE7);
+  const setOp = (m, v) => { m.opacity = v; };
+  X.render = (dt = 0) => {
+    const W = sceneEl.clientWidth, Hh = sceneEl.clientHeight; if (!W || !Hh) return false;
+    if (W !== lastW || Hh !== lastH) { R.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); R.setSize(W, Hh, false); lastW = W; lastH = Hh; }
+    const used = new Set(), t = NOW(); let moving = false;
+    /* the zoom: push toward (or away from) the old view, fade, then come out at the new level */
+    let fade = 0, push = 0;
+    if (Z.on) {
+      const p = (t - Z.t0) / 0.75; moving = true;
+      if (p < 0.5) { fade = p * 2; push = Z.dir > 0 ? 0.72 * ease(p * 2) : -1.0 * ease(p * 2); }
+      else { if (!Z.swapped) { ST.view = Z.to; Z.swapped = true; X.snap = 'in'; } fade = Math.max(0, (1 - p) * 2); }
+      if (p >= 1) { Z.on = false; fade = 0; }
+    }
+    fadeEl.style.opacity = fade.toFixed(3);
+    /* camera */
+    const w = wantCam();
+    if (X.snap) {
+      const k = X.snap === 'in' ? (Z.dir > 0 ? 0.55 : -0.9) : 0;
+      camTgt.set(...w.tgt); camPos.set(w.pos[0] + (w.tgt[0] - w.pos[0]) * k, w.pos[1] + (w.tgt[1] - w.pos[1]) * k, w.pos[2] + (w.tgt[2] - w.pos[2]) * k); camNeed = w.need.slice(); X.snap = false; moving = true;
+    } else if (push) {
+      const c = camFor(); tA.set(...c.tgt); tB.set(...c.pos); tB.lerp(tA, push); camPos.lerp(tB, 0.35); camTgt.lerp(tA, 0.35);
+    } else {
+      const kc = RM ? 1 : 1 - Math.exp(-dt * 3.4);
+      camPos.lerp(tmp.set(w.pos[0], w.pos[1], w.pos[2]), kc); camTgt.lerp(tmp.set(w.tgt[0], w.tgt[1], w.tgt[2]), kc);
+      camNeed = [lerp(camNeed[0], w.need[0], kc), lerp(camNeed[1], w.need[1], kc)];
+      if (camPos.distanceTo(tmp.set(w.pos[0], w.pos[1], w.pos[2])) > 0.01) moving = true;
+    }
+    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(camTgt);
+    const vr = viewRect(), asp = vr.w / vr.h, dist = Math.max(0.3, camPos.distanceTo(camTgt)), tvv = Math.max(camNeed[1], camNeed[0] / asp) / dist / ST.zoom;
+    frame(vr, W, Hh, tvv); cam.updateMatrixWorld();   /* labels below are placed with this frame's camera */
+    const lv = LEVEL(ST.view);
+    L.visible = lv === 'life' && !['stages', 'stage1', 'lab'].includes(ST.view);
+    SG.visible = ST.view === 'stages' || ST.view === 'stage1'; LB.visible = ST.view === 'lab';
+    B.visible = lv === 'brain'; CL.visible = ST.view === 'cells' || ST.view === 'gene'; RC.visible = ST.view === 'race';
+    bridges.forEach((b) => (b.visible = CL.visible));
+    ground.visible = lv === 'life';
+    main.updateMatrixWorld();
+
+    /* ---------- LIFE: the driveway ---------- */
+    if (L.visible) {
+      const P = lifePose(); if (ST.act) moving = true;
+      let yv = 0; if (ST.yawn) { const yt = t - ST.yawn; yv = sg(yt, 0.5, 2.6) * (1 - sg(yt, 4.2, 5.6)); if (yt < 6) moving = true; }
+      pose(you, P.you); pose(kid, Object.assign({}, P.kid, { yawn: yv }));
+      kid.head.rotation.x = -0.45 * yv + 0.4 * (P.kid.droop || 0);
+      ball.position.set(...P.ball); ball.visible = !ST.yawn;
+      cup.visible = !!P.cup;
+      kFace.visible = ST.view === 'face';
+      if (kFace.visible) { mouth.scale.set(1 + 0.4 * yv, 0.35 + 2.1 * yv, 0.6); eyeL.scale.y = eyeR.scale.y = 1 - 0.85 * yv; }
+      /* the path */
+      const wear = clamp(ST.path / 5, 0, 1); pathMat.opacity = 0.1 + 0.8 * wear; tufts.forEach((tt) => tt.scale.setScalar(1 - 0.85 * wear));
+      if (ST.view === 'path' && ST.pathLabel) put('pl', 'you', ST.pathLabel, [-3.6, 0.5, 0.2], used);
+      /* inside: mirror cells */
+      const ins = !!ST.inside;
+      dotY.visible = dotK.visible = ringY.visible = ringK.visible = ins;
+      if (ins) {
+        dotY.material.opacity = P.dotYou ? 1 : 0.22; dotK.material.opacity = P.dotKid ? 1 : 0.22;
+        const ph = RM ? 0.5 : (t * 1.6) % 1;
+        ringY.material.opacity = P.dotYou ? (1 - ph) * 0.9 : 0; ringK.material.opacity = P.dotKid ? (1 - ph) * 0.9 : 0;
+        ringY.scale.setScalar(0.6 + ph * 1.4); ringK.scale.setScalar(0.6 + ph * 1.4);
+        ringY.lookAt(camPos); ringK.lookAt(camPos);
+        put('dy', 'k' + (P.dotYou ? ' on' : ''), 'Your mirror cells', [YOU[0] - 0.5, 2.15, YOU[1]], used);
+        put('dk', 'k' + (P.dotKid ? ' on' : ''), P.dotKid ? 'Your child’s mirror cells: firing' : 'Your child’s mirror cells', [KID[0] + 0.2, 1.45, KID[1]], used);
+      }
+      /* the sponge path: eyes, body, up to the head, out to your child (PG-0555) */
+      SP.forEach((m, j) => { const on = ST.sponge > j; m.material.opacity = on ? (ST.sponge === j + 1 && !RM ? 0.55 + 0.45 * Math.abs(Math.sin(t * 5)) : 0.95) : 0; });
+      if (ST.sponge && !RM) moving = true;
+      const thr = ST.threads || ST.sponge >= 6;
+      threadM.opacity = thr ? 0.85 : 0; threadM2.opacity = ST.threads ? 0.85 : 0;
+      beads.forEach((b, j) => { b.visible = !!ST.threads; if (!ST.threads) return; const u = RM ? (j / 6) : ((t * 0.35 + j / 6) % 1); const c = (j % 2 ? thrB : thrA).curve; c.getPoint(j % 2 ? 1 - u : u, b.position); });
+      if (ST.threads && !RM) moving = true;
+      if (ST.sponge >= 6) put('sp6', 'k', '“I wonder if she’s disappointed.”', [0.9, 2.25, 0.5], used);
+    }
+    /* ---------- LIFE: the life line ---------- */
+    if (SG.visible) {
+      SF.forEach((s, i) => {
+        s.fig.visible = !ST.shown || ST.shown.has(i);
+        s.ring.visible = s.fig.visible && ST.stage === i;
+        s.pad.material.opacity = 1;
+        if (s.fig.visible && ST.stage === i) put('st' + i, 'ttl' + (ST.stage === i ? ' on' : ''), STG[i].n, [STAGE_X(i), i === 2 ? 1.45 : [1.2, 1.0, 1.4, 0.95, 1.0, 1.1, 1.3, 1.7, 1.85, 1.8][i] + 0.25, 0], used);
+      });
+    }
+    /* ---------- LIFE: the lab ---------- */
+    if (LB.visible) {
+      const lb = ST.lab, lt = lb ? t - lb.t0 : 99;
+      const mE = lb && lb.who === 'm' ? sg(lt, 0.3, 1.0) * (1 - sg(lt, 2.4, 3.0)) : 0, rE = lb && lb.who === 'r' ? sg(lt, 0.3, 1.0) * (1 - sg(lt, 2.4, 3.0)) : 0;
+      mon.armR.rotation.set(-0.5 - 1.9 * mE, 0, 0.1); res.armR.rotation.set(-0.5 - 2.0 * rE, 0, 0.1); mon.armL.rotation.set(-0.5, 0, -0.1); res.armL.rotation.set(-0.5, 0, -0.1);
+      mon.head.rotation.y = 0;
+      nut1.visible = !(lb && lb.who === 'm' && lt > 0.3 && lt < 2.6); nut2.visible = !(lb && lb.who === 'r' && lt > 0.3 && lt < 2.6);
+      const fire = lb && lt > 0.9 && lt < 2.6;
+      monDot.material.opacity = fire ? 1 : 0.25;
+      crack.forEach((m, j) => { const ph = RM ? j / 3 : ((t / 0.45 + j / 3) % 1); mon.up.updateMatrixWorld(true); tmp.set(0, 1.65, 0); mon.up.localToWorld(tmp); LB.worldToLocal(tmp); m.position.copy(tmp); m.lookAt(camPos); m.scale.setScalar(0.5 + ph * 1.4); m.material.opacity = fire ? (1 - ph) * 0.9 : 0; });
+      if (lb && lt < 3.2) moving = true;
+      put('mn', 'ttl', 'Monkey', [LX - 0.6, 0.86 + 1.15, 0], used); put('rs', 'ttl', 'Researcher', [LX + 1.45, 2.0, 0.05], used);
+      if (fire) put('fz', 'k on', 'The same cell fires', [LX - 0.6, 0.86 + 1.42, 0], used);
+    }
+    /* ---------- BRAIN ---------- */
+    if (B.visible) {
+      const s = ST.bstage, kk = RM ? 1 : 1 - Math.exp(-dt * 5);
+      const T = { front: s === 7 ? 0.32 : s === 8 ? 0.5 : 0, back: s === 6 ? 0.45 : 0, down: s === 1 ? 0.45 : 0, touch: 0 };
+      if (ST.blind) { T.front = 0; T.back = ST.blind === 2 ? 0.45 : 0; T.touch = 0.4; }
+      if (ST.circuit) { T.front = 0; T.back = 0; T.down = 0; }
+      const ease5 = (m, v) => { m.opacity += (v - m.opacity) * kk; if (Math.abs(v - m.opacity) > 0.01) moving = true; };
+      ease5(rFront.material, T.front); ease5(rBack.material, T.back); ease5(rDown.material, T.down); ease5(rTouch.material, T.touch);
+      callM.color.set(s === 4 || s === 5 ? 0xC2603A : 0xDCE6E0); callM.opacity = s === 4 || s === 5 ? 0.95 : 0.5;
+      hipM.color.set(s === 3 ? 0xC2603A : 0xB98A6A); hipM.opacity = s === 3 ? 0.95 : 0.55;
+      scaff.visible = s <= 7 && !ST.blind && !ST.circuit;
+      const dense = s <= 6, mid = s === 7;
+      webDense.visible = dense || mid; webDense.material.opacity = mid ? 0.22 : 0.55;
+      webFew.visible = !dense; webFew.material.color.set(mid ? 0x6F8E8A : 0x1E4D47);
+      glints.forEach((g, j) => { const on = s === 9 && !ST.circuit && !ST.blind; g.material.opacity = on ? (RM ? 0.8 : 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + j))) : 0; if (on) { const a = j * 0.8; g.position.set(Math.cos(a) * 0.75, 0.3 * Math.sin(a * 2), Math.sin(a) * 1.0); } });
+      if (s === 9 && !RM) moving = true;
+      /* the circuit your shot fires: shown, not located */
+      shotPath.material.opacity = ST.circuit ? 0.85 : 0; shotBead.material.opacity = ST.circuit ? 1 : 0;
+      if (ST.circuit) { shotPath.curve.getPoint(RM ? 0.5 : (t * 0.6) % 1, shotBead.position); if (!RM) moving = true; }
+      /* the blindfold week (CC-0076) */
+      blindPathA.material.opacity = ST.blind ? 0.85 : 0; blindPathB.material.opacity = ST.blind === 2 ? 0.85 : 0; blindBead.material.opacity = ST.blind ? 1 : 0;
+      if (ST.blind) { const u = RM ? 0.9 : (t * 0.45) % 1; if (ST.blind === 2 && u > 0.5) blindPathB.curve.getPoint((u - 0.5) * 2, blindBead.position); else blindPathA.curve.getPoint(ST.blind === 2 ? u * 2 : u, blindBead.position); if (!RM) moving = true; }
+      if (!Z.on) {
+        if (ST.blind) { put('bt', 'big', 'Touch area', [BX, 1.55 + 0.95, -0.2], used); put('bb', 'big' + (ST.blind === 2 ? ' on' : ''), ST.blind === 2 ? 'Seeing area: now touch too' : 'Seeing area', [BX, 1.55 + 0.2, -1.4], used); }
+        else if (ST.circuit) put('ci', 'k', 'A circuit fires', [BX + 0.4, 1.55 + 0.95, 0.2], used);
+        else {
+          if (s === 3) put('hp', 'big on', 'Hippocampus', [BX + 0.5, 1.55 - 0.3, 0.2], used);
+          if (s === 4 || s === 5) put('cc', 'big on', 'Bridge between the halves', [BX, 1.55 + 0.65, 0], used);
+          if (s === 1) put('dn', 'big on', 'Downstairs: working from birth', [BX, 1.55 - 0.7, -0.2], used);
+          if (s === 6) put('bk', 'big on', 'Back first…', [BX, 1.55 + 0.3, -1.2], used);
+          if (s <= 7) put('fr', 'big' + (s === 7 ? ' on' : ''), s === 7 ? 'Front: remodeled' : 'Front: under construction', [BX, 1.55 + 0.4, 1.5], used);
+          if (s === 8) put('fr', 'big on', 'Front: finished', [BX, 1.55 + 0.4, 1.3], used);
+          if (s === 9) put('fr', 'big on', 'Still changing', [BX, 1.55 + 1.0, 0.3], used);
+          if (s === 0 || s === 6) put('wb', 'k', 'More connections than will be kept', [BX - 0.8, 1.55 - 0.9, 0.6], used);
+          if (s === 7) put('wb', 'k', 'Fewer, wrapped', [BX - 0.8, 1.55 - 0.9, 0.6], used);
+        }
+      }
+    }
+    /* ---------- CELLS ---------- */
+    if (CL.visible) {
+      const A = NEU.A, Bn = NEU.B, kk = RM ? 1 : 1 - Math.exp(-dt * 5);
+      /* the synapse: bridges and knobs show weaker or stronger, never a measure */
+      const ae = tA.set(...AEND), bt = tB.set(...BTIP);
+      bridges.forEach((b, j) => { const on = j < ST.wire; const off = (j - 1.5) * 0.045; b.position.set(CX + (AEND[0] + BTIP[0]) / 2, (AEND[1] + BTIP[1]) / 2 + off, (AEND[2] + BTIP[2]) / 2 + off * 0.5); b.rotation.z = Math.PI / 2; const tg = on ? 0.95 : 0; b.material.opacity += (tg - b.material.opacity) * kk; if (Math.abs(tg - b.material.opacity) > 0.01) moving = true; });
+      knobs.forEach((k, j) => { k.visible = j < ST.wire; k.position.set(AEND[0] + 0.02, AEND[1] + (j - 1.5) * 0.07, AEND[2] + 0.03); });
+      sheaths.forEach((m, j) => { const tg = j < ST.myelin ? 1 : 0.001; const s = m.scale.x + (tg - m.scale.x) * kk; m.scale.setScalar(s); if (Math.abs(tg - s) > 0.01) moving = true; });
+      /* pruning: C and D, never used, fade away (BS-0378) */
+      ['C', 'D'].forEach((k) => { const n = NEU[k], tg = ST.pruned ? 0.12 : 1; [n.m, n.dm, n.am].forEach((m) => { m.opacity += (tg - m.opacity) * kk; }); if (Math.abs(tg - n.m.opacity) > 0.01) moving = true; n.axon.scale.setScalar(lerp(1, 0.75, 1 - n.am.opacity)); n.term.visible = n.am.opacity > 0.5; });
+      /* sparks */
+      const sps = sparkState(); spark.visible = false; puffs.forEach((p) => (p.material.opacity = 0)); A.flash.material.opacity = 0; Bn.flash.material.opacity = 0;
+      sps.forEach((s) => {
+        const u = (t - s.t0) / s.d; moving = true;
+        if (u >= 0 && u <= 1) { spark.visible = true; let uu = u; if (ST.myelin >= 3) uu = Math.floor(u * 7) / 7 + (u * 7 % 1) * 0.25; A.axon.curve.getPoint(0.02 + 0.98 * clamp(uu, 0, 1), spark.position); spark.position.add(A.g.position); }
+        A.flash.material.opacity = Math.max(A.flash.material.opacity, 0.5 * (1 - clamp((t - s.t0) / 0.5, 0, 1)));
+        if (u > 0.95 && u < 1.6) puffs.forEach((p, j) => { const q = clamp((u - 0.95) / 0.5, 0, 1); p.position.set(AEND[0] + q * 0.14, AEND[1] + (j - 2) * 0.03, AEND[2] + (j % 2) * 0.03); p.material.opacity = 1 - q; });
+        const b = (t - s.bAt); if (b >= 0 && b < 0.6) Bn.flash.material.opacity = Math.max(Bn.flash.material.opacity, 0.5 * (1 - b / 0.6));
+      });
+      /* the gene: a book in the nucleus; firing again and again opens it, proteins strengthen the link */
+      const gv = ST.view === 'gene';
+      Bn.m.opacity = gv ? 0.28 : 1; Bn.m.depthWrite = !gv; NUC.visible = gv;
+      if (gv) {
+        const open = ST.geneMode === 'mom' ? 0 : ST.geneMode === 'peer' ? (ST.gene ? 1 : 0) : (ST.gene ? sg(t - ST.geneT, 0.2, 1.2) : 0);
+        coverL.rotation.y = -1.25 * open; coverR.rotation.y = 1.25 * open; variant.visible = ST.geneMode !== 'fire';
+        clips.forEach((c, j) => { c.position.y = 0.085 + (ST.geneMode === 'mom' ? 0 : 0.04 * open); c.visible = ST.geneMode !== 'peer'; });
+        prots.forEach((p, j) => { const q = ST.gene && ST.geneMode === 'fire' ? ((t - ST.geneT - 1.2) * 0.45 + j / 6) % 1 : -1; p.material.opacity = q > 0 && t - ST.geneT > 1.2 ? 1 - q * 0.3 : 0; if (q > 0) { p.position.set(lerp(BPOS[0], BTIP[0], q), lerp(BPOS[1], BTIP[1], q) + Math.sin(q * 3 + j) * 0.05, lerp(BPOS[2] + 0.1, BTIP[2], q)); } });
+        if (ST.gene && !RM) moving = true;
+        if (!Z.on) { put('gb', 'big', ST.geneMode === 'fire' ? (ST.gene ? 'The gene is read' : 'A gene: closed, like a book') : ST.geneMode === 'mom' ? 'With a mother’s care: not read' : 'Raised by peers: read', [CX + BPOS[0] - 0.05, BPOS[1] + 0.42, BPOS[2]], used);
+          if (ST.geneMode === 'fire') put('gl', 'k', 'Librarians: tags that decide when', [CX + BPOS[0] + 0.45, BPOS[1] + 0.18, BPOS[2] + 0.2], used);
+          if (ST.gene && ST.geneMode === 'fire') put('gp', 'k', 'Proteins build the link', [CX + BTIP[0] - 0.1, BTIP[1] - 0.28, BTIP[2]], used); }
+      }
+      if (!gv && !Z.on) {
+        put('na', 'big', 'A', [CX - 2.4, 0.3 + 0.55, 0], used); put('nb', 'big', 'B', [CX + BPOS[0], BPOS[1] + 0.55, BPOS[2]], used);
+        put('sy', 'k', ST.wire >= 3 ? 'Strong link' : ST.wire <= 0 ? 'Link lost' : 'Weak link', [CX + 1.14, -0.42, 0.1], used);
+        if (ST.myelin) put('my', 'k', 'Myelin', [CX - 0.8, 0.75, 0.15], used);
+        if (ST.pruned) put('pr', 'k', 'Never used: pruned', [CX - 0.4, -1.85, -0.5], used);
+      }
+    }
+    /* ---------- CELLS: the race ---------- */
+    if (RC.visible) {
+      const rt = ST.race ? t - ST.race : -1, on = rt >= 0 && rt < 9;
+      [[raceTop, false], [raceBot, true]].forEach(([r, wr]) => {
+        r.s.material.opacity = on ? 1 : 0; r.f.material.opacity = 0;
+        if (!on) return;
+        if (wr) { const per = 0.9 + 0.22, k = rt % per, u = clamp(k / 0.9, 0, 1); r.s.position.x = lerp(-3.3, 3.35, u); if (k > 0.9) r.f.material.opacity = 0.7 * (1 - (k - 0.9) / 0.22); }
+        else { r.s.position.x = lerp(-3.3, 3.35, clamp(rt / 90, 0, 1)); }
+      });
+      if (on) moving = true;
+      if (!Z.on) { put('rt', 'big', 'Bare', [RX - 3.6, 0.75 + 0.5, 0], used); put('rb', 'big', 'Wrapped in myelin', [RX - 3.2, -0.75 - 0.55, 0], used); if (on) put('rs', 'k', 'Slowed down so you can see it', [RX + 1.5, 1.7, 0], used); }
+    }
+    R.setClearColor(bgCol(), 1); R.clear(); R.render(main, cam);
+    for (const key in labEls) if (!used.has(key)) labEls[key].style.display = 'none';
+    return moving;
+  };
+  X.anim = () => busy();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+
+/* ================= the flat stand-in, when 3D can't run: the same world, drawn flat ================= */
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const ftxt = (x, y, t, col, size = 12, w = 700, anc = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anc}" font-size="${size}" font-weight="${w}" fill="${col}">${esc(t)}</text>`;
+const flatInk = () => (isDark() ? '#EEE8DC' : '#1E4D47');
+let flatXf = null;
+function fFig(x, y, s, col, up, droop) {   /* a standing figure, feet at (x, y) */
+  const h = 46 * s, a = up ? -1 : 1;
+  let o = `<rect x="${x - 7 * s}" y="${y - h}" width="${14 * s}" height="${h - 2}" rx="${7 * s}" fill="${col}"/><circle cx="${x}" cy="${y - h - 7 * s + droop * 3}" r="${8 * s}" fill="#D9C4A5"/>`;
+  o += `<path d="M${x - 7 * s} ${y - h * 0.7} l${-6 * s} ${a * 14 * s}M${x + 7 * s} ${y - h * 0.7} l${6 * s} ${a * 14 * s}" stroke="${col}" stroke-width="${4 * s}" stroke-linecap="round"/>`;
+  return o;
+}
+function drawFlat() {
+  const fe = flat; const W = Math.max(200, fe.clientWidth), Hh = Math.max(120, fe.clientHeight), vw = 400, vh = Math.max(200, Math.round(400 * Hh / W));
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">`;
+  const ink = flatInk(), lv = LEVEL(ST.view), t = NOW();
+  flatXf = null;
+  if (ST.view === 'stages' || ST.view === 'stage1') {
+    const y = vh * 0.62, gap = (vw - 30) / 10;
+    s += `<path d="M10 ${y + 6} C 120 ${y - 4}, 260 ${y + 16}, 390 ${y + 4}" stroke="#C2603A" stroke-width="3" fill="none"/>`;
+    const SZ = [0.35, 0.4, 0.38, 0.45, 0.5, 0.56, 0.7, 0.92, 1, 0.97];
+    STG.forEach((st, i) => {
+      if (ST.shown && !ST.shown.has(i)) { s += `<circle cx="${15 + gap * (i + 0.5)}" cy="${y}" r="10" fill="none" stroke="${ink}" stroke-dasharray="3 3" opacity=".5"/>`; return; }
+      const x = 15 + gap * (i + 0.5);
+      if (i === 0) s += `<circle cx="${x}" cy="${y - 12}" r="13" fill="#E9C9B8" opacity=".7"/><ellipse cx="${x}" cy="${y - 12}" rx="6" ry="4" fill="#F0E2C8"/>`;
+      else if (i === 1) s += `<ellipse cx="${x}" cy="${y - 6}" rx="8" ry="4" fill="#F0E2C8" stroke="#6B5040"/>`;
+      else s += fFig(x, y, SZ[i] * 0.8, ['', '', '#F0E2C8', '#F0D9A8', '#F0D9A8', '#9FC2B5', '#C9922A', '#5B7FA6', '#5B6C8F', '#8E8A80'][i], false, 0);
+      if (ST.stage === i) s += `<circle cx="${x}" cy="${y + 6}" r="${gap * 0.48}" fill="none" stroke="#C2603A" stroke-width="2.5"/>` + ftxt(x, y + 30, st.n, '#C2603A', 12);
+    });
+    flatXf = { mode: 'stages', gap };
+  } else if (ST.view === 'lab') {
+    const lb = ST.lab, lt = lb ? t - lb.t0 : 99, fire = lb && lt > 0.9 && lt < 2.6;
+    s += `<rect x="110" y="${vh * 0.55}" width="180" height="8" fill="#A77D58"/>`;
+    s += fFig(150, vh * 0.8, 0.55, '#8A6A4A', lb && lb.who === 'm' && lt > 0.3 && lt < 2.4, 0) + ftxt(150, vh * 0.8 + 16, 'Monkey', ink, 12);
+    s += fFig(260, vh * 0.8, 1, '#7F8E78', lb && lb.who === 'r' && lt > 0.3 && lt < 2.4, 0) + ftxt(260, vh * 0.8 + 16, 'Researcher', ink, 12);
+    s += `<circle cx="150" cy="${vh * 0.8 - 40}" r="${fire ? 10 : 6}" fill="#C2603A" opacity="${fire ? 1 : 0.3}"/>`;
+    if (fire) s += `<polygon points="135,${vh * 0.8 - 52} 150,${vh * 0.8 - 66} 165,${vh * 0.8 - 52} 158,${vh * 0.8 - 46}" fill="none" stroke="#C2603A" stroke-width="2"/>` + ftxt(150, vh * 0.8 - 74, 'The same cell fires', '#C2603A', 12);
+  } else if (lv === 'brain') {
+    const cx = vw / 2, cy = vh * 0.5, rx = Math.min(130, vw * 0.33), ry = Math.min(vh * 0.32, rx * 0.66), b = ST.bstage;
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${isDark() ? '#2A2622' : '#EAD9C9'}" stroke="${ink}" stroke-width="1.5" opacity=".9"/>`;
+    s += `<ellipse cx="${cx - rx * 0.72}" cy="${cy + ry * 0.75}" rx="${rx * 0.32}" ry="${ry * 0.3}" fill="#E2CDBB" stroke="${ink}" opacity=".8"/><rect x="${cx - rx * 0.35}" y="${cy + ry * 0.8}" width="14" height="${ry * 0.6}" fill="#D8C3B0"/>`;
+    const reg = (x, y, w, h, c, o) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c}" opacity="${o}"/>`;
+    if (!ST.blind && !ST.circuit) {
+      if (b === 1) s += reg(cx - rx * 0.2, cy + ry * 0.5, rx * 0.35, ry * 0.3, '#4F9F7A', 0.6);
+      if (b === 6) s += reg(cx - rx * 0.7, cy, rx * 0.28, ry * 0.6, '#4F7F75', 0.6);
+      if (b === 7 || b === 8) s += reg(cx + rx * 0.62, cy - ry * 0.1, rx * 0.34, ry * 0.65, '#C2603A', b === 8 ? 0.6 : 0.35);
+      s += `<path d="M${cx - rx * 0.55} ${cy + ry * 0.05} Q ${cx} ${cy - ry * 0.4} ${cx + rx * 0.5} ${cy + ry * 0.05}" stroke="${b === 4 || b === 5 ? '#C2603A' : '#9FB3AA'}" stroke-width="${b === 4 || b === 5 ? 7 : 4}" fill="none"/>`;
+      s += `<path d="M${cx - rx * 0.3} ${cy + ry * 0.4} q ${rx * 0.3} ${-ry * 0.2} ${rx * 0.55} 0" stroke="${b === 3 ? '#C2603A' : '#B98A6A'}" stroke-width="${b === 3 ? 7 : 4}" fill="none"/>`;
+      if (b <= 7) for (let i = 0; i < 4; i++) s += `<line x1="${cx + rx * 0.98 + i * 0}" y1="${cy - ry * 0.8 + i * ry * 0.5}" x2="${cx + rx * 1.12}" y2="${cy - ry * 0.8 + i * ry * 0.5}" stroke="#A77D58" stroke-width="2"/>` + (i === 0 ? `<line x1="${cx + rx * 1.12}" y1="${cy - ry * 0.85}" x2="${cx + rx * 1.12}" y2="${cy + ry * 0.75}" stroke="#A77D58" stroke-width="2"/>` : '');
+      const dense = b <= 6, n = dense ? 40 : 12;
+      for (let i = 0; i < n; i++) { const a = i * 2.39, r1 = 0.35 + (i % 5) * 0.11; const x1 = cx + Math.cos(a) * rx * r1, y1 = cy + Math.sin(a) * ry * r1; s += `<line x1="${x1}" y1="${y1}" x2="${x1 + Math.cos(a * 3) * 16}" y2="${y1 + Math.sin(a * 3) * 10}" stroke="${dense ? '#B0765A' : '#1E4D47'}" stroke-width="${dense ? 1 : 2.4}" opacity="${b === 7 && dense ? 0.3 : 0.7}"/>`; }
+      const lbl = b === 3 ? 'Hippocampus' : b === 4 || b === 5 ? 'Bridge between the halves' : b === 1 ? 'Downstairs: working from birth' : b === 6 ? 'Back first…' : b === 7 ? 'Front: remodeled' : b === 8 ? 'Front: finished' : b === 9 ? 'Still changing' : 'Front: under construction';
+      s += ftxt(cx, cy - ry - 10, lbl, '#C2603A', 13);
+      s += ftxt(cx + rx * 0.7, cy + ry + 18, 'front →', ink, 11, 400);
+    } else if (ST.circuit) {
+      s += `<path d="M${cx - rx * 0.5} ${cy - ry * 0.5} C ${cx} ${cy - ry * 0.7}, ${cx + rx * 0.3} ${cy + ry * 0.2}, ${cx - rx * 0.2} ${cy + ry * 0.6}" stroke="#C2603A" stroke-width="4" fill="none"/>` + ftxt(cx, cy - ry - 10, 'A circuit fires', '#C2603A', 13);
+    } else {
+      s += reg(cx - rx * 0.1, cy - ry * 0.65, rx * 0.4, ry * 0.2, '#5B8FC9', 0.6) + ftxt(cx - rx * 0.1, cy - ry - 10, 'Touch area', '#3F6488', 12);
+      s += `<path d="M${cx - rx * 0.1} ${cy + ry * 1.2} L ${cx - rx * 0.1} ${cy - ry * 0.6}" stroke="#5B8FC9" stroke-width="4"/>`;
+      if (ST.blind === 2) s += reg(cx - rx * 0.72, cy, rx * 0.26, ry * 0.5, '#4F7F75', 0.7) + `<path d="M${cx - rx * 0.1} ${cy - ry * 0.6} Q ${cx - rx * 0.5} ${cy - ry * 0.5} ${cx - rx * 0.7} ${cy}" stroke="#4F7F75" stroke-width="4" fill="none"/>`;
+      s += ftxt(cx - rx * 0.72, cy + ry * 0.75, ST.blind === 2 ? 'Seeing area: now touch too' : 'Seeing area', '#2F5E55', 12);
+    }
+  } else if (ST.view === 'race') {
+    const x0 = 40, x1 = vw - 40, rt = ST.race ? t - ST.race : -1, on = rt >= 0 && rt < 9;
+    [[vh * 0.38, false, 'Bare'], [vh * 0.66, true, 'Wrapped in myelin']].forEach(([y, wr, nm]) => {
+      s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${wr ? '#4F7F75' : '#8E8A80'}" stroke-width="3"/><circle cx="${x0}" cy="${y}" r="10" fill="${wr ? '#4F7F75' : '#8E8A80'}"/>` + ftxt(x0 - 4, y - 16, nm, ink, 12, 700, 'start');
+      if (wr) for (let j = 0; j < 8; j++) s += `<rect x="${x0 + 20 + j * (x1 - x0 - 30) / 8}" y="${y - 5}" width="${(x1 - x0 - 30) / 8 - 6}" height="10" rx="5" fill="#E9E1CF" stroke="#4F7F75"/>`;
+      if (on) { const u = wr ? clamp((rt % 1.12) / 0.9, 0, 1) : clamp(rt / 90, 0, 1); s += `<circle cx="${lerp(x0, x1, u)}" cy="${y}" r="6" fill="#E0A83A"/>`; }
+    });
+    if (on) s += ftxt(vw / 2, vh * 0.9, 'Slowed down so you can see it', '#C2603A', 12);
+  } else if (lv === 'cells') {
+    const P = (x, y) => [vw / 2 + x * 42, vh / 2 - y * 42], gv = ST.view === 'gene';
+    if (gv) {
+      const cx = vw / 2, cy = vh / 2, open = ST.geneMode === 'mom' ? 0 : ST.gene ? 1 : 0;
+      s += `<circle cx="${cx}" cy="${cy}" r="${vh * 0.3}" fill="#5B7FA6" opacity=".25" stroke="#5B7FA6"/><circle cx="${cx}" cy="${cy}" r="${vh * 0.16}" fill="#E8D5B5"/>`;
+      s += open ? `<path d="M${cx - 30} ${cy - 18} L ${cx} ${cy - 12} L ${cx + 30} ${cy - 18} L ${cx + 30} ${cy + 18} L ${cx} ${cy + 24} L ${cx - 30} ${cy + 18} Z" fill="#F6F1E7" stroke="#1E4D47" stroke-width="2"/>` : `<rect x="${cx - 14}" y="${cy - 20}" width="28" height="40" fill="#1E4D47"/>`;
+      if (ST.geneMode !== 'fire') s += `<rect x="${cx - 14}" y="${cy + 8}" width="28" height="5" fill="#9A4A35"/>`;
+      if (ST.geneMode !== 'peer') for (let j = 0; j < 3; j++) s += `<rect x="${cx - 12 + j * 10}" y="${cy - 26}" width="6" height="6" fill="#C2603A"/>`;
+      if (open && ST.geneMode === 'fire') for (let j = 0; j < 4; j++) s += `<circle cx="${cx + 40 + j * 18}" cy="${cy - 8 + (j % 2) * 10}" r="4" fill="#E0A83A"/>`;
+      s += ftxt(cx, Math.min(vh - 6, cy + vh * 0.32 + 18), ST.geneMode === 'fire' ? (ST.gene ? 'The gene is read: proteins build the link' : 'A gene: closed, like a book') : ST.geneMode === 'mom' ? 'With a mother’s care: not read' : 'Raised by peers: read', ink, 13);
+    } else {
+      const [ax, ay] = P(-2.4, 0.3), [bx, by] = P(1.95, -0.1), [cx2, cy2] = P(-1.1, -2.0), [dx, dy] = P(0.1, 2.1), [ex, ey] = P(1.08, 0.06), [tx, ty] = P(1.2, 0.07);
+      const op = ST.pruned ? 0.15 : 1;
+      s += `<line x1="${cx2}" y1="${cy2}" x2="${P(1.2, -0.95)[0]}" y2="${P(1.2, -0.95)[1]}" stroke="#8E8A80" stroke-width="3" opacity="${op}"/><circle cx="${cx2}" cy="${cy2}" r="13" fill="#8E8A80" opacity="${op}"/>`;
+      s += `<line x1="${dx}" y1="${dy}" x2="${P(1.55, 0.72)[0]}" y2="${P(1.55, 0.72)[1]}" stroke="#8E8A80" stroke-width="3" opacity="${op}"/><circle cx="${dx}" cy="${dy}" r="13" fill="#8E8A80" opacity="${op}"/>`;
+      s += `<line x1="${ax}" y1="${ay}" x2="${ex}" y2="${ey}" stroke="#4F7F75" stroke-width="3"/>`;
+      for (let j = 0; j < ST.myelin; j++) { const u = 0.14 + j * 0.13; s += `<rect x="${lerp(ax, ex, u) - 7}" y="${lerp(ay, ey, u) - 5}" width="14" height="10" rx="5" fill="#F4EEDF" stroke="#4F7F75"/>`; }
+      s += `<circle cx="${ax}" cy="${ay}" r="15" fill="#4F7F75"/><circle cx="${bx}" cy="${by}" r="15" fill="#5B7FA6"/><line x1="${tx}" y1="${ty}" x2="${bx}" y2="${by}" stroke="#5B7FA6" stroke-width="3"/>`;
+      for (let j = 0; j < ST.wire; j++) s += `<line x1="${ex}" y1="${ey - 6 + j * 4}" x2="${tx}" y2="${ty - 6 + j * 4}" stroke="#C2603A" stroke-width="2"/>`;
+      ST.sparks.forEach((sp) => { const u = (t - sp.t0) / sp.d; if (u >= 0 && u <= 1) s += `<circle cx="${lerp(ax, ex, u)}" cy="${lerp(ay, ey, u)}" r="6" fill="#E0A83A"/>`; if (t - sp.t0 < 0.5) s += `<circle cx="${ax}" cy="${ay}" r="22" fill="#F6E2A8" opacity=".6"/>`; const b = t - sp.bAt; if (b >= 0 && b < 0.6) s += `<circle cx="${bx}" cy="${by}" r="22" fill="#F6E2A8" opacity=".6"/>`; });
+      s += ftxt(ax, ay - 22, 'A', ink, 14) + ftxt(bx, by - 22, 'B', ink, 14) + ftxt((ex + tx) / 2, ey + 28, ST.wire >= 3 ? 'Strong link' : ST.wire <= 0 ? 'Link lost' : 'Weak link', '#C2603A', 12);
+      if (ST.pruned) s += ftxt(cx2, cy2 + 28, 'Never used: pruned', ink, 12, 400);
+      flatXf = { mode: 'cells', A: [ax, ay], B: [bx, by] };
+    }
+  } else {
+    /* the driveway, seen at a slant */
+    const pr = (x, y, z) => [vw * 0.55 + x * 38 - z * 14, vh * 0.7 - y * 38 + z * 13];
+    if (ST.view === 'face') {
+      const cx = vw / 2, cy = vh / 2, r = Math.min(vh * 0.36, 90); let yv = 0; if (ST.yawn) { const yt = t - ST.yawn; yv = sg(yt, 0.5, 2.6) * (1 - sg(yt, 4.2, 5.6)); }
+      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#D9C4A5"/><ellipse cx="${cx - r * 0.33}" cy="${cy - r * 0.15}" rx="${r * 0.08}" ry="${r * 0.08 * (1 - 0.85 * yv)}" fill="#2B2B2B"/><ellipse cx="${cx + r * 0.33}" cy="${cy - r * 0.15}" rx="${r * 0.08}" ry="${r * 0.08 * (1 - 0.85 * yv)}" fill="#2B2B2B"/><ellipse cx="${cx}" cy="${cy + r * 0.38}" rx="${r * (0.14 + 0.08 * yv)}" ry="${r * (0.05 + 0.3 * yv)}" fill="#6B2B22"/>`;
+    } else {
+      const P = lifePose(), g = pr(0, 0, 0);
+      s += `<rect x="0" y="${vh * 0.42}" width="${vw}" height="${vh * 0.58}" fill="${isDark() ? '#1F332A' : '#B9CDB1'}"/>`;
+      const d = [pr(-2.3, 0, 4), pr(2.3, 0, 4), pr(2.3, 0, -4.6), pr(-2.3, 0, -4.6)]; s += `<polygon points="${d.map((p) => p.join(',')).join(' ')}" fill="#CFC8BA"/>`;
+      const gw = [pr(-3.5, 0, -4.7), pr(3.5, 0, -4.7), pr(3.5, 3.2, -4.7), pr(-3.5, 3.2, -4.7)]; s += `<polygon points="${gw.map((p) => p.join(',')).join(' ')}" fill="#F2ECDF" stroke="#BFCBC4"/>`;
+      const pathPts = [[-5.2, 4.2], [-4.2, 2.2], [-3.6, 0], [-3.4, -2.2], [-3.1, -4.3]].map(([x, z]) => pr(x, 0, z));
+      s += `<polyline points="${pathPts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="#B59C6E" stroke-width="14" stroke-linecap="round" opacity="${0.1 + 0.8 * clamp(ST.path / 5, 0, 1)}"/>`;
+      if (ST.pathLabel) { const p = pr(-3.6, 0.6, 0.2); s += ftxt(p[0], p[1] - 20, ST.pathLabel.slice(0, 40), ink, 12); }
+      const pb = pr(0, 2.95, -3.85), pg = pr(0, 0, -3.85); s += `<line x1="${pg[0]}" y1="${pg[1]}" x2="${pb[0]}" y2="${pb[1]}" stroke="#1E4D47" stroke-width="4"/><rect x="${pb[0] - 22}" y="${pb[1] - 16}" width="44" height="28" fill="#fff" stroke="#1E4D47"/>`;
+      const rr = pr(...RIM); s += `<ellipse cx="${rr[0]}" cy="${rr[1]}" rx="11" ry="4" fill="none" stroke="#C2603A" stroke-width="3"/>`;
+      const yp = pr(YOU[0], 0, YOU[1]), kp = pr(KID[0], 0, KID[1]);
+      s += fFig(yp[0], yp[1], 1.1, '#5B6C8F', P.you.up > 0.4 || P.you.wave || P.you.cup > 0.5, 0) + fFig(kp[0], kp[1], 0.7, '#C9922A', P.kid.up > 0.4, P.kid.droop);
+      const bp = pr(...P.ball); s += `<circle cx="${bp[0]}" cy="${bp[1]}" r="6" fill="#D9773F"/>`;
+      if (ST.inside) { s += `<circle cx="${yp[0]}" cy="${yp[1] - 70}" r="${P.dotYou ? 7 : 4}" fill="#C2603A" opacity="${P.dotYou ? 1 : 0.3}"/><circle cx="${kp[0]}" cy="${kp[1] - 46}" r="${P.dotKid ? 7 : 4}" fill="#C2603A" opacity="${P.dotKid ? 1 : 0.3}"/>`; if (P.dotKid) s += ftxt(kp[0] + 8, kp[1] - 58, 'Your child’s mirror cells: firing', '#C2603A', 11, 700, 'start'); }
+      if (ST.sponge) [[0, 60], [0, 40], [0, 28], [0, 52], [0, 66]].forEach(([dx, dy], j) => { if (ST.sponge > j) s += `<circle cx="${yp[0] + 3}" cy="${yp[1] - dy}" r="4" fill="#4F9F7A"/>`; });
+      if (ST.threads || ST.sponge >= 6) s += `<path d="M${yp[0]} ${yp[1] - 66} Q ${(yp[0] + kp[0]) / 2} ${yp[1] - 100} ${kp[0]} ${kp[1] - 44}" stroke="#C2603A" stroke-width="2.5" fill="none"/>` + (ST.threads ? `<path d="M${yp[0]} ${yp[1] - 60} Q ${(yp[0] + kp[0]) / 2} ${yp[1] - 80} ${kp[0]} ${kp[1] - 38}" stroke="#4F9F7A" stroke-width="2.5" fill="none"/>` : '');
+      if (ST.sponge >= 6) s += ftxt((yp[0] + kp[0]) / 2, yp[1] - 108, '“I wonder if she’s disappointed.”', '#C2603A', 11);
+    }
+  }
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = s + '</svg>';
+}
+function flatPick(cx, cy) {
+  if (!flatXf || !onPick) return;
+  const sv = $('#fsv svg', flat); if (!sv) return; const r = sv.getBoundingClientRect(), vb = sv.viewBox.baseVal;
+  const k0 = Math.min(r.width / vb.width, r.height / vb.height), ox = r.left + (r.width - vb.width * k0) / 2, oy = r.top + (r.height - vb.height * k0) / 2;
+  const x = (cx - ox) / k0, y = (cy - oy) / k0;
+  if (flatXf.mode === 'stages') { const i = clamp(Math.floor((x - 15) / flatXf.gap), 0, 9); onPick({ stage: i }); }
+  if (flatXf.mode === 'cells') { const dA = Math.hypot(x - flatXf.A[0], y - flatXf.A[1]), dB = Math.hypot(x - flatXf.B[0], y - flatXf.B[1]); if (Math.min(dA, dB) < 30) onPick({ neuron: dA < dB ? 'A' : 'B' }); }
+}
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 6;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+const softLine = (txt) => `<div class="soft"><p>${txt}</p></div>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.innerHTML = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex, rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; onEach && onEach(+row.dataset.i, r[1]); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* tap the steps in order; items shown shuffled; order[] lists the right sequence of item indices */
+function orderTap(el, items, order, msgs, onStep, onDone) {
+  el.innerHTML = `<div class="opts">${items.map((t, i) => `<button type="button" class="opt" data-i="${i}"><span class="mstep" aria-hidden="true"></span>${t}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el); let n = 0;
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    if (b.disabled) return; const i = +b.dataset.i;
+    if (i === order[n]) { n++; b.classList.add('right'); b.disabled = true; $('.mstep', b).textContent = n + '. '; fb.innerHTML = n < order.length ? (msgs.step ? msgs.step(i, n) : 'Yes. What comes next?') : msgs.done; onStep && onStep(i, n); if (n === order.length) onDone && onDone(); }
+    else { b.classList.add('wrong'); wobble(el); fb.textContent = msgs.wrong; later(() => b.classList.remove('wrong'), 900); }
+    reveal(fb);
+  }));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+function seg(el, on) { el.querySelectorAll('button').forEach((b) => (b.onclick = () => { el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); on(b.dataset.v, b); })); }
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+const fact = (n, t) => `<div class="fact"><span class="num">${n}</span><p>${t}</p></div>`;
+
+const done = {};
+let firstMove = null;     /* your next move in the driveway; kept only while the page is open */
+/* set the scene for a screen */
+function scene(o = {}) {
+  Object.assign(ST, { act: null, inside: 0, sponge: 0, threads: 0, droop: 0, copy: 0, yawn: null, stage: -1, shown: null, circuit: 0, blind: 0, sparks: [], race: null, lab: null, gene: 0, geneMode: 'fire', names: 1,
+    wire: 1, myelin: 0, pruned: 0, bstage: 8 }, o.st || {});
+  ST.home = { life: o.life || 'drive', brain: 'brain', cells: o.cells || 'cells' };
+  ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; onPick = null; onZoom = null; hideCap();
+  zoomTo(o.view || 'drive'); placeOverlays(); dirty();
+}
+const keepBind = { bind() { $('#keep').onclick = () => go(cur + 1); } };
+
+const S = [];
+/* ---------------- Part 1: the quick check, the scene, the gist and the shape ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Go to the driveway', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 2, before the driveway.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? What you need</b>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws mostly on his books <i>The Developing Mind</i>, the <i>Pocket Guide to Interpersonal Neurobiology</i>, <i>Brainstorm</i>, and <i>The Whole-Brain Child</i>, written with Tina Payne Bryson.</p>
+   <p><b>Chapter 2, the Triangle of Well-Being.</b> Mind, brain and relationships are three sides of one flow. “Brain” means the whole nervous system. Where attention goes, neural firing flows and neural connection grows.</p>
+   <p><b>Chapter 3, the Hand Model.</b> The downstairs brain handles survival and strong feelings. The upstairs brain, at the front, plans, calms and connects, and it’s the last to finish, in the mid-twenties.</p>
+   <p><b>Chapter 9, memory.</b> Some memory works from birth without feeling like a memory. Memory you can recall as a memory needs the hippocampus, which comes online in the second year.</p></div>
+  <p class="small lk">Chapter 2: <a href="02-triangle.html" data-turn="prev" data-num="2" data-title="The Triangle of Well-Being">The Triangle of Well-Being</a> · Chapter 3: <a href="03-hand.html" data-turn="prev" data-num="3" data-title="The Hand Model">The Hand Model</a> · Chapter 9: <a href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Memory and Your Story</a></p>`,
+  enter() { scene({ view: 'drive' }); },
+  bind() { quiz($('#q'), 'In Chapter 2, what happens where attention goes?', [
+    ['The brain rests while the mind does the work', 'Not quite. Chapter 2 said attention changes the brain itself. Try again.'],
+    ['Neural firing flows, and neural connection grows', 'Yes. Today: how that firing and growing actually build a brain, from before birth to old age.', true],
+    ['Nothing physical changes, only your thoughts', 'Not quite. Try again.']], () => pass()); } });
+
+const MOVES = ['Keep shooting the way that already feels easy.', 'Slow down, and practice the exact shot that keeps missing.', 'Give up. “I’m too old to learn this.”', 'Watch someone who shoots well, then copy them.'];
+const DRIVEL = [
+  ['Saturday morning. You’re 40, and you’ve decided to learn basketball.', 3400],
+  ['Your child sits on the front step and watches every move you make.', 3600],
+  ['You line up a free throw. Bend. Push. Release.', 3400, () => act('you')],
+  ['Clang. Off the rim.', 2800],
+  ['Again. Clang.', 3000, () => act('you')],
+  ['Your child stands up, bends her knees and lifts her arms, just like you.', 3800, () => { ST.copy = 1; dirty(); }]
+];
+S.push({ id: 'scene', part: 1, name: 'Forty, and a basketball', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Forty, and a basketball</h2>
+  <p class="key">A Saturday in the driveway, with someone watching.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>What do you do next?</b>
+   <p class="small">No wrong answer. It comes back at the end, and nothing is saved.</p>
+   <div class="opts" id="mv">${MOVES.map((m, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${m}</button>`).join('')}</div>
+   <p class="fb" id="mfb" role="status"></p></div>`,
+  enter() { scene({ view: 'drive' }); },
+  bind() {
+    paced($('#pc'), DRIVEL, () => { $('#q').hidden = false; ST.copy = 1; dirty(); later(() => reveal($('#q')), 200); });
+    screenEl.querySelectorAll('#mv .opt').forEach((b) => (b.onclick = () => {
+      firstMove = +b.dataset.i; screenEl.querySelectorAll('#mv .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#mfb').textContent = 'Noted. At the end you’ll see what the books say about it.'; reveal($('#mfb')); pass();
+    }));
+  } });
+
+S.push({ id: 'known', part: 1, name: 'A path across the lawn', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>A path across the lawn</h2>
+  <p class="key">Cut across the same lawn every day, and soon there’s a path. Everyone knows that.</p>
+  <p>Siegel uses the same picture. On a hillside of tall grass, the first hiker makes a way to the pond. The next day another follows it, then another, until there’s a clear trail and the grass can’t grow there.</p>
+  <div class="ctl"><button type="button" class="btn" id="walk">Walk it</button><span class="small" id="wn">Not walked yet.</span></div>
+  <div class="try" id="q" hidden></div>`,
+  enter() { scene({ view: 'path', life: 'path', st: { path: 0 } }); },
+  bind() {
+    $('#walk').onclick = () => {
+      ST.path = Math.min(5, ST.path + 1); dirty();
+      $('#wn').textContent = ['', 'One walk. Barely a mark.', 'Two walks.', 'Three. You can see it now.', 'Four.', 'Five. A path.'][ST.path];
+      if (ST.path >= 5 && $('#q').hidden) {
+        $('#walk').disabled = true; $('#q').hidden = false;
+        quiz($('#q'), 'Why does each new hiker take the path?', [
+          ['It’s the only way to the pond', 'The hillside is open: they could go anywhere. Try again.'],
+          ['It’s already worn, so it’s the easiest way', 'Yes. Siegel says the mind works this way too: what fires again and again carves a pathway, and becomes more likely next time.', true],
+          ['Someone put up a sign', 'No sign. Try again.']], () => pass());
+        later(() => reveal($('#q')), 200);
+      }
+    };
+  } });
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The gist</h2>
+  <p class="gist">What you do again and again, and the people you do it with, build your brain: most of all while you’re growing up, but at every age.</p>
+  <p>Watch it at three sizes. Press Zoom in: from you on the driveway, into your brain, down to the cells.</p>
+  <div class="ctl"><button type="button" class="btn" id="zin">Zoom in</button></div>
+  <p class="small">The Life, Brain and Cells buttons on the picture do the same, any time.</p>
+  <div class="try" id="q"></div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>Brain scans confirmed a surprise: the brain physically changes throughout life, not only in childhood. Experience keeps shaping it into old age.</p></div></div>`,
+  enter() { scene({ view: 'drive' }); },
+  bind() {
+    $('#zin').onclick = () => {
+      act('you'); $('#zin').disabled = true;
+      later(() => { ST.circuit = 1; zoomTo('brain'); caption('<b>Brain.</b> Somewhere in here, circuits fire for your shot.', 3600); }, 1500);
+      later(() => { ST.circuit = 0; zoomTo('cells'); later(() => fireA('together'), 700); caption('<b>Cells.</b> Each firing is one neuron passing a signal to the next.', 4200); }, 5200);
+      later(() => { fireA('together'); $('#zin').disabled = false; $('#zin').textContent = 'Again'; }, 8000);
+    };
+    quiz($('#q'), 'So what builds a brain?', [
+      ['Only the genes you’re born with', 'Genes matter a lot. But experience helps decide which genes get read; you’ll see how. Try again.'],
+      ['Only childhood: after that, it’s fixed', 'Childhood is when it grows fastest. But it never stops. Try again.'],
+      ['What you do again and again, and the people around you, at any age', 'Yes. Most of all while growing up, and for the rest of your life.', true]], () => { pass(); got(); });
+  },
+  leave() { ST.circuit = 0; } });
+
+const PIECES = {
+  wire: ['Wire', 'Cells that fire together link up.', 'Two neurons fire at the same moment, and the link between them grows stronger.'],
+  wrap: ['Wrap', 'Practice wraps the wire in myelin.', 'With practice, helper cells wrap the wire in a fatty sheath, myelin, and the signal speeds up.'],
+  prune: ['Prune', 'Links you don’t use are cleared.', 'Use it or lose it: the two grey neurons were never used, and fade away.'],
+  read: ['Read', 'Experience decides which genes get read.', 'Inside the cell, a gene opens like a book when the cell fires again and again.'],
+  mirror: ['Mirror', 'Watching others fires your cells too.', 'You shoot, and the same cells fire in your child, who is only watching.']
+};
+const SEEN = new Set();
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape</h2>
+  <div class="shape">
+   <p><b>Life:</b> a brain grows in stages, the front last, into the mid-twenties.</p>
+   <p><b>Brain:</b> experience fires circuits, and circuits that fire again and again change.</p>
+   <p><b>Cells:</b> it happens in five ways. Tap each one.</p></div>
+  <div class="pieces">${Object.entries(PIECES).map(([k, p]) => `<button type="button" class="opt" data-k="${k}"><b>${p[0]}</b><small>${p[1]}</small></button>`).join('')}</div>
+  <div class="readout" id="ro"><span class="lh">On the model</span><p>Tap one of the five.</p></div>
+  <div class="try" id="chk" hidden><b>Match each moment to one of the five.</b><div id="srt"></div></div>
+  <div id="got" hidden>
+   <div class="row"><button type="button" class="link" id="jump">Only need the gist today? Jump to the wrap-up</button></div>
+   ${deeper('<p><b>Four ways experience changes the brain’s structure.</b> Siegel lists them: new or stronger synapses; myelin; new neurons, grown from stem cells; and epigenetics, experience changing which genes get read. New neurons take about two to three months to mature, have been found at least in the hippocampus, and novelty stimulates them.</p>')}</div>`,
+  enter() { scene({ view: 'cells', st: { wire: 0 } }); SEEN.clear(); },
+  bind() {
+    screenEl.querySelectorAll('.pieces .opt').forEach((b) => (b.onclick = () => showPiece(b.dataset.k)));
+  } });
+function showPiece(k) {
+  const p = PIECES[k]; SEEN.add(k); clearTimers(); hideCap();
+  Object.assign(ST, { act: null, inside: 0, sparks: [], gene: 0, pruned: 0, myelin: 0, wire: 1 });
+  if (k === 'wire') { ST.wire = 0; zoomTo('cells'); later(() => { fireA('together'); ST.wire = 1; }, 500); later(() => { fireA('together'); ST.wire = 2; }, 1900); later(() => { fireA('together'); ST.wire = 3; dirty(); }, 3300); }
+  if (k === 'wrap') { zoomTo('cells'); for (let i = 1; i <= 6; i++) later(() => { ST.myelin = i; fireA('after'); }, 300 + i * 700); }
+  if (k === 'prune') { zoomTo('cells'); later(() => { ST.pruned = 1; dirty(); }, 600); }
+  if (k === 'read') { zoomTo('gene'); later(() => { ST.gene = 1; ST.geneT = NOW(); dirty(); }, 900); }
+  if (k === 'mirror') { zoomTo('kids'); ST.inside = 1; later(() => act('you'), 700); }
+  dirty();
+  const ro = $('#ro'); if (ro) { ro.innerHTML = `<span class="lh">${p[0]}</span><p>${p[2]}</p>`; reveal(ro); }
+  screenEl.querySelectorAll('.pieces .opt').forEach((x) => { x.setAttribute('aria-pressed', String(x.dataset.k === k)); if (SEEN.has(x.dataset.k)) x.classList.add('seen'); });
+  if (SEEN.size === 5 && $('#chk') && $('#chk').hidden) {
+    $('#chk').hidden = false;
+    sortRows($('#srt'), [
+      ['Your free throw finally feels automatic.', 1, 'Yes: wrap. Practice laid down myelin.', 'Which one makes a practiced skill fast? Try again.'],
+      ['Years after a dog bit you during fireworks, fireworks still make your stomach drop.', 0, 'Yes: wire. Fear and fireworks fired together.', 'Two things happened at the same moment. Try again.'],
+      ['A child with no free time to play misses what play would have built.', 2, 'Yes: prune. What isn’t used may not be kept.', 'Something never got used. Try again.'],
+      ['Your child bends her knees as she watches you shoot.', 4, 'Yes: mirror.', 'She’s only watching. Try again.'],
+      ['The same gene stays quiet in one young monkey and is read in another, depending on its care.', 3, 'Yes: read. Care changed which gene was read.', 'It’s about a gene. Try again.']],
+      ['Wire', 'Wrap', 'Prune', 'Read', 'Mirror'], () => { pass(); got(); $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'wrap')); });
+    later(() => reveal($('#chk')), 300);
+  }
+}
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'A brain is built by experience at three sizes: a life in stages, circuits that fire, and cells that wire, wrap, prune, read genes and mirror.'),
+  enter() { scene({ view: 'drive', st: { copy: 1 } }); BK && BK.finish(1, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 2: the cells ---------------- */
+S.push({ id: 'neuron', part: 2, name: 'A neuron passes signals', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 1 of 11')}<h2>A neuron passes signals</h2>
+  <p class="key">A neuron is a cell that passes signals along. Your brain is mostly built of them.</p>
+  <p>Each one has a body, branches that receive signals, and one long wire, the axon, that sends them on. When it fires, a pulse of electricity runs down the wire. At the end, a puff of chemicals crosses a tiny gap, the synapse, to the next cell.</p>
+  <div class="ctl"><button type="button" class="btn" id="fa">Fire neuron A</button></div>
+  <div class="nums">${fact('100 billion', 'About that many neurons in your brain.')}${fact('10,000', 'About that many connections for each one.')}${fact('2 million', 'Miles, and more: your neurons laid end to end.')}</div>
+  <div class="try" id="q"></div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>The number of on-off patterns your brain could make in a single moment has been estimated at ten to the millionth power: more than all the atoms in the known universe.</p></div></div>`,
+  enter() { scene({ view: 'cells' }); onPick = (h) => { if (h.neuron) fireA('after'); }; },
+  bind() {
+    $('#fa').onclick = () => { fireA('after'); caption('<b>Firing.</b> Down the wire, across the gap, and neuron B fires in turn.', 4200); };
+    quiz($('#q'), 'What crosses the gap between two neurons?', [
+      ['Electricity jumps straight across', 'The pulse runs down the wire. At the gap, something else takes over. Try again.'],
+      ['Chemicals, released by the first cell', 'Yes. Those chemicals, neurotransmitters, cross the synapse and excite or calm the next cell. That’s firing.', true],
+      ['Nothing: the neurons touch', 'There’s a gap. Try again.']], () => { pass(); got(); });
+  } });
+
+S.push({ id: 'wire', part: 2, name: 'Fire together, wire together', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 2 of 11')}<h2>Fire together, wire together</h2>
+  <p class="key">When two neurons fire at the same time, the link between them grows stronger. Next time, they’re more likely to fire together.</p>
+  <p>Freud noticed it and called it the law of association. Donald Hebb described it, and the neuroscientist Carla Shatz put it in six words: neurons that fire together, wire together. She added: neurons out of sync lose their link.</p>
+  <div class="try"><b>Make the link strong.</b><p class="small">Fire A and B together until the link says Strong. Then try out of sync.</p>
+   <div class="ctl"><button type="button" class="btn" id="tog">Fire together</button><button type="button" class="btn ghost" id="aps">Fire out of sync</button></div>
+   <p class="fb" id="wfb" role="status"></p></div>
+  <div class="try" id="q" hidden></div>
+  ${deeper('<p><b>Firing switches on genes.</b> Eric Kandel won a Nobel Prize for showing that repeated firing switches on genes in the neuron, which make the proteins that build new connections. Experience, as firing, changes connections, and that’s memory. A new link forms in minutes to hours, and settles in over days to weeks.</p>')}`,
+  enter() { scene({ view: 'cells', st: { wire: 1 } }); },
+  bind() {
+    const say = (t) => { $('#wfb').textContent = t; reveal($('#wfb')); };
+    $('#tog').onclick = () => {
+      fireA('together'); ST.wire = Math.min(4, ST.wire + 1); dirty();
+      say(ST.wire >= 3 ? 'Strong. Fired together, wired together.' : 'Stronger. Again.');
+      if (ST.wire >= 3 && $('#q').hidden) {
+        $('#q').hidden = false;
+        quiz($('#q'), 'A dog bit you as a child while fireworks were going off. Years later, fireworks make your stomach drop. Why?', [
+          ['Fireworks are dangerous', 'They can be, but that’s not why your stomach drops. Try again.'],
+          ['Pain, fear and fireworks fired together, so they wired together', 'Yes. Siegel uses this very example: neurons active at the same time link up, so dogs and fireworks can both become linked with pain and fear.', true],
+          ['Something is wrong with your memory', 'Nothing is wrong. Try again.']], () => pass());
+        later(() => reveal($('#q')), 300);
+      }
+    };
+    $('#aps').onclick = () => { fireA('apart'); ST.wire = Math.max(0, ST.wire - 1); dirty(); say(ST.wire <= 0 ? 'Link lost. Out of sync, they lose their link.' : 'Weaker. A fires, B fires later: out of sync.'); };
+  } });
+
+S.push({ id: 'myelin', part: 2, name: 'Practice wraps the wire', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 3 of 11')}<h2>Practice wraps the wire</h2>
+  <p class="key">Practice something again and again, and helper cells wrap the wire in myelin. The signal gets much faster.</p>
+  <p>Myelin is a fatty sheath, laid down by glial cells along wires that keep firing. Practice your shot and watch.</p>
+  <div class="ctl"><button type="button" class="btn" id="pr">Practice the shot</button><span class="small" id="pn"></span></div>
+  <div class="nums">${fact('100×', 'About 100 times faster along the wire.')}${fact('30×', 'The rest between firings: about 30 times shorter.')}${fact('3,000×', 'Together: about 3,000 times more effective.')}</div>
+  <p>New links let you remember. Myelin lets you do something with skill.</p>
+  <div class="try" id="q"></div>
+  ${deeper('<p><b>How long?</b> Some say mastering a skill takes at least 10,000 hours, and brain scans show that hours of practice go with more myelin on the circuits used.</p><p><b>How you practice matters.</b> Siegel draws on the idea of deep practice: go slowly, make mistakes, notice them, and reach just a little beyond what you can do. To fire a circuit well, you first fire it badly. Blind thrashing doesn’t help; reaching does.</p>')}`,
+  enter() { scene({ view: 'cells', st: { wire: 3, myelin: 0 } }); },
+  bind() {
+    $('#pr').onclick = () => { ST.myelin = Math.min(6, ST.myelin + 1); fireA('after'); $('#pn').textContent = ST.myelin >= 6 ? 'Fully wrapped. See how fast it goes now.' : `Practice ${ST.myelin}. Another sheath.`; dirty(); };
+    quiz($('#q'), 'Your free throw finally feels automatic. What changed in your brain?', [
+      ['You stopped needing your brain for it', 'You still need it, more efficiently than ever. Try again.'],
+      ['Myelin wrapped the circuits your shot uses, so signals fly and are ready again sooner', 'Yes. That’s skill: a practiced circuit, wrapped.', true],
+      ['Nothing in the brain changed', 'The books say it did. Try again.']], () => pass());
+  } });
+
+S.push({ id: 'race', part: 2, name: 'Extra: race the myelin', next: 'Next', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: race the myelin</h2>
+  ${extraNote}
+  <p class="key">Two wires, one bare, one wrapped. The same signal goes down each. Watch them race.</p>
+  <div class="ctl"><button type="button" class="btn" id="go">Start the race</button></div>
+  <div id="got" hidden>
+   <p>The wrapped signal arrives, rests a moment, and goes again, and again. The bare one is still crawling.</p>
+   <p>That’s what about 100 times faster and a 30 times shorter rest add up to: a wrapped wire about 3,000 times more effective. It’s shown slowed down; the real signals are far too fast to see.</p></div>`,
+  enter() { scene({ view: 'race', cells: 'race' }); },
+  bind() { $('#go').onclick = () => { ST.race = NOW(); dirty(); later(() => got(), 2500); }; } });
+
+S.push({ id: 'prune', part: 2, name: 'Use it or lose it', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 4 of 11')}<h2>Use it or lose it</h2>
+  <p class="key">Connections you use are kept. Connections you don’t use are cleared away. It’s called pruning.</p>
+  <p>Siegel compares it to a garden. Let everything grow and you can’t walk through it; the plants fight for light. Prune it, and paths open, and the rest can thrive.</p>
+  <div class="ctl"><button type="button" class="btn" id="tp">Let time pass</button></div>
+  <p>Childhood makes connections in excess, from the womb until about 11 in girls and 12½ in boys. Pruning speeds up in adolescence, and myelin wraps what’s kept. Together they make the brain more integrated.</p>
+  <div class="try"><b>Kept or pruned?</b><div id="srt"></div></div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>Scan an eight-year-old solving a problem and much of the brain lights up. A fifteen-year-old solves it far more efficiently, because the brain has begun to prune and specialize.</p></div></div>
+  ${deeper('<p><b>Five ways circuits grow and specialize.</b> Wires grow and reach distant areas; new neurons and synapses form in places like the hippocampus; myelin grows; receiving cells change how sensitive they are; and all of it is balanced by connections dying back from disuse, or from toxic conditions like chronic stress.</p><p><b>A best window.</b> A capacity a child never gets to use, like free time to play and explore, may not fully develop. Some skills can be built later, with effort; childhood and adolescence are the best window.</p>')}`,
+  enter() { scene({ view: 'cells', st: { wire: 3, myelin: 4, pruned: 0 } }); },
+  bind() {
+    $('#tp').onclick = () => { ST.pruned = 1; dirty(); caption('<b>Pruned.</b> The two grey neurons were never used. The link you used, A to B, is kept.', 5200); };
+    sortRows($('#srt'), [
+      ['A circuit you use every day', 0, 'Yes: kept, and made stronger.', 'It’s used every day. Try again.'],
+      ['A circuit that’s never used', 1, 'Yes: likely pruned, especially in adolescence.', 'It’s never used. Try again.'],
+      ['The circuits of a skill you keep practicing through your teens', 0, 'Yes: kept. Attention and use keep a circuit, and help it grow.', 'It keeps being practiced. Try again.']],
+      ['Kept', 'Pruned'], () => { pass(); got(); });
+  } });
+
+S.push({ id: 'blind', part: 2, name: 'Extra: a week in a blindfold', next: 'Next', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: a week in a blindfold</h2>
+  ${extraNote}
+  <p class="key">Healthy people wore blindfolds for about a week. They learned to find the kitchen, the bathroom and the bed by touch.</p>
+  <div class="seg" id="bl" role="group" aria-label="When"><button type="button" data-v="1" aria-pressed="true">Before the week</button><button type="button" data-v="2" aria-pressed="false">After the week</button></div>
+  <div class="readout" id="ro"><span class="lh">Before</span><p>Touch from the fingers goes to the brain’s touch area.</p></div>
+  <div id="got" hidden>
+   <p>Afterwards, scans showed touch from their fingers registering in the back of the brain, the part usually used for seeing. Braille readers show the same. Siegel suggests calling it the 3D cortex, since it maps space.</p>
+   <div class="aha"><b>One part, one job? Not quite.</b><p>The mind uses the brain to build whatever pathway it needs.</p></div></div>`,
+  enter() { scene({ view: 'brain', st: { blind: 1 } }); },
+  bind() {
+    seg($('#bl'), (v) => { ST.blind = +v; dirty(); $('#ro').innerHTML = v === '2' ? '<span class="lh">After about a week</span><p>Touch from the fingers also lights up the seeing area at the back.</p>' : '<span class="lh">Before</span><p>Touch from the fingers goes to the brain’s touch area.</p>'; if (v === '2') got(); });
+  } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, 'Fire together, wire together. Practice wraps the wire in myelin. What isn’t used is pruned.'),
+  enter() { scene({ view: 'cells', st: { wire: 3, myelin: 6, pruned: 1 } }); BK && BK.finish(2, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 3: genes, and the stages of growing up ---------------- */
+S.push({ id: 'genes', part: 3, name: 'Genes are books', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 5 of 11')}<h2>Genes are books that must be read</h2>
+  <p class="key">You inherit your genes. But a gene does nothing until it’s read, and experience helps decide which get read.</p>
+  <p>Siegel compares DNA to a book: on the shelf, it has no effect. A gene matters when it’s read, so the cell makes proteins, for example to build a stronger connection. Firing does it: repeated firing switches genes on.</p>
+  <div class="ctl"><button type="button" class="btn" id="fb2">Fire it again and again</button></div>
+  <p>Genes do two jobs. They pass information to the next generation, and they decide which proteins get made. Experience shapes the second. The molecules that control it, Siegel calls librarians: they don’t change the books, they decide when each is lent out.</p>
+  <div class="try" id="q"></div>
+  ${deeper('<p><b>Two kinds of growing.</b> Some connections are built by genes ahead of time, and kept only if the expected experience arrives: light for the eyes, sound for the ears, and care. Others grow from your own particular experiences, like seeing your mother at the park or hearing your father’s voice in the pool.</p>')}`,
+  enter() { scene({ view: 'gene', cells: 'gene', st: { wire: 2, myelin: 2 } }); },
+  bind() {
+    $('#fb2').onclick = () => { ST.geneMode = 'fire'; ST.gene = 1; ST.geneT = NOW(); zoomTo('gene'); dirty(); caption('<b>Read.</b> The book opens, proteins head for the synapse, and the link grows.', 5000); later(() => { ST.wire = Math.min(4, ST.wire + 1); dirty(); }, 2600); };
+    quiz($('#q'), 'What does a gene do on its own, unread?', [
+      ['Builds your brain by itself', 'Only when it’s read. Try again.'],
+      ['Nothing, until it’s read', 'Yes. Like a book on the shelf. Firing, and experience, help decide which get read.', true],
+      ['Changes with everything you do', 'The books stay the same; what changes is which get read. Try again.']], () => pass());
+  } });
+
+S.push({ id: 'care', part: 3, name: 'Care and genes', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 6 of 11')}<h2>Care changes which genes are read</h2>
+  <p class="key">The same gene can stay quiet or be read, depending on what a young brain lives through.</p>
+  <div class="try"><b>A study of young monkeys</b><p>Some carried a gene variant linked to trouble. Try both.</p>
+   <div class="seg" id="mk" role="group" aria-label="How they were raised"><button type="button" data-v="peer" aria-pressed="false">Raised with peers</button><button type="button" data-v="mom" aria-pressed="false">Raised by their mothers</button></div>
+   <p class="fb" id="mfb" role="status"></p></div>
+  <div class="try" id="q" hidden></div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>Because family experience shapes a child’s brain, adoptive parents shape their children’s biology too. Giving birth is only one way to do it.</p></div></div>
+  ${deeper('<p><b>Genes lean us.</b> Temperament, a child’s inborn style, plays a big part, and children partly shape the experiences they get: what a child brings out in people tends to come back to her.</p>')}
+  ${deeper(`<p><b>Heavier findings.</b> Studies of famine and of the Holocaust suggest that, depending on timing, how one generation adapted can pass on to their children or grandchildren through these librarians: holding on to calories, say, or staying watchful for danger. It isn’t true for everyone.</p><p>Severe early hardship can change how stress genes are read. Siegel cautions against overstating any of this, and says research still has to show how far such changes can be reversed.</p>${softLine('If something here touches your own family’s story, talk it over with someone you trust, or a therapist.')}`, 'Go deeper: heavier findings')}`,
+  enter() { scene({ view: 'gene', cells: 'gene', st: { wire: 2, myelin: 2, geneMode: 'mom', gene: 1 } }); },
+  bind() {
+    const tried = new Set();
+    seg($('#mk'), (v) => {
+      ST.geneMode = v; ST.gene = 1; zoomTo('gene'); dirty(); tried.add(v);
+      $('#mfb').textContent = v === 'peer' ? 'Raised with peers, they showed the trouble: the gene was read.' : 'Raised by their mothers, the gene wasn’t expressed, and they did well. Researchers called it a maternal buffer.'; reveal($('#mfb'));
+      if (tried.size === 2 && $('#q').hidden) {
+        $('#q').hidden = false;
+        quiz($('#q'), 'So which is it: nature or nurture?', [
+          ['Nature: genes decide', 'Genes matter, and they need experience to be read. Try again.'],
+          ['Nurture: experience decides', 'Experience matters, and it works through genes. Try again.'],
+          ['Both, together: genes are read when experience calls for them', 'Yes. Siegel says the question isn’t genes or experience, but how they work together in each person.', true]], () => { pass(); got(); });
+        later(() => reveal($('#q')), 300);
+      }
+    });
+  } });
+
+const visited = new Set();
+function showStage(i, inside) {
+  ST.stage = i; ST.bstage = i; visited.add(i); ST.home.life = 'stage1';
+  if (inside) zoomTo('brain'); else zoomTo('stage1');
+  const ro = $('#ro'); if (ro) { ro.innerHTML = `<p class="age">${STG[i].age}</p><span class="lh">${STG[i].n}</span><p>${STG[i].t}</p>`; }
+  screenEl.querySelectorAll('.stg button').forEach((b) => { b.setAttribute('aria-pressed', String(+b.dataset.i === i)); if (visited.has(+b.dataset.i)) b.classList.add('seen'); });
+  const lk = $('#look'); if (lk) lk.textContent = inside ? 'Back to the life line' : 'Look inside';
+  dirty();
+}
+S.push({ id: 'stages', part: 3, name: 'A life, stage by stage', next: 'Next', gate: false,
+  html: () => `${ptag(3)}${layer(3, 'step 7 of 11')}<h2>A life, stage by stage</h2>
+  <p class="key">A brain doesn’t grow all at once. It grows in stages, and the front finishes last.</p>
+  <p>Tap a stage below, or on the life line. Then press Look inside to see the brain at that stage.</p>
+  <div class="stg" role="group" aria-label="Stages">${STG.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="false">${s.n}</button>`).join('')}</div>
+  <div class="readout" id="ro"><span class="lh">Pick a stage</span><p>Start from Before birth.</p></div>
+  <div class="ctl"><button type="button" class="btn ghost" id="look">Look inside</button></div>
+  <p class="small">Only stages are shown, one after another. The ages are the ones the books give.</p>`,
+  enter() { scene({ view: 'stages', life: 'stages', st: { names: 1 } }); visited.clear(); onPick = (h) => { if (h.stage !== undefined) showStage(h.stage, false); }; },
+  bind() {
+    let inside = false;
+    screenEl.querySelectorAll('.stg button').forEach((b) => (b.onclick = () => { showStage(+b.dataset.i, inside); }));
+    $('#look').onclick = () => { if (ST.stage < 0) showStage(0, false); inside = !inside; showStage(ST.stage, inside); };
+    onZoom = (lv) => { inside = lv === 'brain'; const lk = $('#look'); if (lk) lk.textContent = inside ? 'Back to the life line' : 'Look inside'; };
+  } });
+
+const OCARDS = [...ORDERED].sort((a, b) => [5, 1, 7, 3, 0, 8, 2, 4][ORDERED.indexOf(a)] - [5, 1, 7, 3, 0, 8, 2, 4][ORDERED.indexOf(b)]);
+S.push({ id: 'order', part: 3, name: 'Put the stages in order', next: 'Next', gate: true,
+  html: () => `${ptag(3)}<h2>Put the stages in order</h2>
+  <p class="key">Eight moments from the books, shuffled. Tap them in the order they happen, earliest first.</p>
+  <div class="try" id="ord"></div>
+  <div class="readout" id="ro" hidden></div>
+  <div id="got" hidden><div class="aha"><b>You were built front last</b><p>The upstairs brain finishes maturing in the mid-twenties. That’s why Siegel and Bryson picture a child’s upstairs as a house still under construction, with tools lying around and patches of sky where the roof isn’t done.</p></div>
+  ${deeper('<p><b>The same tools, at four ages.</b> <i>The Whole-Brain Child</i> applies its twelve strategies to four stages: birth to 3, 3 to 6, 6 to 9 and 9 to 12. Naming a feeling, say: with a toddler, name it and tell the story yourself; with a 9 to 12 year old, acknowledge it, then let him tell his own story, in his own time.</p>')}</div>`,
+  enter() { scene({ view: 'stages', life: 'stages', st: { shown: new Set(), names: 1 } }); },
+  bind() {
+    orderTap($('#ord'), OCARDS.map((i) => STG[i].card), ORDERED.map((i) => OCARDS.indexOf(i)),
+      { wrong: 'Not yet. What has to come before that?', done: 'All eight, in order.', step: (k) => `Yes: ${STG[OCARDS[k]].n.toLowerCase()}. What comes next?` },
+      (k) => { const i = OCARDS[k]; ST.shown.add(i); ST.stage = i; zoomTo('stage1'); dirty(); const ro = $('#ro'); ro.hidden = false; ro.innerHTML = `<p class="age">${STG[i].age}</p><span class="lh">${STG[i].n}</span><p>${STG[i].t}</p>`; },
+      () => { later(() => { ST.shown = null; ST.stage = 8; zoomTo('stages'); dirty(); }, 1600); pass(); got(); });
+  } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, 'Genes are books that experience helps open. A brain grows in stages, back to front, and the upstairs finishes last.'),
+  enter() { scene({ view: 'stages', life: 'stages', st: { stage: 8 } }); BK && BK.finish(3, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 4: mirror neurons and the social brain ---------------- */
+const MSTAT = { you: 'Your shot: your cells fire, and so do your child’s, just watching.', wave: 'Random waving: your cells fire, your child’s stay quiet.', cup: 'A purposeful act, lifting a cup: your child’s cells fire too.', kid: 'Your child shoots: her own cells fire for doing it.' };
+S.push({ id: 'mirror', part: 4, name: 'Mirror neurons', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'step 8 of 11')}<h2>Mirror neurons</h2>
+  <p class="key">Some cells fire both when you do something and when you watch someone else do it. They’re called mirror neurons.</p>
+  <p>Watch your child’s cells while you act. Try each one.</p>
+  <div class="ctl"><button type="button" class="btn" data-a="you">You shoot</button><button type="button" class="btn ghost" data-a="wave">Wave at random</button><button type="button" class="btn ghost" data-a="cup">Lift a cup</button><button type="button" class="btn ghost" data-a="kid">Your child shoots</button></div>
+  <div class="readout" id="ro"><span class="lh">On the model</span><p>Press one.</p></div>
+  <p>They answer only to acts with a purpose. Lifting a cup to drink, yes; random hand-waving, no. Seeing the cup rise, they predict the drink and ready your own brain to drink too.</p>
+  ${propLine('Mirror neurons were found in monkeys, and since then recorded in single cells in people. How much they do in reading minds is, Siegel says, one view that still needs more research.')}
+  <div class="try"><b>Will it fire your child’s mirror cells?</b><div id="srt"></div></div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>Newborns only hours old copy a parent sticking out their tongue. And younger siblings get better at a sport by watching an older one, hundreds of times.</p></div></div>`,
+  enter() { scene({ view: 'kids', st: { inside: 1 } }); },
+  bind() {
+    screenEl.querySelectorAll('.ctl .btn').forEach((b) => (b.onclick = () => { const k = b.dataset.a; zoomTo('kids'); ST.inside = 1; act(k); $('#ro').innerHTML = `<span class="lh">${b.textContent}</span><p>${MSTAT[k]}</p>`; reveal($('#ro')); }));
+    sortRows($('#srt'), [
+      ['You shoot a free throw', 0, 'Yes: an act with a purpose.', 'It has a purpose: getting the ball in. Try again.'],
+      ['You wave your arms at random', 1, 'Right: no purpose, no mirroring.', 'Is there a purpose to it? Try again.'],
+      ['You lift a cup to drink', 0, 'Yes: the books’ own example.', 'It has a purpose. Try again.']],
+      ['Fires', 'Doesn’t'], () => { pass(); got(); });
+  } });
+
+S.push({ id: 'peanut', part: 4, name: 'Extra: the peanut that started it', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: the peanut that started it</h2>
+  ${extraNote}
+  <p class="key">In the 1990s, Italian scientists were recording a single cell in a monkey’s brain, a cell for movement.</p>
+  <div class="ctl"><button type="button" class="btn" id="pm">The monkey eats a peanut</button><button type="button" class="btn ghost" id="pr2" disabled>The researcher eats one</button></div>
+  <div id="got" hidden>
+   <p>It fired when the monkey ate a peanut. And it fired when the monkey only watched a researcher eat one: the same cell, for doing and for watching.</p>
+   <p>Many groups have since found the same property, and it’s been studied in people too.</p></div>`,
+  enter() { scene({ view: 'lab' }); },
+  bind() {
+    $('#pm').onclick = () => { ST.lab = { who: 'm', t0: NOW() }; dirty(); $('#pr2').disabled = false; caption('<b>Eating.</b> The cell fires.', 3200); };
+    $('#pr2').onclick = () => { ST.lab = { who: 'r', t0: NOW() }; dirty(); caption('<b>Only watching.</b> The same cell fires.', 3600); later(() => got(), 1800); };
+  } });
+
+const YAWNL = [
+  ['Look at your child’s face.', 2600],
+  ['Just watch.', 3000, () => { ST.yawn = NOW(); dirty(); }],
+  ['…', 3600],
+  ['Notice your own jaw. Your throat.', 3800],
+  ['Did a yawn start in you?', 2600]
+];
+S.push({ id: 'yawn', part: 4, name: 'Extra: catch a yawn', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: catch a yawn</h2>
+  ${extraNote}
+  <p class="key">A small test you can feel for yourself.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>Did you feel a yawn coming?</b><div class="opts">${['Yes', 'Almost', 'No'].map((t) => `<button type="button" class="opt">${t}</button>`).join('')}</div><p class="fb" id="yfb" role="status"></p></div>`,
+  enter() { scene({ view: 'face' }); },
+  bind() {
+    paced($('#pc'), YAWNL, () => { $('#q').hidden = false; later(() => reveal($('#q')), 200); });
+    screenEl.querySelectorAll('#q .opt').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll('#q .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('#yfb').textContent = 'Contagious yawning is one of the books’ everyday examples of mirroring, along with getting thirsty when someone drinks. If you didn’t yawn, that’s fine: this is a demo, not a test.'; reveal($('#yfb')); }));
+  },
+  leave() { ST.yawn = null; } });
+
+const SPONGE = [
+  'Your brain picks up her movement and builds a picture of what she meant to do.',
+  'It readies you to do the same, and to simulate what’s going on inside her.',
+  'Your own body shifts: your heart, your breathing, your gut.',
+  'Those shifts travel back up to the front of your brain, which maps your body.',
+  'You sense how you feel in your body, and then what you feel.',
+  'You guess that it’s about her: “I wonder if she’s disappointed.”'
+];
+const SPORD = [3, 0, 5, 2, 4, 1];   /* the shuffled order on screen */
+S.push({ id: 'sponge', part: 4, name: 'Sponge, not mirror', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'step 9 of 11')}<h2>Sponge, not mirror</h2>
+  <p class="key">Mirror cells don’t only help you copy what people do. They help you feel what they feel.</p>
+  <p>Your child shoots, misses, and her shoulders slump. Siegel describes the steps by which mirror cells lead to empathy. Tap them in order.</p>
+  <div class="try" id="ord"></div>
+  <div id="got" hidden>
+   <p>It works the same with tears: seeing them, many of us feel a heaviness in our own chest first, and only then wonder whether the other person is sad.</p>
+   <div class="aha"><b>Sponge neurons</b><p>Siegel suggests a better name: we soak up part of what others do, intend and feel, and make it our own, without becoming them. Feeling felt, not fused.</p></div></div>`,
+  enter() { scene({ view: 'kids' }); later(() => act('kid'), 600); },
+  bind() {
+    orderTap($('#ord'), SPORD.map((i) => SPONGE[i]), [0, 1, 2, 3, 4, 5].map((i) => SPORD.indexOf(i)),
+      { wrong: 'Not yet. What has to happen before that?', done: 'All six. From seeing her move, through your own body, to a guess about her.' },
+      (k, n) => { ST.sponge = n; dirty(); }, () => { pass(); got(); });
+  } });
+
+S.push({ id: 'social', part: 4, name: 'A social organ', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'step 10 of 11')}<h2>The brain is a social organ</h2>
+  <p class="key">Your brain isn’t a lonely organ in a jar. It’s built to take in other people, and every conversation changes both brains.</p>
+  <p>Siegel and Bryson put it plainly: after an important conversation, argument, joke or hug, you have a different brain. So does the other person.</p>
+  <p>It starts at birth. A baby can’t steady herself, so a parent’s closeness does it for her. Then the two steady each other, back and forth. As a toddler she calms herself with a parent guiding; in the preschool years, more and more on her own.</p>
+  <p>Even language: young children learn it far better from a person than from a computer.</p>
+  <div class="try" id="q1"></div>
+  <div class="try" id="q2" hidden></div>
+  ${deeper('<p><b>Two ways minds meet.</b> In the first months, baby and parent answer each other directly: primary intersubjectivity. By about nine months the baby holds an inner picture of the parent and sees the real parent through it: secondary intersubjectivity. From then on, we all meet people partly through the inner pictures we carry.</p>')}`,
+  enter() { scene({ view: 'kids', st: { threads: 1 } }); },
+  bind() {
+    quiz($('#q1'), 'Checkpoint. What do mirror neurons do?', [
+      ['Make your face copy any face, exactly', 'Not exactly copies: sponges. And only for acts with a purpose. Try again.'],
+      ['Fire when you act with a purpose, and when you watch someone else do it, readying you to do the same and to sense how they feel', 'Yes.', true],
+      ['Store memories of people’s faces', 'That’s not their job. Try again.']], () => {
+      $('#q2').hidden = false;
+      quiz($('#q2'), 'And why call the brain a social organ?', [
+        ['It’s only used when you’re with people', 'It works alone too. Try again.'],
+        ['It’s built to take in other people: relationships shape how it grows, at every age', 'Yes. And it works both ways: every interaction changes both brains.', true],
+        ['Its main job is talking', 'Talking is part of it, not the main job. Try again.']], () => pass());
+      later(() => reveal($('#q2')), 200);
+    });
+  } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, 'Mirror cells fire when you act and when you watch, and help you feel what others feel. The brain is a social organ: every interaction changes both brains.'),
+  enter() { scene({ view: 'kids', st: { threads: 1 } }); BK && BK.finish(4, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 5: never too late, the challenge, and back to the driveway ---------------- */
+const HELPS = [['Aerobic exercise', 1], ['Good sleep', 0], ['Good nutrition', 0], ['Relationships', 1], ['Novelty', 1], ['Close attention', 1], ['Time-in', 0], ['Humor, perhaps', 0]];
+S.push({ id: 'late', part: 5, name: 'Never too late', next: 'Next', gate: true,
+  html: () => `${ptag(5)}${layer(3, 'step 11 of 11')}<h2>Never too late</h2>
+  <p class="key">Your brain keeps changing all your life, into old age. It’s never too late.</p>
+  <p>Stuart was in his early nineties and had been married 65 years. He lived in a flat, physical world, with little sense of the inner one. As he learned mindsight skills, his life grew fuller and freer, with deep gratitude and joy.</p>
+  <div class="try"><b>Siegel lists what keeps a brain growing. Which does your driveway give you?</b><p class="small">Tap all that apply, then check.</p>
+   <div class="chips" id="hl">${HELPS.map((h, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${h[0]}</button>`).join('')}</div>
+   <div class="row"><button type="button" class="btn ghost" id="hck">Check</button></div>
+   <p class="fb" id="hfb" role="status"></p></div>
+  <p>It runs both ways: a state you practice again and again becomes a trait, a lasting part of you.</p>
+  ${deeper('<p><b>How a path becomes you.</b> Siegel and his co-authors suggest three linked steps: an inborn leaning; a loop where that leaning’s firing grows its own connections; and, with each use, more likelihood it’s used again, until it’s a path you use most.</p><p><b>What the adult brain can still grow:</b> new synapses, new myelin, and new neurons from stem cells.</p>')}`,
+  enter() { scene({ view: 'drive', st: { copy: 1 } }); later(() => act('make'), 700); },
+  bind() {
+    const pick = new Set();
+    screenEl.querySelectorAll('#hl .opt').forEach((b) => (b.onclick = () => { const i = +b.dataset.i; if (pick.has(i)) pick.delete(i); else pick.add(i); b.setAttribute('aria-pressed', String(pick.has(i))); }));
+    $('#hck').onclick = () => {
+      const right = HELPS.map((h, i) => (h[1] ? i : -1)).filter((i) => i >= 0), ok = right.every((i) => pick.has(i)) && [...pick].every((i) => HELPS[i][1]);
+      screenEl.querySelectorAll('#hl .opt').forEach((b) => { const i = +b.dataset.i; b.classList.toggle('right', !!HELPS[i][1]); });
+      $('#hfb').innerHTML = (ok ? 'Yes. ' : 'Here’s the answer. ') + 'The driveway gives four: exercise, relationships (your child), novelty (a new sport) and close attention (every shot). Sleep, good food and time-in come from the rest of your day. Siegel names humor as a possible eighth.';
+      reveal($('#hfb')); pass(); act('make');
+    };
+  } });
+
+/* the challenge: each moment from the books; q1 asks what's growing it, q2 what it's wiring */
+const CATS = ['Fire together, wire together', 'Myelin from practice', 'Pruning: use it or lose it', 'Genes and experience together', 'Mirror cells'];
+const MOM = [
+  { set: { view: 'cells', st: { wire: 0 } }, fx: () => { [300, 1600, 2900].forEach((ms, j) => later(() => { fireA('together'); ST.wire = j + 1; }, ms)); },
+    t: 'As a child, a dog bit you while fireworks were going off. Years later, fireworks still make your stomach drop.', a: 0,
+    q2: [['Fireworks, with fear and pain', 1], ['A love of dogs', 0], ['Nothing: it was long ago', 0]],
+    book: 'Fire together, wire together. Neurons active at the same time link up, so dogs and fireworks can both become linked with pain and fear.' },
+  { set: { view: 'cells', st: { wire: 3, myelin: 6 } }, fx: () => { [300, 1100, 1900].forEach((ms) => later(() => fireA('after'), ms)); },
+    t: 'An athlete has practiced the same move for years, for many thousands of hours. Now it happens in a flash, without thinking.', a: 1,
+    q2: [['A faster, readier circuit for that move', 1], ['Fewer connections for everything', 0], ['A clearer memory of the first try', 0]],
+    book: 'Myelin. Practice lays it down, making the circuit about 100 times faster and about 3,000 times more effective. Siegel says this explains feats like Olympic athletes’.' },
+  { set: { view: 'cells', st: { wire: 3, myelin: 3 } }, fx: () => later(() => { ST.pruned = 1; dirty(); }, 600),
+    t: 'A child’s days are packed: school, lessons, tutoring. There’s never free time to play, explore or be curious.', a: 2,
+    q2: [['What free play would have built may not fully develop', 1], ['Extra skill at play', 0], ['Nothing changes', 0]],
+    book: 'Use it or lose it. Parts of development that are neglected may be pruned, and a child with no free time to play misses that growth. Some skills can be built later, with effort, but childhood and adolescence are the best window.' },
+  { set: { view: 'kids', st: { threads: 1 } },
+    t: 'At bedtime you read a story with your child and ask, “Why do you think she felt sad?”', a: 0,
+    q2: [['Empathy, and understanding herself', 1], ['Faster reading', 0], ['Nothing: it’s just a story', 0]],
+    book: 'Where attention goes, neurons fire and wire. Asking why a character felt sad builds the circuits of empathy and of self-understanding, just by pointing attention at a feeling.' },
+  { set: { view: 'stage1', life: 'stage1', st: { stage: 1 } },
+    t: 'A newborn, only hours old, watches her father stick out his tongue. Slowly, her own tongue comes out.', a: 4,
+    q2: [['Linking what she sees others do with what she does', 1], ['A memory of her father’s face', 0], ['Nothing yet: she’s too young', 0]],
+    book: 'Mirror cells. Babies are born ready to link what they see in others with what they do and feel.' },
+  { set: { view: 'gene', cells: 'gene', st: { geneMode: 'peer', gene: 1 } }, fx: () => later(() => { ST.geneMode = 'mom'; dirty(); }, 2600), twist: 1,
+    t: 'Two young monkeys carry the same gene variant, linked to trouble. One is raised with peers and shows the trouble. One is raised by its mother and does well.', a: 3,
+    q2: [['Care decided whether the gene was read', 1], ['They had different genes', 0], ['Pure luck', 0]],
+    book: 'Genes and experience together. A mother’s care affected whether the gene became active: a maternal buffer.' },
+  { set: { view: 'stage1', life: 'stage1', st: { stage: 9 } }, twist: 1,
+    t: 'Stuart is in his early nineties. He learns to notice his inner world, and his life grows fuller and freer.', a: 0,
+    q2: [['New connections, in his nineties', 1], ['Nothing: the brain is fixed by then', 0], ['Only memories of the past', 0]],
+    book: 'Focusing attention changes connections between neurons at any age. It’s never too late.' }
+];
+let mi = 0; const mdone = new Set();
+S.push({ id: 'chal', part: 5, name: 'What’s being wired?', next: 'Next', gate: true,
+  html: () => `${ptag(5)}<h2>Challenge: what’s being wired?</h2>
+  <p class="key">Seven moments from the books. For each, say what’s growing it, then what it’s wiring.</p>
+  <p class="tally small" id="tal"></p>
+  <div id="mom"></div>
+  <div class="row"><button type="button" class="btn ghost" id="nm" hidden>Next moment</button></div>`,
+  enter() { scene({ view: 'drive' }); },
+  bind() {
+    const show = () => {
+      const m = MOM[mi]; clearTimers(); scene(Object.assign({}, m.set, { st: Object.assign({}, m.set.st) })); m.fx && m.fx();
+      $('#tal').textContent = `Moment ${mi + 1} of ${MOM.length}${m.twist ? ' · a twist' : ''}`;
+      $('#mom').innerHTML = `<div class="moment"><p class="mn">Moment ${mi + 1}</p><p>${m.t}</p></div><div class="try" id="q1"></div><div class="try" id="q2" hidden></div><div class="fb" id="mbk" hidden></div>`;
+      $('#nm').hidden = true;
+      const finish = () => { const b = $('#mbk'); b.hidden = false; b.innerHTML = `<b>The book:</b> ${m.book}`; reveal(b); mdone.add(mi); if (mi < MOM.length - 1) { $('#nm').hidden = false; } else { pass(); $('#tal').textContent = 'All seven done. Well done.'; } };
+      quiz($('#q1'), 'What’s growing it?', CATS.map((l, j) => [l, j === m.a ? 'Yes.' : 'Not this one. Try again.', j === m.a]), () => {
+        $('#q2').hidden = false; quiz($('#q2'), 'What’s it wiring?', m.q2.map((o) => [o[0], o[1] ? 'Yes.' : 'Not this one. Try again.', !!o[1]]), finish); later(() => reveal($('#q2')), 200);
+      });
+    };
+    $('#nm').onclick = () => { mi++; show(); inner.scrollTop = 0; };
+    if (mi >= MOM.length) mi = 0;
+    if (mdone.size === MOM.length) pass();
+    show();
+  } });
+
+/* back to the driveway: what the books say about your next move (MT-0747, MT-0749, MT-0750, BS-0197, WBC-0343) */
+const BACK = [
+  'Repeating does wire a path. But the books say skill grows fastest when you reach just beyond what you can do, not by repeating what already feels easy.',
+  'That’s what the books call deep practice: go slowly, make mistakes, notice them, and try again, a little beyond what you can do. To fire a circuit well, you first fire it badly.',
+  'The books say otherwise: the brain keeps changing at any age. Stuart learned new skills in his early nineties.',
+  'Watching fires your mirror cells and readies you to do the same; younger siblings improve by watching older ones. Then the practice still has to happen.'
+];
+S.push({ id: 'back', part: 5, name: 'Back to the driveway', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Back to the driveway</h2>
+  ${firstMove === null ? '<p class="key">In the driveway, you didn’t pick a next move. Here’s what each would mean.</p>' + BACK.map((b, i) => `<div class="readout"><span class="lh">${MOVES[i]}</span><p>${b}</p></div>`).join('') :
+    `<p class="key">In the driveway, your next move was:</p><p class="myans">${MOVES[firstMove]}</p><div class="readout"><span class="lh">What the books say</span><p>${BACK[firstMove]}</p></div>`}
+  <p>And your child was watching every shot. Her mirror cells were firing too, and her brain was wiring, just like yours.</p>
+  <div class="ctl"><button type="button" class="btn" id="sh">Shoot again</button></div>`,
+  enter() { scene({ view: 'kids', st: { copy: 1, inside: 1 } }); },
+  bind() { let n = 0; $('#sh').onclick = () => { n++; act(n % 3 === 0 ? 'make' : 'you'); if (n % 3 === 0) caption('<b>Swish.</b> Practice, a little past what you can do.', 3600); }; } });
+
+S.push({ id: 'stop5', part: 5, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(5, 'You named what was growing seven moments from the books, and went back to the driveway. It’s never too late.'),
+  enter() { scene({ view: 'drive', st: { copy: 1 } }); BK && BK.finish(5, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 6: say it, the wrap-up, your week ---------------- */
+S.push({ id: 'say', part: 6, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Say it in your own words</h2>
+  <p class="key">Explain to a friend, in two or three sentences, how experience shapes the brain.</p>
+  <textarea class="say" id="say" aria-label="Your explanation"></textarea>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <div id="cFb" hidden><p class="fb"><b>The book:</b> experience makes neurons fire, and neurons that fire together wire together. Practice wraps the circuits you use in myelin; connections you don’t use are pruned. Genes are books, and experience helps decide which get read. It happens in stages, fastest while growing up, the front last, but it goes on all life, and between people too.</p>
+   <p><b>Did yours include:</b></p><ul class="chk"><li>Firing and wiring together</li><li>Myelin from practice</li><li>Pruning: use it or lose it</li><li>Genes and experience working together</li><li>All life long, and between people</li></ul>
+   <p>How close were you?</p></div>
+  <p class="small">Nothing you type is saved or sent.</p>`,
+  enter() { scene({ view: 'cells', st: { wire: 3, myelin: 6 } }); later(() => fireA('together'), 600); },
+  bind() { $('#cmp').onclick = () => { $('#cFb').hidden = false; reveal($('#cFb')); }; } });
+
+S.push({ id: 'wrap', part: 6, name: 'Wrap-up', next: 'Your week', gate: false,
+  html: () => `${ptag(6)}<h2>What you now know</h2>
+  ${layer(1)}<p>What you do again and again, and the people you do it with, build your brain: most of all while growing up, but at every age.</p>
+  ${layer(2)}<p>Three sizes. A life grows in stages, the front last. Circuits fire. Cells wire, wrap, prune, read genes and mirror.</p>
+  ${layer(3)}<ul class="take"><li>Neurons that fire together wire together; out of sync, they lose their link.</li><li>Practice lays down myelin: about 100 times faster, about 3,000 times more effective.</li><li>Use it or lose it: childhood overproduces, adolescence prunes and wraps.</li><li>Genes are books; experience helps decide which are read.</li><li>The stages run from before birth to the mid-twenties, when the upstairs finishes.</li><li>Mirror cells fire for doing and for watching; the brain is a social organ.</li><li>It’s never too late.</li></ul>`,
+  enter() { scene({ view: 'brain', st: { bstage: 9 } }); } });
+
+/* your week: one path you're wiring. Ideas from the books (BS-0201, YB-0069, YB-0070, PG-0185, PG-0186) */
+const IDEAS = [
+  ['Checking my phone first thing', 'Social media shapes the brain too'],
+  ['Practicing a sport or an instrument', 'What you practice grows'],
+  ['Asking my child how a character felt', 'Builds empathy circuits'],
+  ['A walk or a run', 'Exercise helps a brain keep growing'],
+  ['A few quiet minutes of time-in', 'Close attention, turned inward'],
+  ['Jokes and riddles with the kids', 'Builds humor and logic']
+];
+let myPath = '';
+S.push({ id: 'end', part: 6, name: 'Your week', next: null, gate: false,
+  html: () => `${ptag(6)}<h2>Your week: one path you’re wiring</h2>
+  <p class="key">Notice one thing you do again and again, and what it’s wiring. Pick one of these, or write your own.</p>
+  <div class="ideas">${IDEAS.map((d, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false"><b>${d[0]}</b><small>${d[1]}</small></button>`).join('')}</div>
+  <p><label for="own"><b>Or your own</b></label></p><input class="own" id="own" type="text" maxlength="60" placeholder="Something I do every day">
+  <div class="ctl"><button type="button" class="btn" id="wk" disabled>Walk it, once a day</button><span class="small" id="wn"></span></div>
+  <div class="qa"><label for="q1">What is it wiring? What does it make easier next time?</label><textarea class="say sm" id="q1"></textarea></div>
+  <div class="qa"><label for="q2">Is it a path you want to keep, or let grow over?</label><textarea class="say sm" id="q2"></textarea></div>
+  <div class="qa"><label for="q3">One small repeat you’ll wire this week, and when</label><textarea class="say sm" id="q3"></textarea></div>
+  <div class="row"><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+  <p class="fb" id="wfb" role="status"></p>
+  <div class="picbox" id="pic" hidden><img id="picImg" alt="Your path for this week, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
+  <p class="small">Nothing you pick or type is saved or sent.</p>
+  <p class="bridge">In the teenage years, pruning and myelin speed up and the upstairs is remodeled. What does that feel like from the inside?</p>
+  <div class="go2"><a class="btn" href="16-teen.html" data-turn="next" data-num="16" data-title="The Teenage Brain">Next: Chapter 16 ${ARR}</a><a class="link" href="sources.html#ch15" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { scene({ view: 'path', life: 'path', st: { path: 0 } }); ST.pathLabel = myPath; BK && BK.finish(6); },
+  bind() {
+    const setP = (t) => { myPath = t.trim(); ST.pathLabel = myPath; $('#wk').disabled = !myPath; zoomTo('path'); dirty(); };
+    screenEl.querySelectorAll('.ideas .opt').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll('.ideas .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('#own').value = ''; setP(IDEAS[+b.dataset.i][0]); }));
+    $('#own').oninput = () => { screenEl.querySelectorAll('.ideas .opt').forEach((x) => x.setAttribute('aria-pressed', 'false')); setP($('#own').value); };
+    if (myPath) { $('#wk').disabled = false; }
+    let day = 0;
+    $('#wk').onclick = () => { day = Math.min(7, day + 1); ST.path = Math.min(5, Math.round(day * 5 / 7)); zoomTo('path'); dirty(); $('#wn').textContent = day < 7 ? `Day ${day}.` : 'Day 7. A path, worn in a week.'; };
+    const txt = () => `My path this week: ${myPath || '(not picked yet)'}\nWhat it's wiring: ${$('#q1').value.trim() || '…'}\nKeep it, or let it grow over: ${$('#q2').value.trim() || '…'}\nOne small repeat I'll wire: ${$('#q3').value.trim() || '…'}\n\nNeurons that fire together, wire together. It's never too late.\nFrom Understanding Your Mind, Chapter 15: How a Mind Grows`;
+    $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt()); $('#wfb').textContent = 'Copied. Paste it wherever you keep your notes.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { const u = await picture(); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; firstMove = null; mi = 0; mdone.clear(); myPath = ''; go(0); };
+  } });
+
+/* your path, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrapT(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture() {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; g.fillText('My path this week', 80, 120);
+  g.fillStyle = '#F6F1E7'; g.font = `700 60px ${HF}`; let y = wrapT(g, myPath || 'One thing I do again and again', 80, 205, W - 160, 70);
+  g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, y); g.bezierCurveTo(330, y - 50, 600, y + 60, 1000, y - 5); g.stroke();
+  y += 90;
+  [['What it’s wiring', $('#q1').value], ['Keep it, or let it grow over', $('#q2').value], ['One small repeat I’ll wire', $('#q3').value]].forEach(([h, v]) => {
+    g.fillStyle = '#E8A07F'; g.font = `700 38px ${HF}`; g.fillText(h, 80, y); y += 52;
+    g.fillStyle = '#F6F1E7'; g.font = `400 34px ${TF}`; y = wrapT(g, (v || '').trim() || '…', 80, y, W - 160, 46) + 30;
+  });
+  g.fillStyle = '#A9D6CB'; g.font = `700 36px ${HF}`; wrapT(g, 'Neurons that fire together, wire together. It’s never too late.', 80, Math.max(y + 10, H - 220), W - 160, 46);
+  g.fillStyle = '#B9C2BE'; g.font = `400 24px ${TF}`; g.fillText('From Understanding Your Mind, Chapter 15: How a Mind Grows', 80, H - 70);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; [1, 2, 3, 4, 5, 6].forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+const HINTED = ['known', 'shape', 'stages', 'mirror'];
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  sheet.screen();
+  $('#hint').style.opacity = HINTED.includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => { placeOverlays(); dirty(); } }), setMin = sheet.setMin;
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now(), skip = 0, lastFlat = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  const want = isDirty; isDirty = false;
+  if (X.ready) {
+    /* moving things keep drawing; when nothing else changes, draw every other frame */
+    if (want || X.moving) { X.moving = X.render(dt + (X.acc || 0)); X.acc = 0; }
+    else if (X.anim()) { skip ^= 1; if (skip) X.acc = (X.acc || 0) + dt; else { X.moving = X.render(dt + (X.acc || 0)); X.acc = 0; } }
+  } else if (want || (busy() && now - lastFlat > 100)) { lastFlat = now; if (Z.on) Z.on = false; drawFlat(); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5, 6].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.snap = true; dirty(); if (HINTED.includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+<script src="review.js" defer data-ch="15" data-skip="2"></script>
 </body>
 </html>
