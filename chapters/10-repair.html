@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 10: Rupture and Repair</title>
+<meta name="claude:search" content="Chapter 10 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: feeling felt, and rupture and repair, taught in three layers (the gist, the shape, the real thing). At 8:20 you go back to your child after snapping at 8:00. In 3D, you and your child are two figures joined by threads: seen, safe and soothed braid into secure; a rupture snaps them; calming down and repair moves tie them again, often closer than before. A Their side switch shows it from your child's pillow. Extras: the half-second face, one try in three, words that tie or snap. Challenge: four ruptures from the books, with the repair in order and the blocker to spot.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 10 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:4px 10px;white-space:nowrap;pointer-events:none}
+.lab.th{display:none;align-items:center;gap:6px;color:var(--ink)}
+.lab.th i{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.25 var(--tf);color:var(--soft);border-color:var(--line);white-space:normal;max-width:200px;text-align:center}
+.lab.blk{font:700 13px/1.1 var(--tf);color:var(--soft);border-color:var(--soft);border-style:dashed}
+@media(max-width:860px){.lab{font-size:12px;padding:3px 8px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true],.wbtn[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.wbtn svg{width:18px;height:18px}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.gloss dd small{color:var(--soft)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(18px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.cap.their{border-color:var(--clay)}
+.key3{position:absolute;z-index:2;margin:0;display:flex;gap:10px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font:700 13px/1.2 var(--tf);color:var(--ink);pointer-events:none}
+.key3 span{display:inline-flex;align-items:center;gap:5px}.key3 i{width:14px;height:4px;border-radius:2px;display:inline-block}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:60px 12px 12px;gap:6px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,600px);height:min(100%,420px)}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d #labels,.no3d #reset{display:none}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:15px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chips .opt.right{background:var(--panel)}
+.chips .opt.picked{background:var(--panel);border-color:var(--head)}
+.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:42px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.said{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.said span{display:block;font:400 15px/1.4 var(--tf);color:var(--soft);margin-bottom:2px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.moment{font:700 clamp(17px,1.9vw,19px)/1.4 var(--hf);color:var(--ink);margin:6px 0 10px}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.score div{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
+.score b{display:block;font:700 34px/1.1 var(--hf);color:var(--clay)}
+.big1{font:700 clamp(40px,6vw,56px)/1 var(--hf);color:var(--clay);margin:4px 0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lines p{transition:opacity .4s}
+.lines p.wait{opacity:0}
+.moves{display:grid;gap:8px;margin:8px 0}
+.moves .opt{font-weight:400;text-align:left}
+.moves .opt b{font:700 15px var(--tf);color:var(--claytext);margin-right:6px}
+.moves .opt.right{background:var(--panel)}
+.order{display:grid;gap:8px;margin:8px 0}
+.order .opt{font-weight:400;text-align:left}
+.order .opt b{font:700 15px var(--tf);color:var(--claytext);min-width:1.4em;display:inline-block}
+.timebar{position:relative;height:34px;border:1.5px solid var(--line);border-radius:10px;margin:8px 0 4px;overflow:hidden}
+.timebar i{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--panel)}
+.timebar span{position:absolute;top:50%;transform:translateY(-50%);font:700 12px/1.1 var(--tf);color:var(--soft);padding:0 6px;white-space:nowrap}
+.timebar .mk{position:absolute;top:0;bottom:0;width:3px;background:var(--clay)}
+.round{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.round span{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font:700 12px var(--tf);color:var(--soft)}
+.round span.hit{background:var(--band);color:#F6F1E7;box-shadow:none}
+.round span.fix{background:var(--panel);color:var(--head);box-shadow:inset 0 0 0 2px var(--head)}
+.lineset{display:grid;gap:8px;margin:8px 0}
+.lineset .opt{font-weight:400;text-align:left}
+.lineset .opt.tie{border-color:var(--head);background:var(--panel)}
+.lineset .opt.snap{border-color:var(--clay)}
+.lineset .opt small{display:block;font:700 12px var(--tf);color:var(--soft);margin-bottom:2px}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+@media (min-width:861px){.no3d .cap{top:auto!important;bottom:18px!important}}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.lines p{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 10</small><span>Rupture and Repair</span></p>
+  <a class="pn" href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story" aria-label="Previous: Chapter 9, Memory and Your Story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="11-platter.html" data-turn="next" data-num="11" data-title="The Healthy Mind Platter" aria-label="Next: Chapter 11, The Healthy Mind Platter"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D bedroom at night. You and your child are two simple figures joined by three threads: seen, safe and soothed, which braid into one called secure. The threads snap when there is a rupture and tie again, with knots, when you repair. Drag to turn it; pinch or scroll to zoom; the arrow keys also turn it. The Their side button shows it from your child's pillow."></canvas>
+  <div id="labels"></div>
+  <div class="flat" id="flat"></div>
+  <div class="tools"><button type="button" class="wbtn" id="their" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Their side</button><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Attachment</dt><dd>The bond a child forms with the people who take care of them.</dd>
+      <dt>Secure attachment</dt><dd>A bond that lets a child feel connected, understood and protected. It grows when care is tuned in and reliable, especially when the child is upset.</dd>
+      <dt>The four S’s</dt><dd>Seen, safe, soothed and secure. Being seen, safe and soothed, again and again, adds up to feeling secure.</dd>
+      <dt>Feeling felt</dt><dd>The sense that someone has taken you into their mind: you feel close, heard or seen.</dd>
+      <dt>PART</dt><dd>Siegel’s word for how we help each other feel felt: being Present, Attuning, Resonating, and the Trust that grows from them.</dd>
+      <dt>Attune</dt><dd>To tune in to what’s going on inside someone else.</dd>
+      <dt>Resonate</dt><dd>To let what someone else feels shape how you feel, so you feel their feelings with them.</dd>
+      <dt>Rupture</dt><dd>A break in the connection between two people: a misunderstanding, an argument, a moment of not being there for each other.</dd>
+      <dt>Repair</dt><dd>Coming back after a rupture to say what happened and reconnect.</dd>
+      <dt>Toxic rupture</dt><dd>A rupture with intense distress and shame, often when a parent screams, calls names or threatens. It most needs repair, quickly and kindly.</dd>
+      <dt>Shame</dt><dd>A painful feeling of being bad inside. It makes it hard to admit our part.</dd>
+      <dt>Flipping your lid</dt><dd><small>From Chapter 3.</small> When strong feelings take over and the thinking front of the brain goes offline for a while.</dd>
+      <dt>Middle prefrontal functions</dt><dd><small>From Chapter 3.</small> Nine jobs of the brain’s middle front part, drawn as lamps on your fingertips: body regulation, attuned communication, emotional balance, response flexibility, fear modulation, insight, empathy, morality and intuition.</dd>
+    </dl>
+  </div>
+  <p class="key3" id="key" hidden aria-hidden="true"><span><i style="background:#1E4D47"></i>Seen</span><span><i style="background:#C2603A"></i>Safe</span><span><i style="background:#7FA89C"></i>Soothed</span></p>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn it. Tap Their side to see it from the pillow.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 10: Feeling Felt, and Rupture and Repair =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   Taught in three layers: the gist (one sentence), the shape (one paragraph), the real thing (six steps).
+   The model: you and your child are two faceless figures joined by three threads, seen, safe and soothed,
+   which braid into one, secure (the four S's, PIO-0390, BS-0607). A rupture snaps them; calming down
+   (PIO-0743..0748) and repair moves (PIO-0753..0759, PIO-0777) tie them again with knots, and after a repair
+   the two are drawn closer than before (CC-0144: "often", a comparison, never an amount).
+   A film stage to the side holds the two research extras (HPE-0540, IPCP-0587). */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+
+/* ---------- where things are (metres, roughly). The bed's head is toward -z; the door is to the right ---------- */
+const CHILD_AT = [-1.65, 0.5, -0.3];            /* the child's hips, sitting up in bed */
+const FX = 7.5;                                  /* the film stage for the two research extras */
+const SPOT = {
+  hall: { at: [2.25, -1.8] }, far: { at: [3.05, -2.3] }, door: { at: [1.35, -1.0] },
+  bed: { at: [0.2, -0.3] }, kneel: { at: [-0.6, 0.3], kneel: 1 }, close: { at: [-0.88, 0.22], kneel: 1 }
+};
+const face = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
+const CAMS = {
+  room: { t: [-0.45, 0.8, -0.3], r: 2.55, yaw: -0.22, el: 0.3 },
+  hall: { t: [0.25, 0.9, -0.75], r: 3.0, yaw: 0.28, el: 0.32 },
+  bed: { t: [-1.05, 0.78, -0.05], r: 1.55, yaw: -0.45, el: 0.3 },
+  lamps: { t: [-0.75, 1.3, -0.3], r: 2.0, yaw: 0.06, el: 0.16 },
+  film: { t: [FX - 0.05, 0.98, 0], r: 1.2, yaw: 0.12, el: 0.16 }
+};
+
+/* ---------- the state the scene draws (with or without 3D) ---------- */
+const TH = [
+  { id: 'seen', n: 'Seen', c: 0x1E4D47, cd: 0x7FB5A8 },
+  { id: 'safe', n: 'Safe', c: 0xC2603A, cd: 0xD98A69 },
+  { id: 'soothed', n: 'Soothed', c: 0x7FA89C, cd: 0x9FC7BB }
+];
+const thread = (o) => Object.assign({ grow: 0, snap: 0, knot: 0 }, o);
+const ST = {
+  cam: 'room', ayaw: 0.4, el: 0.3, zoom: 1, their: false,
+  you: { at: [-0.1, -0.42], kneel: 0, bob: 0 }, child: { turn: 0, lie: 0 },
+  th: TH.map(() => thread()), braid: 0, thick: 1, glow: 0, tint: 0,
+  bead: { on: 0, u: 0, back: 0 },
+  lamps: 0, cloud: 0, flash: 0, blocks: [0, 0, 0, 0],
+  film: 0, mom: { flash: 0, coax: 0 }, baby: { arms: 0, turn: 0, bob: 0, fuss: 0 }, fth: thread(),
+  labs: []
+};
+const X = { ready: false, layout() {}, turned: false };
+let isDirty = true; const dirty = () => { isDirty = true; };
+let onTurn = null;
+
+/* ---------- small animations that run with or without 3D ---------- */
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+/* animate numeric fields of an object to new values */
+function to(obj, vals, dur = 0.8, done) {
+  const from = {}; for (const k in vals) from[k] = obj[k];
+  tween(dur, (e) => { for (const k in vals) obj[k] = lerp(from[k], vals[k], e); dirty(); }, done);
+}
+function moveYou(spot, dur = 1.4, done) {
+  const s = SPOT[spot] || spot; const a = ST.you.at.slice();
+  to(ST.you, { kneel: s.kneel || 0 }, dur);
+  tween(dur, (e) => { ST.you.at = [lerp(a[0], s.at[0], e), lerp(a[1], s.at[1], e)]; dirty(); }, done);
+}
+const tieAll = (dur = 0.9, gap = 0.25) => ST.th.forEach((t, i) => later(() => to(t, { grow: 1, snap: 0 }, dur), i * gap * 1000));
+const snapAll = (dur = 0.35) => ST.th.forEach((t) => to(t, { snap: 1 }, dur));
+const knotAll = (dur = 0.9) => ST.th.forEach((t, i) => later(() => to(t, { grow: 1, snap: 0, knot: 1 }, dur), i * 180));
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600, big, their) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.toggle('their', !!their); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+  const key = $('#key'); if (key) { key.style.left = (v.x + 12) + 'px'; if (phone()) { key.style.top = (v.y + 64) + 'px'; key.style.bottom = 'auto'; } else { key.style.top = 'auto'; key.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 44) + 'px'; } }
+}
+function updateKey() { const key = $('#key'); if (!key) return; key.hidden = !!ST.film || !ST.th.some((t) => t.grow > 0.5); }
+
+/* ---------- the Words card and the Their side switch ---------- */
+const wbtn = $('#wbtn'), theirBtn = $('#their');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+let theirNote = '';
+function setTheir(on, quiet) {
+  ST.their = on; theirBtn.setAttribute('aria-pressed', String(on)); dirty();
+  if (!quiet) { if (on && theirNote) caption(`<b>${ST.film ? 'From the baby’s side.' : 'From your child’s pillow.'}</b> ${theirNote}`, 9000, false, true); else hideCap(); }
+  onTheir && onTheir(on);
+}
+let onTheir = null;
+theirBtn.onclick = () => { setTheir(!ST.their); X.turned = true; $('#hint').style.opacity = 0; };
+
+/* ---------- flat stand-in: a plain side view of the same state, shown while 3D loads, or for good if it can't run ---------- */
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D scene here, so this is a flat picture of it. Every step still works.</p><svg id="fsvg" viewBox="0 0 360 240" role="img" aria-label="A flat picture of the scene: you and your child joined by threads"></svg>`;
+const fsvg = $('#fsvg');
+const HX = { green: '#1E4D47', clay: '#C2603A', ink: '#1B2422', soft: '#47524F', cream: '#F6F1E7', line: '#BFCBC4', sand: '#D6B47C', sage: '#7FA89C' };
+const hexCss = (n) => '#' + n.toString(16).padStart(6, '0');
+function flatThreads(a, b, list, dark) {
+  let s = '';
+  list.forEach((t, i) => {
+    const col = hexCss(dark ? TH[i] ? TH[i].cd : 0x7FB5A8 : TH[i] ? TH[i].c : 0x1E4D47);
+    const off = (i - (list.length - 1) / 2) * 5 * (1 - ST.braid * 0.7), w = 2.2 * (TH[i] ? ST.thick : 1);
+    const reach = t.grow * lerp(1, 0.6, t.snap), drop = 28 * t.snap * t.grow;
+    if (reach <= 0.01) return;
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 + 16 + off;
+    if (reach >= 0.999 && t.snap < 0.02) { s += `<path d="M${a[0]} ${a[1] + off}Q${mx} ${my} ${b[0]} ${b[1] + off}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`; }
+    else {
+      [[a, 1], [b, -1]].forEach(([p]) => { const ex = lerp(p[0], mx, reach), ey = lerp(p[1], my, reach) + drop; s += `<path d="M${p[0]} ${p[1] + off}Q${lerp(p[0], ex, 0.5)} ${lerp(p[1], ey, 0.5) + 6} ${ex} ${ey}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`; });
+    }
+    if (t.knot > 0.5 && t.snap < 0.2) s += `<circle cx="${mx}" cy="${(a[1] + b[1]) / 2 + 8 + off}" r="${3.4 * ST.thick}" fill="${col}"/>`;
+  });
+  return s;
+}
+function drawFlat() {
+  if (X.ready) return;
+  const dark = isDark(), ink = dark ? '#EEE8DC' : HX.ink, soft = dark ? '#B9C2BE' : HX.soft, head = dark ? '#A9D6CB' : HX.green, paper = dark ? '#11201E' : HX.cream;
+  let s = `<line x1="8" y1="200" x2="352" y2="200" stroke="${HX.line}" stroke-width="2"/>`;
+  const person = (x, y, h, col, tag) => `<g><rect x="${x - h * 0.16}" y="${y - h * 0.72}" width="${h * 0.32}" height="${h * 0.72}" rx="${h * 0.16}" fill="${col}"/><circle cx="${x}" cy="${y - h * 0.86}" r="${h * 0.13}" fill="${dark ? '#E6DCC8' : '#E9DCC4'}" stroke="${col}" stroke-width="2"/>${tag ? `<text x="${x}" y="${y + 16}" font-size="11" font-weight="700" fill="${head}" text-anchor="middle">${tag}</text>` : ''}</g>`;
+  if (ST.film) {
+    const m = [120, 200], bb = [235, 150];
+    s += `<rect x="205" y="160" width="60" height="40" rx="4" fill="${HX.line}"/>`;
+    s += person(m[0], m[1], 100, ST.mom.flash > 0.3 ? HX.clay : head, 'Mother');
+    if (ST.mom.flash > 0.3) s += `<path d="M96 86l8-10 8 10 8-10 8 10 8-10 8 10" stroke="${HX.clay}" stroke-width="3" fill="none"/>`;
+    if (ST.mom.coax > 0.3) s += `<circle cx="${m[0]}" cy="114" r="22" stroke="${HX.sage}" stroke-width="2" fill="none"/>`;
+    const bx = bb[0] + ST.baby.turn * 8, by = bb[1] - ST.baby.bob * 6;
+    s += person(bx, by, 52, HX.sand, 'Baby');
+    if (ST.baby.arms > 0.5) s += `<rect x="${bx - 14}" y="${by - 52}" width="8" height="18" rx="4" fill="${HX.sand}"/>`;
+    if (ST.fth.grow > 0) s += flatThreads([m[0] + 10, 140], [bx - 6, by - 26], [ST.fth], dark);
+    if (ST.baby.fuss > 0.3) s += `<path d="M${bx + 14} ${by - 60}l6 -8l4 8l6 -8" stroke="${HX.clay}" stroke-width="2" fill="none"/>`;
+  } else {
+    /* bed and child on the left, you somewhere between the bed and the hall on the right */
+    s += `<rect x="20" y="168" width="120" height="32" rx="4" fill="${HX.line}"/><rect x="20" y="140" width="10" height="60" fill="${head}"/>`;
+    const cx = 62 + ST.child.turn * -8, cy = 168 - ST.child.lie * 14;
+    s += person(cx, cy, 52, HX.sand, '');
+    s += `<text x="70" y="216" font-size="11" font-weight="700" fill="${head}" text-anchor="middle">Your child</text>`;
+    const wx = ST.you.at[0], yx = 150 + clamp((wx + 1.0) / 4.0, 0, 1) * 190, yh = lerp(104, 70, ST.you.kneel);
+    s += `<line x1="280" y1="200" x2="280" y2="96" stroke="${head}" stroke-width="4"/><text x="288" y="108" font-size="10" fill="${soft}">door</text>`;
+    s += person(yx, 200, yh, ST.tint > 0.3 ? '#5E7F68' : head, 'You');
+    const A = [yx - 10, 200 - yh * 0.62], B = [cx + 8, cy - 30];
+    s += flatThreads(A, B, ST.th, dark);
+    if (ST.braid > 0.5 && ST.th.every((t) => t.grow > 0.9 && t.snap < 0.1)) s += `<text x="${(A[0] + B[0]) / 2}" y="${Math.min(A[1], B[1]) - 6}" font-size="11" font-weight="700" fill="${HX.clay}" text-anchor="middle">Secure</text>`;
+    if (ST.cloud > 0.05) s += `<g opacity="${ST.cloud}"><circle cx="${yx - 12}" cy="${200 - yh - 26}" r="13" fill="#6B7472"/><circle cx="${yx + 6}" cy="${200 - yh - 32}" r="16" fill="#6B7472"/><circle cx="${yx + 22}" cy="${200 - yh - 24}" r="11" fill="#6B7472"/></g>`;
+    if (ST.flash > 0.3) s += `<path d="M${yx} ${200 - yh - 18}l-6 12h8l-6 12" stroke="${HX.clay}" stroke-width="3" fill="none"/>`;
+    if (ST.lamps) { for (let i = 0; i < 9; i++) { const lx = 40 + i * 22, on = i < 8; s += `<circle cx="${lx}" cy="24" r="7" fill="${on ? '#F3C56B' : 'none'}" stroke="${on ? HX.clay : soft}" stroke-width="2"/>`; if (!on) s += `<text x="${lx}" y="28" font-size="10" fill="${soft}" text-anchor="middle">?</text>`; } s += `<text x="40" y="46" font-size="10" fill="${soft}">8 of 9 lamps: outcomes of secure attachment</text>`; }
+    const bl = ['Shame', 'Pride', 'Blaming', 'Self-blame'];
+    ST.blocks.forEach((v, i) => { if (v > 0.5) s += `<rect x="${96 + i * 42}" y="112" width="40" height="16" rx="3" fill="${paper}" stroke="${soft}" stroke-dasharray="3 2"/><text x="${116 + i * 42}" y="123" font-size="9" fill="${soft}" text-anchor="middle">${bl[i]}</text>`; });
+    if (ST.bead.on) { const u = ST.bead.back ? 1 - ST.bead.u : ST.bead.u; s += `<circle cx="${lerp(A[0], B[0], u)}" cy="${lerp(A[1], B[1], u) + 10}" r="5" fill="${HX.clay}"/>`; }
+  }
+  if (ST.their) s += `<text x="352" y="${ST.lamps && !ST.film ? 14 : 84}" font-size="11" font-weight="700" fill="${HX.clay}" text-anchor="end">${ST.film ? 'The baby’s side' : 'Your child’s side'}</text>`;
+  fsvg.setAttribute('viewBox', ST.lamps && !ST.film ? '0 0 360 230' : '0 70 360 160');
+  fsvg.innerHTML = s;
+  void ink;
+}
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b2, 1.7));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-6, 14, 9); scene.add(sun);
+  const gm = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 206, 206, 206, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  const toon = (o) => new THREE.MeshToonMaterial(Object.assign({ gradientMap: gm }, o));
+  const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+
+  /* ---------- floor, rug and the hall ---------- */
+  const floorM = toon({}), rugM = toon({}), hallM = toon({});
+  const floor = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 0.2, 80), floorM); floor.position.set(2, -0.1, 0); scene.add(floor);
+  const rug = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.04, 48), rugM); rug.scale.set(1.25, 1, 0.85); rug.position.set(-0.7, 0.02, -0.25); scene.add(rug);
+  const hall = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.03, 1.1), hallM); hall.position.set(2.45, 0.015, -1.95); hall.rotation.y = -0.35; scene.add(hall);
+
+  /* ---------- the bedroom ---------- */
+  const woodM = toon({}), creamM = toon({ color: 0xF6F1E7 }), blanketM = toon({ color: 0x9FBDB2 }), headM = toon({});
+  const bed = new THREE.Group(); bed.position.set(-1.2, 0, -0.3); bed.rotation.y = Math.PI / 2; scene.add(bed);
+  const bframe = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.36, 2.1), woodM); bframe.position.y = 0.2;
+  const head1 = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.8, 0.1), woodM); head1.position.set(0, 0.42, -1.05);
+  const matt = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.16, 1.95), creamM); matt.position.y = 0.45;
+  const blanket = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.1, 1.25), blanketM); blanket.position.set(0, 0.55, 0.36);
+  const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.12, 0.34), creamM); pillow.position.set(0, 0.6, -0.8);
+  bed.add(bframe, head1, matt, blanket, pillow);
+  const stand = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.5, 0.4), woodM); stand.position.set(-2.05, 0.25, -1.25); scene.add(stand);
+  const lampM = toon({ color: 0xF3D9A4, emissive: 0x553a12 });
+  const nl = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), lampM); nl.position.set(-2.05, 0.5, -1.25); scene.add(nl);
+  const glowL = new THREE.PointLight(0xFFC979, 1.6, 3); glowL.position.set(-2.05, 0.8, -1.25); scene.add(glowL);
+  { const g = new THREE.Group(); g.position.set(1.55, 0, -1.25); g.rotation.y = -0.35;
+    const a = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.0, 0.1), woodM); a.position.set(-0.5, 1, 0); const b = a.clone(); b.position.x = 0.5;
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.1, 0.1), woodM); top.position.y = 2.0; g.add(a, b, top); scene.add(g); }
+
+  /* ---------- figures: simple and faceless (as in Chapter 9) ---------- */
+  const youM = toon({}), childM = toon({ color: 0xD6B47C }), momM = toon({});
+  function figure(h, bodyM, hm) {
+    const g = new THREE.Group(), r = h * 0.15, inner = new THREE.Group(); g.add(inner);
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(r, h * 0.42, 6, 14), bodyM); body.position.y = r + h * 0.21 + 0.02;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(h * 0.13, 18, 14), hm || headM); head.position.set(0, h * 0.86, h * 0.025);
+    const armG = new THREE.CapsuleGeometry(r * 0.34, h * 0.26, 4, 8), arms = [];
+    [-1, 1].forEach((sg) => { const piv = new THREE.Group(); piv.position.set(sg * r * 1.08, h * 0.66, r * 0.2); const a = new THREE.Mesh(armG, bodyM); a.position.y = -h * 0.16; piv.add(a); piv.rotation.x = -0.5; inner.add(piv); arms.push(piv); });
+    inner.add(body, head); g.userData = { h, head, arms, inner }; scene.add(g); return g;
+  }
+  const YOU = figure(1.6, youM);
+  /* the child, sitting up in bed; the pivot is at the hips so the child can turn away or lie back */
+  const kidPiv = new THREE.Group(); kidPiv.position.set(...CHILD_AT); scene.add(kidPiv);
+  const kidBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.24, 6, 12), childM); kidBody.position.y = 0.26;
+  const kidHeadM = toon({});
+  const kidHead = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), kidHeadM); kidHead.position.y = 0.62;
+  kidPiv.add(kidBody, kidHead);
+  const kidArms = [-1, 1].map((sg) => { const p = new THREE.Group(); p.position.set(sg * 0.17, 0.42, 0.03); const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.16, 4, 8), childM); a.position.y = -0.12; p.add(a); p.rotation.x = -0.4; kidPiv.add(p); return p; });
+
+  /* ---------- the threads ---------- */
+  const thM = TH.map((t) => toon({ color: t.c, emissive: 0x000000 }));
+  const halves = TH.map(() => [new THREE.Mesh(new THREE.BufferGeometry(), null), new THREE.Mesh(new THREE.BufferGeometry(), null)]);
+  halves.forEach((hs, i) => hs.forEach((m) => { m.material = thM[i]; scene.add(m); }));
+  const knots = TH.map((t, i) => { const k = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), thM[i]); scene.add(k); return k; });
+  const fthM = toon({ color: 0x1E4D47 });
+  const fHalves = [new THREE.Mesh(new THREE.BufferGeometry(), fthM), new THREE.Mesh(new THREE.BufferGeometry(), fthM)]; fHalves.forEach((m) => scene.add(m));
+  const fKnot = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), fthM); scene.add(fKnot);
+  const bead = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 10), toon({ color: 0xC2603A, emissive: 0x401808 })); scene.add(bead);
+  const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+  /* a point on thread i at t (0 = your end, 1 = their end); braid twists the three around one line */
+  function thPoint(A, B, i, t, n, out, braid, sagK) {
+    out.copy(A).lerp(B, t);
+    const L = A.distanceTo(B), dir = tmpA.copy(B).sub(A).normalize(), side = tmpB.copy(dir).cross(UP).normalize(), up = new THREE.Vector3().copy(side).cross(dir).normalize();
+    out.y -= sagK * 4 * t * (1 - t) * L;
+    const k = n > 1 ? i - (n - 1) / 2 : 0, spread = 0.075 * (1 - braid), ang = t * Math.PI * 2 * 3.5 + (i * Math.PI * 2) / 3, rr = 0.03 * braid * ST.thick;
+    const taper = Math.min(1, t * 6, (1 - t) * 6);
+    out.addScaledVector(up, (k * spread + Math.sin(ang) * rr) * taper).addScaledVector(side, Math.cos(ang) * rr * taper * (n > 1 ? 1 : 0));
+    return out;
+  }
+  function buildHalf(mesh, A, B, i, n, st, fromEnd, radius) {
+    const reach = st.grow * lerp(1, 0.6, st.snap), drop = 0.42 * st.snap * st.grow;
+    if (reach < 0.02) { mesh.visible = false; return; }
+    mesh.visible = true;
+    const pts = [], N = 14, braid = n > 1 ? ST.braid * (1 - st.snap) : 0;
+    for (let j = 0; j <= N; j++) {
+      const f = (j / N) * 0.5 * reach, t = fromEnd ? 1 - f : f, p = new THREE.Vector3();
+      thPoint(A, B, i, t, n, p, braid, 0.1);
+      p.y -= drop * Math.pow(f / (0.5 * reach), 2);
+      pts.push(p);
+    }
+    mesh.geometry.dispose();
+    mesh.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, radius, 6, false);
+  }
+
+  /* ---------- nine lamps (Chapter 3's middle prefrontal functions), shown in step 1 ---------- */
+  const lampOn = toon({ color: 0xF3C56B, emissive: 0x7a4a10 }), lampOff = toon({ color: 0xBFCBC4 });
+  const lamps = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), lampOff); const a = (i - 4) * 0.13; m.position.set(-0.75 + Math.sin(a) * 1.25, 1.62 + Math.cos(a) * 0.14, -0.3 - Math.cos(a) * 0.05); scene.add(m); lamps.push(m); }
+
+  /* ---------- the storm cloud over your head (PIO-0748's "thunderclouds") and blockers on the threads ---------- */
+  const cloudM = toon({ color: 0x6B7472 });
+  const cloud = new THREE.Group(); [[0, 0, 0, 0.2], [0.2, 0.04, 0.05, 0.16], [-0.19, 0.02, -0.03, 0.15], [0.08, 0.12, -0.06, 0.15]].forEach(([x, y, z, r]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), cloudM); m.position.set(x, y, z); cloud.add(m); }); scene.add(cloud);
+  const boltM = toon({ color: 0xC2603A, emissive: 0x7a2a10 });
+  const bolt = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, 0, 0], [0.06, -0.1, 0], [-0.03, -0.14, 0], [0.04, -0.28, 0]].map(V)), 12, 0.018, 5, false), boltM); scene.add(bolt);
+  const blockM = toon({ color: 0x8A9391 });
+  const blocks = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.09), blockM); scene.add(m); return m; });
+
+  /* ---------- the film stage: a mother and her baby, for the two research extras ---------- */
+  const film = new THREE.Group(); scene.add(film);
+  const frug = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.04, 40), rugM); frug.position.set(FX, 0.02, 0); film.add(frug);
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.72, 0.5), woodM); seat.position.set(FX + 0.25, 0.36, 0); film.add(seat);
+  const momHeadM = toon({});
+  const MOM = figure(1.5, momM, momHeadM); MOM.position.set(FX - 0.3, 0, 0); MOM.rotation.y = Math.PI / 2; film.add(MOM);
+  const babyPiv = new THREE.Group(); babyPiv.position.set(FX + 0.25, 0.72, 0); film.add(babyPiv);
+  const babyBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.14, 6, 12), childM); babyBody.position.y = 0.17;
+  const babyHeadM = toon({});
+  const babyHead = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), babyHeadM); babyHead.position.y = 0.42;
+  babyPiv.add(babyBody, babyHead);
+  const babyArms = [-1, 1].map((sg) => { const p = new THREE.Group(); p.position.set(sg * 0.12, 0.3, 0.02); const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.12, 4, 8), childM); a.position.y = -0.09; p.add(a); p.rotation.x = -0.6; babyPiv.add(p); return p; });
+  const jag = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 24 }, (_, i) => { const a = i / 24 * Math.PI * 2, r = i % 2 ? 0.2 : 0.27; return new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0); }), true, 'catmullrom', 0), 72, 0.014, 5, true), boltM); film.add(jag);
+  const coaxM = toon({ color: 0x7FA89C, transparent: true, opacity: 0.8 });
+  const coax = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.012, 6, 32), coaxM); film.add(coax);
+
+  function theme() {
+    const d = isDark();
+    floorM.color.set(d ? 0x16282A : 0xEDE6D6); rugM.color.set(d ? 0x24403B : 0xDCE6E0); hallM.color.set(d ? 0x1C3431 : 0xE2DACB);
+    youM.color.set(d ? 0x7FB5A8 : 0x1E4D47); momM.color.set(d ? 0x7FB5A8 : 0x1E4D47); woodM.color.set(d ? 0x7FB5A8 : 0x1E4D47);
+    [headM, kidHeadM, momHeadM, babyHeadM].forEach((m) => m.color.set(d ? 0xE6DCC8 : 0xE9DCC4));
+    TH.forEach((t, i) => thM[i].color.set(d ? t.cd : t.c)); fthM.color.set(d ? 0x7FB5A8 : 0x1E4D47);
+    cloudM.color.set(d ? 0x4A5452 : 0x6B7472);
+  }
+  theme();
+
+  /* ---------- labels: HTML chips placed over the 3D ---------- */
+  const labRoot = $('#labels'), labEls = {}, wp = new THREE.Vector3();
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  const youTop = () => wp.set(YOU.position.x, YOU.userData.h * YOU.scale.y + 0.12, YOU.position.z);
+  const ANCH = {
+    you: () => youTop(), child: () => wp.set(CHILD_AT[0], CHILD_AT[1] + 0.95, CHILD_AT[2]),
+    seen: () => thAt(0, 0.3), safe: () => thAt(1, 0.3), soothed: () => thAt(2, 0.3), secure: () => thAt(1, 0.5).add(new THREE.Vector3(0, 0.3, 0)),
+    cloud: () => wp.copy(cloud.position).add(new THREE.Vector3(0, 0.3, 0)), lamps: () => wp.set(-0.75, 1.9, -0.3), l9: () => lamps[8].position.clone().add(new THREE.Vector3(0, 0.08, 0)),
+    mom: () => wp.set(FX - 0.3, 1.62, 0), baby: () => wp.set(FX + 0.25, 1.3, 0), fth: () => wp.set(FX + 0.05, 0.86, 0),
+    b0: () => blocks[0].position.clone().add(new THREE.Vector3(0, 0.12, 0)), b1: () => blocks[1].position.clone().add(new THREE.Vector3(0, 0.12, 0)),
+    b2: () => blocks[2].position.clone().add(new THREE.Vector3(0, 0.12, 0)), b3: () => blocks[3].position.clone().add(new THREE.Vector3(0, 0.12, 0))
+  };
+  const LABTXT = { you: ['You', ''], child: ['Your child', ''], seen: ['Seen', 'th'], safe: ['Safe', 'th'], soothed: ['Soothed', 'th'], secure: ['Secure', 'ttl'], cloud: ['Still upset', 'note'], lamps: ['8 of 9 lamps', 'ttl'], l9: ['Not studied yet', 'note'], mom: ['Mother', ''], baby: ['Baby', ''], fth: ['Connection', 'note'], b0: ['Shame', 'blk'], b1: ['Pride', 'blk'], b2: ['Blaming', 'blk'], b3: ['Self-blame', 'blk'] };
+  let ends = { A: new THREE.Vector3(), B: new THREE.Vector3() };
+  function thAt(i, t) { return thPoint(ends.A, ends.B, i, t, 3, new THREE.Vector3(), ST.braid, 0.1); }
+  function drawLabels(vr) {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, placed = [];
+    for (const k in labEls) labEls[k].style.display = 'none';
+    for (const key of ST.labs) {
+      const fnA = ANCH[key]; if (!fnA) continue;
+      if (/^(seen|safe|soothed)$/.test(key)) continue;
+      if (/^b\d$/.test(key) && ST.blocks[+key[1]] < 0.5) continue;
+      if (key === 'secure' && !(ST.braid > 0.6 && ST.th.every((t) => t.grow > 0.9 && t.snap < 0.1))) continue;
+      if (key === 'cloud' && ST.cloud < 0.3) continue;
+      if (ST.their && (key === 'child' || key === 'baby')) continue;
+      if ((key === 'lamps' || key === 'l9') && ST.lamps < 2) continue;
+      const p = fnA().clone().project(cam); if (p.z > 1) continue;
+      const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H;
+      if (x < vr.x - 30 || x > vr.x + vr.w + 30 || y < vr.y - 10 || y > vr.y + vr.h + 10) continue;
+      const [txt, cls] = LABTXT[key], e = lab(key);
+      e.className = 'lab' + (cls ? ' ' + cls : '');
+      const ti = TH.findIndex((t) => t.id === key);
+      e.innerHTML = ti >= 0 ? `<i style="background:#${thM[ti].color.getHexString()}"></i>${txt}` : esc(txt);
+      e.style.display = ti >= 0 ? 'inline-flex' : 'block';
+      const w = e.offsetWidth, hgt = e.offsetHeight;
+      let px = clamp(x - w / 2, vr.x + 4, vr.x + vr.w - w - 4), py = clamp(y - hgt - 4, vr.y + 56, vr.y + vr.h - hgt - 6);
+      for (let g = 0; g < 8; g++) { let hit = false; for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) { py = r.y + r.h + 4; hit = true; } if (!hit) break; }
+      placed.push({ x: px, y: py, w, h: hgt });
+      e.style.transform = `translate(${px}px,${py}px)`;
+    }
+  }
+
+  /* ---------- turning it: drag, pinch, wheel, keys ---------- */
+  let drag = null; const ptrs = new Map(); let pinch = null;
+  cv.addEventListener('pointerdown', (e) => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; } else drag = { x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) ST.zoom = clamp(pinch.z * pinch.d / d, 0.5, 2.2); turned(); return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    ST.ayaw -= dx * 0.0065; ST.el = clamp(ST.el + dy * 0.004, 0.02, 1.25); turned();
+  });
+  const endPtr = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 1.08 : 0.92), 0.5, 2.2); turned(); }, { passive: false });
+  cv.addEventListener('keydown', (e) => {
+    const k = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key];
+    if (k) { ST.ayaw += k; turned(); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { ST.el = clamp(ST.el + (e.key === 'ArrowUp' ? 0.06 : -0.06), 0.02, 1.25); turned(); e.preventDefault(); }
+    if (e.key === '+' || e.key === '=') { ST.zoom = clamp(ST.zoom * 0.9, 0.5, 2.2); e.preventDefault(); }
+    if (e.key === '-') { ST.zoom = clamp(ST.zoom * 1.1, 0.5, 2.2); e.preventDefault(); }
+  });
+
+  /* ---------- camera: keep the model inside the part of the screen the panel leaves free ---------- */
+  let vfov = 40;
+  function wantFov() { const vr = visibleRect(), H = Math.max(1, sceneEl.clientHeight); return clamp(2 * Math.atan(Math.tan(20 * D2R) * H / vr.h) / D2R, 20, 150); }
+  function fitDist(r) { const vr = visibleRect(), tv = Math.tan(20 * D2R), half = Math.min(20 * D2R, Math.atan(tv * vr.w / vr.h)); return r / Math.sin(half); }
+  const camT = new THREE.Vector3(...CAMS.room.t), camPos = new THREE.Vector3(3, 2, 3), look = new THREE.Vector3(...CAMS.room.t);
+  let smAy = ST.ayaw, smEl = ST.el, smZ = 1, smR = CAMS.room.r, smTheir = 0;
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    const vr = visibleRect(); cam.aspect = W / H; cam.fov = vfov;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { vfov = wantFov(); fit(); };
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(sceneEl);
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(panel);
+
+  /* ---------- the frame ---------- */
+  let lastT = performance.now(), darkSeen = isDark();
+  const tmp = new THREE.Vector3(), fA = new THREE.Vector3(), fB = new THREE.Vector3(), eye = new THREE.Vector3(), ey2 = new THREE.Vector3();
+  const sYou = { x: ST.you.at[0], z: ST.you.at[1], ry: 0, kneel: 0 }, sKid = { turn: 0, lie: 0 };
+  let thKey = '';
+  function frameFn(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    const k = (r) => (RM ? 1 : 1 - Math.exp(-dt * r)), q = now / 1000;
+    if (isDark() !== darkSeen) { darkSeen = isDark(); theme(); }
+    const c = CAMS[ST.cam] || CAMS.room;
+
+    /* you */
+    sYou.x += (ST.you.at[0] - sYou.x) * k(8); sYou.z += (ST.you.at[1] - sYou.z) * k(8); sYou.kneel += (ST.you.kneel - sYou.kneel) * k(8);
+    const ry = face(sYou.x, sYou.z, CHILD_AT[0], CHILD_AT[2]);
+    YOU.position.set(sYou.x, 0, sYou.z); YOU.rotation.y = ry; YOU.scale.y = lerp(1, 0.68, sYou.kneel); YOU.userData.head.scale.y = 1 / YOU.scale.y;
+    YOU.userData.inner.position.y = ST.you.bob * 0.06 * Math.abs(Math.sin(q * 7));
+    youM.color.set(isDark() ? 0x7FB5A8 : 0x1E4D47).lerp(childM.color, ST.tint * 0.45);
+    /* your child: turning away rotates toward the wall; lying back tips at the hips */
+    sKid.turn += (ST.child.turn - sKid.turn) * k(5); sKid.lie += (ST.child.lie - sKid.lie) * k(5);
+    const towardYou = face(CHILD_AT[0], CHILD_AT[2], sYou.x, sYou.z);
+    kidPiv.rotation.set(0, 0, 0); kidPiv.rotation.y = lerp(towardYou, -1.6, sKid.turn); kidPiv.rotateX(-0.95 * sKid.lie);
+
+    /* thread ends: your chest and theirs */
+    ends.A.set(sYou.x, 0.98 * YOU.scale.y, sYou.z).add(tmp.set(Math.sin(ry), 0, Math.cos(ry)).multiplyScalar(0.2));
+    ends.B.set(0, 0.36, 0.13).applyEuler(kidPiv.rotation).add(kidPiv.position);
+    const key = [ST.film, ends.A.x, ends.A.y, ends.A.z, ends.B.x, ends.B.y, ends.B.z, ST.braid, ST.thick, ...ST.th.flatMap((t) => [t.grow, t.snap])].map((v) => v.toFixed(3)).join(',');
+    if (key !== thKey) { thKey = key; TH.forEach((t, i) => { buildHalf(halves[i][0], ends.A, ends.B, i, 3, ST.th[i], false, 0.016 * ST.thick); buildHalf(halves[i][1], ends.A, ends.B, i, 3, ST.th[i], true, 0.016 * ST.thick); }); }
+    TH.forEach((t, i) => { const s = ST.th[i]; const kn = s.knot * (s.snap < 0.3 ? 1 : 0) * s.grow; knots[i].visible = kn > 0.02 && !ST.film; knots[i].scale.setScalar(0.038 * ST.thick * kn); thPoint(ends.A, ends.B, i, 0.5, 3, knots[i].position, ST.braid, 0.1); thM[i].emissive.copy(thM[i].color).multiplyScalar(ST.glow * (0.35 + (RM ? 0 : 0.15 * Math.sin(q * 3)))); });
+    if (ST.film) halves.forEach((hs) => hs.forEach((m) => (m.visible = false)));
+    /* the PART bead */
+    bead.visible = !!ST.bead.on && !ST.film; if (bead.visible) thPoint(ends.A, ends.B, 1, ST.bead.back ? 1 - ST.bead.u : ST.bead.u, 3, bead.position, ST.braid, 0.1);
+    /* lamps */
+    lamps.forEach((m, i) => { m.visible = !!ST.lamps && !ST.film; m.material = ST.lamps > 1 && i < 8 ? lampOn : lampOff; });
+    /* cloud and bolt */
+    cloud.position.set(sYou.x, YOU.userData.h * YOU.scale.y + 0.42, sYou.z); cloud.scale.setScalar(Math.max(0.001, ST.cloud)); cloud.visible = ST.cloud > 0.02 && !ST.film;
+    if (!RM && cloud.visible) cloud.rotation.y = q * 0.3;
+    bolt.visible = ST.flash > 0.3 && !ST.film; bolt.position.copy(cloud.position).add(tmp.set(0, -0.12, 0));
+    /* blockers sit on the threads near the middle */
+    blocks.forEach((m, i) => { const v = ST.blocks[i]; m.visible = v > 0.02 && !ST.film; m.scale.setScalar(Math.max(0.001, v)); thPoint(ends.A, ends.B, i % 3, 0.32 + i * 0.12, 3, m.position, 0, 0.1); m.position.y -= 0.05 + 0.4 * ST.th[i % 3].snap; m.rotation.y = i; });
+
+    /* the film stage */
+    film.visible = !!ST.film; YOU.visible = kidPiv.visible = !ST.film;
+    if (ST.film) {
+      const m = ST.mom, b = ST.baby;
+      momHeadM.color.set(isDark() ? 0xE6DCC8 : 0xE9DCC4).lerp(new THREE.Color(0xC2603A), m.flash * 0.85);
+      MOM.userData.head.rotation.z = m.coax * (RM ? 0.15 : Math.sin(q * 3.2) * 0.22);
+      MOM.userData.arms.forEach((a) => (a.rotation.x = -1.2));
+      jag.visible = m.flash > 0.25; jag.position.set(FX - 0.28, 1.29, 0); jag.lookAt(cam.position); if (!RM) jag.rotateZ(q * 3);
+      const ph = RM ? 0.3 : (q * 0.7) % 1; coax.visible = m.coax > 0.2; coax.position.set(FX - 0.2 + ph * 0.32, 1.25, 0); coax.rotation.y = Math.PI / 2; coax.scale.setScalar(0.45 + ph * 0.5); coaxM.opacity = 0.85 * m.coax * (1 - ph * 0.7);
+      babyPiv.rotation.set(0, -Math.PI / 2 + b.turn * 1.0, 0);
+      babyPiv.position.set(FX + 0.25 + (RM ? 0 : Math.sin(q * 30) * 0.008 * b.fuss), 0.72 + b.bob * (RM ? 0.02 : Math.abs(Math.sin(q * 6)) * 0.05), 0);
+      babyArms.forEach((a, i) => { a.rotation.x = lerp(-0.6, -2.7, b.arms); a.rotation.z = (i ? -1 : 1) * b.arms * 0.35; });
+      babyHead.rotation.x = b.arms * 0.25;
+      babyHeadM.color.set(isDark() ? 0xE6DCC8 : 0xE9DCC4).lerp(new THREE.Color(0xF3C56B), b.bob * 0.4);
+      fA.set(FX - 0.14, 1.3, 0); fB.set(FX + 0.15, 1.16, 0);
+      buildHalf(fHalves[0], fA, fB, 0, 1, ST.fth, false, 0.016); buildHalf(fHalves[1], fA, fB, 0, 1, ST.fth, true, 0.016);
+      fthM.color.set(isDark() ? 0x7FB5A8 : 0x1E4D47).lerp(new THREE.Color(0xC2603A), ST.fth.snap * 0.7);
+      fKnot.visible = ST.fth.knot > 0.02 && ST.fth.snap < 0.3; fKnot.scale.setScalar(0.034 * ST.fth.knot); fKnot.position.copy(fA).lerp(fB, 0.5); fKnot.position.y -= 0.1 * 4 * 0.25 * fA.distanceTo(fB);
+    } else { fHalves.forEach((h) => (h.visible = false)); fKnot.visible = false; }
+
+    /* camera: an orbit around the stage, or your child's eyes when Their side is on */
+    smAy += (ST.ayaw - smAy) * k(5); smEl += (ST.el - smEl) * k(5); smZ += (ST.zoom - smZ) * k(6); smR += (c.r - smR) * k(3);
+    camT.lerp(tmp.set(...c.t), k(3)); smTheir += ((ST.their ? 1 : 0) - smTheir) * k(4);
+    const fw = wantFov(); if (Math.abs(fw - vfov) > 0.05) { vfov += (fw - vfov) * k(6); fit(); }
+    const d = fitDist(smR) * smZ;
+    camPos.set(camT.x + Math.sin(smAy) * Math.cos(smEl) * d, camT.y + Math.sin(smEl) * d, camT.z + Math.cos(smAy) * Math.cos(smEl) * d);
+    look.copy(camT);
+    if (smTheir > 0.001) {
+      let hd, other;
+      if (ST.film) { hd = babyHead.getWorldPosition(eye); other = ey2.set(FX - 0.3, 1.25, 0); }
+      else { hd = kidHead.getWorldPosition(eye); other = ey2.set(sYou.x, 1.25 * YOU.scale.y, sYou.z); }
+      /* from their eyes: their own head is hidden, so you look out from where it was, toward the other person's face */
+      const fwd = tmp.copy(other).sub(hd).setY(0).normalize();
+      const tp = hd.clone().addScaledVector(fwd, ST.film ? -0.32 : -0.12).add(new THREE.Vector3(0, ST.film ? 0.06 : 0.04, 0));
+      const tl = other.clone().add(new THREE.Vector3(-fwd.z, 0, fwd.x).multiplyScalar(Math.sin(smAy - c.yaw) * 1.2)); tl.y += (smEl - c.el) * 1.5;
+      camPos.lerp(tp, ease(smTheir)); look.lerp(tl, ease(smTheir));
+    }
+    kidHead.visible = babyHead.visible = smTheir < 0.5;
+    cam.position.copy(camPos); cam.lookAt(look);
+    R.render(scene, cam); drawLabels(visibleRect());
+    requestAnimationFrame(frameFn);
+  }
+  X.ready = true;
+  vfov = wantFov(); fit();
+  requestAnimationFrame(frameFn);
+  return true;
+}
+function turned() { X.turned = true; $('#hint').style.opacity = 0; onTurn && onTurn(); }
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const done = {};
+let firstWords = -1; /* what the reader chose at 8:20; kept only while the page is open */
+const FIRST = ['“Let’s just forget it, OK?”', '“You know, you hurt my feelings too.”', '“I’m sorry I snapped. Can we make up?”', 'Say nothing. Just tuck them in.'];
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; } /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+function laterRT(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+let resetTo = null;
+$('#reset').onclick = () => { if (resetTo) resetTo(); };
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const deeper = (html) => `<button type="button" class="link deepbtn" aria-expanded="false">Go deeper</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? 'Go deeper' : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* ---------- setting the scene ---------- */
+const T = (grow, snap, knot) => ({ grow, snap, knot: knot || 0 });
+const PRE = { none: () => [T(0, 0), T(0, 0), T(0, 0)], tied: () => [T(1, 0), T(1, 0), T(1, 0)], snapped: () => [T(1, 1), T(1, 1), T(1, 1)], knotted: () => [T(1, 0, 1), T(1, 0, 1), T(1, 0, 1)] };
+function stage(o = {}) {
+  stopTweens();
+  const c = CAMS[o.cam || 'room'], sp = SPOT[o.you || 'bed'];
+  Object.assign(ST, {
+    cam: o.cam || 'room', ayaw: c.yaw, el: c.el, zoom: 1,
+    you: { at: sp.at.slice(), kneel: sp.kneel || 0, bob: 0 }, child: Object.assign({ turn: 0, lie: 0 }, o.child || {}),
+    th: PRE[o.th || 'tied'](), braid: o.braid ? 1 : 0, thick: o.thick || 1, glow: o.glow || 0, tint: 0,
+    bead: { on: 0, u: 0, back: 0 }, lamps: o.lamps || 0, cloud: o.cloud || 0, flash: 0, blocks: (o.blocks || [0, 0, 0, 0]).slice(),
+    film: o.film ? 1 : 0, mom: { flash: 0, coax: 0 }, baby: { arms: 0, turn: 0, bob: 0, fuss: 0 }, fth: thread(o.fth || {}),
+    labs: o.labs || ['you', 'child', 'seen', 'safe', 'soothed', 'secure']
+  });
+  theirNote = o.their || ''; onTurn = null; onTheir = null; dirty();
+  resetTo = () => { const cc = CAMS[ST.cam]; ST.ayaw = cc.yaw; ST.el = cc.el; ST.zoom = 1; dirty(); };
+}
+function setCam(name) { ST.cam = name; const c = CAMS[name]; ST.ayaw = c.yaw; ST.el = c.el; ST.zoom = 1; dirty(); }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  });
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback, onRight] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; r[4] && r[4](); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* buttons you work through in a set order; each is [label, html shown after, action] */
+function moveList(el, list, onAll, numbered) {
+  el.innerHTML = `<div class="moves">${list.map((m, i) => `<button type="button" class="opt" data-i="${i}" ${i ? 'disabled' : ''}>${numbered ? `<b>${i + 1}</b>` : ''}${m[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el), bs = [...el.querySelectorAll('.opt')];
+  bs.forEach((b, i) => (b.onclick = () => { if (b.classList.contains('right')) return; b.classList.add('right'); b.disabled = true; fb.innerHTML = list[i][1]; reveal(fb); list[i][2] && list[i][2](); if (bs[i + 1]) bs[i + 1].disabled = false; else onAll && onAll(); }));
+}
+const got = () => { const g = $('#got'); if (!g) return; g.hidden = false; later(() => reveal(g), 200); };
+
+/* ---------- the screens ---------- */
+const S = [];
+
+/* Quick check on Chapter 9, and the three things a new reader needs (WBC-0208, DM3S-0067, MT-0011, DM-1835, PG-0083, WB2-0002) */
+S.push({ id: 'check', name: 'Quick check', next: '8:20', gate: true,
+  html: () => `<h2>Quick check: Chapter 9</h2>
+  <p class="key">Before you go back in, one question about 8:00.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>The day so far.</b> You’re the main character. This morning you shouted on the school run. At lunch you and your partner argued. At 6:15 you said “Fine” when you weren’t. At 8:00 your child wanted your partner to read tonight, not you. It stung, and you snapped: “Fine. Go ask them, then.” Then you walked out to the hall.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>Two ideas from earlier.</b> In Chapter 3, your fist was a model of the brain. Under stress you can “flip your lid”: the thinking front of the brain goes offline, and nine of its jobs, drawn as lamps on your fingertips, can stop working. In Chapter 5, you saw that people connect through words and, at the same time, through tone, face and touch.</p>
+   <p class="small" style="margin:0">New words? Tap <b>Words</b> at the top right of the picture, any time.</p></div>
+  <p><a class="link" href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Back to Chapter 9</a></p>`,
+  enter() { stage({ cam: 'room', you: 'hall', th: 'snapped', child: { turn: 0.7 }, their: 'The books say that when a parent’s anger breaks the connection, a child often feels shame and turns away.' }); },
+  bind() { quiz($('#q'), 'At 8:00 the hurt was far bigger than the moment. What did Chapter 9 say can make a feeling that big?', [
+    ['Being a bad parent', 'That’s not what Chapter 9 found. A big feeling isn’t a verdict on you. Try again.'],
+    ['An old memory that comes back feeling like now', 'Yes: implicit memory. It feels like now, with no sense of remembering. And either way, you snapped, and your child heard it. This chapter is about what comes next.', true],
+    ['Nothing: feelings are random', 'Not quite. Chapter 9 said a reaction that doesn’t fit is a cue to look deeper. Try again.']], () => pass()); } });
+
+/* The scene: 8:20 (written for the book; the four openers are ones the books discuss: PIO-0741, PIO-0757, PIO-0777, PG-0691) */
+S.push({ id: 'scene', name: '8:20', next: 'The gist', gate: true,
+  html: () => `<h2>8:20</h2>
+  <p>Your partner has finished the story. The house is quiet. You’ve been standing in the hall since 8:00.</p>
+  <div class="try" id="pl"><b>Play the moment</b><div class="row" style="margin-top:6px"><button type="button" class="btn" id="play">Play</button></div></div>
+  <div class="lines" id="ln" hidden>
+   <p class="wait">Through the door you can see your child, sitting up in bed, the night-light on.</p>
+   <p class="wait">You replay it: “Fine. Go ask them, then.” Their face falling.</p>
+   <p class="wait">The threads in the picture stand for what joins the two of you. At 8:00, they snapped.</p>
+   <p class="wait">You walk to the door and stop.</p>
+   <p class="wait"><button type="button" class="link" id="again" style="padding-left:0">Play it again</button></p></div>
+  <div class="try" id="q" hidden></div>`,
+  enter() { stage({ cam: 'hall', you: 'hall', th: 'snapped', child: { turn: 0.6 }, their: 'From the pillow you can see the door. The books say a child finds it very hard to make the first move toward a parent who just frightened them.' }); },
+  bind() {
+    const lines = [...$('#ln').children];
+    const run = () => {
+      clearTimers(); stopTweens(); $('#pl').hidden = true; $('#ln').hidden = false;
+      lines.forEach((l) => l.classList.add('wait')); ST.you.at = SPOT.hall.at.slice(); ST.you.kneel = 0; ST.th = PRE.snapped(); ST.child.turn = 0.6; dirty();
+      later(() => lines[0].classList.remove('wait'), 300);
+      later(() => { lines[1].classList.remove('wait'); caption('“Fine. Go ask them, then.”', 3000, true); }, 1700);
+      later(() => { lines[2].classList.remove('wait'); }, 3400);
+      later(() => { lines[3].classList.remove('wait'); moveYou('door', 1.6); }, 4800);
+      later(() => { lines[4].classList.remove('wait'); const q = $('#q'); if (q.hidden) { q.hidden = false; reveal(q); } }, 6400);
+    };
+    $('#play').onclick = run; $('#again').onclick = run;
+    quiz($('#q'), 'What do you say first?', FIRST.map((s) => [s, 'Hold on to that. You’ll come back to it at the end of the chapter.', true]), (i) => { firstWords = i; pass(); });
+  } });
+
+/* Layer 1, the gist: start from what everyone knows (BS-0608..0610, PIO-0391..0393, PIO-0699, PSU-0047, PG-0587, PG-0704, DM-1836, PIO-0741, CC-0144) */
+S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${layer(1)}<h2>Everyone knows this one</h2>
+  <p class="key">Think of someone you feel safe with. What do they do?</p>
+  <div class="try"><p id="lin">This takes about twenty seconds. One line at a time will appear. Let each one sink in before the next comes.</p>
+   <div class="row"><button type="button" class="btn" id="lgo">Start</button><button type="button" class="link" id="lskip" hidden>Skip the pauses</button></div>
+   <div class="slow" id="ls"></div><div class="pace" id="lp" hidden><i></i></div></div>
+  <div class="try" id="chT" hidden><b>Tap everything that fits your person</b><div id="ch"></div></div>
+  <div id="got" hidden>
+   <p class="gist">Feeling felt builds a bond. Every close bond breaks sometimes, and what counts is coming back to mend it. Mended well, it often ends up closer than before.</p>
+   <div class="try" id="q"></div></div>`,
+  enter() { stage({ cam: 'room', you: 'bed', th: 'none', their: 'Someone who sees you, keeps you safe and comforts you: that’s what lets a child feel at home in the world.' }); caption('Before tonight.', 2400); },
+  bind() {
+    const C = [
+      ['They notice what’s really going on with me', 'The books call that being seen: someone senses what’s going on inside you, under what you do.', 0],
+      ['I’m never scared of them', 'That’s safe: protected from harm, and not frightened by the person who’s meant to protect you.', 1],
+      ['They comfort me when I’m hurting', 'That’s soothed: when you’re upset, they help you feel better.', 2],
+      ['They come back to make things right after a fight', 'That’s repair. It’s the heart of this chapter.', 3],
+      ['They never get upset with me', 'Nice when it happens, but nobody manages it. What makes people feel safe isn’t never slipping: it’s coming back to make it right.', 4]];
+    const LINES = [['Think of someone you feel safe with.', 4200], ['It can be anyone: a parent, a friend, a teacher, a partner.', 4800], ['Picture being with them.', 4500], ['Notice what they do that makes you feel safe with them.', 6000]];
+    const ls = $('#ls'), lp = $('#lp'), bar = $('i', lp); let li = 0;
+    const ask = () => { lp.hidden = true; $('#lskip').hidden = true; $('#chT').hidden = false; reveal($('#chT')); };
+    const line = () => {
+      if (li >= LINES.length) { ask(); return; }
+      const [t, ms] = LINES[li++];
+      ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+      const e = document.createElement('p'); e.textContent = t; ls.append(e);
+      requestAnimationFrame(() => e.classList.add('in')); reveal(lp);
+      bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+      bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+      laterRT(line, ms);
+    };
+    $('#lgo').onclick = () => { li = 0; ls.innerHTML = ''; $('#lgo').hidden = true; $('#lin').hidden = true; $('#lskip').hidden = false; lp.hidden = false; line(); };
+    $('#lskip').onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); ask(); };
+    const el = $('#ch'); let n = 0;
+    el.innerHTML = `<div class="chips">${C.map((c, i) => `<button type="button" class="opt" data-i="${i}">${c[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+    el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+      const c = C[+b.dataset.i]; $('.fb', el).textContent = c[1]; reveal($('.fb', el));
+      if (b.classList.contains('picked')) return; b.classList.add('picked'); b.setAttribute('aria-pressed', 'true'); n++;
+      if (c[2] < 3) to(ST.th[c[2]], { grow: 1 }, 0.9);
+      if (c[2] === 3) { ST.th.forEach((t) => to(t, { grow: 1 }, 0.6)); later(() => knotAll(0.6), 700); }
+      if (n >= 2) got();
+    }));
+    quiz($('#q'), 'So what matters most after you’ve hurt someone close?', [
+      ['Never letting it happen again', 'Nobody manages that. Ruptures happen in every close relationship. Try again.'],
+      ['Coming back to repair it', 'Yes. Siegel calls repair the key to close relationships, and central to a secure bond.', true],
+      ['Letting it be forgotten', 'The books say the opposite: acting as if nothing happened leaves the other person more alone with it. Try again.']], () => pass());
+  } });
+
+/* Layer 2, the shape (MT-0217, BS-0821, PIO-0390, PIO-0698, PG-0704, PIO-0743, PG-0705, PG-0706, CC-0144, PSU-0032) */
+S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
+  html: () => `${layer(2)}<h2>The shape of it</h2>
+  <p class="key">Feeling felt, again and again, builds a secure bond. Ruptures break it; repair mends it.</p>
+  <div class="shape"><p>When someone takes you into their mind, you feel felt. Siegel names its parts: being present, tuning in, letting your feelings move them, and the trust that grows from that. When this happens again and again, a child feels seen, safe and soothed, and those three add up to secure.</p>
+   <p>A rupture is a break in that connection, and it happens in every close relationship. Repair mends it: calm down first, then own your part and reach out. Shame, pride and blaming get in the way. Mended well, people often end up closer than before.</p></div>
+  <div class="try"><b>See it on the model</b><p>Seen, safe and soothed are threads. Braided, they make secure. A rupture snaps them. Repair ties them again.</p>
+   <div class="row"><button type="button" class="btn ghost" id="pm">Play it on the model</button></div></div>
+  <div class="try" id="q"></div>
+  <p class="small">Only need the gist today? <button type="button" class="link" id="skip" style="padding:0">Jump to the wrap-up</button>.</p>`,
+  enter() { stage({ cam: 'room', you: 'bed', th: 'none', their: 'From here, a repair looks like the person who snapped coming back, and getting down to your level.' }); },
+  bind() {
+    $('#pm').onclick = () => {
+      clearTimers(); stopTweens(); ST.th = PRE.none(); ST.braid = 0; ST.thick = 1; ST.you.at = SPOT.bed.at.slice(); ST.you.kneel = 0; ST.child.turn = 0; dirty();
+      caption('Feeling felt: threads tie.', 2400); tieAll(0.8, 0.35);
+      later(() => { to(ST, { braid: 1 }, 1); caption('Again and again: secure.', 2400); }, 1700);
+      later(() => { snapAll(); ST.child.turn = 0.7; moveYou('door', 1.2); caption('A rupture: they snap.', 2600); }, 3600);
+      later(() => { moveYou('kneel', 1.4); ST.child.turn = 0; caption('Repair: you come back, and they tie again.', 3200); }, 6200);
+      later(() => { knotAll(0.8); to(ST, { thick: 1.3 }, 1.2); }, 7600);
+      later(() => caption('Often, closer than before.', 3400, true), 9000);
+    };
+    $('#skip').onclick = () => go(S.findIndex((s) => s.id === 'end'));
+    sortRows($('#q'), [
+      ['Threads tying, one by one', 0, 'Yes: feeling felt, again and again.', 'Not that one. Try again.'],
+      ['Threads snapping', 1, 'Yes: a rupture, a break in the connection.', 'Not that one. Try again.'],
+      ['Threads tied again, with a knot', 2, 'Yes: a repair.', 'Not that one. Try again.']], ['Feeling felt', 'A rupture', 'A repair'], () => pass());
+  } });
+
+/* Step 1: the four S's, and the Chapter 3 callback (PIO-0390..0394, BS-0607..0611, PSU-0026, PSU-0030, PSU-0032, PG-0803, DM3S-0263, PIO-0389, BS-0612, DM3S-0157) */
+S.push({ id: 's1', name: 'Seen, safe, soothed', next: 'Step 2', gate: true,
+  html: () => `${layer(3, 'step 1 of 6')}<h2>Seen, safe, soothed: secure</h2>
+  <p class="key">When a child feels seen, safe and soothed, again and again, those add up to secure.</p>
+  <p>That’s how Siegel and his co-authors sum up about fifty years of attachment research. <b>Attachment</b> means the bond a child forms with the people who care for them.</p>
+  <div class="try"><b>Tie the threads</b><p>Tap each one.</p><div class="row" id="tie"><button type="button" class="btn ghost" data-i="0">Seen</button><button type="button" class="btn ghost" data-i="1">Safe</button><button type="button" class="btn ghost" data-i="2">Soothed</button></div><p class="fb" id="tieFb" role="status"></p></div>
+  <div class="try" id="q1"></div>
+  <div class="aha" id="cb" hidden><b>Remember Chapter 3?</b><p>Your fist had nine lamps on the middle fingertips: nine jobs of the brain’s middle front part, like calming fear, the pause before you act, and empathy.</p></div>
+  <div class="try" id="q2" hidden></div>
+  ${deeper(`<p>Secure attachment is thought to grow when a child gets care that is consistent, tuned in and responsive, especially when they’re upset. Again and again, they feel connected, understood and protected.</p>
+   <p>“Responsive” has a precise meaning here: the child’s signal is noticed, understood, and answered in time.</p>
+   <p>A secure bond works like a safe harbor and a launching pad: a home base to explore from, and to come back to when tired or upset.</p>`)}`,
+  enter() { stage({ cam: 'room', you: 'bed', th: 'none', labs: ['you', 'child', 'secure', 'lamps', 'l9'], their: 'From your child’s side: seen, safe and soothed, predictably, is what lets a child trust you to help them feel at home in the world, and later learn to do it for themselves.' }); },
+  bind() {
+    const MEAN = [
+      '<b>Seen:</b> someone senses the inner life under your behavior. They hear the cry, work out what you need, and offer it.',
+      '<b>Safe:</b> protected from harm, and not terrified by the person caring for you.',
+      '<b>Soothed:</b> when you’re upset, their response helps you feel better, like a hug when you need comfort.'];
+    const ok = [0, 0, 0];
+    $('#tie').querySelectorAll('button').forEach((b) => (b.onclick = () => {
+      const i = +b.dataset.i; $('#tieFb').innerHTML = MEAN[i]; reveal($('#tieFb'));
+      if (ok[i]) return; ok[i] = 1; b.setAttribute('aria-pressed', 'true'); to(ST.th[i], { grow: 1 }, 0.9);
+      if (ok.every(Boolean)) later(() => { to(ST, { braid: 1 }, 1.2); $('#tieFb').innerHTML += '<br><br><b>Secure:</b> the overall sense of security that grows from being seen, safe and soothed, reliably. Not perfectly: reliably. You don’t “do” this one; it grows from the other three.'; reveal($('#tieFb')); $('#q1').hidden = false; }, 900);
+    }));
+    $('#q1').hidden = true;
+    sortRows($('#q1'), [
+      ['They hear the cry, and work out what’s needed underneath', 0, 'Yes: seen.', 'Not that one. Try again.'],
+      ['You’re not scared of them', 1, 'Yes: safe.', 'Not that one. Try again.'],
+      ['A hug when you need comfort', 2, 'Yes: soothed.', 'Not that one. Try again.']], ['Seen', 'Safe', 'Soothed'], () => {
+      $('#cb').hidden = false; $('#q2').hidden = false; ST.lamps = 1; setCam('lamps'); dirty(); reveal($('#cb'));
+      quiz($('#q2'), 'How many of the nine have been shown to be outcomes of secure attachment?', [
+        ['All nine', 'Close, but one hasn’t been studied in attachment research yet. Try again.'],
+        ['Eight', 'Eight of nine. The ninth, intuition, hasn’t been studied in attachment research yet. The list came from brain studies, and the attachment findings came separately, yet they landed in the same place. Siegel calls that kind of agreement consilience.', true],
+        ['Two', 'More than that. Try again.']], () => { ST.lamps = 2; dirty(); caption('Eight lamps that grow from feeling secure. The ninth is a question mark: not studied yet.', 5200); pass(); });
+    });
+  } });
+
+/* Step 2: feeling felt and PART (MT-0217, BS-0821..0825, MT-0216, MT-0218, BS-0826, CC-0106) */
+S.push({ id: 's2', name: 'Feeling felt', next: 'Step 3', gate: true,
+  html: () => `${layer(3, 'step 2 of 6')}<h2>Feeling felt</h2>
+  <p class="key">You feel felt when you can tell someone has taken you into their mind.</p>
+  <p>You feel close, heard or seen. Just sensing that, even without words, changes how you feel, and the two of you become a “we.”</p>
+  <p>Siegel’s word for how we do this for each other is <b>PART</b>: Present, Attune, Resonate, Trust.</p>
+  <div class="try"><b>Play PART on the model</b><div class="row" id="part"><button type="button" class="btn ghost" data-i="0">Present</button><button type="button" class="btn ghost" data-i="1">Attune</button><button type="button" class="btn ghost" data-i="2">Resonate</button><button type="button" class="btn ghost" data-i="3">Trust</button></div><p class="fb" id="pFb" role="status"></p></div>
+  <div class="aha" id="sw" hidden><b>Now try the switch</b><p>Tap <b>Their side</b>, at the top right of the picture. You’re on your child’s pillow, looking at you.</p></div>
+  <div class="try" id="q" hidden></div>
+  ${deeper(`<p>Resonance is two separate people linking into one whole, like two instrument strings ringing together. Each takes in the other’s state, and both are changed.</p>
+   <p>It goes past understanding someone: they’re changed by who you are.</p>
+   <p>PART runs both ways. When teenagers offer the adults in their lives presence and tuning in, trust grows across generations too.</p>`)}`,
+  enter() { stage({ cam: 'room', you: 'bed', th: 'tied', braid: 1, their: 'This is what feeling felt is like from the other side: you can tell someone has taken you into their mind. Two become a “we.”' }); },
+  bind() {
+    const P = [
+      '<b>Present:</b> aware of what’s happening as it happens, open to the other person and to yourself.',
+      '<b>Attune:</b> tuning in to what’s going on inside them.',
+      '<b>Resonate:</b> letting what they feel shape your own state, so you feel their feelings with them.',
+      '<b>Trust:</b> it grows out of the first three.'];
+    const ok = [0, 0, 0, 0];
+    $('#part').querySelectorAll('button').forEach((b) => (b.onclick = () => {
+      const i = +b.dataset.i; $('#pFb').innerHTML = P[i]; reveal($('#pFb')); stopTweens();
+      if (i === 0) { ST.you.at = SPOT.bed.at.slice(); moveYou({ at: [-0.22, -0.42] }, 0.9); }
+      if (i === 1) { ST.bead = { on: 1, u: 0, back: 0 }; to(ST.bead, { u: 1 }, 1.4, () => (ST.bead.on = 0)); }
+      if (i === 2) { ST.bead = { on: 1, u: 0, back: 1 }; to(ST.bead, { u: 1 }, 1.4, () => { ST.bead.on = 0; to(ST, { tint: 1 }, 0.8); }); }
+      if (i === 3) to(ST, { glow: 1 }, 1);
+      if (ok[i]) return; ok[i] = 1; b.setAttribute('aria-pressed', 'true');
+      if (ok.every(Boolean)) { $('#sw').hidden = false; $('#q').hidden = false; reveal($('#sw')); }
+    }));
+    sortRows($('#q'), [
+      ['You put the phone down, and you’re really here', 0, 'Yes: present.', 'Not that one. Try again.'],
+      ['You wonder what’s going on inside them, under what they’re doing', 1, 'Yes: attune.', 'Not that one. Try again.'],
+      ['Their sadness starts to tug at you too', 2, 'Yes: resonate.', 'Not that one. Try again.'],
+      ['Over time, they know they can count on you', 3, 'Yes: trust.', 'Not that one. Try again.']], ['Present', 'Attune', 'Resonate', 'Trust'], () => pass());
+  } });
+
+/* Step 3: ruptures happen (CC-0129, PG-0704, DM-1834, PIO-0705..0709, PIO-0712, PIO-0725, PIO-0735..0739, BS-0261, CC-0150, PG-0719, PIO-0733) */
+S.push({ id: 's3', name: 'Ruptures happen', next: 'Extra: the half-second face', gate: true,
+  html: () => `${layer(3, 'step 3 of 6')}<h2>Ruptures happen</h2>
+  <p class="key">Every close relationship has ruptures. That’s being human.</p>
+  <p>A <b>rupture</b> is a break in the connection: someone isn’t present, doesn’t tune in, doesn’t feel with you, or trust is lost. Missing each other through distraction or misunderstanding is common, perhaps even the norm.</p>
+  <div class="try"><b>Watch 8:00 again</b><div class="row"><button type="button" class="btn ghost" id="rp">Replay it</button></div><p class="fb" id="rFb" role="status"></p></div>
+  <div class="try" id="q"></div>
+  ${deeper(`<p>Why a small rupture can hit so hard: we come from a long history in which missing connection was dangerous. So even a rupture with no danger in sight can push the body toward fight, flight or freeze.</p>
+   <p>The circuits that lean on others to stay steady don’t disappear as we grow up. That’s why a rupture with someone close can feel so threatening, even for adults.</p>
+   <p>The books add one more kind of disconnection that isn’t a problem at all: the natural back and forth between wanting closeness and wanting time alone.</p>`)}`,
+  enter() { stage({ cam: 'room', you: 'bed', th: 'tied', braid: 1, their: 'The books list the signs of a rupture on this side: looking away, a change in the voice, pulling back. Bigger ones: withdrawing, or getting aggressive.' }); },
+  bind() {
+    let watched = false, sorted = false;
+    const check = () => { if (watched && sorted) pass(); };
+    $('#rp').onclick = () => {
+      clearTimers(); stopTweens(); ST.th = PRE.tied(); ST.braid = 1; ST.you.at = SPOT.bed.at.slice(); ST.child.turn = 0; dirty();
+      later(() => caption('“Fine. Go ask them, then.”', 2600, true), 300);
+      later(() => { snapAll(); to(ST, { braid: 0 }, 0.4); to(ST.child, { turn: 0.8 }, 0.9); }, 900);
+      later(() => moveYou('door', 1.4), 1800);
+      later(() => { $('#rFb').innerHTML = 'Snapped. Now tap <b>Their side</b> at the top right to see it from the pillow. Disconnection feels bad, and reconnection feels good.'; reveal($('#rFb')); watched = true; check(); }, 2600);
+    };
+    sortRows($('#q'), [
+      ['You’re busy, and miss what they meant', 0, 'Yes: an everyday rupture. You were preoccupied.', 'Not that one. Try again.'],
+      ['You say no to something they really want', 1, 'Yes: a limit-setting rupture. The distance comes from the no.', 'Not that one. Try again.'],
+      ['You scream, call names or threaten', 2, 'Yes: toxic. It brings intense distress and shame, and it most needs repair, quickly and kindly.', 'Not that one. Try again.'],
+      ['You hear only their words, and miss what’s under them', 0, 'Yes: everyday. Children rarely say exactly what they mean, and still want to be understood.', 'Not that one. Try again.']],
+      ['Everyday', 'Limit-setting', 'Toxic'], () => { sorted = true; check(); });
+    $('#q').insertAdjacentHTML('afterbegin', '<b>Three kinds of rupture in the books</b>');
+  } });
+
+/* Extra: the half-second face (HPE-0540..0543) */
+S.push({ id: 'x1', name: 'The half-second face', next: 'Extra: one try in three', gate: false,
+  html: () => `<h2>Extra: the half-second face</h2>${extraNote}
+  <p class="key">A rupture can be too fast for adults to see, and still be felt.</p>
+  <p>Researchers filmed a baby pulling his mother’s hair while she tried to get him to let go. Watch it at real speed first. Can you spot the rupture?</p>
+  <div class="try"><b>The replay</b><p class="small">The figures are ours. What happens, and how long it takes, comes from the study as the book describes it.</p>
+   <div class="timebar" id="tb"><i id="tbFill"></i><span id="tbTxt" style="left:6px">Ready</span></div>
+   <div class="row"><button type="button" class="btn ghost" id="rs">Real speed</button><button type="button" class="btn ghost" id="sm" disabled>Slow motion</button></div>
+   <p class="fb" id="xFb" role="status"></p></div>
+  <div class="aha" id="xa" hidden><b>I had no idea</b><p>The researchers needed several viewings to notice her angry face. She may not have known she made it. Her baby noticed at once: his arms, posture, face and gaze all shifted together. And she noticed his reaction and repaired it, without needing to know exactly what she’d done.</p></div>
+  <div class="try" id="q" hidden></div>`,
+  enter() { stage({ cam: 'film', film: 1, labs: ['mom', 'baby'], their: 'He doesn’t know what the danger is, but he feels threatened. When his mother smiles, he feels safe again, without knowing why.' }); },
+  bind() {
+    const fill = $('#tbFill'), txt = $('#tbTxt'), fb = $('#xFb');
+    const B = ST.baby, M = ST.mom;
+    const reset = () => { Object.assign(M, { flash: 0, coax: 0 }); Object.assign(B, { arms: 0, turn: 0, bob: 0, fuss: 0 }); fill.style.width = '0'; dirty(); };
+    /* slow: how many times slower the half second runs */
+    const play = (slow) => {
+      clearTimers(); stopTweens(); reset(); hideCap();
+      const f = slow ? 8 : 1, t0 = 600;
+      txt.textContent = slow ? 'Slow motion: the angry face' : 'Real speed';
+      laterRT(() => { M.flash = 1; dirty(); fill.style.width = '12%'; if (slow) caption('<b>Under half a second:</b> an angry face and voice.', 4200); }, t0);
+      laterRT(() => { M.flash = 0; to(B, { arms: 1, turn: 0.55 }, 0.25 * (slow ? 2 : 1)); dirty(); }, t0 + 450 * f);
+      laterRT(() => { fill.style.width = '24%'; if (slow) caption('He hides behind his hands, turns partly away, and peeks.', 3600); }, t0 + 700 * f);
+      const r0 = t0 + 900 * f + (slow ? 1800 : 600);
+      laterRT(() => { to(M, { coax: 1 }, 0.6); txt.textContent = '30 to 40 seconds of repair, sped up'; caption('She notices, and switches to coaxing him.', 3400); }, r0);
+      laterRT(() => { tween(3.2, (e) => { fill.style.width = (24 + e * 76) + '%'; }); to(B, { arms: 0, turn: 0 }, 2.6); }, r0 + 600);
+      laterRT(() => { to(B, { bob: 1 }, 0.6); caption('He smiles and looks at her again.', 3600); }, r0 + 3400);
+      laterRT(() => {
+        if (!slow) { fb.textContent = 'Did you catch it? Most people don’t. Now watch the start in slow motion.'; $('#sm').disabled = false; }
+        else { fb.textContent = 'There it was: an angry flash, for under half a second.'; $('#xa').hidden = false; $('#q').hidden = false; reveal($('#xa')); }
+      }, r0 + 4200);
+    };
+    $('#rs').onclick = () => play(false); $('#sm').onclick = () => play(true);
+    quiz($('#q'), 'What did this mother do that matters most?', [
+      ['She never got angry', 'She did, for a split second. Try again.'],
+      ['She noticed his reaction and repaired it', 'Yes. Noticing and repairing is what counts, even for a rupture too quick to see.', true],
+      ['She waited for him to get over it', 'No. She reached toward him right away. Try again.']]);
+  } });
+
+/* Extra: one try in three (IPCP-0587, IPCP-0597, PSU-0401, PIO-0712, PG-1242) */
+S.push({ id: 'x2', name: 'One try in three', next: 'Step 4', gate: false,
+  html: () => `<h2>Extra: one try in three</h2>${extraNote}
+  <p class="key">Even close, secure parents mostly miss on the first try.</p>
+  <p>A baby fusses. Babies can’t say what they mean. Guess what this one needs. If you miss, watch the thread, and try again.</p>
+  <p class="small">A game, not a study: here the right answer is random, so no one can read it on the first try.</p>
+  <div class="try" id="game"><b id="gq">Round 1 of 6: the baby fusses. What do they need?</b>
+   <div class="row" id="gopts"><button type="button" class="btn ghost" data-i="0">Something to eat</button><button type="button" class="btn ghost" data-i="1">To be held</button><button type="button" class="btn ghost" data-i="2">Quiet and rest</button></div>
+   <div class="round" id="rounds">${[1, 2, 3, 4, 5, 6].map((n) => `<span>${n}</span>`).join('')}</div>
+   <p class="fb" id="gFb" role="status"></p></div>
+  <div class="aha" id="ga" hidden><b>I had no idea</b><p class="big1">1 in 3</p><p>Ed Tronick found that secure parents connect with their baby on the first try only about a third of the time. Security grows anyway, because they notice the misses and usually repair them.</p></div>`,
+  enter() { stage({ cam: 'film', film: 1, labs: ['mom', 'baby'], fth: { grow: 1, snap: 0.5 }, their: 'Babies depend on a parent’s responsive signals to stay steady. When the connection breaks they quickly get upset, and a prompt repair brings them back.' }); ST.baby.fuss = 1; },
+  bind() {
+    let round = 0, first = true, hits = 0, answer = Math.floor(Math.random() * 3), over = false;
+    const dots = [...$('#rounds').children], fb = $('#gFb'), opts = [...$('#gopts').children];
+    const NEED = ['something to eat', 'to be held', 'quiet and rest'];
+    const nextRound = () => {
+      round++; if (round >= 6) {
+        over = true; opts.forEach((o) => (o.disabled = true));
+        fb.textContent = `You connected on the first try in ${hits} of 6 rounds, and repaired every other one.`; $('#ga').hidden = false; reveal($('#ga')); return;
+      }
+      first = true; answer = Math.floor(Math.random() * 3); opts.forEach((o) => { o.disabled = false; o.removeAttribute('aria-pressed'); });
+      $('#gq').textContent = `Round ${round + 1} of 6: the baby fusses. What do they need?`;
+      ST.fth.knot = 0; to(ST.fth, { snap: 0.5 }, 0.4); to(ST.baby, { fuss: 1, bob: 0 }, 0.3);
+    };
+    opts.forEach((b, i) => (b.onclick = () => {
+      if (over || b.disabled) return;
+      if (i === answer) {
+        if (first) { hits++; dots[round].classList.add('hit'); } else dots[round].classList.add('fix');
+        fb.textContent = first ? 'Connected on the first try.' : `They needed ${NEED[answer]}. You missed, noticed, and tried again: that’s a repair.`;
+        to(ST.fth, { snap: 0, knot: 1 }, 0.5); to(ST.baby, { fuss: 0, bob: 1 }, 0.4);
+        opts.forEach((o) => (o.disabled = true));
+        later(nextRound, 1700);
+      } else {
+        first = false; b.disabled = true; fb.textContent = 'Not that. The thread frays. Watch, and try again.';
+        to(ST.fth, { snap: 1 }, 0.35);
+      }
+      reveal(fb);
+    }));
+  } });
+
+/* Step 4: calm down first (PIO-0740, PG-0720, PIO-0743..0748, PIO-0724, PSU-0351, PG-0717, PG-0723, PIO-0755, PG-0692) */
+S.push({ id: 's4', name: 'Calm down first', next: 'Step 5', gate: true,
+  html: () => `${layer(3, 'step 4 of 6')}<h2>Calm down first</h2>
+  <p class="key">You can’t repair while you’re still upset. Calm down first, and don’t go back too early.</p>
+  <p>Repair starts with the person who snapped. It’s nearly impossible while you’re angry. A rupture can push your body into fight, flight or freeze, and from there, repair is very hard.</p>
+  <div class="try"><b>First, try going in right now</b><div class="row"><button type="button" class="btn ghost" id="now">Go in now</button></div><p class="fb" id="nFb" role="status"></p></div>
+  <div class="try" id="calm" hidden><b>Calming moves from the book</b><p>Try each one.</p><div id="cm"></div></div>
+  <div class="try" id="q" hidden></div>
+  ${deeper(`<p>Repair happens inside you first, then with the other person. Without the thinking part of your brain back online, you can carry on on autopilot without even noticing a repair is needed.</p>
+   <p>If ruptures keep happening and repair keeps not working, Siegel suggests first building the hub of your Wheel of Awareness (Chapter 6), so that feelings and memories don’t feel like the whole of you.</p>`)}`,
+  enter() { stage({ cam: 'hall', you: 'hall', th: 'snapped', cloud: 1, child: { turn: 0.7 }, labs: ['you', 'child', 'cloud'], their: 'From the pillow: it’s very hard for a child to start rejoining a parent who just frightened them. That first step is yours, once you’re calm.' }); },
+  bind() {
+    $('#now').onclick = () => {
+      $('#now').disabled = true; clearTimers(); stopTweens();
+      moveYou('door', 1.3, () => {
+        ST.th.forEach((t) => to(t, { snap: 0.4 }, 0.5));
+        later(() => { ST.flash = 1; snapAll(0.25); caption('Too soon.', 2000, true); dirty(); }, 700);
+        later(() => { ST.flash = 0; dirty(); $('#nFb').textContent = 'Too soon. The book says wait until the thunderclouds lift. Otherwise you can slip back and say or do things you regret.'; $('#calm').hidden = false; reveal($('#calm')); moveYou('hall', 1.2); }, 1700);
+      });
+    };
+    moveList($('#cm'), [
+      ['Step back, in your mind and maybe in space', 'Gain some perspective. Not every rupture can be solved right away.', () => moveYou('far', 1.2)],
+      ['Breathe deeply, and stop replaying it', 'Let your mind rest from rehearsing what happened.', () => { ST.you.bob = 0.4; later(() => { ST.you.bob = 0; dirty(); }, 1800); }],
+      ['Move your body', 'Do something physical: it uses up that charged energy, harmlessly, and shifts your mood.', () => { ST.you.bob = 1; later(() => { ST.you.bob = 0; dirty(); }, 1800); }],
+      ['Change where you are: get water, make tea, step outside', 'A change of place helps break the rut.', () => { moveYou('hall', 1.2); later(() => { to(ST, { cloud: 0 }, 1.6); caption('The clouds lift. How long that takes is different for everyone.', 5200); }, 1300); }]],
+      () => { $('#q').hidden = false; reveal($('#q')); });
+    quiz($('#q'), 'Why wait for the clouds to lift?', [
+      ['So they learn a lesson', 'No. Waiting isn’t a punishment. Try again.'],
+      ['So you don’t slip back and say something you regret', 'Yes. Calm first, then go back.', true],
+      ['Because time heals everything on its own', 'Not on its own. Ruptures left unrepaired again and again wear trust down. Try again.']], () => pass());
+  } });
+
+/* Step 5: own your part and reach out; what gets in the way (PG-0705, PIO-0696, PG-0704, PG-0706..0711, PG-0690, PG-0713..0715, PIO-0753..0759, PIO-0777, PIO-0702, PG-0691, CC-0143) */
+S.push({ id: 's5', name: 'Own it, reach out', next: 'Extra: words that tie or snap', gate: true,
+  html: () => `${layer(3, 'step 5 of 6')}<h2>Own your part, and reach out</h2>
+  <p class="key">Repair means owning your part and reaching out. Shame, pride and blaming get in the way.</p>
+  <p>Repair takes two things: saying what happened, and an effort to reconnect. Siegel’s line for it: <b>not your fault, but your responsibility.</b> Flipping your lid is how brains work. Mending it is up to you.</p>
+  <div class="try"><b>Before you go in: what might stop you?</b><p>Each grey lump on the threads is something that blocks repair. Name each one.</p><div id="bl"></div></div>
+  <div class="try" id="mv" hidden><b>Now go back in</b><p>Moves from the book, in order. Several come from Siegel’s own repair with his son.</p><div id="mvl"></div></div>
+  <p class="small" id="tw" hidden>If they turn away, don’t give up. Find another time: your child wants a warm relationship too. Younger children often want you close; older ones may want a little distance at first.</p>
+  ${deeper(`<p>The book lists more blocks: not knowing, plain selfishness, and narcissism can also stop someone owning their part. Guilt about being angry at a child can keep a parent from noticing a rupture at all. And denying a rupture, or explaining it away, can make it worse.</p>
+   <p>Repair is a fragile moment for both people. If the one who was hurt attacks the other’s openness, the attempt can break. That vulnerability is probably why many people avoid repair altogether.</p>`)}`,
+  enter() { stage({ cam: 'room', you: 'door', th: 'snapped', child: { turn: 0.7 }, blocks: [1, 1, 1, 1], labs: ['you', 'child', 'b0', 'b1', 'b2', 'b3', 'seen', 'safe', 'soothed', 'secure'], their: 'From the pillow: children often can’t recover until the parent reaches out. A gentle first step, even one they don’t ask for, helps.' }); },
+  bind() {
+    sortRows($('#bl'), [
+      ['“If I bring it up, I’ll have to face what I did. Better to act like it never happened.”', 0, 'Yes: shame. It makes it hard to admit our part.', 'Not that one. Try again.', () => to(ST.blocks, { 0: 0 }, 0.6)],
+      ['“I know I was partly wrong, but I won’t be the one to say it.”', 1, 'Yes: pride, or stubbornness.', 'Not that one. Try again.', () => to(ST.blocks, { 1: 0 }, 0.6)],
+      ['“It was all their fault. They started it.”', 2, 'Yes: blaming. Refusing any share of it shuts repair down fast.', 'Not that one. Try again.', () => to(ST.blocks, { 2: 0 }, 0.6)],
+      ['“I’m a terrible parent. I ruin everything.”', 3, 'Yes: self-blame. Attacking yourself makes an open repair unlikely. The book’s way out: stop the self-blame and the denial, accept that no one is perfect, be kind to yourself, then reach out.', 'Not that one. Try again.', () => to(ST.blocks, { 3: 0 }, 0.6)]],
+      ['Shame', 'Pride', 'Blaming', 'Self-blame'], () => { $('#mv').hidden = false; reveal($('#mv')); });
+    let step = 0;
+    const loosen = () => { step++; ST.th.forEach((t) => to(t, { snap: Math.max(0, 1 - step / 6) }, 0.7)); };
+    moveList($('#mvl'), [
+      ['Get down to their level', 'Siegel sat on the floor by his son’s bed.', () => { moveYou('kneel', 1.6); loosen(); }],
+      ['Make the first move, gently', 'Even if they don’t ask. Children often can’t recover until the parent reaches out.', () => { to(ST.child, { turn: 0.45 }, 1); loosen(); }],
+      ['Open without blame: “That was hard for both of us. I want to feel good with you again.”', 'Say what was hard for you both, and that you want to reconnect.', loosen],
+      ['Listen first', 'No questioning, judging or defending. Hear their side before you share yours.', () => { to(ST.child, { turn: 0 }, 1); loosen(); }],
+      ['Own your part: “What I said was wrong.”', 'Name what you did, without excuses.', loosen],
+      ['Explain: people, even parents, can lose their minds and get them back', 'Children need this to make sense of a scary moment.', () => { step = 6; knotAll(0.8); to(ST, { braid: 1 }, 1.2); later(() => caption('Tied again, with knots.', 3600, true), 900); }]],
+      () => { $('#tw').hidden = false; reveal($('#tw')); pass(); }, true);
+  } });
+
+/* Extra: words that tie or snap (PIO-0741, CC-0147, BS-0833, CC-0130, CC-0141, PIO-0757, PG-0711, BS-0835) */
+S.push({ id: 'x3', name: 'Words that tie or snap', next: 'Step 6', gate: false,
+  html: () => `<h2>Extra: words that tie or snap</h2>${extraNote}
+  <p class="key">The same moment can go either way, depending on the words.</p>
+  <p>Tap each line and watch the threads.</p>
+  <div class="lineset" id="ls"></div><p class="fb" id="lFb" role="status"></p>`,
+  enter() { stage({ cam: 'bed', you: 'kneel', th: 'tied', child: { turn: 0.2 }, their: 'From this side, you can usually tell whether the words are meant to join you or to attack you.' }); ST.th.forEach((t) => (t.snap = 0.5)); },
+  bind() {
+    const L = [
+      ['“Let’s just forget it, OK?”', 'fray', 'Acting as if nothing happened leaves the other person more alone with it.'],
+      ['“I’d like to reconnect. Is now a good time to talk?”', 'tie', 'Siegel’s gentle opener. “Reconnect” can feel softer than “repair.”'],
+      ['“You’re so sensitive.”', 'snap', 'Said after someone tells you “That hurt,” it turns their invitation to repair into a humiliating rupture. Ruptures we defend against get worse.', 'After they say “That hurt.”'],
+      ['“I think you’re a jerk.”', 'snap', 'It starts with “I think,” but it’s an attack, and the listener can tell.'],
+      ['“It’s been hard for both of us to fight. I want to feel good with you again.”', 'tie', 'Names the hard part without blame, and says what you want.'],
+      ['“It was your fault. You started it.”', 'snap', 'Blaming shuts a repair down fast.'],
+      ['“I felt sad when you took the call and kept talking.”', 'tie', 'A real I-statement: it says what you felt, without blasting them.']];
+    const el = $('#ls');
+    el.innerHTML = L.map((l, i) => `<button type="button" class="opt" data-i="${i}">${l[3] ? `<small>${l[3]}</small>` : ''}${l[0]}</button>`).join('');
+    el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+      const l = L[+b.dataset.i]; stopTweens();
+      el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      b.classList.remove('tie', 'snap'); b.classList.add(l[1] === 'tie' ? 'tie' : 'snap');
+      const word = { tie: 'Ties.', fray: 'Frays.', snap: 'Snaps.' }[l[1]];
+      $('#lFb').innerHTML = `<b>${word}</b> ${l[2]}`; reveal($('#lFb'));
+      ST.th.forEach((t) => { t.knot = 0; t.snap = 0.5; });
+      if (l[1] === 'tie') knotAll(0.6); else ST.th.forEach((t) => to(t, { snap: l[1] === 'snap' ? 1 : 0.8 }, 0.35));
+      caption(word, 1600, true);
+    }));
+  } });
+
+/* Step 6: closer than before (CC-0144, HPE-1030, HPE-1031, PIO-0728, PSU-0358, PG-0587, PSU-0353, CC-0149, CC-0131) */
+S.push({ id: 's6', name: 'Closer than before', next: 'The challenge', gate: true,
+  html: () => `${layer(3, 'step 6 of 6')}<h2>Closer than before</h2>
+  <p class="key">After a repair, people often end up closer than before.</p>
+  <p>When a repair is complete, with empathy, kindness to each other and to yourself, owning your part and forgiving, two people often feel closer than they were, with a surge of energy. Siegel isn’t suggesting you make ruptures. But when they happen and are repaired, the connection grows.</p>
+  <div class="try"><b>Compare</b><div class="seg2" role="group" aria-label="Before or after"><button type="button" id="bf" aria-pressed="true">Before tonight</button><button type="button" id="af" aria-pressed="false">After the repair</button></div>
+   <p class="small" id="cmpFb">Closer is a comparison, not an amount: the books don’t measure it.</p></div>
+  <p>A repair also tells a child something: things may get hard between us, but my love can’t be lost. And it teaches that reconnecting is possible, even after rough times.</p>
+  <div class="try" id="q"></div>
+  <div class="soft"><p>This is about ordinary slips. Abuse, or scaring or hurting a child, is different: then get help, so the family can change and heal.</p></div>
+  ${deeper(`<p>A completed repair makes a bigger shared state, one that can hold both people’s differences. It energizes both of them.</p>
+   <p>Needing to repair doesn’t make you a problem person. It’s part of being human, and how we repair matters as much as how we connect.</p>
+   <p>It’s never too late. Siegel has seen families come in 25 years after a rupture, do the work of repair, and feel huge relief.</p>`)}`,
+  enter() { stage({ cam: 'bed', you: 'bed', th: 'tied', braid: 1, their: 'From this side, the repair said: things may get hard between us, but my love can’t be lost.' }); },
+  bind() {
+    const set = (after) => {
+      $('#bf').setAttribute('aria-pressed', String(!after)); $('#af').setAttribute('aria-pressed', String(after)); stopTweens();
+      if (after) { moveYou('close', 1.2); ST.th.forEach((t) => to(t, { knot: 1 }, 0.6)); to(ST, { thick: 1.35, glow: 0.6 }, 1); caption('After the repair: closer, often.', 3000, true); }
+      else { moveYou('bed', 1.2); ST.th.forEach((t) => to(t, { knot: 0 }, 0.4)); to(ST, { thick: 1, glow: 0 }, 0.8); caption('Before tonight.', 2200); }
+    };
+    $('#bf').onclick = () => set(false); $('#af').onclick = () => set(true);
+    quiz($('#q'), 'What builds a secure bond?', [
+      ['Never making mistakes', 'No parent manages that. Try again.'],
+      ['Noticing ruptures and repairing them', 'Yes. The key to security isn’t perfect attunement: it’s the intention to connect, and to repair after the misses.', true],
+      ['Helping the child forget it happened', 'The opposite. Try again.']], () => pass());
+  } });
+
+/* The challenge: four ruptures from the books, told as if they were yours.
+   1 the toy store (PIO-0772, PIO-0773, PIO-0777, PIO-0778, PIO-0740); 2 the call (CC-0130, CC-0141, CC-0142);
+   3 the denied outbursts (DM-1021, PG-0692); 4 twist: the apartment (BS-1009, BS-1012, BS-1018). */
+const ORDER = [
+  'Breathe deeply and move until you’ve cooled down',
+  'Sit on the floor by his bed',
+  'Say you’re sorry you’re fighting, and you want to make up',
+  'Say what you said was wrong, and ask to figure out together what happened',
+  'Listen: he’d been thinking about that game for a long time',
+  'Share what was going on in you, and say the ten-month ban was too much'];
+const MOMENTS = [
+  { t: 'You have half an hour before an important meeting, and you’ve skipped lunch. You take your twelve-year-old to buy a $20 part for his video games. He spots a $40 game and wants to pay with $65 he saved himself. Hungry and distracted, you lecture him about money. It escalates: you storm out, swear at him, and ban video games for ten months. At home, you both go to your rooms.' },
+  { t: 'A friend is telling you about losing a promotion. Your phone rings, and you chat for minutes about getting shoes fixed. Later your friend says, “That hurt.” You answer, “You’re so sensitive.”',
+    q: 'What’s in the way of repair?', o: [['Shame', 'Not this time. Look at what you said back. Try again.'], ['Defending and blaming', 'Yes. Pushing it back on them turns their invitation to repair into a humiliating rupture. Siegel’s own repair in this story: look under your behavior, own it, say you didn’t mean to hurt them, and ask forgiveness.', true], ['Nothing: that was a repair', 'It wasn’t: it made things worse. Try again.']] },
+  { t: 'You sometimes explode at your daughter. You’re ashamed of it, so you deny the outbursts and never bring them up.',
+    q: 'What’s in the way of repair?', o: [['Shame', 'Yes. Shame blocked the repair. Over time, ruptures left unrepaired built in her a picture of a confusing, unreliable father.', true], ['Pride', 'Close, but the book names the feeling under the denial. Try again.'], ['Nothing: it’s best left alone', 'Repeated unrepaired ruptures wear trust down. Try again.']] },
+  { t: 'Your son, 22, has moved home after college. You hear him tell your partner a few plates aren’t a big deal, and you blurt: “Our house, our rules. If you don’t like it, get your own apartment.” You feel bad at once. You think about why you got so mad so fast. Then you talk with him and apologize: it is his home, and he does need to keep it clean, but the apartment line was out of line.',
+    q: 'What’s in the way of repair?', o: [['Pride', 'Not here: you apologized. Try again.'], ['Self-blame', 'You felt bad, but you used it to reflect, not to attack yourself. Try again.'], ['Nothing: this repair worked', 'Twist: nothing. He thanked you, and in the book Siegel and his son have stayed strongly connected since, talking more deeply than before.', true]] }];
+S.push({ id: 'challenge', name: 'The challenge', next: 'What you know now', gate: true,
+  html: () => `<h2>Challenge: four ruptures</h2>
+  <p class="key">Four moments from the books, told as if they were yours. Put the repair in order, and spot what’s in the way.</p>
+  <div class="score"><div><b id="sc">0</b>of 4 done</div></div>
+  <div id="mo"></div>`,
+  enter() { stage({ cam: 'room', you: 'door', th: 'snapped', child: { turn: 0.7 }, labs: ['you', 'child', 'b0', 'b2', 'seen', 'safe', 'soothed', 'secure'], their: 'From the other side, repair starts when the one who caused the rupture looks beneath what they did, and owns it.' }); },
+  bind() {
+    let m = 0;
+    const score = () => { $('#sc').textContent = String(m); };
+    const show = () => {
+      const M = MOMENTS[m], el = $('#mo'); stopTweens();
+      ST.th = PRE.snapped(); ST.braid = 0; ST.child.turn = 0.7; ST.you.at = SPOT.door.at.slice(); ST.you.kneel = 0; ST.blocks = [0, 0, 0, 0]; dirty();
+      el.innerHTML = `<p class="small">Moment ${m + 1} of 4</p><p class="moment">${M.t}</p>${m === 0 ? `<div class="try"><b>Put your repair in order</b><p class="small">Tap the moves in the order they happen.</p><div class="order" id="ord"></div><p class="fb" id="oFb" role="status"></p></div><div class="try" id="q0" hidden></div>` : '<div class="try" id="qm"></div>'}<div class="row" id="nx" hidden><button type="button" class="btn" id="nxb">${m < 3 ? 'Next moment' : 'See how you did'} ${ARROW}</button></div>`;
+      reveal(el, true);
+      if (m === 0) {
+        const mix = [3, 0, 5, 1, 4, 2]; let k = 0;
+        const ord = $('#ord'); ord.innerHTML = mix.map((j) => `<button type="button" class="opt" data-j="${j}"><b></b>${ORDER[j]}</button>`).join('');
+        ord.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+          if (b.disabled) return; const j = +b.dataset.j;
+          if (j === k) {
+            b.classList.add('right'); b.disabled = true; $('b', b).textContent = String(k + 1); k++;
+            $('#oFb').textContent = k < 6 ? 'Yes. What comes next?' : 'That’s the order Siegel did it in, with his own son. Later the family retold the story together, and laughed.';
+            if (k === 2) moveYou('kneel', 1.4);
+            ST.th.forEach((t) => to(t, { snap: Math.max(0, 1 - k / 6) }, 0.6));
+            if (k === 6) { knotAll(0.8); to(ST.child, { turn: 0 }, 1); $('#q0').hidden = false; reveal($('#q0')); }
+          } else { b.classList.add('wrong'); later(() => b.classList.remove('wrong'), 700); $('#oFb').textContent = k === 0 ? 'Not yet. What has to happen before anything else?' : 'Not yet. Think about what comes right after the last one.'; wobble(ord); }
+          reveal($('#oFb'));
+        }));
+        quiz($('#q0'), 'One more thing. While you were cooling down, you first caught yourself dreaming up even harsher punishments. What did that tell you?', [
+          ['He deserved it', 'That’s the anger talking. Try again.'],
+          ['You weren’t calm yet: repair can’t start while you’re still angry', 'Yes. In the book, the harsh ideas came first. Then came memories of their great morning, his excitement, and his own part in it. Then he could go in.', true],
+          ['It was too late to fix', 'It’s never too late. Try again.']], () => { m++; score(); $('#nx').hidden = false; reveal($('#nx')); });
+      } else {
+        if (m === 1 || m === 2) ST.blocks = m === 1 ? [0, 0, 1, 0] : [1, 0, 0, 0];
+        quiz($('#qm'), M.q, M.o, () => {
+          m++; score(); ST.blocks = [0, 0, 0, 0];
+          if (m === 4) { moveYou('kneel', 1.4); knotAll(0.8); to(ST, { braid: 1, thick: 1.3 }, 1.2); to(ST.child, { turn: 0 }, 1); }
+          $('#nx').hidden = false; reveal($('#nx'));
+        });
+      }
+      const nb = $('#nxb'); if (nb) nb.onclick = () => { if (m < 4) show(); else { $('#mo').innerHTML = '<div class="aha"><b>All four done</b><p>Order: calm first, then their level, then reaching out, listening and owning your part. And the blocks to watch for: anger that hasn’t cooled, defending and blaming, and shame.</p></div>'; pass(); reveal($('#mo')); } };
+    };
+    show();
+  } });
+
+/* The end, the three layers once more, and the bridge (PIO-0741, PIO-0757, PIO-0777, PG-0691, BS-0830..0836, CC-0147, CC-0148) */
+const BACK = [
+  'You chose “Let’s just forget it.” The books say acting as if nothing happened leaves a child more alone with what they feel. The repair below does more.',
+  'You chose “You hurt my feelings too.” Naming their part has a place: Siegel did it with his son, but only after apologizing and listening. As an opener, it lands as blame.',
+  'You chose “I’m sorry I snapped. Can we make up?” That’s close to how Siegel opened with his own son.',
+  'You chose to say nothing and tuck them in. Gentle, but the snap is still there: skipping past a rupture can make it bigger.'];
+S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
+  html: () => `<h2>Back to 8:20</h2>
+  <div class="aha"><b>Your first words</b><p>${firstWords >= 0 ? BACK[firstWords] : 'You jumped ahead, so you didn’t pick your first words. Here’s the repair the books describe.'}</p></div>
+  <div class="try"><b>Go back in</b><p>The clouds have lifted. Play the repair.</p><div class="row"><button type="button" class="btn ghost" id="go">Go back in</button></div>
+   <div class="lines" id="ln" hidden>
+    <p class="wait">You sit on the floor by the bed.</p>
+    <p class="said wait"><span>You</span>“I’m sorry I snapped. That was hard for both of us. I want to feel good with you again.”</p>
+    <p class="wait">Your child looks at you. You listen.</p>
+    <p class="said wait"><span>You</span>“What I said was wrong. Grown-ups lose their minds sometimes too, and they get them back.”</p></div></div>
+  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: what makes a bond secure, and how do you mend it after you snap?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  ${layer(1)}<p class="gist">Feeling felt builds a bond. Every close bond breaks sometimes, and what counts is coming back to mend it. Mended well, it often ends up closer than before.</p>
+  ${layer(2)}<div class="shape"><p>When someone takes you into their mind, you feel felt: they’re present, tune in, feel with you, and trust grows. Again and again, a child feels seen, safe and soothed, and those add up to secure. Ruptures happen in every close relationship. Repair: calm down first, then own your part and reach out, past shame, pride and blaming.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>Seen, safe and soothed, again and again, add up to secure. Eight of the nine lamps from Chapter 3 are outcomes of secure attachment.</li>
+   <li>Feeling felt: someone takes you into their mind. PART: present, attune, resonate, trust.</li>
+   <li>Ruptures happen in every close relationship. That’s being human.</li>
+   <li>Calm down first. Don’t go back before the clouds lift.</li>
+   <li>Repair: own your part and reach out. Shame, pride and blaming get in the way.</li>
+   <li>After a repair, people often end up closer than before.</li></ul>
+  <div class="aha"><b>Your challenge this week</b><p>Pick one relationship with a recent rupture, small or big. When you’re calm, check it’s a good time, and say you’d like to reconnect. Ask about their side before you share yours, and use “I” words, not “you” words. You can’t control how they answer. Reaching out still counts.</p></div>
+  <p class="bridge">The day is almost over. What did it have too much of, and what was missing?</p>
+  <div class="go2"><a class="btn" href="11-platter.html" data-turn="next" data-num="11" data-title="The Healthy Mind Platter">Next: Chapter 11 ${ARROW}</a></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch10" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { stage({ cam: 'room', you: 'hall', th: 'snapped', child: { turn: 0.7 }, their: 'From the pillow: the person who snapped came back, got down to your level, and said sorry. Your love can’t be lost.' }); },
+  bind() {
+    $('#go').onclick = () => {
+      $('#go').disabled = true; const lines = [...$('#ln').children]; $('#ln').hidden = false; reveal($('#ln'));
+      moveYou('kneel', 2.2);
+      later(() => { lines[0].classList.remove('wait'); to(ST.child, { turn: 0.4 }, 1); }, 1400);
+      later(() => { lines[1].classList.remove('wait'); ST.th.forEach((t) => to(t, { snap: 0.5 }, 1)); reveal(lines[1]); }, 3000);
+      later(() => { lines[2].classList.remove('wait'); to(ST.child, { turn: 0 }, 1); }, 5200);
+      later(() => { lines[3].classList.remove('wait'); knotAll(0.9); to(ST, { braid: 1, thick: 1.3 }, 1.4); reveal(lines[3]); }, 6800);
+      later(() => caption('Tied again. Often, closer than before.', 5000, true), 8600);
+    };
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: being seen, safe and soothed, again and again, adds up to secure. Ruptures happen in every close relationship. To repair, calm down first, then own your part and reach out; shame, pride and blaming get in the way. After a repair, people often end up closer than before. How close was yours?'; reveal($('#cFb')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; firstWords = -1; go(0); };
+  } });
+
+/* ---------- moving between screens ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
+  cur = i; const s = S[i];
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['check', 'scene'].includes(s.id) && !X.turned ? 1 : 0;
+  if (ST.their && theirNote) caption(`<b>${ST.film ? 'From the baby’s side.' : 'From your child’s pillow.'}</b> ${theirNote}`, 7000, false, true);
+  X.layout();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } }
+  if (!X.ready && isDirty) { isDirty = false; drawFlat(); }
+  updateKey();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start ---------- */
+sceneEl.classList.add('no3d');
+go(0); placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(placeOverlays).observe(sceneEl);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.layout(); }
+  else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); dirty(); }
+});
+</script>
+</body>
+</html>

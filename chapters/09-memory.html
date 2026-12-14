@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 9: Memory and Your Story</title>
+<meta name="claude:search" content="Chapter 9 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: memory and your story, taught in three layers (the gist, the shape, the real thing). At 8:00 your child wants your partner to read tonight, not you; it stings far more than it should, and you snap. In 3D, the moment's loose puzzle pieces (a perception, an emotion, a body sensation, a habit) float with no time stamp, and a seahorse, the hippocampus, snaps pieces into a picture stamped THEN. The camera zooms out step by step along a timeline: implicit memory feels like now; the hippocampus comes online in the second year and attention helps it assemble; repeated pictures stack into a puzzle-box lid, a mental model; with the people who raised us the models become four ways we attach, shown in a gentle reunion with faceless figures; how clearly a parent tells their own story best predicts how their child attaches; earned security. Extras: catch your memory at work (a lemon, B or 13), the remote of the mind, talk to your brain, a tune you've heard before. Challenge: spot the old memory feeling like now and pick the sense-making step.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 9 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:4px 10px;white-space:nowrap;pointer-events:none}
+.lab.pc{pointer-events:auto;cursor:pointer;color:var(--ink);min-height:30px;display:none;align-items:center;gap:6px;font-size:14px}
+.lab.pc i{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+.lab.pc small{font:400 12px var(--tf);color:var(--soft)}
+.lab.pc:hover,.lab.lid:hover{box-shadow:0 0 0 2px var(--clay)}
+.lab.pc.lit{box-shadow:0 0 0 3px var(--clay)}
+.lab.zone{font:700 15px/1.1 var(--hf);background:var(--band);color:#F6F1E7;border-color:var(--band)}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.lid{pointer-events:auto;cursor:pointer;font:700 15px/1.1 var(--hf);background:var(--panel);min-height:32px}
+@media (max-width:860px){.lab.lid{font-size:12.5px;padding:3px 8px;min-height:26px}}
+.lab.lid.on{background:var(--band);color:#F6F1E7}
+.lab.note{font:400 13px/1.25 var(--tf);color:var(--soft);border-color:var(--line);white-space:normal;max-width:220px;text-align:center}
+@media(max-width:860px){.lab.pc{font-size:13px;padding:3px 8px;min-height:28px}.lab.lid{font-size:14px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.ico[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.gloss dd small{color:var(--soft)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(18px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:60px 12px 12px;gap:6px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,600px);height:min(100%,460px)}
+.flat .fi{cursor:pointer}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d #labels,.no3d #reset{display:none}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:15px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.checks{list-style:none;padding:0;margin:6px 0 4px;display:grid;gap:6px}
+.checks li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--soft)}
+.checks li::before{content:"";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1 var(--tf);color:#F6F1E7}
+.checks li.ok{color:var(--ink)}
+.checks li.ok::before{content:"✓";background:var(--band);box-shadow:none}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.srow .tag{display:inline-block;margin-left:6px;font:700 13px/1 var(--tf);color:var(--claytext);border:1.5px solid var(--clay);border-radius:999px;padding:3px 8px;vertical-align:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chips .opt.right{background:var(--panel)}
+.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:42px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.said{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.said span{display:block;font:400 15px/1.4 var(--tf);color:var(--soft);margin-bottom:2px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.moment{font:700 clamp(18px,2vw,20px)/1.35 var(--hf);color:var(--ink);margin:6px 0 10px}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.score div{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
+.score b{display:block;font:700 34px/1.1 var(--hf);color:var(--clay)}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lines p{transition:opacity .4s}
+.lines p.wait{opacity:0}
+/* B or 13 */
+.b13{display:flex;gap:22px;align-items:center;justify-content:center;margin:10px 0;font:700 40px/1 var(--tf);color:var(--ink)}
+.b13 span{display:inline-grid;place-items:center;min-width:44px;height:56px}
+.b13 svg{width:44px;height:56px}
+.b13 .mid{border-radius:10px}
+.b13.both{margin:6px 0}.b13.both .mid{color:var(--claytext);box-shadow:0 0 0 2px var(--clay)}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.b13.col{flex-direction:column;gap:6px}
+/* the remote */
+.remote{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.remote button{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.remote button svg{width:18px;height:18px}
+.remote button[disabled]{opacity:.4;cursor:default}
+.reel{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.reel li{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;color:var(--soft)}
+.reel li.on{border-color:var(--head);color:var(--ink);box-shadow:inset 4px 0 0 var(--clay)}
+.reel li.seen{color:var(--ink)}
+.reel li.hard{border-style:dashed}
+/* ordering cards */
+.order{display:grid;gap:8px;margin:8px 0}
+.order .opt{font-weight:400}
+.order .opt b{font:700 15px var(--tf);color:var(--claytext);min-width:1.4em}
+/* the tunes */
+.tunes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tunes .opt{width:auto;font-weight:700}
+input.mine{width:100%;font:400 16px/1.3 var(--tf);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:var(--head)}
+.own{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.own input{flex:1 1 180px}
+.phrase{font:700 clamp(20px,2.2vw,23px)/1.3 var(--hf);color:var(--head);border:3px double var(--head);border-radius:6px;padding:10px 14px;margin:10px 0}
+@media (min-width:861px){.no3d .cap{top:auto!important;bottom:18px!important}}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.lines p{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 9</small><span>Memory and Your Story</span></p>
+  <a class="pn" href="08-sift.html" data-turn="prev" data-num="8" data-title="SIFT: Name It to Tame It" aria-label="Previous: Chapter 8, SIFT: Name It to Tame It"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="10-repair.html" data-turn="next" data-num="10" data-title="Rupture and Repair" aria-label="Next: Chapter 10, Rupture and Repair"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D scene along a timeline: tonight's bedroom in the middle, a childhood playroom to the left. Loose puzzle pieces float in the air, and a seahorse, the hippocampus, fits them into framed pictures. Drag to turn it; pinch or scroll to zoom; the arrow keys also turn it. Tap a piece to read it."></canvas>
+  <div id="labels"></div>
+  <div class="flat" id="flat"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="snd" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="sndWave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="sndOff" d="M16 9l5 6M21 9l-5 6"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Memory</dt><dd>The way something that happened before changes how you react, feel and act now.</dd>
+      <dt>Implicit memory</dt><dd>Memory that comes back without the feeling “I’m remembering.” It just feels like now: a feeling, a body sense, a way of seeing, a habit.</dd>
+      <dt>Explicit memory</dt><dd>Memory that does feel like remembering: a fact you know, or a time in your life you can call up.</dd>
+      <dt>Hippocampus</dt><dd>A part of the brain shaped like a seahorse. It fits memory’s loose pieces together so they feel like the past. Here it’s drawn as a seahorse.</dd>
+      <dt>Time stamp</dt><dd>Our word for the inner feeling that something is from the past. Loose pieces don’t have one.</dd>
+      <dt>Mental model</dt><dd>A summary your mind makes from things that happen again and again. It shapes what you expect next. Here it’s drawn as the picture on a puzzle-box lid.</dd>
+      <dt>Attachment</dt><dd>The bond a child forms with the people who take care of them.</dd>
+      <dt>Secure, avoidant, ambivalent, disorganized</dt><dd>The four broad ways a child can attach. Each one is how the child adapted to the relationship they had.</dd>
+      <dt>Making sense of your story</dt><dd>Understanding what happened to you, why the people who raised you acted as they did, and how it shaped you.</dd>
+      <dt>Earned security</dt><dd>A secure way of attaching that a person grows as an adult, by making sense of a hard childhood.</dd>
+      <dt>Childhood amnesia</dt><dd>Nobody, anywhere, can call up memories from their first years. The brain parts for it aren’t ready yet.</dd>
+      <dt>SIFT</dt><dd><small>From Chapter 8.</small> Checking for Sensations, Images, Feelings and Thoughts inside you.</dd>
+      <dt>The hand model</dt><dd><small>From Chapter 3.</small> Your fist as a model of the brain. The hippocampus sits in the thumb, in the brain’s emotional area.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn it. Tap a piece to read it.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 9: Memory and Your Story =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   Taught in three layers: the gist (one sentence), the shape (one paragraph), the real thing (six steps).
+   The model: memory's loose puzzle pieces (a perception, an emotion, a body sensation, a habit) float with
+   no time stamp. A seahorse, the hippocampus (Siegel's "master puzzle-piece assembler", HPE-0963), fits them
+   into a framed picture stamped THEN. The camera zooms out along a timeline: tonight in the middle, your
+   childhood to the left, the next generation in the bed. Sizes and positions show comparisons only, never amounts. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const D2R = Math.PI / 180;
+const hexCss = (n) => '#' + n.toString(16).padStart(6, '0');
+
+/* ---------- the four kinds of loose pieces (DM3S-0069, PG-0888), plus two helpers ---------- */
+const KIND = {
+  P: { n: 'Perception', c: 0x7FA89C },
+  E: { n: 'Emotion', c: 0xC2603A },
+  B: { n: 'Body sensation', c: 0xD6B47C },
+  H: { n: 'Habit', c: 0x2F6B60 },
+  N: { n: 'Part of the story', c: 0x9FBDB2 },
+  G: { n: 'Something hard, from then', c: 0x8E8A84 }
+};
+/* where things stand on the timeline (x): your childhood to the left, tonight in the middle */
+const NOW = 0, THEN = -8;
+
+/* ---------- the pieces ---------- */
+/* 8:00 tonight (the scene is written for the book) */
+const TONIGHT = [
+  { id: 't1', k: 'P', slot: 0, t: 'Their eyes going past you, to the door' },
+  { id: 't2', k: 'E', slot: 1, t: 'Hurt, much too big' },
+  { id: 't3', k: 'B', slot: 2, t: 'A sting in your chest' },
+  { id: 't4', k: 'H', slot: 3, t: 'A sharp voice, before you chose it' }
+];
+/* the swim lessons (WBC-0195, WBC-0197, WBC-0220) */
+const SWIM = [
+  { id: 'w1', k: 'P', slot: 0, t: 'The pool' },
+  { id: 'w2', k: 'E', slot: 1, t: 'Fear' },
+  { id: 'w3', k: 'B', slot: 2, t: 'Butterflies' },
+  { id: 'w4', k: 'H', slot: 3, t: 'A set jaw: “No.”' }
+];
+/* the remote of the mind (WBC-0242..0249) */
+const REEL = [
+  { id: 'r1', k: 'N', slot: 0, t: '1. Your pocketknife, at the park' },
+  { id: 'r2', k: 'N', slot: 1, t: '2. Your friend gets hurt, by accident', hard: 1 },
+  { id: 'r3', k: 'N', slot: 2, t: '3. That evening: your friend is fine' },
+  { id: 'r4', k: 'N', slot: 3, t: '4. Your best car yet: Fear Factor' }
+];
+/* hard pieces from a childhood, for the story (Steps 5 and 6); written for the book, no details */
+const HARD = [0, 1, 2, 3].map((i) => ({ id: 'g' + i, k: 'G', slot: i, t: 'Something hard, from then' }));
+
+/* ---------- what the scene shows ---------- */
+const CAMS = {
+  bed: { t: [NOW, 1.5, 0], r: 3.4, yaw: 0.42, el: 0.3 },
+  cloud: { t: [NOW, 2.7, 0.2], r: 3.4, yaw: 0.25, el: 0.2 },
+  model: { t: [NOW, 3.0, 0], r: 3.9, yaw: 0.2, el: 0.2 },
+  play: { t: [THEN, 1.5, -0.4], r: 4.3, yaw: 0.12, el: 0.36 },
+  playfar: { t: [THEN, 1.5, -0.4], r: 5.0, yaw: 0.12, el: 0.5 },
+  gen: { t: [(THEN + NOW) / 2, 1.9, 0], r: 6.0, yaw: 0.08, el: 0.3 },
+  gen6: { t: [THEN / 2 + 1.4, 2.3, 0], r: 5.8, yaw: 0.08, el: 0.3 },
+  wide: { t: [(THEN + NOW) / 2 + 0.6, 2.1, 0], r: 6.6, yaw: 0.18, el: 0.42 }
+};
+const ST = {
+  cam: 'bed', ayaw: 0, el: 0.3, zoom: 1,
+  pieces: [], frames: [], lids: [],
+  sea: { on: 0, at: [NOW + 1.4, 3, 0.6] },
+  fig: {}, light: 0, reunion: null, zones: 0, story: null
+};
+const X = { ready: false, layout() {}, turned: false, snap() {} };
+let onPiece = null, onLid = null, onTurn = null;
+let isDirty = true; const dirty = () => { isDirty = true; };
+const pc = (id) => ST.pieces.find((p) => p.id === id);
+const fr = (id) => ST.frames.find((f) => f.id === id);
+const ld = (id) => ST.lids.find((l) => l.id === id);
+/* a loose piece floats around a point; a placed piece sits in a frame's slot */
+function P(q, at, i) { const a = i * 2.39996 + 0.6, r = 0.95 + 0.25 * (i % 2); return Object.assign({ at: [at[0] + Math.cos(a) * r * 1.15, at[1] + Math.sin(a) * r * 0.62, at[2] + 0.15 * (i % 3)], fr: null, lab: 1, glow: 0, show: 1, anim: 0 }, q); }
+function loose(list, at) { return list.map((q, i) => P(q, at, i)); }
+function F(o) { return Object.assign({ at: [0, 3, 0], ry: 0, s: 1, stamp: 'THEN', stampOn: 0, title: '', show: 1 }, o); }
+function L(o) { return Object.assign({ at: [0, 3, 0], ry: 0, tilt: 0, s: 1, kind: 'blank', title: '', sub: '', show: 1, on: 0, btn: 0 }, o); }
+function place(p, frameId, delay) { if (!p) return; const go = () => { p.fr = frameId; p.anim = 1; dirty(); }; delay ? later(go, delay) : go(); }
+function unplace(p) { if (!p) return; p.fr = null; p.anim = 1; dirty(); }
+
+/* ---------- small animations that run with or without 3D ---------- */
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+
+/* the seahorse fits pieces into a frame, one by one, then stamps it */
+function assemble(ids, frameId, done, gap = 260) {
+  const f = fr(frameId); if (!f) return;
+  ST.sea.on = 1; ST.sea.at = [f.at[0] + 1.75, f.at[1] + 0.35, f.at[2] + 0.5]; dirty();
+  ids.forEach((id, i) => place(pc(id), frameId, 450 + i * gap));
+  later(() => { f.stampOn = 1; dirty(); }, 600 + ids.length * gap + 250);
+  if (done) later(done, 900 + ids.length * gap + 250);
+}
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------- the Words card ---------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { const open = gloss.hidden; gloss.hidden = !open; wbtn.setAttribute('aria-expanded', String(open)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------- sound: a little music-box tune, made in the browser (nothing is downloaded) ---------- */
+let soundOn = false, actx = null, heardTune = false;
+const sndBtn = $('#snd');
+function setSound(on) {
+  soundOn = !!on; sndBtn.setAttribute('aria-pressed', String(soundOn)); sndBtn.setAttribute('aria-label', soundOn ? 'Sound is on. Turn it off' : 'Sound is off. Turn it on');
+  $('#sndWave').style.display = soundOn ? '' : 'none'; $('#sndOff').style.display = soundOn ? 'none' : '';
+  if (soundOn) audio();
+}
+function audio() {
+  try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) { actx = null; }
+  return actx;
+}
+sndBtn.onclick = () => setSound(!soundOn);
+setSound(false);
+/* three original tunes, all in the same box and tempo; only their shapes differ */
+const NOTE = (n) => 440 * Math.pow(2, (n - 69) / 12);
+const TUNES = {
+  night: [[76, 1], [79, 1], [81, 1], [79, 1], [76, 2], [74, 1], [72, 1], [74, 2]],
+  other1: [[72, 1], [74, 1], [76, 1], [79, 1], [77, 2], [76, 1], [74, 1], [72, 2]],
+  other2: [[79, 1], [76, 1], [74, 1], [72, 1], [74, 2], [76, 1], [79, 1], [81, 2]]
+};
+let tuneStop = 0;
+function playTune(name) {
+  const a = audio(); if (!a || !soundOn) return 0;
+  const beat = 0.34, t0 = a.currentTime + 0.06; let t = t0;
+  const master = a.createGain(); master.gain.value = 0.16; master.connect(a.destination);
+  for (const [n, d] of TUNES[name]) {
+    const f = NOTE(n);
+    [[1, 1], [2, 0.28], [3.01, 0.09]].forEach(([m, g]) => {
+      const o = a.createOscillator(), e = a.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+      e.gain.setValueAtTime(0.0001, t); e.gain.exponentialRampToValueAtTime(g, t + 0.008); e.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      o.connect(e); e.connect(master); o.start(t); o.stop(t + 1.2);
+    });
+    t += d * beat;
+  }
+  tuneStop = performance.now() + (t - t0 + 1) * 1000;
+  return (t - t0) * 1000;
+}
+
+/* ---------- flat stand-in: a plain picture of the same state, shown while 3D loads, or for good if it can't run ---------- */
+const stampFit = (t, fs, room) => (t.length * fs * 0.66 > room ? ` textLength="${room}" lengthAdjust="spacingAndGlyphs"` : '');
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D scene here, so this is a flat picture of it. Every step still works.</p><svg id="fsvg" viewBox="0 0 360 300" role="img" aria-label="A flat picture of the scene: loose pieces, framed pictures with time stamps, and puzzle-box lids"></svg>`;
+const fsvg = $('#fsvg');
+const HX = { green: '#1E4D47', mist: '#DCE6E0', clay: '#C2603A', ink: '#1B2422', soft: '#47524F', cream: '#F6F1E7', line: '#BFCBC4' };
+const LIDCOL = { secure: '#1E4D47', avoid: '#8FA39C', amb: '#C9A877', dis: '#9C7C8C', blank: '#BFCBC4', hug: '#7FA89C', earned: '#1E4D47', child: '#7FA89C' };
+const short = (t, n = 22) => { t = t.replace(/[“”]/g, ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+function drawFlat() {
+  if (!fsvg || X.ready) return;
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const ink = dark ? '#EEE8DC' : HX.ink, soft = dark ? '#B9C2BE' : HX.soft, paper = dark ? '#11201E' : HX.cream, head = dark ? '#A9D6CB' : HX.green;
+  let s = '', y = 8;
+  const looseP = ST.pieces.filter((p) => p.show && !p.fr);
+  if (looseP.length) {
+    s += `<text x="8" y="${y + 12}" font-size="12" font-weight="700" fill="${head}">Loose pieces (no time stamp)</text>`; y += 20;
+    looseP.forEach((p, i) => {
+      const cx = 8 + (i % 2) * 176, cy = y + Math.floor(i / 2) * 24;
+      s += `<g class="fi" data-pc="${p.id}"><rect x="${cx}" y="${cy}" width="16" height="16" rx="3" fill="${hexCss(KIND[p.k].c)}" stroke="${p.glow ? HX.clay : 'none'}" stroke-width="2"/><text x="${cx + 22}" y="${cy + 12}" font-size="11" fill="${ink}" font-weight="${p.glow ? 700 : 400}">${esc(short(p.t, 27))}</text></g>`;
+    });
+    y += Math.ceil(looseP.length / 2) * 24 + 8;
+  }
+  const frs = ST.frames.filter((f) => f.show);
+  if (frs.length) {
+    const n = frs.length, w = Math.min(96, (344 - (n - 1) * 8) / n);
+    frs.forEach((f, i) => {
+      const fx = 8 + i * (w + 8), fy = y, cell = (w - 10) / 2;
+      s += `<rect x="${fx}" y="${fy}" width="${w}" height="${w}" rx="3" fill="${paper}" stroke="${head}" stroke-width="3"/>`;
+      ST.pieces.filter((p) => p.fr === f.id && p.show).forEach((p) => { const sx = fx + 5 + (p.slot % 2) * cell, sy = fy + 5 + Math.floor(p.slot / 2) * cell; s += `<rect x="${sx + 1}" y="${sy + 1}" width="${cell - 2}" height="${cell - 2}" rx="2" fill="${hexCss(KIND[p.k].c)}"/>`; });
+      if (f.stampOn) s += `<g transform="rotate(-8 ${fx + w / 2} ${fy + w - 10})"><rect x="${fx + 4}" y="${fy + w - 20}" width="${w - 8}" height="16" rx="3" fill="${paper}" stroke="${HX.clay}" stroke-width="2"/><text x="${fx + w / 2}" y="${fy + w - 8}" font-size="${w > 60 ? 8.5 : 7}" font-weight="700" fill="${HX.clay}" text-anchor="middle"${stampFit(short(f.stamp, w > 60 ? 19 : 12), w > 60 ? 8.5 : 7, w - 14)}>${esc(short(f.stamp, w > 60 ? 19 : 12))}</text></g>`;
+      if (f.title) s += `<text x="${fx + w / 2}" y="${fy + w + 13}" font-size="10" font-weight="700" fill="${head}" text-anchor="middle">${esc(short(f.title, 16))}</text>`;
+    });
+    y += w + 22;
+  }
+  if (ST.sea.on) s += `<g transform="translate(330 ${Math.max(30, y - 60)})" fill="none" stroke="${head}" stroke-width="3" stroke-linecap="round"><path d="M-6 -16c8-6 14 2 8 8s-8 12-4 20s10 10 4 16s-10-2-6-6"/><path d="M-6 -16l-10 2"/><circle cx="-2" cy="-14" r="1.5" fill="${head}"/></g>`;
+  const lds = ST.lids.filter((l) => l.show);
+  if (lds.length) {
+    const n = lds.length, w = Math.min(120, (344 - (n - 1) * 8) / n);
+    lds.forEach((l, i) => {
+      const lx = 8 + i * (w + 8);
+      s += `<g class="fi" data-lid="${l.id}"><rect x="${lx}" y="${y}" width="${w}" height="44" rx="5" fill="${LIDCOL[l.kind] || HX.line}" stroke="${l.on ? HX.clay : 'none'}" stroke-width="3"/><text x="${lx + w / 2}" y="${y + 19}" font-size="${w > 90 ? 12 : 10}" font-weight="700" fill="#F6F1E7" text-anchor="middle">${esc(short(l.title, w > 90 ? 18 : 12))}</text>${l.sub ? `<text x="${lx + w / 2}" y="${y + 34}" font-size="9" fill="#F6F1E7" text-anchor="middle">${esc(short(l.sub, w > 90 ? 22 : 14))}</text>` : ''}</g>`;
+    });
+    y += 52;
+  }
+  if (ST.reunion) { s += `<text x="8" y="${y + 14}" font-size="11" fill="${soft}">${esc(REUNION_FLAT[ST.reunion.kind] || '')}</text>`; y += 22; }
+  fsvg.setAttribute('viewBox', `0 0 360 ${Math.max(120, y + 6)}`);
+  fsvg.innerHTML = s;
+}
+fsvg.addEventListener('click', (e) => { const m = e.target.closest('[data-pc]'); if (m && onPiece) return onPiece(m.dataset.pc); const l = e.target.closest('[data-lid]'); if (l && onLid) onLid(l.dataset.lid); });
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+  try { await Promise.all([document.fonts.load('700 40px "Atkinson Hyperlegible"'), document.fonts.load('700 40px "Alegreya"')]); } catch (e) { /* canvas text falls back to a system font */ }
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 400);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b2, 1.7));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-8, 16, 10); scene.add(sun);
+  const gm = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 206, 206, 206, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  const toon = (o) => new THREE.MeshToonMaterial(Object.assign({ gradientMap: gm }, o));
+  function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+
+  /* ---------- the floor and the timeline: the brand's river line, from your childhood (left) to tonight ---------- */
+  const floorM = toon({});
+  const floor = new THREE.Mesh(new THREE.CylinderGeometry(34, 34, 0.2, 96), floorM); floor.position.set(-7, -0.1, 0); scene.add(floor);
+  const riverM = toon({ color: 0xC2603A }), riverMid = toon({});
+  const rz = (x) => -4.7 + Math.sin(x * 0.28) * 0.5;
+  function riverLine(dz, mat, dash) {
+    const pts = []; for (let x = -30; x <= 14; x += 0.5) pts.push(new THREE.Vector3(x, 0.02, rz(x) + dz));
+    if (!dash) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.05, 6, false), mat); m.scale.y = 0.4; scene.add(m); return; }
+    for (let i = 0; i + 3 < pts.length; i += 5) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.slice(i, i + 3)), 8, 0.04, 5, false), mat); m.scale.y = 0.4; scene.add(m); }
+  }
+  riverLine(-0.7, riverM); riverLine(0.7, riverM); riverLine(0, riverMid, true);
+
+  /* ---------- figures: simple, faceless ---------- */
+  const youM = toon({}), childM = toon({ color: 0xD6B47C }), headM = toon({}), helperM = toon({ color: 0x7FA89C });
+  function figure(h, bodyM) {
+    const g = new THREE.Group(), r = h * 0.15;
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(r, h * 0.42, 6, 14), bodyM); body.position.y = r + h * 0.21 + 0.02;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(h * 0.13, 18, 14), headM); head.position.set(0, h * 0.86, h * 0.025);
+    const armG = new THREE.CapsuleGeometry(r * 0.34, h * 0.26, 4, 8);
+    [-1, 1].forEach((sg) => { const a = new THREE.Mesh(armG, bodyM); a.position.set(sg * r * 1.08, h * 0.5, r * 0.4); a.rotation.x = -0.55; g.add(a); });
+    g.add(body, head); g.userData.h = h; scene.add(g); return g;
+  }
+  const FIG = { you: figure(1.6, youM), parent: figure(1.45, youM), toddler: figure(0.72, childM), helper: figure(1.55, helperM) };
+  const FS = {}; for (const k in FIG) FS[k] = { x: 0, z: 0, ry: 0, s: 0 };
+
+  /* ---------- tonight: the bedroom ---------- */
+  const woodM = toon({}), creamM = toon({ color: 0xF6F1E7 }), blanketM = toon({ color: 0x9FBDB2 }), rugM = toon({});
+  const room = new THREE.Group(); room.position.x = NOW; scene.add(room);
+  const rug = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 0.04, 48), rugM); rug.scale.set(1.25, 1, 0.95); rug.position.y = 0.02; room.add(rug);
+  const bed = new THREE.Group(); bed.position.set(-0.95, 0, -0.1); room.add(bed);
+  const bframe = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.36, 2.1), woodM); bframe.position.y = 0.2;
+  const head1 = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.8, 0.1), woodM); head1.position.set(0, 0.42, -1.05);
+  const matt = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.16, 1.95), creamM); matt.position.y = 0.45;
+  const blanket = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.1, 1.25), blanketM); blanket.position.set(0, 0.55, 0.36);
+  const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.12, 0.34), creamM); pillow.position.set(0, 0.6, -0.78);
+  bed.add(bframe, head1, matt, blanket, pillow);
+  const kid = new THREE.Group(); kid.position.set(0, 0.5, -0.38); bed.add(kid);
+  const kidBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.22, 6, 12), childM); kidBody.position.y = 0.27;
+  const kidHead = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), headM); kidHead.position.y = 0.62;
+  kid.add(kidBody, kidHead);
+  const stand = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.5, 0.4), woodM); stand.position.set(-0.05, 0.25, -1.0); room.add(stand);
+  const lampM = toon({ color: 0xF3D9A4, emissive: 0x000000 });
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), lampM); lamp.position.set(-0.05, 0.5, -1.0); room.add(lamp);
+  const glow = new THREE.PointLight(0xFFC979, 0, 3); glow.position.set(-0.05, 0.75, -1.0); room.add(glow);
+  function doorway(parent, x, z, ry) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry;
+    const a = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.0, 0.1), woodM); a.position.set(-0.5, 1, 0);
+    const b = a.clone(); b.position.x = 0.5;
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.1, 0.1), woodM); top.position.y = 2.0;
+    g.add(a, b, top); parent.add(g); return g;
+  }
+  doorway(room, 1.6, -1.15, -0.35);
+
+  /* ---------- your childhood: a playroom (the reunion research setting) ---------- */
+  const play = new THREE.Group(); play.position.x = THEN; scene.add(play);
+  const prug = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 0.04, 48), rugM); prug.position.y = 0.02; play.add(prug);
+  [[-1.05, 0.35, 0xC2603A, 0.24], [-0.95, 1.0, 0x7FA89C, 0.2], [-1.35, 0.7, 0xD6B47C, 0.18]].forEach(([x, z, c, s]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), toon({ color: c })); b.position.set(x, s / 2 + 0.03, z); b.rotation.y = x * 2; play.add(b); });
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), toon({ color: 0x1E4D47 })); ball.position.set(-0.2, 0.16, 1.25); play.add(ball);
+  doorway(play, 1.95, -1.25, -0.4);
+
+  /* ---------- the seahorse: the hippocampus, Siegel's puzzle assembler (HPE-0963, WBC-0230; it is seahorse-shaped, DM3S-0186) ---------- */
+  const seaM = toon({}), finM = toon({ color: 0xC2603A, side: THREE.DoubleSide }), ringM = toon({ color: 0xC2603A });
+  const sea = new THREE.Group(); scene.add(sea);
+  {
+    const pts = [[0, 1.5], [0.1, 1.28], [0.04, 1.05], [0.2, 0.78], [0.24, 0.45], [0.1, 0.12], [-0.1, -0.15], [-0.2, -0.45], [-0.06, -0.7], [0.15, -0.64], [0.17, -0.46], [0.03, -0.41]].map(([x, y]) => new THREE.Vector3(x, y, 0));
+    const path = new THREE.CatmullRomCurve3(pts), N = 80, RS = 12;
+    const g = new THREE.TubeGeometry(path, N, 1, RS, false), pos = g.attributes.position;
+    const rad = (u) => u < 0.12 ? 0.16 : u < 0.22 ? lerp(0.16, 0.12, (u - 0.12) / 0.1) : u < 0.4 ? lerp(0.12, 0.22, (u - 0.22) / 0.18) : u < 0.55 ? lerp(0.22, 0.17, (u - 0.4) / 0.15) : lerp(0.17, 0.035, (u - 0.55) / 0.45);
+    const c = new THREE.Vector3(), v = new THREE.Vector3();
+    for (let i = 0; i <= N; i++) { path.getPointAt(i / N, c); const r = rad(i / N); for (let j = 0; j <= RS; j++) { const k = i * (RS + 1) + j; v.fromBufferAttribute(pos, k).sub(c).multiplyScalar(r).add(c); pos.setXYZ(k, v.x, v.y, v.z); } }
+    g.computeVertexNormals();
+    sea.add(new THREE.Mesh(g, seaM));
+    for (let i = 1; i < 9; i++) { const u = 0.26 + i * 0.07; path.getPointAt(u, c); const tg = path.getTangentAt(u); const ring = new THREE.Mesh(new THREE.TorusGeometry(rad(u) + 0.005, 0.018, 6, 20), ringM); ring.position.copy(c); ring.lookAt(c.clone().add(tg)); sea.add(ring); }
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 14), seaM); head.scale.set(1.25, 1, 0.9); head.position.set(0.06, 1.46, 0); sea.add(head);
+    const snout = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.065, 0.42, 12), seaM); snout.rotation.z = -Math.PI / 2 - 0.25; snout.position.set(0.36, 1.38, 0); sea.add(snout);
+    const crown = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.2, 10), seaM); crown.position.set(-0.03, 1.7, 0); crown.rotation.z = 0.3; sea.add(crown);
+    [-1, 1].forEach((s) => { const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), toon({ color: 0xF6F1E7 })); eye.position.set(0.16, 1.52, s * 0.16); sea.add(eye); const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), toon({ color: 0x1B2422 })); pupil.position.set(0.19, 1.52, s * 0.19); sea.add(pupil); });
+    const fs = new THREE.Shape(); fs.moveTo(0, 0); fs.absarc(0, 0, 0.3, Math.PI * 0.55, Math.PI * 1.45, false); fs.lineTo(0, 0);
+    const fin = new THREE.Mesh(new THREE.ShapeGeometry(fs, 12), finM); fin.position.set(-0.08, 0.62, 0); sea.add(fin);
+    sea.traverse((o) => { if (o.isMesh) o.userData.sea = 1; });
+  }
+  sea.scale.setScalar(0.62);
+  const seaS = { pos: new THREE.Vector3(NOW + 1.4, 3, 0.6), s: 0, face: 0 };
+
+  /* ---------- puzzle pieces: real jigsaw shapes; each slot of a 2x2 picture has its own edges ---------- */
+  const EDGES = [['F', 'O', 'I', 'F'], ['F', 'F', 'O', 'I'], ['O', 'I', 'F', 'F'], ['I', 'F', 'F', 'O']]; /* top, right, bottom, left */
+  const SLOT = [[-0.5, 0.5], [0.5, 0.5], [-0.5, -0.5], [0.5, -0.5]];
+  function pieceShape(slot) {
+    const s = new THREE.Shape(), C = [[-0.5, 0.5], [0.5, 0.5], [0.5, -0.5], [-0.5, -0.5]], Nn = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+    s.moveTo(-0.5, 0.5);
+    for (let e = 0; e < 4; e++) {
+      const a = C[e], b = C[(e + 1) % 4], t = [b[0] - a[0], b[1] - a[1]], n = Nn[e], type = EDGES[slot][e];
+      if (type === 'F') { s.lineTo(b[0], b[1]); continue; }
+      const sg = type === 'O' ? 1 : -1, P = (u, w) => [a[0] + t[0] * u + n[0] * w * sg, a[1] + t[1] * u + n[1] * w * sg];
+      s.lineTo(...P(0.36, 0));
+      s.bezierCurveTo(...P(0.42, 0.05), ...P(0.26, 0.24), ...P(0.5, 0.24));
+      s.bezierCurveTo(...P(0.74, 0.24), ...P(0.58, 0.05), ...P(0.64, 0));
+      s.lineTo(b[0], b[1]);
+    }
+    return s;
+  }
+  const PG = [0, 1, 2, 3].map((i) => { const g = new THREE.ExtrudeGeometry(pieceShape(i), { depth: 0.1, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 2, curveSegments: 10 }); g.translate(0, 0, -0.05); return g; });
+  function faceTex(p) {
+    const k = KIND[p.k], base = new THREE.Color(k.c), tint = base.clone().lerp(new THREE.Color(0xF6F1E7), p.k === 'H' ? 0.45 : 0.58);
+    const t = canvasTex(256, 256, (x) => {
+      x.fillStyle = '#' + tint.getHexString(); x.fillRect(0, 0, 256, 256);
+      x.strokeStyle = p.k === 'H' ? '#F6F1E7' : '#1B2422'; x.fillStyle = x.strokeStyle; x.lineWidth = 9; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.save(); x.translate(128, 128); x.beginPath();
+      if (p.k === 'P') { x.moveTo(-48, 0); x.quadraticCurveTo(0, -42, 48, 0); x.quadraticCurveTo(0, 42, -48, 0); x.stroke(); x.beginPath(); x.arc(0, 0, 13, 0, 7); x.fill(); }
+      else if (p.k === 'E') { x.moveTo(0, 36); x.bezierCurveTo(-58, -2, -32, -52, 0, -22); x.bezierCurveTo(32, -52, 58, -2, 0, 36); x.stroke(); }
+      else if (p.k === 'B') { x.arc(0, -38, 13, 0, 7); x.moveTo(-26, 46); x.lineTo(-20, -8); x.quadraticCurveTo(0, -20, 20, -8); x.lineTo(26, 46); x.stroke(); x.strokeStyle = '#C2603A'; x.beginPath(); [[0, 6, 18], [1.6, 6, 18], [3.2, 6, 18], [4.7, 6, 18]].forEach(([a, r0, r1]) => { x.moveTo(Math.cos(a) * r0, 8 + Math.sin(a) * r0); x.lineTo(Math.cos(a) * r1, 8 + Math.sin(a) * r1); }); x.stroke(); }
+      else if (p.k === 'H') { x.arc(0, 0, 34, -0.3, Math.PI * 1.55); x.stroke(); x.beginPath(); x.moveTo(30, -26); x.lineTo(34, -4); x.lineTo(12, -8); x.stroke(); }
+      else if (p.k === 'N') { x.font = '700 84px Alegreya, Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(p.t.slice(0, 1), 0, 6); }
+      else { x.moveTo(-40, 10); x.bezierCurveTo(-20, -30, -10, 40, 8, 0); x.bezierCurveTo(22, -28, 30, 30, 42, -8); x.stroke(); }
+      x.restore();
+    });
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(1 / 1.5, 1 / 1.5); t.offset.set(0.5, 0.5);
+    return t;
+  }
+  const meshes = {}, M = {};
+  function pieceMesh(p) {
+    if (meshes[p.id]) return meshes[p.id];
+    const cap = new THREE.MeshToonMaterial({ gradientMap: gm, map: faceTex(p) }), side = toon({ color: KIND[p.k].c });
+    const m = new THREE.Mesh(PG[p.slot], [cap, side]); m.userData.id = p.id; m.rotation.order = 'YXZ'; scene.add(m); meshes[p.id] = m;
+    M[p.id] = { pos: V(p.at), s: 0.01, ry: 0, rx: 0, sc: 1 };
+    return m;
+  }
+  function dropMesh(id) { const m = meshes[id]; if (!m) return; scene.remove(m); m.material.forEach((mt) => { if (mt.map) mt.map.dispose(); mt.dispose(); }); delete meshes[id]; delete M[id]; }
+
+  /* ---------- frames: a picture frame, its stamp ---------- */
+  const frameM = toon({}), frameBackM = toon({}), stampTexCache = {};
+  function stampTex(text) {
+    if (stampTexCache[text]) return stampTexCache[text];
+    const t = canvasTex(512, 160, (x) => {
+      x.clearRect(0, 0, 512, 160); x.strokeStyle = '#C2603A'; x.fillStyle = 'rgba(246,241,231,.92)'; x.lineWidth = 10;
+      x.beginPath(); x.roundRect(10, 12, 492, 136, 22); x.fill(); x.stroke(); x.lineWidth = 4; x.beginPath(); x.roundRect(26, 28, 460, 104, 14); x.stroke();
+      x.fillStyle = '#C2603A'; x.textAlign = 'center'; x.textBaseline = 'middle'; let size = 68; x.font = `700 ${size}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+      while (x.measureText(text).width > 430 && size > 26) { size -= 3; x.font = `700 ${size}px "Atkinson Hyperlegible", system-ui, sans-serif`; }
+      x.fillText(text, 256, 84);
+    });
+    stampTexCache[text] = t; return t;
+  }
+  const FO = {};
+  function frameObj(f) {
+    if (FO[f.id]) return FO[f.id];
+    const g = new THREE.Group(); scene.add(g);
+    const bar = (w, h, x, y) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.18), frameM); b.position.set(x, y, 0); g.add(b); };
+    bar(2.44, 0.2, 0, 1.12); bar(2.44, 0.2, 0, -1.12); bar(0.2, 2.44, -1.12, 0); bar(0.2, 2.44, 1.12, 0);
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.1), frameBackM); back.position.z = -0.08; g.add(back);
+    const stamp = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.47), new THREE.MeshBasicMaterial({ map: stampTex(f.stamp), transparent: true, depthWrite: false }));
+    stamp.position.set(0.42, -0.9, 0.2); stamp.rotation.z = -0.14; stamp.renderOrder = 3; g.add(stamp);
+    FO[f.id] = { g, stamp, s: 0.01, st: 0, text: f.stamp, pos: V(f.at), ry: f.ry };
+    return FO[f.id];
+  }
+  function dropFrame(id) { const o = FO[id]; if (!o) return; scene.remove(o.g); delete FO[id]; }
+
+  /* ---------- puzzle-box lids: the picture on the box is a mental model ---------- */
+  const LIDBG = { secure: '#CFE0D9', avoid: '#E2E6E3', amb: '#EFE2C9', dis: '#E7DCE2', blank: '#E8ECE9', hug: '#D6E6DE', earned: '#CFE0D9', child: '#E8ECE9' };
+  const LIDSIDE = { secure: 0x1E4D47, avoid: 0x8FA39C, amb: 0xC9A877, dis: 0x9C7C8C, blank: 0xBFCBC4, hug: 0x7FA89C, earned: 0x1E4D47, child: 0x9FBDB2 };
+  function lidTex(l) {
+    return canvasTex(512, 372, (x) => {
+      x.fillStyle = LIDBG[l.kind] || '#E8ECE9'; x.fillRect(0, 0, 512, 372);
+      x.strokeStyle = '#1E4D47'; x.lineWidth = 8; x.strokeRect(10, 10, 492, 352);
+      x.fillStyle = '#1E4D47'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      let size = 54; x.font = `700 ${size}px Alegreya, Georgia, serif`; while (x.measureText(l.title).width > 450 && size > 28) { size -= 3; x.font = `700 ${size}px Alegreya, Georgia, serif`; }
+      x.fillText(l.title, 256, 58);
+      if (l.sub) { let s2 = 30; x.font = `700 ${s2}px "Atkinson Hyperlegible", system-ui, sans-serif`; while (x.measureText(l.sub).width > 460 && s2 > 18) { s2 -= 2; x.font = `700 ${s2}px "Atkinson Hyperlegible", system-ui, sans-serif`; } x.fillStyle = '#A54A2A'; x.fillText(l.sub, 256, 330); }
+      /* the picture on the lid: simple, faceless figures */
+      x.save(); x.translate(256, 196); x.scale(1.5, 1.5); x.lineCap = 'round'; x.lineJoin = 'round';
+      const person = (px, py, s, col) => { x.fillStyle = col; x.beginPath(); x.arc(px, py - 62 * s, 17 * s, 0, 7); x.fill(); x.beginPath(); x.roundRect(px - 20 * s, py - 42 * s, 40 * s, 84 * s, 18 * s); x.fill(); };
+      const block = (px, py) => { x.fillStyle = '#C2603A'; x.fillRect(px - 14, py - 14, 28, 28); };
+      const arrow = (x0, y0, x1, y1) => { x.strokeStyle = '#C2603A'; x.lineWidth = 7; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke(); const a = Math.atan2(y1 - y0, x1 - x0); x.beginPath(); x.moveTo(x1, y1); x.lineTo(x1 - 16 * Math.cos(a - 0.5), y1 - 16 * Math.sin(a - 0.5)); x.moveTo(x1, y1); x.lineTo(x1 - 16 * Math.cos(a + 0.5), y1 - 16 * Math.sin(a + 0.5)); x.stroke(); };
+      const G = '#1E4D47', S = '#B78F52';
+      if (l.kind === 'secure' || l.kind === 'earned') { person(-70, 20, 1, G); person(-18, 48, 0.62, S); block(90, 70); arrow(10, 20, 64, 52); }
+      else if (l.kind === 'avoid') { person(-90, 20, 1, G); person(50, 48, 0.62, S); block(100, 70); block(10, 76); }
+      else if (l.kind === 'amb') { person(-30, 20, 1, G); person(10, 48, 0.62, S); x.strokeStyle = '#C2603A'; x.lineWidth = 5; [[46, -6], [56, 18], [44, 40]].forEach(([a, b]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(a + 14, b - 6); x.lineTo(a + 6, b + 8); x.lineTo(a + 20, b + 2); x.stroke(); }); block(110, 72); }
+      else if (l.kind === 'dis') { person(-100, 20, 1, G); person(10, 48, 0.62, S); arrow(-8, -26, -58, -26); arrow(28, -26, 78, -26); }
+      else if (l.kind === 'hug') { person(-24, 20, 1, G); person(18, 44, 0.62, S); x.fillStyle = '#C2603A'; x.beginPath(); x.arc(118, -62, 26, 0, 7); x.fill(); x.fillStyle = LIDBG.hug; x.beginPath(); x.arc(130, -70, 22, 0, 7); x.fill(); }
+      else if (l.kind === 'child') { person(0, 44, 0.62, S); }
+      else { x.fillStyle = '#1E4D47'; x.font = '700 120px Alegreya, Georgia, serif'; x.fillText('?', 0, 20); }
+      x.restore();
+    });
+  }
+  const LO = {};
+  function lidObj(l) {
+    const key = l.kind + '|' + l.title + '|' + l.sub;
+    if (LO[l.id] && LO[l.id].key === key) return LO[l.id];
+    if (LO[l.id]) { scene.remove(LO[l.id].m); LO[l.id].m.material.forEach((mt) => mt.dispose()); }
+    const side = toon({ color: LIDSIDE[l.kind] || 0xBFCBC4 }), front = new THREE.MeshToonMaterial({ gradientMap: gm, map: lidTex(l) });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.6, 0.22), [side, side, side, side, front, side]); m.userData.lid = l.id; scene.add(m);
+    const prev = LO[l.id]; LO[l.id] = { m, key, s: prev ? prev.s : 0.01, pos: prev ? prev.pos : V(l.at) };
+    return LO[l.id];
+  }
+  function dropLid(id) { const o = LO[id]; if (!o) return; scene.remove(o.m); o.m.material.forEach((mt) => { if (mt.map) mt.map.dispose(); mt.dispose(); }); delete LO[id]; }
+
+  function theme() {
+    const d = isDark();
+    floorM.color.set(d ? 0x16282A : 0xEDE6D6); rugM.color.set(d ? 0x24403B : 0xDCE6E0); riverMid.color.set(d ? 0x7FB5A8 : 0x1E4D47);
+    youM.color.set(d ? 0x7FB5A8 : 0x1E4D47); headM.color.set(d ? 0xE6DCC8 : 0xE9DCC4); woodM.color.set(d ? 0x7FB5A8 : 0x1E4D47);
+    seaM.color.set(d ? 0x7FB5A8 : 0x1E4D47); frameM.color.set(d ? 0x7FB5A8 : 0x1E4D47); frameBackM.color.set(d ? 0x11201E : 0xF6F1E7);
+  }
+  theme();
+
+  /* ---------- labels: HTML chips placed over the 3D ---------- */
+  const labRoot = $('#labels'), labEls = {}, wp = new THREE.Vector3();
+  function lab(key, tag = 'span') { if (!labEls[key]) { const e = document.createElement(tag); if (tag === 'button') e.type = 'button'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function drawLabels(vr) {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, Lb = [];
+    if (ST.zones) { Lb.push(['z:then', new THREE.Vector3(THEN, 0.05, 2.5), 'Your childhood', 'zone', {}]); Lb.push(['z:now', new THREE.Vector3(NOW, 0.05, 2.5), 'Tonight', 'zone', {}]); }
+    if (ST.seaLab && seaS.s > 0.5) Lb.push(['sea', seaS.pos.clone().add(new THREE.Vector3(0, 1.35, 0)), 'Hippocampus', 'ttl', {}]);
+    for (const f of ST.frames) { const o = FO[f.id]; if (!o || o.s < 0.5 || !f.title) continue; Lb.push(['f:' + f.id, o.pos.clone().add(new THREE.Vector3(0, 1.45 * (f.s || 1), 0)), f.title, 'ttl', {}]); }
+    for (const l of ST.lids) { const o = LO[l.id]; if (!o || o.s < 0.5 || !l.btn) continue; Lb.push(['l:' + l.id, o.pos.clone().add(new THREE.Vector3(0, -1.0 * (l.s || 1), 0.2)), l.title, 'lid' + (l.on ? ' on' : ''), { lid: l.id }]); }
+    for (const p of ST.pieces) {
+      const st = M[p.id]; if (!st || st.s < 0.5 || !p.show) continue;
+      if (!(p.lab || p.glow) || (p.fr && !p.glow && !ST.labPlaced)) continue;
+      if ((ST.cam === 'wide' || ST.cam === 'gen' || ST.cam === 'gen6') && !p.glow) continue;
+      Lb.push(['p:' + p.id, st.pos.clone().add(new THREE.Vector3(0, 0.62 * st.sc, 0)), p.t, 'pc' + (p.glow ? ' lit' : ''), { pc: p.id, color: hexCss(KIND[p.k].c) }]);
+    }
+    if (ST.note) Lb.push(['note', V(ST.note.at), ST.note.t, 'note', {}]);
+    const on = new Set(Lb.map((l) => l[0]));
+    for (const key in labEls) if (!on.has(key)) labEls[key].style.display = 'none';
+    const placed = [];
+    for (const [key, pos, t, cls, o] of Lb) {
+      const e = lab(key, o.pc || o.lid ? 'button' : 'span');
+      if (o.pc && !e.onclick) e.onclick = () => onPiece && onPiece(o.pc);
+      if (o.lid && !e.onclick) e.onclick = () => onLid && onLid(o.lid);
+      const html = o.pc ? `<i style="background:${o.color}"></i>${esc(t)}` : esc(t);
+      if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+      const c = 'lab ' + cls; if (e.className !== c) e.className = c;
+      wp.copy(pos).project(cam);
+      if (wp.z > 1 || wp.z < -1) { e.style.display = 'none'; continue; }
+      const sx = (wp.x + 1) / 2 * W, sy = (1 - wp.y) / 2 * H;
+      e.style.display = o.pc ? 'inline-flex' : 'block';
+      const w = e.offsetWidth, hgt = e.offsetHeight || 26;
+      if (sx < vr.x - w / 2 || sx > vr.x + vr.w + w / 2 || sy < vr.y - 10 || sy > vr.y + vr.h + 10) { e.style.display = 'none'; continue; }
+      let px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, sx - w / 2)));
+      let py = Math.round(Math.min(vr.y + vr.h - hgt - 6, Math.max(vr.y + 56, sy - hgt / 2)));
+      for (let guard = 0; guard < 8; guard++) { let hit = false; for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) { py = r.y + r.h + 4; hit = true; } if (!hit) break; }
+      py = Math.min(vr.y + vr.h - hgt - 6, py);
+      placed.push({ x: px, y: py, w, h: hgt });
+      e.style.transform = `translate(${px}px,${py}px)`;
+    }
+  }
+
+  /* ---------- turning it: drag, pinch, wheel, keys; a tap picks a piece or a lid ---------- */
+  let drag = null, downAt = null; const ptrs = new Map(); let pinch = null;
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  cv.addEventListener('pointerdown', (e) => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); downAt = { x: e.clientX, y: e.clientY }; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; } else drag = { x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) ST.zoom = clamp(pinch.z * pinch.d / d, 0.5, 2.2); turned(); return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    ST.ayaw -= dx * 0.0065; ST.el = clamp(ST.el + dy * 0.004, 0.02, 1.3); turned();
+  });
+  const endPtr = (e) => {
+    const was = ptrs.size; ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null;
+    if (e.type === 'pointerup' && was === 1 && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 7) {
+      const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, cam);
+      const objs = [...Object.values(meshes), ...Object.values(LO).map((o) => o.m)]; sea.traverse((o) => { if (o.isMesh) objs.push(o); });
+      const hit = ray.intersectObjects(objs, false).find((h) => h.object.visible);
+      if (!hit) return;
+      if (hit.object.userData.sea) caption('<b>The hippocampus.</b> Here it’s a seahorse, because that’s its shape. It fits loose pieces together.', 3600);
+      else if (hit.object.userData.lid) onLid && onLid(hit.object.userData.lid);
+      else if (onPiece) onPiece(hit.object.userData.id);
+    }
+  };
+  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 1.08 : 0.92), 0.5, 2.2); turned(); }, { passive: false });
+  cv.addEventListener('keydown', (e) => {
+    const k = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key];
+    if (k) { ST.ayaw += k; turned(); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { ST.el = clamp(ST.el + (e.key === 'ArrowUp' ? 0.06 : -0.06), 0.02, 1.3); turned(); e.preventDefault(); }
+    if (e.key === '+' || e.key === '=') { ST.zoom = clamp(ST.zoom * 0.9, 0.5, 2.2); e.preventDefault(); }
+    if (e.key === '-') { ST.zoom = clamp(ST.zoom * 1.1, 0.5, 2.2); e.preventDefault(); }
+  });
+
+  /* ---------- camera: keep the model inside the part of the screen the panel leaves free ---------- */
+  let vfov = 40;
+  function wantFov() { const vr = visibleRect(), H = Math.max(1, sceneEl.clientHeight); return clamp(2 * Math.atan(Math.tan(20 * D2R) * H / vr.h) / D2R, 20, 150); }
+  function fitDist(r) { const vr = visibleRect(), tv = Math.tan(20 * D2R), half = Math.min(20 * D2R, Math.atan(tv * vr.w / vr.h)); return r / Math.sin(half); }
+  const camPos = new THREE.Vector3(0, 6, 12), camLook = new THREE.Vector3(0, 1.5, 0), camT = new THREE.Vector3(0, 1.5, 0);
+  let smAy = ST.ayaw, smEl = ST.el, smZ = 1, smR = 4;
+  function goal() {
+    const c = CAMS[ST.cam] || CAMS.bed, d = fitDist(smR) * smZ;
+    return [camT.clone().add(new THREE.Vector3(Math.sin(smAy) * Math.cos(smEl) * d, Math.sin(smEl) * d, Math.cos(smAy) * Math.cos(smEl) * d)), camT];
+  }
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    const vr = visibleRect(); cam.aspect = W / H; cam.fov = vfov;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { vfov = wantFov(); fit(); };
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(sceneEl);
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(panel);
+
+  /* ---------- the reunion (DM-0772, DM-0774, BS-0634, BS-0636, BS-0643, BS-0647) ----------
+     Keyframes in playroom coordinates: [time s, x, z, facing]. Facing 0 = toward you. */
+  const DOOR = [1.95, -1.25], OUT = [2.7, -1.9], TOYS = [-0.45, 0.7], P0 = [0.05, -0.35];
+  const PARENT_KF = [[0, ...P0, 0.6], [0.4, ...P0, 2.2], [1.8, ...DOOR, 2.4], [2.3, ...OUT, 2.4], [4.2, ...OUT, -0.8], [4.7, ...DOOR, -0.8], [5.6, 1.05, -0.35, -1.6]];
+  const T_KF = {
+    secure: [[0, ...TOYS, 0.2], [2.4, ...TOYS, 0.2], [3.0, ...TOYS, 1.9], [5.6, ...TOYS, 1.9], [6.6, 0.75, -0.2, 1.6], [7.8, 0.75, -0.2, 1.6], [8.9, ...TOYS, -1.2], [9.6, ...TOYS, 0.2]],
+    avoid: [[0, ...TOYS, 0.2], [5.6, ...TOYS, 0.2], [6.2, ...TOYS, -1.4], [9.6, -0.7, 0.75, -1.4]],
+    amb: [[0, ...TOYS, 0.2], [2.4, ...TOYS, 0.2], [3.0, ...TOYS, 1.9], [5.6, ...TOYS, 1.9], [6.6, 0.8, -0.22, 1.6], [9.6, 0.8, -0.22, 1.6]],
+    dis: [[0, ...TOYS, 0.2], [2.4, ...TOYS, 0.2], [3.0, ...TOYS, 1.9], [5.6, ...TOYS, 1.9], [6.3, 0.1, 0.12, 1.7], [6.8, 0.1, 0.12, 1.7], [7.4, 0.1, 0.12, -1.0], [9.6, 0.1, 0.12, -1.0]]
+  };
+  const PARENT_KF_AV = PARENT_KF.concat([[7.2, 0.35, -0.05, -2.0]]);
+  function kf(track, t) {
+    if (t <= track[0][0]) return track[0].slice(1);
+    for (let i = 0; i < track.length - 1; i++) { const a = track[i], b = track[i + 1]; if (t <= b[0]) { const u = ease((t - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], u), lerp(a[2], b[2], u), lerp(a[3], b[3], u)]; } }
+    return track[track.length - 1].slice(1);
+  }
+  function reunionPose(now) {
+    const r = ST.reunion; if (!r) return null;
+    const t = RM ? 99 : (now - r.t0) / 1000, pk = kf(r.kind === 'avoid' ? PARENT_KF_AV : PARENT_KF, t), tk = kf(T_KF[r.kind], t);
+    const gone = t > 2.25 && t < 4.25;
+    let jx = 0, jy = 0;
+    if (r.kind === 'amb' && t > 6.6 && !RM) { jx = Math.sin(t * 22) * 0.025; jy = Math.abs(Math.sin(t * 9)) * 0.05; }
+    if (r.kind === 'secure' && t > 9.6 && !RM) jy = Math.abs(Math.sin(t * 5)) * 0.04;
+    if (r.t !== Math.floor(t)) { r.t = Math.floor(t); if (r.onTick) r.onTick(t); }
+    return { parent: { x: THEN + pk[0], z: pk[1], ry: pk[2], s: gone ? 0 : 1 }, toddler: { x: THEN + tk[0] + jx, z: tk[1], ry: tk[2], s: 1, y: jy }, t };
+  }
+
+  /* ---------- the frame ---------- */
+  let lastT = performance.now(), darkSeen = isDark();
+  const tmp = new THREE.Vector3(), B = new THREE.Vector3(), Q = new THREE.Quaternion(), YA = new THREE.Vector3(0, 1, 0);
+  function slotWorld(f, slot, out) { const o = FO[f.id], s = f.s || 1, [sx, sy] = SLOT[slot]; out.set(sx * s, sy * s, 0.03 * s).applyAxisAngle(YA, o ? o.ry : f.ry).add(o ? o.pos : V(f.at)); return out; }
+  function frameFn(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    const k = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+    if (isDark() !== darkSeen) { darkSeen = isDark(); theme(); }
+    const c = CAMS[ST.cam] || CAMS.bed;
+    smAy += (ST.ayaw - smAy) * k(5); smEl += (ST.el - smEl) * k(5); smZ += (ST.zoom - smZ) * k(6); smR += (c.r - smR) * k(2.6);
+    camT.lerp(tmp.set(...c.t), k(2.6));
+    const fw = wantFov(); if (Math.abs(fw - vfov) > 0.05) { vfov += (fw - vfov) * k(6); fit(); }
+    const q = now / 1000;
+
+    /* night light */
+    const lt = ST.light ? 1 : 0; glow.intensity += (lt * 2.2 - glow.intensity) * k(3); lampM.emissive.setRGB(0.55 * glow.intensity / 2.2, 0.38 * glow.intensity / 2.2, 0.12 * glow.intensity / 2.2);
+    kid.visible = ST.fig.child !== 0; kidHead.position.y = 0.62 + (RM ? 0 : Math.sin(q * 1.3) * 0.01);
+
+    /* figures */
+    const pose = reunionPose(now);
+    for (const name in FIG) {
+      const g = FIG[name], st = FS[name]; let want = ST.fig[name];
+      if (pose && pose[name]) want = pose[name];
+      if (!want) { st.s += (0 - st.s) * k(8); g.visible = st.s > 0.02; g.scale.setScalar(Math.max(0.01, st.s)); continue; }
+      const wx = want.at ? want.at[0] : want.x, wz = want.at ? want.at[1] : want.z, ws = want.s === undefined ? 1 : want.s;
+      if (pose && pose[name]) { st.x = wx; st.z = wz; st.ry = want.ry; } else { st.x += (wx - st.x) * k(3); st.z += (wz - st.z) * k(3); st.ry += ((want.ry || 0) - st.ry) * k(4); }
+      st.s += (ws - st.s) * k(pose ? 14 : 6);
+      g.position.set(st.x, (want.y || 0), st.z); g.rotation.y = st.ry; g.scale.setScalar(Math.max(0.01, st.s)); g.visible = st.s > 0.02;
+    }
+
+    /* the seahorse */
+    const sOn = ST.sea.on ? 1 : 0; seaS.s += (sOn - seaS.s) * k(4);
+    seaS.pos.lerp(tmp.set(...ST.sea.at), k(2.2));
+    sea.visible = seaS.s > 0.02; sea.scale.setScalar(Math.max(0.01, seaS.s) * 0.62);
+    sea.position.set(seaS.pos.x, seaS.pos.y - 0.45 + (RM ? 0 : Math.sin(q * 1.6) * 0.08), seaS.pos.z);
+    const fx = ST.sea.face !== undefined ? ST.sea.face : Math.atan2(camPos.x - seaS.pos.x, camPos.z - seaS.pos.z) + Math.PI;
+    sea.rotation.set(0, fx + (RM ? 0 : Math.sin(q * 0.9) * 0.15), RM ? 0 : Math.sin(q * 1.6 + 1) * 0.06);
+
+    /* frames */
+    const wantF = new Set();
+    for (const f of ST.frames) {
+      wantF.add(f.id); const o = frameObj(f);
+      if (o.text !== f.stamp) { o.text = f.stamp; o.stamp.material.map = stampTex(f.stamp); o.stamp.material.needsUpdate = true; }
+      o.pos.lerp(tmp.set(...f.at), k(3)); o.ry += (f.ry - o.ry) * k(4);
+      o.s += ((f.show ? 1 : 0) - o.s) * k(5); const sc = Math.max(0.01, o.s) * (f.s || 1);
+      o.g.position.copy(o.pos); o.g.rotation.y = o.ry; o.g.scale.setScalar(sc); o.g.visible = o.s > 0.02;
+      const stWant = f.stampOn ? 1 : 0; o.st += (stWant - o.st) * k(f.stampOn ? 9 : 14);
+      o.stamp.visible = o.st > 0.05; o.stamp.scale.setScalar(o.st > 0.05 ? lerp(2.1, 1, o.st) : 0.01); o.stamp.material.opacity = o.st;
+    }
+    for (const id in FO) if (!wantF.has(id)) dropFrame(id);
+
+    /* lids */
+    const wantL = new Set();
+    for (const l of ST.lids) {
+      wantL.add(l.id); const o = lidObj(l);
+      o.pos.lerp(tmp.set(...l.at), k(3)); o.s += ((l.show ? 1 : 0) - o.s) * k(5);
+      o.m.position.copy(o.pos); if (!RM) o.m.position.y += Math.sin(q * 1.1 + l.at[0]) * 0.04;
+      o.m.rotation.set(-0.12 - (l.tilt || 0), l.ry, 0); o.m.scale.setScalar(Math.max(0.01, o.s) * (l.s || 1) * (l.on ? 1.08 : 1)); o.m.visible = o.s > 0.02;
+    }
+    for (const id in LO) if (!wantL.has(id)) dropLid(id);
+
+    /* pieces */
+    const want = new Set(ST.pieces.map((p) => p.id));
+    ST.pieces.forEach((p, i) => {
+      const m = pieceMesh(p), st = M[p.id];
+      const f = p.fr ? fr(p.fr) : null;
+      let ry, rx = 0, sc = 1;
+      if (f) { slotWorld(f, p.slot, B); ry = FO[f.id] ? FO[f.id].ry : f.ry; sc = f.s || 1; }
+      else {
+        B.set(...p.at); if (!RM) { B.y += Math.sin(q * 1.2 + i * 1.7) * 0.09; B.x += Math.sin(q * 0.7 + i) * 0.05; }
+        ry = Math.atan2(camPos.x - B.x, camPos.z - B.z) + (RM ? 0 : Math.sin(q * 0.8 + i * 2) * 0.35); rx = RM ? 0 : Math.sin(q * 1.1 + i) * 0.15;
+      }
+      if (p.anim) { st.pos.lerp(B, k(5.5)); if (st.pos.distanceTo(B) < 0.02) p.anim = 0; } else st.pos.lerp(B, k(7));
+      st.s += ((p.show ? 1 : 0) - st.s) * k(6); st.sc += (sc - st.sc) * k(5);
+      let dy = ry - st.ry; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); st.ry += dy * k(f ? 8 : 4); st.rx += (rx - st.rx) * k(4);
+      m.position.copy(st.pos); m.rotation.set(st.rx, st.ry, 0);
+      m.scale.setScalar(Math.max(0.01, st.s) * st.sc * (p.glow ? 1.12 : 1)); m.visible = st.s > 0.03;
+      m.material[1].emissive && m.material[1].emissive.setRGB(p.glow ? 0.25 : 0, p.glow ? 0.12 : 0, p.glow ? 0.05 : 0);
+    });
+    for (const id in meshes) if (!want.has(id)) dropMesh(id);
+
+    /* camera */
+    const [gp, gl] = goal(); camPos.lerp(gp, k(4)); camLook.lerp(gl, k(5));
+    cam.position.copy(camPos); cam.lookAt(camLook);
+    R.render(scene, cam);
+    drawLabels(visibleRect());
+    requestAnimationFrame(frameFn);
+  }
+
+  X.ready = true;
+  X.snap = () => {
+    const c = CAMS[ST.cam] || CAMS.bed; smAy = ST.ayaw; smEl = ST.el; smZ = ST.zoom; smR = c.r; camT.set(...c.t);
+    const [p, l] = goal(); camPos.copy(p); camLook.copy(l);
+  };
+  X.pieceSnap = () => {
+    ST.pieces.forEach((p) => { pieceMesh(p); const st = M[p.id], f = p.fr ? fr(p.fr) : null; if (f) { frameObj(f); FO[f.id].pos.set(...f.at); FO[f.id].ry = f.ry; slotWorld(f, p.slot, st.pos); st.sc = f.s || 1; } else st.pos.set(...p.at); st.s = p.show ? 1 : 0; p.anim = 0; });
+    for (const id in meshes) if (!ST.pieces.find((q) => q.id === id)) dropMesh(id);
+    for (const f of ST.frames) { const o = frameObj(f); o.pos.set(...f.at); o.ry = f.ry; o.s = f.show ? 1 : 0; o.st = f.stampOn ? 1 : 0; }
+    for (const id in FO) if (!ST.frames.find((f) => f.id === id)) dropFrame(id);
+    for (const l of ST.lids) { const o = lidObj(l); o.pos.set(...l.at); o.s = l.show ? 1 : 0; }
+    for (const id in LO) if (!ST.lids.find((l) => l.id === id)) dropLid(id);
+    seaS.pos.set(...ST.sea.at); seaS.s = ST.sea.on ? 1 : 0;
+    for (const name in FIG) { const w = ST.fig[name]; if (w) { FS[name].x = w.at[0]; FS[name].z = w.at[1]; FS[name].ry = w.ry || 0; FS[name].s = w.s === undefined ? 1 : w.s; } else FS[name].s = 0; }
+  };
+  vfov = wantFov(); fit(); X.snap(); X.pieceSnap();
+  requestAnimationFrame(frameFn);
+  return true;
+}
+function turned() { X.turned = true; $('#hint').style.opacity = 0; onTurn && onTurn(); }
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const done = {};
+let sceneChoice = -1; /* what the reader chose at 8:00; kept only while the page is open */
+const CHOICES = ['Tell yourself you’re just tired', 'Decide your child just likes your partner more', 'Stop and ask: “Does this reaction make sense?”'];
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; }
+function hold(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+let resetTo = null;
+$('#reset').onclick = () => { if (resetTo) resetTo(); };
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const deeper = (html) => `<button type="button" class="link deepbtn" aria-expanded="false">Go deeper</button><div class="deep" hidden>${html}</div>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? 'Go deeper' : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* ---------- setting the scene ---------- */
+const YOU_BED = { at: [NOW - 0.02, -0.3], ry: -Math.PI / 2 }, YOU_DOOR = { at: [NOW + 1.3, -0.7], ry: 2.6 }, YOU_FRONT = { at: [NOW + 0.15, 0.8], ry: 0.25 };
+const PARENT_HOME = { at: [THEN + 0.05, -0.35], ry: 0.6 }, TODDLER_HOME = { at: [THEN - 0.45, 0.7], ry: 0.2 };
+function GEN(pre, lab) { return ['P', 'E', 'B', 'H'].map((k, i) => ({ id: pre + i, k, slot: i, t: KIND[k].n, lab: lab ? 1 : 0 })); }
+const defaultPiece = (id) => { const p = pc(id); if (!p) return; caption(`<b>${KIND[p.k].n}:</b> ${esc(p.t)}${p.fr ? '' : '<br>Time stamp: none.'}`, 3400); };
+function stage(o = {}) {
+  stopTweens();
+  const c = CAMS[o.cam || 'bed'];
+  Object.assign(ST, {
+    cam: o.cam || 'bed', ayaw: c.yaw, el: c.el, zoom: 1,
+    pieces: o.pieces || [], frames: o.frames || [], lids: o.lids || [],
+    sea: Object.assign({ on: 0, at: [NOW + 1.6, 3.2, 0.6] }, o.sea || {}),
+    fig: Object.assign({ you: YOU_BED, child: 1 }, o.fig || {}),
+    light: o.light ? 1 : 0, reunion: null, zones: o.zones ? 1 : 0, seaLab: o.seaLab ? 1 : 0, labPlaced: o.labPlaced ? 1 : 0, note: o.note || null
+  });
+  onPiece = defaultPiece; onLid = null; onTurn = null; dirty();
+  resetTo = () => { const cc = CAMS[ST.cam]; ST.ayaw = cc.yaw; ST.el = cc.el; ST.zoom = 1; dirty(); };
+}
+function setCam(name) { ST.cam = name; const c = CAMS[name]; ST.ayaw = c.yaw; ST.el = c.el; ST.zoom = 1; dirty(); }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  });
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+function checks(ul, n, onAll) { const li = [...ul.children], ok = Array(n).fill(0); return (k) => { if (ok[k]) return; ok[k] = 1; li[k].classList.add('ok'); if (ok.every(Boolean)) onAll && onAll(); }; }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback, onRight] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; r[4] && r[4](); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* chips you pick from: each is [label, right?, feedback, onRight] */
+function chips(el, list, onAllRight) {
+  el.innerHTML = `<div class="chips">${list.map((c, i) => `<button type="button" class="opt" data-i="${i}">${c[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el); let need = list.filter((c) => c[1]).length;
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const c = list[+b.dataset.i]; if (b.disabled) return;
+    fb.textContent = c[2]; reveal(fb);
+    if (c[1]) { b.classList.add('right'); b.disabled = true; c[3] && c[3](); if (--need === 0) onAllRight && onAllRight(); }
+    else { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+const got = () => { const g = $('#got'); if (!g) return; g.hidden = false; later(() => reveal(g), 200); };
+
+/* ---------- the screens ---------- */
+const S = [];
+
+/* Quick check on Chapter 8, and the three things a new reader needs (WBC-0296, BS-0184, MT-0011, DM3S-0022) */
+S.push({ id: 'check', name: 'Quick check', next: '8:00', gate: true,
+  html: () => `<h2>Quick check: Chapter 8</h2>
+  <p class="key">Before bedtime, one question about 6:15.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>The day so far.</b> You’re the main character. At lunch, your evening plans with your partner fell through, and you argued. At 6:15 they came home late and asked how you were, and you said “Fine.” Under that one word was a whole pile, and one feeling in it, hurt, was much bigger than the rest.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>Two ideas from earlier.</b> In Chapter 8, you checked inside a moment for four kinds of things: sensations, images, feelings and thoughts. In Chapter 3, your fist was a model of the brain. The thumb was the brain’s emotional area, and one part of it, the hippocampus, is a star of this chapter.</p>
+   <p class="small" style="margin:0">New words? Tap <b>Words</b> at the top right of the picture, any time.</p></div>
+  <p><a class="link" href="08-sift.html" data-turn="prev" data-num="8" data-title="SIFT: Name It to Tame It">Back to Chapter 8</a></p>`,
+  enter() { stage({ cam: 'bed', light: 1 }); },
+  bind() { quiz($('#q'), 'At 6:15 you sifted “Fine.” What four kinds of things did you sort?', [
+    ['Sad, mad, scared and glad', 'Those are all feelings: one kind out of four. Try again.'],
+    ['Sensations, images, feelings and thoughts', 'Yes: SIFT. And one feeling in the pile, hurt, was much bigger than the moment. This chapter asks where a feeling like that can come from.', true],
+    ['Past, present, future and dreams', 'Not quite. Think of the four bowls: S, I, F, T. Try again.']], () => pass()); } });
+
+/* The scene: 8:00 (written for the book; the hurt that doesn't fit is the books' own example, WBC-0263) */
+S.push({ id: 'scene', name: '8:00', next: 'The gist', gate: true,
+  html: () => `<h2>8:00</h2>
+  <p>Bedtime. Bath, teeth, pajamas: done. Your child is in bed, the night-light is on, and you’re at the bedside with the book.</p>
+  <div class="try" id="pl"><b>Play the moment</b><p class="small">It has a quiet night-light tune. Sound is up to you.</p>
+   <div class="row" style="margin-top:6px"><button type="button" class="btn" id="ws">With sound</button><button type="button" class="btn ghost" id="ns">Without sound</button></div></div>
+  <div class="lines" id="ln" hidden>
+   <p class="wait">Your child looks up at you. They want your partner to read tonight. Not you.</p>
+   <p class="wait">It stings. Way more than it should.</p>
+   <p class="said wait"><span>You</span>“Fine. Go ask them, then.”</p>
+   <p class="wait">It comes out sharp. Their face falls. You walk out to the hall, cheeks hot.</p>
+   <p class="wait"><button type="button" class="link" id="again" style="padding-left:0">Play it again</button></p></div>
+  <div class="try" id="q" hidden></div>`,
+  enter() { stage({ cam: 'bed', pieces: loose(TONIGHT, [NOW + 0.35, 2.55, 0.35]).map((p) => Object.assign(p, { show: 0 })) }); },
+  bind() {
+    const lines = [...$('#ln').children];
+    const run = (withSound) => {
+      clearTimers(); setSound(withSound || soundOn); $('#pl').hidden = true; $('#ln').hidden = false;
+      lines.forEach((l) => l.classList.add('wait')); ST.pieces.forEach((p) => (p.show = 0)); ST.fig.you = YOU_BED; ST.light = 1; dirty();
+      let t = 400; if (soundOn) { const ms = playTune('night'); if (ms) heardTune = true; t = ms * 0.55 + 400; }
+      later(() => { lines[0].classList.remove('wait'); }, t);
+      later(() => { lines[1].classList.remove('wait'); ST.pieces.forEach((p, i) => later(() => { p.show = 1; dirty(); }, i * 260)); caption('Four loose pieces. Not one has a date on it.', 4200, true); }, t + 1700);
+      later(() => { lines[2].classList.remove('wait'); }, t + 3700);
+      later(() => { lines[3].classList.remove('wait'); ST.fig.you = YOU_DOOR; dirty(); }, t + 5000);
+      later(() => { lines[4].classList.remove('wait'); const q = $('#q'); if (q.hidden) { q.hidden = false; reveal(q); } }, t + 6200);
+    };
+    $('#ws').onclick = () => run(true); $('#ns').onclick = () => run(false); $('#again').onclick = () => run(false);
+    quiz($('#q'), 'You’re standing in the hall. What do you do next?', CHOICES.map((s) => [s, 'Hold on to that. You’ll come back to it at the end of the chapter.', true]), (i) => { sceneChoice = i; pass(); });
+  } });
+
+/* Layer 1, the gist: start from what everyone knows (CC-0464, WBC-0202, PG-0907, CC-0433, WBC-0225, PIO-0472) */
+S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${layer(1)}<h2>Everyone knows this one</h2>
+  <p class="key">A song or a smell can bring a feeling back before you know why.</p>
+  <p>A song comes on, and you’re somewhere else, years ago. Siegel has songs like that: a few he played over and over at nineteen, visiting his brother. When he hears them now, he’s back in that apartment, feeling all of it.</p>
+  <div class="try" id="lemon"><b>Try it on yourself</b><p id="lin">This takes about half a minute. One line at a time will appear. Let each one sink in before the next comes.</p>
+   <div class="row"><button type="button" class="btn" id="lgo">Start</button><button type="button" class="link" id="lskip" hidden>Skip the pauses</button></div>
+   <div class="slow" id="ls"></div><div class="pace" id="lp" hidden><i></i></div>
+   <div id="lq" hidden></div></div>
+  <div id="g2" hidden>
+   <p>Your mouth remembered without you deciding to remember. Sounds, sights and smells can bring memory back like that, even when you don’t notice what set it off, or where it came from.</p>
+   <p>Siegel’s idea, in one sentence:</p>
+   <p class="gist">Some memories come back as a feeling, a body sense or an urge that seems to be about right now. Fitting the pieces into a story that makes sense loosens their hold, on you and on the people you raise.</p>
+   <div class="try" id="q"></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>A memory can be right there in your awareness and still not feel like a memory. What’s missing is just one thing: the sense that it’s from the past.</p></div>`,
+  enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(TONIGHT, [NOW + 0.35, 2.55, 0.35]) }); },
+  bind() {
+    const LEMON = [
+      ['Read this slowly.', 2800],
+      ['Think of a lemon.', 4500],
+      ['Bright yellow. A little bumpy. Cool and heavy in your hand.', 5500],
+      ['Put it on a board and cut it in half. Juice runs out onto the board.', 6000],
+      ['Lift one half up to your nose. Smell it.', 5000],
+      ['Now bite into it.', 5500],
+      ['Stay with it a moment. Notice your mouth.', 3500]];
+    const ls = $('#ls'), lp = $('#lp'), bar = $('i', lp);
+    let li = 0, running = false, lt = [];
+    const ask = () => { running = false; lp.hidden = true; $('#lskip').hidden = true; $('#lq').hidden = false; reveal($('#lq')); };
+    const line = () => {
+      if (li >= LEMON.length) { ask(); return; }
+      const [t, ms] = LEMON[li++];
+      ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+      const e = document.createElement('p'); e.textContent = t; ls.append(e);
+      requestAnimationFrame(() => e.classList.add('in')); reveal(lp.hidden ? e : lp);
+      bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+      bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+      lt.push(hold(line, ms));
+    };
+    $('#lgo').onclick = () => {
+      if (running) return; running = true; li = 0; ls.innerHTML = ''; $('#lq').hidden = true;
+      $('#lgo').hidden = true; $('#lin').hidden = true; $('#lskip').hidden = false; lp.hidden = false; line();
+    };
+    $('#lskip').onclick = () => {
+      lt.forEach(clearTimeout); lt = []; ls.innerHTML = ''; LEMON.forEach(([t]) => { const e = document.createElement('p'); e.className = 'in'; e.textContent = t; ls.append(e); }); ask();
+    };
+    quiz($('#lq'), 'Did your mouth water, even a little?', [
+      ['Yes', 'Your body remembered lemons. There’s nothing sour there right now.', true],
+      ['A little', 'That little bit is memory too: your body remembering lemons.', true],
+      ['No', 'That happens too. Most people feel at least a little. The idea is the same: a body can remember without you deciding to.', true]],
+    () => { $('#g2').hidden = false; later(() => reveal($('#g2')), 120); });
+    quiz($('#q'), 'Checkpoint: at 8:00, if some of that hurt was old, how would it have felt?', [
+      ['Like remembering something from long ago', 'That’s how a memory feels when it comes with its date. Some don’t. Try again.'],
+      ['Like it was all about right now', 'Yes. An old feeling can show up looking like right now. That’s the gist of this chapter.', true],
+      ['Like nothing at all', 'It was far from nothing: it stung. Try again.']], () => { pass(); got(); });
+  } });
+
+/* Layer 2, the shape (HPE-0963, WBC-0230, DM3S-0069, DM3S-0067, DM3S-0075, PG-0895, BS-0632, PIO-0472, PIO-0474, DM3S-0186) */
+S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
+  html: () => `${layer(2)}<h2>Pieces, a seahorse, a box lid, a story</h2>
+  <p class="key">Here’s the whole chapter in one picture. Zoom out, and it grows, one step at a time.</p>
+  <div class="shape">
+   <p><b>Loose pieces.</b> Memory starts as pieces: what you saw or heard (a perception), what you felt (an emotion), what your body felt (a body sensation), what you did without thinking (a habit). Loose pieces have no date on them, so they feel like now.</p>
+   <p><b>The seahorse.</b> A part of the brain shaped like a seahorse, the hippocampus, fits pieces into a picture with a time stamp. Then it feels like the past.</p>
+   <p><b>The box lid.</b> When similar pictures pile up, your mind sums them up, like the picture on a puzzle box: what to expect next.</p>
+   <p><b>Four lids, and your story.</b> The lids we build with the people who raised us are how we attach. How much sense you’ve made of your own story matters, for you and for your children. And it can change.</p></div>
+  <p class="small">The puzzle is Siegel’s own picture: he calls the hippocampus the “master puzzle-piece assembler.”</p>
+  <div class="try"><b>Try it</b>
+   <ul class="checks" id="ck"><li>Zoom out along the timeline</li><li>Checkpoint: match the parts</li></ul>
+   <div class="row"><button type="button" class="btn" id="zo">Zoom out</button></div>
+   <div id="m" hidden></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>The seahorse isn’t only a picture. The real hippocampus is shaped like one.</p></div>
+  <p class="small" id="stop" hidden>Only need the gist today? <button type="button" class="link" id="skip" style="padding:0;min-height:0">Jump to the wrap-up</button>. The six steps ahead are Layer 3: they go deeper, one idea at a time.</p>`,
+  enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(TONIGHT, [NOW + 0.35, 2.55, 0.35]) }); },
+  bind() {
+    const mark = checks($('#ck'), 2, () => { $('#got').hidden = false; $('#stop').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+    $('#zo').onclick = () => {
+      $('#zo').disabled = true; mark(0);
+      const ex = GEN('x'), f = F({ id: 'ex', at: [NOW + 2.6, 3.0, -0.3], s: 0.75, title: 'A memory', stamp: 'THEN' });
+      ST.pieces.push(...loose(ex, [NOW + 2.6, 3.0, -0.3]).map((p) => Object.assign(p, { lab: 0 })));
+      ST.frames.push(f); setCam('wide'); ST.zones = 1; ST.sea.on = 1; ST.sea.at = [NOW + 4.2, 3.2, 0.2]; dirty();
+      caption('Zooming out: tonight in the middle, your childhood to the left.', 4200);
+      later(() => { assemble(ex.map((p) => p.id), 'ex'); caption('The seahorse fits pieces into a picture, and stamps it: THEN.', 4200); }, 1400);
+      later(() => { ST.lids.push(L({ id: 'boxlid', kind: 'hug', title: 'A box lid', sub: 'What to expect next', at: [NOW + 2.6, 5.1, -0.3], s: 0.75 })); dirty(); caption('Many pictures like it make a box lid: what to expect next.', 4200); }, 3400);
+      later(() => { ST.fig.parent = PARENT_HOME; ST.fig.toddler = TODDLER_HOME; ST.lids.push(L({ id: 'ways', kind: 'blank', title: 'Four ways to attach', at: [THEN, 3.0, 0], s: 0.85 })); dirty(); caption('Back in childhood, the lids from the people who raised you.', 4200); }, 5400);
+      later(() => {
+        const m = $('#m'); m.hidden = false; m.innerHTML = '<p style="margin-top:12px"><b>Checkpoint: what does each part do?</b></p><div id="rows"></div>';
+        sortRows($('#rows'), [
+          ['A loose piece', 0, 'Yes: no date on it, so it feels like now.', 'It has no time stamp. How would that feel? Try again.'],
+          ['A picture with a time stamp', 1, 'Yes: put together, it feels like the past.', 'The stamp says when. Try again.'],
+          ['A box lid', 2, 'Yes: the summary of many pictures, telling you what to expect.', 'Think of the picture on a puzzle box. Try again.'],
+          ['Your story', 3, 'Yes. It can change, and it passes on to your children.', 'Think of the next generation. Try again.']
+        ], ['Feels like now', 'Feels like the past', 'What you expect next', 'Can change, and passes on'], () => mark(1));
+        reveal(m);
+      }, 6800);
+    };
+    $('#skip').onclick = () => go(S.length - 1);
+  } });
+
+/* Layer 3, step 1: implicit memory (WBC-0213, WBC-0207, WBC-0208, PIO-0070, DM3S-0066, DM3S-0067, DM3S-0069, DM3S-0070, DM3S-0078, PG-0318, CC-0415, CC-0416, WBC-0218, WBC-0201, WBC-0215, CC-0464) */
+S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${layer(3, 'Step 1 of 6')}<h2>Remembering without knowing it</h2>
+  <p class="key">You can remember something without feeling that you’re remembering. It just feels like now.</p>
+  <p>Think of riding a bike. You don’t recall the day you learned. You just ride. That’s memory too. This kind is called <b>implicit memory</b>. It holds emotions, ways of seeing, body sensations and habits. It starts before you’re born, and it stores things even when you weren’t paying attention. When it comes back, nothing says “this is from the past.” It just feels like the present.</p>
+  <p class="small">Tap tonight’s pieces in the picture. Look at what’s missing on each one.</p>
+  <div class="try"><b>Remembering, or right now?</b><p>For each one: does it feel like remembering, or does it just feel like now?</p><div id="rows"></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Siegel once explained this to a friend who had been through hard things as a child. She cried with relief. She had been afraid she was going crazy, because feelings from long ago felt like they were happening now. She wasn’t crazy. She was human: that’s how this kind of memory works.</p></div>
+  ${deeper(`<p>Why have memory like this at all? It keeps you safe: you can react fast to danger without first having to recall the last time.</p><p>Siegel and Bryson’s simple picture: an experience makes brain cells fire together, and cells that fire together link up. Those links are associations. Later, a sound, a smell or a feeling can set off the whole chain.</p><p>When old pieces were never put together, they can come back as feelings, sensations, images and urges that seem to belong to now. Siegel links this to flashbacks after trauma.</p>`)}`,
+  enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(TONIGHT, [NOW + 0.35, 2.55, 0.35]) }); },
+  bind() {
+    sortRows($('#rows'), [
+      ['Riding a bike, without thinking about how', 1, 'Right: a habit. Your body just does it.', 'Do you recall learning, or do you just ride? Try again.'],
+      ['Telling a friend about your first day at a new job', 0, 'Right: you know you’re remembering, and you know when it was.', 'You’re calling up a day, and you know it. Try again.'],
+      ['A toddler, hugged every evening, lifts his arms at the sound of the car', 1, 'Right: his body gets ready for the hug. He isn’t remembering anything; he just expects it.', 'Is he recalling past evenings, or just reaching up? Try again.'],
+      ['A song puts Siegel back at his brother’s apartment, at nineteen', 0, 'Right: he knows exactly where it’s from. That memory comes with its date.', 'He knows the when and the where. Try again.'],
+      ['Butterflies before swim lessons, with no idea why', 1, 'Right: the feeling is here, and the reason isn’t. Hold on to this one: it’s next.', 'Is there a sense of the past? Try again.', () => {}]
+    ], ['Feels like remembering', 'Feels like now'], () => { pass(); got(); });
+  } });
+
+/* Layer 3, step 2: the hippocampus (DM3S-0186, DM3S-0022, WBC-0230, HPE-0963, DM3S-0075, PG-0896, WBC-0212, PG-0319, WBC-0197, WBC-0220, PIO-0079, HT-0030, DM3S-0370, DM3S-0369, WBC-0204, WBC-0205) */
+const BABY = [{ id: 'b1', k: 'P', slot: 0, t: 'The sounds of home' }, { id: 'b2', k: 'B', slot: 2, t: 'Hunger in your belly' }, { id: 'b3', k: 'E', slot: 1, t: 'The bliss of warm milk' }];
+S.push({ id: 's2', name: 'Step 2', next: 'Extra: the remote', gate: true,
+  html: () => `${layer(3, 'Step 2 of 6')}<h2>The seahorse that puts it together</h2>
+  <p class="key">The hippocampus fits loose pieces together into memories that feel like the past.</p>
+  <p>It’s shaped like a seahorse, and it sits in the brain’s emotional area (the thumb, in Chapter 3’s hand model). It gathers the pieces into a picture you can call up, with a sense of you in it, and of when. That’s what makes it feel like the past.</p>
+  <div class="try"><b>Before and after</b><p>The hippocampus comes online in the second year of life. Switch between the two.</p>
+   <div class="seg2" id="age" role="group" aria-label="Age"><button type="button" aria-pressed="true" data-a="0">First year</button><button type="button" aria-pressed="false" data-a="1">Second year on</button></div>
+   <p class="fb" id="afb" role="status">First year: the sounds of home, hunger, the bliss of warm milk. All stored, all as loose pieces. There’s no seahorse yet.</p></div>
+  <div class="try" id="t2" hidden><b>Shine your attention</b><p>Paying attention to loose pieces helps the seahorse fit them together. Here’s a moment from the books, as if it were yours:</p>
+   <p class="moment">You’re seven. You love swimming. But when swim lessons come up, you get butterflies and refuse, and you don’t know why. At bedtime, your mom asks you gentle questions.</p>
+   <p>Tap each piece, here or in the picture, to put your attention on it.</p><div id="ch"></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Nobody, anywhere in the world, can call up memories from their earliest years. That isn’t because something bad happened. The parts of the brain for that kind of remembering just aren’t ready yet.</p></div>
+  ${deeper(`<p>Two things can keep the seahorse from doing its job in a moment: no attention on what’s happening, or too much stress hormone. Then the moment is stored only as loose pieces.</p><p>Later, some put-together memories are woven into long-term storage, and sleep and dreaming may be a big part of how. After that they can be recalled without the hippocampus.</p><p>And every time you recall a memory, you rebuild it a little. That’s part of why two people can remember the same day differently.</p>`)}`,
+  enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(BABY, [NOW + 0.1, 2.7, 0.3]) }); },
+  bind() {
+    let opened = false;
+    const setAge = (a) => {
+      $('#age').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.a === a)));
+      if (!a) { ST.sea.on = 0; ST.seaLab = 0; ST.pieces.forEach((p) => (p.show = p.id[0] === 'b' ? 1 : 0)); $('#afb').textContent = 'First year: the sounds of home, hunger, the bliss of warm milk. All stored, all as loose pieces. There’s no seahorse yet.'; dirty(); return; }
+      ST.sea.on = 1; ST.seaLab = 1; ST.sea.at = [NOW + 2.3, 3.1, 0.3]; dirty();
+      $('#afb').textContent = 'Second year on: the seahorse is here. From now on, moments can be put together, and later feel like the past.';
+      caption('The seahorse comes online in the second year.', 3600);
+      if (opened) return; opened = true;
+      later(() => {
+        ST.pieces = loose(SWIM, [NOW - 0.9, 2.7, 0.35]); ST.frames = [F({ id: 'swim', at: [NOW + 1.25, 2.8, 0.05], title: 'Swim lessons', stamp: 'THEN: 3 YEARS AGO' })]; ST.sea.at = [NOW + 2.9, 3.0, 0.4]; dirty();
+        const t = $('#t2'); t.hidden = false; reveal(t); bindChips();
+      }, 1400);
+    };
+    $('#age').querySelectorAll('button').forEach((b) => (b.onclick = () => setAge(+b.dataset.a)));
+    function bindChips() {
+      let left = SWIM.length;
+      const tapAt = (id) => {
+        const p = pc(id); if (!p || p.glow || p.fr) return; p.glow = 1; dirty();
+        const b = $(`#ch [data-pid="${id}"]`); if (b) { b.classList.add('right'); b.disabled = true; }
+        caption(`<b>${KIND[p.k].n}:</b> ${esc(p.t)}. Attention on it.`, 2400);
+        if (--left === 0) later(() => assemble(SWIM.map((q) => q.id), 'swim', () => {
+          ST.pieces.forEach((q) => (q.glow = 0)); dirty();
+          const fb = $('#ch .fb'); fb.textContent = 'Put together, it feels like the past: a strict swim program, three years ago, where the teachers made you dive. It had been shaping you all along, with no date on it.'; reveal(fb);
+          caption('Stamped: THEN. Now it feels like the past.', 4200, true); pass(); got();
+        }), 400);
+      };
+      $('#ch').innerHTML = `<div class="chips">${SWIM.map((p) => `<button type="button" class="opt" data-pid="${p.id}">${KIND[p.k].n}: ${esc(p.t)}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+      $('#ch').querySelectorAll('[data-pid]').forEach((b) => (b.onclick = () => tapAt(b.dataset.pid)));
+      onPiece = (id) => { if (SWIM.find((q) => q.id === id)) tapAt(id); else defaultPiece(id); };
+    }
+  } });
+
+/* Extra: the remote of the mind (WBC-0241..0250) */
+S.push({ id: 'remote', name: 'Extra: the remote', next: 'Step 3', gate: false,
+  html: () => `${layer(3, 'Extra')}<h2>Extra: The remote of the mind</h2>
+  <p class="key">A hard memory doesn’t have to be faced all at once. You can hold the remote.</p>
+  <p>Siegel and Bryson give children an imaginary remote control: play, pause, fast-forward, rewind. Here’s their story, as if it were yours.</p>
+  <p class="moment">You’re ten. You used to love building race cars with your dad. Now you don’t want to, and you keep away from tools with blades.</p>
+  <div class="remote" role="group" aria-label="The remote">
+   <button type="button" id="rPlay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>Play</button>
+   <button type="button" id="rPause" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>Pause</button>
+   <button type="button" id="rFf" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z"/></svg>Fast-forward</button>
+   <button type="button" id="rRw" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 5l-9 7 9 7zM12 5l-9 7 9 7z"/></svg>Rewind</button></div>
+  <ol class="reel" id="reel">${REEL.map((r) => `<li class="${r.hard ? 'hard' : ''}">${esc(r.t)}</li>`).join('')}</ol>
+  <p class="fb" id="rfb" role="status">Press Play.</p>`,
+  enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(REEL, [NOW - 0.9, 2.7, 0.35]).map((p) => Object.assign(p, { show: 0 })), frames: [F({ id: 'reel', at: [NOW + 1.25, 2.8, 0.05], title: 'The whole story', stamp: 'THEN' })], sea: { on: 1, at: [NOW + 2.9, 3.0, 0.4] } }); },
+  bind() {
+    const li = [...$('#reel').children], fb = $('#rfb'), b = { play: $('#rPlay'), pause: $('#rPause'), ff: $('#rFf'), rw: $('#rRw') };
+    const show = (i) => { li.forEach((x, j) => x.classList.toggle('on', j === i)); li[i].classList.add('seen'); const p = pc(REEL[i].id); p.show = 1; dirty(); later(() => place(p, 'reel'), 400); };
+    let st = 0;
+    b.play.onclick = () => {
+      if (st === 0) { st = 1; show(0); b.play.disabled = true; fb.textContent = 'Months ago you took your pocketknife to the park, without asking. Next comes the hard part.';
+        later(() => { b.pause.disabled = false; b.ff.disabled = false; fb.textContent = 'The hard part is next. You hold the remote: Pause, or Fast-forward to the end first.'; reveal(fb); }, 1200); }
+    };
+    b.pause.onclick = () => { if (st !== 1) return; fb.textContent = 'Paused. Nothing has to happen yet. When you’re ready, fast-forward to how it ends.'; reveal(fb); };
+    b.ff.onclick = () => {
+      if (st !== 1) return; st = 2; b.pause.disabled = true; b.ff.disabled = true; show(2); later(() => show(3), 900);
+      fb.textContent = 'The ending first: that evening your friend is fine, and his family knows it was an accident. You know how it ends. Now Rewind.';
+      later(() => { b.rw.disabled = false; reveal(fb); }, 1300);
+    };
+    b.rw.onclick = () => {
+      if (st !== 2) return; st = 3; b.rw.disabled = true; show(1);
+      fb.textContent = 'Now the hard part, knowing it ends well: your friend got hurt by accident with your knife, and an ambulance came. You can pause any time.';
+      later(() => { li.forEach((x) => x.classList.remove('on')); fr('reel').stampOn = 1; dirty();
+        fb.textContent = 'The whole picture, at a pace you chose. In the book, the boy’s muscles and voice relaxed as the story was told. They came back to it a few more times, and then built one of their best cars ever. He named it Fear Factor.';
+        caption('Scattered pieces, one whole picture.', 3600); reveal(fb); done.remote = true; gate(); }, 1600);
+    };
+  } });
+
+/* Layer 3, step 3: mental models (PG-0895, PIO-0071, DM3S-0068, WBC-0214, WBC-0215, WBC-0202, WBC-0203, DM3S-0228, PIO-0072) */
+const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI'];
+const B13 = `<svg viewBox="0 0 44 56" aria-hidden="true"><path d="M9 8v40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M17 8h9a10 10 0 0 1 0 20h-6h6a10 10 0 0 1 0 20h-9" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+S.push({ id: 's3', name: 'Step 3', next: 'Extra: talk to your brain', gate: true,
+  html: () => `${layer(3, 'Step 3 of 6')}<h2>When it happens again and again</h2>
+  <p class="key">Repeated experiences become mental models, and the models shape what we expect next.</p>
+  <p>A mental model is like the picture on a puzzle box. Before you place a single piece, you already know what it’s going to look like. Your mind makes one whenever something happens again and again.</p>
+  <div class="try"><b>Build a model</b><p>A toddler gets a hug every evening when his parent comes home. Add the evenings.</p>
+   <div class="row"><button type="button" class="btn" id="add">Add an evening</button><button type="button" class="btn ghost" id="car" hidden>The car pulls in</button></div><p class="fb" id="mfb" role="status"></p></div>
+  <div class="try" id="b13" hidden><b>Catch your own model at work</b><p id="bin">You’ll see a row of three. Don’t study it. Just glance, and say what the middle one is.</p>
+   <div class="row"><button type="button" class="btn" id="bgo">Show me</button></div>
+   <div id="b1" hidden><div class="b13"><span>A</span><span class="mid">${B13}</span><span>C</span></div><p>What’s the middle one?</p><div class="row" id="r1"><button type="button" class="btn ghost" data-v="B">B</button><button type="button" class="btn ghost" data-v="13">13</button></div></div>
+   <div id="b2" hidden><div class="b13"><span>12</span><span class="mid">${B13}</span><span>14</span></div><p>Glance again. What’s the middle one here?</p><div class="row" id="r2"><button type="button" class="btn ghost" data-v="B">B</button><button type="button" class="btn ghost" data-v="13">13</button></div></div>
+   <div id="b3" hidden><p><b>Now look at them together.</b></p><div class="b13 both"><span>A</span><span class="mid">${B13}</span><span>C</span></div><div class="b13 both"><span>12</span><span class="mid">${B13}</span><span>14</span></div></div>
+   <p class="fb" id="bfb" role="status"></p></div>
+  <div class="try" id="q" hidden></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>A model nudges you to see what you already expect, so it tends to keep itself going. And it can start fast: one piece of gum after ballet, and a four-year-old expects gum after every class.</p></div>`,
+  enter() { stage({ cam: 'model', light: 1, fig: { you: YOU_DOOR }, sea: { on: 1, at: [NOW + 3.4, 3.3, 0.4] } }); },
+  bind() {
+    let n = 0;
+    $('#add').onclick = () => {
+      if (n >= 5) return; const d = n++, x = NOW - 2.4 + d * 1.2, id = 'd' + d, gp = GEN('h' + d);
+      ST.frames.push(F({ id, at: [x, 3.3, 0], s: 0.48, stamp: DAYS[d] }));
+      gp.forEach((p) => { ST.pieces.push(Object.assign(p, { at: [x, 2.2, 0.4], fr: null, show: 1, glow: 0, anim: 0 })); });
+      ST.sea.at = [x + 0.9, 3.5, 0.5]; dirty();
+      later(() => { gp.forEach((p, i) => place(pc(p.id), id, i * 90)); later(() => { fr(id).stampOn = 1; dirty(); }, 500); }, 60);
+      $('#mfb').textContent = n < 5 ? `Evening ${n}: a hug. ${n < 4 ? 'Add another.' : 'One more.'}` : 'Five evenings, all alike…';
+      if (n === 5) { $('#add').disabled = true; later(stack, 1400); }
+    };
+    function stack() {
+      ST.frames.forEach((f, j) => { f.at = [NOW + (j - 2) * 0.06, 3.3 + (j - 2) * 0.03, -0.25 + j * 0.05]; }); dirty();
+      later(() => { ST.frames.forEach((f) => (f.show = 0)); ST.pieces.forEach((p) => (p.show = 0)); ST.lids.push(L({ id: 'hug', kind: 'hug', title: 'Evening means a hug', sub: 'What to expect', at: [NOW, 3.3, 0], s: 1 })); dirty(); }, 1100);
+      $('#mfb').textContent = 'Five evenings, one summary: the picture on the box. That’s a mental model.'; caption('The pictures stack into a box lid.', 3600, true);
+      later(() => { $('#car').hidden = false; reveal($('#car')); }, 900);
+    }
+    $('#car').onclick = () => {
+      $('#car').disabled = true;
+      ST.pieces.push(P({ id: 'car', k: 'P', slot: 0, t: 'The car in the driveway' }, [NOW + 1.6, 2.4, 0.5], 0)); dirty();
+      later(() => { ST.pieces.push(P({ id: 'arms', k: 'H', slot: 3, t: 'Arms go up' }, [NOW - 1.4, 2.4, 0.5], 1)); dirty(); caption('His arms go up before the hug comes. The model got there first.', 4200, true);
+        $('#mfb').textContent = 'He hears the car, and his arms go up before anyone walks in. Nobody told him to. The model did.'; reveal($('#mfb'));
+        later(() => { $('#b13').hidden = false; reveal($('#b13')); }, 900); }, 1100);
+    };
+    $('#bgo').onclick = () => { $('#bgo').parentNode.hidden = true; $('#bin').hidden = true; $('#b1').hidden = false; reveal($('#b1')); };
+    $('#r1').querySelectorAll('button').forEach((b) => (b.onclick = () => {
+      $('#r1').querySelectorAll('button').forEach((x) => { x.disabled = true; x.setAttribute('aria-pressed', String(x === b)); });
+      $('#bfb').textContent = b.dataset.v === 'B' ? 'B. That’s what most people see. Next row coming…' : 'Interesting: most people see B here. Next row coming…'; reveal($('#bfb'));
+      hold(() => { $('#b1').hidden = true; $('#bfb').textContent = ''; }, 2200);
+      hold(() => { $('#b2').hidden = false; reveal($('#b2')); }, 3200);
+    }));
+    $('#r2').querySelectorAll('button').forEach((b) => (b.onclick = () => {
+      $('#r2').querySelectorAll('button').forEach((x) => { x.disabled = true; x.setAttribute('aria-pressed', String(x === b)); });
+      $('#bfb').textContent = b.dataset.v === '13' ? '13. That’s what most people see here.' : 'Interesting: most people see 13 here.'; reveal($('#bfb'));
+      hold(() => { $('#b2').hidden = true; $('#bfb').textContent = ''; $('#b3').hidden = false; reveal($('#b3')); }, 2400);
+      hold(() => {
+      $('#bfb').textContent = 'It’s the same mark, both times. Nothing about it changed. What came before it told your brain what to see, before you even noticed. What you see is built from what’s coming in now plus what you’ve learned before. That’s a model at work.';
+      reveal($('#bfb')); const q = $('#q'); q.hidden = false;
+      quiz(q, 'Checkpoint: a mental model is…', [
+        ['An exact recording of one day', 'Memory isn’t a recording, and a model sums up many times. Try again.'],
+        ['A summary of repeated experiences that shapes what you expect', 'Yes: the picture on the box.', true],
+        ['Something you choose on purpose', 'Models build up on their own, from experience. Try again.']], () => { pass(); got(); });
+      later(() => reveal(q), 300);
+      }, 4400);
+    }));
+  } });
+
+/* Extra: talk to your brain (WBC-0220, WBC-0221, WBC-0222, WBC-0223, WBC-0224) */
+const TALK = ['Thank your brain for trying to keep you safe', 'Remind it what’s different now: a new teacher, a new pool, and you can swim', 'Blow the butterflies out with big, slow breaths', 'Think about the good parts, like swimming with your friend last week'];
+S.push({ id: 'talk', name: 'Extra: talk to your brain', next: 'Step 4', gate: false,
+  html: () => `${layer(3, 'Extra')}<h2>Extra: Talk to your brain</h2>
+  <p class="key">Your brain labels things good or bad, from the past, to keep you safe. You can talk back to it.</p>
+  <p>Back to the swim lessons. Not knowing why he was nervous had been a big part of the problem. Once his mom explained where the butterflies came from, the seven-year-old could take charge of them.</p>
+  <div class="try"><b>Put his steps in order</b><p>Tap them in the order the book gives.</p><div class="order" id="ord"></div><p class="fb" id="ofb" role="status"></p></div>
+  <div class="try" id="cp" hidden><b>Make a code phrase</b><p>He picked a phrase to use if the nerves came back: a reminder that the feeling is from the past. His mom offered gentler ones. He kept his own: “Kill the butterflies.” What would yours be?</p>
+   <div class="own"><input class="mine" id="ph" maxlength="40" autocomplete="off" placeholder="Your code phrase" aria-label="Your code phrase"><button type="button" class="btn ghost" id="mk">Make it</button></div><div id="phr"></div>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>`,
+  enter() { const sw = SWIM.map((q) => Object.assign({}, q, { fr: 'swim', at: [NOW, 3, 0], lab: 1, glow: 0, show: 1, anim: 0 })); stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, frames: [F({ id: 'swim', at: [NOW + 1.25, 2.8, 0.05], title: 'Swim lessons', stamp: 'THEN: 3 YEARS AGO', stampOn: 1 })], pieces: sw.concat([P({ id: 'np', k: 'P', slot: 0, t: 'The new pool, right now' }, [NOW - 1.1, 2.6, 0.4], 0)]), sea: { on: 1, at: [NOW + 2.9, 3.0, 0.4] } }); },
+  bind() {
+    const order = [2, 0, 3, 1]; let k = 0;
+    $('#ord').innerHTML = order.map((i) => `<button type="button" class="opt" data-i="${i}"><b></b>${TALK[i]}</button>`).join('');
+    $('#ord').querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+      if (b.disabled) return;
+      if (+b.dataset.i === k) { b.classList.add('right'); b.disabled = true; b.querySelector('b').textContent = (k + 1) + '.'; k++;
+        $('#ofb').textContent = ['Yes: first, thanks. It was only trying to protect you.', 'Yes: that was then. This pool is new.', 'Yes: breathe them out.', 'Yes: the good parts. That’s all four.'][k - 1];
+        if (k === 2) { const p = pc('np'); p.glow = 1; dirty(); caption('That was then. This pool is new.', 3000); }
+        if (k === 4) { $('#cp').hidden = false; later(() => reveal($('#cp')), 200); }
+      } else { b.classList.add('wrong'); later(() => b.classList.remove('wrong'), 700); $('#ofb').textContent = 'Not yet. What would come first?'; wobble(b); }
+      reveal($('#ofb'));
+    }));
+    const make = () => { const t = $('#ph').value.trim(); if (!t) { $('#ph').focus(); return; } $('#phr').innerHTML = `<p class="phrase">${esc(t)}</p><p class="small">Yours. Use it when an old feeling shows up looking like now.</p>`; reveal($('#phr')); done.talk = true; gate(); };
+    $('#mk').onclick = make; $('#ph').onkeydown = (e) => { if (e.key === 'Enter') make(); };
+  } });
+
+/* Layer 3, step 4: four ways we attach (DM-0772, DM-0774, BS-0634, BS-0632, BS-0633, PSU-0149, BS-0635, BS-0636, PSU-0173, BS-0642, BS-0643, PSU-0185,
+   BS-0645, BS-0647, DM-0796, PSU-0205, BS-0637, BS-0639, BS-0630, BS-0629, TTP-0064, BS-0681, BS-0624, DM-0773, CC-0182) */
+const WAYS = [
+  { id: 'secure', title: 'Secure', at: -3.45, d: '<b>Secure.</b> The child goes to the parent, gets comforted, and soon goes back to play. This grows when a parent fairly consistently helps a child feel seen, safe and soothed. Not perfectly: fairly consistently. The child’s model: “My parent isn’t perfect, but I’m safe. My needs will be seen.”' },
+  { id: 'avoid', title: 'Avoidant', at: -1.15, d: '<b>Avoidant.</b> The child stays with the toys and doesn’t go to the parent. This grows when a child, again and again, wasn’t seen or soothed. Turning away made sense: it was the child’s way to cope. The child’s model: “I’ll keep my feelings and needs to myself.”' },
+  { id: 'amb', title: 'Ambivalent', at: 1.15, d: '<b>Ambivalent.</b> The child goes to the parent and holds on, but can’t settle, and doesn’t go back to play. This grows when comfort is sometimes there and sometimes not, so the child holds on, unsure. The child’s model: “I never know what I’ll get, so I hold on tight.”' },
+  { id: 'dis', title: 'Disorganized', at: 3.45, d: '<b>Disorganized.</b> The child heads toward the parent, then turns away, or goes still. This can happen when the person who should bring comfort is also a source of fear. The child is pulled two ways at once: toward them for comfort, and away. The child’s model: “I don’t know what to do.”' }
+];
+const REUNION_FLAT = { secure: 'Reunion: goes to the parent, is comforted, goes back to play.', avoid: 'Reunion: stays with the toys, doesn’t go to the parent.', amb: 'Reunion: holds on to the parent, can’t settle, doesn’t go back to play.', dis: 'Reunion: heads toward the parent, turns away, goes still.' };
+S.push({ id: 's4', name: 'Step 4', next: 'Step 5', gate: true,
+  html: () => `${layer(3, 'Step 4 of 6')}<h2>Four ways we attach</h2>
+  <p class="key">With the people who raised us, the models become our ways of attaching. There are four broad ones.</p>
+  <p><b>Attachment</b> is the bond a child forms with the people who take care of them. To see it, researchers watch one ordinary moment. A one-year-old is in a playroom, and the parent leaves for a few minutes. What matters most is what the child does when the parent comes back.</p>
+  <div class="soft"><p>Reading about this can stir up feelings, even ones that don’t come with memories. Siegel’s advice: be kind to yourself, and give it room.</p></div>
+  <div class="try"><b>Watch the reunion</b><p>Tap each lid, here or in the picture.</p>
+   <ul class="checks" id="ck">${WAYS.map((w) => `<li>${w.title}</li>`).join('')}</ul>
+   <div class="chips" id="lb">${WAYS.map((w) => `<button type="button" class="opt" data-w="${w.id}">${w.title}</button>`).join('')}</div>
+   <div class="aha" id="ld" hidden style="background:transparent;border:1.5px solid var(--line)"><p id="ldt"></p><p><button type="button" class="link" id="rw" style="padding-left:0">Watch it again</button></p></div></div>
+  <div class="try" id="q" hidden></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>In this research, the four names describe a relationship, not a child. And a model isn’t a flaw: it sums up how a child adapted to the relationship they had. If yours wasn’t secure, you’re in very large company: about a third to a half of people started out that way.</p></div>
+  ${deeper(`<p>Which model shows up can depend on where you are, how people respond, and who reminds you of someone from back then.</p><p>Siegel’s advice: don’t sort yourself into a box. Use the patterns for insight you can weave into your own story.</p><p>The fourth pattern, disorganized, was added later, by the researchers Mary Main and Judith Solomon. It can show up alongside any of the other three.</p><p>Secure attachment seems to help the brain link its parts together, and growing toward that can happen at any age.</p>`)}`,
+  enter() {
+    stage({ cam: 'play', fig: { you: 0, child: 0, parent: PARENT_HOME, toddler: TODDLER_HOME },
+      lids: WAYS.map((w) => L({ id: w.id, kind: w.id, title: w.title, at: [THEN + w.at * (phone() ? 1.0 : 0.92), 2.75, -1.9], s: 0.74, btn: 1 })) });
+    ST.cam = 'playfar'; const c = CAMS.playfar; ST.ayaw = c.yaw; ST.el = c.el;
+  },
+  bind() {
+    const mark = checks($('#ck'), 4, () => {
+      const q = $('#q'); q.hidden = false;
+      quiz(q, 'Can one person have different models with different people?', [
+        ['No: you get one, for life', 'Not so: one person can carry several, and models can change. Try again.'],
+        ['Yes', 'Yes. The brain can hold a different model for each person who cared for us. Some babies who avoided one parent went straight to the other for comfort.', true]], () => { pass(); got(); });
+      later(() => reveal(q), 300);
+    });
+    let last = null;
+    const watch = (id) => {
+      const w = WAYS.find((x) => x.id === id); if (!w) return; last = id;
+      ST.lids.forEach((l) => (l.on = l.id === id)); $('#lb').querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.w === id)));
+      setCam(id === 'dis' ? 'playfar' : 'play');
+      ST.reunion = { kind: id, t0: performance.now(), onTick: (t) => { if (t >= 2.2 && t < 3) caption('The parent steps out, for a few minutes.', 2200); if (t >= 4.2 && t < 5) caption('The parent comes back.', 2000); } };
+      dirty(); $('#ldt').innerHTML = w.d; $('#ld').hidden = false; reveal($('#ld'));
+      mark(WAYS.indexOf(w));
+    };
+    onLid = watch; $('#lb').querySelectorAll('.opt').forEach((b) => (b.onclick = () => watch(b.dataset.w)));
+    $('#rw').onclick = () => last && watch(last);
+  } });
+
+/* Layer 3, step 5: your story and the next generation (PIO-0472, PIO-0479, DM3S-0099, DM3S-0095, PSU-0217, BS-0683, BS-0682, WBC-0394, DM-0812,
+   PSU-0219, PSU-0221..0225, BS-0685, DM3S-0091) */
+const GEN_FIG = { you: YOU_FRONT, child: 1, parent: PARENT_HOME, toddler: TODDLER_HOME };
+const OLDLID = () => L({ id: 'old', kind: 'blank', title: 'Your lid from then', sub: 'Any of the four', at: [THEN, 3.1, 0], s: 0.85 });
+const CHILDLID = (more) => L({ id: 'kid', kind: more ? 'secure' : 'child', title: 'Your child', sub: more ? 'Secure: more likely' : 'Secure: less likely', at: [NOW - 1.0, 2.35, -0.4], s: 0.62 });
+S.push({ id: 's5', name: 'Step 5', next: 'Step 6', gate: true,
+  html: () => `${layer(3, 'Step 5 of 6')}<h2>Your story, and the next generation</h2>
+  <p class="key">How clearly parents can tell the story of their own childhood is the best predictor of how their child attaches to them.</p>
+  <p>Researchers ask parents about their own childhoods. What best predicts the child’s attachment isn’t what happened to the parent. It’s how much sense the parent has made of it: whether the story hangs together, the good parts and the hard ones. The researchers can’t even check whether the facts are right. What they listen to is how the story is told.</p>
+  <div class="try"><b>Same pieces, two stories</b><p>Zoomed out: your childhood on the left, you in the middle, your child in bed. Switch your story.</p>
+   <div class="seg2" id="sw" role="group" aria-label="Your story"><button type="button" aria-pressed="true" data-v="0">Pieces still loose</button><button type="button" aria-pressed="false" data-v="1">Made sense of</button></div>
+   <p class="fb" id="wfb" role="status">Loose: the hard pieces are still there, with no story around them.</p></div>
+  <div class="try" id="q" hidden></div>
+  <div class="try" id="sig" hidden><b>Which of these sound like a story that makes sense?</b><p>Pick every one that does.</p><div id="ch"></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>A parent’s story predicts how their baby attaches better than watching the parent’s behavior does. Researchers still call that a gap they can’t fully explain.</p></div>`,
+  enter() { stage({ cam: 'gen', zones: 1, fig: GEN_FIG, lids: [OLDLID(), CHILDLID(false)], frames: [F({ id: 'story', at: [NOW + 0.7, 3.4, 0.3], s: 0.9, title: 'Your story', stamp: 'THEN, MADE SENSE OF' })], pieces: loose(HARD, [NOW + 0.7, 3.4, 0.3]).map((p) => Object.assign(p, { lab: 0, at: [p.at[0] * 1 + (p.at[0] - NOW - 0.7) * 0.5, p.at[1], p.at[2]] })), sea: { on: 1, at: [NOW + 2.6, 3.6, 0.5] } }); },
+  bind() {
+    let seen1 = false;
+    const set = (v) => {
+      $('#sw').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.v === v)));
+      const f = fr('story');
+      if (!v) { ST.pieces.forEach(unplace); f.stampOn = 0; ST.lids = [OLDLID(), CHILDLID(false)]; $('#wfb').textContent = 'Loose: the hard pieces are still there, with no story around them.'; dirty(); return; }
+      assemble(HARD.map((p) => p.id), 'story', () => { ST.lids = [OLDLID(), CHILDLID(true)]; dirty(); }, 200);
+      $('#wfb').textContent = 'Same pieces. Nothing that happened has changed. But now they’re a story that makes sense, and a secure bond becomes more likely for your child. More likely, not certain.';
+      caption('Same hard pieces. Now a story.', 3200, true);
+      if (!seen1) { seen1 = true; later(() => {
+        const q = $('#q'); q.hidden = false;
+        quiz(q, 'Two parents had equally hard childhoods. Whose child is more likely to attach securely?', [
+          ['The one who remembers less of it', 'Not remembering doesn’t protect anyone. And saying it didn’t matter is one sign of a story that doesn’t hang together. Try again.'],
+          ['Neither: it’s set by what happened', 'It isn’t. That’s the hopeful part. Try again.'],
+          ['The one who has made more sense of it', 'Yes. How you’ve made sense of what happened matters more than what happened.', true]],
+        () => { const s = $('#sig'); s.hidden = false; reveal(s);
+          chips($('#ch'), [
+            ['“My mom was angry a lot. She was the oldest of six and felt she had to be perfect. Maybe that’s why I go so easy on my own kids.”', true, 'Yes: clear about a hard childhood, with compassion for the parent, and thinking about what it means now.'],
+            ['“My childhood was fine. I don’t remember much of it, and it didn’t affect me.”', false, 'This one doesn’t hang together: you can’t know that something you don’t remember had no effect.'],
+            ['“Let me tell you again what my father did. And another thing…” (on and on, still angry, off the question)', false, 'This one is caught up in the past: long, tangled and still upset, drifting from the question.'],
+            ['“It was hard. Here’s one time it was hard, and here’s what I understand about it now.”', true, 'Yes: real details, moving easily between what happened and what it means.']
+          ], () => { pass(); got(); });
+        });
+        reveal(q); }, 1600); }
+    };
+    $('#sw').querySelectorAll('button').forEach((b) => (b.onclick = () => set(+b.dataset.v)));
+  } });
+
+/* Layer 3, step 6: never too late (PIO-0474, BS-0661, PSU-0226, PIO-0475, PSU-0227, PIO-0477, PSU-0217, WBC-0400, BS-0663, BS-0652..0662, DM3S-0376, DM-0787) */
+S.push({ id: 's6', name: 'Step 6', next: 'Extra: a tune', gate: true,
+  html: () => `${layer(3, 'Step 6 of 6')}<h2>It’s never too late</h2>
+  <p class="key">People with hard childhoods can earn security, by making sense of what happened.</p>
+  <p>Researchers call it <b>earned security</b>. Siegel says you could also call it learned security. Many secure adults had imperfect parents who met their needs most of the time. Others didn’t have that, and earned it later. Studies show people moving from insecure as children to secure as adults, with their life stories growing clearer as they do.</p>
+  <p>Making sense can happen inside you, by reflecting, and between people: with a friend, a partner or a therapist. You can’t change the past. You can change how you understand it.</p>
+  <div class="try"><b>Make sense of it</b><p>Bring the pieces from back then into your story, with someone you trust beside you.</p>
+   <div class="row"><button type="button" class="btn" id="mk">Make sense of it</button></div><p class="fb" id="efb" role="status"></p></div>
+  <div class="try" id="q" hidden></div>
+  <div class="aha" id="got" hidden><b>From the book</b><p>Gail grew up with a father whose drinking made home frightening, and she lost her mother at fifteen. In her twenties, she worked to make sense of it. Years later, facing cancer, she could still be a safe harbor for her son, Steven. He left for college secure, at a school near enough to come home.</p></div>`,
+  enter() { stage({ cam: 'gen6', zones: 1, fig: Object.assign({}, GEN_FIG, { helper: 0 }), lids: [OLDLID(), CHILDLID(false)], frames: [F({ id: 'story', at: [NOW - 0.2, 3.5, 0.3], s: 0.9, title: 'Your story', stamp: 'THEN, MADE SENSE OF' })], pieces: loose(HARD, [THEN + 5.5, 3.1, 0.3]).map((p) => Object.assign(p, { lab: 0 })), sea: { on: 1, at: [NOW + 1.6, 3.8, 0.5] } }); },
+  bind() {
+    $('#mk').onclick = () => {
+      $('#mk').disabled = true; ST.fig.helper = { at: [NOW + 0.95, 0.75], ry: -0.4 }; dirty(); caption('Someone you trust, beside you.', 2600);
+      later(() => assemble(HARD.map((p) => p.id), 'story', () => {
+        ST.sea.at = [NOW + 2.2, 4.6, 0.2]; ST.lids = [OLDLID(), CHILDLID(true), L({ id: 'earned', kind: 'earned', title: 'Secure', sub: 'Earned', at: [NOW + 2.0, 3.1, 0.5], s: 0.62 })]; dirty();
+        caption('A new lid: secure, earned.', 3600, true);
+        $('#efb').textContent = 'The old pieces are still there, and the old lid too. But you have a story now, and a new lid beside the old one: secure, earned. For your child, secure becomes more likely.'; reveal($('#efb'));
+        const q = $('#q'); q.hidden = false;
+        quiz(q, 'Checkpoint: what can change?', [
+          ['What happened to you', 'That part can’t change. Try again.'],
+          ['How you understand it, and what you pass on', 'Yes. Research shows adults with hard childhoods can raise children who feel just as loved and just as secure.', true]], () => { pass(); got(); });
+        later(() => reveal(q), 400);
+      }, 300), 900);
+    };
+  } });
+
+/* Extra: a tune you've heard before (WBC-0211, CC-0434, PG-0907) */
+S.push({ id: 'tune', name: 'Extra: a tune', next: 'The challenge', gate: false,
+  html: () => `${layer(3, 'Extra')}<h2>Extra: A tune you’ve heard before</h2>
+  <p class="key">At 8:00, a night-light played a little tune. Here are three. Which one feels familiar?</p>
+  <div id="tn"></div>
+  <div class="aha" id="got" hidden><b>From the book</b><p>Before each of his children was born, in the last months of pregnancy, Siegel sang them an old Russian song his grandmother had sung. In their first week, with a colleague watching and the song kept secret, he sang three songs. At the familiar one, the babies’ eyes widened and they became more alert. A memory, stored before birth.</p></div>`,
+  enter() { stage({ cam: 'bed', light: 1, fig: { you: YOU_BED } }); },
+  bind() {
+    const tn = $('#tn');
+    if (!heardTune) {
+      tn.innerHTML = `<p>This one needs the tune from 8:00, played with sound. You can go back and play it, then come here again, or skip this extra.</p><div class="row"><button type="button" class="btn ghost" id="gb">Go back to 8:00</button></div>`;
+      $('#gb').onclick = () => go(1); got(); return;
+    }
+    const order = ['night', 'other1', 'other2'].sort(() => Math.random() - 0.5), name = ['Tune 1', 'Tune 2', 'Tune 3'];
+    tn.innerHTML = `<p>Listen to all three. Sound is on.</p><div class="tunes">${order.map((t, i) => `<button type="button" class="opt" data-p="${i}">Play ${name[i]}</button>`).join('')}</div>
+      <div id="pk" hidden><p><b>Which one felt familiar?</b></p><div class="tunes">${order.map((t, i) => `<button type="button" class="opt" data-k="${i}">${name[i]}</button>`).join('')}</div></div><p class="fb" id="tfb" role="status"></p>`;
+    const heard = new Set();
+    tn.querySelectorAll('[data-p]').forEach((b) => (b.onclick = () => { setSound(true); playTune(order[+b.dataset.p]); heard.add(+b.dataset.p); b.setAttribute('aria-pressed', 'true'); if (heard.size === 3) { $('#pk').hidden = false; reveal($('#pk')); } }));
+    tn.querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => {
+      const i = +b.dataset.k, right = order.indexOf('night');
+      tn.querySelectorAll('[data-k]').forEach((x) => (x.disabled = true));
+      $('#tfb').textContent = i === right ? `Yes: ${name[right]} was the night-light’s. Did you also remember the night-light, or did it just feel familiar? Familiar, without the where and when: that’s the loose-piece kind of memory.` : `It was ${name[right]}. Familiarity is quiet, and it doesn’t always win against two new tunes. Play them again and see if one stands out now.`;
+      reveal($('#tfb')); got(); done.tune = true; gate();
+    }));
+  } });
+
+/* The challenge: four of the books' own moments, told as if they were yours.
+   1. Preschool mornings (WBC-0053, WBC-0095, WBC-0096, WBC-0097, WBC-0021, WBC-0229). 2. Your baby's cry (PIO-0051, PIO-0052, PIO-0059, PIO-0083, PIO-0084, PIO-0086, PIO-0089, PIO-0092).
+   3. Twist: a missing Lego piece (WBC-0235, WBC-0240). 4. Buying shoes (PIO-0046, PIO-0047, PIO-0096). */
+const YES = 'Yes: an old memory, feeling like now', NOTNOW = 'Probably not: something right now';
+const MOMENTS = [
+  { title: 'Preschool mornings', text: 'You’re four, and you love preschool. But one day you got sick in class. Now, every morning, you cry, drag your feet, lean your whole weight on your dad, and shout that you’ll die if he leaves.',
+    pieces: [['P', 'School looks scary now'], ['E', 'Fear'], ['B', 'A body alarm at drop-off'], ['H', 'Dragging your feet, holding on']], old: 1, stamp: 'THEN: THE SICK DAY',
+    q1: 'Yes. Your brain had linked school, getting sick and Dad leaving, so getting ready for school set off an alarm in your body.',
+    q2: [['Your dad cheers you up and moves on: ice cream after school!', 'Cheering up and moving on leaves a child holding the big, scary feelings alone, without knowing what happened. Try again.'],
+      ['Your dad tells the story of the sick day with you, in order: you got sick, your teacher took care of you, he came right away.', 'That’s what her dad did. Then they made a little book of the story, with her favorite places at school. She read it again and again, and loved school again.', true],
+      ['Everyone waits, and hopes you’ll forget it', 'The book says don’t hope a child just forgets. Help them put it together. Try again.']] },
+  { title: 'Your baby’s cry', text: 'You’re a new parent. When your baby cries and can’t be soothed, you don’t feel calm. You feel dread and terror, and you want to run. One night, holding your crying baby, an image breaks through: years ago, as a young doctor on a children’s ward, a feverish, terrified child held down while you tried to draw blood, in the middle of the night.',
+    pieces: [['P', 'The cry'], ['E', 'Dread and terror'], ['B', 'Sweating, trembling'], ['H', 'An urge to run']], old: 1, stamp: 'THEN: THE HOSPITAL YEAR',
+    q1: 'Yes. The crying set off a year he had filed away as fun and over. The panic was an old memory, with no date on it.',
+    q2: [['Make up a likely reason, like “maybe I was left to cry as a baby”', 'Siegel tried exactly that first. A logical story with no feelings in it changed nothing. Try again.'],
+      ['Decide your baby is just needy', 'That’s where an unexamined memory can push a parent. Try again.'],
+      ['Tell yourself, “This comes from that hospital year, not from my baby,” and talk and write about it', 'That’s what Siegel did: he talked with friends, wrote in a journal, and stayed with what came up. Over days the panic eased, and the flashback never came back.', true]] },
+  { title: 'A missing Lego piece', twist: 1, text: 'It’s late afternoon. Lunch was a long time ago, and it’s been a long day. Your five-year-old explodes over one missing Lego piece.',
+    pieces: [['B', 'Hungry'], ['B', 'Tired'], ['E', 'Angry'], ['H', 'Exploding']], old: 0, stamp: 'RIGHT NOW',
+    q1: 'Right. Not every big reaction is an old memory. First check the basics: hungry, angry, lonely, tired?',
+    q2: [['Dig for an old memory behind it', 'The book warns: you won’t always find a past event, so don’t force a link that isn’t there. Try again.'],
+      ['Check the basics: a snack, listen to the frustration, help look for the piece, an earlier bedtime', 'That’s the book’s advice. Kids are often doing their best, and just need a basic need met.', true]] },
+  { title: 'Buying shoes', text: 'Taking your two sons to buy shoes fills you with dread. You cheer their choices, then pick at the color, the price, the size, until their excitement fades and everyone leaves worn out. Then your six-year-old asks: “Did you like getting new shoes when you were a kid?”',
+    pieces: [['P', 'The shoe store'], ['E', 'Dread'], ['B', 'Worn out'], ['H', 'Picking at their choices']], old: 1, stamp: 'THEN: SALE DAYS',
+    q1: 'Yes. A flood of “no” came back: crowded sale days as one of nine children, rarely getting what she wanted, and a mother anxious about money.',
+    q2: [['Let his question open the old story, and link it to now: “This dread is from back then”', 'That’s what Mary did. She saw that the past, not the present, was steering her.', true],
+      ['Blame the boys for being so picky', 'The book’s point: we often try to control our children when our own past is what’s upsetting us. Try again.']] }
+];
+S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
+  html: () => `${layer(3, 'Challenge')}<h2>Challenge: old memory, or now?</h2>
+  <p class="key">Four moments from Siegel’s books, told as if they were yours. For each one: is it an old memory that feels like now? Then pick the step that helps.</p>
+  <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
+  enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, sea: { on: 1, at: [NOW + 2.9, 3.0, 0.4] } }); },
+  bind() {
+    const ch = $('#ch'); let i = 0, first = 0, total = 0;
+    const start = () => {
+      const m = MOMENTS[i]; let miss1 = false, miss2 = false;
+      ST.pieces = loose(m.pieces.map(([k, t], j) => ({ id: `c${i}${j}`, k, slot: j, t })), [NOW - 0.9, 2.7, 0.35]);
+      ST.frames = [F({ id: 'c' + i, at: [NOW + 1.25, 2.8, 0.05], title: m.title, stamp: m.stamp })]; ST.sea.at = [NOW + 2.9, 3.0, 0.4]; dirty();
+      ch.innerHTML = `<p class="small">Moment ${i + 1} of ${MOMENTS.length}</p><p class="moment">${m.title}</p><p>${m.text}</p><div class="try" id="q1"></div><div class="try" id="q2" hidden></div><div id="nx"></div>`;
+      total += 2;
+      quiz($('#q1'), 'Is this an old memory that feels like now?', m.old ? [[YES, m.q1, true], [NOTNOW, 'Look again: is there a past in it? Try again.']] : [[YES, 'It could look that way. But check right now first. Try again.'], [NOTNOW, m.q1, true]],
+        () => { if (!miss1) first++; const q2 = $('#q2'); q2.hidden = false; quiz(q2, 'Which step helps?', m.q2, () => {
+          if (!miss2) first++;
+          assemble(ST.pieces.map((p) => p.id), 'c' + i, () => { caption(m.old ? 'Put together: now it can feel like the past.' : 'These belong to right now.', 3000); });
+          const nx = $('#nx');
+          if (i < MOMENTS.length - 1) { nx.innerHTML = `<button type="button" class="btn" id="nm">Next moment</button>`; $('#nm').onclick = () => { i++; start(); }; }
+          else { nx.innerHTML = `<div class="score"><div><b>${first} of ${total}</b>answers right on the first try</div></div><p>Old memory or right now: you can ask that question now. And when it’s old, you know how to start putting it together.</p>`; pass(); }
+          later(() => reveal(nx), 300);
+        }, (k, ok) => { if (!ok) miss2 = true; }); reveal(q2); },
+        (k, ok) => { if (!ok) miss1 = true; });
+      reveal(ch, true);
+    };
+    $('#go').onclick = start;
+  } });
+
+/* The end, the three layers once more, and the bridge (WBC-0235, PG-0895, WBC-0263, WBC-0264, WBC-0240, PIO-0099, WBC-0256) */
+const BACK = [
+  'You told yourself you were just tired. That’s worth checking first: tired, hungry, lonely or angry can make anything bigger. If the reaction still doesn’t fit, look deeper.',
+  'You decided your child just likes your partner more. That thought could be a model talking: models nudge you to see what you already expect. The books use this very moment as an example of a hurt that doesn’t fit what happened. That’s your cue to look deeper.',
+  'You asked the book’s own question: does this reaction make sense? Feeling hurt that your child wants the other parent to read tonight is the books’ example of one that doesn’t.'
+];
+S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
+  html: () => `<h2>Now you know where to look</h2>
+  <div class="aha"><b>Back to 8:00</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}Next question: does it remind me of something? You may find an old picture behind it, or nothing at all. Don’t force it. Either way, you snapped, and there’s someone in bed who heard it.</p></div>
+  <div class="try"><b>Put tonight together</b><p>Even if no old picture turns up, tonight can be put together. Put your attention on its four pieces.</p>
+   <div class="row"><button type="button" class="btn ghost" id="att">Put tonight together</button></div></div>
+  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: why can a feeling be much bigger than the moment, and what helps?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  ${layer(1)}<p class="gist">Some memories come back as a feeling, a body sense or an urge that seems to be about right now. Fitting the pieces into a story that makes sense loosens their hold, on you and on the people you raise.</p>
+  ${layer(2)}<div class="shape"><p>Memory starts as loose pieces: perceptions, emotions, body sensations and habits. Loose, they feel like now. The hippocampus, shaped like a seahorse, fits them into pictures stamped “then.” Repeated pictures become models of what to expect, and with the people who raised us, ways of attaching. How much sense you’ve made of your story matters, and it can change.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>Implicit memory: you can remember without feeling that you’re remembering. It just feels like now.</li>
+   <li>The hippocampus comes online in the second year, and attention helps it put loose pieces together.</li>
+   <li>Repeated experiences become mental models that shape what you expect next.</li>
+   <li>With the people who raised us, models become four ways of attaching: secure, avoidant, ambivalent, disorganized. Each is an adaptation, not a flaw, and you can hold different ones with different people.</li>
+   <li>How clearly parents can tell their own childhood story is the best predictor of how their child attaches.</li>
+   <li>It’s never too late: people with hard childhoods can earn security by making sense of what happened.</li></ul>
+  <div class="aha"><b>Your challenge this week</b><p>Whenever your feelings heat up with your child, or anyone close, jot down what happened and what set you off. Just notice for now: don’t try to change anything yet. Then ask the book’s question: does my reaction make sense? And at dinner, try one family’s ritual from the book: everyone shares a high point, a low point and one kind thing they did for someone.</p></div>
+  <p class="bridge">Seen, safe and soothed came up here. How do we give that to someone, especially right after we snapped at them?</p>
+  <div class="go2"><a class="btn" href="10-repair.html" data-turn="next" data-num="10" data-title="Rupture and Repair">Next: Chapter 10 ${ARROW}</a></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch9" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(TONIGHT, [NOW - 0.9, 2.7, 0.35]), frames: [F({ id: 'tonight', at: [NOW + 1.25, 2.8, 0.05], title: 'Tonight', stamp: 'TONIGHT, 8:00' })], sea: { on: 1, at: [NOW + 2.9, 3.0, 0.4] } }); },
+  bind() {
+    $('#att').onclick = () => { $('#att').disabled = true; assemble(TONIGHT.map((p) => p.id), 'tonight', () => caption('Now it’s a memory with a time stamp: tonight, 8:00. You can tell it. And you can go back.', 5200, true)); };
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: some memory comes back without feeling like memory, so an old feeling can seem to be about right now. The hippocampus fits pieces together so they feel like the past. Repeated experiences become models, and with the people who raised us, ways of attaching. Making sense of your story loosens the old pieces’ hold, and helps your children feel secure. How close was yours?'; reveal($('#cFb')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; sceneChoice = -1; go(0); };
+  } });
+
+/* ---------- moving between screens ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
+  cur = i; const s = S[i];
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); if (X.ready && X.pieceSnap) X.pieceSnap(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['check', 'gist'].includes(s.id) && !X.turned ? 1 : 0;
+  X.layout();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } }
+  if (!X.ready && (isDirty || ST.reunion)) { isDirty = false; drawFlat(); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start ---------- */
+sceneEl.classList.add('no3d');
+go(0); placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(placeOverlays).observe(sceneEl);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.layout(); if (X.snap) X.snap(); }
+  else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); dirty(); }
+});
+</script>
+</body>
+</html>

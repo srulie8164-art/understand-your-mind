@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 3: The Hand Model</title>
+<meta name="claude:search" content="Chapter 3 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Hand Model of the brain, with the upstairs and downstairs brain. On the school run a car cuts you off and you shout with the kids in the back seat. You make a fist, turn a 3D hand that is a model of your brain (wrist: spinal cord, palm: brainstem, thumb: limbic area with the amygdala, fingers: cortex, fingertips: prefrontal cortex), build the staircase between upstairs and downstairs, light the nine middle prefrontal functions as lamps on the fingertips and watch them go dark when the lid flips, grow the upstairs from birth to the mid-twenties, see why lids flip more easily when you are tired, hungry or under pressure, replay the moment in slow motion with your hand and your child's hand through trigger, transition, immersion and recovery, then read five moments in a challenge.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 3 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+.scene .lab{position:absolute;left:0;top:0;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:4px 10px;white-space:nowrap;pointer-events:none;display:none}
+.scene .lab.clay{border-color:var(--clay);color:var(--claytext)}
+.scene .lab.big{font:700 15px/1.2 var(--hf)}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
+.seg{display:flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:38px;font:700 14px var(--tf);color:var(--head);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.seg[hidden]{display:none}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.cap{position:absolute;z-index:3;margin:0;max-width:min(420px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:56px 16px 16px;gap:8px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,520px);height:min(100%,420px)}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d .seg,.no3d #reset{display:none}
+.flat .fing{transition:transform .5s ease}
+.flat .lamp{transition:fill .3s}
+.flat .amy.on{animation:beat .6s infinite alternate}
+@keyframes beat{to{fill:#E8845A}}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px dashed var(--soft);background:transparent;color:var(--ink);font:400 15px/1.2 var(--tf);cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--head)}
+.chip.got{border-style:solid;border-color:var(--head);background:var(--panel)}
+.chip[aria-pressed=true]{border-style:solid;border-color:var(--head);background:var(--panel);font-weight:700}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none;background:#0E2A26;box-shadow:inset 0 0 0 1.5px var(--head)}
+.chip.lit i{background:#F6F1E7;box-shadow:0 0 0 3px var(--band)}
+.chip.dark i{background:#0E2A26}
+.lampgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 12px}
+.lampgrid .chip{width:100%}
+.slider{width:100%;accent-color:var(--clay);margin:10px 0 2px;min-height:32px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:2px}
+.readout{font:700 18px/1.3 var(--hf);color:var(--head);margin:10px 0 0}
+.toggles{display:grid;gap:8px;margin:6px 0 12px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 16px var(--tf);cursor:pointer}
+.tog span.sw{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.tog span.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.tog[aria-pressed=true]{border-color:var(--head)}
+.tog[aria-pressed=true] span.sw{background:var(--clay)}
+.tog[aria-pressed=true] span.sw::after{transform:translateX(18px)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
+.stages span{font-size:13px;text-align:center;color:var(--soft);border-top:3px solid var(--line);padding-top:4px}
+.stages span.on{color:var(--head);font-weight:700;border-color:var(--clay)}
+.stagebox{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:14px 0}
+.stagebox b{display:block;font:700 19px/1.25 var(--hf);color:var(--head);margin-bottom:4px}
+.moment{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.score div{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
+.score b{display:block;font:700 34px/1.1 var(--hf);color:var(--clay)}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.scene3d-note{font-size:14px;color:var(--soft)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 3</small><span>The Hand Model</span></p>
+  <a class="pn" href="02-triangle.html" data-turn="prev" data-num="2" data-title="The Triangle of Well-Being" aria-label="Previous: Chapter 2, The Triangle of Well-Being"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="04-window.html" data-turn="next" data-num="4" data-title="The Window of Tolerance" aria-label="Next: Chapter 4, The Window of Tolerance"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" aria-label="A 3D hand you can turn and tap. It is a model of the brain." role="img"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="flat" id="flat" aria-hidden="true"></div>
+  <div class="tools"><div class="seg" id="seg" role="group" aria-label="Which model"><button type="button" id="mHand" aria-pressed="true">Hand model</button><button type="button" id="mBrain" aria-pressed="false">Real brain</button></div><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the hand. Tap a part to name it.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 3: The Hand Model =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   Shared state below is read by the 3D scene and by the flat stand-in. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+
+/* The nine middle prefrontal functions (Pocket Guide, Entry 27), in the book's order. */
+const FN = [
+  ['Body regulation', 'Keeps your body’s systems in balance: the accelerator and the brakes.'],
+  ['Attuned communication', 'Tuning in to what’s going on inside someone else.'],
+  ['Emotional balance', 'Feelings stay lively, but not overwhelming.'],
+  ['Response flexibility', 'The pause before you act, so you can choose.'],
+  ['Fear modulation', 'Calming fear down.'],
+  ['Insight', 'Knowing yourself, linking your past, present and future.'],
+  ['Empathy', 'Imagining what it’s like to be the other person.'],
+  ['Morality', 'Thinking and acting for the larger good.'],
+  ['Intuition', 'Listening to the wisdom of your body.']
+];
+/* The lamps sit on the middle fingertips. When the lid lifts past this point the fingertips have let go of the
+   thumb and palm: the middle prefrontal area goes offline, so all nine lamps go dark together. */
+const LET = 0.14;
+
+const handState = () => ({ fold: 1, curl: 1, lid: 0, alarm: 0, build: 1, show: 1, lamps: [1, 1, 1, 1, 1, 1, 1, 1, 1] });
+const A = { t: handState(), s: handState() };               // your hand
+const B = { t: handState(), s: handState() };               // the child's hand (replay only)
+B.t.show = B.s.show = 0;
+const G = { t: { mix: 0, open: 0, stairs: 0, down: 0, up: 0, two: 0 }, s: { mix: 0, open: 0, stairs: 0, down: 0, up: 0, two: 0 } };
+function snap() { for (const o of [A, B, G]) for (const k in o.t) o.s[k] = Array.isArray(o.t[k]) ? o.t[k].slice() : o.t[k]; }
+
+/* What the lesson can ask of the scene. Replaced by the real thing once 3D is ready. */
+const X = { ready: false, view(n) { X._v = n; }, labels(a) { X._l = a; }, race(done) { done && setTimeout(done, 300); }, flash() {}, reset() {}, onTap: null, layout() {} };
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600) { capEl.innerHTML = html; capEl.classList.add('show'); clearTimeout(caption.t); caption.t = setTimeout(() => capEl.classList.remove('show'), ms); }
+const INFO = {
+  cord: ['Wrist: the spinal cord', 'It carries signals to and from the brain in your skull.'],
+  stem: ['Palm: the brainstem', 'Deep and old. It runs breathing and heart rate, and it can fire fight, flight, freeze or faint.'],
+  limbic: ['Thumb: the limbic area', 'Emotion, motivation, memory, and sensing what something means. Your thumb shows one side; the real brain has one on the left and one on the right.'],
+  hippo: ['Hippocampus', 'Along the middle of the thumb. It links pieces of experience into memories of facts and of your own life.'],
+  amyg: ['Amygdala: the alarm', 'At the thumb’s knuckle. Almond-shaped and always watching for danger. You have two, one deep on each side.'],
+  cortex: ['Fingers: the cortex', 'The outer layer, the one that perceives the world and thinks.'],
+  pfc: ['Fingertips: the prefrontal cortex', 'In front of your last knuckles, just behind your forehead.'],
+  mpfc: ['Middle fingertips: the middle prefrontal area', 'They touch the thumb and the palm at the same time. This is where the nine lamps live.'],
+  thal: ['Thalamus', 'A gateway for what your senses take in.'],
+  cbl: ['Cerebellum', 'Just behind the limbic area. It helps balance the body’s movements, and thoughts with feelings. The hand model doesn’t show it.'],
+  bpfc: ['Prefrontal cortex', 'Right behind your forehead. The fingertips in the hand model.'],
+  bcortex: ['Cortex', 'The fingers in the hand model.'],
+  bstem: ['Brainstem', 'The palm in the hand model.'],
+  bamyg: ['Amygdala', 'One deep on each side. At the thumb’s knuckle in the hand model.']
+};
+function infoCap(k) {
+  if (k && k.startsWith('lamp')) { const i = +k.slice(4); caption(`<b>${FN[i][0]}.</b> ${FN[i][1]}`); return; }
+  if (!INFO[k]) return; caption(`<b>${INFO[k][0]}.</b> ${INFO[k][1]}`);
+}
+
+/* ---------- flat stand-in: shown while 3D loads, or for good if it can't run ---------- */
+const flat = $('#flat');
+function flatHand(id, sc) {
+  const lamps = [[66, 128], [80, 126], [70, 138], [84, 137], [66, 148], [80, 148], [72, 158], [86, 158], [78, 168]]
+    .map(([x, y], i) => `<circle class="lamp" data-i="${i}" cx="${x}" cy="${y}" r="4.2"/>`).join('');
+  return `<g id="${id}" transform="scale(${sc})" stroke="#1E4D47" stroke-width="3" stroke-linejoin="round">
+   <rect x="112" y="224" width="58" height="70" rx="22" fill="#EFE2CB"/>
+   <rect x="98" y="108" width="86" height="134" rx="30" fill="#E3C3A2"/>
+   <rect x="66" y="166" width="78" height="30" rx="15" transform="rotate(-24 105 181)" fill="#E8B79A"/>
+   <circle class="amy" cx="126" cy="166" r="9" fill="#C2603A"/>
+   <g class="fing" style="transform-origin:174px 122px">
+    <path d="M174 122 C176 46 80 34 76 118" fill="none" stroke="#1E4D47" stroke-width="40" stroke-linecap="round"/>
+    <path d="M174 122 C176 46 80 34 76 118" fill="none" stroke="#DCE6E0" stroke-width="34" stroke-linecap="round"/>
+    <path d="M76 116 L77 160" fill="none" stroke="#1E4D47" stroke-width="40" stroke-linecap="round"/>
+    <path d="M76 116 L77 160" fill="none" stroke="#2F6B62" stroke-width="34" stroke-linecap="round"/>
+    <g stroke="none">${lamps}</g>
+   </g></g>`;
+}
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D hand here, so this is a flat picture. Every step still works.</p><svg viewBox="20 10 460 300" role="img" aria-label="A drawing of the hand model: wrist, palm, thumb and fingers"><g transform="translate(40 0)">${flatHand('fa', 1)}</g><g transform="translate(290 100)" id="fbWrap">${flatHand('fb', 0.66)}</g></svg>`;
+function drawFlat() {
+  for (const [H, id] of [[A, 'fa'], [B, 'fb']]) {
+    const g = $('#' + id); if (!g) continue;
+    if (H === B) { $('#fbWrap').style.display = B.t.show > 0.5 ? '' : 'none'; flat.querySelector('svg').setAttribute('viewBox', B.t.show > 0.5 ? '20 10 460 300' : '70 10 210 300'); }
+    g.querySelector('.fing').style.transform = `rotate(${(H.t.lid * 75 + (1 - H.t.curl) * 40)}deg)`;
+    g.querySelector('.amy').classList.toggle('on', H.t.alarm > 0.4 && !RM);
+    g.querySelectorAll('.lamp').forEach((c) => { const i = +c.dataset.i; const on = H.t.lamps[i] * (H.t.lid > LET ? 0 : 1); c.setAttribute('fill', on > 0.5 ? '#F6F1E7' : '#0E2A26'); c.style.display = H.hideLamps ? 'none' : ''; });
+  }
+}
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(120, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(160, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), tools = $('.tools'), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.top = (v.y + 64) + 'px'; capEl.style.maxWidth = Math.min(420, v.w - 24) + 'px';
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 30) + 'px';
+  tools.style.right = '12px';
+  flat.style.inset = 'auto'; Object.assign(flat.style, { left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+}
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE, OrbitControls;
+  try { THREE = await import('../lib/three.module.min.js'); ({ OrbitControls } = await import('../lib/OrbitControls.js')); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const ctl = new OrbitControls(cam, cv);
+  ctl.enablePan = false; ctl.enableDamping = !RM; ctl.dampingFactor = 0.08; ctl.minDistance = 2.2; ctl.maxDistance = 22;
+  let camGoal = null, tgtGoal = null;
+  ctl.addEventListener('start', () => { camGoal = tgtGoal = null; $('#hint').style.opacity = 0; });
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9ccb4, 1.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-3, 5, 4); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(3, -1, -4); scene.add(fill);
+
+  const gm = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 206, 206, 206, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  const M = (c, o) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gm }, o || {}));
+  const olMat = () => new THREE.ShaderMaterial({
+    uniforms: { c: { value: new THREE.Color(0x1E4D47) }, o: { value: 1 }, t: { value: 0.016 } },
+    vertexShader: 'uniform float t;void main(){vec3 p=position+normal*t;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
+    fragmentShader: 'uniform vec3 c;uniform float o;void main(){gl_FragColor=vec4(c,o);\n#include <colorspace_fragment>\n}',
+    side: THREE.BackSide, transparent: true
+  });
+  const outlines = [];
+  const OL = olMat(); outlines.push(OL);
+  const COL = { skin: 0xEFE2CB, stem: 0xE3C3A2, limbic: 0xE8B79A, amyg: 0xC2603A, amygHi: 0xEE8A5E, cortex: 0xDCE6E0, pfc: 0x3E7C72, mpfc: 0x1E4D47, lampOn: 0xFFF8EA, lampOff: 0x0E2A26, wire: 0xC2603A, dim: 0xE4DFD3, thal: 0xF4EDDF, cbl: 0xA9BFB4, line: 0x1E4D47, lineP: 0x0F2C28 };
+  const pick = [];
+
+  function merge(g) {
+    g = g.index ? g.toNonIndexed() : g;
+    const p = g.attributes.position, map = new Map(), idx = [], pos = [];
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const k = Math.round(x * 1e4) + ',' + Math.round(y * 1e4) + ',' + Math.round(z * 1e4);
+      let j = map.get(k); if (j === undefined) { j = pos.length / 3; map.set(k, j); pos.push(x, y, z); } idx.push(j);
+    }
+    const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.setIndex(idx); o.computeVertexNormals(); return o;
+  }
+  function mk(g, m, part, who, ol) { const me = new THREE.Mesh(g, m); me.add(new THREE.Mesh(g, ol || OL)); if (part) { me.userData.part = part; me.userData.who = who; pick.push(me); } return me; }
+  function rbox(w, h, d, r) {
+    const g = new THREE.BoxGeometry(w, h, d, 10, 10, 10), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3(), a = w / 2 - r, b = h / 2 - r, e = d / 2 - r;
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); c.set(Math.max(-a, Math.min(a, v.x)), Math.max(-b, Math.min(b, v.y)), Math.max(-e, Math.min(e, v.z))); v.sub(c).normalize().multiplyScalar(r).add(c); p.setXYZ(i, v.x, v.y, v.z); }
+    return merge(g);
+  }
+  const cap = (r, l) => merge(new THREE.CapsuleGeometry(r, l, 8, 24));
+  const ell = (rx, ry, rz, d = 3) => { const g = merge(new THREE.IcosahedronGeometry(1, d * 4)); g.scale(rx, ry, rz); g.computeVertexNormals(); return g; };
+
+  /* ---------- a hand: the front of the fist (your face) points to -x ---------- */
+  const CURL = [1.62, 1.75, 0.95];
+  X.CURL = CURL;
+  const FING = [[-0.36, [0.4, 0.27, 0.19], 0.095], [-0.12, [0.44, 0.29, 0.2], 0.098], [0.12, [0.42, 0.28, 0.19], 0.095], [0.36, [0.33, 0.24, 0.17], 0.086]];
+  /* lamps on the nail side of the two middle fingertips: [lamp, height along the tip, angle round it] */
+  const SLOTS = { 1: [[0, 0.02, -0.5], [2, 0.07, 0.45], [4, 0.12, -0.5], [6, 0.17, 0.45], [8, 0.22, -0.2]], 2: [[1, 0.045, -0.45], [3, 0.095, 0.5], [5, 0.145, -0.45], [7, 0.195, 0.5]] };
+  const lampGeo = new THREE.SphereGeometry(0.027, 14, 10);
+  const Yv = new THREE.Vector3(0, 1, 0), qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
+  const dOpen = new THREE.Vector3(-0.25, 0.7, -0.65).normalize(), dMid = new THREE.Vector3(-1, 0.35, 0.05).normalize(), dFold = new THREE.Vector3(0, 0.06, 1).normalize();
+  const pOpen = new THREE.Vector3(-0.08, -0.05, -0.5), pFold = new THREE.Vector3(-0.29, 0.22, -0.52);
+
+  function makeHand(who) {
+    const h = { who, root: new THREE.Group(), fingers: [], lamps: [], tj: [], segs: [] };
+    const ms = h.mats = { cord: M(COL.skin), stem: M(COL.stem), limbic: M(COL.limbic), amyg: M(COL.amyg), cortex: M(COL.cortex), pfc: M(COL.pfc), mpfc: M(COL.mpfc) };
+    h.olF = olMat(); outlines.push(h.olF);
+    h.wire = new THREE.MeshBasicMaterial({ color: COL.wire, wireframe: true, transparent: true, opacity: 0, depthWrite: false });
+    const hr = new THREE.Group(); hr.position.y = -0.2; h.root.add(hr);
+    const palm = mk(rbox(0.36, 0.95, 1.0, 0.15), ms.stem, 'stem', who); hr.add(palm); h.palm = palm;
+    const arm = mk(cap(0.27, 0.75), ms.cord, 'cord', who); arm.position.set(0.02, -1.02, 0); hr.add(arm);
+    FING.forEach(([z, L, r], fi) => {
+      const root = new THREE.Group(); root.position.set(-0.03, 0.42, z); palm.add(root); const js = []; let par = root;
+      L.forEach((len, i) => {
+        const j = new THREE.Group(); if (i) j.position.y = L[i - 1]; par.add(j);
+        const mid = fi === 1 || fi === 2, rr = r * (1 - i * 0.05);
+        const part = i < 2 ? 'cortex' : (mid ? 'mpfc' : 'pfc'), mat = i < 2 ? ms.cortex : (mid ? ms.mpfc : ms.pfc);
+        const s = mk(cap(rr, len), mat, part, who, h.olF); s.position.y = len / 2; j.add(s);
+        const w = new THREE.Mesh(new THREE.CapsuleGeometry(rr * 1.08, len, 2, 7), h.wire); s.add(w);
+        if (i === 2 && mid) SLOTS[fi].forEach(([k, y, a]) => {
+          const lm = new THREE.Mesh(lampGeo, new THREE.MeshBasicMaterial({ color: COL.lampOn }));
+          lm.position.set(Math.cos(a) * rr * 0.97, y, Math.sin(a) * rr * 0.97);
+          lm.userData = { part: 'lamp' + k, who, lamp: k }; j.add(lm); h.lamps[k] = lm; pick.push(lm);
+        });
+        js.push(j); par = j;
+      });
+      h.fingers.push(js);
+    });
+    const thumb = new THREE.Group(); palm.add(thumb); h.thumb = thumb;
+    let par = thumb, y = 0;
+    [0.3, 0.24, 0.2].forEach((len, i) => { const j = new THREE.Group(); j.position.y = y; par.add(j); const s = mk(cap(0.105 - i * 0.006, len), ms.limbic, i === 1 ? 'hippo' : 'limbic', who); s.position.y = len / 2; j.add(s); h.segs.push(s); h.tj.push(j); par = j; y = len; });
+    h.amyg = mk(ell(0.075, 0.075, 0.075, 2), ms.amyg, 'amyg', who); h.amyg.position.set(-0.07, 0, 0.0); h.tj[2].add(h.amyg);
+    h.pose = (f) => {
+      if (f < 0.5) { qa.setFromUnitVectors(Yv, dOpen); qb.setFromUnitVectors(Yv, dMid); thumb.quaternion.slerpQuaternions(qa, qb, f * 2); }
+      else { qa.setFromUnitVectors(Yv, dMid); qb.setFromUnitVectors(Yv, dFold); thumb.quaternion.slerpQuaternions(qa, qb, f * 2 - 1); }
+      thumb.position.lerpVectors(pOpen, pFold, f);
+    };
+    scene.add(h.root);
+    return h;
+  }
+  const HA = makeHand('A'), HB = makeHand('B');
+  HB.root.visible = false;
+
+  /* ---------- the staircase between downstairs (thumb) and upstairs (middle fingertips) ---------- */
+  const STEPS = 7, stairs = new THREE.Group(); scene.add(stairs);
+  const stepMat = M(0xF6F1E7), stepGeo = rbox(0.3, 0.05, 0.2, 0.02), stepMeshes = [];
+  for (let k = 0; k < STEPS; k++) { const s = mk(stepGeo, stepMat); s.visible = false; stairs.add(s); stepMeshes.push(s); }
+  const beadGeo = new THREE.SphereGeometry(0.045, 14, 10);
+  const downBeads = [], upBeads = [];
+  for (let k = 0; k < 5; k++) {
+    const d = new THREE.Mesh(beadGeo, new THREE.MeshBasicMaterial({ color: 0x1E4D47, transparent: true, depthTest: false })); d.renderOrder = 10; stairs.add(d); downBeads.push(d);
+    const u = new THREE.Mesh(beadGeo, new THREE.MeshBasicMaterial({ color: 0xC2603A, transparent: true, depthTest: false })); u.renderOrder = 10; stairs.add(u); upBeads.push(u);
+  }
+
+  /* ---------- the real brain (built the first time someone asks for it) ---------- */
+  let brain = null;
+  const BR = {};
+  function buildBrain() {
+    if (brain) return;
+    const P = new Uint8Array(512); { const p = [...Array(256).keys()]; let s = 11; for (let i = 255; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+    const fd = (t) => t * t * t * (t * (t * 6 - 15) + 10), lp = (a, b, t) => a + (b - a) * t, gr = (h, x, y, z) => { const u = h < 8 ? x : y, v = h < 4 ? y : (h == 12 || h == 14) ? x : z; return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); };
+    function noise(x, y, z) { const X0 = Math.floor(x) & 255, Y0 = Math.floor(y) & 255, Z0 = Math.floor(z) & 255; x -= Math.floor(x); y -= Math.floor(y); z -= Math.floor(z); const u = fd(x), v = fd(y), w = fd(z), A0 = P[X0] + Y0, AA = P[A0] + Z0, AB = P[A0 + 1] + Z0, B0 = P[X0 + 1] + Y0, BA = P[B0] + Z0, BB = P[B0 + 1] + Z0; return lp(lp(lp(gr(P[AA], x, y, z), gr(P[BA], x - 1, y, z), u), lp(gr(P[AB], x, y - 1, z), gr(P[BB], x - 1, y - 1, z), u), v), lp(lp(gr(P[AA + 1], x, y, z - 1), gr(P[BA + 1], x - 1, y, z - 1), u), lp(gr(P[AB + 1], x, y - 1, z - 1), gr(P[BB + 1], x - 1, y - 1, z - 1), u), v), w); }
+    brain = new THREE.Group(); brain.position.y = 0.32; scene.add(brain);
+    const OLc = olMat(); outlines.push(OLc); BR.OLc = OLc;
+    const cortexMat = M(0xffffff, { vertexColors: true }); BR.cortexMat = cortexMat;
+    const hemis = BR.hemis = [];
+    const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    function seg2(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy))); return Math.hypot(px - ax - t * dx, py - ay - t * dy); }
+    const hemi = (side) => {
+      const g = merge(new THREE.IcosahedronGeometry(1, 40)); const p = g.attributes.position, n = p.count, grv = new Float32Array(n), pw = new Float32Array(n), vw = new Float32Array(n), v = new THREE.Vector3();
+      for (let i = 0; i < n; i++) {
+        v.fromBufferAttribute(p, i); const ux = v.x, uy = v.y, uz = v.z, lz = uz * side;
+        const x = ux * 1.24; let y = uy * 0.84; const w = lz >= 0 ? lz * 0.5 : lz * 0.17;
+        if (uy < -0.15) y = -0.126 + (uy + 0.15) * 0.62;
+        y -= Math.exp(-(((ux + 0.08) / 0.42) ** 2)) * Math.max(0, -uy - 0.1) * Math.max(0, lz + 0.2) * 0.33;
+        if (ux < -0.6) y -= (-0.6 - ux) * Math.max(0, -uy) * 0.25;
+        const n1 = Math.abs(noise(ux * 2.4 + side * 7, uy * 2.4, uz * 2.4)), n2 = Math.abs(noise(ux * 4.6 + 3, uy * 4.6, uz * 4.6 + side * 5));
+        let gv = Math.min(ss(0, 0.09, n1), 0.45 + 0.55 * ss(0, 0.06, n2));
+        if (lz > 0.1) { gv = Math.min(gv, ss(0.006, 0.04, seg2(ux, uy, -0.62, -0.2, 0.42, 0.1))); gv = Math.min(gv, 0.25 + 0.75 * ss(0.006, 0.035, seg2(ux, uy, -0.05, 0.99, 0.2, 0.18))); }
+        if (lz < -0.55) gv = 1 - (1 - gv) * 0.35;
+        const d = 1 - (1 - gv) * 0.04 + gv * 0.01;
+        p.setXYZ(i, x * d, y * d, side * (0.25 + w * d)); grv[i] = gv;
+        pw[i] = ss(-0.44, -0.56, ux + 0.18 * uy) * ss(-0.78, -0.5, uy); vw[i] = ss(0.7, 0.88, ux);
+      }
+      g.computeVertexNormals(); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+      const me = new THREE.Mesh(g, cortexMat); me.add(new THREE.Mesh(g, OLc)); me.userData = { part: 'bcortex', who: 'brain', side, grv, pw, vw, regional: true }; pick.push(me); brain.add(me); hemis.push(me);
+    };
+    hemi(1); hemi(-1);
+    const cbl = mk(ell(0.42, 0.25, 0.6), M(COL.cbl), 'cbl', 'brain'); cbl.position.set(0.86, -0.56, 0); brain.add(cbl);
+    const stem = mk(cap(0.15, 0.62), M(COL.stem), 'bstem', 'brain'); stem.position.set(0.32, -0.86, 0); stem.rotation.z = -0.28; brain.add(stem);
+    [1, -1].forEach((s) => { const m = mk(ell(0.16, 0.12, 0.11, 2), M(COL.thal), 'thal', 'brain'); m.position.set(0.1, -0.06, s * 0.13); brain.add(m); if (s === 1) BR.thal = m; });
+    BR.amygMat = M(COL.amyg);
+    BR.amyg = [1, -1].map((s) => { const m = mk(ell(0.15, 0.09, 0.09, 2), BR.amygMat, 'bamyg', 'brain'); m.position.set(-0.26, -0.38, s * 0.36); m.rotation.z = 0.4; brain.add(m);
+      const px = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); px.userData = { part: 'bamyg', who: 'brain' }; px.position.copy(m.position); brain.add(px); pick.push(px); return m; });
+    BR.eyes = [1, -1].map((s) => { const m = mk(ell(0.13, 0.13, 0.13, 2), M(COL.thal)); m.position.set(-1.5, -0.3, s * 0.3); brain.add(m); return m; });
+    const lineM = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthTest: false });
+    const V3 = (a, b, c) => new THREE.Vector3(a, b, c);
+    BR.fastC = new THREE.CatmullRomCurve3([V3(-1.5, -0.3, 0.3), V3(-0.85, -0.3, 0.2), V3(0.08, -0.06, 0.15), V3(-0.05, -0.28, 0.3), V3(-0.26, -0.38, 0.36)]);
+    BR.slowC = new THREE.CatmullRomCurve3([V3(-1.5, -0.3, 0.3), V3(-0.85, -0.3, 0.2), V3(0.08, -0.06, 0.15), V3(0.6, 0.02, 0.3), V3(1.12, 0.05, 0.36), V3(0.85, -0.3, 0.58), V3(0.4, -0.4, 0.6), V3(0.05, -0.42, 0.5), V3(-0.26, -0.38, 0.36)]);
+    BR.roads = new THREE.Group(); brain.add(BR.roads);
+    BR.roads.add(new THREE.Mesh(new THREE.TubeGeometry(BR.fastC, 80, 0.02, 8), lineM(0xC2603A, 0.8)));
+    BR.roads.add(new THREE.Mesh(new THREE.TubeGeometry(BR.slowC, 120, 0.016, 8), lineM(0x1E4D47, 0.65)));
+    BR.pf = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), lineM(0xC2603A, 1)); BR.ps = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 12), lineM(0x1E4D47, 1));
+    BR.pf.renderOrder = BR.ps.renderOrder = 9; BR.roads.children.forEach((c) => (c.renderOrder = 9)); brain.add(BR.pf, BR.ps);
+    BR.roads.visible = BR.pf.visible = BR.ps.visible = false;
+    BR.lastKey = '';
+    theme();
+  }
+  const cP = new THREE.Color(COL.pfc), cC = new THREE.Color(COL.cortex), cDim = new THREE.Color(COL.dim), cL = new THREE.Color(COL.line), cLP = new THREE.Color(COL.lineP), cV = new THREE.Color(0xBFD3CB), tmp = new THREE.Color();
+  function paintBrain(think, vis) {
+    const key = think.toFixed(2) + vis.toFixed(2); if (key === BR.lastKey) return; BR.lastKey = key;
+    const pc = new THREE.Color().copy(cP).lerp(cDim, 1 - think), ln = new THREE.Color();
+    for (const h of BR.hemis) { const { grv, pw, vw } = h.userData, col = h.geometry.attributes.color; for (let i = 0; i < grv.length; i++) { tmp.copy(cC).lerp(cV, vw[i] * vis); tmp.lerp(pc, pw[i]); ln.copy(cL).lerp(cLP, pw[i]); tmp.lerp(ln, (1 - grv[i]) * 0.85); col.setXYZ(i, tmp.r, tmp.g, tmp.b); } col.needsUpdate = true; }
+  }
+
+  /* ---------- theme: outlines follow light and dark ---------- */
+  function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  function theme() { const c = isDark() ? 0x081815 : 0x1E4D47; outlines.forEach((o) => o.uniforms.c.value.set(c)); stepMat.color.set(isDark() ? 0xDCE6E0 : 0xF6F1E7); }
+  theme(); new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+
+  /* ---------- labels that follow the model ---------- */
+  const labelsEl = $('#labels'), wp = new THREE.Vector3();
+  const tipMid = (h) => { const a = new THREE.Vector3(), b = new THREE.Vector3(); h.lamps[4].getWorldPosition(a); h.lamps[5].getWorldPosition(b); return a.add(b).multiplyScalar(0.5); };
+  const LAB = {
+    'h-cord': [() => HA.palm, 'Spinal cord', [0.02, -1.15, 0.3]], 'h-stem': [() => HA.palm, 'Brainstem', [0.2, -0.25, 0.4]],
+    'h-limbic': [() => HA.segs[0], 'Limbic area', [0, 0, 0.12]], 'h-amyg': [() => HA.amyg, 'Amygdala', [0, 0, 0.08], 'clay'],
+    'h-cortex': [() => HA.fingers[3][0].children[0], 'Cortex', [0, 0.1, 0]], 'h-pfc': [() => HA.fingers[1][2].children[0], 'Prefrontal', [-0.12, 0, 0]],
+    'up': [() => HA.fingers[0][2].children[0], 'Upstairs', [0, 0.12, -0.12], 'big'], 'down': [() => HA.palm, 'Downstairs', [-0.05, -0.32, -0.62], 'big'],
+    'you': [() => HA.palm, 'You', [0, -1.75, 0], 'big'], 'child': [() => HB.palm, 'Your child', [0, -1.75, 0], 'big'],
+    'b-amyg': [() => BR.amyg && BR.amyg[0], 'Amygdala', [0, -0.05, 0.25], 'clay'], 'b-amyg2': [() => BR.amyg && BR.amyg[1], 'Amygdala', [0, -0.05, -0.25], 'clay'],
+    'b-pfc': [() => brain, 'Prefrontal cortex', [-1.15, 0.35, 0.35]], 'b-thal': [() => BR.thal, 'Thalamus', [0, 0.15, 0.1]],
+    'b-stem': [() => brain && brain.children.find((c) => c.userData.part === 'bstem'), 'Brainstem', [0, -0.25, 0]], 'b-cbl': [() => brain && brain.children.find((c) => c.userData.part === 'cbl'), 'Cerebellum', [0.1, -0.1, 0.5]],
+    'b-back': [() => brain, 'Back of the cortex', [1.15, 0.2, 0.45]]
+  };
+  const labEls = {};
+  for (const k in LAB) { const e = document.createElement('span'); e.className = 'lab' + (LAB[k][3] ? ' ' + LAB[k][3] : ''); e.textContent = LAB[k][1]; labelsEl.appendChild(e); labEls[k] = e; }
+  let activeLabels = [];
+  X.labels = (a) => { activeLabels = a || []; };
+  function drawLabels(vr) {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, handMode = G.s.mix < 0.5, placed = [];
+    for (const k in labEls) {
+      const e = labEls[k], isBrain = k.startsWith('b-');
+      let on = activeLabels.includes(k) && (isBrain ? !handMode : handMode);
+      const o = on && LAB[k][0](); if (!o) { e.style.display = 'none'; continue; }
+      o.updateMatrixWorld(); wp.set(...LAB[k][2]); o.localToWorld(wp); wp.project(cam);
+      if (wp.z > 1) { e.style.display = 'none'; continue; }
+      e.style.display = 'block';
+      const x = (wp.x + 1) / 2 * W, y = (1 - wp.y) / 2 * H, w = e.offsetWidth;
+      const px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, x - w / 2))), py = Math.round(Math.min(vr.y + vr.h - 34, Math.max(vr.y + 56, y - 14)));
+      let qy = py; const hgt = e.offsetHeight || 26;
+      for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && qy < r.y + r.h + 3 && qy + hgt + 3 > r.y) qy = r.y + r.h + 4;
+      placed.push({ x: px, y: qy, w, h: hgt });
+      e.style.transform = `translate(${px}px,${qy}px)`;
+    }
+  }
+
+  /* ---------- tapping ---------- */
+  const ray = new THREE.Raycaster(), mp = new THREE.Vector2(); let down = null;
+  cv.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  cv.addEventListener('pointerup', (e) => {
+    if (!down) return; const d = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null; if (d > 8 || dt > 650) return;
+    const r = cv.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(mp, cam);
+    const list = pick.filter((m) => { let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; });
+    const hits = ray.intersectObjects(list, false); if (!hits.length) return;
+    let hit = hits.find((h) => h.object.userData.part && h.object.userData.part.startsWith('lamp')) || hits[0];
+    if (G.s.open > 0.4) hit = hits.find((h) => !h.object.userData.regional) || hits[0];
+    let part = hit.object.userData.part;
+    if (hit.object.userData.regional) { const i = hit.face.a; part = hit.object.userData.pw[i] > 0.5 ? 'bpfc' : 'bcortex'; }
+    if (X.onTap && X.onTap(part, hit.object.userData.who) === true) return;
+    infoCap(part);
+  });
+
+  /* ---------- camera views and the part of the screen the panel leaves free ---------- */
+  const VIEWS = {
+    front: [[0, -0.2, 0], [-3.2, -0.2, -1.9], 0.92],
+    tips: [[-0.35, 0.05, 0], [-3, -0.9, -1.6], 0.62],
+    stairs: [[-0.25, 0.15, -0.15], [-2.4, 0.2, -3.2], 1.05],
+    both: [[0, -0.05, 0.08], [-5, 0.3, -0.6], 1.42],
+    side: [[0, 0.32, 0], [-0.4, 0.6, 5.6], 1]
+  };
+  X.VIEWS = VIEWS;
+  let lastView = 'front';
+  /* far enough back that the model fits the part of the screen the panel leaves free */
+  const frameRect = () => { const v = visibleRect(); return { x: v.x, y: v.y + 52, w: v.w, h: Math.max(100, v.h - 84) }; };
+  const dist = (vr, k) => { const H = Math.max(1, sceneEl.clientHeight); return k * 1.42 / (Math.tan(cam.fov * Math.PI / 360) * Math.min(vr.w, vr.h) / H); };
+  function goal(name) { const vr = frameRect(), [t, d, k] = VIEWS[name]; const tv = new THREE.Vector3(...t); return [new THREE.Vector3(...d).normalize().multiplyScalar(dist(vr, k)).add(tv), tv]; }
+  X.view = (name, now) => { lastView = name; const [p, t] = goal(name); if (now || RM) { cam.position.copy(p); ctl.target.copy(t); camGoal = tgtGoal = null; ctl.update(); } else { camGoal = p; tgtGoal = t; } };
+  X.reset = () => X.view(lastView);
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    const vr = frameRect(); cam.aspect = W / H;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { fit(); X.view(lastView); };
+  new ResizeObserver(() => fit()).observe(sceneEl);
+  new ResizeObserver(() => fit()).observe(panel);
+  panel.addEventListener('transitionend', () => X.layout());
+
+  /* ---------- the race: fast road and slow road to the amygdala ---------- */
+  let race = null;
+  X.race = (done) => { buildBrain(); G.t.mix = 1; G.t.open = 0.8; X.view('side'); race = { t: 0, done, hit: false }; };
+
+  /* ---------- flash a lamp so the reader can find it ---------- */
+  const flashT = new Array(9).fill(0), flashD = new Array(9).fill(1.6);
+  X.flash = (i, secs = 1.6) => { flashT[i] = performance.now(); flashD[i] = secs; };
+
+  /* ---------- one frame ---------- */
+  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const cOn = new THREE.Color(COL.lampOn), cOff = new THREE.Color(COL.lampOff), cAm = new THREE.Color(COL.amyg), cAm2 = new THREE.Color(COL.amygHi);
+  const pa = new THREE.Vector3(), pb = new THREE.Vector3();
+  function stepHand(H, h, now) {
+    const S = H.s;
+    h.root.visible = S.show > 0.02 && G.s.mix < 0.995;
+    if (!h.root.visible) return;
+    const f = S.curl * (1 - S.lid);
+    h.fingers.forEach((js, fi) => js.forEach((j, i) => (j.rotation.z = f * CURL[i] * (1 - fi * 0.02))));
+    h.pose(S.fold);
+    const pulse = RM ? 0.6 : Math.sin(now / 1000 * 7) * 0.5 + 0.5, a = S.alarm;
+    h.mats.amyg.color.copy(cAm).lerp(cAm2, a * pulse); h.mats.amyg.emissive.setRGB(a * pulse * 0.25, a * pulse * 0.06, 0);
+    h.amyg.scale.setScalar(1 + a * pulse * 0.35);
+    h.mats.limbic.color.set(COL.limbic).lerp(cAm, a * 0.35);
+    const b = S.build, tr = b < 0.99;
+    for (const k of ['cortex', 'pfc', 'mpfc']) { const m = h.mats[k]; m.transparent = tr; m.opacity = 0.16 + 0.84 * b; m.depthWrite = !tr; }
+    h.olF.uniforms.o.value = 0.25 + 0.75 * b;
+    const remodel = H.remodel || 0;
+    h.wire.opacity = Math.max((1 - b) * 0.85, remodel * (RM ? 0.5 : 0.35 + 0.2 * Math.sin(now / 260)));
+    h.lamps.forEach((lm, i) => {
+      const contact = 1 - Math.min(1, Math.max(0, (S.lid - LET) / 0.05));
+      lm.visible = !H.hideLamps;
+      let v = S.lamps[i] * contact;
+      const fl = (now - flashT[i]) / 1000; if (fl < flashD[i] && H === A) v = Math.max(v, 0.5 + 0.5 * Math.cos(fl * 12));
+      lm.material.color.copy(cOff).lerp(cOn, v); lm.scale.setScalar(0.75 + 0.45 * v);
+    });
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const k = RM ? 1 : Math.min(1, dt * 5);
+    for (const H of [A, B, G]) for (const key in H.t) { if (Array.isArray(H.t[key])) H.t[key].forEach((v, i) => (H.s[key][i] += (v - H.s[key][i]) * k)); else H.s[key] += (H.t[key] - H.s[key]) * k; }
+    const m = ease(Math.min(1, Math.max(0, G.s.mix)));
+    // two hands side by side for the replay
+    const two = G.s.two;
+    HA.root.position.set(0, 0, -0.85 * two); HB.root.position.set(0.15, -0.28, 0.95); HB.root.scale.setScalar(0.66); HB.root.rotation.y = -0.25;
+    HA.root.scale.setScalar(Math.max(0.001, 1 - m)); HA.root.rotation.y = m * 1.4;
+    stepHand(A, HA, now); stepHand(B, HB, now);
+    // the staircase
+    const st = G.s.stairs, showStairs = st > 0.02 && m < 0.5 && HA.root.visible;
+    stairs.visible = showStairs;
+    if (showStairs) {
+      HA.root.updateMatrixWorld(true); HA.amyg.getWorldPosition(pa); pb.copy(tipMid(HA));
+      const mid = pa.clone().add(pb).multiplyScalar(0.5), toCam = cam.position.clone().sub(mid).normalize(), side = new THREE.Vector3().crossVectors(toCam, new THREE.Vector3(0, 1, 0)).normalize();
+      const lift = toCam.clone().multiplyScalar(0.32), yaw = Math.atan2(toCam.x, toCam.z);
+      stepMeshes.forEach((s, i) => { const t = (i + 0.5) / STEPS, on = Math.min(1, Math.max(0, st * STEPS - i)); s.visible = on > 0.02; s.position.lerpVectors(pa, pb, t).add(lift).addScaledVector(side, (t - 0.5) * 0.3); s.rotation.y = yaw; s.scale.setScalar(0.4 + 0.6 * on); });
+      const flow = (beads, from, to, amt, speed) => beads.forEach((d, i) => { const ph = ((now / 1000) * speed + i / beads.length) % 1; d.visible = amt > 0.02; d.position.lerpVectors(from, to, ph).add(lift).addScaledVector(side, (ph - 0.5) * 0.3 * (from === pa ? 1 : -1) + (from === pa ? 0.09 : -0.09)).addScaledVector(toCam, 0.08); d.material.opacity = amt * Math.min(1, Math.sin(ph * Math.PI) * 1.6); });
+      flow(downBeads, pb, pa, G.s.down, RM ? 0 : 0.45); flow(upBeads, pa, pb, G.s.up, RM ? 0 : 0.38);
+    }
+    // the brain
+    if (brain) {
+      brain.visible = m > 0.005; brain.scale.setScalar(Math.max(0.001, m) * 0.88); brain.rotation.y = (m - 1) * 1.4;
+      if (brain.visible) {
+        const op = G.s.open, trn = op > 0.01; BR.cortexMat.transparent = trn; BR.cortexMat.opacity = 1 - op * 0.8; BR.cortexMat.depthWrite = !trn; BR.OLc.uniforms.o.value = Math.max(0, 1 - op * 4);
+        BR.hemis.forEach((h) => { h.children[0].visible = op < 0.25; h.position.z = h.userData.side * op * 0.18; });
+        const pulse = RM ? 0.6 : Math.sin(now / 1000 * 7) * 0.5 + 0.5, al = A.s.alarm;
+        BR.amygMat.color.copy(cAm).lerp(cAm2, al * pulse); BR.amyg.forEach((s) => s.scale.setScalar(1 + al * pulse * 0.18));
+        paintBrain(1 - A.s.lid * 0.85, race ? Math.min(1, race.t * 2) : 0);
+        const rv = !!race; BR.roads.visible = rv && op > 0.25; BR.eyes.forEach((e) => (e.visible = BR.roads.visible));
+        if (race) {
+          race.t += dt / (RM ? 1.6 : 3.6); const r = race.t; BR.pf.visible = BR.ps.visible = true;
+          BR.pf.position.copy(BR.fastC.getPointAt(Math.min(1, r / 0.3))); BR.ps.position.copy(BR.slowC.getPointAt(Math.min(1, r)));
+          if (r >= 0.3 && !race.hit) { race.hit = true; A.t.alarm = 1; }
+          if (r >= 1.15) { const d = race.done; race = null; BR.pf.visible = BR.ps.visible = false; A.t.alarm = 0; d && d(); }
+        } else BR.pf.visible = BR.ps.visible = false;
+      }
+    }
+    if (camGoal) { cam.position.lerp(camGoal, 0.08); ctl.target.lerp(tgtGoal, 0.08); if (cam.position.distanceTo(camGoal) < 0.01) camGoal = tgtGoal = null; }
+    ctl.update(); R.render(scene, cam);
+    drawLabels(visibleRect());
+    requestAnimationFrame(frame);
+  }
+
+  X.buildBrain = buildBrain;
+  X.ready = true;
+  activeLabels = X._l || [];
+  fit(); X.view(X._v || 'front', true); snap();
+  requestAnimationFrame(frame);
+  return true;
+}
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const done = {};
+let sceneChoice = -1; /* what the reader chose at 8:30; kept only while the page is open */
+let cur = 0, timers = [];
+const later = (fn, ms) => { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; };
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* set a hand's targets in one go */
+function hand(H, o) { Object.assign(H.t, o); if (o.lamps === 1) H.t.lamps = [1, 1, 1, 1, 1, 1, 1, 1, 1]; if (o.lamps === 0) H.t.lamps = [0, 0, 0, 0, 0, 0, 0, 0, 0]; drawFlat(); }
+function calm() {
+  hand(A, { fold: 1, curl: 1, lid: 0, alarm: 0, build: 1, show: 1, lamps: 1 }); A.remodel = 0; A.hideLamps = false;
+  hand(B, { fold: 1, curl: 1, lid: 0, alarm: 0, build: 1, show: 0, lamps: 1 });
+  Object.assign(G.t, { mix: 0, open: 0, stairs: 0, down: 0, up: 0, two: 0 });
+  X.labels([]); X.onTap = null; setModelUI(false); $('#seg').hidden = false;
+}
+
+/* hand model or real brain */
+const mHand = $('#mHand'), mBrain = $('#mBrain');
+let modelHook = null;
+function setModelUI(b) { mHand.setAttribute('aria-pressed', String(!b)); mBrain.setAttribute('aria-pressed', String(b)); }
+function setModel(b) { if (b && X.buildBrain) X.buildBrain(); G.t.mix = b ? 1 : 0; G.t.open = b ? 0.75 : 0; setModelUI(b); modelHook && modelHook(b); }
+mHand.onclick = () => setModel(false); mBrain.onclick = () => setModel(true);
+$('#reset').onclick = () => X.reset();
+
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(); }
+    else b.classList.add('wrong');
+  });
+}
+
+/* ---------- the screens ---------- */
+const S = [];
+
+/* Quick check on Chapter 2 */
+S.push({ id: 'check', name: 'Quick check', next: 'Start the school run', gate: true,
+  html: () => `<h2>Quick check: Chapter 2</h2>
+  <p class="key">Before the school run, one question on the triangle.</p>
+  <div class="try" id="q"></div>
+  <p><a class="link" href="02-triangle.html" data-turn="prev" data-num="2" data-title="The Triangle of Well-Being">Back to Chapter 2</a></p>`,
+  enter() { calm(); X.view('front'); },
+  bind() { quiz($('#q'), 'In this book, “brain” means…', [
+    ['Only the organ inside your skull', 'That’s the part we zoom into today. But in this book “brain” means more than that: your whole nervous system, all through your body.'],
+    ['Your whole nervous system, all through your body', 'Yes. Today we zoom in on the part inside your skull, and you’ll hold it in one hand. Your wrist will stand for the cord that links it to the rest of you.', true],
+    ['Another word for your mind', 'Close, but they’re different. The brain carries the flow; the mind steers it. “Brain” here means your whole nervous system.']], () => pass()); } });
+
+/* The scene */
+S.push({ id: 'scene', name: '8:30', next: 'What just happened?', gate: true,
+  html: () => `<h2>8:30, the school run</h2>
+  <p>The kids are in the back seat, arguing over the window. You’re already late.</p>
+  <p>A car swerves into your lane. You slam on the brakes, and your right arm shoots out across the passenger seat. You never decided to do that.</p>
+  <p>Then it comes out of you, loud. At the other driver. Then at the back seat: “Quiet! Both of you!”</p>
+  <p>Silence. In the mirror, a small face, eyes wide.</p>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); X.view('front'); $('#seg').hidden = true; later(() => hand(A, { alarm: 1 }), 900); later(() => hand(A, { lid: 1 }), 1500); },
+  bind() {
+    const el = $('#q'); const say = 'Hold on to your answer. Later in this chapter you’ll replay this moment in slow motion, inside you and inside the back seat.';
+    const ch = [['Keep driving. Say nothing.', say, true], ['“That driver nearly hit us!”', say, true], ['“I yelled. That car scared me. I’m sorry.”', say, true]];
+    quiz(el, 'What do you do next?', ch, () => pass());
+    el.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => { sceneChoice = +b.dataset.i; }));
+  } });
+
+/* Start from what everyone knows */
+S.push({ id: 'known', name: '“I lost it”', next: 'Meet the parts', gate: true,
+  html: () => `<h2>“I lost it”</h2>
+  <p class="key">Everyone has said it. “I lost it.” “I flipped.” “I wasn’t thinking.”</p>
+  <p>It sounds like a figure of speech. It’s closer to a description. And you can hold it in one hand.</p>
+  <div class="try"><b>Try it with your own hand</b><p>Hold up one hand. Fold your thumb into your palm. Now fold your fingers down over your thumb.</p>
+  <button type="button" class="btn" id="fist">I made a fist</button><p class="fb" id="fistFb" role="status"></p></div>
+  <p class="small">Turn the 3D hand with your finger or mouse. Keep your own hand handy: you’ll use it all chapter.</p>`,
+  enter() { calm(); hand(A, { fold: 0, curl: 0 }); X.view('front'); },
+  bind() {
+    const b = $('#fist');
+    const make = () => { hand(A, { fold: 1 }); later(() => hand(A, { curl: 1 }), 450); $('#fistFb').textContent = 'That’s it. You’re holding a model of your brain, the one psychiatrist Dan Siegel uses to explain it.'; b.disabled = true; pass(); };
+    b.onclick = make; if (done.known) { hand(A, { fold: 1, curl: 1 }); b.disabled = true; }
+  } });
+
+/* The tour */
+const TOUR = [['cord', 'Wrist', 'h-cord'], ['stem', 'Palm', 'h-stem'], ['limbic', 'Thumb', 'h-limbic'], ['cortex', 'Fingers', 'h-cortex'], ['pfc', 'Fingertips', 'h-pfc']];
+S.push({ id: 'tour', name: 'Your fist is a brain', next: 'Step 1', gate: true,
+  html: () => `<h2>Your fist is a brain</h2>
+  <p class="key">Your face would be just in front of your fingernails. Tap each part of the 3D fist, or the names below.</p>
+  <div class="chips" id="chips">${TOUR.map(([k, t]) => `<button type="button" class="chip" data-k="${k}">${t}</button>`).join('')}</div>
+  <div class="aha"><b>I had no idea</b><p>Your two middle fingertips touch your thumb and your palm at the same time. In a real brain, that area behind your forehead is just one connection away from the thinking cortex, the feeling limbic area and the brainstem. It takes in signals from your body, and from other people, too.</p></div>
+  <div class="try" id="q"></div>
+  <p class="small">Want the real thing? Switch to <b>Real brain</b> at the top of the picture. You have two amygdalae, one deep on each side. Your thumb shows only one.</p>`,
+  enter() { calm(); X.view('front'); },
+  bind() {
+    const got = new Set(), chips = $('#chips');
+    const showLabels = () => X.labels([...got].map((k) => (TOUR.find((t) => t[0] === k) || [])[2]).filter(Boolean).concat(got.has('limbic') ? ['h-amyg'] : []).concat(['b-amyg', 'b-amyg2', 'b-pfc', 'b-thal', 'b-stem', 'b-cbl']));
+    const mark = (k) => { const map = { amyg: 'limbic', hippo: 'limbic', mpfc: 'pfc' }; k = map[k] || k; const c = chips.querySelector(`[data-k="${k}"]`); if (!c) return; got.add(k); c.classList.add('got'); showLabels(); };
+    chips.onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; mark(b.dataset.k); infoCap(b.dataset.k); if (b.dataset.k === 'limbic' && G.t.mix < 0.5) { hand(A, { lid: 0.7 }); later(() => { if (S[cur].id === 'tour') hand(A, { lid: 0 }); }, 2600); } };
+    X.onTap = (k) => { mark(k); return false; };
+    modelHook = () => showLabels();
+    quiz($('#q'), 'On your own head, where would your middle fingertips be?', [
+      ['At the back of my head', 'The back of your hand is the back of your head. The fingertips are at the front.'],
+      ['Right behind my forehead', 'Right. The front of the fist is the front of your brain, just behind your forehead.', true],
+      ['At the top of my neck', 'That’s nearer the brainstem: your palm and wrist.']], () => pass());
+  } });
+
+/* Step 1: upstairs, downstairs and the staircase */
+S.push({ id: 'stairs', name: 'Step 1: The staircase', next: 'Step 2', gate: true,
+  html: () => `<h2>Step 1: Two floors and a staircase</h2>
+  <p class="key">Think of your brain as a house with two floors.</p>
+  <p><b>Downstairs</b> is your palm and thumb: the brainstem and the limbic area. It runs the basics, like breathing and blinking, your fight-or-flight reactions, and strong feelings like anger and fear.</p>
+  <p><b>Upstairs</b> is your fingers, especially the parts behind your forehead. It thinks, imagines and plans.</p>
+  <p class="small">The fingers are lifted a little in the picture so you can see between the floors.</p>
+  <div class="try"><b>Try it: build the staircase</b><p>Add steps until the stairs reach the fingertips. Then ring the alarm and watch what travels the stairs.</p>
+  <div class="row"><button type="button" class="btn" id="add">Add a step</button><button type="button" class="btn ghost" id="ring">Ring the alarm</button></div><p class="fb" id="sFb" role="status"></p></div>
+  <div class="try" id="q"></div>
+  <div class="aha"><b>Why the downstairs gets there first</b><p>There are two roads to the alarm. The fast road skips the cortex and goes straight to the amygdala. The slow road goes through the cortex, which sifts and reasons, and then calmly informs the amygdala.</p><button type="button" class="btn ghost" id="race">Watch the race</button></div>`,
+  enter() { calm(); hand(A, { lid: 0.72 }); X.view('stairs'); X.labels(['up', 'down', 'h-amyg']); },
+  bind() {
+    let n = 0, rang = false, quizOk = false; const fb = $('#sFb'), STEPS = 7;
+    const check = () => { if (rang && quizOk) pass(); };
+    const add = $('#add');
+    add.onclick = () => { if (n < STEPS) n++; G.t.stairs = n / STEPS; if (n >= STEPS) { add.disabled = true; add.textContent = 'Staircase built'; fb.textContent = 'Built. Now ring the alarm.'; } else fb.textContent = `${n} of ${STEPS} steps.`; };
+    $('#ring').onclick = () => {
+      hand(A, { alarm: 1 }); setModel(false);
+      if (n >= STEPS) {
+        G.t.down = 1; later(() => { G.t.up = 1; }, 900);
+        later(() => hand(A, { alarm: 0.15 }), 2600);
+        fb.textContent = 'Green comes down: the upstairs notices the alarm and calms it. Clay goes up: your body and your feelings still get a say. That two-way traffic is what the staircase is for.';
+        rang = true; check(); reveal(fb);
+      } else {
+        G.t.down = 0; fb.textContent = 'The alarm rings, and nothing reaches it from upstairs. Add more steps.';
+        later(() => hand(A, { alarm: 0 }), 3200);
+      }
+    };
+    quiz($('#q'), 'Your stomach knots up just before you sign a lease. With the staircase built, the upstairs…', [
+      ['Ignores the knot. It’s just nerves.', 'Not quite. The traffic runs both ways: your body’s signals are information the upstairs should weigh.'],
+      ['Lets the knot decide', 'That’s the downstairs running things on its own. The upstairs is there to weigh it.'],
+      ['Takes the knot into account before deciding', 'Yes. The upstairs calms the downstairs, and the body still gets a say.', true]], () => { quizOk = true; check(); });
+    $('#race').onclick = (e) => { const b = e.currentTarget; b.disabled = true; X.race(() => { b.disabled = false; b.textContent = 'Watch it again'; later(() => { if (S[cur].id === 'stairs') { setModel(false); hand(A, { lid: 0.72 }); X.view('stairs'); } }, 1400); }); if (!X.ready) b.disabled = false; };
+    X.onTap = () => false;
+  } });
+
+/* Step 2: nine lamps */
+S.push({ id: 'lamps', name: 'Step 2: Nine lamps', next: 'Step 3', gate: true,
+  html: () => `<h2>Step 2: Nine lamps on your fingertips</h2>
+  <p class="key">Your two middle fingertips do nine jobs. Light them up, one at a time.</p>
+  <div class="lampgrid" id="lg">${FN.map((f, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false"><i></i>${f[0]}</button>`).join('')}</div>
+  <div class="try" id="flipTry" hidden><b>Now flip the lid</b>
+   <label for="lid" class="small">Lift your fingertips.</label>
+   <input class="slider" type="range" id="lid" min="0" max="100" value="0">
+   <div class="ends"><span>Lid down</span><span>Lid flipped</span></div>
+   <p class="fb" id="lFb" role="status">Lid down. The fingertips touch the thumb and palm, and all nine lamps are on.</p>
+   <p class="small">Try it with your own hand too: lift your fingers straight up, thumb still tucked in.</p></div>
+  <div class="try" id="q" hidden></div>
+  <div class="aha" id="aha" hidden><b>I had no idea</b><p>Siegel put this list together while helping a family whose mother had injured the area behind her forehead in a car accident. Later he noticed something remarkable: the first eight are what secure relationships grow in children, and all nine grow with mindfulness practice.</p></div>`,
+  enter() { calm(); hand(A, { lamps: 0 }); X.view('tips'); X.labels(['h-pfc']); $('#seg').hidden = true; },
+  bind() {
+    const lg = $('#lg'), lit = new Set(); let flipped = false, quizOk = false;
+    const check = () => { if (flipped && quizOk) pass(); };
+    const light = (i) => {
+      lit.add(i); A.t.lamps[i] = 1; drawFlat(); X.flash(i); infoCap('lamp' + i);
+      const c = lg.querySelector(`[data-i="${i}"]`); c.classList.add('lit'); c.setAttribute('aria-pressed', 'true');
+      if (lit.size === 9) { $('#flipTry').hidden = false; $('#q').hidden = false; $('#aha').hidden = false; X.labels([]); later(() => X.view('front'), 1800); }
+    };
+    lg.onclick = (e) => { const c = e.target.closest('.chip'); if (c) light(+c.dataset.i); };
+    X.onTap = (k) => { if (k.startsWith('lamp')) { light(+k.slice(4)); return true; } return false; };
+    if (done.lamps) for (let i = 0; i < 9; i++) light(i);
+    const s = $('#lid'), fb = $('#lFb');
+    s.oninput = () => {
+      const v = +s.value / 100; hand(A, { lid: v, alarm: v });
+      const off = v > LET;
+      lg.querySelectorAll('.chip').forEach((c) => c.classList.toggle('dark', off));
+      fb.textContent = off ? 'Lid flipped. The fingertips have let go of the thumb and palm, so the middle prefrontal area goes offline. Any of the nine jobs can go dark now.' : v < 0.04 ? 'Lid down. The fingertips touch the thumb and palm, and all nine lamps are on.' : 'Lid lifting. The fingertips are still touching.';
+      if (off) { flipped = true; check(); }
+    };
+    quiz($('#q'), 'Which lamp is the pause between feeling something and acting on it?', [
+      ['Response flexibility', 'Yes: pausing before you act, so you can choose. When the lid flips it goes dark, and you can act on an impulse before you’ve chosen.', true],
+      ['Intuition', 'Intuition is listening to the wisdom of your body. The pause before you act is response flexibility.'],
+      ['Morality', 'Morality is thinking and acting for the larger good. The pause before you act is response flexibility.']], () => { quizOk = true; check(); });
+  } });
+
+/* Step 3: the upstairs is finished in the mid-twenties */
+/* Stages only, as the books give them. The look of each stage (scaffolding, remodeling, solid) is a picture, not a measure. */
+const AGE_TXT = ['Birth. The downstairs is already well developed. The upstairs is one of the last parts to mature.',
+  'The first years. The upstairs is under massive construction.',
+  'Childhood. The upstairs is still under construction, so it can’t work fully, or stay linked up, all the time yet.',
+  'Adolescence, from about 12 to about 24. The upstairs is extensively remodeled.',
+  'The mid-twenties. The upstairs matures.',
+  'Still changing: experience keeps molding the brain all through life, even into old age.'];
+const AGE_LOOK = [[0.3, 0], [0.3, 0], [0.3, 0], [0.7, 1], [1, 0], [1, 0]];
+const ageStage = (y) => (y === 0 ? 0 : y < 6 ? 1 : y < 12 ? 2 : y < 25 ? 3 : y === 25 ? 4 : 5);
+S.push({ id: 'age', name: 'Step 3: Mid-twenties', next: 'Step 4', gate: true,
+  html: () => `<h2>Step 3: The upstairs isn’t finished until your mid-twenties</h2>
+  <p class="key">The downstairs is well built at birth. The upstairs is one of the last parts to finish.</p>
+  <div class="try"><b>Try it: grow up</b>
+   <label for="age" class="small">Drag through the years and watch the upstairs.</label>
+   <input class="slider" type="range" id="age" min="0" max="30" value="0" step="1">
+   <div class="ticks"><span>Birth</span><span>10</span><span>20</span><span>30</span></div>
+   <p class="readout" id="ageR" role="status">${AGE_TXT[0]}</p></div>
+  <div class="aha"><b>I had no idea</b><p>The teenage years, from about 12 to about 24, are a remodel of the upstairs. On a building site the stairs and the electricity can be off for a while, and no one calls the building broken. Siegel suggests we stop calling teen lid-flips “crazy” and call them what they are: remodeling.</p></div>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); A.hideLamps = true; hand(A, { build: AGE_LOOK[0][0] }); A.remodel = 0; X.view('front'); X.labels(['up', 'down']); $('#seg').hidden = true; },
+  bind() {
+    let grown = false, quizOk = false; const check = () => { if (grown && quizOk) pass(); };
+    const s = $('#age'), r = $('#ageR');
+    s.oninput = () => {
+      const y = +s.value, st = ageStage(y); hand(A, { build: AGE_LOOK[st][0] }); A.remodel = AGE_LOOK[st][1];
+      r.textContent = (y ? `Age ${y}. ` : '') + AGE_TXT[st]; if (y >= 25) { grown = true; check(); }
+    };
+    quiz($('#q'), 'A three-year-old falls apart because the orange popsicles are gone. You explain that the purple ones taste even better. What happens?', [
+      ['He calms down. Logic works.', 'Not at three, and not in that state. His upstairs is still under construction, and right now the alarm has shut the way up.'],
+      ['He gets louder. His upstairs is under construction, and the alarm has latched the stairs like a baby gate.', 'Right. So soothe first, and shift his attention: pick him up, show him something, be a little silly. Talk it over once the stairs open again. He’s doing the best he can with the brain he has. That’s a reason to help him build it, not a free pass.', true],
+      ['He understands, but chooses to scream', 'Sometimes kids do choose it (you’ll meet that in the challenge). But at three, with the alarm ringing, the upstairs isn’t reachable.']], () => { quizOk = true; check(); });
+  } });
+
+/* Step 4: poor sleep, not eating, pressure (Brainstorm); not your fault, your repair (Parenting from the Inside Out) */
+S.push({ id: 'morning', name: 'Step 4: Some mornings', next: 'Replay it in slow motion', gate: true,
+  html: () => `<h2>Step 4: Some mornings it flips more easily</h2>
+  <p class="key">Poor sleep, not eating and being under pressure weaken the upstairs’ calming hold, so a flipped lid becomes more likely. That goes for teens and for adults.</p>
+  <div class="try"><b>Try it: two mornings, same squabble</b><p>The kids start squabbling in the back seat. Look at each morning, and watch the green calming traffic coming down the stairs.</p>
+   <div class="opts"><button type="button" class="opt" id="mA">Morning A: slept well, ate breakfast, on time</button><button type="button" class="opt" id="mB">Morning B: slept badly, skipped breakfast, running late</button></div>
+   <p class="fb" id="mFb" role="status"></p></div>
+  <div class="try" id="q2" hidden></div>
+  <p class="key" style="margin-top:22px">Not your fault. Your job is the repair.</p>
+  <p>A mother in one of Siegel’s workshops put it best: flipping her lid wasn’t her fault, but repairing it, and making it happen less, was her responsibility. That’s just how brains work. Your mind is how you take the responsibility.</p>
+  <div class="try" id="q"></div>
+  <div class="aha"><b>I had no idea</b><p>People who carry a picture of the brain, like the one in your hand, become kinder: to other people, and to themselves.</p></div>`,
+  enter() { calm(); hand(A, { lid: 0.72 }); Object.assign(G.t, { stairs: 1 }); X.view('stairs'); X.labels(['up', 'down', 'h-amyg']); $('#seg').hidden = true; },
+  bind() {
+    const seen = new Set(); let pickOk = false, quizOk = false; const check = () => { if (seen.size === 2 && pickOk && quizOk) pass(); };
+    const fb = $('#mFb'), mA = $('#mA'), mB = $('#mB');
+    const show = (k) => {
+      seen.add(k); setModel(false); hand(A, { lid: 0.72, alarm: 0.7 });
+      Object.assign(G.t, { stairs: 1, up: 1, down: k === 'A' ? 1 : 0.28 });
+      mA.setAttribute('aria-pressed', String(k === 'A')); mB.setAttribute('aria-pressed', String(k === 'B'));
+      fb.textContent = k === 'A' ? 'Morning A. The alarm rings, and the calming traffic from upstairs comes down strong.' : 'Morning B. The same alarm, and the calming traffic from upstairs is weaker.';
+      reveal(fb);
+      if (seen.size === 2 && $('#q2').hidden) { $('#q2').hidden = false; later(() => reveal($('#q2')), 60); }
+      check();
+    };
+    mA.onclick = () => show('A'); mB.onclick = () => show('B');
+    quiz($('#q2'), 'On which morning is your lid more likely to flip?', [
+      ['Morning A', 'Look again at the green traffic. Which morning has the weaker calming hold?'],
+      ['Morning B', 'Yes. Poor sleep, an empty stomach and pressure weaken the upstairs’ calming hold, so the same squabble is more likely to flip your lid.', true]], () => { pickOk = true; check(); });
+    quiz($('#q'), 'Back in the car. Which one is a repair?', [
+      ['Act like it never happened', 'Repair means going back: reconnecting, and dealing with what happened.'],
+      ['Later, go back: say what happened, own your part, reconnect', 'Yes. And the sooner the better: the faster the repair, the sooner you both find your balance again.', true],
+      ['Explain that they made you yell', 'Repair means taking responsibility for your part, and maybe saying sorry.']], () => { quizOk = true; check(); });
+    X.onTap = () => false;
+  } });
+
+/* The museum extra: slow-motion replay with both hands */
+const STAGES = [
+  ['Trigger', 'Something sets it off, from outside or from inside. The car swerves into your lane. Your alarm fires.'],
+  ['Transition', 'The on-the-edge feeling. It can come fast or creep up slowly. Your fingertips start to lift.'],
+  ['Immersion', 'The low road. Your fingertips let go: reflecting on yourself, tuning in and mindsight are switched off. The feelings are huge and you feel stuck. You shout. And in the back seat a small alarm starts ringing too: kids often get stressed when their parents are.'],
+  ['Recovery', 'Your lid comes back down and your lamps come back on. It’s a fragile time: it’s easy to slip back onto the low road.']
+];
+function stageAt(s) { return s < 0.2 ? 0 : s < 0.4 ? 1 : s < 0.65 ? 2 : 3; }
+const clamp01 = (v) => Math.max(0, Math.min(1, v)), ramp = (s, a, b) => clamp01((s - a) / (b - a));
+S.push({ id: 'replay', name: 'Slow motion', next: 'Take the challenge', gate: true,
+  html: () => `<h2>Slow motion: your 8:30</h2>
+  <p class="key">Stop time, and look inside both of you. Drag the bar, or press Play.</p>
+  <input class="slider" type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time through the moment">
+  <div class="stages" id="stg">${STAGES.map((s, i) => `<span data-i="${i}">${s[0]}</span>`).join('')}</div>
+  <div class="row"><button type="button" class="btn" id="play">Play</button><button type="button" class="btn ghost" id="repair" hidden>Repair: “I yelled. That car scared me. I’m sorry.”</button></div>
+  <div class="stagebox" id="sbox" role="status"><b>${STAGES[0][0]}</b>${STAGES[0][1]}</div>
+  <p class="fb" id="rFb" role="status"></p>`,
+  enter() { calm(); G.t.two = 1; hand(B, { show: 1 }); X.view('both'); X.labels(['you', 'child', 'h-amyg']); $('#seg').hidden = true; },
+  bind() {
+    const sc = $('#scrub'), sbox = $('#sbox'), stg = $('#stg'), rep = $('#repair'), fb = $('#rFb'), play = $('#play');
+    let repaired = false, raf = 0, repAt = 0;
+    const apply = (s) => {
+      const st = stageAt(s);
+      const aAl = ramp(s, 0.02, 0.15) * (1 - 0.9 * ramp(s, 0.68, 0.86)), aLid = (0.2 * ramp(s, 0.2, 0.4) + 0.8 * ramp(s, 0.4, 0.47)) * (1 - ramp(s, 0.68, 0.82));
+      const r = repaired ? ramp(s, repAt, Math.min(1, repAt + 0.15)) : 0;
+      const bAl = ramp(s, 0.43, 0.55) * (1 - 0.35 * ramp(s, 0.75, 1)) * (1 - r), bLid = 0;
+      hand(A, { alarm: aAl, lid: aLid }); hand(B, { alarm: bAl, lid: bLid });
+      stg.querySelectorAll('span').forEach((x) => x.classList.toggle('on', +x.dataset.i === st));
+      let t = `<b>${STAGES[st][0]}</b>${STAGES[st][1]}`;
+      if (st === 3 && s > 0.83) {
+        const then = sceneChoice === 2 ? ' It’s the one you chose back at 8:30.' : sceneChoice === 0 ? ' Back at 8:30 you chose to say nothing. Here’s what saying something does.' : sceneChoice === 1 ? ' Back at 8:30 you explained about the driver. Here’s what owning your part adds.' : '';
+        t += repaired ? ' <br><br>You went back and made the repair. Watch the back seat: you both find your balance again.' : ' <br><br>Your lid is down. The back seat is still unsettled. The sooner the repair, the sooner you both find your balance.' + then;
+      }
+      sbox.innerHTML = t; rep.hidden = !(s >= 0.83 && !repaired);
+    };
+    sc.oninput = () => { cancelAnimationFrame(raf); apply(+sc.value / 1000); };
+    play.onclick = () => {
+      cancelAnimationFrame(raf); let s = +sc.value >= 999 ? 0 : +sc.value / 1000, t0 = performance.now(), s0 = s;
+      if (RM) { s = 1; sc.value = 1000; apply(1); return; }
+      const tick = (now) => { s = Math.min(1, s0 + (now - t0) / 11000); sc.value = Math.round(s * 1000); apply(s); if (s < 1 && S[cur].id === 'replay') raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick);
+    };
+    rep.onclick = () => {
+      repaired = true; repAt = Math.min(0.85, +sc.value / 1000); rep.hidden = true;
+      fb.textContent = 'That’s the repair: owning your part and reconnecting. The sooner you make it, the sooner you both find your balance again.';
+      reveal(fb); cancelAnimationFrame(raf); const s0 = +sc.value / 1000, t0 = performance.now();
+      const tick = (now) => { const s = Math.min(1, s0 + (now - t0) / 3000); sc.value = Math.round(s * 1000); apply(s); if (s < 1 && S[cur].id === 'replay') raf = requestAnimationFrame(tick); };
+      raf = RM ? (apply(1), 0) : requestAnimationFrame(tick); pass();
+    };
+    S[cur].leave = () => cancelAnimationFrame(raf);
+    apply(0);
+  } });
+
+/* The challenge: five moments, two twists. Every moment and answer comes from the books:
+   carpool (WBC-0126), rattlesnake (WBC-0125), bath time (WBC-0138, WBC-0139), slippers (WBC-0135, WBC-0136),
+   anger at a four-year-old (WBC-0326); what goes offline (PG-0083, PG-0132, DM-1835); what keeps running (PG-0365, PG-0381). */
+const STILL = 'Still running: the palm, the brainstem, keeps it going. When the lid flips, the downstairs is the part in charge. Something upstairs went offline.';
+const AWAKE = 'That alarm is wide awake: it’s the part in charge now. Something upstairs went offline.';
+const MOM = [
+  { s: 'Pickup time. Another parent breaks the carpool rules, again. Before you know it, you’re out of the car and yelling.', who: 'down', kind: 'flip', key: 3,
+    q: 'Which of these just went offline?', o: [['Response flexibility: the pause before you act', 1], ['Your breathing', 0, STILL], ['Your fight-or-flight reaction', 0, 'That’s the downstairs, and it’s running the show now. Something upstairs went offline.']],
+    say: 'Downstairs, with the lid flipped. The pause before acting goes offline, and the rest of the nine can go with it. When there’s no real danger, you want to think first.' },
+  { s: 'On a hike with your child, you shout “Stop!” before you even know why. Then you see it: a rattlesnake on the path ahead.', who: 'down', kind: 'danger',
+    q: 'Was acting before thinking a good thing here?', o: [['Yes. In real danger, it’s exactly right.', 1], ['No. You should have stopped to think it through.', 0, 'In real danger, stopping to weigh it all up would have been too slow.']],
+    say: 'A twist. The downstairs acted before you could think, and it got it right. Acting before thinking can save you in real danger. In everyday moments, it usually does harm.' },
+  { s: 'Bath time. You pour water over your toddler’s head. He’s furious: screaming, throwing toys, swinging at you.', who: 'down', kind: 'flip', key: 2,
+    q: 'Which of these went offline for him?', o: [['Emotional balance: keeping feelings from overwhelming him', 1], ['His heart rate', 0, STILL], ['The alarm at his thumb’s knuckle', 0, AWAKE]],
+    say: 'Downstairs. He has flipped his lid: right now he can’t control his body or his feelings, think about what happens next, solve problems or think about anyone else. First calm the alarm, with comfort and a soothing voice. Talk about it once he’s calm.' },
+  { s: 'At the store, your four-year-old screams for the sparkly slippers. The moment you say “Okay, fine,” the screaming stops. Big smile.', who: 'up', kind: 'upstairs',
+    q: 'Which of these went offline?', o: [['Response flexibility', 0, 'Look again: she stopped the second she got her way. Could she do that if her lid had flipped?'], ['Her breathing', 0, 'Her breathing kept going, as it always does. Did anything go offline at all?'], ['None. Her upstairs was working the whole time.', 1]],
+    say: 'A twist: an “upstairs tantrum.” She chose it, and she could stop in a second. Next time: calmly name what she wants, say you don’t like the behavior, name the consequence, and follow through.' },
+  { s: 'Your four-year-old does something completely normal for a four-year-old. A few minutes ago you were laughing together. Now your anger burns so bright you can’t see any of that.', who: 'down', kind: 'flip', key: 6,
+    q: 'Which of these went offline?', o: [['Empathy: seeing it from their side', 1], ['Your breathing', 0, STILL], ['The alarm in your thumb', 0, AWAKE]],
+    say: 'Downstairs, with the lid flipped. Empathy goes offline, and so can emotional balance, morality, the pause before acting and insight. Take a break, collect yourself, then repair.' }
+];
+S.push({ id: 'challenge', name: 'Challenge', next: 'See what you know', gate: true,
+  html: () => `<h2>Challenge: read the hand</h2>
+  <p class="key">Five moments. For each one, say who’s in charge, then what went offline. Two of them aren’t what they look like.</p>
+  <div id="ch"><button type="button" class="btn" id="go">Start moment 1</button></div>`,
+  enter() { calm(); X.view('front'); $('#seg').hidden = true; },
+  bind() {
+    const ch = $('#ch'); let i = 0, firstTry = 0, q1Miss = false, q2Miss = false, stage = 0;
+    const start = () => {
+      const M = MOM[i]; q1Miss = q2Miss = false; stage = 1;
+      setModel(false); hand(A, { lid: 0, alarm: 0, lamps: 1 }); X.view('front'); X.labels(['up', 'down']);
+      ch.innerHTML = `<p class="small">Moment ${i + 1} of 5</p><p class="moment">${M.s}</p>
+       <div class="try" id="c1"><b>1. Who’s in charge?</b><div class="opts"><button type="button" class="opt" data-w="up">Upstairs: the fingertips</button><button type="button" class="opt" data-w="down">Downstairs: the palm and thumb</button></div><p class="small">You can tap the 3D hand, too.</p><p class="fb" role="status"></p></div>
+       <div class="try" id="c2" hidden><b>2. ${M.q}</b><div class="opts">${M.o.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+       <div id="c3"></div>`;
+      ch.querySelectorAll('#c1 .opt').forEach((b) => (b.onclick = () => answer1(b.dataset.w)));
+      ch.querySelectorAll('#c2 .opt').forEach((b) => (b.onclick = () => answer2(b)));
+      X.onTap = (k) => { if (stage !== 1) return false; const up = ['cortex', 'pfc', 'mpfc'].includes(k) || k.startsWith('lamp'), dn = ['stem', 'limbic', 'hippo', 'amyg', 'cord'].includes(k); if (up || dn) { answer1(up ? 'up' : 'down'); return true; } return false; };
+      reveal(ch, true);
+    };
+    const answer1 = (w) => {
+      const M = MOM[i], fb = $('#c1 .fb'), btn = $(`#c1 [data-w="${w}"]`);
+      $('#c1').querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (w === M.who) {
+        btn.classList.add('right'); $('#c1').querySelectorAll('.opt').forEach((b) => (b.disabled = true));
+        fb.textContent = w === 'down' ? 'Right: the downstairs.' : 'Right: the upstairs.'; stage = 2; $('#c2').hidden = false; later(() => reveal($('#c2')), 50);
+        hand(A, M.kind === 'flip' ? { lid: 1, alarm: 1 } : M.kind === 'danger' ? { alarm: 1 } : { lid: 0, alarm: 0 });
+      } else { q1Miss = true; btn.classList.add('wrong'); fb.textContent = w === 'down' ? 'Look again. Could she have stopped in a second if the downstairs were running things?' : 'Look again. Was there any pause, any choosing, in that moment?'; ch.classList.remove('shake'); void ch.offsetWidth; if (!RM) ch.classList.add('shake'); }
+    };
+    const answer2 = (btn) => {
+      if (stage !== 2) return;
+      const M = MOM[i], c2 = $('#c2'), fb = $('#c2 .fb'), o = M.o[+btn.dataset.k];
+      c2.querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (!o[1]) { q2Miss = true; btn.classList.add('wrong'); fb.textContent = o[2]; c2.classList.remove('shake'); void c2.offsetWidth; if (!RM) c2.classList.add('shake'); reveal(fb); return; }
+      stage = 3; btn.classList.add('right'); c2.querySelectorAll('.opt').forEach((b) => (b.disabled = true));
+      if (!q1Miss && !q2Miss) firstTry++;
+      if (M.kind === 'flip') { hand(A, { lid: 1, alarm: 1 }); fb.textContent = M.say + ' On the hand: the fingertips have let go, and all nine lamps are dark.'; }
+      else if (M.kind === 'danger') { hand(A, { alarm: 1 }); fb.textContent = M.say; later(() => { if (S[cur].id === 'challenge') hand(A, { alarm: 0.2 }); }, 2600); }
+      else { hand(A, { lid: 0, alarm: 0, lamps: 1 }); fb.textContent = M.say; }
+      const last = i === MOM.length - 1;
+      $('#c3').innerHTML = last ? `<div class="score"><div><b>${firstTry} of 5</b>read right the first time</div></div>` : `<button type="button" class="btn" id="nm">Next moment</button>`;
+      later(() => reveal($('#c3')), 60);
+      if (last) pass(); else $('#nm').onclick = () => { i++; start(); };
+    };
+    $('#go').onclick = start;
+    S[cur].leave = () => { X.onTap = null; };
+  } });
+
+/* The end, and the bridge */
+S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
+  html: () => `<h2>Now you know what “I lost it” means</h2>
+  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines, what happens when you flip your lid?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  <ul class="take">
+   <li>Your brain has two floors. When the staircase is built, the upstairs calms the downstairs, and your body still gets a say.</li>
+   <li>When the lid flips, the fingertips let go of the thumb and palm. The middle prefrontal area goes offline, and any of its nine jobs can go dark: from the pause before you act to seeing how someone else feels.</li>
+   <li>The upstairs matures in the mid-twenties. At any age, a lid is more likely to flip after poor sleep, without food or under pressure.</li>
+   <li>Flipping isn’t your fault. The repair is your job, and the sooner you make it, the sooner you both find your balance.</li></ul>
+  <div class="aha"><b>Your challenge this week</b><p>Next time you feel your lid lifting: first, do no harm. Close your mouth and put your hands behind your back. Then step away and collect yourself (tell them you need a minute to calm down): move, stretch, breathe slowly. Then go back and repair, quickly.</p></div>
+  <p class="bridge">Why couldn’t they think straight, and how much can a person take before the lid flips?</p>
+  <div class="go2"><a class="btn" href="04-window.html" data-turn="next" data-num="4" data-title="The Window of Tolerance">Next: Chapter 4 ${ARROW}</a></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch3" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { calm(); X.view('front'); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: the fingertips lift off the thumb and palm. The middle prefrontal area stops linking and calming the parts below, so the downstairs runs the show, and the nine jobs can go offline until the lid comes back down. How close was yours?'; };
+    $('#again').onclick = () => { for (const k in done) delete done[k]; go(0); };
+  } });
+
+/* ---------- moving between screens ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); modelHook = null;
+  capEl.classList.remove('show');
+  cur = i; const s = S[i]; s.leave = null;
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); drawFlat();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  if (i > 2) $('#hint').style.opacity = 0;
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- start ---------- */
+go(0); placeOverlays();
+
+sceneEl.classList.add('no3d');
+start3D().then((ok) => { if (ok) { sceneEl.classList.remove('no3d'); X.layout(); } else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); new ResizeObserver(placeOverlays).observe(sceneEl); } });
+</script>
+</body>
+</html>

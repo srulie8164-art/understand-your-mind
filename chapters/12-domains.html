@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 12: The Domains of Integration</title>
+<meta name="claude:search" content="Chapter 12 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Domains of Integration. At 10:00 you can't sleep and the day replays; the ceiling opens into a 3D night sky where each moment of your day is a star inside a constellation shaped like the tool that taught it. With the same two buttons, Pull apart and Link, you build all nine domains of integration: consciousness, bilateral, vertical, memory, narrative, state, interpersonal, temporal and identity (once called transpirational). Temporal integration gets its own step with two kinds of time; identity zooms out from your bed to the town's lit windows. Extras: fruit salad or smoothie, the dog who never lies awake, and Siegel's nine hand movements. Challenge: relight the sky.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 12 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+.full .scene{background:#0F1E1C}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.c{display:none;align-items:center;gap:5px}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.now{border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab i{width:8px;height:8px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(17px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 11 and 0 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.piece{border:1.5px solid var(--head);border-radius:12px;padding:10px 12px;font:700 17px/1.35 var(--hf);color:var(--head);background:var(--panel)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tally span{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.tally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+/* Chapter 12's own pieces */
+.mv{margin-top:6px}
+.mv .btn{flex:1 1 0;min-width:130px}
+.mv .btn svg{width:22px;height:22px}
+.mv .btn.done{background:var(--panel);color:var(--head);box-shadow:inset 0 0 0 1.5px var(--head)}
+.dlist{display:grid;gap:6px;margin:8px 0}
+.drow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;padding:7px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 16px/1.3 var(--tf);cursor:pointer}
+.drow b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.drow .dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.drow .seen{font:700 14px var(--tf);color:var(--soft)}
+.drow[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.drow svg{width:22px;height:22px;color:var(--head)}
+.g9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.g9 .opt{justify-content:center;text-align:center;min-height:48px;padding:6px 4px;font:700 14px/1.2 var(--tf)}
+.g9 .opt.lit{background:var(--panel);border-color:var(--head);color:var(--head)}
+.ch7{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.ch7 .opt{width:auto;min-height:44px;padding:6px 12px;font:700 15px var(--tf)}
+.dog{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}
+.dog svg{width:120px;height:90px}
+.dog .tail{transform-origin:86px 44px}
+.dog.wag .tail{animation:wag .5s 3}
+@keyframes wag{25%{transform:rotate(-24deg)}75%{transform:rotate(18deg)}}
+.bubble{font:700 16px/1.3 var(--hf);color:var(--head)}
+.bubble small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:4px}
+.wk{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0}
+.wk b{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}.stamp{transform:none}.dog.wag .tail{animation:none}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 12</small><span>The Domains of Integration</span></p>
+  <a class="pn" href="11-platter.html" data-turn="prev" data-num="11" data-title="The Healthy Mind Platter" aria-label="Previous: Chapter 11, The Healthy Mind Platter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="13-case-lab.html" data-turn="next" data-num="13" data-title="Case Lab" aria-label="Next: Chapter 13, Case Lab"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="Your bedroom at 10 at night, and above it a 3D night sky. Each moment of your day is a star. Around them, nine constellations, each shaped like the tool that taught it: a wheel, two halves, a hand, a puzzle frame, a story line, four small clusters, two figures joined by threads, an hourglass, and in the middle one star linked to a ring and to all the others. To the right, the day as a line of stars with an arrow. Far below, your town with its lit windows. Drag to look around; pinch or scroll to zoom; the arrow keys also turn the view."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="labels"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Integration</dt><dd>Parts kept different and linked, working as a whole. Siegel’s picture: a fruit salad, not a smoothie.</dd>
+      <dt>Differentiate</dt><dd>Let parts be different, each with its own job. In this chapter it’s the <b>Pull apart</b> button.</dd>
+      <dt>Link</dt><dd>Connect the parts so they work together. The <b>Link</b> button.</dd>
+      <dt>Domain</dt><dd>An area. Siegel names nine domains of integration: nine areas of life where the same linking can happen.</dd>
+      <dt>Chaos and rigidity</dt><dd>The two banks of the river in Chapter 1: too wild, or too stuck. Signs that integration is blocked somewhere.</dd>
+      <dt>Consciousness</dt><dd>Being aware: the knowing, and what you know.</dd>
+      <dt>Hub and rim</dt><dd>From Chapter 6. The hub is the knowing; the rim is everything you can know: the senses, the body, thoughts and feelings, other people.</dd>
+      <dt>Bilateral</dt><dd>Two-sided: the left and right sides of the brain (Chapter 5).</dd>
+      <dt>Vertical</dt><dd>Up and down: the body and the lower brain linked with the upper brain (Chapter 3).</dd>
+      <dt>Interoception</dt><dd>Sensing the inside of your body: heartbeat, breath, gut.</dd>
+      <dt>Implicit memory</dt><dd>Memory that feels like now: a feeling, a body sensation, a habit, with no sense of “I’m remembering” (Chapter 9).</dd>
+      <dt>Explicit memory</dt><dd>Memory that feels like then: “I remember when…”.</dd>
+      <dt>Hippocampus</dt><dd>A part of the brain that puts memory pieces together.</dd>
+      <dt>Narrative</dt><dd>The story you tell about your life.</dd>
+      <dt>Narrator</dt><dd>The part of you that tells the story, watching from a little distance.</dd>
+      <dt>State of mind</dt><dd>How you are in one stretch of time: a mood, or a way of being like at-work you or parent you.</dd>
+      <dt>Interpersonal</dt><dd>Between people.</dd>
+      <dt>Temporal</dt><dd>About time.</dd>
+      <dt>Longing</dt><dd>Something you deeply wish for.</dd>
+      <dt>Mortality</dt><dd>That every life ends.</dd>
+      <dt>Arrow of time</dt><dd>Time moving one way, from before to after.</dd>
+      <dt>Newtonian and quantum</dt><dd>Two parts of physics: Newton’s rules for big, everyday things, and quantum rules for the very small.</dd>
+      <dt>Identity</dt><dd>Who you are, how you see yourself.</dd>
+      <dt>MWe</dt><dd>Siegel’s word for an identity that’s both a me and a we.</dd>
+      <dt>Transpirational</dt><dd>The older name for the ninth domain: “breathing across” the other eight. The newer name is identity integration.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor who works with the mind. Dan Siegel is one.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to look around the sky.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 12: The Domains of Integration =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept
+   is the reader's place in the book (book.js, on this device).
+   Taught in three layers: the gist, the shape, the real thing; four parts of about 15 minutes.
+   The model: at 10:00 you can't sleep; the ceiling opens into a night sky. Each moment of the day is a star,
+   and each of Siegel's nine domains of integration (DM-2185, PG-0299, IPCP-0078, HT-0003) is a constellation
+   around it, shaped like the tool that taught it. The same two moves build every one: Pull apart (differentiate)
+   and Link (PG-0295, DM-2184). The ninth sits in the middle and links the other eight ("breathing across",
+   PG-0341, DM-2228); its newer name is identity integration (HT-0003, ATP-0009, CC-0735).
+   The scene, the sky's shapes and the town are written for the book; what they teach comes from the database.
+   Extras: fruit salad or smoothie (DM-2015, DM-2191), the dog (DM-2226, CC-0660), the nine movements (CC-0060). */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const D2R = Math.PI / 180, TAU = Math.PI * 2;
+const NIGHT = 0x0F1E1C;
+
+/* ---------- tiny vector maths, shared by the 3D scene and the flat picture ---------- */
+const vadd = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const vsub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const vmul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const vdot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const vcross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const vlen = (a) => Math.hypot(a[0], a[1], a[2]);
+const vnorm = (a) => vmul(a, 1 / (vlen(a) || 1));
+const vlerp = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+/* az 0 looks toward -z (over the bed's head, above the back wall); az grows toward +x */
+const dirAE = (az, el) => [Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)];
+function frameOf(az, el) { const F = dirAE(az, el), R = vnorm(vcross(F, [0, 1, 0])), U = vcross(R, F); return { F, R, U }; }
+const P0 = [-0.62, 0.78, -1.5];          /* your eyes, on the pillow */
+const RS = 60;                           /* the sky's radius */
+const GF = frameOf(0, 42 * D2R);         /* the nine constellations: above the back wall */
+const TF = frameOf(96 * D2R, 29 * D2R);  /* the line of your day: to your right */
+const tanDir = (fr, u, v) => vnorm(vadd(fr.F, vadd(vmul(fr.R, Math.tan(u * D2R)), vmul(fr.U, Math.tan(v * D2R)))));
+const skyPt = (fr, u, v, r = RS) => vadd(P0, vmul(tanDir(fr, u, v), r));
+const css = (n) => '#' + n.toString(16).padStart(6, '0');
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+
+/* ---------- the nine domains (DM-2185, IPCP-0078, HT-0003), in Siegel's order.
+   g: place in the sky's 3 x 3 (the same layout as the name buttons). stars: [x, y, part]; alpha: the day star.
+   Shapes echo each chapter's tool; they're pictures, not measurements. ---------- */
+const K = 2.4, SU = 21, SV = 19.5;
+const CREAM = 0xF6F1E7;
+const DOMS = [
+  { id: 'con', name: 'Consciousness', short: 'the knowing, and what you know', ch: '6', chT: 'The Wheel of Awareness', file: '06-wheel.html', at: '1:30', col: 0xE59A78, g: [-1, 1],
+    parts: [{ n: 'The knowing', at: [0, -0.85] }, { n: 'What you know', at: [0, 3.0] }],
+    stars: [[0, 0, 0], [0, 2.3, 1], [1.63, 1.63, 1], [2.3, 0, 1], [1.63, -1.63, 1], [0, -2.3, 1], [-1.63, -1.63, 1], [-2.3, 0, 1], [-1.63, 1.63, 1]], alpha: 2,
+    links: [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 1]] },
+  { id: 'bil', name: 'Bilateral', short: 'left and right', ch: '5', chT: 'Left and Right', file: '05-left-right.html', at: '12:30', col: 0x93C5B8, g: [0, 1],
+    parts: [{ n: 'Left: words, logic', at: [-1.5, 2.75] }, { n: 'Right: tone, face', at: [1.5, -2.45] }],
+    stars: [[-0.45, 1.9, 0], [-1.5, 1.7, 0], [-2.35, 0.8, 0], [-2.45, -0.5, 0], [-1.7, -1.55, 0], [-0.5, -1.6, 0], [-0.62, 0.15, 0],
+            [0.45, 1.9, 1], [1.5, 1.7, 1], [2.35, 0.8, 1], [2.45, -0.5, 1], [1.7, -1.55, 1], [0.5, -1.6, 1], [0.62, 0.15, 1]], alpha: 6,
+    links: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [6, 0], [6, 5], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [13, 7], [13, 12], [0, 7], [6, 13], [5, 12]] },
+  { id: 'ver', name: 'Vertical', short: 'body and head', ch: '3', chT: 'The Hand Model', file: '03-hand.html', at: '8:30', col: 0xE2B07E, g: [1, 1],
+    parts: [{ n: 'Body and downstairs', at: [1.9, -2.35] }, { n: 'Upstairs', at: [0, 3.05] }],
+    stars: [[-0.5, -2.6, 0], [0.5, -2.6, 0], [-0.8, -1.2, 0], [0.8, -1.2, 0], [-1.9, -0.1, 0],
+            [-0.85, 0.4, 1], [-0.28, 0.55, 1], [0.28, 0.55, 1], [0.85, 0.4, 1], [-1.0, 1.9, 1], [-0.35, 2.4, 1], [0.3, 2.4, 1], [0.95, 1.95, 1]], alpha: 4,
+    links: [[0, 1], [0, 2], [1, 3], [2, 4], [2, 5], [3, 8], [5, 6], [6, 7], [7, 8], [5, 9], [6, 10], [7, 11], [8, 12], [2, 3]] },
+  { id: 'mem', name: 'Memory', short: 'loose pieces, and memories of then', ch: '9', chT: 'Memory and Your Story', file: '09-memory.html', at: '8:00', col: 0xC9A27C, g: [1, 0],
+    parts: [{ n: 'Loose pieces', at: [0, 2.8] }, { n: 'A memory of then', at: [0, -1.55] }],
+    stars: [[0, 0, 1], [-1.1, 0.85, 1], [1.1, 0.85, 1], [1.1, -0.85, 1], [-1.1, -0.85, 1], [-2.4, 2.0, 0], [2.3, 2.1, 0], [2.4, -1.9, 0], [-2.5, -1.8, 0]], alpha: 0,
+    links: [[1, 2], [2, 3], [3, 4], [4, 1], [0, 1], [0, 2], [0, 3], [0, 4], [5, 1], [6, 2], [7, 3], [8, 4]] },
+  { id: 'nar', name: 'Narrative', short: 'the one telling, and what happened', ch: '9', chT: 'Memory and Your Story', file: '09-memory.html', at: '8:00, framed', col: 0xC4B5E0, g: [1, -1],
+    parts: [{ n: 'The one telling', at: [0, 3.0] }, { n: 'What happened', at: [0, -2.4] }],
+    stars: [[0, 2.3, 0], [-2.4, -0.8, 1], [-1.2, -1.35, 1], [0, -1.55, 1], [1.2, -1.35, 1], [2.4, -0.8, 1]], alpha: 3,
+    links: [[1, 2], [2, 3], [3, 4], [4, 5], [0, 1], [0, 3], [0, 5]] },
+  { id: 'sta', name: 'State', short: 'your many states', ch: '7 and 8', chT: 'The Plane of Possibility, and SIFT', file: '07-plane.html', at: '3:30', col: 0xA6C0DB, g: [0, -1],
+    parts: [{ n: 'At work', at: [-1.75, 2.25] }, { n: 'With your child', at: [1.75, 2.25] }, { n: 'With your partner', at: [1.75, -2.4] }, { n: 'On your own', at: [-1.75, -2.4] }],
+    stars: [], alpha: 0, links: [] },
+  { id: 'int', name: 'Interpersonal', short: 'me and you, and us', ch: '10', chT: 'Rupture and Repair', file: '10-repair.html', at: '8:20', col: 0xE58E7C, g: [-1, -1],
+    parts: [{ n: 'Me', at: [-1.8, 2.25] }, { n: 'You', at: [1.8, 1.65] }],
+    stars: [[-1.8, 1.5, 0], [-1.8, 0.7, 0], [-1.8, -0.55, 0], [-2.3, -1.75, 0], [-1.3, -1.75, 0], [-2.5, 0.0, 0], [-1.1, -0.4, 0],
+            [1.8, 0.9, 1], [1.8, 0.25, 1], [1.8, -0.65, 1], [1.45, -1.6, 1], [2.15, -1.6, 1], [1.25, -0.55, 1], [2.35, -0.2, 1]], alpha: 1,
+    links: [[0, 1], [1, 2], [2, 3], [2, 4], [1, 5], [1, 6], [7, 8], [8, 9], [9, 10], [9, 11], [8, 12], [8, 13], [0, 7], [1, 8], [6, 12]] },
+  { id: 'tem', name: 'Temporal', short: 'what you long for, and what’s real', ch: 'new', chT: 'new tonight', file: '', at: '10:00, now', col: 0xB7A8E0, g: [-1, 0],
+    parts: [{ n: 'What you long for', at: [0, 3.25] }, { n: 'What’s real', at: [0, -3.25] }, { n: '' }],
+    stars: [[0, 0, 2], [-1.7, 2.2, 0], [0, 2.55, 0], [1.7, 2.2, 0], [-1.7, -2.2, 1], [0, -2.55, 1], [1.7, -2.2, 1]], alpha: 0,
+    links: [[1, 2], [2, 3], [4, 5], [5, 6], [1, 6], [3, 4], [2, 5]] },
+  { id: 'ide', name: 'Identity', short: 'me, and a larger we', ch: 'new', chT: 'new tonight', file: '', at: 'you', col: 0xE8C97A, g: [0, 0],
+    parts: [{ n: 'Me', at: [0, -0.8] }, { n: 'We', at: [0, 2.75] }],
+    stars: [], alpha: 0, links: [] }
+];
+/* state: four little clusters, each holding together, linked to each other (MT-0820..0822) */
+{ const d = DOMS[5], C = [[-1.75, 1.35], [1.75, 1.35], [1.75, -1.45], [-1.75, -1.45]];
+  C.forEach(([cx, cy], k) => { d.stars.push([cx, cy + 0.5, k], [cx - 0.45, cy - 0.28, k], [cx + 0.45, cy - 0.28, k]); const b = k * 3; d.links.push([b, b + 1], [b + 1, b + 2], [b + 2, b]); });
+  d.links.push([2, 4], [5, 6], [7, 11], [10, 0]); }
+/* identity: you in the middle, a ring of others; each ring star faces one of the eight around it */
+const RING = ['mem', 'ver', 'bil', 'con', 'tem', 'int', 'sta', 'nar'];   /* by angle: 0, 45, 90 ... degrees */
+{ const d = DOMS[8]; d.stars.push([0, 0, 0]); for (let k = 0; k < 8; k++) { const a = k * 45 * D2R; d.stars.push([Math.cos(a) * 2.0, Math.sin(a) * 2.0, 1]); d.links.push([0, k + 1], [k + 1, (k + 1) % 8 + 1]); } }
+const N = DOMS.length, DI = Object.fromEntries(DOMS.map((d, i) => [d.id, i]));
+const PCOL = (d, k) => (d.id === 'sta' ? [CREAM, d.col, 0xE8C97A, 0x93C5B8][k] : d.id === 'tem' && k === 2 ? 0xFFFFFF : k === 0 ? CREAM : d.col);
+const TEMP = [['Certainty', 1], ['Living forever', 2], ['Things that last', 3], ['Change', 4], ['Mortality', 5], ['Uncertainty', 6]];  /* PG-0334, HPE-0972 */
+const G9 = ['con', 'bil', 'ver', 'tem', 'ide', 'mem', 'int', 'sta', 'nar'];   /* the name buttons, laid out like the sky */
+const center = (i) => [DOMS[i].g[0] * SU, DOMS[i].g[1] * SV];
+function upright(F) { const Rv = vnorm(vcross(F, [0, 1, 0])); return { F, R: Rv, U: vcross(Rv, F) }; }
+DOMS.forEach((d) => (d.fr = upright(tanDir(GF, d.g[0] * SU, d.g[1] * SV))));
+function starUV(d, s, sep) { const a = d.stars[d.alpha]; return [(a[0] + (s[0] - a[0]) * sep) * K, (a[1] + (s[1] - a[1]) * sep) * K]; }
+const dPt = (d, uv) => skyPt(d.fr, uv[0], uv[1]);
+const localPt = (d, xy) => skyPt(d.fr, xy[0] * K, xy[1] * K);
+
+/* ---------- the line of your day (Chapters 0 to 11, then now), for the two kinds of time ---------- */
+const TIMES = ['6:30', '7:42', '8:05', '8:30', '9:05', '11:00', '12:30', '1:30', '3:30', '6:15', '8:00', '8:20', '9:30', '10:00'];
+const TUV = TIMES.map((t, i) => [-26 + i * 4, 2.4 * Math.sin(i / (TIMES.length - 1) * Math.PI) - 1.2]);
+const ARROW = [[30.5, -1.2], [28.4, 0.4], [28.4, -2.8]];
+
+/* ---------- your town (seeded, the same every visit); your house is the room in the middle ---------- */
+const TOWN = [];
+(function seedTown() {
+  let s = 23; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280); let tries = 0;
+  while (TOWN.length < 62 && tries < 4000) {
+    tries++;
+    const r = 13 + rnd() * 40, a = rnd() * TAU, x = Math.sin(a) * r, z = -Math.cos(a) * r;
+    const az = Math.abs(((a / D2R + 540) % 360) - 180);   /* 0 = toward -z, the side the sky is on; 180 = the street */
+    if (az < 62 && r < 30) continue;                     /* keep the sky over the back wall clear */
+    if (az > 148 && r < 34) continue;                    /* and the view of your house from the street */
+    if (Math.hypot(x, z - 30) < 15) continue;            /* nothing right under the street camera */
+    if (TOWN.some((h) => Math.hypot(h.x - x, h.z - z) < 4.6)) continue;
+    TOWN.push({ x, z, w: 2.4 + rnd() * 1.4, d: 2.3 + rnd() * 1.2, h: 2.0 + rnd() * 1.1, ry: Math.atan2(-x, -z), lit: [rnd() < 0.78, rnd() < 0.6] });
+  }
+})();
+const YOURWIN = [0, 1.5, 2.04];
+function winPos(h, k) { const lx = (k ? 0.22 : -0.22) * h.w, ly = h.h * 0.55, lz = h.d / 2 + 0.02; const c = Math.cos(h.ry), sn = Math.sin(h.ry); return [h.x + lx * c + lz * sn, ly, h.z - lx * sn + lz * c]; }
+const WINLINK = TOWN.map((h, i) => ({ h, i, k: h.lit[0] ? 0 : 1, d: Math.hypot(h.x, h.z) })).filter((o) => o.h.lit[o.k] && o.h.z < 6).sort((a, b) => a.d - b.d).slice(0, 12).map((o) => winPos(o.h, o.k));
+
+/* ---------- background stars (seeded) ---------- */
+const BG = [];
+(function seedSky() { let s = 5; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280); for (let i = 0; i < 700; i++) { const az = rnd() * TAU, el = Math.asin(0.06 + rnd() * 0.94); BG.push(vadd(P0, vmul(dirAE(az, el), 95))); } })();
+
+/* ---------- the state the scene draws (with or without 3D) ---------- */
+const OVER = [Math.tan(31 * D2R), Math.tan(29 * D2R)], FOCUS = [Math.tan(10.5 * D2R), Math.tan(10.5 * D2R)], MID = [Math.tan(15 * D2R), Math.tan(15 * D2R)];
+const fill = (v) => Array(N).fill(v);
+const ST = {
+  cam: 'room', frame: 'grid', look: [0, 0], need: OVER, dyaw: 0, dpitch: 0, zoom: 1,
+  room: 1, show: fill(0), sep: fill(0), link: fill(0), bright: fill(1), day: fill(0),
+  focus: -1, names: 0, partsAll: 0, dayLabs: 0, pairs: 0, threads: 0, across: 0, dayLoop: 0, named: new Set(),
+  tshow: 0, marker: 1, block: 1, tlabs: 0, win: 0
+};
+const sm = { show: fill(0), sep: fill(0), link: fill(0), bright: fill(1), day: fill(0), room: 1, across: 0, dayLoop: 0, tshow: 0, block: 1, win: 0 };
+const X = { ready: false, render() {}, turned: false };
+let isDirty = true; const dirty = () => { isDirty = true; };
+
+/* ---------- small timed changes that run with or without 3D ---------- */
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+/* the part the camera frames: the visible part, minus the strip under the Words and turn buttons */
+function viewRect() { const v = visibleRect(), top = 56; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top) }; }
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------- the Words card ---------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ================= the camera: one description used by both the 3D and the flat picture ================= */
+const ROOMT = [-0.3, 1.0, -0.9];
+function wantCam() {
+  const vr = viewRect(), asp = vr.w / vr.h;
+  const fitTv = (need) => Math.max(need[1], need[0] / asp);
+  if (ST.cam === 'room') {
+    const yaw = 0.62 + ST.dyaw, el = clamp(0.24 + ST.dpitch, 0.05, 0.5), r = 5.2 * ST.zoom;
+    const pos = vadd(ROOMT, [Math.sin(yaw) * Math.cos(el) * r, Math.sin(el) * r, Math.cos(yaw) * Math.cos(el) * r]);
+    return { pos, tgt: ROOMT, tv: fitTv([0.5, 0.36]) };
+  }
+  if (ST.cam === 'town') {
+    const a = ST.dyaw, pos0 = [0, 19, 30], c = Math.cos(a), s = Math.sin(a);
+    const pos = [pos0[0] * c + pos0[2] * s, clamp(pos0[1] + ST.dpitch * 12, 6, 32), -pos0[0] * s + pos0[2] * c];
+    return { pos, tgt: [0, 7, -12], tv: fitTv([Math.tan(38 * D2R), Math.tan(30 * D2R)]) * ST.zoom };
+  }
+  const fr = ST.frame === 'time' ? TF : GF, d = tanDir(fr, ST.look[0], ST.look[1]);
+  let az = Math.atan2(d[0], -d[2]), el = Math.asin(clamp(d[1], -1, 1));
+  az += ST.dyaw; el = clamp(el + ST.dpitch, 4 * D2R, 86 * D2R);
+  return { pos: P0.slice(), tgt: vadd(P0, vmul(dirAE(az, el), 10)), tv: fitTv(ST.need) * ST.zoom };
+}
+const camS = { pos: [3, 3, 3], tgt: ROOMT.slice(), tv: 0.5, basis: null };
+function basisOf(c) { const f = vnorm(vsub(c.tgt, c.pos)); let r = vcross(f, [0, 1, 0]); r = vlen(r) < 1e-6 ? [1, 0, 0] : vnorm(r); return { f, r, u: vcross(r, f) }; }
+/* where a world point lands on the screen (scene pixels), or null if it's behind you */
+function project(p, vr = viewRect()) {
+  const B = camS.basis, d = vsub(p, camS.pos), z = vdot(d, B.f); if (z <= 0.05) return null;
+  const s = (vr.h / 2) / camS.tv;
+  return [vr.x + vr.w / 2 + vdot(d, B.r) / z * s, vr.y + vr.h / 2 - vdot(d, B.u) / z * s, z];
+}
+{ const c = wantCam(); camS.pos = c.pos; camS.tgt = c.tgt; camS.tv = c.tv; camS.basis = basisOf(camS); }
+
+/* ================= turning the view: drag, pinch, wheel, buttons, keys (sky, room and town) ================= */
+let onPick = null;
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+const limits = () => (ST.cam === 'sky' ? [1.4, 0.75] : ST.cam === 'town' ? [0.8, 0.8] : [0.9, 0.6]);
+function nudge(dy, dp) { const [ly, lp] = limits(); ST.dyaw = clamp(ST.dyaw + dy, -ly, ly); ST.dpitch = clamp(ST.dpitch + dp, -lp, lp); turned(); dirty(); }
+function pickAt(x, y) {
+  if (ST.cam !== 'sky' || ST.frame !== 'grid') return -1;
+  let best = -1, bd = 1e9;
+  DOMS.forEach((d, i) => {
+    if (Math.max(sm.show[i], sm.day[i]) < 0.5) return;
+    const c = project(localPt(d, [0, 0])), e = project(localPt(d, [3, 0])); if (!c) return;
+    const rad = e ? Math.hypot(e[0] - c[0], e[1] - c[1]) : 40, dd = Math.hypot(x - c[0], y - c[1]);
+    if (dd < Math.max(34, rad * 1.05) && dd < bd) { bd = dd; best = i; }
+  });
+  return best;
+}
+function wireDrag(el) {
+  let drag = null, pend = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; pend = null; return; }
+    drag = { x: e.clientX, y: e.clientY }; pend = { x: e.clientX, y: e.clientY, moved: false };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { ST.zoom = clamp(pinch.z * pinch.d / d, 0.55, 1.8); turned(); dirty(); } return; }
+    if (pend && Math.hypot(e.clientX - pend.x, e.clientY - pend.y) > 6) pend.moved = true;
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    const k = ST.cam === 'sky' ? camS.tv * 2 / Math.max(200, visibleRect().h) : 0.006;
+    nudge(-dx * k, ST.cam === 'sky' ? dy * k : dy * 0.004);
+  });
+  const end = (e) => {
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
+    if (pend && !pend.moved && e.type === 'pointerup' && onPick) { const s = sceneEl.getBoundingClientRect(); const i = pickAt(e.clientX - s.left, e.clientY - s.top); if (i >= 0) onPick(i); }
+    if (!ptrs.size) { drag = null; pend = null; }
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 1.08 : 0.92), 0.55, 1.8); turned(); dirty(); }, { passive: false });
+}
+wireDrag($('#gl')); wireDrag(flat);
+$('#turnL').onclick = () => nudge(-0.22, 0);
+$('#turnR').onclick = () => nudge(0.22, 0);
+$('#reset').onclick = () => { ST.dyaw = 0; ST.dpitch = 0; ST.zoom = 1; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+  if (e.key === '+' || e.key === '=') { ST.zoom = clamp(ST.zoom * 0.9, 0.55, 1.8); e.preventDefault(); dirty(); }
+  if (e.key === '-') { ST.zoom = clamp(ST.zoom * 1.1, 0.55, 1.8); e.preventDefault(); dirty(); }
+});
+
+/* ================= what the sky looks like right now (shared by 3D and flat) ================= */
+/* every star: its world position, size in pixels, colour and how visible it is */
+function skyStars() {
+  const out = [];
+  DOMS.forEach((d, i) => {
+    const show = sm.show[i], day = sm.day[i], br = 0.22 + 0.78 * sm.bright[i];
+    d.stars.forEach((s, k) => {
+      const isA = k === d.alpha, vis = isA ? Math.max(show, day) : show;
+      if (vis < 0.01) return;
+      const uv = isA && show < 0.01 ? starUV(d, s, 1) : starUV(d, s, sm.sep[i]);
+      const col = show < 0.5 && isA ? CREAM : PCOL(d, s[2]);
+      out.push({ p: dPt(d, uv), px: (isA ? 4.2 : 2.7) * (ST.focus === i ? 1.2 : 1) * vis, col, br: isA && show < 0.5 ? 1 : br, d: i });
+    });
+  });
+  if (sm.tshow > 0.01) {
+    const m = ST.marker * (TIMES.length - 1);
+    TUV.forEach((uv, i) => {
+      const clock = i > m + 0.6 ? 0.05 : i < m - 1 ? 0.2 : 1;
+      out.push({ p: skyPt(TF, uv[0], uv[1]), px: (i === TIMES.length - 1 ? 4.2 : 3.0) * sm.tshow, col: i === TIMES.length - 1 ? CREAM : 0xDCE6E0, br: lerp(clock, 1, sm.block) });
+    });
+    if (sm.block < 0.98) { const a = Math.floor(clamp(m, 0, TIMES.length - 2)), f = clamp(m - a, 0, 1), uv = [lerp(TUV[a][0], TUV[a + 1][0], f), lerp(TUV[a][1], TUV[a + 1][1], f)]; out.push({ p: skyPt(TF, uv[0], uv[1] + 1.4), px: 4.6 * sm.tshow * (1 - sm.block), col: 0xC2603A, br: 1 }); }
+  }
+  return out;
+}
+/* every line: two world points, how far it's drawn (0 to 1), colour, brightness */
+function skyLinks() {
+  const out = [];
+  DOMS.forEach((d, i) => {
+    const g = sm.link[i] * sm.show[i]; if (g < 0.01) return;
+    const br = 0.22 + 0.78 * sm.bright[i];
+    d.links.forEach(([a, b]) => { out.push({ a: dPt(d, starUV(d, d.stars[a], sm.sep[i])), b: dPt(d, starUV(d, d.stars[b], sm.sep[i])), g, col: d.col, br }); });
+  });
+  if (sm.across > 0.01) { const d = DOMS[DI.ide]; RING.forEach((id, k) => { const j = DI[id]; out.push({ a: dPt(d, starUV(d, d.stars[k + 1], sm.sep[DI.ide])), b: dPt(DOMS[j], starUV(DOMS[j], DOMS[j].stars[DOMS[j].alpha], 1)), g: sm.across, col: d.col, br: 0.75 }); }); }
+  if (sm.dayLoop > 0.01) { const order = ['ver', 'bil', 'con', 'sta', 'mem', 'int', 'tem']; for (let k = 0; k < order.length - 1; k++) { const p = (id) => { const d = DOMS[DI[id]]; return dPt(d, starUV(d, d.stars[d.alpha], 1)); }; out.push({ a: p(order[k]), b: p(order[k + 1]), g: sm.dayLoop, col: CREAM, br: 0.7 }); } }
+  if (sm.tshow > 0.01) {
+    const brA = lerp(1, 0.28, sm.block);
+    for (let i = 0; i < TUV.length - 1; i++) out.push({ a: skyPt(TF, ...TUV[i]), b: skyPt(TF, ...TUV[i + 1]), g: sm.tshow, col: 0xDCE6E0, br: brA });
+    out.push({ a: skyPt(TF, ...TUV[TUV.length - 1]), b: skyPt(TF, ...ARROW[0]), g: sm.tshow, col: 0xDCE6E0, br: brA });
+    out.push({ a: skyPt(TF, ...ARROW[0]), b: skyPt(TF, ...ARROW[1]), g: sm.tshow, col: 0xDCE6E0, br: brA });
+    out.push({ a: skyPt(TF, ...ARROW[0]), b: skyPt(TF, ...ARROW[2]), g: sm.tshow, col: 0xDCE6E0, br: brA });
+  }
+  if (sm.win > 0.01) WINLINK.forEach((w) => out.push({ a: YOURWIN, b: w, g: sm.win, col: 0xE8C97A, br: 0.75, ground: true }));
+  return out;
+}
+
+/* ================= labels: HTML chips placed over the picture ================= */
+const labRoot = $('#labels'), labEls = {};
+function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+function wantLabels() {
+  const L = [];
+  if (ST.cam === 'room' && sm.room > 0.5) { if (!X.ready) return L; L.push(['you', 'You', 'ttl', [-0.62, 1.12, -1.5]]); L.push(['pa', 'Your partner, asleep', 'note', [0.4, 1.05, -1.45]]); return L; }
+  if (ST.cam === 'town') { L.push(['yw', 'Your window', 'ttl', vadd(YOURWIN, [0, 0.9, 0])]); if (sm.win > 0.5) L.push(['tw', 'Your street, your town', 'note', [9, 6.5, 8]]); }
+  DOMS.forEach((d, i) => {
+    const vis = Math.max(sm.show[i], sm.day[i]); if (vis < 0.5) return;
+    const sepd = sm.show[i] > 0.5 && sm.sep[i] > 0.6;
+    if (ST.dayLabs && sm.day[i] > 0.5 && d.at && d.id !== 'ide') { const a = starUV(d, d.stars[d.alpha], sm.show[i] > 0.5 ? sm.sep[i] : 1); L.push(['t' + i, d.at, d.id === 'tem' ? 'note now' : 'note', dPt(d, [a[0], a[1] - 2.2])]); }
+    if (sepd && (ST.partsAll || ST.focus === i) && !(ST.pairs && d.id === 'tem')) d.parts.forEach((p, k) => { if (p.n) L.push(['p' + i + '_' + k, p.n, 'c', localPt(d, p.at), PCOL(d, k)]); });
+    if ((ST.names && sm.link[i] > 0.7 && sm.show[i] > 0.5) || ST.named.has(i)) L.push(['n' + i, d.name, 'ttl', localPt(d, [0, d.id === 'tem' || d.id === 'nar' ? -3.9 : -3.45])]);
+    if (ST.pairs && d.id === 'tem' && sm.link[i] > 0.7) TEMP.forEach(([t, k]) => { const s = d.stars[k]; L.push(['tp' + k, t, 'c', localPt(d, [s[0], s[1] + (s[1] > 0 ? 0.75 : -0.75)]), PCOL(d, s[2])]); });
+    if (ST.threads && d.id === 'int' && sm.link[i] > 0.7) [['Seen', [0, 1.55]], ['Safe', [0, 0.82]], ['Soothed', [0.08, -0.85]]].forEach(([t, xy]) => L.push(['th' + t, t, 'note', localPt(d, xy)]));
+  });
+  if (sm.tshow > 0.5) {
+    const m = Math.round(ST.marker * (TIMES.length - 1));
+    TIMES.forEach((t, i) => { if (ST.tlabs || (sm.block > 0.5 ? (i % 2 === 0 || i === TIMES.length - 1) : i === m)) L.push(['tt' + i, t, i === TIMES.length - 1 ? 'note now' : 'note', skyPt(TF, TUV[i][0], TUV[i][1] - 2.4)]); });
+    if (sm.block > 0.5) L.push(['here', 'You are here', 'ttl', skyPt(TF, TUV[TIMES.length - 1][0], TUV[TIMES.length - 1][1] + 2.6)]);
+  }
+  return L;
+}
+function drawLabels() {
+  const vr = viewRect(), placed = [];
+  for (const k in labEls) labEls[k].style.display = 'none';
+  const order = wantLabels().sort((a, b) => (a[2] === 'ttl' ? -1 : 0) - (b[2] === 'ttl' ? -1 : 0));
+  for (const [key, txt, cls, pos, col] of order) {
+    const p = project(pos, vr); if (!p) continue;
+    const [x, y] = p;
+    if (x < vr.x - 30 || x > vr.x + vr.w + 30 || y < vr.y - 10 || y > vr.y + vr.h + 10) continue;
+    const e = lab(key); e.className = 'lab ' + cls;
+    e.innerHTML = col !== undefined ? `<i style="background:${css(col)}"></i>` : '';
+    e.append(document.createTextNode(txt));
+    e.style.display = col !== undefined ? 'inline-flex' : 'block';
+    const w = e.offsetWidth, hgt = e.offsetHeight;
+    let px = clamp(x - w / 2, vr.x + 4, vr.x + vr.w - w - 4), py = clamp(y - hgt / 2, vr.y + 2, vr.y + vr.h - hgt - 6);
+    for (let g = 0; g < 8; g++) { let hit = false; for (const r of placed) if (px < r.x + r.w + 3 && px + w + 3 > r.x && py < r.y + r.h + 2 && py + hgt + 2 > r.y) { py = r.y + r.h + 3; hit = true; } if (!hit) break; }
+    if (py > vr.y + vr.h - hgt - 2) { e.style.display = 'none'; continue; }
+    placed.push({ x: px, y: py, w, h: hgt });
+    e.style.transform = `translate(${px}px,${py}px)`;
+  }
+}
+
+/* ================= the flat stand-in: shown while 3D loads, or for good if it can't run ================= */
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D sky here, so this is a flat picture of it. Every step still works.</p><svg id="fsvg" role="img" aria-label="A flat picture of the night sky over your bed, with your day's stars and constellations"></svg>`;
+const fsvg = $('#fsvg');
+const hex = (n, k = 1) => { const r = (n >> 16 & 255) * k, g = (n >> 8 & 255) * k, b = (n & 255) * k; const m = (v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0'); return '#' + m(r) + m(g) + m(b); };
+function drawFlat() {
+  const vr = viewRect(), fr = fsvg.getBoundingClientRect(), sr = sceneEl.getBoundingClientRect();
+  const ox = fr.left - sr.left, oy = fr.top - sr.top, W = Math.max(1, fr.width), H = Math.max(1, fr.height);
+  if (ST.cam === 'room' && sm.room > 0.5) {
+    fsvg.setAttribute('viewBox', '0 0 400 300'); fsvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    fsvg.innerHTML = `<rect x="40" y="30" width="320" height="200" fill="#22332F"/><rect x="40" y="30" width="320" height="10" fill="#2E423E"/><rect x="250" y="62" width="62" height="70" fill="#9FB4CC" opacity=".55"/><circle cx="290" cy="84" r="9" fill="#F6F1E7"/>
+      <rect x="20" y="230" width="360" height="40" fill="#2A2620"/><rect x="70" y="170" width="230" height="70" rx="8" fill="#5A4636"/><rect x="72" y="160" width="226" height="22" rx="6" fill="#4F7F75"/>
+      <rect x="88" y="148" width="60" height="16" rx="6" fill="#CFC7B5"/><rect x="190" y="148" width="60" height="16" rx="6" fill="#CFC7B5"/><circle cx="118" cy="146" r="13" fill="#C9BBA0"/><circle cx="220" cy="146" r="13" fill="#B8A98F"/>
+      <text x="118" y="122" font-size="13" font-weight="700" fill="#F6F1E7" text-anchor="middle">You</text>`;
+    return;
+  }
+  fsvg.setAttribute('viewBox', `0 0 ${W.toFixed(1)} ${H.toFixed(1)}`); fsvg.setAttribute('preserveAspectRatio', 'none');
+  const P = (p) => { const q = project(p, vr); return q ? [q[0] - ox, q[1] - oy, q[2]] : null; };
+  const pxs = (vr.h / 2) / camS.tv; /* pixels per unit at distance 1 */
+  let s = '';
+  for (let i = 0; i < BG.length; i += 3) { const q = P(BG[i]); if (q && q[0] > -2 && q[0] < W + 2 && q[1] > -2 && q[1] < H + 2) s += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="0.9" fill="#DCE6E0" opacity=".5"/>`; }
+  if (ST.cam === 'town') {
+    const houses = TOWN.map((h) => ({ h, z: vdot(vsub([h.x, 0, h.z], camS.pos), camS.basis.f) })).filter((o) => o.z > 1).sort((a, b) => b.z - a.z);
+    houses.push({ h: { x: 0, z: 0, w: 4.1, d: 4.1, h: 2.6, ry: 0, lit: [true, false], you: true }, z: 0 });
+    for (const { h } of houses) {
+      const c = Math.cos(h.ry), sn = Math.sin(h.ry), w = (lx, ly, lz) => [h.x + lx * c + lz * sn, ly, h.z - lx * sn + lz * c];
+      const pts = [w(-h.w / 2, 0, h.d / 2), w(h.w / 2, 0, h.d / 2), w(h.w / 2, h.h, h.d / 2), w(0, h.h + 1.1, h.d / 2), w(-h.w / 2, h.h, h.d / 2)].map(P);
+      if (pts.some((q) => !q)) continue;
+      s += `<polygon points="${pts.map((q) => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}" fill="${h.you ? '#33504A' : '#24352F'}" stroke="#0F1E1C" stroke-width="1"/>`;
+      const wins = h.you ? [YOURWIN] : [0, 1].filter((k) => h.lit[k]).map((k) => winPos(h, k));
+      wins.forEach((wp) => { const q = P(wp); if (q) { const r = Math.max(1.5, 0.28 * pxs / q[2]); s += `<rect x="${(q[0] - r).toFixed(1)}" y="${(q[1] - r).toFixed(1)}" width="${(2 * r).toFixed(1)}" height="${(2 * r).toFixed(1)}" fill="#E8C97A"/>`; } });
+    }
+  }
+  for (const l of skyLinks()) {
+    const a = P(l.a), b = P(vlerp(l.a, l.b, l.g)); if (!a || !b) continue;
+    s += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${hex(l.col, l.br)}" stroke-width="${l.ground ? 1.6 : 1.4}" stroke-linecap="round"/>`;
+  }
+  DOMS.forEach((d, i) => { const o = sm.show[i] * clamp(1 - sm.sep[i] * 2.2, 0, 1); if (o < 0.02) return; const q = P(dPt(d, starUV(d, d.stars[d.alpha], 0))); if (q) s += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(14 * o).toFixed(1)}" fill="${hex(d.col)}" opacity="${(0.42 * o * (0.3 + 0.7 * sm.bright[i])).toFixed(2)}"/>`; });
+  for (const st of skyStars()) { const q = P(st.p); if (!q || st.px < 0.2) continue; s += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(st.px * 0.95).toFixed(1)}" fill="${hex(st.col, st.br)}"/>`; }
+  fsvg.innerHTML = s;
+}
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!R.getContext()) return false; } catch (e) { return false; }
+  R.setClearColor(NIGHT, 1);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 600);
+  scene.add(new THREE.HemisphereLight(0xa9bfd6, 0x1a2a27, 1.5));
+  const moon = new THREE.DirectionalLight(0xd8e2ee, 0.95); moon.position.set(-6, 14, -10); scene.add(moon);
+  const gmT = new THREE.DataTexture(new Uint8Array([120, 120, 120, 255, 190, 190, 190, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const box = (w, h, d, m, x, y, z, parent) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); (parent || scene).add(b); return b; };
+
+  /* ---------- the ground and your town ---------- */
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), toon(0x1C3029)); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; scene.add(ground);
+  const dummy = new THREE.Object3D();
+  const houses = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), toon(0x415B55), TOWN.length);
+  const roofGeo = new THREE.ConeGeometry(0.72, 1, 4); roofGeo.rotateY(Math.PI / 4);
+  const roofs = new THREE.InstancedMesh(roofGeo, toon(0x2C433E), TOWN.length);
+  const nWin = TOWN.reduce((n, h) => n + h.lit.filter(Boolean).length, 0);
+  const wins = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ color: 0xE8C97A, side: THREE.DoubleSide }), nWin);
+  let wi = 0;
+  TOWN.forEach((h, i) => {
+    dummy.position.set(h.x, h.h / 2, h.z); dummy.rotation.set(0, h.ry, 0); dummy.scale.set(h.w, h.h, h.d); dummy.updateMatrix(); houses.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(h.x, h.h + 0.55, h.z); dummy.scale.set(h.w * 1.02, 1.1, h.d * 1.02); dummy.updateMatrix(); roofs.setMatrixAt(i, dummy.matrix);
+    [0, 1].forEach((k) => { if (!h.lit[k]) return; const p = winPos(h, k); dummy.position.set(...p); dummy.rotation.set(0, h.ry, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); wins.setMatrixAt(wi++, dummy.matrix); });
+  });
+  scene.add(houses, roofs, wins);
+
+  /* ---------- your bedroom (the room in the middle of your house) ---------- */
+  const M = {
+    floor: toon(0x3A3228), wall: toon(0x2B3C38, { transparent: true }), ceil: toon(0x26332F, { transparent: true, side: THREE.DoubleSide }),
+    outer: toon(0x33504A), roof: toon(0x22332F), wood: toon(0x5A4636), blanket: toon(0x4F7F75), pillow: toon(0xCFC7B5), skin: toon(0xC9BBA0), other: toon(0xB8A98F),
+    glass: new THREE.MeshBasicMaterial({ color: 0x9FB4CC, transparent: true }), lit: new THREE.MeshBasicMaterial({ color: 0xE8C97A })
+  };
+  box(4.1, 0.06, 4.1, M.floor, 0, 0.0, 0);
+  const inner = new THREE.Group(); scene.add(inner);
+  box(4.1, 2.6, 0.08, M.wall, 0, 1.3, -2.05, inner); box(0.08, 2.6, 4.1, M.wall, -2.05, 1.3, 0, inner);
+  const ceiling = box(4.1, 0.06, 4.1, M.ceil, 0, 2.62, 0, inner);
+  const moonWin = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.9), M.glass); moonWin.position.set(0.95, 1.6, -2.0); inner.add(moonWin);
+  { const fm = toon(0x1E4D47, { transparent: true }); M.frame = fm; box(0.9, 0.06, 0.05, fm, 0.95, 2.07, -1.99, inner); box(0.9, 0.06, 0.05, fm, 0.95, 1.13, -1.99, inner); box(0.06, 0.96, 0.05, fm, 0.52, 1.6, -1.99, inner); box(0.06, 0.96, 0.05, fm, 1.38, 1.6, -1.99, inner); box(0.04, 0.9, 0.04, fm, 0.95, 1.6, -1.98, inner);
+    const moonDisc = new THREE.Mesh(new THREE.CircleGeometry(0.09, 20), new THREE.MeshBasicMaterial({ color: 0xF6F1E7, transparent: true })); moonDisc.position.set(1.15, 1.82, -1.985); inner.add(moonDisc); M.moon = moonDisc.material; }
+  const outside = new THREE.Group(); scene.add(outside);   /* the parts you only see from the street */
+  box(4.1, 2.6, 0.08, M.outer, 0, 1.3, 2.05, outside); box(0.08, 2.6, 4.1, M.outer, 2.05, 1.3, 0, outside);
+  box(4.1, 2.6, 0.08, M.outer, 0, 1.3, -2.12, outside); box(0.08, 2.6, 4.1, M.outer, -2.12, 1.3, 0, outside);
+  { const r = new THREE.Mesh(roofGeo, M.roof); r.scale.set(4.4, 1.3, 4.4); r.position.set(0, 2.6 + 0.65, 0); outside.add(r);
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), M.lit); w.position.set(...YOURWIN); w.position.z += 0.03; outside.add(w); }
+  box(2.1, 0.42, 2.55, M.wood, -0.12, 0.21, -0.72);
+  box(0.62, 0.12, 0.4, M.pillow, -0.62, 0.5, -1.62); box(0.62, 0.12, 0.4, M.pillow, 0.38, 0.5, -1.62);
+  box(2.02, 0.12, 1.9, M.blanket, -0.12, 0.5, -0.25);
+  const youHead = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 14), M.skin); youHead.position.set(-0.62, 0.66, -1.52); scene.add(youHead);
+  const paHead = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 14), M.other); paHead.position.set(0.4, 0.64, -1.5); scene.add(paHead);
+  box(0.55, 0.5, 0.45, M.wood, -1.6, 0.25, -1.62);
+
+  /* ---------- the sky: background stars, then the stars and lines that move ---------- */
+  const bgGeo = new THREE.BufferGeometry(); bgGeo.setAttribute('position', new THREE.Float32BufferAttribute(BG.flat(), 3));
+  const bgMat = new THREE.PointsMaterial({ color: 0xDCE6E0, size: 1.5, sizeAttenuation: false, transparent: true, opacity: 0.6, depthWrite: false });
+  scene.add(new THREE.Points(bgGeo, bgMat));
+  const MAXS = 160, MAXL = 220;
+  const stars = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), MAXS);
+  const cyl = new THREE.CylinderGeometry(1, 1, 1, 6, 1, true); cyl.translate(0, 0.5, 0);
+  const links = new THREE.InstancedMesh(cyl, new THREE.MeshBasicMaterial({ color: 0xffffff }), MAXL);
+  [stars, links].forEach((m) => { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; for (let i = 0; i < m.count; i++) m.setColorAt(i, new THREE.Color(1, 1, 1)); scene.add(m); });
+  const blobs = DOMS.map((d) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 28), new THREE.MeshBasicMaterial({ color: d.col, transparent: true, opacity: 0, depthWrite: false })); scene.add(m); return m; });
+  const up = new THREE.Vector3(0, 1, 0), va = new THREE.Vector3(), vb = new THREE.Vector3(), col = new THREE.Color();
+
+  let lastW = 0, lastH = 0;
+  X.render = () => {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    if (W !== lastW || H !== lastH) { R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false); lastW = W; lastH = H; bgMat.size = 1.5 * Math.min(devicePixelRatio || 1, 2); }
+    const vr = viewRect();
+    cam.position.set(...camS.pos); cam.up.set(0, 1, 0); cam.lookAt(...camS.tgt);
+    cam.aspect = W / H; cam.fov = 2 * Math.atan(camS.tv * H / vr.h) / D2R;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix();
+    const pxw = (p) => vdot(vsub(p, camS.pos), camS.basis.f) * camS.tv / (vr.h / 2);   /* world size of one pixel at p */
+    /* the room fades as the ceiling opens; the outside of your house shows only from the street */
+    const ro = sm.room; M.wall.opacity = ro; M.ceil.opacity = ro; M.glass.opacity = 0.7 * ro; M.frame.opacity = ro; M.moon.opacity = ro; inner.visible = ro > 0.02;
+    outside.visible = ST.cam === 'town' && vlen(vsub(camS.pos, P0)) > 6;
+    youHead.visible = vlen(vsub(camS.pos, youHead.position.toArray())) > 0.6; paHead.visible = vlen(vsub(camS.pos, P0)) > 1.2;
+    /* stars */
+    const SS = skyStars(); let n = 0;
+    for (const st of SS) { if (n >= MAXS) break; const r = Math.max(0.0001, st.px * pxw(st.p)); dummy.position.set(...st.p); dummy.rotation.set(0, 0, 0); dummy.scale.set(r, r, r); dummy.updateMatrix(); stars.setMatrixAt(n, dummy.matrix); col.setHex(st.col).multiplyScalar(st.br); stars.setColorAt(n, col); n++; }
+    for (; n < MAXS; n++) { dummy.scale.set(0.00001, 0.00001, 0.00001); dummy.updateMatrix(); stars.setMatrixAt(n, dummy.matrix); }
+    stars.instanceMatrix.needsUpdate = true; stars.instanceColor.needsUpdate = true;
+    /* lines */
+    const LL = skyLinks(); n = 0;
+    for (const l of LL) {
+      if (n >= MAXL) break; va.set(...l.a); const end = vlerp(l.a, l.b, l.g); vb.set(...end); const len = va.distanceTo(vb);
+      if (len < 1e-4) continue;
+      const r = (l.ground ? 0.8 : 1.15) * pxw(vlerp(l.a, end, 0.5));
+      dummy.position.copy(va); dummy.quaternion.setFromUnitVectors(up, vb.clone().sub(va).normalize()); dummy.scale.set(r, len, r); dummy.updateMatrix();
+      links.setMatrixAt(n, dummy.matrix); col.setHex(l.col).multiplyScalar(l.br); links.setColorAt(n, col); n++;
+    }
+    dummy.quaternion.identity();
+    for (; n < MAXL; n++) { dummy.scale.set(0.00001, 0.00001, 0.00001); dummy.position.set(0, -50, 0); dummy.updateMatrix(); links.setMatrixAt(n, dummy.matrix); }
+    links.instanceMatrix.needsUpdate = true; links.instanceColor.needsUpdate = true;
+    /* the blur a constellation is before it's pulled apart: a smoothie */
+    DOMS.forEach((d, i) => { const o = sm.show[i] * clamp(1 - sm.sep[i] * 2.2, 0, 1), b = blobs[i]; b.visible = o > 0.02; if (!b.visible) return; const p = dPt(d, starUV(d, d.stars[d.alpha], 0)); b.position.set(...p); b.lookAt(cam.position); b.scale.setScalar(14 * o * pxw(p)); b.material.opacity = 0.42 * o * (0.3 + 0.7 * sm.bright[i]); });
+    R.render(scene, cam);
+  };
+  X.ready = true;
+  return true;
+}
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+const done = {};
+let pick = -1;    /* the moment that keeps coming back; kept only while the page is open */
+const PICKS = [['8:30: the car, and your shout', 'ver'], ['12:30: you explained, they got louder', 'bil'], ['1:30: the walk, lost in the replay', 'con'], ['3:30: the heavy mood', 'sta'], ['8:00: “Fine. Go ask them, then.”', 'mem'], ['8:20: going back in', 'int']];
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const I_APART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="4" cy="6" r="1.6"/><circle cx="20" cy="6" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="18" r="1.6"/><path d="M10 10.5L6 7.5M14 10.5l4-3M10.5 13.6L6.4 17.6M13.6 13.4l4 3.6" stroke-dasharray="2 2"/></svg>';
+const I_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><circle cx="4" cy="6" r="1.6"/><circle cx="20" cy="6" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="18" r="1.6"/><path d="M5.4 6.9L10.4 10.8M18.6 6.9l-5 3.9M6.3 17.8l4.2-4.3M17.6 16.9l-4.1-3.5M5.6 6h12.8"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 5;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+const softLine = '<div class="soft"><p>If thoughts about loss or dying weigh on you, talk them over with someone you trust, or a therapist.</p></div>';
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex, rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+
+/* ---------- setting the scene ---------- */
+function stage(o = {}) {
+  stopTweens();
+  ST.cam = o.cam || 'sky'; ST.frame = o.frame || 'grid'; ST.look = (o.look || [0, 0]).slice(); ST.need = o.need || OVER;
+  ST.dyaw = 0; ST.dpitch = 0; ST.zoom = 1;
+  ST.room = ST.cam === 'room' ? 1 : 0;
+  const pick9 = (v, def) => (Array.isArray(v) ? v.slice() : fill(v === undefined ? def : v));
+  ST.show = pick9(o.show, 1); ST.sep = pick9(o.sep, 1); ST.link = pick9(o.link, 1); ST.bright = pick9(o.bright, 1); ST.day = pick9(o.day, 1);
+  ST.focus = o.focus ?? -1; ST.names = o.names || 0; ST.partsAll = o.partsAll || 0; ST.dayLabs = o.dayLabs || 0; ST.pairs = 0; ST.threads = 0;
+  ST.across = o.across || 0; ST.dayLoop = o.dayLoop || 0; ST.named = new Set(o.named || []);
+  ST.tshow = o.time ? 1 : 0; ST.block = 1; ST.marker = 1; ST.tlabs = 0; ST.win = o.win || 0;
+  onPick = null; dirty();
+}
+/* one constellation in focus, starting as a blur; the others lit but dim */
+function focusStage(ids, extra = {}) {
+  const sep = fill(1), link = fill(1), bright = fill(0.3);
+  ids.forEach((i) => { sep[i] = 0; link[i] = 0; bright[i] = 1; });
+  stage(Object.assign({ look: center(ids[0]), need: FOCUS, focus: ids[0], sep, link, bright }, extra));
+}
+function lookAt(i, need = FOCUS) { ST.frame = 'grid'; ST.look = center(i); ST.need = need; ST.focus = i; ST.dyaw = 0; ST.dpitch = 0; ST.zoom = 1; dirty(); }
+
+/* ---------- the two moves, the same in every domain: Pull apart (differentiate) and Link ---------- */
+const PAD = (key = 'mv') => `<div id="${key}"><div class="row mv"><button type="button" class="btn mvA">${I_APART}Pull apart</button><button type="button" class="btn ghost mvL">${I_LINK}Link</button></div><p class="fb mvfb" role="status"></p></div>`;
+function bindPad(key, ids, T, onLinked) {
+  const box = $('#' + key), fb = $('.mvfb', box), A = $('.mvA', box), Lb = $('.mvL', box);
+  let apart = ids.every((i) => ST.sep[i] > 0.9), linked = apart && ids.every((i) => ST.link[i] > 0.9);
+  if (apart) A.classList.add('done'); if (linked) Lb.classList.add('done');
+  A.onclick = () => { if (ST.focus >= 0 && ids.length === 1) lookAt(ids[0], ST.need); ids.forEach((i) => (ST.sep[i] = 1)); apart = true; A.classList.add('done'); fb.textContent = T.apart; reveal(fb); dirty(); };
+  Lb.onclick = () => {
+    if (!apart) { fb.textContent = T.early || 'Pull it apart first. Right now it’s one blur: there’s nothing to link yet.'; wobble(box); reveal(fb); return; }
+    if (ST.focus >= 0 && ids.length === 1) lookAt(ids[0], ST.need);
+    ids.forEach((i) => (ST.link[i] = 1)); Lb.classList.add('done'); fb.textContent = T.link; reveal(fb); dirty();
+    if (!linked) { linked = true; later(() => onLinked && onLinked(), RM ? 50 : 900); }
+  };
+}
+
+/* ---------- the screens ---------- */
+const S = [];
+const DAY6 = ['ver', 'bil', 'con', 'sta', 'mem', 'int'].map((id) => DI[id]);
+const dayOnly = (list) => { const a = fill(0); list.forEach((i) => (a[i] = 1)); return a; };
+
+/* Quick check on Chapter 11 (YB-0291, PG-1081) and what a newcomer needs */
+S.push({ id: 'check', part: 1, name: 'Quick check', next: '10:00', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question about 9:30, before the lights go out.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>The day so far.</b> You’re the main character of one ordinary day: a rushed morning, a shout on the school run, an argument at lunch, a heavy afternoon, a snap at bedtime and a repair. At 9:30 you turned out the light.</p>
+   <p><b>Who’s talking.</b> Dan Siegel, a psychiatrist: a medical doctor who works with the mind. He calls a healthy mind an integrated one.</p>
+   <p><b>What you need already.</b> Integration means parts kept different and linked, working as a whole (Chapter 1). New words are under <b>Words</b>, top right of the picture.</p></div>`,
+  enter() { stage({ cam: 'room', show: 0, day: 0 }); },
+  bind() { quiz($('#q'), 'At 9:30 your day sat on the Healthy Mind Platter. Which three slices were still empty?', [
+    ['Focus, connecting and physical', 'Those got filled: the desk, lunch and dinner, the walk. Try again.'],
+    ['Play, down time and time-in', 'Yes. And sleep was still ahead.', true],
+    ['Sleep, focus and connecting', 'Focus and connecting got filled today. Try again.']], () => pass()); } });
+
+/* The scene: 10:00 (written for the book; the moments come from Chapters 3 to 10) */
+S.push({ id: 'scene', part: 1, name: '10:00', next: 'Something you know', gate: true,
+  html: () => `${ptag(1)}<h2>10:00</h2>
+  <div class="try" id="pc">${pacedBox('Read it slowly. One line at a time will appear.', 'Lie down')}</div>
+  <div class="try" id="q" hidden></div>`,
+  enter() { stage({ cam: 'room', show: 0, day: 0, dayLabs: 1 }); },
+  bind() {
+    const open = () => { ST.room = 0; ST.cam = 'sky'; ST.look = [0, 0]; ST.need = OVER; dirty(); };
+    const light = (ids) => ids.forEach((id, k) => later(() => { ST.day[DI[id]] = 1; dirty(); }, RM ? 0 : k * 900));
+    paced($('#pc'), [
+      ['10:00. Lights out.', 3000],
+      ['Your partner is asleep. You’re still awake.', 3800],
+      ['And the day starts to replay.', 3600, () => { open(); caption('The ceiling opens. It’s night overhead.', 3400); }],
+      ['8:30, the car. 12:30, lunch. 1:30, the walk.', 4800, () => light(['ver', 'bil', 'con'])],
+      ['3:30, the heavy mood. 8:00, bedtime. 8:20, going back in.', 5000, () => light(['sta', 'mem', 'int'])],
+      ['Each moment lights up overhead, like a star.', 4400, () => light(['tem'])]
+    ], () => { open(); ['ver', 'bil', 'con', 'sta', 'mem', 'int', 'tem'].forEach((id) => (ST.day[DI[id]] = 1)); dirty(); const q = $('#q'); q.hidden = false; reveal(q); });
+    quiz($('#q'), 'Which moment keeps coming back?', PICKS.map((p) => [p[0], 'Hold on to it. At the end of the chapter you’ll see what kind of linking it was.', true]), (i) => { pick = i; pass(); });
+  } });
+
+/* Start from what everyone knows: constellations; then Siegel's fruit salad (DM-2015, PG-0488, AW-0041) */
+S.push({ id: 'known', part: 1, name: 'Something you know', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>Something everyone knows</h2>
+  <p class="key">Look up on a clear night and you can join faraway stars into pictures.</p>
+  <div class="try" id="q"></div>
+  <div id="got" hidden><div class="aha"><b>Siegel’s kitchen version</b><p>Integration is like a fruit salad, not a smoothie. In a fruit salad, each piece keeps its own taste, and together they make one dish. In a smoothie, the pieces are blended away.</p></div></div>`,
+  enter() { stage({ show: 0, day: dayOnly(['ver', 'bil', 'con', 'sta', 'mem', 'int', 'tem'].map((id) => DI[id])), dayLabs: 1 }); },
+  bind() { quiz($('#q'), 'In a constellation, what happens to the stars?', [
+    ['They move together into one bright star', 'No: they stay far apart. Try again.'],
+    ['Each stays itself, and lines link them into one picture', 'Yes. Different, and linked.', true],
+    ['They disappear into the picture', 'They’re all still there. Try again.']], () => { ST.dayLoop = 1; dirty(); caption('Your day’s stars, linked into one picture.', 4200, true); got(); pass(); }); } });
+
+/* Layer 1, the gist: the same move in nine places (DM-2185, PG-0295, DM-2184) */
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The same move, nine places</h2>
+  <p class="key">Each star from your day sits inside a bigger picture. Try the two buttons, in order.</p>
+  ${PAD('mv')}
+  <div id="got" hidden>
+   <p class="gist">Every tool in this book does the same thing in a different part of life: it lets parts be different, then links them. Siegel names nine places where this happens.</p>
+   <p class="small">He calls them the nine domains of integration. A domain is just an area.</p>
+   <div class="try" id="q"></div></div>`,
+  enter() { stage({ show: 1, sep: 0, link: 0 }); },
+  bind() {
+    const all = DOMS.map((_, i) => i);
+    bindPad('mv', all, { apart: 'Pulled apart. Each blur opens into stars that keep their own place.', link: 'Linked. Nine pictures, each one different, each one whole.' }, () => { ST.names = 1; dirty(); got(); });
+    quiz($('#q'), 'Checkpoint: which one is integration?', [
+      ['Everything blended into one, like a smoothie', 'That loses the parts. Try again.'],
+      ['Parts that stay different and are linked', 'Yes: a fruit salad.', true],
+      ['Parts that stay separate and never connect', 'Different, but not linked. Try again.']], () => pass());
+  } });
+
+/* Layer 2, the shape: the nine across your sky (DM-2185, HT-0003, PIO-0173) */
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Checkpoint', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The nine, across your sky</h2>
+  <div class="shape"><p>Seven of the nine are moments you lived today, each shaped like the tool that taught it. Two are new tonight: <b>temporal</b>, about time, and <b>identity</b>, in the middle, linking all the others.</p></div>
+  <p class="key">Tap each one to see where it showed up today.</p>
+  <div class="dlist" id="dl">${G9.map((id) => { const i = DI[id], d = DOMS[i]; return `<button type="button" class="drow" data-i="${i}" aria-pressed="false"><span class="dot" style="background:${css(d.col)}"></span><span><b>${d.name}</b>${d.short} · ${d.ch === 'new' ? 'new tonight' : 'Chapter ' + d.ch}</span><span class="seen"></span></button>`; }).join('')}</div>
+  <div class="row"><button type="button" class="btn ghost" id="whole">Back to the whole sky</button></div>
+  <p class="fb" id="sfb" role="status"></p>`,
+  enter() { stage({ names: 1 }); },
+  bind() {
+    const seen = new Set(), WHERE = {
+      con: '1:30, the walk, lost in the lunch replay. The Wheel taught you the knowing and the known.', bil: '12:30, lunch. Your words bounced off a flooded right side.', ver: '8:30, the car. Body and downstairs fired before the upstairs could help.',
+      mem: '8:00, bedtime. A sting far bigger than the moment.', nar: '8:00, after: you framed tonight as a story.', sta: '3:30, a heavy mood; 6:15, a “Fine” that wasn’t.',
+      int: '8:20, going back in to repair.', tem: '10:00, now: lying awake, with a brain that maps time.', ide: 'The whole day: you, and the people you’re part of.' };
+    const show = (i) => { seen.add(i); screenEl.querySelectorAll('.drow').forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.i === i))); const r = screenEl.querySelector(`.drow[data-i="${i}"] .seen`); if (r) r.textContent = 'Seen';
+      lookAt(i, i === DI.ide ? MID : FOCUS); ST.partsAll = 0; $('#sfb').textContent = `${DOMS[i].name}: ${WHERE[DOMS[i].id]}`; reveal($('#sfb'));
+      if (seen.size === N) pass(); else if (seen.size >= 5) $('#sfb').textContent += ` (${N - seen.size} to go)`; };
+    screenEl.querySelectorAll('.drow').forEach((b) => (b.onclick = () => show(+b.dataset.i)));
+    onPick = (i) => show(i);
+    $('#whole').onclick = () => { ST.focus = -1; ST.look = [0, 0]; ST.need = OVER; dirty(); };
+  } });
+
+/* Checkpoint, and the stop point */
+S.push({ id: 'match', part: 1, name: 'Checkpoint', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>Checkpoint: where did each one show up?</h2>
+  <div class="try" id="sr"><b>Match each moment to its domain</b></div>
+  <div id="got" hidden><p class="small">Only need the gist today? <button type="button" class="link" id="jump">Jump to the wrap-up</button></p></div>`,
+  enter() { stage({ dayLabs: 1 }); },
+  bind() {
+    const holder = document.createElement('div'); $('#sr').append(holder);
+    sortRows(holder, [
+      ['8:30: a car cuts you off and you shout', 0, 'Yes: body and downstairs, upstairs offline.', 'Which one is body and head? Try again.'],
+      ['12:30: you explain; they only get louder', 1, 'Yes: words on the left, a flooded right.', 'Which one is left and right? Try again.'],
+      ['8:20: you go back in to repair', 2, 'Yes: me and you, tied again.', 'Which one is between people? Try again.'],
+      ['1:30: you walk past the café, lost in the replay', 3, 'Yes: the knowing, swallowed by one known.', 'Which one is about awareness? Try again.']
+    ], ['Vertical', 'Bilateral', 'Interpersonal', 'Consciousness'], () => { got(); pass(); });
+    $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'end'));
+  } });
+
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false, stop: 1,
+  html: () => `<h2 class="sr">Part 1 finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(1, true)}
+   <p class="recap">Nine places in your life, one move in all of them: let the parts be different, then link them.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { stage({ names: 1 }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2 ---------------- */
+
+/* Step 1: the same move, and what happens when it's missing (DM-2183, DM-2184, DM-0115, PG-0296, PG-0489, CC-0267, PG-0295, PG-0299, DM-2186..2191, WB2-0001) */
+S.push({ id: 'step1', part: 2, name: 'Step 1', next: 'Extra: fruit salad', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 9')}<h2>Step 1: The same move, every time</h2>
+  <p class="key">In every domain, Siegel asks two things: are the parts different, and are they linked?</p>
+  <p>When both are true, things flow. When one is missing, he says a person, a family or a whole group drifts toward one of Chapter 1’s two banks: chaos or rigidity. So chaos or rigidity is a clue: it tells you to look for the domain that’s blocked.</p>
+  <div class="try" id="q"></div>
+  <div id="got" hidden><div class="aha"><b>Why nine?</b><p>Siegel chose nine because they’re broad enough to cover a life, few enough to remember and specific enough to use. He has asked colleagues and students to add a tenth. No one has.</p></div></div>
+  ${deeper('<p>His five questions for any domain:</p><ol><li>What could be separated, so it can be different?</li><li>How can those differences grow clearer?</li><li>How are the parts linked?</li><li>Is the linking so thin that it’s blocked?</li><li>Has the linking blended the parts away: a smoothie instead of a fruit salad?</li></ol><p>The nine can merge or split. In The Whole-Brain Child, he and Tina Payne Bryson folded some together for busy parents, and Parenting from the Inside Out names just four: vertical, bilateral, temporal (across time) and interpersonal.</p>', 'Go deeper: Siegel’s five questions')}`,
+  enter() { stage({ names: 1 }); },
+  bind() { quiz($('#q'), 'You notice chaos or rigidity in someone’s life. What does Siegel suggest next?', [
+    ['Tell them to calm down', 'That skips the search. Try again.'],
+    ['Find the blocked domain, and whether the parts need pulling apart or linking', 'Yes. He calls it a map for where to look.', true],
+    ['Wait for it to pass', 'Siegel treats it as a clue, not something to wait out. Try again.']], () => { got(); pass(); }); } });
+
+/* Extra: fruit salad or smoothie (DM-2015, DM-2191, DM-2192, PG-0489) */
+S.push({ id: 'blend', part: 2, name: 'Extra: fruit salad', next: 'Step 2', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: Fruit salad or smoothie?</h2>${extraNote}
+  <p class="key">Try breaking the Wheel two ways, then put it right.</p>
+  <div class="seg" role="group" aria-label="Break it"><button type="button" id="bB" aria-pressed="false">Blend it</button><button type="button" id="bC" aria-pressed="false">Cut the links</button><button type="button" id="bR" aria-pressed="true">Put it right</button></div>
+  <p class="fb" id="bfb" role="status">A fruit salad: different and linked.</p>`,
+  enter() { const b = fill(0.3); b[DI.con] = 1; stage({ look: center(DI.con), need: FOCUS, focus: DI.con, bright: b }); ST.partsAll = 0; },
+  bind() {
+    const i = DI.con, set = (id, sep, link, txt) => { ST.sep[i] = sep; ST.link[i] = link; ['bB', 'bC', 'bR'].forEach((x) => $('#' + x).setAttribute('aria-pressed', String(x === id))); $('#bfb').textContent = txt; reveal($('#bfb')); dirty(); };
+    $('#bB').onclick = () => set('bB', 0.07, 1, 'A smoothie. Linked so tightly that the parts are gone. It’s Siegel’s fifth question: has the linking blended the parts away?');
+    $('#bC').onclick = () => set('bC', 1.4, 0, 'Parts, but no picture. Each star is itself, with nothing linking them. Siegel says a system that fails to link its parts drifts toward chaos or rigidity.');
+    $('#bR').onclick = () => set('bR', 1, 1, 'Different and linked: a fruit salad. Siegel says the harmony comes from the differences, not from sameness.');
+  } });
+
+/* Step 2: consciousness (PG-0300, DM-2193, DM-2194, PG-0302, IPCP-0079, PG-0303, CC-0315) */
+S.push({ id: 'step2', part: 2, name: 'Step 2', next: 'Step 3', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 9')}<h2>Step 2: Knowing, and what you know</h2>
+  <p class="key">Consciousness: tell the knowing apart from what you know, then link them.</p>
+  <p>At 1:30 you walked past the café, lost in the lunch replay. In Chapter 6, the hub of the Wheel was the knowing; the rim was everything you can know: sounds, your body, thoughts, other people. Without this domain, Siegel says, awareness blurs, and a strong feeling becomes who you are.</p>
+  ${PAD('mv')}
+  <div class="try" id="q" hidden></div>
+  ${deeper('<p>Siegel calls this domain a useful starting place for strengthening the mind, and in therapy he teaches it to nearly everyone. Getting lost in a good book can be wonderful too: integration lets you choose flow, instead of flow choosing you.</p>')}`,
+  enter() { focusStage([DI.con]); },
+  bind() {
+    bindPad('mv', [DI.con], { apart: 'Pulled apart: the knowing in the middle, the knowns around the rim.', link: 'Linked: from the hub, a spoke to each thing you can know.' }, () => { const q = $('#q'); q.hidden = false; reveal(q); });
+    quiz($('#q'), 'Which sentence comes from a linked hub and rim?', [
+      ['“I am furious.”', 'Here the feeling has filled the hub. Try again.'],
+      ['“There’s fury in me right now.”', 'Yes: a known on the rim, seen from the hub.', true]], () => pass());
+  } });
+
+/* Step 3: bilateral, then vertical (PG-0307, IPCP-0081, DM-2199, DM-2202, PG-0312, DM-2203, DM-2204, IPCP-0080, DM-1970..1973, DM-2205) */
+S.push({ id: 'step3', part: 2, name: 'Step 3', next: 'Step 4', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 3 of 9')}<h2>Step 3: Side to side, top to bottom</h2>
+  <p class="key">Two domains inside your nervous system: left with right (bilateral), and body with head (vertical).</p>
+  <p>At 12:30 your calm words bounced off. Words and logic lean left; tone, face and the whole picture lean right (Chapter 5). Bilateral integration lets both work together, so neither shuts out the other.</p>
+  ${PAD('mvA')}
+  <div class="sub" id="b2" hidden>
+   <p>At 8:30 your lid flipped. Signals from your body and the lower brain rise toward the upstairs (Chapter 3). Vertical integration brings them into awareness, so you can listen to them and calm them.</p>
+   ${PAD('mvB')}</div>
+  <div id="got" hidden><div class="aha"><b>Your body knows things</b><p>Siegel says signals from your heart and gut travel up the spinal cord and the vagus nerve to the middle prefrontal area from Chapter 3, mostly on the right side. The body, he says, can be a deep source of intuition and wisdom.</p></div>
+   <div class="try" id="q"></div></div>
+  ${deeper('<p>Tucker and colleagues describe at least three forms of linking in the brain: vertical (lower with higher), lateral (side to side, which includes left with right) and dorsal-ventral (linking two streams with different beginnings, one along the top of the brain and one along the bottom). A quick way to feel vertical integration: Chapter 4’s No and Yes.</p>')}`,
+  enter() { focusStage([DI.bil, DI.ver]); },
+  bind() {
+    bindPad('mvA', [DI.bil], { apart: 'Pulled apart: two halves, each with its own way of knowing.', link: 'Linked: bridges across the middle. Now the other one.' }, () => { $('#b2').hidden = false; lookAt(DI.ver); reveal($('#b2')); });
+    bindPad('mvB', [DI.ver], { apart: 'Pulled apart: body and downstairs below, upstairs on top.', link: 'Linked: the body’s signals reach the top.' }, () => { got(); });
+    quiz($('#q'), 'Which one is vertical integration?', [
+      ['Explaining your reasons more clearly', 'That’s mostly left-side work. Try again.'],
+      ['Noticing your tight chest, and letting it tell you you’re upset', 'Yes: a body signal reaching awareness.', true],
+      ['Giving a hug before you talk', 'That’s right-side connecting, from Chapter 5. Try again.']], () => pass());
+  } });
+
+/* Step 4: memory, then narrative (PG-0316..0320, MT-0798, MT-0799, HPE-0965, DM-2215, MT-0286, MT-0287) */
+S.push({ id: 'step4', part: 2, name: 'Step 4', next: 'Stop here?', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 4 of 9')}<h2>Step 4: Then, now, and the story</h2>
+  <p class="key">Memory links loose pieces into memories that feel like then. Narrative links the one telling your story with what happened.</p>
+  <p>At 8:00 it stung far more than the moment deserved. Loose pieces from the past (a feeling, a body sensation) can come back feeling like now (Chapter 9). The hippocampus links them into memories that feel like then, and your attention helps it.</p>
+  ${PAD('mvA')}
+  <div class="sub" id="b2" hidden>
+   <p>Then you framed tonight as a story. Narrative integration links a narrator, the part of you that watches from a little distance, with what happened: past, now, next. It helps you author your story, not only live in it.</p>
+   ${PAD('mvB')}</div>
+  <div id="got" hidden><div class="aha"><b>It makes sense to make sense</b><p>In James Pennebaker’s studies, simply writing about a hard experience in a journal, even one no one ever reads, could help people’s bodies and minds.</p></div>
+   <div class="try" id="q"></div></div>
+  ${deeper('<p>Making sense of your own story uses four domains at once: body (vertical), left and right (bilateral), memory and narrative. A story can be cohesive, tidy but closed, or coherent, open and flexible. Moving from the first to the second is narrative integration.</p>')}`,
+  enter() { focusStage([DI.mem, DI.nar]); },
+  bind() {
+    bindPad('mvA', [DI.mem], { apart: 'Pulled apart: loose pieces outside, a frame for then inside.', link: 'Linked: the pieces fit into a memory that feels like then. Now the story.' }, () => { $('#b2').hidden = false; lookAt(DI.nar); reveal($('#b2')); });
+    bindPad('mvB', [DI.nar], { apart: 'Pulled apart: the one telling above, what happened below.', link: 'Linked: the teller sees past, now and next together.' }, () => { got(); });
+    quiz($('#q'), 'Which one is narrative integration?', [
+      ['A smell brings back a feeling before you know why', 'That’s a loose memory piece: memory. Try again.'],
+      ['Looking back on a hard day and telling it so it makes sense', 'Yes: the teller and what happened, linked.', true],
+      ['Remembering a phone number', 'That’s a fact, not your story. Try again.']], () => pass());
+  } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false, stop: 2,
+  html: () => `<h2 class="sr">Part 2 finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(2, true)}
+   <p class="recap">Knowing and known, left and right, body and head, memory and story: the same move, five times.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { stage({ names: 1 }); BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 3 ---------------- */
+
+/* Step 5: state (PG-0258, IPCP-0084, PG-0324, DM-2216, HPE-0969, MT-0820..0823, CC-0543, CC-0544) */
+S.push({ id: 'step5', part: 3, name: 'Step 5', next: 'Step 6', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 5 of 9')}<h2>Step 5: Your many states</h2>
+  <p class="key">State integration honors your different states of mind, and helps them take turns.</p>
+  <p>At 3:30 a heavy mood hung on (Chapter 7); at 6:15 you said “Fine” (Chapter 8). A state is how you are in one stretch of time. Some come back so often they feel like you: at-work you, parent you. Siegel says we have many selves, not one, and none should rule the rest.</p>
+  ${PAD('mv')}
+  <div class="try" id="q" hidden></div>
+  ${deeper('<p>Siegel names three parts: within a state (it holds together and works well), across states (they cooperate; he now calls this cross-state, joking that “interstate” sounds like a highway), and the we-state, joining others. The we-state matters so much that he gives it its own domain: the next step.</p>')}`,
+  enter() { focusStage([DI.sta]); },
+  bind() {
+    bindPad('mv', [DI.sta], { apart: 'Pulled apart: four states, each holding together on its own.', link: 'Linked: they take turns and work together.' }, () => { const q = $('#q'); q.hidden = false; reveal(q); });
+    quiz($('#q'), 'Your work self and your parent self want different things this evening. What does state integration ask?', [
+      ['Let the louder one win', 'Siegel wants them to work together, not one ruling the other. Try again.'],
+      ['Respect what each needs, and find a way for both', 'Yes: honor each, then link them across the day or week.', true],
+      ['Get rid of one of them', 'Both are you. Try again.']], () => pass());
+  } });
+
+/* Step 6: interpersonal (PG-0327, PG-0297, HPE-0970, PG-0331, PG-0328..0330, IPCP-0086) */
+S.push({ id: 'step6', part: 3, name: 'Step 6', next: 'Extra: the dog', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 6 of 9')}<h2>Step 6: Me, you, and us</h2>
+  <p class="key">Interpersonal integration makes a “we” while each of you stays a “me”.</p>
+  <p>At 8:20 you went back in, and seen, safe and soothed were tied again (Chapter 10). Siegel says linking with someone isn’t becoming the same. It’s honoring your differences, even taking pride in them, and connecting with kind, curious talk.</p>
+  ${PAD('mv')}
+  <div id="got" hidden><div class="aha"><b>The biggest factor</b><p>Siegel says relationships are the most important factor in studies of good health, long life, happiness and wisdom.</p></div>
+   <div class="try" id="q"></div></div>
+  ${deeper('<p>Our first relationships shape how we link. A child who was often ignored may learn “I can do it by myself”: it helped then, and can make closeness harder later. A child whose caregivers were intrusive may later confuse who they are with who you are. Making sense of your story can bring security, often with a loving partner, a friend or a therapist.</p>')}`,
+  enter() { focusStage([DI.int]); },
+  bind() {
+    bindPad('mv', [DI.int], { apart: 'Pulled apart: you and your child, each your own person.', link: 'Linked: three threads between you.' }, () => { ST.threads = 1; dirty(); got(); });
+    quiz($('#q'), 'Which one is a smoothie, not a fruit salad?', [
+      ['You stop having your own opinions so the two of you never disagree', 'Yes: the we has swallowed the me.', true],
+      ['You disagree, say so kindly, and stay close', 'That’s a fruit salad: two of you, linked. Try again.'],
+      ['You each take an evening for yourselves', 'Each of you stays a me; it doesn’t blend you. Try again.']], () => pass());
+  } });
+
+/* Extra: the dog who never lies awake (DM-2226, CC-0660) */
+const DOGSVG = '<svg viewBox="0 0 120 90" aria-hidden="true"><g style="fill:var(--head)"><ellipse cx="58" cy="52" rx="30" ry="16"/><circle cx="30" cy="38" r="13"/><path d="M22 30l-6-14 12 7z"/><rect x="36" y="60" width="6" height="20" rx="3"/><rect x="70" y="60" width="6" height="20" rx="3"/></g><path class="tail" d="M86 46c10-6 14-14 16-22" style="fill:none;stroke:var(--head)" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="36" r="2" style="fill:var(--paper)"/><ellipse cx="20" cy="84" rx="14" ry="4" style="fill:var(--clay)"/></svg>';
+S.push({ id: 'dog', part: 3, name: 'Extra: the dog', next: 'Step 7', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: The dog who never lies awake</h2>${extraNote}
+  <p class="key">Siegel says his dogs greet every meal as if it were the first one ever.</p>
+  <div class="dog" id="dog">${DOGSVG}<p class="bubble" id="db">Hungry.<small>Tap Dinner time.</small></p></div>
+  <div class="row"><button type="button" class="btn" id="feed">Dinner time</button></div>
+  <p class="fb" id="you" role="status"></p>
+  <div id="got" hidden><div class="aha"><b>Why you’re awake</b><p>Siegel thinks dogs, cats and mice probably can’t map time the way we do. Your brain can: it compares now with before and imagines after. That’s how the day can replay at 10:00, and how tomorrow can worry you.</p></div>
+   ${propLine('Siegel proposes that time is the mind’s name for noticing change.')}</div>`,
+  enter() { stage({ frame: 'time', look: [0, 0], need: [Math.tan(31 * D2R), Math.tan(12 * D2R)], time: 1, show: 0, day: 0 }); },
+  bind() {
+    let n = 0;
+    $('#feed').onclick = () => {
+      n++; const d = $('#dog'); d.classList.remove('wag'); void d.offsetWidth; d.classList.add('wag');
+      $('#db').innerHTML = 'Dinner! The first one ever!<small>As if there had never been one before.</small>';
+      $('#you').textContent = n === 1 ? 'You: dinner. Same as yesterday’s.' : n === 2 ? 'You: dinner again. And you’re already thinking about tomorrow’s.' : `You: dinner number ${n}. You remember them all, more or less, and you know there will be more.`;
+      if (n >= 2) got();
+    };
+  } });
+
+/* Step 7: temporal, what you long for and what's real (PG-0332..0340, HPE-0971..0975, MT-0802, CC-0677, CC-0683, CC-0684, DM-2227, PG-0338) */
+S.push({ id: 'step7', part: 3, name: 'Step 7', next: 'Step 8', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 7 of 9')}<h2>Step 7: What you long for, and what’s real</h2>
+  <p class="key">Temporal integration holds what we long for next to what’s real, without pushing either away.</p>
+  <p>Because your brain maps time, it faces three pulls. We long for certainty, and life is uncertain. We long for good things to last, and everything changes. We long to live forever, and every life ends.</p>
+  ${PAD('mv')}
+  <div id="got" hidden>
+   <p>Siegel’s advice: keep the longings. They’re normal and human. Face what’s real, too, and hold both. Integration, he says, holds opposites together.</p>
+   <div class="aha"><b>Siegel’s own nights</b><p>As a young man, he woke early wondering when these worries would go away. Then he saw they never do: they’re part of being human. He still talks them over with his best friend of more than forty years, as they did at fifteen. Struggling with them, he says, means you’re awake, not that something’s wrong with you.</p></div>
+   ${softLine}
+   <div class="try" id="q"></div></div>
+  ${deeper('<p>When this domain is blocked, life can tilt. Siegel’s friend had a cancer removed successfully and then became deeply depressed: at fifty, she had never imagined facing illness or death. Staying busy every minute can be a way not to face change: “human doings”, he calls us then. Integrated, he says, we can take some joy in uncertainty, get a big squeeze out of life while we’re here, and feel grateful for our time.</p>')}`,
+  enter() { focusStage([DI.tem]); },
+  bind() {
+    bindPad('mv', [DI.tem], { apart: 'Pulled apart: what you long for above, what’s real below.', link: 'Linked: each longing held next to its reality, through the narrow neck of now.' }, () => { ST.pairs = 1; dirty(); got(); });
+    quiz($('#q'), 'Which one is temporal integration?', [
+      ['Staying busy every minute so you never think about change', 'That runs from the reality. Try again.'],
+      ['Enjoying a good evening all the more because it won’t last', 'Yes: the longing and the reality, held together.', true],
+      ['Pretending tomorrow is certain', 'That denies the reality. Try again.']], () => pass());
+  } });
+
+/* Step 8: two kinds of time, with its own 3D (CC-0673, CC-0676, CC-0661, AW-0632, IPCP-0087, CC-0675, CC-0669..0672, CC-0674) */
+S.push({ id: 'step8', part: 3, name: 'Step 8', next: 'Stop here?', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 8 of 9')}<h2>Step 8: Two kinds of time</h2>
+  <p class="key">Siegel proposes that we live with two kinds of time: clock time, with an arrow, and moments that feel timeless.</p>
+  <div class="seg" role="group" aria-label="Which kind of time"><button type="button" id="tC" aria-pressed="false">Clock time</button><button type="button" id="tB" aria-pressed="false">Step back</button></div>
+  <p class="fb" id="tfb" role="status">Try both.</p>
+  <div id="got" hidden>
+   ${propLine('Siegel’s proposal. He stresses that physicists call ideas like these consistent with quantum physics, not stated by it.')}
+   <p>And awareness itself? Siegel proposes that at the plane of possibility (Chapter 7) there may be no arrow at all. Working this through, he says, changed how he felt about death.</p>
+   <div class="try" id="q"></div></div>
+  ${deeper('<p>Siegel says we live in a body that follows the everyday physics of big things, Newton’s, and perhaps partly in a mind that follows the physics of the very small, quantum physics. In his course he names pairs we all live with, including certainty and probability, separate and entangled, and a mind bound to the brain or larger than it. Temporal integration holds both sides. His own reminder: in the middle of a lecture he tried to stop a cough with his mind, and had to cough anyway. We live in a Newtonian body.</p>')}`,
+  enter() { stage({ frame: 'time', look: [0, 0], need: [Math.tan(31 * D2R), Math.tan(12 * D2R)], time: 1, show: 0, day: 0 }); },
+  bind() {
+    const seen = new Set(); const both = () => { if (seen.size === 2) got(); };
+    $('#tC').onclick = () => {
+      seen.add('c'); ['tC', 'tB'].forEach((x) => $('#' + x).setAttribute('aria-pressed', String(x === 'tC')));
+      ST.block = 0; ST.marker = 0; ST.need = [Math.tan(9 * D2R), Math.tan(9 * D2R)]; ST.dyaw = 0; ST.dpitch = 0; dirty();
+      tween(9, (e) => { ST.marker = e; ST.look = [lerp(TUV[0][0], TUV[TUV.length - 1][0], e), 0.5]; dirty(); });
+      $('#tfb').textContent = 'On the clock, time has an arrow: 6:30, then 8:30, then lunch, then now. Moments pass and don’t come back the same. From about age eleven, Siegel felt it: in a happy moment, part of him would whisper that this will soon be gone.'; reveal($('#tfb')); both();
+    };
+    $('#tB').onclick = () => {
+      seen.add('b'); stopTweens(); ['tC', 'tB'].forEach((x) => $('#' + x).setAttribute('aria-pressed', String(x === 'tB')));
+      ST.block = 1; ST.marker = 1; ST.look = [0, 0]; ST.need = [Math.tan(31 * D2R), Math.tan(12 * D2R)]; dirty();
+      $('#tfb').textContent = 'Siegel describes a view from physics called the space-time block. An ant walking along a ruler, at inch four, thinks only inch four exists. Step back and the whole ruler is there. In that view, 8:30 didn’t vanish. It just isn’t where you are now.'; reveal($('#tfb')); both();
+    };
+    quiz($('#q'), 'Which does Siegel say is most bound to the arrow of time?', [
+      ['Awareness itself', 'He proposes awareness may be timeless. Try again.'],
+      ['A mood', 'A mood can seem to linger a long time. Try again.'],
+      ['A passing thought or memory', 'Yes: those come and go, and don’t come back the same.', true]], () => pass());
+  } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false, stop: 3,
+  html: () => `<h2 class="sr">Part 3 finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(3, true)}
+   <p class="recap">Your many states, you and another, and time: what you long for, next to what’s real.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { stage({ names: 1 }); BK && BK.finish(3, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* Step 9: identity, me and a larger we; then zoom out (HT-0003, HT-0004, ATP-0009, CC-0735, PG-0341, DM-2228, DM-2229, PG-0342, PG-0343, IPCP-0088, MT-0847, WB2-0018, CC-0699) */
+S.push({ id: 'step9', part: 4, name: 'Step 9', next: 'Checkpoint', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'Step 9 of 9')}<h2>Step 9: Me, and a larger we</h2>
+  <p class="key">Identity integration: you’re a “me”, with your own body and story, and part of a larger “we”.</p>
+  <p>The ninth sits in the middle of your sky. Siegel first called it transpirational integration, “breathing across” the other eight. His newer name is identity integration. His own word for it: MWe, me plus we.</p>
+  ${PAD('mv')}
+  <div id="b2" hidden><div class="row"><button type="button" class="btn" id="zoom">Zoom out</button><button type="button" class="link" id="back2" hidden>Back to the sky</button></div></div>
+  <div id="got" hidden>
+   <div class="aha"><b>Where it came from</b><p>Siegel didn’t plan a ninth domain. Over twenty-five years of therapy, as people worked through the first eight, many came to the same shift: a sense of belonging to something larger. So he added it.</p></div>
+   <p>It doesn’t erase you. Your brain draws “me” at the edge of your body; this widens who you belong to, and keeps your own body and story. One man told Siegel the people he was helping were himself.</p>
+   <div class="try" id="q"></div></div>
+  ${deeper('<p>Siegel names a hidden story many of us absorb: that each of us is a separate, solo self. He doesn’t swing to the group instead. He proposes an MWe that keeps a differentiated me and links it to a larger we. Your identity has many parts too (faith, city, country, where your family comes from), and an integrated identity honors each one and links them. Feeling part of something larger, he writes, goes with happiness, health, a longer life and wisdom.</p>')}`,
+  enter() { const sep = fill(1), link = fill(1), bright = fill(0.55); sep[DI.ide] = 0; link[DI.ide] = 0; bright[DI.ide] = 1; stage({ look: [0, 0], need: OVER, focus: DI.ide, sep, link, bright }); },
+  bind() {
+    bindPad('mv', [DI.ide], { apart: 'Pulled apart: you in the middle, a ring of others around you.', link: 'Linked. And from the ring, lines reach out to all eight others: breathing across.' }, () => { ST.across = 1; ST.bright = fill(1); dirty(); $('#b2').hidden = false; reveal($('#b2')); });
+    $('#zoom').onclick = () => { ST.cam = 'town'; ST.dyaw = 0; ST.dpitch = 0; ST.zoom = 1; ST.win = 1; dirty(); caption('Your window is one of many.', 4200, true); $('#back2').hidden = false; got(); };
+    $('#back2').onclick = () => { ST.cam = 'sky'; ST.look = [0, 0]; ST.need = OVER; dirty(); };
+    quiz($('#q'), 'Which one is identity integration?', [
+      ['Forgetting your own needs to serve everyone', 'That loses the me. MWe keeps both. Try again.'],
+      ['Caring for yourself, and for people beyond your own circle', 'Yes: a me, linked to a larger we.', true],
+      ['Taking care of only yourself', 'That keeps the me and loses the we. Try again.']], () => pass());
+  } });
+
+
+
+/* Checkpoint: name the whole sky, and the chapter that taught each (the plan's first outcome) */
+const CHIPS = ['3', '5', '6', '7 and 8', '9', '10', 'new'];
+const g9 = (id) => `<div class="g9" id="${id}" role="group" aria-label="The nine domains, laid out like the sky">${G9.map((d) => `<button type="button" class="opt" data-i="${DI[d]}">${DOMS[DI[d]].name}</button>`).join('')}</div>`;
+S.push({ id: 'names', part: 4, name: 'Checkpoint', next: 'Stop here?', gate: true,
+  html: () => `${ptag(4)}<p class="layer">Checkpoint</p><h2>Checkpoint: name the whole sky</h2>
+  <p class="key">One constellation at a time lights up. Name it, then pick the chapter that taught it.</p>
+  <div class="try" id="pt"><p class="piece" id="hintp" aria-live="polite"></p>
+   ${g9('ng')}
+   <div id="chq" hidden><b>Which chapter taught it?</b><div class="ch7" id="chs">${CHIPS.map((c) => `<button type="button" class="opt" data-c="${c}">${c === 'new' ? 'New tonight' : 'Chapter ' + c}</button>`).join('')}</div></div>
+   <p class="fb" id="nfb" role="status"></p>
+   <div class="row"><button type="button" class="btn" id="nnext" hidden>Next one</button></div>
+   <div class="tally" id="ntal"></div></div>`,
+  enter() { stage({ bright: 0.3, names: 0 }); },
+  bind() {
+    const order = [DI.ver, DI.con, DI.mem, DI.tem, DI.bil, DI.int, DI.nar, DI.ide, DI.sta]; let k = 0, phase = 0;
+    const named = new Set();
+    const tal = () => { $('#ntal').innerHTML = `<span class="${named.size === N ? 'done' : ''}">${named.size} of 9 named</span>`; };
+    const round = () => {
+      const i = order[k]; phase = 0; lookAt(i, i === DI.ide ? MID : FOCUS); ST.bright = ST.bright.map((b, j) => (named.has(j) ? 1 : j === i ? 1 : 0.25)); dirty();
+      $('#hintp').textContent = `Its parts: ${DOMS[i].parts.filter((p) => p.n).map((p) => p.n.toLowerCase()).join(', ')}.`;
+      $('#chq').hidden = true; $('#nnext').hidden = true; $('#nfb').textContent = '';
+      screenEl.querySelectorAll('#ng .opt').forEach((b) => { b.disabled = named.has(+b.dataset.i); b.classList.remove('wrong', 'right'); b.classList.toggle('lit', named.has(+b.dataset.i)); });
+      screenEl.querySelectorAll('#chs .opt').forEach((b) => { b.disabled = false; b.classList.remove('wrong', 'right'); });
+    };
+    const pickName = (j) => {
+      const i = order[k]; if (phase !== 0) return;
+      const b = screenEl.querySelector(`#ng .opt[data-i="${j}"]`);
+      if (j !== i) { if (b) { b.classList.add('wrong'); wobble(b); } $('#nfb').textContent = `That’s ${DOMS[j].name.toLowerCase()}: ${DOMS[j].short}. Look at the parts again.`; reveal($('#nfb')); return; }
+      if (b) b.classList.add('right'); phase = 1; $('#nfb').textContent = `Yes: ${DOMS[i].name}, ${DOMS[i].short}.`; $('#chq').hidden = false; reveal($('#chq'));
+    };
+    screenEl.querySelectorAll('#ng .opt').forEach((b) => (b.onclick = () => pickName(+b.dataset.i)));
+    onPick = (j) => pickName(j);
+    screenEl.querySelectorAll('#chs .opt').forEach((b) => (b.onclick = () => {
+      const i = order[k], d = DOMS[i]; if (phase !== 1) return;
+      if (b.dataset.c !== d.ch) { b.classList.add('wrong'); wobble(b); $('#nfb').textContent = 'Not that one. Which chapter’s tool does it look like?'; reveal($('#nfb')); return; }
+      b.classList.add('right'); phase = 2; named.add(i); ST.named.add(i); ST.bright[i] = 1; ST.link[i] = 0; dirty(); later(() => { ST.link[i] = 1; dirty(); }, 60);
+      $('#nfb').textContent = d.ch === 'new' ? `Yes: ${d.name} is new tonight.` : `Yes: Chapter ${d.ch}, ${d.chT}.`; tal();
+      if (named.size === N) { ST.focus = -1; ST.look = [0, 0]; ST.need = OVER; ST.names = 1; dirty(); $('#nfb').textContent += ' The whole sky, named.'; pass(); }
+      else { $('#nnext').hidden = false; reveal($('#nnext')); }
+    }));
+    $('#nnext').onclick = () => { k++; round(); };
+    tal(); round();
+  } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false, stop: 4,
+  html: () => `<h2 class="sr">Part 4 finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(4, true)}
+   <p class="recap">Me, and a larger we. Then the whole sky, named: nine domains, one move.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { stage({ cam: 'town', names: 1, across: 1, win: 1 }); BK && BK.finish(4, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* Extra: the nine, in your hands: Siegel's Integrative Movement (CC-0060, HT-0006, CC-0101, CC-0102, CC-0279, CC-0280, CC-0374, CC-0478, CC-0658, CC-0659) */
+S.push({ id: 'move', part: 5, name: 'Extra: in your hands', next: 'Challenge', gate: false,
+  html: () => `${ptag(5)}<p class="layer">Extra</p><h2>Extra: The nine, in your hands</h2>${extraNote}
+  <p class="key">Siegel built a short movement for each domain, inspired by tai chi and qigong. Try it sitting up in bed.</p>
+  <p class="small">Go gently, and change any movement to fit your body.</p>
+  <div class="try" id="pc">${pacedBox('Each line lights its constellation. Move slowly; there’s no right way.', 'Start moving')}</div>
+  <div id="got" hidden><div class="aha"><b>His daily routine</b><p>Siegel does about a dozen of each, and alternates the movements with the Wheel of Awareness from one day to the next.</p></div></div>`,
+  enter() { stage({ names: 1, bright: 0.35 }); },
+  bind() {
+    const hl = (id) => () => { const i = DI[id]; ST.bright = fill(0.35); ST.bright[i] = 1; lookAt(i, MID); ST.focus = -1; dirty(); };
+    paced($('#pc'), [
+      ['Hands move out from your chest: giving. Then back: receiving.<small>Interpersonal</small>', 7000, hl('int')],
+      ['Cross your arms over your chest: me. Open them wide: we.<small>Identity</small>', 7000, hl('ide')],
+      ['Reach up toward your hopes. Bring your hands down to what’s practical.<small>Temporal</small>', 7000, hl('tem')],
+      ['Fingertips together at your belly. Stretch your hands up and down, like taffy.<small>Vertical</small>', 7000, hl('ver')],
+      ['Hands meet in the middle. One rises, one lowers. Again, at your own pace.<small>Bilateral</small>', 7000, hl('bil')],
+      ['Let your hands sway side to side, like tides rolling in and out.<small>Memory</small>', 7000, hl('mem')],
+      ['Let the tides grow into waves.<small>Narrative</small>', 6000, hl('nar')],
+      ['Let your hands drift, like ocean currents.<small>State</small>', 6000, hl('sta')],
+      ['Turn a small imaginary ball between your hands. Let it grow, then shrink back.<small>Consciousness</small>', 8000, hl('con')],
+      ['Rest your hands on your belly.', 4000, () => { ST.bright = fill(1); ST.look = [0, 0]; ST.need = OVER; dirty(); }]
+    ], () => got());
+  } });
+
+/* Challenge: relight the sky. Moments from the books, in "you" form; every answer is the book's.
+   PG-0302, DM-2194 / PG-0313, PG-0314, DM-2209 / BS-0758, PG-0318, PG-0319, MT-0798 / PG-0326 / CC-0700 / PG-0261, PG-0327 */
+const MOMENTS = [
+  { t: 'Anger sweeps through you, and for a while you are the anger. There’s no “you” having it.', d: 'con', m: 0,
+    f1: 'Yes: consciousness. The knowing has merged with one known.', f2: 'Pulling apart: tell the knowing from the anger. “There’s anger in me”, not “I am anger”.' },
+  { t: 'Someone kind asks how you feel. You honestly can’t tell: your body’s signals don’t seem to reach you.', d: 'ver', m: 1,
+    f1: 'Yes: vertical. Body and head.', f2: 'Linking: Siegel says the signals are there; the link up to awareness got closed off, often long ago, to cope. It can open gently, a little at a time.' },
+  { t: 'Someone raises their voice at you the way a parent once did. Suddenly you feel small and scared, as if it’s happening now.', d: 'mem', m: 1,
+    f1: 'Yes: memory. Old pieces, feeling like now.', f2: 'Linking: shining your attention on the pieces helps the hippocampus link them into a memory that feels like then.' },
+  { t: 'You used to love to dance. You haven’t let yourself in years, and that side of you sits in the back seat.', d: 'sta', m: 0,
+    f1: 'Yes: state. One of your states.', f2: 'Pulling apart: Siegel says to give that dancing state its own place and let it grow. Playful, creative states often fade after childhood; find the ones you treasure.' },
+  { t: 'Part of who you are, like where your family comes from, isn’t welcome around you. Being different starts to feel like not belonging.', d: 'ide', m: 1,
+    f1: 'Yes: identity. You, and the larger we.', f2: 'Linking: Siegel says when a difference isn’t accepted, the link is missing and integration is blocked. It hurts, and it can bring shame, as if you were the problem. You aren’t.' },
+  { t: 'You and a close friend see something differently. You both say so, listen, and stay close.', d: 'int', m: 2,
+    f1: 'Yes: interpersonal. You and your friend.', f2: 'Nothing: this one’s working. Each of you kept your own view, and you stayed linked. A fruit salad.' }
+];
+S.push({ id: 'chal', part: 5, name: 'Challenge', next: 'Wrap-up', gate: true,
+  html: () => `${ptag(5)}<p class="layer">Challenge</p><h2>Challenge: relight the sky</h2>
+  <p class="key">A cloud has dimmed the sky. Six moments from the books: in each, find the domain, then say what’s missing. Each right pair relights it.</p>
+  <div class="try" id="pt"><p class="piece" id="mom" aria-live="polite"></p>
+   <b>Which domain?</b><p class="small">Tap a name, or its constellation in the picture.</p>
+   ${g9('cg')}
+   <div id="mq" hidden><b>What’s missing?</b><div class="ch7" id="mis"><button type="button" class="opt" data-m="0">Pulling apart</button><button type="button" class="opt" data-m="1">Linking</button><button type="button" class="opt" data-m="2">Nothing: it’s working</button></div></div>
+   <p class="fb" id="cfb" role="status"></p>
+   <div class="row"><button type="button" class="btn" id="cnext" hidden>Next moment</button></div>
+   <div class="tally" id="ctal"></div></div>
+  <div id="got" hidden><div class="aha"><b>The whole sky, lit</b><p>Every moment touched a domain, and the clue was always the same: something not different enough, or not linked.</p></div></div>`,
+  enter() { stage({ bright: 0.28, names: 0 }); },
+  bind() {
+    let k = 0, phase = 0; const lit = new Set();
+    const tal = () => { $('#ctal').innerHTML = MOMENTS.map((m, j) => `<span class="${j < k || (j === k && phase === 2) ? 'done' : ''}">${j + 1}</span>`).join(''); };
+    const round = () => {
+      phase = 0; const M = MOMENTS[k]; $('#mom').textContent = M.t; $('#mq').hidden = true; $('#cnext').hidden = true; $('#cfb').textContent = '';
+      screenEl.querySelectorAll('#cg .opt').forEach((b) => { b.disabled = false; b.classList.remove('wrong', 'right'); b.classList.toggle('lit', lit.has(+b.dataset.i)); });
+      screenEl.querySelectorAll('#mis .opt').forEach((b) => { b.disabled = false; b.classList.remove('wrong', 'right'); });
+      ST.look = [0, 0]; ST.need = OVER; ST.focus = -1; dirty(); tal();
+    };
+    const pickD = (j) => {
+      if (phase !== 0) return; const M = MOMENTS[k], i = DI[M.d], b = screenEl.querySelector(`#cg .opt[data-i="${j}"]`);
+      if (j !== i) { if (b) { b.classList.add('wrong'); wobble(b); } $('#cfb').textContent = `${DOMS[j].name} is ${DOMS[j].short}. Is that what this moment is about? Try again.`; reveal($('#cfb')); return; }
+      if (b) b.classList.add('right'); phase = 1; $('#cfb').textContent = M.f1; $('#mq').hidden = false; reveal($('#mq'));
+    };
+    screenEl.querySelectorAll('#cg .opt').forEach((b) => (b.onclick = () => pickD(+b.dataset.i)));
+    onPick = (j) => pickD(j);
+    screenEl.querySelectorAll('#mis .opt').forEach((b) => (b.onclick = () => {
+      if (phase !== 1) return; const M = MOMENTS[k], i = DI[M.d];
+      if (+b.dataset.m !== M.m) { b.classList.add('wrong'); wobble(b); $('#cfb').textContent = ['Not here: the parts are already apart. Try again.', 'Not here: the trouble isn’t a missing link. Try again.', 'Something is blocked here. Try again.'][+b.dataset.m]; reveal($('#cfb')); return; }
+      b.classList.add('right'); phase = 2; lit.add(i); ST.bright[i] = 1; ST.link[i] = 0; ST.named.add(i); lookAt(i, MID); ST.focus = -1; dirty(); later(() => { ST.link[i] = 1; dirty(); }, 60);
+      $('#cfb').textContent = M.f2; tal();
+      if (k === MOMENTS.length - 1) { later(() => { ST.bright = fill(1); ST.look = [0, 0]; ST.need = OVER; ST.names = 1; dirty(); }, RM ? 100 : 2200); got(); pass(); }
+      else { $('#cnext').hidden = false; } reveal($('#cfb'));
+    }));
+    $('#cnext').onclick = () => { k++; round(); };
+    round();
+  } });
+
+/* The end: back to 10:00, say it, all three layers, the weekly challenge, the bridge to Case Lab */
+const WEEK = {
+  con: 'Do the Wheel of Awareness from Chapter 6 once a day, or its one-minute spin.',
+  bil: 'Each evening, tell someone, or write down, the small details of your day, with the feelings in them.',
+  ver: 'Once a day, check in with your body: muscles, belly, chest, heart. Try Chapter 4’s No and Yes, and notice the difference.',
+  mem: 'When a feeling seems bigger than the moment, ask: could this be an old memory feeling like now? Shine your attention on the pieces.',
+  nar: 'Write a few lines about a hard moment, for no one but you. Siegel says it makes sense to make sense.',
+  sta: 'Pick one state you treasure (playful, creative, quiet) and give it its own time this week.',
+  int: 'With someone close, name one way you’re different, with interest. Then link: ask, listen, stay close.',
+  tem: 'When you long for certainty, or for something to last, don’t push the longing away. Hold it next to what’s real. Talk the big questions over with a friend.',
+  ide: 'Once a week, do one thing that links your me to a larger we: give back, without forgetting your own needs.'
+};
+S.push({ id: 'end', part: 5, name: 'Wrap-up', next: null, gate: false,
+  html: () => { const P = pick >= 0 ? PICKS[pick] : null, d = P ? DOMS[DI[P[1]]] : null;
+    return `${ptag(5)}<h2>Back to 10:00</h2>
+  <div class="aha"><b>The moment that kept coming back</b><p>${P ? `You picked “${P[0]}”. It lit up ${d.name.toLowerCase()} integration: ${d.short} (Chapter ${d.ch}${P[1] === 'mem' ? ', with narrative too' : ''}).` : 'You skipped the choice.'} Real moments often touch more than one domain; Siegel says the domains overlap.</p></div>
+  <div class="try"><b>Say it in your own words</b><p>In two or three lines: what do all nine domains have in common?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  ${layer(1)}<p class="gist">Every tool in this book does the same thing in a different part of life: it lets parts be different, then links them.</p>
+  ${layer(2)}<div class="shape"><p>Nine domains: consciousness, bilateral, vertical, memory, narrative, state, interpersonal, temporal and identity. Seven you met today; temporal and identity are new.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>Chaos or rigidity is the clue: look for the domain where parts aren’t different enough, or aren’t linked.</li>
+   <li>Temporal: hold what you long for next to what’s real. Identity: a me, linked to a larger we.</li></ul>
+  <div class="try" id="wk"><b>Your challenge this month: pick one domain</b><p class="small">Which one would help you most right now?</p>
+   ${g9('wg')}
+   <div class="wk" id="wcard" hidden><b id="wt"></b><p id="wx"></p>
+    <div class="row"><button type="button" class="btn ghost" id="wpic">Make it a picture</button><button type="button" class="btn ghost" id="wcp">Copy as text</button></div>
+    <p class="fb" id="wfb" role="status"></p>
+    <div id="pic" hidden><img id="picImg" alt="Your domain for the month, as a picture" style="display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line);margin:6px 0"><p class="small">To keep it, press and hold the picture, or right-click it, and save it. It stays on your device; nothing is sent anywhere.</p></div></div></div>
+  <p class="bridge">You know the nine places to look. When someone new brings you a hard moment, can you find the one that’s blocked?</p>
+  <div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(5, true)}
+   <p class="recap">Nine places, one move: different, then linked.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="13-case-lab.html" data-turn="next" data-num="13" data-title="Case Lab">Next: Chapter 13 ${ARR}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch12" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`; },
+  enter() { const b = fill(1); stage({ names: 1, bright: b, across: 1 }); if (pick >= 0) { const i = DI[PICKS[pick][1]]; ST.focus = i; } BK && BK.finish(5); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: every domain is the same move in a different area of life: let the parts be different, then link them. When that’s blocked, you get chaos or rigidity. When it flows, you get a fruit salad, not a smoothie. How close was yours?'; reveal($('#cFb')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; pick = -1; go(0); };
+    let chosen = -1;
+    screenEl.querySelectorAll('#wg .opt').forEach((b) => (b.onclick = () => {
+      chosen = +b.dataset.i; const d = DOMS[chosen];
+      screenEl.querySelectorAll('#wg .opt').forEach((x) => x.classList.toggle('lit', x === b));
+      $('#wt').textContent = `${d.name}: ${d.short}`; $('#wx').textContent = WEEK[d.id]; $('#wcard').hidden = false; $('#pic').hidden = true; $('#wfb').textContent = '';
+      lookAt(chosen, chosen === DI.ide ? MID : FOCUS); reveal($('#wcard'));
+    }));
+    onPick = (i) => { const b = screenEl.querySelector(`#wg .opt[data-i="${i}"]`); if (b) b.click(); };
+    $('#wcp').onclick = async () => { if (chosen < 0) return; const d = DOMS[chosen]; const txt = `My domain this month: ${d.name} (${d.short})\n${WEEK[d.id]}\nFrom Understanding Your Mind, Chapter 12: The Domains of Integration`;
+      try { await navigator.clipboard.writeText(txt); $('#wfb').textContent = 'Copied. Paste it wherever you keep your plans.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { if (chosen < 0) return; const u = await picture(chosen); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+  } });
+/* the picture of your domain for the month, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrap(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture(i) {
+  try { await document.fonts.ready; } catch (_) {}
+  const d = DOMS[i], W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#0F1E1C'; g.fillRect(0, 0, W, H);
+  /* the constellation, drawn flat */
+  const cx = W / 2, cy = 430, sc = 92;
+  g.strokeStyle = css(d.col); g.lineWidth = 4; g.lineCap = 'round';
+  d.links.forEach(([a, b]) => { g.beginPath(); g.moveTo(cx + d.stars[a][0] * sc, cy - d.stars[a][1] * sc); g.lineTo(cx + d.stars[b][0] * sc, cy - d.stars[b][1] * sc); g.stroke(); });
+  d.stars.forEach((s, k) => { g.fillStyle = css(PCOL(d, s[2])); g.beginPath(); g.arc(cx + s[0] * sc, cy - s[1] * sc, k === d.alpha ? 16 : 11, 0, TAU); g.fill(); });
+  g.fillStyle = '#A9D6CB'; g.font = "400 32px 'Atkinson Hyperlegible', Arial, sans-serif"; g.fillText('My domain this month', 80, 120);
+  g.fillStyle = '#F6F1E7'; g.font = '700 84px Alegreya, Georgia, serif'; g.fillText(d.name, 80, 780);
+  g.fillStyle = '#E59A78'; g.font = "700 36px 'Atkinson Hyperlegible', Arial, sans-serif"; g.fillText(d.short.charAt(0).toUpperCase() + d.short.slice(1), 80, 840);
+  g.fillStyle = '#EEE8DC'; g.font = "400 38px 'Atkinson Hyperlegible', Arial, sans-serif"; wrap(g, WEEK[d.id], 80, 930, W - 160, 54);
+  g.fillStyle = '#B9C2BE'; g.font = "400 24px 'Atkinson Hyperlegible', Arial, sans-serif"; g.fillText('From Understanding Your Mind, Chapter 12: The Domains of Integration', 80, H - 70);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; [1, 2, 3, 4, 5].forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['scene', 'known', 'gist'].includes(s.id) && !X.turned ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => { placeOverlays(); dirty(); }, RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; dirty(); } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } }
+  const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+  let moving = isDirty; isDirty = false;
+  const ease1 = (o, k, target, r) => { const d = target - o[k]; if (Math.abs(d) > 0.0005) { o[k] += d * kk(r); moving = true; } else o[k] = target; };
+  for (let i = 0; i < N; i++) { ease1(sm.show, i, ST.show[i], 5); ease1(sm.sep, i, ST.sep[i], 3.2); ease1(sm.link, i, ST.link[i], 2.6); ease1(sm.bright, i, ST.bright[i], 4); ease1(sm.day, i, ST.day[i], 3); }
+  ease1(sm, 'room', ST.room, 1.6); ease1(sm, 'across', ST.across, 1.8); ease1(sm, 'dayLoop', ST.dayLoop, 2); ease1(sm, 'tshow', ST.tshow, 4); ease1(sm, 'block', ST.block, 3); ease1(sm, 'win', ST.win, 1.5);
+  /* the camera */
+  const want = wantCam(), kc = kk(ST.cam === 'sky' && vlen(vsub(camS.pos, P0)) < 0.05 ? 4 : 2.2);
+  const dp = vlen(vsub(want.pos, camS.pos)), dtg = vlen(vsub(want.tgt, camS.tgt)), dv = Math.abs(want.tv - camS.tv);
+  if (dp > 0.002 || dtg > 0.002 || dv > 0.0005) { camS.pos = vlerp(camS.pos, want.pos, kc); camS.tgt = vlerp(camS.tgt, want.tgt, kc); camS.tv = lerp(camS.tv, want.tv, kk(3.5)); moving = true; }
+  camS.basis = basisOf(camS);
+  if (moving || tw.length) { if (X.ready) X.render(); else drawFlat(); drawLabels(); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); dirty(); }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+</body>
+</html>

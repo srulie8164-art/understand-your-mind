@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 11: The Healthy Mind Platter</title>
+<meta name="claude:search" content="Chapter 11 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: the Healthy Mind Platter, taught in three layers (the gist, the shape, the real thing). At 9:30 pm your whole day lies around a 3D plate like a clock. You drag each part of the day into one of seven slices: focus time, play time, connecting time, physical time, time-in, down time and sleep time, and see which slices stay empty. Flip between Clock (when) and Platter (what it fed). Steps: the seven, what each does for the brain, too much or too little, and why busy weeks run short on rest. Extras: two walks, is that really the slice, and short sleep with a smaller window. Challenge: fix a week of seven plates with the books' own fixes, then plan your own tomorrow.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 11 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab.sl{display:none;align-items:center;gap:5px;color:var(--ink);border-color:var(--line)}
+.lab.sl i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.sl.hot{border-color:var(--head)}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 12px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.empty{font:700 12px/1.1 var(--tf);color:var(--claytext);border-color:var(--clay);border-style:dashed}
+.lab.day{font:700 12px/1.1 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.day.on{color:#F6F1E7;background:var(--band);border-color:var(--band)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab.sl i{width:8px;height:8px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true],.wbtn[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.viewseg{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:2px}
+.viewseg button{border:0;background:none;border-radius:999px;padding:0 13px;min-height:38px;font:700 14px var(--tf);color:var(--head);cursor:pointer}
+.viewseg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.gloss dd small{color:var(--soft)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(18px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:60px 12px 12px;gap:6px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,560px);height:min(100%,520px);touch-action:manipulation}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d #labels,.no3d #reset{display:none}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:15px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.opt.soft{border-color:var(--head);border-style:dashed}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chips .opt.right{background:var(--panel)}
+.chips .opt.picked{background:var(--panel);border-color:var(--head)}
+.chips .opt i,.seven i,.blk i,.idea i,.wk i{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}
+.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:42px;font:700 15px var(--tf);color:var(--head);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.moment{font:700 clamp(17px,1.9vw,19px)/1.4 var(--hf);color:var(--ink);margin:6px 0 10px}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lines p{transition:opacity .4s}
+.lines p.wait{opacity:0}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+/* the seven, as a list */
+.seven{display:grid;gap:2px;margin:6px 0 12px;padding:0;list-style:none}
+.seven li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
+.seven li:last-child{border-bottom:0}
+.seven i{transform:translateY(1px)}
+.seven b{font-weight:700;color:var(--head)}
+/* the parts of your day */
+.blks{display:grid;gap:6px;margin:8px 0}
+.blk{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;padding:7px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.blk small{font:700 13px var(--tf);color:var(--soft)}
+.blk span.to{display:inline-flex;align-items:center;gap:5px;font:700 13px var(--tf);color:var(--head);white-space:nowrap}
+.blk[aria-pressed=true]{border-color:var(--clay);box-shadow:inset 0 0 0 1.5px var(--clay)}
+.blk.placed{background:var(--panel);border-color:var(--panel);cursor:default}
+.pick{border:1.5px dashed var(--clay);border-radius:12px;padding:10px 12px;margin:8px 0}
+.pick p{margin:0 0 4px!important;font-size:15px}
+/* the week */
+.week{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.wk{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft);background:none}
+.wk.on{border-color:var(--head);color:var(--head)}
+.wk.done{background:var(--panel);border-color:var(--panel);color:var(--head)}
+/* tomorrow */
+.idea{display:grid;gap:4px;margin:10px 0 0}
+.idea h3{display:flex;align-items:center;gap:7px;font:700 16px/1.2 var(--hf);color:var(--head);margin:0}
+.idea .chips{margin:2px 0 0}
+.idea .chips .opt{font-weight:400;font-size:14px;min-height:40px}
+.mine{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.mine li{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border-radius:999px;padding:4px 4px 4px 12px;font-size:14px}
+.mine li button{width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--soft);cursor:pointer;font:700 16px var(--tf)}
+.own{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:8px 0}
+.own input,.own select{width:100%;min-height:46px;font:400 16px var(--tf);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.own input:focus,.own select:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:var(--head)}
+.own select option{color:#1B2422;background:#F6F1E7}
+@media (min-width:861px){.no3d .cap{top:auto!important;bottom:18px!important}}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.lines p{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 11</small><span>The Healthy Mind Platter</span></p>
+  <a class="pn" href="10-repair.html" data-turn="prev" data-num="10" data-title="Rupture and Repair" aria-label="Previous: Chapter 10, Rupture and Repair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="12-domains.html" data-turn="next" data-num="12" data-title="The Domains of Integration" aria-label="Next: Chapter 12, The Domains of Integration"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D plate on a kitchen table, split into seven slices: focus, play, connecting, physical, time-in, down time and sleep. Around the plate your day runs like a clock, in half-hour beads. Drag a part of the day into a slice, or use the lesson panel. Drag empty space to turn the view; pinch or scroll to zoom; the arrow keys also turn it."></canvas>
+  <div id="labels"></div>
+  <div class="flat" id="flat"></div>
+  <div class="tools"><span class="viewseg" id="viewseg" hidden><button type="button" id="vClock" aria-pressed="false">Clock</button><button type="button" id="vPlat" aria-pressed="true">Platter</button></span><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Healthy Mind Platter</dt><dd>A picture Dan Siegel and David Rock drew of seven kinds of time a healthy mind needs each day, laid out like a food plate.</dd>
+      <dt>Mental nutrients</dt><dd>Siegel’s name for the seven slices: daily “foods” for your brain and your relationships.</dd>
+      <dt>Focus time</dt><dd>Paying close attention to one thing at a time.</dd>
+      <dt>Play time</dt><dd>Being spontaneous, creative and playful, just for the fun of it. No winners, no judging.</dd>
+      <dt>Connecting time</dt><dd>Being with other people, ideally face to face, and with nature.</dd>
+      <dt>3g2p</dt><dd>Siegel’s reminder for connecting time: bring three g’s, gratitude, generosity and giving back, to two p’s, people and the planet.</dd>
+      <dt>Physical time</dt><dd>Moving your body, getting your heart going if you’re able to.</dd>
+      <dt>Time-in</dt><dd>Quietly noticing what’s going on inside you.</dd>
+      <dt>SIFT</dt><dd><small>From Chapter 8.</small> Sensations, Images, Feelings, Thoughts: four kinds of things you can check for inside you, at any moment.</dd>
+      <dt>Down time</dt><dd>Time with no goal: letting your mind wander or simply relax. A break you choose.</dd>
+      <dt>Sleep time</dt><dd>Rest for the brain and body.</dd>
+      <dt>Multitasking</dt><dd>Splitting your attention between things at once, like reading while texting.</dd>
+      <dt>Integration</dt><dd><small>From Chapter 1.</small> Different parts kept different and linked, so they work together as a whole. Siegel sees it as the heart of a healthy mind.</dd>
+      <dt>Window of tolerance</dt><dd><small>From Chapter 4.</small> The zone where you can feel things and still think clearly. Above it, things get chaotic; below it, you shut down.</dd>
+      <dt>Flipping your lid</dt><dd><small>From Chapter 3.</small> When strong feelings take over and the thinking front of the brain goes offline for a while.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn it.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 11: The Healthy Mind Platter =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   Taught in three layers: the gist (one sentence), the shape (one paragraph), the real thing (four steps).
+   The model: a plate with seven slices, the seven daily mental nutrients (PG-1081, YB-0283, BS-1019).
+   Around it, your day runs like a 24-hour clock, in half-hour beads; you drag each part of the day into
+   its slice. The day's scenes are written for the book (Chapters 1 to 10); what it teaches comes from the
+   Siegel database. Amounts: the books set none for the slices, apart from loose sleep guidelines (YB-0294),
+   so the plate only ever shows your own day's hours, or "full" and "thin" as a comparison. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const D2R = Math.PI / 180, TAU = Math.PI * 2;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const css = (n) => '#' + n.toString(16).padStart(6, '0');
+
+/* ---------- the seven slices (PG-1081), in the book's order, clockwise from the top ---------- */
+const SL = [
+  { id: 'focus', n: 'Focus time', s: 'Focus', c: 0x1E4D47 },
+  { id: 'play', n: 'Play time', s: 'Play', c: 0xC2603A },
+  { id: 'connect', n: 'Connecting time', s: 'Connecting', c: 0xC89B45 },
+  { id: 'phys', n: 'Physical time', s: 'Physical', c: 0x6E9C8E },
+  { id: 'in', n: 'Time-in', s: 'Time-in', c: 0x4E7894 },
+  { id: 'down', n: 'Down time', s: 'Down time', c: 0x93AFC4 },
+  { id: 'sleep', n: 'Sleep time', s: 'Sleep', c: 0x34425E }
+];
+const SIDE = 7; /* "Other things": the small plate for parts of the day that aren't any of the seven */
+const dot = (i) => `<i style="background:${i === SIDE ? '#A7AFAA' : css(SL[i].c)}"></i>`;
+const nm = (i) => (i === SIDE ? 'Other things' : SL[i].n);
+
+/* ---------- plate geometry, in plate units (the plate's eating area has radius 0.98) ---------- */
+const PR = 0.98, LIP = 1.18, RIN = 1.32, ROUT = 1.58, RB = 1.45, SC = [1.55, -1.45], SR = 0.36;
+const sAng = (i) => Math.PI / 2 - i * TAU / 7;                     /* centre of slice i */
+const tAng = (t) => Math.PI / 2 - (t - 12) / 24 * TAU;             /* 24-hour clock, noon at the top */
+function sliceAt(px, py) { let a = Math.PI / 2 - Math.atan2(py, px); a = ((a % TAU) + TAU) % TAU; return Math.round(a / (TAU / 7)) % 7; }
+function targetAt(px, py) {
+  if (Math.hypot(px - SC[0], py - SC[1]) < SR + 0.12) return SIDE;
+  if (Math.hypot(px, py) < LIP) return sliceAt(px, py);
+  return null;
+}
+/* slots inside a slice: rows from the middle outward; past 21 beads they pile up in a second layer */
+const ROWS = (() => { const r = []; for (let j = 0; j < 6; j++) { const rad = 0.3 + j * 0.115; const n = Math.max(1, Math.floor((rad * TAU / 7 - 0.06) / 0.1)); r.push([rad, n]); } return r; })();
+const SLOTS = ROWS.reduce((a, r) => a + r[1], 0);
+function slotPos(i, n) {
+  const layer = Math.floor(n / SLOTS); let k = n % SLOTS;
+  for (const [rad, cnt] of ROWS) {
+    if (k < cnt) { const span = Math.min(TAU / 7 - 0.12, (cnt - 1) * 0.1 / rad); const a = sAng(i) + (cnt > 1 ? (k / (cnt - 1) - 0.5) * span : 0); return [Math.cos(a) * rad, Math.sin(a) * rad, layer]; }
+    k -= cnt;
+  }
+  return [Math.cos(sAng(i)) * 0.5, Math.sin(sAng(i)) * 0.5, layer];
+}
+function sidePos(n) {
+  const layer = Math.floor(n / 19); let k = n % 19;
+  if (k === 0) return [SC[0], SC[1], layer];
+  if (k < 7) { const a = (k - 1) / 6 * TAU; return [SC[0] + Math.cos(a) * 0.12, SC[1] + Math.sin(a) * 0.12, layer]; }
+  const a = (k - 7) / 12 * TAU; return [SC[0] + Math.cos(a) * 0.25, SC[1] + Math.sin(a) * 0.25, layer];
+}
+const ringPos = (t) => [Math.cos(tAng(t)) * RB, Math.sin(tAng(t)) * RB, 0];
+
+/* ---------- your day, from 6:30 this morning to now (written for the book, from Chapters 1 to 10) ---------- */
+const BLOCKS = [
+  { t0: 6.5, t1: 8, at: '6:30', l: 'Getting everyone out the door', sh: 'Out the door', ans: SIDE, ok: 'Yes: rushing everyone out the door isn’t one of the seven. Plenty of any day isn’t.', hint: 'At 7:42 you were doing five things at once. Is that any of the seven?', w: { 0: 'Focus time is close attention to one thing at a time. At 7:42 you were doing five things at once. Is it any of the seven?' } },
+  { t0: 8, t1: 8.5, at: '8:00', l: 'Breakfast together, at the grumpy table', sh: 'Breakfast', ans: 2, ok: 'Yes: the books count family meals as connecting time.', hint: 'Who were you with?' },
+  { t0: 8.5, t1: 9, at: '8:30', l: 'The school run, and the car that cut you off', sh: 'School run', ans: SIDE, ok: 'Yes: driving in traffic isn’t one of the seven.', hint: 'Driving in traffic: is it any of the seven?', w: { 2: 'The kids were in the car, but you were driving in traffic and shouting at a stranger. Is that any of the seven?' } },
+  { t0: 9, t1: 12.5, at: '9:00', l: 'At your desk (blank at 9:05, flat at 11:00)', sh: 'Desk', ans: 0, ok: 'Yes: work at your desk is focus time, even on a morning when focusing was hard.', hint: 'Which slice is about close attention to a task?' },
+  { t0: 12.5, t1: 13.5, at: '12:30', l: 'Lunch with your partner', sh: 'Lunch', ans: 2, ok: 'Yes: lunch with someone, face to face, is connecting time.', hint: 'Who were you with?' },
+  { t0: 13.5, t1: 14, at: '1:30', l: 'A walk after lunch', sh: 'Walk', ans: 3, ok: 'Yes: moving your body is physical time.', hint: 'What were your legs doing?', w: { 5: 'Close. Down time is a break you choose, to let your mind roam or simply rest. On this walk your mind kept replaying lunch instead (Chapter 6). The extra after this step, Two walks, comes back to it. What were your legs doing?', 2: 'Connecting time includes nature, but you walked right past the birdsong (Chapter 6). What were your legs doing?' } },
+  { t0: 14, t1: 18, at: '2:00', l: 'Back at your desk, the heavy afternoon', sh: 'Desk', ans: 0, ok: 'Yes: more focus time.', hint: 'Same desk as this morning.' },
+  { t0: 18, t1: 19, at: '6:00', l: 'Dinner, and “Fine” at 6:15', sh: 'Dinner', ans: 2, ok: 'Yes: dinner together is connecting time.', hint: 'Who were you with?' },
+  { t0: 19, t1: 20, at: '7:00', l: 'Dishes, baths and tomorrow’s bags', sh: 'Chores', ans: SIDE, ok: 'Yes: chores aren’t one of the seven.', hint: 'Are chores any of the seven?' },
+  { t0: 20, t1: 20.5, at: '8:00', l: 'Bedtime, and the repair', sh: 'Bedtime', ans: 2, ok: 'Yes: time with your child is connecting time.', hint: 'Who were you with?' },
+  { t0: 20.5, t1: 21.5, at: '8:30', l: 'Tidying up', sh: 'Tidying', ans: SIDE, ok: 'Yes: tidying isn’t one of the seven.', hint: 'Is tidying any of the seven?' }
+];
+BLOCKS.forEach((b) => { b.n = Math.round((b.t1 - b.t0) * 2); b.placed = null; });
+const NOW = 21.5;
+
+/* ---------- the state the scene draws (with or without 3D) ---------- */
+const ST = {
+  cam: 'plate', ayaw: 0, el: 1.0, zoom: 1,
+  mode: 'plate',                 /* 'plate' or 'wins' (the two windows extra) */
+  view: 'platter',               /* 'platter' (what it fed) or 'clock' (when) */
+  content: 'day',                /* 'day' = your day's blocks, or a list of beads for an extra */
+  items: [],
+  ring: 1, side: 1, night: 1, nowMark: 1, tonight: 0,
+  on: [0, 0, 0, 0, 0, 0, 0],     /* how much each slice shows its colour */
+  lift: [0, 0, 0, 0, 0, 0, 0], hot: -1,
+  mono: 0,                       /* the all-pizza plate */
+  sweep: 99,                     /* the day's beads light up as a sweep passes them */
+  sel: -1, drag: null,
+  week: 0, day: -1, dayFixed: [0, 0, 0, 0, 0, 0, 0],
+  wins: { push: 0 },
+  labs: []                       /* which labels to show: 'slices', 'empty', 'clock', 'side', 'tonight', 'days', 'wins', 'sel' */
+};
+const X = { ready: false, layout() {}, turned: false };
+let isDirty = true; const dirty = () => { isDirty = true; };
+
+/* the beads on the main plate: built from your day, or set directly by a screen */
+function dayItems() {
+  const out = [];
+  BLOCKS.forEach((b, i) => {
+    for (let k = 0; k < b.n; k++) {
+      const key = `d${i}_${k}`, t = b.t0 + 0.25 + k * 0.5;
+      if (ST.drag && ST.drag.blk === i) out.push({ key, where: 'drag', k, t });
+      else if (b.placed === null || ST.view === 'clock') out.push({ key, where: 'ring', t, blk: i, tint: b.placed });
+      else out.push({ key, where: b.placed === SIDE ? 'side' : 'slice', s: b.placed, t, blk: i });
+    }
+  });
+  return out;
+}
+const items = () => (ST.content === 'day' ? dayItems() : ST.items);
+/* a quick way to write a plate: [slice, slice, ...] with optional hollow flags */
+function beads(prefix, list, hollow) { return list.map((s, i) => ({ key: `${prefix}${i}`, where: s === SIDE ? 'side' : 'slice', s, hollow: hollow ? !!hollow[i] : false })); }
+const rep = (s, n) => Array(n).fill(s);
+const counts = (list) => { const c = [0, 0, 0, 0, 0, 0, 0]; list.forEach((it) => { if (it.where === 'slice') c[it.s]++; }); return c; };
+
+/* ---------- small animations that run with or without 3D ---------- */
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+function to(obj, vals, dur = 0.8, done) {
+  const from = {}; for (const k in vals) from[k] = obj[k];
+  tween(dur, (e) => { for (const k in vals) obj[k] = lerp(from[k], vals[k], e); dirty(); }, done);
+}
+function light(list, dur = 0.6, gap = 0) { list.forEach((i, j) => later(() => { const a = ST.on[i]; tween(dur, (e) => { ST.on[i] = lerp(a, 1, e); dirty(); }); }, j * gap)); }
+function liftOnly(i) { ST.hot = i; for (let j = 0; j < 7; j++) { const a = ST.lift[j], b = j === i ? 1 : 0; tween(0.4, (e) => { ST.lift[j] = lerp(a, b, e); dirty(); }); } }
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------- the Words card, the Clock/Platter switch ---------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+const viewseg = $('#viewseg');
+function setView(v, quiet) {
+  ST.view = v; $('#vClock').setAttribute('aria-pressed', String(v === 'clock')); $('#vPlat').setAttribute('aria-pressed', String(v === 'platter')); dirty();
+  if (!quiet) caption(v === 'clock' ? '<b>Clock:</b> when. Each part of the day sits at its time, coloured by the slice it fed.' : '<b>Platter:</b> what it fed. The same hours, sorted into slices.', 5200);
+}
+$('#vClock').onclick = () => setView('clock');
+$('#vPlat').onclick = () => setView('platter');
+
+/* ---------- dropping a part of the day: the current screen decides what happens ---------- */
+let onPlace = null, onSlice = null;
+function selectBlock(i) {
+  if (!onPlace || (i >= 0 && BLOCKS[i].placed !== null)) return;
+  ST.sel = (ST.sel === i ? -1 : i); dirty(); onSelect && onSelect(ST.sel);
+}
+let onSelect = null;
+function dropBlock(i, target) { if (!onPlace || i < 0) return; if (target === null || target === undefined) { dirty(); return; } onPlace(i, target); }
+function tapPlate(px, py) {
+  const tg = targetAt(px, py);
+  if (onPlace && ST.sel >= 0 && tg !== null) { dropBlock(ST.sel, tg); return; }
+  if (tg !== null && tg !== SIDE && onSlice) onSlice(tg);
+}
+
+/* ---------- flat stand-in: the same plate seen from above, shown while 3D loads, or for good if it can't run ---------- */
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D scene here, so this is a flat picture of it. Every step still works: tap a part of your day, then tap a slice.</p><svg id="fsvg" viewBox="-2.25 -2.25 4.5 4.5" role="img" aria-label="A flat picture of the plate, its seven slices, and your day around it like a clock"></svg>`;
+const fsvg = $('#fsvg');
+function wedge(cx, cy, r0, r1, a0, a1) {
+  const p = (r, a) => `${(cx + Math.cos(a) * r).toFixed(3)} ${(cy - Math.sin(a) * r).toFixed(3)}`;
+  const big = Math.abs(a1 - a0) > Math.PI ? 1 : 0;
+  return `M${p(r1, a0)}A${r1} ${r1} 0 ${big} 0 ${p(r1, a1)}L${p(r0, a1)}A${r0} ${r0} 0 ${big} 1 ${p(r0, a0)}Z`;
+}
+const mixHex = (a, b, t) => { const A = [a >> 16 & 255, a >> 8 & 255, a & 255], B = [b >> 16 & 255, b >> 8 & 255, b & 255]; return (Math.round(lerp(A[0], B[0], t)) << 16) | (Math.round(lerp(A[1], B[1], t)) << 8) | Math.round(lerp(A[2], B[2], t)); };
+const PLATE_HEX = 0xFBF8F1;
+function sliceTint(i) { const base = mixHex(SL[i].c, PLATE_HEX, lerp(0.7, 0.5, ST.lift[i])); const off = 0xF1ECE2; const t = mixHex(off, base, ST.on[i]); return ST.mono > 0 ? mixHex(t, 0xE2A47F, ST.mono) : t; }
+function layoutItems(list) {
+  const cnt = {}; const out = [];
+  for (const it of list) {
+    let p;
+    if (it.where === 'slice') { const k = 's' + it.s; cnt[k] = (cnt[k] || 0); p = slotPos(it.s, cnt[k]++); }
+    else if (it.where === 'side') { cnt.side = (cnt.side || 0); p = sidePos(cnt.side++); }
+    else if (it.where === 'ring') p = ringPos(it.t);
+    else if (it.where === 'drag') { const d = ST.drag; const a = it.k * 2.4, r = 0.05 * Math.sqrt(it.k); p = [d.px + Math.cos(a) * r, d.py + Math.sin(a) * r, 2]; }
+    else p = [0, 0, 0];
+    out.push({ it, p });
+  }
+  return out;
+}
+function beadHex(it) {
+  if (it.where === 'slice') return SL[it.s].c;
+  if (it.where === 'side') return 0xA7AFAA;
+  if (it.where === 'drag') return 0xC2603A;
+  if (it.tint !== undefined && it.tint !== null) return it.tint === SIDE ? 0xA7AFAA : SL[it.tint].c;
+  return 0xCDBF9F;
+}
+function drawFlat() {
+  if (X.ready) return;
+  const dark = isDark(), head = dark ? '#A9D6CB' : '#1E4D47', soft = dark ? '#B9C2BE' : '#47524F', ink = dark ? '#EEE8DC' : '#1B2422';
+  let s = '';
+  if (ST.mode === 'wins') {
+    fsvg.setAttribute('viewBox', '-2 -1.4 4 2.8');
+    [[-0.95, 0.31, 'After a good night'], [0.95, 0.12, 'After short nights']].forEach(([x, hh, t]) => {
+      s += `<rect x="${x - 0.7}" y="-1" width="1.4" height="1.7" rx="0.04" fill="${dark ? '#1A302C' : '#DCE6E0'}"/>`;
+      s += `<rect x="${x - 0.35}" y="${-0.15 - hh}" width="0.7" height="${hh * 2}" fill="${dark ? '#11201E' : '#F6F1E7'}" stroke="${head}" stroke-width="0.04"/>`;
+      const by = -0.15 - ST.wins.push * 0.26, out = Math.abs(by + 0.15) > hh - 0.02;
+      s += `<circle cx="${x}" cy="${by}" r="0.07" fill="${out ? '#C2603A' : head}"/>`;
+      s += `<text x="${x}" y="0.95" font-size="0.13" font-weight="700" fill="${head}" text-anchor="middle">${t}</text>`;
+    });
+    fsvg.innerHTML = s; return;
+  }
+  fsvg.setAttribute('viewBox', '-2.25 -2.25 4.5 4.5');
+  if (ST.ring) {
+    s += `<path d="${wedge(0, 0, RIN, ROUT, 0, TAU - 0.0001)}" fill="${dark ? '#2A3D3A' : '#EDE7DA'}"/>`;
+    if (ST.night) s += `<path d="${wedge(0, 0, RIN, ROUT, tAng(30.5), tAng(NOW))}" fill="${ST.tonight ? css(SL[6].c) : (dark ? '#223230' : '#D8DDE0')}" opacity="${ST.tonight ? 0.75 : 1}"/>`;
+    if (ST.content === 'day') BLOCKS.forEach((b, i) => { const col = b.placed === null ? (dark ? '#4A5A57' : '#E3D7BC') : css(b.placed === SIDE ? 0xA7AFAA : mixHex(SL[b.placed].c, PLATE_HEX, 0.35)); s += `<path data-blk="${i}" d="${wedge(0, 0, RIN + 0.02, ROUT - 0.02, tAng(b.t1) + 0.012, tAng(b.t0) - 0.012)}" fill="${col}" stroke="${ST.sel === i ? '#C2603A' : 'none'}" stroke-width="0.03"/>`; });
+    [[6, '6 am'], [12, 'Noon'], [18, '6 pm'], [24, 'Midnight']].forEach(([t, l]) => { const a = tAng(t), r = ROUT + 0.2; s += `<text x="${(Math.cos(a) * r).toFixed(2)}" y="${(-Math.sin(a) * r + 0.04).toFixed(2)}" font-size="0.12" fill="${soft}" text-anchor="middle">${l}</text>`; });
+  }
+  s += `<circle r="${LIP}" fill="${dark ? '#E3DCCB' : '#FBF8F1'}" stroke="${dark ? '#B9C2BE' : '#BFCBC4'}" stroke-width="0.02"/>`;
+  for (let i = 0; i < 7; i++) s += `<path data-sl="${i}" d="${wedge(0, 0, 0.18, PR, sAng(i) - TAU / 14 + 0.015, sAng(i) + TAU / 14 - 0.015)}" fill="${css(sliceTint(i))}"/>`;
+  if (ST.side) { s += `<circle cx="${SC[0]}" cy="${-SC[1]}" r="${SR}" fill="${dark ? '#E3DCCB' : '#FBF8F1'}" stroke="${dark ? '#B9C2BE' : '#BFCBC4'}" stroke-width="0.02"/><text x="${SC[0]}" y="${-SC[1] + SR + 0.17}" font-size="0.12" font-weight="700" fill="${soft}" text-anchor="middle">Other things</text>`; }
+  for (const { it, p } of layoutItems(items())) s += `<circle cx="${p[0].toFixed(3)}" cy="${(-p[1]).toFixed(3)}" r="${it.where === 'ring' ? 0.042 : 0.045}" fill="${it.hollow ? 'none' : css(beadHex(it))}" stroke="${css(beadHex(it))}" stroke-width="${it.hollow ? 0.018 : 0}"${ST.sel >= 0 && it.blk === ST.sel ? ' stroke="#C2603A" stroke-width="0.02"' : ''}/>`;
+  if (ST.labs.includes('slices')) for (let i = 0; i < 7; i++) { if (ST.on[i] < 0.3) continue; const a = sAng(i), r = 1.08; s += `<text x="${(Math.cos(a) * r).toFixed(2)}" y="${(-Math.sin(a) * r + 0.04).toFixed(2)}" font-size="0.11" font-weight="700" fill="${ink}" text-anchor="middle">${SL[i].s}</text>`; }
+  if (ST.labs.includes('empty') && ST.view === 'platter') { const c = counts(items()), lastI = ST.content === 'day' ? 6 : 7; for (let i = 0; i < lastI; i++) if (!c[i] && ST.on[i] > 0.5) { const a = sAng(i), r = 0.58; s += `<text x="${(Math.cos(a) * r).toFixed(2)}" y="${(-Math.sin(a) * r + 0.04).toFixed(2)}" font-size="0.1" font-weight="700" fill="#A54A2A" text-anchor="middle">Empty</text>`; } }
+  if (ST.week && ST.day >= 0) s += `<text x="0" y="-2.02" font-size="0.16" font-weight="700" fill="${head}" text-anchor="middle">${DAYS[ST.day].name}</text>`;
+  fsvg.innerHTML = s;
+}
+fsvg.addEventListener('click', (e) => {
+  const blk = e.target.closest && e.target.closest('[data-blk]');
+  if (blk) { selectBlock(+blk.dataset.blk); return; }
+  const pt = fsvg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const m = fsvg.getScreenCTM(); if (!m) return;
+  const q = pt.matrixTransform(m.inverse()); tapPlate(q.x, -q.y);
+});
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 200);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b2, 1.7));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(-4, 12, 7); scene.add(sun);
+  const gm = new THREE.DataTexture(new Uint8Array([160, 160, 160, 255, 212, 212, 212, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  const toon = (o) => new THREE.MeshToonMaterial(Object.assign({ gradientMap: gm }, o));
+  const flatRing = (r0, r1, a0, len, seg) => { const g = new THREE.RingGeometry(r0, r1, seg || 48, 1, a0, len); g.rotateX(-Math.PI / 2); return g; };
+
+  /* ---------- the kitchen table ---------- */
+  const tableM = toon({});
+  const table = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 0.2, 90), tableM); table.position.y = -0.1; scene.add(table);
+
+  /* ---------- a plate: lip, seven slice floors, ribs, hub. Used for the big plate and the week's seven ---------- */
+  const plateM = toon({}), ribM = toon({}), rimM = toon({});
+  function makePlate(scale) {
+    const g = new THREE.Group(); g.scale.setScalar(scale);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(LIP, LIP - 0.08, 0.06, 72), plateM); base.position.y = 0.03; g.add(base);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(LIP - 0.03, 0.03, 8, 72), rimM); rim.rotation.x = Math.PI / 2; rim.position.y = 0.065; g.add(rim);
+    const sliceM = [], slices = [];
+    for (let i = 0; i < 7; i++) {
+      const m = toon({}); sliceM.push(m);
+      const geo = new THREE.CircleGeometry(PR, 24, sAng(i) - TAU / 14, TAU / 7); geo.rotateX(-Math.PI / 2);
+      const mesh = new THREE.Mesh(geo, m); mesh.position.y = 0.062; mesh.userData.slice = i; g.add(mesh); slices.push(mesh);
+      const a = sAng(i) - TAU / 14, rib = new THREE.Mesh(new THREE.BoxGeometry(PR - 0.18, 0.024, 0.022), ribM);
+      rib.position.set(Math.cos(a) * (0.18 + PR) / 2, 0.075, -Math.sin(a) * (0.18 + PR) / 2); rib.rotation.y = a; g.add(rib);
+    }
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.03, 40), ribM); hub.position.y = 0.075; g.add(hub);
+    const beads = new Map(); const holder = new THREE.Group(); g.add(holder);
+    return { g, sliceM, slices, beads, holder, scale };
+  }
+  const beadGeo = new THREE.SphereGeometry(0.046, 14, 10); beadGeo.scale(1, 0.62, 1);
+
+  const main = makePlate(1); scene.add(main.g);
+  /* the clock around the main plate */
+  const ringG = new THREE.Group(); main.g.add(ringG);
+  const ringM = toon({}), nightM = toon({ transparent: true }), tickM = toon({});
+  const ringBase = new THREE.Mesh(flatRing(RIN, ROUT, 0, TAU, 96), ringM); ringBase.position.y = 0.004; ringG.add(ringBase);
+  const night = new THREE.Mesh(flatRing(RIN + 0.005, ROUT - 0.005, tAng(30.5), tAng(NOW) - tAng(30.5), 40), nightM); night.position.y = 0.008; ringG.add(night);
+  for (let h = 0; h < 24; h++) { const a = tAng(h), long = h % 6 === 0; const tk = new THREE.Mesh(new THREE.BoxGeometry(long ? 0.1 : 0.05, 0.012, 0.012), tickM); tk.position.set(Math.cos(a) * (ROUT + (long ? 0.06 : 0.03)), 0.006, -Math.sin(a) * (ROUT + (long ? 0.06 : 0.03))); tk.rotation.y = a; ringG.add(tk); }
+  const nowM = toon({ color: 0xC2603A }); const nowMk = new THREE.Mesh(new THREE.BoxGeometry(ROUT - RIN + 0.12, 0.03, 0.022), nowM); { const a = tAng(NOW); nowMk.position.set(Math.cos(a) * (RIN + ROUT) / 2, 0.02, -Math.sin(a) * (RIN + ROUT) / 2); nowMk.rotation.y = a; } ringG.add(nowMk);
+  const arcsG = new THREE.Group(); ringG.add(arcsG); let arcKey = '';
+  const arcMs = BLOCKS.map(() => toon({}));
+  /* the small plate for "other things" */
+  const saucer = new THREE.Group(); main.g.add(saucer); saucer.position.set(SC[0], 0, -SC[1]);
+  { const b = new THREE.Mesh(new THREE.CylinderGeometry(SR, SR - 0.05, 0.05, 48), plateM); b.position.y = 0.025; b.userData.side = 1; saucer.add(b); const r = new THREE.Mesh(new THREE.TorusGeometry(SR - 0.02, 0.022, 8, 48), rimM); r.rotation.x = Math.PI / 2; r.position.y = 0.052; saucer.add(r); }
+
+  /* the week: seven small plates in an arc behind the big one */
+  const minis = [0, 1, 2, 3, 4, 5, 6].map((d) => { const p = makePlate(0.36); const a = Math.PI * (0.86 - d * 0.12); p.g.position.set(Math.cos(a) * 2.55, 0, -Math.sin(a) * 2.55 - 0.2); scene.add(p.g); return p; });
+
+  /* the two windows (the sleep extra), standing behind the plate */
+  const wins = new THREE.Group(); wins.position.set(0, 0, -2.9); scene.add(wins);
+  const wallM = toon({}), frameM = toon({}), glassM = toon({}), ballM = [toon({}), toon({})];
+  const WN = [[-0.85, 0.31], [0.85, 0.12]]; const balls = [];
+  WN.forEach(([x, hh], i) => {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.6, 0.06), wallM); wall.position.set(x, 0.8, 0); wins.add(wall);
+    const gl = new THREE.Mesh(new THREE.BoxGeometry(0.7, hh * 2, 0.01), glassM); gl.position.set(x, 0.85, 0.035); wins.add(gl);
+    [[0, hh, 0.78, 0.05], [0, -hh, 0.78, 0.05], [-0.37, 0, 0.05, hh * 2 + 0.05], [0.37, 0, 0.05, hh * 2 + 0.05]].forEach(([dx, dy, w, h]) => { const f = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.06), frameM); f.position.set(x + dx, 0.85 + dy, 0.05); wins.add(f); });
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 14), ballM[i]); b.position.set(x, 0.85, 0.12); wins.add(b); balls.push(b);
+  });
+
+  function theme() {
+    const d = isDark();
+    tableM.color.set(d ? 0x1A302C : 0xDCE6E0);
+    plateM.color.set(d ? 0xE3DCCB : 0xFBF8F1); rimM.color.set(d ? 0xD3CBB8 : 0xF1EBDF); ribM.color.set(d ? 0xD9D1BF : 0xF3EEE4);
+    ringM.color.set(d ? 0x2A3D3A : 0xEDE7DA); tickM.color.set(d ? 0x7E8C88 : 0xB9B09C);
+    wallM.color.set(d ? 0x2A3D3A : 0xDCE6E0); frameM.color.set(d ? 0xA9D6CB : 0x1E4D47); glassM.color.set(d ? 0x11201E : 0xF6F1E7);
+  }
+  theme();
+
+  /* ---------- beads: one small mesh per half-hour (or per serving in an extra) ---------- */
+  function syncBeads(P, list, local) {
+    const seen = new Set(), lay = layoutItems(list);
+    for (const { it, p } of lay) {
+      seen.add(it.key);
+      let m = P.beads.get(it.key);
+      if (!m) { m = new THREE.Mesh(beadGeo, toon({ transparent: true })); m.userData.grow = 0; m.position.set(p[0], 0.6, -p[1]); P.holder.add(m); P.beads.set(it.key, m); }
+      m.userData.it = it; m.userData.dead = false;
+      m.userData.tx = p[0]; m.userData.tz = -p[1];
+      const base = it.where === 'side' ? 0.07 : it.where === 'ring' ? 0.035 : 0.09;
+      m.userData.ty = base + p[2] * 0.055 + (it.where === 'ring' && it.t > ST.sweep ? -0.03 : 0) + (it.where === 'slice' ? ST.lift[it.s] * 0.05 : 0) + (it.where === 'drag' ? 0.12 : 0);
+      m.material.color.set(beadHex(it)); m.material.opacity = it.hollow ? 0.28 : 1;
+      m.userData.blk = it.blk === undefined ? -1 : it.blk;
+    }
+    for (const [k, m] of P.beads) if (!seen.has(k)) m.userData.dead = true;
+  }
+  function stepBeads(P, kk, q) {
+    for (const [k, m] of P.beads) {
+      if (m.userData.dead) { m.userData.grow = Math.max(0, m.userData.grow - kk(6)); if (m.userData.grow < 0.02) { P.holder.remove(m); m.material.dispose(); P.beads.delete(k); continue; } }
+      else m.userData.grow += (1 - m.userData.grow) * kk(5);
+      const f = kk(9);
+      m.position.x += (m.userData.tx - m.position.x) * f; m.position.z += (m.userData.tz - m.position.z) * f; m.position.y += (m.userData.ty - m.position.y) * f;
+      const it = m.userData.it; let s = m.userData.grow * (it && it.hollow ? 0.85 : 1);
+      if (it && ST.sel >= 0 && it.blk === ST.sel && !RM) s *= 1 + 0.15 * Math.abs(Math.sin(q * 4));
+      m.scale.setScalar(Math.max(0.001, s));
+    }
+  }
+  function arcs() {
+    const key = ST.content === 'day' ? BLOCKS.map((b, i) => `${b.placed}:${ST.sel === i ? 1 : 0}`).join(',') + isDark() : 'none';
+    if (key === arcKey) return; arcKey = key;
+    while (arcsG.children.length) { const m = arcsG.children.pop(); m.geometry.dispose(); }
+    if (ST.content !== 'day') return;
+    BLOCKS.forEach((b, i) => {
+      const a0 = tAng(b.t1) + 0.012, len = tAng(b.t0) - tAng(b.t1) - 0.024;
+      const m = new THREE.Mesh(flatRing(RIN + 0.02, ROUT - 0.02, a0, len, Math.max(4, Math.round(len * 30))), arcMs[i]);
+      m.position.y = ST.sel === i ? 0.03 : 0.012; m.userData.blk = i; arcsG.add(m);
+      arcMs[i].color.set(b.placed === null ? (isDark() ? 0x4A5A57 : 0xE3D7BC) : b.placed === SIDE ? 0xA7AFAA : mixHex(SL[b.placed].c, PLATE_HEX, 0.35));
+      arcMs[i].emissive.set(ST.sel === i ? 0x5a2410 : 0x000000);
+    });
+  }
+
+  /* ---------- labels: HTML chips placed over the 3D ---------- */
+  const labRoot = $('#labels'), labEls = {}, wp = new THREE.Vector3();
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function wantLabels() {
+    const L = [], has = (k) => ST.labs.includes(k);
+    if (ST.mode === 'wins') { if (has('wins')) { L.push(['w0', 'After a good night', 'ttl', wins.localToWorld(wp.set(-0.85, 1.68, 0.1)).clone()]); L.push(['w1', 'After short nights', 'ttl', wins.localToWorld(wp.set(0.85, 1.68, 0.1)).clone()]); } return L; }
+    const P = ST.week && ST.day >= 0 ? main : main;
+    if (has('slices')) for (let i = 0; i < 7; i++) { if (ST.on[i] < 0.3) continue; const a = sAng(i); L.push(['s' + i, SL[i].s, 'sl' + (ST.hot === i ? ' hot' : ''), P.g.localToWorld(wp.set(Math.cos(a) * 1.07, 0.1, -Math.sin(a) * 1.07)).clone(), i]); }
+    if (has('empty')) { const c = counts(items()), lastI = ST.content === 'day' ? 6 : 7; for (let i = 0; i < lastI; i++) if (!c[i] && ST.on[i] > 0.5 && ST.view === 'platter') { const a = sAng(i); L.push(['e' + i, 'Empty', 'empty', main.g.localToWorld(wp.set(Math.cos(a) * 0.58, 0.12, -Math.sin(a) * 0.58)).clone()]); } }
+    if (has('clock') && ST.ring > 0.5) [[6, '6 am'], [12, 'Noon'], [18, '6 pm']].forEach(([t, l]) => { const a = tAng(t); L.push(['c' + t, l, 'note', main.g.localToWorld(wp.set(Math.cos(a) * (ROUT + 0.2), 0.02, -Math.sin(a) * (ROUT + 0.2))).clone()]); });
+    if (has('tonight') && ST.ring > 0.5) { const a = tAng(26); L.push(['tn', ST.tonight ? 'Tonight: sleep' : 'Tonight', ST.tonight ? 'ttl' : 'note', main.g.localToWorld(wp.set(Math.cos(a) * (ROUT + 0.16), 0.02, -Math.sin(a) * (ROUT + 0.16))).clone()]); L.push(['nw', 'Now, 9:30', 'note', main.g.localToWorld(wp.set(Math.cos(tAng(NOW)) * (ROUT + 0.22), 0.02, -Math.sin(tAng(NOW)) * (ROUT + 0.22))).clone()]); }
+    if (has('side') && ST.side > 0.5) L.push(['sd', 'Other things', 'note', main.g.localToWorld(wp.set(SC[0], 0.06, -SC[1] + SR + 0.12)).clone()]);
+    if (ST.sel >= 0 && ST.content === 'day') { const b = BLOCKS[ST.sel], a = tAng((b.t0 + b.t1) / 2); L.push(['sel', `${b.at} ${b.sh}`, 'ttl', main.g.localToWorld(wp.set(Math.cos(a) * (ROUT + 0.05), 0.12, -Math.sin(a) * (ROUT + 0.05))).clone()]); }
+    if (ST.week && ST.day >= 0) L.push(['dn', DAYS[ST.day].name, 'ttl', main.g.localToWorld(wp.set(0, 0.1, LIP + 0.18)).clone()]);
+    if (has('days') && ST.week) minis.forEach((p, d) => L.push(['d' + d, DAYS[d].d + (ST.dayFixed[d] ? ' ✓' : ''), 'day' + (ST.day === d ? ' on' : ''), p.g.localToWorld(wp.set(0, 0.1, LIP + 0.35)).clone()]));
+    return L;
+  }
+  function drawLabels(vr) {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, placed = [];
+    for (const k in labEls) labEls[k].style.display = 'none';
+    const order = wantLabels().sort((a, b) => (a[2].startsWith('ttl') ? -1 : 0) - (b[2].startsWith('ttl') ? -1 : 0));
+    for (const [key, txt, cls, pos, si] of order) {
+      const p = pos.project(cam); if (p.z > 1) continue;
+      const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H;
+      if (x < vr.x - 30 || x > vr.x + vr.w + 30 || y < vr.y - 10 || y > vr.y + vr.h + 10) continue;
+      const e = lab(key); e.className = 'lab ' + cls;
+      e.innerHTML = si !== undefined ? `<i style="background:${css(SL[si].c)}"></i>${esc(txt)}` : esc(txt);
+      e.style.display = si !== undefined ? 'inline-flex' : 'block';
+      const w = e.offsetWidth, hgt = e.offsetHeight;
+      let px = clamp(x - w / 2, vr.x + 4, vr.x + vr.w - w - 4), py = clamp(y - hgt / 2, vr.y + 58, vr.y + vr.h - hgt - 6);
+      for (let g = 0; g < 8; g++) { let hit = false; for (const r of placed) if (px < r.x + r.w + 3 && px + w + 3 > r.x && py < r.y + r.h + 2 && py + hgt + 2 > r.y) { py = r.y + r.h + 3; hit = true; } if (!hit) break; }
+      placed.push({ x: px, y: py, w, h: hgt });
+      e.style.transform = `translate(${px}px,${py}px)`;
+    }
+  }
+
+  /* ---------- picking: beads and arcs (parts of the day), slices, the small plate ---------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.08), hitP = new THREE.Vector3();
+  function setRay(e) { const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam); }
+  function pick(e) {
+    setRay(e);
+    const objs = [...arcsG.children, ...main.holder.children.filter((m) => m.userData.blk >= 0)];
+    const h = ray.intersectObjects(objs, false)[0]; if (h && h.object.userData.blk >= 0) return { blk: h.object.userData.blk };
+    return null;
+  }
+  function platePoint(e) { setRay(e); if (!ray.ray.intersectPlane(plane, hitP)) return null; const l = main.g.worldToLocal(hitP.clone()); return [l.x, -l.z]; }
+
+  /* ---------- turning it, and dragging parts of the day ---------- */
+  let drag = null, pend = null; const ptrs = new Map(); let pinch = null;
+  cv.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; pend = null; ST.drag = null; return; }
+    const h = ST.mode === 'plate' && ST.content === 'day' && onPlace ? pick(e) : null;
+    pend = { x: e.clientX, y: e.clientY, blk: h ? h.blk : -1, moved: false };
+    if (!h) drag = { x: e.clientX, y: e.clientY };
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) ST.zoom = clamp(pinch.z * pinch.d / d, 0.5, 2.2); turned(); return; }
+    if (pend && Math.hypot(e.clientX - pend.x, e.clientY - pend.y) > 6) pend.moved = true;
+    if (pend && pend.blk >= 0 && pend.moved) {
+      const pp = platePoint(e); if (!pp) return;
+      if (BLOCKS[pend.blk].placed !== null) { pend.blk = -1; return; }
+      ST.drag = { blk: pend.blk, px: pp[0], py: pp[1] }; ST.sel = pend.blk;
+      const tg = targetAt(pp[0], pp[1]); ST.hot = tg !== null && tg !== SIDE ? tg : -1; for (let j = 0; j < 7; j++) ST.lift[j] = j === ST.hot ? 1 : 0;
+      dirty(); return;
+    }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    ST.ayaw -= dx * 0.0065; ST.el = clamp(ST.el + dy * 0.004, 0.08, 1.45); turned();
+  });
+  const endPtr = (e) => {
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
+    if (pend && !ptrs.size) {
+      if (ST.drag) { const d = ST.drag; ST.drag = null; ST.hot = -1; ST.lift = [0, 0, 0, 0, 0, 0, 0]; dropBlock(d.blk, targetAt(d.px, d.py)); dirty(); }
+      else if (!pend.moved && e.type === 'pointerup') {
+        if (pend.blk >= 0) selectBlock(pend.blk);
+        else { const pp = platePoint(e); if (pp) tapPlate(pp[0], pp[1]); }
+      }
+      pend = null;
+    }
+    if (!ptrs.size) drag = null;
+  };
+  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 1.08 : 0.92), 0.5, 2.2); turned(); }, { passive: false });
+  cv.addEventListener('keydown', (e) => {
+    const k = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key];
+    if (k) { ST.ayaw += k; turned(); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { ST.el = clamp(ST.el + (e.key === 'ArrowUp' ? 0.06 : -0.06), 0.08, 1.45); turned(); e.preventDefault(); }
+    if (e.key === '+' || e.key === '=') { ST.zoom = clamp(ST.zoom * 0.9, 0.5, 2.2); e.preventDefault(); }
+    if (e.key === '-') { ST.zoom = clamp(ST.zoom * 1.1, 0.5, 2.2); e.preventDefault(); }
+  });
+
+  /* ---------- camera: keep the model inside the part of the screen the panel leaves free ---------- */
+  let vfov = 40;
+  function wantFov() { const vr = visibleRect(), H = Math.max(1, sceneEl.clientHeight); return clamp(2 * Math.atan(Math.tan(20 * D2R) * H / vr.h) / D2R, 20, 150); }
+  function fitDist(r) { const vr = visibleRect(), tv = Math.tan(20 * D2R), half = Math.min(20 * D2R, Math.atan(tv * vr.w / vr.h)); return r / Math.sin(half); }
+  const camT = new THREE.Vector3(...CAMS.plate.t), camPos = new THREE.Vector3(0, 4, 4);
+  let smAy = ST.ayaw, smEl = ST.el, smZ = 1, smR = CAMS.plate.r;
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    const vr = visibleRect(); cam.aspect = W / H; cam.fov = vfov;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { vfov = wantFov(); fit(); };
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(sceneEl);
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(panel);
+
+  /* ---------- the frame ---------- */
+  let lastT = performance.now(), darkSeen = isDark();
+  const tmp = new THREE.Vector3(), smOn = [0, 0, 0, 0, 0, 0, 0];
+  let ringS = 1, sideS = 1, weekS = 0, winS = 0, mainS = 1, pushS = 0;
+  function frameFn(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r)), q = now / 1000;
+    if (isDark() !== darkSeen) { darkSeen = isDark(); theme(); arcKey = ''; }
+    const c = CAMS[ST.cam] || CAMS.plate;
+
+    /* the big plate's slices */
+    for (let i = 0; i < 7; i++) {
+      main.sliceM[i].color.set(sliceTint(i));
+      main.slices[i].position.y = 0.062 + ST.lift[i] * 0.03;
+    }
+    ringS += ((ST.ring ? 1 : 0) - ringS) * kk(6); ringG.visible = ringS > 0.02; ringG.scale.setScalar(lerp(0.85, 1, ringS)); ringG.position.y = (ringS - 1) * 0.2;
+    sideS += ((ST.side ? 1 : 0) - sideS) * kk(6); saucer.visible = sideS > 0.02; saucer.scale.setScalar(Math.max(0.001, sideS));
+    night.visible = !!ST.night; nightM.color.set(ST.tonight ? SL[6].c : (isDark() ? 0x223230 : 0xD8DDE0)); nightM.opacity = ST.tonight ? 0.8 : 1;
+    nowMk.visible = !!ST.nowMark;
+    arcs(); arcsG.visible = ST.content === 'day';
+    syncBeads(main, ST.mode === 'plate' ? items() : [], true); stepBeads(main, kk, q);
+
+    /* the week */
+    weekS += ((ST.week ? 1 : 0) - weekS) * kk(4);
+    minis.forEach((p, d) => {
+      p.g.visible = weekS > 0.02 && ST.mode === 'plate';
+      p.g.scale.setScalar(0.36 * Math.max(0.001, weekS) * (ST.day === d ? 1.12 : 1));
+      p.g.position.y = ST.day === d ? 0.05 : 0;
+      for (let i = 0; i < 7; i++) p.sliceM[i].color.set(mixHex(SL[i].c, PLATE_HEX, 0.7));
+      syncBeads(p, ST.week ? dayBeads(d, ST.dayFixed[d]) : [], false); stepBeads(p, kk, q);
+    });
+
+    /* the windows */
+    winS += ((ST.mode === 'wins' ? 1 : 0) - winS) * kk(4); wins.visible = winS > 0.02; wins.scale.setScalar(Math.max(0.001, winS));
+    mainS += ((ST.mode === 'plate' && !(ST.week && ST.day < 0) ? 1 : 0) - mainS) * kk(5);
+    main.g.visible = mainS > 0.02; main.g.scale.setScalar(Math.max(0.001, mainS));
+    pushS += (ST.wins.push - pushS) * kk(8);
+    balls.forEach((b, i) => {
+      const hh = WN[i][1], dy = pushS * 0.26, out = dy > hh - 0.02;
+      b.position.y = 0.85 + dy; b.position.x = WN[i][0] + (out && !RM ? Math.sin(q * 40) * 0.02 : 0);
+      ballM[i].color.set(out ? 0xC2603A : (isDark() ? 0xA9D6CB : 0x1E4D47));
+    });
+
+    /* camera: an orbit around the current target */
+    const tgt = c.t;
+    smAy += (ST.ayaw - smAy) * kk(5); smEl += (ST.el - smEl) * kk(5); smZ += (ST.zoom - smZ) * kk(6); smR += ((ST.cam === 'day' && phone() ? 3.0 : c.r) - smR) * kk(3);
+    camT.lerp(tmp.set(...tgt), kk(3));
+    const fw = wantFov(); if (Math.abs(fw - vfov) > 0.05) { vfov += (fw - vfov) * kk(6); fit(); }
+    const dd = fitDist(smR) * smZ;
+    camPos.set(camT.x + Math.sin(smAy) * Math.cos(smEl) * dd, camT.y + Math.sin(smEl) * dd, camT.z + Math.cos(smAy) * Math.cos(smEl) * dd);
+    cam.position.copy(camPos); cam.lookAt(camT);
+    R.render(scene, cam); drawLabels(visibleRect());
+    requestAnimationFrame(frameFn);
+  }
+  X.ready = true;
+  vfov = wantFov(); fit();
+  requestAnimationFrame(frameFn);
+  return true;
+}
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+
+/* ---------- camera targets ---------- */
+const CAMS = {
+  plate: { t: [0, 0, 0.12], r: 2.3, yaw: 0, el: 0.98 },
+  close: { t: [0, 0, 0], r: 1.25, yaw: 0, el: 1.12 },
+  week: { t: [0, 0, -1.0], r: 3.2, yaw: 0, el: 0.92 },
+  day: { t: [0, 0, -0.35], r: 2.25, yaw: 0, el: 0.95 },
+  wins: { t: [0, 0.85, -2.9], r: 1.55, yaw: 0, el: 0.16 }
+};
+
+/* ---------- the week (challenge): seven days, seven problems from the books ---------- */
+const F = 0, P = 1, C = 2, PH = 3, IN = 4, DN = 5, SLP = 6;
+const DAYS = [
+  { d: 'Mon', name: 'Monday', b: [...rep(F, 7), C, C, PH, SLP], a: [...rep(F, 5), SLP, SLP, C, C, PH, SLP],
+    m: 'Your daughter’s afternoon activities run late, so her homework only starts at bedtime. You push her to keep her grades up.',
+    o: [['Sleep is being crowded out. Ease the load, and even talk with the school about homework.', 'Yes. The books flag homework that only starts at bedtime, and say too much focus on grades crowds out the rest of the platter. Past a certain amount, homework does little except cut sleep.', true],
+        ['Nothing’s wrong: more focus time means more learning.', 'The books disagree: too much focus time crowds out the rest of the platter, starting with sleep. Try again.'],
+        ['Add an enrichment class so she gets some play.', 'That’s more scheduled time on a full day, not free play. Try again.']] },
+  { d: 'Tue', name: 'Tuesday', b: [...rep(F, 4), PH, PH, PH, C, C, C, SLP, SLP], a: [...rep(F, 4), PH, PH, P, C, C, DN, SLP, SLP],
+    m: 'Your son’s afternoons are lessons, sports and clubs, every single day. You hear yourself say “hurry up” all day long.',
+    o: [['Add one more activity he’d enjoy.', 'He might love it, but there would still be no free time. Try again.'],
+        ['There’s no unstructured time. Keep the activities he loves, but protect free time to play and do nothing much.', 'Yes. Two of the books’ warning signs: no unstructured time to play, and “hurry up” as a constant refrain. Feed his passions, and protect free time.', true],
+        ['Leave it: busy kids are happy kids.', 'The books ask parents to pause when there’s no time to play and “hurry up” never stops. Try again.']] },
+  { d: 'Wed', name: 'Wednesday', b: [...rep(F, 6), C, C, PH, SLP, SLP], a: [...rep(F, 5), P, C, C, PH, SLP, SLP],
+    m: 'You realize you can’t remember the last time you played. Grown-up life has gone all serious.',
+    o: [['Join a league with rankings and a trophy.', 'Great physical time, but play time has no winners and no judging. Try again.'],
+        ['Skip it: play is for kids.', 'Siegel says spontaneous fun grows the brain at every age, for adults as much as teens. Try again.'],
+        ['Find something spontaneous with no winner. Siegel joined an improv class and took up roller-blading to music.', 'Yes. When Siegel noticed play had gone from his adult life, that’s what he did. He had to convince his serious grown-up mind that goofing off was good for his brain.', true]] },
+  { d: 'Thu', name: 'Thursday', b: [...rep(F, 8), C, SLP, SLP], a: [...rep(F, 7), DN, C, SLP, SLP],
+    m: 'You feel guilty doing nothing, so you push on, hour after hour.',
+    o: [['Give yourself a daily break with no plans, like a walk. Studies show it makes your focus time work better.', 'Yes. Siegel notes studies showing daily down time makes you more productive in focus time, and more creative. You don’t need a vacation: a walk with no plans works.', true],
+        ['Let your mind drift during meetings instead.', 'That isn’t down time. Drifting off during a task gets in the way of the task. Down time is a break you choose. Try again.'],
+        ['Save it all for your vacation.', 'Vacations are great, but the books say a daily break matters, even a small one. Try again.']] },
+  { d: 'Fri', name: 'Friday', b: [...rep(F, 5), C, C, PH, SLP, SIDE, SIDE], a: [...rep(F, 5), C, C, PH, SLP, SLP, SLP],
+    m: 'You’re on screens until late, the lights are bright, and your phone sleeps on the pillow.',
+    o: [['Watch something calm on the phone to wind down.', 'Calm or not, screens keep the brain thinking it should be awake. Try again.'],
+        ['Screens off an hour before bed, and dim the lights in the half hour before.', 'Yes: two of Siegel’s sleep habits. Screens keep the brain thinking it should be awake; lower lights help if falling asleep is hard.', true],
+        ['Have one more coffee so you can push through the next day.', 'Caffeine keeps some people up, so the books say watch how much and how late. Try again.']] },
+  { d: 'Sat', name: 'Saturday', b: [...rep(F, 6), C, SLP, SLP], a: [...rep(F, 6), C, SLP, SLP], hb: [1, 1, 1, 1, 1, 1],
+    m: 'You study for a course exam all afternoon with your phone buzzing. By evening you can’t remember a thing.',
+    o: [['Study for longer tomorrow.', 'More hours of split attention won’t fix it. Try again.'],
+        ['That’s just what memory does as you get older.', 'The books point somewhere else: the buzzing phone. Splitting your attention gets in the way of learning, for adults as well as teens. Try again.'],
+        ['Make it real focus time: one thing at a time, with the phone away.', 'Yes. Focus time is one thing at a time. Multitasking disrupts the brain changes that learning needs, so the hours looked like focus time but weren’t.', true]] },
+  { d: 'Sun', name: 'Sunday', b: [C, C, C, C, F, F, SLP, SLP], a: [C, C, C, C, F, F, SLP, SLP], hb: [1, 1, 1, 1],
+    m: 'You message your friends all day long, but you don’t see anyone in person.',
+    o: [['Meet someone face to face. Messages leave out the face, the tone and the touch.', 'Yes. Connecting time is ideally in person: eye contact, tone of voice, posture and touch are missing from messages, so much of the brain goes unused. (Chapter 5’s second channel.)', true],
+        ['Send more messages.', 'More messages still leave out the face, the tone and the touch. Try again.'],
+        ['Nothing’s missing: messaging is connecting time.', 'It’s connection, but the books say ideally in person: messages leave out much of what the brain uses to connect. Try again.']] }
+];
+function dayBeads(d, fixed) { const D = DAYS[d]; return beads(`w${d}_`, fixed ? D.a : D.b, fixed ? null : D.hb); }
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const done = {};
+let lastHour = -1; /* what the reader chose at 9:30; kept only while the page is open */
+const HOUR = ['Scroll on your phone in bed', 'Finish some work email', 'Sit outside with nothing to do', 'Write the day down in a notebook'];
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; } /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+let resetTo = null;
+$('#reset').onclick = () => { if (resetTo) resetTo(); };
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* ---------- setting the scene ---------- */
+function stage(o = {}) {
+  stopTweens();
+  const c = CAMS[o.cam || 'plate'];
+  Object.assign(ST, {
+    cam: o.cam || 'plate', ayaw: c.yaw, el: c.el, zoom: 1,
+    mode: o.mode || 'plate', content: o.items ? 'list' : 'day', items: o.items || [],
+    ring: o.ring === undefined ? 1 : o.ring, side: o.side === undefined ? 1 : o.side, night: o.night === undefined ? 1 : o.night, nowMark: o.nowMark === undefined ? 1 : o.nowMark, tonight: 0,
+    on: o.on ? o.on.slice() : [1, 1, 1, 1, 1, 1, 1], lift: [0, 0, 0, 0, 0, 0, 0], hot: -1, mono: 0, sweep: 99,
+    sel: -1, drag: null, week: o.week ? 1 : 0, day: -1, wins: { push: 0 },
+    labs: o.labs || ['slices', 'side', 'clock', 'tonight']
+  });
+  if (o.view) setView(o.view, true);
+  viewseg.hidden = !o.seg; onPlace = null; onSlice = null; onSelect = null; dirty();
+  resetTo = () => { const cc = CAMS[ST.cam]; ST.ayaw = cc.yaw; ST.el = cc.el; ST.zoom = 1; dirty(); };
+}
+function setCam(name) { ST.cam = name; const c = CAMS[name]; ST.ayaw = c.yaw; ST.el = c.el; ST.zoom = 1; dirty(); }
+const placedAll = () => BLOCKS.every((b) => b.placed !== null);
+function placeAll() { BLOCKS.forEach((b) => { b.placed = b.ans; }); }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  });
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback, onRight] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; r[4] && r[4](); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); r[5] && r[5](); }
+    reveal(fb);
+  })));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.textContent = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+
+/* ---------- the screens ---------- */
+const S = [];
+
+/* Quick check on Chapter 10, and what a new reader needs (PIO-0743, PIO-0740, PG-0706, MT-0011, WBC-0023, WBC-0296) */
+S.push({ id: 'check', name: 'Quick check', next: '9:30', gate: true,
+  html: () => `<h2>Quick check: Chapter 10</h2>
+  <p class="key">Before the evening, one question about 8:20.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>The day so far.</b> You’re the main character. It’s been a full day: a rushed morning, a shout on the school run, a blank mind at work, an argument with your partner at lunch, a walk lost in the replay, a heavy afternoon, a “Fine” at 6:15 when you weren’t. At 8:00 you snapped at your child, and at 8:20 you went back and made it right.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>Two ideas from earlier.</b> In Chapter 1, a healthy mind was an integrated one: its different parts kept different and linked, working together. In Chapter 8, you checked inside for four kinds of things: sensations, images, feelings and thoughts, or SIFT for short.</p>
+   <p class="small" style="margin:0">New words? Tap <b>Words</b> at the top right of the picture, any time.</p></div>
+  <p><a class="link" href="10-repair.html" data-turn="prev" data-num="10" data-title="Rupture and Repair">Back to Chapter 10</a></p>`,
+  enter() { stage({ on: [0, 0, 0, 0, 0, 0, 0], labs: ['clock', 'tonight'], side: 0 }); },
+  bind() { quiz($('#q'), 'At 8:20, before you went back in to repair, what came first?', [
+    ['Waiting for your child to say sorry', 'Not that one. Repair starts with the parent: it’s very hard for a child to make the first move. Try again.'],
+    ['Calming down', 'Yes. Calm first: going back in while still upset can snap the threads again. Then you own your part and reach out.', true],
+    ['Working out why you were right', 'That kind of defending gets in the way of repair. Try again.']], () => pass()); } });
+
+/* The scene: 9:30 (written for the book; the day's parts come from Chapters 1 to 10) */
+S.push({ id: 'scene', name: '9:30', next: 'The gist', gate: true,
+  html: () => `<h2>9:30</h2>
+  <p>The house is quiet at last. The kids are asleep. You sit down at the kitchen table.</p>
+  <div class="try" id="pl"><b>Play the moment</b><div class="row" style="margin-top:6px"><button type="button" class="btn" id="play">Play</button></div></div>
+  <div class="lines" id="ln" hidden>
+   <p class="wait">Around the plate in the picture is your whole day, from 6:30 this morning to now, laid out like a clock. Each bead is half an hour.</p>
+   <p class="wait">Rushing out the door. The school run. Hours at your desk. Lunch. A walk. More desk. Dinner. Bedtime.</p>
+   <p class="wait">Where did it all go?</p>
+   <p class="wait">One hour left before bed.</p>
+   <p class="wait"><button type="button" class="link" id="again" style="padding-left:0">Play it again</button></p></div>
+  <div class="try" id="q" hidden></div>`,
+  enter() { stage({ on: [0, 0, 0, 0, 0, 0, 0], labs: ['clock', 'tonight'], side: 0, nowMark: 0 }); },
+  bind() {
+    const lines = [...$('#ln').children];
+    const run = () => {
+      clearTimers(); stopTweens(); $('#pl').hidden = true; $('#ln').hidden = false;
+      lines.forEach((l) => l.classList.add('wait')); ST.sweep = 6; ST.nowMark = 0; dirty();
+      later(() => { lines[0].classList.remove('wait'); caption('Your day, 6:30 to now.', 3000); }, 300);
+      later(() => { lines[1].classList.remove('wait'); const a = ST.sweep; tween(4.5, (e) => { ST.sweep = lerp(6, NOW, e); dirty(); }); }, 2200);
+      later(() => { lines[2].classList.remove('wait'); ST.nowMark = 1; dirty(); caption('Now: 9:30.', 2600); }, 7000);
+      later(() => { lines[3].classList.remove('wait'); }, 8600);
+      later(() => { lines[4].classList.remove('wait'); const q = $('#q'); if (q.hidden) { q.hidden = false; reveal(q); } }, 10200);
+    };
+    $('#play').onclick = run; $('#again').onclick = run;
+    quiz($('#q'), 'What do you do with your last hour?', HOUR.map((s) => [s, 'Hold on to that. You’ll come back to it at the end of the chapter.', true]), (i) => { lastHour = i; pass(); });
+  } });
+
+/* Layer 1, the gist: start from what everyone knows, the food plate (YB-0282, PG-1080, YB-0294, YB-0283) */
+S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${layer(1)}<h2>Everyone knows the food plate</h2>
+  <p class="key">Your body needs a mix of foods. What does your mind need?</p>
+  <div class="try" id="pc">${pacedBox('This takes about twenty seconds. One line at a time will appear. Let each one sink in before the next comes.')}</div>
+  <div class="try" id="pz" hidden></div>
+  <div id="got" hidden>
+   <div class="aha"><b>The same question, for your mind</b><p>You know the food plate: a picture of a plate split into food groups, a reminder to eat a mix every day. Siegel asks the same question about the mind: what are its daily servings? With his colleague David Rock, he drew the answer as a plate: the Healthy Mind Platter.</p></div>
+   <p class="gist">Your mind needs a mix of seven kinds of time each day, the way your body needs a mix of foods.</p>
+   <div class="try" id="q"></div></div>`,
+  enter() { stage({ items: [], on: [0, 0, 0, 0, 0, 0, 0], labs: [], side: 0, ring: 0, cam: 'close' }); },
+  bind() {
+    paced($('#pc'), [
+      ['Think back over what you ate today.', 4200],
+      ['Breakfast, lunch, dinner, the bits in between.', 4600],
+      ['Picture it all on one plate.', 4600],
+      ['Now picture a plate that’s nothing but pizza, every day.', 5800, () => { to(ST, { mono: 1 }, 1.2); caption('One kind of food, every day.', 3800); }]
+    ], () => { const z = $('#pz'); z.hidden = false; reveal(z); });
+    quiz($('#pz'), 'What’s wrong with a plate that’s only pizza?', [
+      ['Nothing, if you like pizza', 'Fine for a night. Day after day, your body would miss everything else. Try again.'],
+      ['It’s missing everything else your body needs', 'Yes. That’s the point of the food plate: a mix, every day. Siegel’s books use the same picture: you wouldn’t feed a child only pizza.', true],
+      ['There isn’t enough of it', 'Amount isn’t the trouble here. Try again.']],
+      () => { to(ST, { mono: 0 }, 0.8); light([0, 1, 2, 3, 4, 5, 6], 0.5, 180); later(() => { ST.labs = ['slices']; dirty(); caption('A plate for the mind: seven slices.', 4200, true); }, 1400); got(); });
+    quiz($('#q'), 'So what is the Healthy Mind Platter about?', [
+      ['Eating well, to keep your brain healthy', 'Close, but it isn’t about food. It borrows the food plate’s idea. Try again.'],
+      ['A mix of seven kinds of time, every day', 'Yes. Seven kinds of time that feed your brain and your relationships.', true],
+      ['Spending more hours working hard', 'That’s only one kind of time. Try again.']], () => pass());
+  } });
+
+/* Layer 2, the shape (PG-1081, YB-0283, PG-1096, YB-0294, BS-1019) */
+S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
+  html: () => `${layer(2)}<h2>The shape of it</h2>
+  <p class="key">Seven slices, each a kind of time. A bit of each, most days.</p>
+  <div class="shape"><p>The platter has seven slices: <b>focus time, play time, connecting time, physical time, time-in, down time and sleep time</b>. Each feeds your brain and your relationships in its own way. Siegel calls them daily mental nutrients.</p>
+   <p>It’s a reminder drawn from the research, not a strict recipe: needs differ from person to person, and change over time. The idea is a bit of each, most days. Too much or too little of any one, over time, is a problem.</p></div>
+  <div class="try"><b>See it on the model</b><p>Light the seven slices one at a time.</p><div class="row"><button type="button" class="btn ghost" id="pm">Light the seven</button></div></div>
+  <div class="try" id="q"></div>
+  <p class="small">Only need the gist today? <button type="button" class="link" id="skip" style="padding:0">Jump to the wrap-up</button>.</p>`,
+  enter() { stage({ items: [], labs: ['slices'], side: 0, ring: 0, cam: 'close' }); },
+  bind() {
+    $('#pm').onclick = () => {
+      clearTimers(); stopTweens(); ST.on = [0, 0, 0, 0, 0, 0, 0]; ST.labs = []; dirty();
+      SL.forEach((s, i) => later(() => { ST.labs = ['slices']; light([i], 0.4); liftOnly(i); caption(`<b>${s.n}</b>`, 1500); }, 400 + i * 1500));
+      later(() => { liftOnly(-1); caption('Seven kinds of time. A bit of each, most days.', 4200, true); }, 400 + 7 * 1500);
+    };
+    $('#skip').onclick = () => go(S.findIndex((s) => s.id === 'end'));
+    sortRows($('#q'), [
+      ['Paying close attention to one thing', 0, 'Yes: focus time.', 'Not that one. Try again.', () => liftOnly(0)],
+      ['Quietly noticing what’s going on inside you', 1, 'Yes: time-in.', 'Not that one. Try again.', () => liftOnly(4)],
+      ['Time with no goal: letting your mind wander or just relax', 2, 'Yes: down time.', 'Not that one. Try again.', () => liftOnly(5)]], ['Focus time', 'Time-in', 'Down time'], () => pass());
+  } });
+
+/* Step 1: the seven (PG-1081, PG-1080, BS-1019) and your day on the plate (YB-0291 family meals; BS-1041; BS-1050; PG-1084) */
+const SEVEN = [
+  'paying close attention to one thing at a time.',
+  'being spontaneous, playful and creative, just for the fun of it.',
+  'being with other people, ideally face to face, and with nature.',
+  'moving your body, getting your heart going if you can.',
+  'quietly noticing what’s inside you: sensations, images, feelings and thoughts (SIFT, from Chapter 8).',
+  'time with no goal, to chill out and simply be.',
+  'rest for the brain and body.'];
+S.push({ id: 'step1', name: 'Step 1', next: 'Two walks', gate: true,
+  html: () => `${layer(3, 'step 1 of 4')}<h2>The seven, and your day</h2>
+  <p class="key">Seven kinds of time make up the platter. Put your day on it and see what’s missing.</p>
+  <ul class="seven">${SL.map((s, i) => `<li>${dot(i)}<span><b>${s.n}:</b> ${SEVEN[i]}</span></li>`).join('')}</ul>
+  ${deeper('<p>Siegel and David Rock made the platter as a daily reminder of what helps the brain and relationships stay integrated (Chapter 1’s word: parts linked and working together). It came out alongside the new food plate, for children, teenagers and adults, and it’s now used in many schools and programs. Varying among the seven each day is the point.</p>')}
+  <div class="try" id="place"><b>Put your day on the plate</b>
+   <p>Drag each part of your day from the clock into its slice. Parts that aren’t any of the seven go on the small plate, <b>Other things</b>. Or tap one here, then pick where it goes.</p>
+   <div class="blks" id="blks"></div>
+   <div class="pick" id="pick" hidden><p>Where does this go? <b id="pickName"></b></p><div class="chips" id="pickBtns"></div></div>
+   <p class="fb" id="pfb" role="status"></p>
+   <div class="row" style="margin-top:6px"><span class="small" id="pcount"></span><button type="button" class="link" id="rest" hidden>Place the rest for me</button></div></div>
+  <div class="try" id="eq" hidden><b>Look at the plate. Which slices stayed empty?</b><p class="small" style="margin:0 0 4px">Tap every one you think is empty.</p><div class="chips" id="eqc"></div><p class="fb" id="efb" role="status"></p></div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>A whole day, and three slices got nothing: <b>play, down time and time-in</b>. Focus time is heaped up, and there was plenty of time with people. Sleep is still ahead: it’s tonight.</p><p>Tap <b>Clock</b> at the top of the picture to see when each slice got fed, then <b>Platter</b> to sort it again.</p></div></div>`,
+  enter() { stage({ labs: ['slices', 'side', 'clock', 'tonight'], seg: true, view: 'platter' }); $('#hint').textContent = 'Drag a part of your day into a slice.'; },
+  leave() { $('#hint').textContent = 'Drag to turn it.'; },
+  bind() {
+    const list = $('#blks'), pick = $('#pick'), pfb = $('#pfb');
+    const render = () => {
+      list.innerHTML = BLOCKS.map((b, i) => `<button type="button" class="blk${b.placed !== null ? ' placed' : ''}" data-i="${i}" aria-pressed="${ST.sel === i}" ${b.placed !== null ? 'aria-disabled="true"' : ''}><small>${b.at}</small><span>${b.l}</span>${b.placed !== null ? `<span class="to">${dot(b.placed)}${b.placed === SIDE ? 'Other' : SL[b.placed].s}</span>` : ''}</button>`).join('');
+      list.querySelectorAll('.blk').forEach((x) => (x.onclick = () => { const i = +x.dataset.i; if (BLOCKS[i].placed !== null) return; selectBlock(i); }));
+      const n = BLOCKS.filter((b) => b.placed !== null).length;
+      $('#pcount').textContent = `${n} of ${BLOCKS.length} placed`;
+      $('#rest').hidden = n < 4 || n === BLOCKS.length;
+      pick.hidden = ST.sel < 0;
+      if (ST.sel >= 0) { $('#pickName').textContent = `${BLOCKS[ST.sel].at}, ${BLOCKS[ST.sel].l}`; $('#pickBtns').innerHTML = [...SL.map((s, i) => `<button type="button" class="opt" data-t="${i}">${dot(i)}${s.s}</button>`), `<button type="button" class="opt" data-t="${SIDE}">${dot(SIDE)}Other things</button>`].join(''); $('#pickBtns').querySelectorAll('.opt').forEach((x) => (x.onclick = () => dropBlock(ST.sel, +x.dataset.t))); }
+    };
+    onSelect = () => { render(); if (ST.sel >= 0) reveal(pick); };
+    onPlace = (i, t) => {
+      const b = BLOCKS[i]; if (b.placed !== null) return;
+      if (t === b.ans) {
+        b.placed = t; ST.sel = -1; if (ST.view === 'clock') setView('platter', true);
+        pfb.textContent = b.ok; caption(`<b>${b.at}</b> ${esc(b.sh)}: ${t === SIDE ? 'other things' : SL[t].n.toLowerCase()}.`, 2600);
+        render(); reveal(pfb); dirty();
+        if (placedAll()) finishPlace();
+      } else {
+        pfb.textContent = (b.w && b.w[t]) || `Not quite: that isn’t ${t === SIDE ? 'one of the other things' : SL[t].n.toLowerCase()}. ${b.hint}`;
+        ST.sel = i; render(); wobble($('#place')); reveal(pfb); dirty();
+      }
+    };
+    const finishPlace = () => {
+      onPlace = null; ST.sel = -1; render(); const eq = $('#eq'); eq.hidden = false; later(() => reveal(eq), 300);
+      const want = new Set([1, 4, 5]), found = new Set();
+      $('#eqc').innerHTML = SL.map((s, i) => `<button type="button" class="opt" data-i="${i}">${dot(i)}${s.s}</button>`).join('');
+      $('#eqc').querySelectorAll('.opt').forEach((x) => (x.onclick = () => {
+        const i = +x.dataset.i, efb = $('#efb');
+        if (want.has(i)) { x.classList.add('right'); x.disabled = true; found.add(i); efb.textContent = found.size < 3 ? `Yes: ${SL[i].s.toLowerCase()} is empty. ${3 - found.size} more.` : 'All three.'; liftOnly(i); }
+        else if (i === 6) { x.classList.add('soft'); efb.textContent = 'Sleep is still ahead: it’s tonight. Your last hour has a say in how much of it you get. Which others are empty?'; }
+        else { x.classList.add('wrong'); efb.textContent = `${SL[i].s} got some of your day. Look at the plate again.`; wobble($('#eq')); }
+        reveal(efb);
+        if (found.size === 3) { ST.labs = ['slices', 'side', 'clock', 'tonight', 'empty']; liftOnly(-1); dirty(); got(); pass(); }
+      }));
+    };
+    $('#rest').onclick = () => { ST.sel = -1; BLOCKS.forEach((b, i) => { if (b.placed === null) later(() => { b.placed = b.ans; dirty(); render(); if (placedAll()) finishPlace(); }, 250 + i * 160); }); pfb.textContent = 'Here’s the rest of your day, sorted.'; };
+    if (placedAll()) { render(); finishPlace(); } else render();
+  } });
+
+/* Extra: two walks (YB-0287, BS-1049, BS-1050, CC-0087, PG-1084, BS-1073) */
+const WALK = { a: [{ key: 'wk0', where: 'slice', s: PH }], b: [{ key: 'wk0', where: 'slice', s: PH }, { key: 'wk1', where: 'slice', s: DN }], c: [{ key: 'wk0', where: 'slice', s: PH }, { key: 'wk1', where: 'slice', s: DN }, { key: 'wk2', where: 'slice', s: C }] };
+S.push({ id: 'walks', name: 'Two walks', next: 'Step 2', gate: false,
+  html: () => `<h2>Extra: Two walks</h2>${extraNote}
+  <p class="key">Same legs, same park. What a walk feeds depends on where your mind is.</p>
+  <div class="seg2" role="group" aria-label="Which walk"><button type="button" id="wa" aria-pressed="true">Your 1:30 walk</button><button type="button" id="wb" aria-pressed="false">A walk with no plans</button></div>
+  <div id="wt"></div>
+  <div class="try" id="q"></div>
+  ${deeper('<p>Down time is a break you choose. Drifting off during a task, like a conversation, an assignment or a lecture, gets in the way of the task, and some studies suggest it isn’t good for health and happiness. Many people feel guilty doing nothing; Siegel notes studies showing that daily down time makes you more productive during focus time, and more creative.</p>')}`,
+  enter() { stage({ items: WALK.a, labs: ['slices'], ring: 0, side: 0, cam: 'close' }); },
+  bind() {
+    const A = '<p>You walked, so it’s <b>physical time</b>: moving your body strengthens the brain. But your mind was stuck on the lunch replay, and you walked right past the birdsong.</p>';
+    const B = '<p>You choose a break with nothing to get done, and let your mind roam. Now the same walk is <b>down time</b> too. Siegel says you don’t need a vacation: a walk with no plans works.</p><div class="row"><button type="button" class="btn ghost" id="up">Look up at the trees</button></div><p class="fb" id="ufb" role="status"></p>';
+    const set = (w) => {
+      $('#wa').setAttribute('aria-pressed', String(w === 'a')); $('#wb').setAttribute('aria-pressed', String(w === 'b'));
+      $('#wt').innerHTML = w === 'a' ? A : B; ST.items = WALK[w]; liftOnly(w === 'a' ? PH : DN); dirty();
+      if (w === 'b') $('#up').onclick = () => { ST.items = WALK.c; liftOnly(C); dirty(); $('#ufb').textContent = 'Taking in the trees and the sky is connecting time too: connecting with the planet. Siegel says even watching clouds between city buildings counts.'; reveal($('#ufb')); };
+    };
+    $('#wa').onclick = () => set('a'); $('#wb').onclick = () => set('b'); set('a');
+    quiz($('#q'), 'What turned the same walk into down time?', [
+      ['Walking faster', 'Speed is physical time. Try again.'],
+      ['Choosing a break with no goal, and letting your mind roam', 'Yes. Down time is a break you choose, with nothing to get done.', true],
+      ['Walking alone', 'You can be alone and still stuck on a replay. Try again.']]);
+  } });
+
+/* Step 2: what each one does for the brain (YB-0284..0290, PG-1082..1094, BS-1022..1063, CC-0089, YB-0272) */
+const DOES = [
+  ['Paying close attention to one thing, with a goal, makes deep connections in the brain. It’s how learning sticks.', '<p>When you focus closely, the brain releases chemicals (acetylcholine, and one called BDNF) that help strengthen the links between the brain cells you’re using. That’s the basis of learning. Doing several things at once, like reading while texting, gets in the way, for adults as well as teens. Grown-ups need focus time too: a course, a book club, an absorbing project.</p>'],
+  ['Being spontaneous and creative, and enjoying something new, helps the brain make new connections.', '<p>Play here means free, creative fun: no winners, no rigid rules, no judging, and silliness welcome. It lets the brain try new combinations, and brings vitality and fun. Team sports and graded lessons are worth doing, but they belong to other slices.</p>'],
+  ['Being with others, ideally in person, and taking in the natural world strengthens the brain’s circuits for relationships.', '<p>Research on health, long life, happiness and wisdom keeps pointing to one thing: good relationships. Siegel’s reminder is <b>3g2p</b>: bring three g’s, gratitude, generosity and giving back, to two p’s, people and the planet. Studies show that giving helps the giver too.</p>'],
+  ['Moving your body, getting your heart going if you’re medically able to, strengthens the brain in many ways.', '<p>Movement itself helps the brain change and grow. Some studies suggest the benefits come when the movement is chosen, not forced. Siegel suggests getting your heart rate up for over thirty minutes, ideally closer to forty-five, after checking with your doctor if needed. Aerobic exercise lifts mood, even in people prone to depression.</p>'],
+  ['Quietly noticing what’s inside you, your sensations, images, feelings and thoughts, helps the brain’s parts work together.', '<p>That’s SIFT, from Chapter 8. Regular time-in has been shown to grow brain fibers that link different areas, especially the ones that steady attention, emotion and thinking, and it builds empathy and compassion. Even a few minutes a day is a good start.</p>'],
+  ['Time with no goal, letting your mind wander or simply relax, lets the brain recharge.', '<p>A busy brain is always on. Down time lets it sort itself out, settle what you learned and recalibrate. It’s a break you choose: vacations are great, but a small daily break matters too.</p>'],
+  ['Sleep gives the brain the rest it needs: it stores the day’s learning for the long term, and lets you recover.', '<p>Short sleep makes attention, learning and memory worse, makes weight gain more likely, and limits the body’s repair. Siegel’s book reports the US National Sleep Foundation’s figures: most adults need seven to nine hours a night, and most teens eight and a half to nine and a quarter.</p><p><b>A leading idea, not settled yet:</b> the day is like hosting a party, and sleep is cleaning up after it. During sleep the brain may clear away what the day’s busy firing left behind.</p>']];
+S.push({ id: 'step2', name: 'Step 2', next: 'Is that the slice?', gate: true,
+  html: () => `${layer(3, 'step 2 of 4')}<h2>What each slice does</h2>
+  <p class="key">Each slice feeds your brain in its own way.</p>
+  <p>Tap a slice on the plate, or a name here.</p>
+  <div class="chips" id="sc">${SL.map((s, i) => `<button type="button" class="opt" data-i="${i}">${dot(i)}${s.s}</button>`).join('')}</div>
+  <div id="sd"></div>
+  <p class="small" id="sn">Open at least three to go on.</p>
+  <div class="try" id="q" hidden></div>`,
+  enter() { stage({ labs: ['slices', 'side', 'empty'], seg: true, view: 'platter' }); placeAll(); },
+  bind() {
+    const seen = new Set();
+    const show = (i) => {
+      liftOnly(i); seen.add(i);
+      $('#sc').querySelectorAll('.opt').forEach((x) => { const on = +x.dataset.i === i; x.setAttribute('aria-pressed', String(on)); if (seen.has(+x.dataset.i)) x.classList.add('picked'); });
+      $('#sd').innerHTML = `<div class="aha"><b>${dot(i)} ${SL[i].n}</b><p>${DOES[i][0]}</p>${deeper(DOES[i][1])}</div>`; bindDeeper();
+      caption(`<b>${SL[i].n}</b>`, 1800); reveal($('#sd'));
+      if (seen.size >= 3 && $('#q').hidden) { $('#sn').hidden = true; $('#q').hidden = false; ask(0); }
+    };
+    $('#sc').querySelectorAll('.opt').forEach((x) => (x.onclick = () => show(+x.dataset.i)));
+    onSlice = (i) => show(i);
+    const QS = [
+      ['After an always-on day, which slice lets the brain recharge?', [['Focus time', 'Focus time is the always-on part. Try again.'], ['Down time', 'Yes: time with no goal lets the brain recharge.', true], ['Physical time', 'Moving strengthens the brain, but recharging is another slice. Try again.']]],
+      ['Which slice stores the day’s learning for the long term?', [['Sleep time', 'Yes: during sleep the brain files the day’s learning away.', true], ['Play time', 'Play makes new connections; storing the day is another slice. Try again.'], ['Time-in', 'Not that one. Try again.']]],
+      ['Bringing gratitude, generosity and giving back to people and the planet: which slice?', [['Time-in', 'Time-in looks inward. This one reaches out. Try again.'], ['Play time', 'Not that one. Try again.'], ['Connecting time', 'Yes: that’s 3g2p, Siegel’s reminder for connecting time.', true]]]];
+    const ask = (n) => {
+      const q = $('#q'); q.innerHTML = `<p class="small" style="margin:0 0 4px">Question ${n + 1} of 3</p><div id="qq"></div>`;
+      quiz($('#qq'), QS[n][0], QS[n][1], () => { if (n < 2) later(() => { ask(n + 1); reveal($('#q')); }, 1400); else { $('#q').insertAdjacentHTML('beforeend', '<p class="small">All three.</p>'); pass(); } });
+    };
+  } });
+
+/* Extra: is that really the slice? (BS-1054, YB-0248, YB-0291, BS-1050, PG-1084, BS-1041, BS-1046, BS-1058, BS-1024) */
+S.push({ id: 'sorter', name: 'Is that the slice?', next: 'Step 3', gate: false,
+  html: () => `<h2>Extra: Is that really the slice?</h2>${extraNote}
+  <p class="key">Some of these surprise people. Does each one count?</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ labs: ['slices'], ring: 0, side: 0, items: [], cam: 'close' }); },
+  bind() {
+    const row = (t, r, yes, no, s) => [t, r, r === 0 ? yes : no, r === 0 ? 'Not quite. Think again.' : 'Not quite. Think again.', () => liftOnly(s), () => liftOnly(s)];
+    sortRows($('#q'), [
+      row('Team soccer with a referee and a score. <b>Play time?</b>', 1, '', 'Not really. Play time has no winners, no rigid rules and no judging. Team sports are great physical time.', P),
+      row('Your mind drifting off during a meeting. <b>Down time?</b>', 1, '', 'Not really. Down time is a break you choose. Drifting off during a task gets in the way of the task.', DN),
+      row('Watching clouds between city buildings. <b>Connecting time?</b>', 0, 'Yes! Connecting time includes nature, even clouds between buildings.', '', C),
+      row('Studying while texting. <b>Focus time?</b>', 1, '', 'Not really. Focus time is one thing at a time. Splitting your attention gets in the way of the brain changes that learning needs.', F),
+      row('An improv acting class for people who aren’t actors. <b>Play time?</b>', 0, 'Yes. Siegel noticed play had gone missing from his grown-up life, so he joined one, and took up roller-blading to music.', '', P),
+      row('A few minutes noticing your breath. <b>Time-in?</b>', 0, 'Yes. Breath awareness is one simple way to take time-in.', '', IN)
+    ], ['Yes, it counts', 'Not really'], () => { $('#q').insertAdjacentHTML('beforeend', '<div class="aha"><b>The pattern</b><p>A slice is about the kind of time, not the activity’s name: free or judged, chosen or drifting, one thing or many, face to face or not.</p></div>'); });
+  } });
+
+/* Step 3: too much or too little (YB-0283, YB-0292, YB-0293, YB-0294, YB-0296, YB-0636) */
+S.push({ id: 'step3', name: 'Step 3', next: 'Step 4', gate: true,
+  html: () => `${layer(3, 'step 3 of 4')}<h2>Too much or too little</h2>
+  <p class="key">Too much or too little of any one slice, day after day, is a problem.</p>
+  <p>Look at your plate: focus time heaped up, three slices empty. If every day looked like this one, both would be a problem.</p>
+  <div class="try"><b>See it on the plate</b><div class="seg2" role="group" aria-label="Which plate"><button type="button" data-v="day" aria-pressed="true">Your day</button><button type="button" data-v="focus" aria-pressed="false">All focus</button><button type="button" data-v="play" aria-pressed="false">All play</button></div><p id="st3"></p></div>
+  <p>So how much of each? There’s no exact recipe: needs differ from person to person, and change over time. The books give only a few rough guides, for sleep and exercise (they’re under Go deeper in Step 2). The aim is a bit of each, ideally every day. Varying your attention across the slices wires the rhythm of a balanced life.</p>
+  ${deeper('<p>The books’ example of too much: a child pushed hard for grades. Too much focus time crowds out the rest of the platter, and a child may come to feel nothing they do is ever good enough. Child psychologist Michael Thompson says many children and teens tell him their parents care more about their grades than about them. And past a certain amount, homework does little except cut sleep.</p>')}
+  <div class="try" id="q"></div>`,
+  enter() { stage({ labs: ['slices', 'side', 'empty'], view: 'platter' }); placeAll(); },
+  leave() { BLOCKS.forEach((b) => { b.placed = b.ans; }); },
+  bind() {
+    const T3 = { day: 'Your day: focus heaped, three slices empty.', focus: 'All focus: the books say too much focus time crowds out the rest of the platter.', play: 'Even a fun slice, on its own, isn’t a healthy platter. Like a child fed only pizza.' };
+    const set = (v) => {
+      screenEl.querySelectorAll('.seg2 button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+      BLOCKS.forEach((b) => { b.placed = v === 'day' ? b.ans : v === 'focus' ? F : P; });
+      liftOnly(v === 'focus' ? F : v === 'play' ? P : -1); $('#st3').textContent = T3[v]; caption(T3[v], 4200); dirty();
+    };
+    screenEl.querySelectorAll('.seg2 button').forEach((b) => (b.onclick = () => set(b.dataset.v)));
+    set('day');
+    quiz($('#q'), 'A friend says: “I exercise every day, so my platter’s fine.” What would the books say?', [
+      ['Right: exercise is the most important slice', 'Exercise is one slice of seven. Try again.'],
+      ['Great for one slice. What about the other six?', 'Yes: a bit of each, most days. One full slice doesn’t stand in for the empty ones.', true],
+      ['Exercise counts for every slice', 'Each slice feeds the brain in its own way. Try again.']], () => pass());
+  } });
+
+/* Step 4: busy weeks run short on rest (YB-0291, YB-0271, YB-0280, CC-0087, BS-1058) */
+const KID = [...rep(F, 6), ...rep(P, 4), ...rep(C, 4), ...rep(PH, 4), IN, DN, SLP];
+const QUIET = [...rep(IN, 6), ...rep(F, 3), P, P, DN, DN, SLP, SLP, SLP, PH, C];
+S.push({ id: 'step4', name: 'Step 4', next: 'Short sleep', gate: true,
+  html: () => `${layer(3, 'step 4 of 4')}<h2>Busy weeks run short on rest</h2>
+  <p class="key">Busy weeks often have plenty of focus, play and time with others, and little down time, time-in or sleep.</p>
+  <p>The books describe a busy child’s week. School gives plenty of focus time, play time and connecting time; dance or sports give physical time.</p>
+  <div class="try" id="pr"><b>Before you look: which three slices run thin?</b><p class="small" style="margin:0 0 4px">Tap three.</p><div class="chips" id="prc">${SL.map((s, i) => `<button type="button" class="opt" data-i="${i}">${dot(i)}${s.s}</button>`).join('')}</div><p class="fb" id="pfb" role="status"></p></div>
+  <div id="got" hidden>
+   <div class="aha"><b>Full and thin</b><p>Down time, time-in and sleep. The books say kids often lose sleep to well-meant efforts to fill their days. The plate shows full and thin only, a comparison, not amounts.</p></div>
+   <div class="try"><b>And the opposite child</b><p>A quiet, inward child may get plenty of time-in, and need more physical time or connecting time: friends, and family meals.</p><div class="row"><button type="button" class="btn ghost" id="qk">Show the quiet child’s plate</button><button type="button" class="link" id="bk" hidden>Back to the busy child</button></div></div>
+   ${deeper('<p>Grown-ups slip too. Many feel guilty doing nothing, and push on hour after hour. Siegel noticed play had gone from his own adult life. And adults short on sleep get less patient and less able to steady their feelings.</p>', 'What about grown-ups?')}</div>`,
+  enter() { stage({ items: [], labs: ['slices'], ring: 0, side: 0, cam: 'close' }); caption('A busy child’s school day. Guess first.', 3600); },
+  bind() {
+    const want = new Set([IN, DN, SLP]); const found = new Set();
+    $('#prc').querySelectorAll('.opt').forEach((x) => (x.onclick = () => {
+      const i = +x.dataset.i, fb = $('#pfb');
+      if (want.has(i)) { x.classList.add('right'); x.disabled = true; found.add(i); fb.textContent = found.size < 3 ? `Yes, ${SL[i].s.toLowerCase()}. ${3 - found.size} more.` : 'All three.'; }
+      else { x.classList.add('wrong'); fb.textContent = `School and sports keep ${SL[i].s.toLowerCase()} full. Try another.`; wobble($('#pr')); }
+      reveal(fb);
+      if (found.size === 3) { ST.items = beads('k', KID); dirty(); caption('Full: focus, play, connecting, physical. Thin: time-in, down time, sleep.', 5200); got(); pass(); }
+    }));
+    $('#qk').onclick = () => { ST.items = beads('k', QUIET); dirty(); $('#bk').hidden = false; caption('A quiet, inward child: plenty of time-in, thin on physical and connecting time.', 5200); };
+    $('#bk').onclick = () => { ST.items = beads('k', KID); dirty(); $('#bk').hidden = true; };
+  } });
+
+/* Extra: short sleep, smaller window (YB-0273, YB-0280, BS-0467; Chapter 4's window, Chapter 3's lid) */
+S.push({ id: 'wins', name: 'Short sleep', next: 'Challenge', gate: false,
+  html: () => `<h2>Extra: Short sleep, smaller window</h2>${extraNote}
+  <p class="key">Without enough sleep, your window of tolerance narrows.</p>
+  <p>In Chapter 4, your window of tolerance was the zone where you can feel things and still think clearly. Above it, things get chaotic.</p>
+  <p>The books say that without enough sleep, a child’s window narrows: they’re more easily upset, and less able to calm down or solve problems. Grown-ups short on sleep get less patient and less able to steady their feelings too.</p>
+  <div class="try"><b>Try it</b><p>The ball is you. Give both the same small upset.</p><div class="row"><button type="button" class="btn ghost" id="push">The same small upset</button></div><p class="fb" id="wfb" role="status"></p></div>
+  <div class="try" id="q"></div>
+  <p class="small">From Chapter 3: poor sleep also makes flipping your lid more likely. The windows show narrow and wide only, a comparison, not a measurement.</p>`,
+  enter() { stage({ mode: 'wins', cam: 'wins', labs: ['wins'], ring: 0, side: 0 }); },
+  bind() {
+    $('#push').onclick = () => {
+      clearTimers(); $('#push').disabled = true; to(ST.wins, { push: 1 }, 0.6);
+      later(() => { $('#wfb').textContent = 'Same push. The wide window holds you. The narrow one tips you out the top, into chaos.'; reveal($('#wfb')); }, 900);
+      later(() => { to(ST.wins, { push: 0 }, 1.4); $('#push').disabled = false; }, 3600);
+    };
+    quiz($('#q'), 'After a run of short nights, the same small thing feels…', [
+      ['Exactly the same', 'The window changed, so the same thing lands differently. Try again.'],
+      ['Bigger, and harder to come back from', 'Yes. A narrower window: less room before you’re out of it.', true],
+      ['Smaller', 'Not that one. Try again.']]);
+  } });
+
+/* Challenge: fix your week (each day and its fix from the books; see DAYS) */
+S.push({ id: 'challenge', name: 'Challenge', next: 'Your tomorrow', gate: true,
+  html: () => `<h2>Challenge: fix your week</h2>
+  <p class="key">Seven days, seven problems from the books. For each, pick the books’ fix.</p>
+  <div class="week" id="wk">${DAYS.map((d, i) => `<span class="wk${ST.dayFixed[i] ? ' done' : ''}" data-i="${i}">${d.d}${ST.dayFixed[i] ? ' ✓' : ''}</span>`).join('')}</div>
+  <div id="mo"></div>`,
+  enter() { stage({ items: [], labs: ['slices', 'days'], ring: 0, side: 1, cam: 'day', week: 1 }); ST.dayFixed = [0, 0, 0, 0, 0, 0, 0]; },
+  bind() {
+    const strip = () => { $('#wk').innerHTML = DAYS.map((d, i) => `<span class="wk${ST.dayFixed[i] ? ' done' : ''}${ST.day === i ? ' on' : ''}">${d.d}${ST.dayFixed[i] ? ' ✓' : ''}</span>`).join(''); };
+    const show = (d) => {
+      ST.day = d; ST.items = dayBeads(d, false); ST.labs = ['slices', 'days', 'side']; dirty(); strip();
+      const D = DAYS[d];
+      $('#mo').innerHTML = `<p class="moment">${D.name}. ${D.m}</p>${D.hb ? '<p class="small">Faded beads: time that looked like that slice, but wasn’t.</p>' : ''}<div class="try" id="q"></div><div class="row" id="nx" hidden><button type="button" class="btn ghost" id="nxb">${d < 6 ? `Next: ${DAYS[d + 1].name} ${ARROW}` : 'See the whole week'}</button></div>`;
+      quiz($('#q'), 'What’s the books’ fix?', D.o, () => { ST.dayFixed[d] = 1; ST.items = dayBeads(d, true); dirty(); strip(); const nx = $('#nx'); nx.hidden = false; reveal(nx); });
+      $('#nxb').onclick = () => { if (d < 6) { show(d + 1); reveal($('#mo'), true); } else whole(); };
+    };
+    const whole = () => {
+      ST.day = -1; ST.items = []; setCam('week'); ST.labs = ['days']; dirty(); strip();
+      $('#mo').innerHTML = '<div class="aha"><b>Your week, fixed</b><p>Seven plates, seven fixes, every one from the books: a bit more sleep, free time, play, a break, screens off, one thing at a time, a face to see.</p></div>';
+      pass(); reveal($('#mo'));
+    };
+    show(0);
+  } });
+
+/* Plan your own tomorrow (ideas from BS-1041, BS-1047, BS-1052, WBC-0368, YB-0291, BS-1072, PG-1084, BS-1073, BS-1066, YB-0287, BS-1023, BS-1024, CC-0087, BS-1051, BS-1032, BS-1033) */
+const IDEAS = [
+  [F, 'One thing at a time, phone away'], [F, 'Learn something: a class, a book'],
+  [P, 'Something silly, with no winner'], [P, 'Dance in the living room'],
+  [C, 'A meal together'], [C, 'See a friend in person'], [C, 'Look up at the sky or the trees'], [C, 'Thank someone'],
+  [PH, 'Get your heart going: walk, bike, dance'],
+  [IN, 'A few minutes of SIFT'], [IN, 'Notice your breath'],
+  [DN, 'A walk with no plans'], [DN, 'A short break with nothing to do'],
+  [SLP, 'Screens off an hour before bed'], [SLP, 'Dim the lights before bed']];
+let mine = []; /* your tomorrow, kept only while this page is open */
+let mineN = 0;
+S.push({ id: 'tomorrow', name: 'Your tomorrow', next: 'Wrap-up', gate: false,
+  html: () => `<h2>Now plan your own tomorrow</h2>
+  <p class="key">Your real tomorrow. Try to put something in every slice.</p>
+  <p>Tap an idea from the books, or type your own and pick its slice. Nothing you type is saved or sent anywhere.</p>
+  <p class="small" id="left"></p>
+  <div id="ideas">${SL.map((s, i) => `<div class="idea"><h3>${dot(i)}${s.n}</h3><div class="chips">${IDEAS.filter((x) => x[0] === i).map((x) => `<button type="button" class="opt" data-s="${i}" data-t="${esc(x[1])}">${esc(x[1])}</button>`).join('')}</div><ul class="mine" data-s="${i}"></ul></div>`).join('')}</div>
+  <div class="try"><b>Or type your own</b><div class="own"><input id="ownT" type="text" maxlength="60" placeholder="For example: Call Grandma" aria-label="Something you’ll do tomorrow"><select id="ownS" aria-label="Which slice"><option value="" selected disabled>Which slice?</option>${SL.map((s, i) => `<option value="${i}">${s.n}</option>`).join('')}</select><button type="button" class="btn ghost" id="ownB">Add it</button></div></div>
+  <div class="row"><button type="button" class="btn ghost" id="dl">Make it a picture</button><button type="button" class="btn ghost" id="cp">Copy as text</button><button type="button" class="link" id="clr">Clear</button></div>
+  <p class="fb" id="kfb" role="status"></p>
+  <div id="pic" hidden><img id="picImg" alt="Your tomorrow as a picture: a plate with seven slices and your list beside it" style="display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line);margin:6px 0"><p class="small">To keep it, press and hold the picture, or right-click it, and save it. It stays on your device; nothing is sent anywhere.</p></div>`,
+  enter() { stage({ items: [], labs: ['slices', 'empty'], ring: 0, side: 0, cam: 'close' }); },
+  bind() {
+    const sync = () => {
+      ST.items = mine.map((m) => ({ key: 'm' + m.id, where: 'slice', s: m.s })); dirty();
+      screenEl.querySelectorAll('.mine').forEach((ul) => { const s = +ul.dataset.s; ul.innerHTML = mine.filter((m) => m.s === s).map((m) => `<li>${esc(m.t)}<button type="button" data-id="${m.id}" aria-label="Remove ${esc(m.t)}">×</button></li>`).join(''); });
+      screenEl.querySelectorAll('.mine button').forEach((b) => (b.onclick = () => { mine = mine.filter((m) => m.id !== +b.dataset.id); sync(); }));
+      const c = [0, 0, 0, 0, 0, 0, 0]; mine.forEach((m) => c[m.s]++);
+      const empty = SL.filter((s, i) => !c[i]).map((s) => s.s.toLowerCase());
+      $('#left').textContent = !mine.length ? 'Your plate is empty so far.' : empty.length ? `Still empty: ${empty.join(', ')}.` : 'Every slice has something. That’s a platter.';
+    };
+    const add = (s, t) => { if (!t) return; mine.push({ id: ++mineN, s, t }); liftOnly(s); sync(); };
+    screenEl.querySelectorAll('#ideas .chips .opt').forEach((b) => (b.onclick = () => add(+b.dataset.s, b.dataset.t)));
+    $('#ownB').onclick = () => { const t = $('#ownT').value.trim(); if (!t) { $('#ownT').focus(); return; } if ($('#ownS').value === '') { $('#kfb').textContent = 'Pick a slice for it first.'; $('#ownS').focus(); return; } add(+$('#ownS').value, t); $('#ownT').value = ''; $('#kfb').textContent = ''; };
+    $('#ownT').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#ownB').click(); } });
+    $('#clr').onclick = () => { mine = []; sync(); $('#pic').hidden = true; };
+    $('#dl').onclick = async () => { const u = await picture(); if (!u) return; $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#cp').onclick = async () => {
+      const txt = 'My tomorrow (a Healthy Mind Platter)\n' + SL.map((sl, i) => { const l = mine.filter((m) => m.s === i).map((m) => m.t); return `${sl.n}: ${l.length ? l.join('; ') : '(empty)'}`; }).join('\n');
+      try { await navigator.clipboard.writeText(txt); $('#kfb').textContent = 'Copied. Paste it wherever you keep your plans.'; } catch (_) { $('#kfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; }
+      reveal($('#kfb'));
+    };
+    onSlice = (i) => { $('#ownS').value = String(i); liftOnly(i); const h = screenEl.querySelectorAll('.idea')[i]; if (h) reveal(h); };
+    sync();
+  } });
+/* the picture of your tomorrow, drawn on a canvas and shown on the page as an image; nothing is kept or sent */
+async function picture() {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#F6F1E7'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#1E4D47'; g.font = "700 64px Alegreya, Georgia, serif"; g.fillText('My tomorrow', 72, 120);
+  g.fillStyle = '#47524F'; g.font = "400 28px 'Atkinson Hyperlegible', Arial, sans-serif"; g.fillText('A Healthy Mind Platter: a bit of each, most days', 72, 168);
+  const cx = 300, cy = 470, r = 220;
+  g.fillStyle = '#FBF8F1'; g.beginPath(); g.arc(cx, cy, r + 26, 0, TAU); g.fill(); g.strokeStyle = '#BFCBC4'; g.lineWidth = 3; g.stroke();
+  const cnt = [0, 0, 0, 0, 0, 0, 0]; mine.forEach((m) => cnt[m.s]++);
+  SL.forEach((s, i) => {
+    const a0 = -(sAng(i) + TAU / 14) + 0.01, a1 = -(sAng(i) - TAU / 14) - 0.01;
+    g.fillStyle = css(mixHex(s.c, PLATE_HEX, cnt[i] ? 0.35 : 0.82)); g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, a0, a1); g.closePath(); g.fill();
+    const fill = mixHex(s.c, PLATE_HEX, cnt[i] ? 0.35 : 0.82), lum = ((fill >> 16 & 255) * 0.299 + (fill >> 8 & 255) * 0.587 + (fill & 255) * 0.114) / 255;
+    const a = -sAng(i); g.fillStyle = lum > 0.62 ? '#1B2422' : '#FFFFFF'; g.font = "700 22px 'Atkinson Hyperlegible', Arial, sans-serif"; g.textAlign = 'center'; g.fillText(s.s, cx + Math.cos(a) * r * 0.62, cy + Math.sin(a) * r * 0.62 + 8); g.textAlign = 'left';
+  });
+  let y = 300; const x = 590;
+  SL.forEach((s, i) => {
+    const list = mine.filter((m) => m.s === i);
+    g.fillStyle = css(s.c); g.beginPath(); g.arc(x + 10, y - 9, 10, 0, TAU); g.fill();
+    g.fillStyle = '#1E4D47'; g.font = "700 30px Alegreya, Georgia, serif"; g.fillText(s.n, x + 30, y); y += 36;
+    g.fillStyle = '#1B2422'; g.font = "400 24px 'Atkinson Hyperlegible', Arial, sans-serif";
+    (list.length ? list.map((m) => m.t) : ['(empty)']).forEach((t) => { let line = t; while (g.measureText(line).width > W - x - 70 && line.length > 4) line = line.slice(0, -2); if (line !== t) line += '…'; g.fillStyle = list.length ? '#1B2422' : '#8A938F'; g.fillText(line, x + 30, y); y += 32; });
+    y += 18;
+  });
+  g.fillStyle = '#47524F'; g.font = "400 22px 'Atkinson Hyperlegible', Arial, sans-serif"; g.fillText('From Understanding Your Mind, Chapter 11: The Healthy Mind Platter', 72, H - 60);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* The end: back to 9:30, the three layers once more, the weekly challenge and the bridge (BS-1032, BS-1034, CC-0087, BS-1051, PG-1084, BS-1073, BS-1037, YB-0261..0268, YB-0281) */
+const BACK = [
+  'You chose to scroll on your phone in bed. Screens keep the brain thinking it should be awake, and tonight sleep is the one slice still to come. Siegel’s habit: screens off an hour before bed.',
+  'You chose to finish some work email. That’s more focus time, on a day already heaped with it. And if it’s in bed, the books say keep work out of bed: the bed should mean rest.',
+  'You chose to sit outside with nothing to do. That’s down time, one of today’s empty slices. Look up at the sky, and it’s connecting time too.',
+  'You chose to write the day down in a notebook. The books suggest it: journaling can keep worries from following you to sleep. Paper is better than a bright screen at night.'];
+S.push({ id: 'end', name: 'Wrap-up', next: null, gate: false,
+  html: () => `<h2>Back to 9:30</h2>
+  <div class="aha"><b>Your last hour</b><p>${lastHour >= 0 ? BACK[lastHour] : 'You jumped ahead, so you didn’t pick your last hour. Today was missing play, down time and time-in, and sleep is still to come.'}</p></div>
+  <div class="try"><b>Lights out</b><p>One slice is left for today.</p><div class="row"><button type="button" class="btn ghost" id="lo">Lights out</button></div><p class="fb" id="lfb" role="status"></p></div>
+  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: what does a healthy mind need each day, and how much of it?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  ${layer(1)}<p class="gist">Your mind needs a mix of seven kinds of time each day, the way your body needs a mix of foods.</p>
+  ${layer(2)}<div class="shape"><p>Seven slices: focus time, play time, connecting time, physical time, time-in, down time and sleep time. Each feeds your brain and your relationships in its own way. No exact recipe: a bit of each, most days. Too much or too little of any one, over time, is a problem.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>Focus: close attention to one thing makes deep connections. Play: new, creative fun makes new ones.</li>
+   <li>Connecting: people, ideally face to face, and the planet. Remember 3g2p.</li>
+   <li>Physical: moving your body strengthens the brain. Time-in: SIFT helps its parts work together.</li>
+   <li>Down time: a chosen break lets the brain recharge. Sleep: it stores the day’s learning.</li>
+   <li>Too much of one slice crowds out the rest; too little leaves a gap.</li>
+   <li>Busy weeks often run short on the quiet slices: down time, time-in and sleep.</li></ul>
+  <div class="aha"><b>Your challenge this week</b><p>Each evening, look back over your day’s platter. Which slice did it miss? Add a bit of it tomorrow.</p><p>If you have children, ask the books’ questions about their week: Are they often tired, grumpy or anxious? Is there unstructured time to play? Enough sleep? Time with friends or siblings? Dinner together? Do you hear yourself saying “hurry up” all day, or feel so busy you’re mostly reacting? One yes is a cue to pause. More than one: seriously consider whether it’s too much.</p></div>
+  <p class="bridge">Lights out, but your mind keeps replaying the day. What does every moment of it have in common?</p>
+  <div class="go2"><a class="btn" href="12-domains.html" data-turn="next" data-num="12" data-title="The Domains of Integration">Next: Chapter 12 ${ARROW}</a></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch11" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { stage({ labs: ['slices', 'side', 'clock', 'tonight', 'empty'], seg: true, view: 'platter' }); placeAll(); },
+  bind() {
+    $('#lo').onclick = () => { $('#lo').disabled = true; to(ST, { tonight: 1 }, 1.2); liftOnly(SLP); light([SLP], 0.3); caption('Tonight: sleep. Rest for the brain, and the day’s learning stored.', 6000, true); $('#lfb').textContent = 'The night on the clock turns to sleep. Tomorrow is a new plate.'; reveal($('#lfb')); };
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: a healthy mind needs seven kinds of time each day: focus, play, connecting, physical, time-in, down time and sleep. There’s no exact recipe: a bit of each, most days. Too much or too little of any one, over time, is a problem. How close was yours?'; reveal($('#cFb')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; lastHour = -1; BLOCKS.forEach((b) => (b.placed = null)); go(0); };
+  } });
+
+/* ---------- moving between screens ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
+  cur = i; const s = S[i];
+  /* the day on the plate: before Step 1 it waits on the clock; Step 1 keeps what you placed */
+  if (i < S.findIndex((x) => x.id === 'step1') && !done.step1) BLOCKS.forEach((b) => (b.placed = null));
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['check', 'scene', 'step1'].includes(s.id) && !X.turned ? 1 : 0;
+  X.layout();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } }
+  if (!X.ready && isDirty) { isDirty = false; drawFlat(); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start ---------- */
+sceneEl.classList.add('no3d');
+go(0); placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(placeOverlays).observe(sceneEl);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.layout(); }
+  else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); dirty(); }
+});
+</script>
+</body>
+</html>

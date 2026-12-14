@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: The River of Integration</title>
+<meta name="claude:search" content="Chapter 1 of Understanding Your Mind, an interactive book on Dan Siegel's ideas. You sit low in a canoe and steer down a 3D river between a chaos bank of rapids and spray and a rigidity bank of still grey water, after a morning scene and a choir you can hear. Three short steps on integration and the FACES flow, each with a try-it, then a six-moment challenge where you place moments on the river and explain why. Also called the river of integration or river of well-being.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 1 only: the river view's overlays */
+.zone{position:absolute;left:12px;top:12px;z-index:3;display:flex;align-items:center;gap:8px;margin:0;padding:8px 12px 8px 10px;border-radius:999px;background:rgba(246,241,231,.92);color:#1B2422;font:700 15px/1 var(--tf);box-shadow:0 1px 0 rgba(27,36,34,.08)}
+.zone svg{width:22px;height:22px;flex:none}
+.wake{position:absolute!important;right:12px;top:12px;left:auto!important;bottom:auto!important;width:56px!important;height:112px!important;z-index:3;border-radius:10px;background:rgba(246,241,231,.92)}
+.snd{position:absolute;right:76px;top:12px;z-index:3;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(246,241,231,.92);color:#1B2422;font:700 14px/1 var(--tf);cursor:pointer;display:flex;align-items:center;gap:6px}
+.snd svg{width:18px;height:18px}
+.steer{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none}
+.steer button{pointer-events:auto;width:56px;height:56px;border-radius:50%;border:0;background:rgba(246,241,231,.92);color:#1E4D47;display:grid;place-items:center;cursor:pointer;touch-action:none}
+.steer button svg{width:26px;height:26px}
+.steer[hidden]{display:none}
+.toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);z-index:4;width:min(92%,420px);background:#F6F1E7;color:#1B2422;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(27,36,34,.18);font-size:15px;line-height:1.45}
+.toast b{font:700 16px/1.2 var(--hf);color:#1E4D47;display:block;margin-bottom:2px}
+.hint{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:3;margin:0;padding:8px 14px;border-radius:999px;background:#1E4D47;color:#F6F1E7;font:700 14px/1.2 var(--tf);white-space:nowrap;pointer-events:none}
+.hint[hidden],.toast[hidden]{display:none}
+.choir{width:100%;height:120px;display:block;margin:6px 0 10px;border-radius:12px;background:var(--panel)}
+.letters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.letters span{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;border:1.5px dashed var(--line);font:700 26px/1 var(--hf);color:var(--line)}
+.letters span.got{border:1.5px solid var(--clay);color:var(--clay);background:var(--panel)}
+.faces{list-style:none;padding:0;margin:0 0 8px}
+.faces li{padding:6px 0;border-bottom:1px solid var(--line)}
+.faces li b{font:700 18px var(--hf);color:var(--clay);margin-right:6px}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{display:flex;align-items:center;gap:8px;padding:4px 0}
+.check li::before{content:"";width:18px;height:18px;border:2px solid var(--head);border-radius:5px;flex:none}
+.check li.done::before{background:var(--head);box-shadow:inset 0 0 0 3px var(--paper)}
+.bank{margin-top:12px}
+.moment{font:700 clamp(18px,2vw,20px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.place{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.place .opt{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:10px 6px;font-size:14px;font-weight:700}
+.answer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.map{width:100%;max-width:300px;height:auto;aspect-ratio:3/4;display:block;margin:8px 0 12px;border-radius:12px;background:var(--panel)}
+.bridge{font:700 clamp(22px,2.6vw,26px)/1.25 var(--hf);color:var(--head);margin:22px 0 4px}
+.back{margin-top:22px}
+</style>
+</head>
+<body class="lesson">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 1</small><span>The River of Integration</span></p>
+  <a class="pn" href="00-ipnb.html" data-turn="prev" data-num="0" data-title="What IPNB Is" aria-label="Previous: Chapter 0, What IPNB Is"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="02-triangle.html" data-turn="next" data-num="2" data-title="The Triangle of Well-Being" aria-label="Next: Chapter 2, The Triangle of Well-Being"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="stage">
+  <div class="view" id="view" aria-label="A river seen from inside a canoe. Drag left or right, or use the arrow keys, to steer.">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <canvas id="flat" aria-hidden="true" hidden></canvas>
+    <p class="zone" id="zone" aria-live="polite"></p>
+    <button class="snd" id="snd" type="button" aria-pressed="false"></button>
+    <canvas class="wake" id="wake" width="112" height="224" aria-hidden="true"></canvas>
+    <p class="hint" id="hint" hidden></p>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <div class="steer" id="steer" hidden>
+      <button type="button" id="sl" aria-label="Steer left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" id="sr" aria-label="Steer right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <section class="card" id="card" aria-label="Lesson">
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div id="screen"></div>
+  </section>
+</div>
+</div>
+
+<script type="module">
+{
+/* Every fact on this page is listed, with its book and entry code, on the book's Sources page (sources.html#ch1). */
+
+/* ===================== Icons ===================== */
+const ICON = {
+  chaos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14l3-6 3 9 3-11 3 10 3-7 3 5 2-2"/></svg>',
+  flow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 9c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 15c3-3 5 3 8 0s5 3 8 0 3 0 4 0"/></svg>',
+  rig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 12h18M3 16h18"/></svg>',
+  on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+  off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+};
+const ZONES = {
+  chaosBank: ['Chaos bank', 'chaos', '#A54A2A'], toChaos: ['Toward chaos', 'chaos', '#A54A2A'],
+  flow: ['In the flow', 'flow', '#1E4D47'],
+  toRig: ['Toward rigidity', 'rig', '#5E6A66'], rigBank: ['Rigidity bank', 'rig', '#5E6A66'],
+};
+
+/* ===================== The boat (shared by the 3D and flat views) ===================== */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sim = {
+  t: 0, bx: 0, target: 0, keyDir: 0, drift: false, steer: true, auto: null,
+  speed: 6, chaosP: 0, rigP: 0, zone: 'flow', path: [], pathT: 0,
+  bankSide: 0, bankFor: 0, bankFired: 0, onBank: null,
+  buoys: [], onBuoy: null,
+};
+function zoneOf(x) { return x < -0.85 ? 'chaosBank' : x < -0.4 ? 'toChaos' : x > 0.85 ? 'rigBank' : x > 0.4 ? 'toRig' : 'flow'; }
+function step(dt) {
+  sim.t += dt;
+  if (sim.auto) { sim.target = sim.auto.x; }
+  else {
+    if (sim.drift) sim.target += (0.2 * Math.sin(sim.t * 0.53) + 0.13 * Math.sin(sim.t * 1.37 + 2)) * dt;
+    if (sim.steer) sim.target += sim.keyDir * 1.4 * dt;
+  }
+  sim.target = clamp(sim.target, -1, 1);
+  const ease = sim.auto ? 2.2 : (sim.rigP > 0.35 ? 1.3 : 3.4);
+  sim.bx += (sim.target - sim.bx) * Math.min(1, ease * dt);
+  sim.chaosP = clamp((-sim.bx - 0.3) / 0.6, 0, 1);
+  sim.rigP = clamp((sim.bx - 0.3) / 0.6, 0, 1);
+  sim.speed = 6 + 4 * sim.chaosP - 4.4 * sim.rigP;
+  const z = zoneOf(sim.bx);
+  if (z !== sim.zone) { sim.zone = z; showZone(); }
+  sim.pathT += dt;
+  if (sim.pathT > 0.12) { sim.pathT = 0; sim.path.push(sim.bx); if (sim.path.length > 5000) sim.path.shift(); }
+  const side = sim.bx < -0.85 ? -1 : sim.bx > 0.85 ? 1 : 0;
+  if (side !== sim.bankSide) { sim.bankSide = side; sim.bankFor = 0; sim.bankFired = 0; }
+  else if (side) { sim.bankFor += dt; if (sim.bankFor > 0.5 && !sim.bankFired) { sim.bankFired = 1; if (sim.onBank && !sim.auto) sim.onBank(side); } }
+  for (const b of sim.buoys) {
+    if (b.got) continue;
+    b.d -= sim.speed * dt;
+    if (b.d < 0.6) {
+      if (Math.abs(sim.bx - b.x) < 0.19) { b.got = true; if (sim.onBuoy) sim.onBuoy(b); }
+      else b.d += 70;
+    }
+  }
+  audio.mix();
+}
+function autopilot(x, ms) { sim.auto = { x }; return new Promise((r) => setTimeout(() => { r(); }, ms)); }
+function release() { sim.auto = null; }
+
+/* ===================== Overlays: zone, wake, toast, hint ===================== */
+const $ = (s) => document.querySelector(s);
+const zoneEl = $('#zone'), wake = $('#wake'), toastEl = $('#toast'), hintEl = $('#hint');
+function showZone() {
+  const [label, icon, color] = ZONES[sim.zone];
+  zoneEl.innerHTML = ICON[icon] + '<span></span>';
+  zoneEl.querySelector('span').textContent = label;
+  zoneEl.querySelector('svg').style.color = color;
+}
+showZone();
+let toastTimer = 0;
+function toast(html, ms = 7000) { toastEl.innerHTML = html; toastEl.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.hidden = true; }, ms); }
+function hint(text) { hintEl.textContent = text || ''; hintEl.hidden = !text; }
+function drawRiverMap(cv, samples, opts = {}) {
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height, pad = W * 0.16;
+  g.clearRect(0, 0, W, H);
+  const xOf = (b) => pad + (b + 1) / 2 * (W - 2 * pad);
+  g.lineWidth = Math.max(1.5, W / 60); g.strokeStyle = '#A54A2A';
+  g.beginPath(); for (let y = 0; y <= H; y += H / 18) { const j = ((y * 7919) % 13) / 13 - 0.5; g.lineTo(pad - W * 0.06 + j * W * 0.07, y); } g.stroke();
+  g.strokeStyle = '#5E6A66'; g.beginPath(); g.moveTo(W - pad + W * 0.04, 0); g.lineTo(W - pad + W * 0.04, H); g.stroke();
+  g.setLineDash([W / 30, W / 30]); g.strokeStyle = 'rgba(30,77,71,.35)'; g.lineWidth = Math.max(1, W / 120);
+  g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.stroke(); g.setLineDash([]);
+  const n = samples.length; if (!n) return;
+  g.strokeStyle = '#C2603A'; g.lineWidth = Math.max(2, W / 40); g.lineJoin = 'round'; g.lineCap = 'round';
+  g.beginPath();
+  samples.forEach((b, i) => { const y = H - 6 - (i / Math.max(1, n - 1)) * (H - 12); i ? g.lineTo(xOf(b), y) : g.moveTo(xOf(b), y); });
+  g.stroke();
+  const last = samples[n - 1]; g.fillStyle = '#1E4D47'; g.beginPath(); g.arc(xOf(last), 6 + W / 40, W / 18, 0, Math.PI * 2); g.fill();
+  if (opts.labels) {
+    g.fillStyle = '#1B2422'; g.font = `700 ${Math.round(W / 16)}px "Atkinson Hyperlegible", sans-serif`; g.textAlign = 'center';
+    g.textAlign = 'left'; g.fillText('Chaos', pad + W * 0.03, H - 10);
+    g.textAlign = 'right'; g.fillText('Rigidity', W - pad - W * 0.03, H - 10);
+  }
+}
+
+/* ===================== Sound: a small choir and a river (off until asked for) ===================== */
+const audio = {
+  ctx: null, on: false, voices: [], noise: null, master: null, mode: 'river', choirMode: 'linked', hold: 0,
+  chord: [130.81, 196.0, 261.63, 329.63, 392.0],
+  start() {
+    if (this.ctx) return;
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    const ctx = this.ctx = new C();
+    this.master = ctx.createGain(); this.master.gain.value = 0; this.master.connect(ctx.destination);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; lp.connect(this.master);
+    this.voices = this.chord.map((f) => { const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; const g = ctx.createGain(); g.gain.value = 0.14; o.connect(g); g.connect(lp); o.start(); return { o, g, f }; });
+    const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = 0.7;
+    const ng = ctx.createGain(); ng.gain.value = 0; src.connect(bp); bp.connect(ng); ng.connect(this.master); src.start();
+    this.noise = ng;
+  },
+  set(on) {
+    this.on = on;
+    if (on) { this.start(); if (!this.ctx) return; this.ctx.resume(); }
+    if (this.ctx) this.master.gain.setTargetAtTime(on ? 0.5 : 0, this.ctx.currentTime, 0.2);
+  },
+  mix() {
+    if (!this.on || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    if (now < this.hold) return;
+    this.hold = now + 0.12;
+    let freqs, noise = 0, level = 1;
+    if (this.mode === 'choir') {
+      const m = this.choirMode;
+      freqs = m === 'same' ? this.chord.map(() => 196) : m === 'own' ? this.chord.map(() => 140 + Math.random() * 300) : this.chord;
+      noise = 0;
+    } else {
+      const c = sim.chaosP, r = sim.rigP;
+      freqs = this.chord.map((f) => f * (1 + (Math.random() - 0.5) * 0.18 * c));
+      freqs = freqs.map((f) => f + (130.81 - f) * r);
+      noise = 0.55 * c * c; level = 1 - 0.6 * r;
+    }
+    this.voices.forEach((v, i) => { v.o.frequency.setTargetAtTime(freqs[i], now, this.mode === 'choir' && this.choirMode === 'own' ? 0.05 : 0.25); v.g.gain.setTargetAtTime(0.14 * level, now, 0.3); });
+    this.noise.gain.setTargetAtTime(noise, now, 0.3);
+  },
+  ding() {
+    if (!this.on || !this.ctx) return;
+    const ctx = this.ctx, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 784; o.type = 'sine';
+    g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+    o.connect(g); g.connect(this.master); o.start(); o.stop(ctx.currentTime + 0.65);
+  },
+};
+const sndBtn = $('#snd');
+function paintSnd() { sndBtn.innerHTML = (audio.on ? ICON.on : ICON.off) + `<span>${audio.on ? 'Sound on' : 'Sound off'}</span>`; sndBtn.setAttribute('aria-pressed', String(audio.on)); }
+paintSnd();
+sndBtn.addEventListener('click', () => { audio.set(!audio.on); paintSnd(); });
+
+/* ===================== Steering input ===================== */
+const view = $('#view');
+let drag = null;
+view.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button,.toast')) return;
+  drag = { x: e.clientX, t: sim.target, id: e.pointerId };
+  view.setPointerCapture(e.pointerId);
+});
+view.addEventListener('pointermove', (e) => {
+  if (!drag || !sim.steer || sim.auto) return;
+  const w = view.clientWidth;
+  sim.target = clamp(drag.t + (e.clientX - drag.x) / (w * (w < 600 ? 0.28 : 0.4)), -1, 1);
+});
+const endDrag = () => { drag = null; };
+view.addEventListener('pointerup', endDrag); view.addEventListener('pointercancel', endDrag);
+addEventListener('keydown', (e) => {
+  if (e.target.closest && e.target.closest('textarea,input')) return;
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { sim.keyDir = -1; e.preventDefault(); }
+  if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { sim.keyDir = 1; e.preventDefault(); }
+});
+addEventListener('keyup', (e) => { if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].includes(e.key)) sim.keyDir = 0; });
+for (const [id, dir] of [['#sl', -1], ['#sr', 1]]) {
+  const b = $(id);
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); sim.keyDir = dir; b.setPointerCapture(e.pointerId); });
+  const stop = () => { sim.keyDir = 0; };
+  b.addEventListener('pointerup', stop); b.addEventListener('pointercancel', stop); b.addEventListener('lostpointercapture', stop);
+}
+const steerEl = $('#steer');
+function canSteer(on) { sim.steer = on; steerEl.hidden = !on; }
+
+/* ===================== The lesson card ===================== */
+const card = $('#card'), screenEl = $('#screen'), dotsEl = $('#dots');
+const STAGES = ['scene', 'choir', 'step1', 'step2', 'step3', 'challenge', 'end'];
+const S = { i: 0, first: null, choir: null, banks: { '-1': false, '1': false }, faces: [], m: 0, placed: [], judged: [] };
+function dots(stage) { dotsEl.innerHTML = STAGES.map((s, i) => `<i class="${i <= STAGES.indexOf(stage) ? 'on' : ''}"></i>`).join(''); }
+function render(html, stage) {
+  dots(stage);
+  screenEl.innerHTML = html;
+  card.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+function on(sel, ev, fn) { screenEl.querySelectorAll(sel).forEach((n) => n.addEventListener(ev, fn)); }
+const backBtn = (to) => `<button class="link back" type="button" data-back="${to}">Back</button>`;
+function bindBack() { on('[data-back]', 'click', (e) => go(e.currentTarget.dataset.back)); }
+
+/* ---------- Scene: 7:42 a.m. ---------- */
+function scene() {
+  sim.drift = false; canSteer(false); sim.buoys = []; audio.mode = 'river'; hint('');
+  render(`
+    <h2>7:42 in the morning</h2>
+    <p>Nobody's ready. A shoe is missing. Someone can't find their lunch. You've said “let's go” four times, a little louder each time.</p>
+    <div class="try"><b>What happens next?</b>
+      <div class="opts">
+        <button class="opt" type="button" data-pick="-1">${ICON.chaos}<span>Your voice goes up. A door slams. Everyone's upset, you too.</span></button>
+        <button class="opt" type="button" data-pick="1">${ICON.rig}<span>You go quiet. “Fine. Whatever.” You stop talking and just drive.</span></button>
+      </div>
+      <p class="fb" id="fb"></p>
+    </div>
+    <div class="row"><button class="btn" id="go" type="button" disabled>Why does it swing?</button></div>
+  `, 'scene');
+  on('[data-pick]', 'click', async (e) => {
+    const side = +e.currentTarget.dataset.pick;
+    S.first = side;
+    screenEl.querySelectorAll('[data-pick]').forEach((b) => { b.disabled = true; b.setAttribute('aria-pressed', String(b === e.currentTarget)); });
+    const fb = $('#fb');
+    fb.textContent = 'Watch the boat.';
+    await autopilot(side * 0.97, still ? 1200 : 2600);
+    fb.textContent = 'And by 9:15, the other one.';
+    await autopilot(-side * 0.97, still ? 1200 : 2800);
+    await autopilot(0, 1600);
+    release();
+    fb.innerHTML = `Most mornings swing like this. Everyone moves between these two banks every day, and some days we zigzag between them.`;
+    $('#go').disabled = false;
+  });
+  on('#go', 'click', () => go('choir'));
+}
+
+/* ---------- Start from what everyone knows: a choir ---------- */
+let choirRaf = 0;
+function choir() {
+  canSteer(false); sim.drift = false; audio.mode = 'choir'; audio.choirMode = 'linked'; S.choir = null;
+  render(`
+    <h2>Start with a choir</h2>
+    <p class="key">Five voices. Try each way of singing and listen (or watch) for the difference.</p>
+    <canvas class="choir" id="ch" width="600" height="240" role="img" aria-label="Five voices drawn as lines"></canvas>
+    <div class="opts">
+      <button class="opt" type="button" data-cm="same" aria-pressed="false">${ICON.rig}<span>Everyone sings the same note</span></button>
+      <button class="opt" type="button" data-cm="own" aria-pressed="false">${ICON.chaos}<span>Everyone sings their own thing</span></button>
+      <button class="opt" type="button" data-cm="linked" aria-pressed="true">${ICON.flow}<span>Each voice different, all in time</span></button>
+    </div>
+    <p class="fb" id="cfb"></p>
+    <div class="try"><b>Which one makes harmony?</b>
+      <div class="opts">
+        <button class="opt" type="button" data-q="same">The same note</button>
+        <button class="opt" type="button" data-q="own">Their own thing</button>
+        <button class="opt" type="button" data-q="linked">Different, all in time</button>
+      </div>
+      <p class="fb" id="qfb"></p>
+    </div>
+    <div class="row"><button class="btn" id="go" type="button" disabled>What's that got to do with me?</button>${backBtn('scene')}</div>
+  `, 'choir');
+  const say = {
+    same: 'One flat line. Nobody is different, so there is nothing to blend into harmony.',
+    own: 'Noise. Everyone is different, but nothing links them.',
+    linked: 'Harmony. Each voice keeps its own part, and they move together.',
+  };
+  const cfb = $('#cfb'); cfb.textContent = say.linked + (audio.on ? '' : ' Turn sound on above the river to hear it.');
+  on('[data-cm]', 'click', (e) => {
+    audio.choirMode = e.currentTarget.dataset.cm; audio.hold = 0;
+    screenEl.querySelectorAll('[data-cm]').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+    cfb.textContent = say[audio.choirMode];
+  });
+  on('[data-q]', 'click', (e) => {
+    const a = e.currentTarget.dataset.q;
+    screenEl.querySelectorAll('[data-q]').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+    $('#qfb').innerHTML = a === 'linked'
+      ? `Yes. Each voice stays its own, and the voices link up. That is how harmony comes out of a choir, and it is Siegel's own picture of integration.`
+      : `Not quite. ${a === 'same' ? 'All on one note is sameness. Siegel calls that the pull toward rigidity.' : 'Everyone on their own is all novelty. Siegel calls that the pull toward chaos.'} Harmony sits between the two.`;
+    $('#go').disabled = false;
+  });
+  on('#go', 'click', () => go('step1'));
+  bindBack();
+  const cv = $('#ch'), g = cv.getContext('2d');
+  const cols = ['#1E4D47', '#C2603A', '#2E6B62', '#A54A2A', '#47524F'];
+  const rnd = cols.map(() => [Math.random() * 6, 0.6 + Math.random() * 2.4, Math.random() * 30]);
+  cancelAnimationFrame(choirRaf);
+  const draw = (ms) => {
+    if (!cv.isConnected) return;
+    const t = still ? 0 : ms / 1000, W = cv.width, H = cv.height, m = audio.choirMode;
+    g.clearRect(0, 0, W, H); g.lineWidth = 5; g.lineCap = 'round';
+    cols.forEach((c, i) => {
+      g.strokeStyle = c; g.beginPath();
+      for (let x = 0; x <= W; x += 6) {
+        let y;
+        if (m === 'same') y = H / 2 + Math.sin(x / 40 + t * 2) * 3;
+        else if (m === 'own') { const [p, f, a] = rnd[i]; y = H / 2 + Math.sin(x / (18 * f) + t * f * 3 + p) * a + Math.sin(x / 9 + t * 7 * f) * 8 + (i - 2) * 10; }
+        else y = 34 + i * ((H - 68) / 4) + Math.sin(x / 46 - t * 2.2) * 12;
+        x ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.stroke();
+    });
+    choirRaf = requestAnimationFrame(draw);
+  };
+  choirRaf = requestAnimationFrame(draw);
+}
+
+/* ---------- Step 1: different AND linked ---------- */
+function step1() {
+  audio.mode = 'river'; canSteer(true); sim.drift = false;
+  render(`
+    <h2>Step 1: Different and linked</h2>
+    <p class="key">Integration means two things at once: the parts stay different, and the parts get linked.</p>
+    <p>A fruit salad, not a smoothie. Linking doesn't blend the parts away.</p>
+    <p>And this river is only a picture. Integration itself is a real process in your brain and in your relationships.</p>
+    <ul class="faces">
+      <li><b>Brain</b>A band of fibers, the corpus callosum, links the left and right sides of your brain, which stay different and work differently.</li>
+      <li><b>Brain</b>Just behind your forehead, the middle prefrontal area links your thinking brain, feeling brain, body and even other people.</li>
+      <li><b>People</b>Between people, you honor each other's differences, then link through understanding.</li>
+    </ul>
+    <div class="aha"><b>I had no idea</b><p>When mathematicians explained this process to Siegel, he asked what they called it. They had no name for it. He suggested “integration”; they asked him not to, because in math it means adding things up until the differences vanish. He kept the everyday word anyway.</p></div>
+    <div class="try"><b>Try it: which family is integrated?</b>
+      <div class="opts">
+        <button class="opt" type="button" data-f="a">Everyone has to think the same way. No other opinions.</button>
+        <button class="opt" type="button" data-f="b">Everyone does their own thing. Nobody really talks.</button>
+        <button class="opt" type="button" data-f="c">Each person says what they think, and they really listen to each other.</button>
+      </div>
+      <p class="fb" id="ffb"></p>
+    </div>
+    <div class="row"><button class="btn" id="go" type="button" disabled>Now take the paddle</button>${backBtn('choir')}</div>
+  `, 'step1');
+  const fb = {
+    a: 'Linked, but nobody gets to be different. That is the smoothie.',
+    b: 'Everyone is different, but nothing links them.',
+    c: `Yes. Everyone stays themselves, and they connect. Different and linked.`,
+  };
+  on('[data-f]', 'click', (e) => {
+    const k = e.currentTarget.dataset.f;
+    screenEl.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+    $('#ffb').innerHTML = (k === 'c' ? '' : 'Not quite. ') + fb[k];
+    $('#go').disabled = false;
+  });
+  on('#go', 'click', () => go('step2'));
+  bindBack();
+}
+
+/* ---------- Step 2: the two banks ---------- */
+const BANK = {
+  '-1': `<b>Chaos bank</b> Out of control, wild, overwhelming, unpredictable. In real life: feelings out of control, acting on impulse, memories that barge in.`,
+  '1': `<b>Rigidity bank</b> Stuck, unchanging, boring, completely predictable. In real life: a shut-down mood, less life in you, feeling stuck, or needing control and refusing to bend.`,
+};
+function step2() {
+  audio.mode = 'river'; canSteer(true); sim.drift = true; S.banks = { '-1': false, '1': false };
+  hint(matchMedia('(pointer: coarse)').matches ? 'Drag left or right to steer' : 'Steer with the arrow keys, or drag');
+  setTimeout(() => hint(''), 4500);
+  render(`
+    <h2>Step 2: Lose it, and you drift</h2>
+    <p class="key">When parts stop being different, or stop linking, the flow drifts toward one of two banks: chaos or rigidity.</p>
+    <div class="try"><b>Try it: steer to each bank</b>
+      <p>${matchMedia('(pointer: coarse)').matches ? 'Drag left or right on the river, or use the arrows.' : 'Use the arrow keys, drag on the river, or the arrow buttons.'} Feel what each bank is like.</p>
+      <ul class="check"><li id="c-1">The chaos bank (left)</li><li id="c1">The rigidity bank (right)</li></ul>
+      <div id="banks"></div>
+    </div>
+    <div class="aha" id="aha" hidden><b>I had no idea</b><p>Siegel noticed his clients' suffering seemed to fall into chaos, rigidity or both. He checked the big manual of mental health diagnoses, and nearly every symptom fit. When he later found the same pattern in the math of complex systems, he shouted so loudly early one morning that he woke the house.</p></div>
+    <div class="row"><button class="btn" id="go" type="button" disabled>So where's the good part?</button><button class="link" id="skip" type="button">Skip steering</button>${backBtn('step1')}</div>
+  `, 'step2');
+  const banksEl = $('#banks');
+  const done = () => { $('#go').disabled = false; $('#aha').hidden = false; $('#skip').hidden = true; };
+  sim.onBank = (side) => {
+    const k = String(side);
+    if (S.banks[k]) return;
+    S.banks[k] = true;
+    $('#c' + k).classList.add('done');
+    const p = document.createElement('p'); p.className = 'fb bank'; p.innerHTML = BANK[k]; banksEl.append(p);
+    if (S.banks['-1'] && S.banks['1']) {
+      done();
+      toast(`<b>A picnic on the bank is fine</b>Short visits to either bank are normal. The trouble is getting stuck there for days or weeks.`, 9000);
+    }
+  };
+  on('#skip', 'click', () => { ['-1', '1'].forEach((k) => { if (!S.banks[k]) { S.banks[k] = true; $('#c' + k).classList.add('done'); const p = document.createElement('p'); p.className = 'fb bank'; p.innerHTML = BANK[k]; banksEl.append(p); } }); done(); });
+  on('#go', 'click', () => { sim.onBank = null; go('step3'); });
+  bindBack();
+}
+
+/* ---------- Step 3: FACES in the middle ---------- */
+const FACES = [
+  ['F', 'Flexible', 'able to change fluidly', 'IPCP-0055'],
+  ['A', 'Adaptive', 'changing well as things change', 'IPCP-0056'],
+  ['C', 'Coherent', 'holding together, resilient over time', 'IPCP-0057'],
+  ['E', 'Energized', 'full of life', 'IPCP-0058'],
+  ['S', 'Stable', 'reliable, without being rigid', 'IPCP-0059'],
+];
+function step3() {
+  audio.mode = 'river'; canSteer(true); sim.drift = true; S.faces = [];
+  sim.buoys = FACES.map(([L], i) => ({ L, x: [0, -0.16, 0.14, -0.1, 0.1][i], d: 22 + i * 15, got: false }));
+  hint('Steer through the five markers');
+  setTimeout(() => hint(''), 4000);
+  render(`
+    <h2>Step 3: The middle is FACES</h2>
+    <p class="key">In the middle of the river, the flow has five qualities. Their first letters spell FACES.</p>
+    <div class="try"><b>Try it: steer through the five markers down the middle</b>
+      <div class="letters" id="lt">${FACES.map(([L]) => `<span data-l="${L}">${L}</span>`).join('')}</div>
+      <ul class="faces" id="fl"></ul>
+    </div>
+    <div class="try" id="fq" hidden><b>Quick check: which quality means steady, but not stuck?</b>
+      <div class="opts" style="grid-template-columns:repeat(5,minmax(0,1fr))">${FACES.map(([L, w]) => `<button class="opt" type="button" data-s="${L}" aria-label="${w}" style="justify-content:center;font:700 20px var(--hf)">${L}</button>`).join('')}</div>
+      <p class="fb" id="sfb"></p>
+    </div>
+    <div class="row"><button class="btn" id="go" type="button" disabled>Take the challenge</button><button class="link" id="skip" type="button">Skip steering</button>${backBtn('step2')}</div>
+  `, 'step3');
+  const fl = $('#fl');
+  const add = (L) => {
+    if (S.faces.includes(L)) return;
+    S.faces.push(L);
+    const f = FACES.find((x) => x[0] === L);
+    screenEl.querySelector(`[data-l="${L}"]`).classList.add('got');
+    const li = document.createElement('li'); li.innerHTML = `<b>${f[0]}</b>${f[1]}: ${f[2]}.`; fl.append(li);
+    if (S.faces.length === 5) { $('#fq').hidden = false; $('#skip').hidden = true; }
+  };
+  sim.onBuoy = (b) => { audio.ding(); add(b.L); };
+  on('#skip', 'click', () => { FACES.forEach(([L]) => add(L)); sim.buoys = []; });
+  on('[data-s]', 'click', (e) => {
+    const k = e.currentTarget.dataset.s;
+    screenEl.querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+    $('#sfb').innerHTML = k === 'S' ? `Yes. Stable: reliable, without being rigid.` : `Not quite. Look for the one that is reliable without being rigid.`;
+    if (k === 'S') $('#go').disabled = false;
+  });
+  on('#go', 'click', () => { sim.onBuoy = null; sim.buoys = []; go('challenge'); });
+  bindBack();
+}
+
+/* ---------- Challenge: six moments ---------- */
+const PLACES = [['-1', 'Chaos bank', 'chaos'], ['0', 'In the flow', 'flow'], ['1', 'Rigidity bank', 'rig']];
+const MOMENTS = [
+  { t: `The car is out of gas. You yell at the steering wheel, then at whoever is closest.`, a: '-1', ok: ['-1'],
+    book: `Chaos bank. Feelings out of control and acting on impulse.`, look: `out of control, impulse, can't stop it` },
+  { t: `Someone suggests packing lunches the night before. “No. We do it the way we've always done it.”`, a: '1', ok: ['1'],
+    book: `Rigidity bank. Unwilling to adapt or compromise: stuck and predictable.`, look: `stuck, won't bend, same as always` },
+  { t: `The bus is late. You feel the frustration, say “Okay, plan B,” and drive instead.`, a: '0', ok: ['0'],
+    book: `In the flow. You felt it, and you changed course: flexible and adaptive.`, look: 'felt it, adjusted, changed plans' },
+  { t: `After drop-off you sit in the parked car. You can't make yourself go in. Everything feels flat and grey.`, a: '1', ok: ['1'],
+    book: `Rigidity bank. A shut-down mood, less life in you, feeling stuck.`, look: 'shut down, flat, stuck' },
+  { t: `You snap at a coworker over nothing, then replay it in your head all morning.`, a: '-1', ok: ['-1'],
+    book: `Chaos bank. An outburst, then thoughts that keep barging in.`, look: 'outburst, replaying, thoughts barging in' },
+  { t: `You vent to a friend for two minutes, laugh about it, and get on with your day.`, a: '0', ok: ['0', '-1'],
+    book: `In the flow, after a quick picnic on the chaos bank. Short visits to a bank are normal; the trouble is getting stuck there for days or weeks.`, look: 'a short visit, then back in the boat' },
+];
+function challenge() {
+  canSteer(false); sim.drift = false; sim.buoys = [];
+  render(`
+    <h2>Challenge: six moments</h2>
+    <p class="key">Place each moment on the river. Then say why, in your own words, and compare with the book.</p>
+    <p>Nothing you type is saved or sent anywhere.</p>
+    <div class="aha"><b>Here's one done for you</b><p>“Your voice goes up. A door slams.” Placed: chaos bank. Why: feelings out of control, acting on impulse.</p></div>
+    <div class="row"><button class="btn" id="go" type="button">Start</button>${backBtn('step3')}</div>
+  `, 'challenge');
+  S.m = 0; S.placed = []; S.judged = [];
+  on('#go', 'click', () => moment());
+  bindBack();
+}
+function moment() {
+  const k = S.m, M = MOMENTS[k];
+  autopilot(0, 1).then(() => {});
+  render(`
+    <h2>Moment ${k + 1} of 6</h2>
+    <p class="moment">${M.t}</p>
+    <div class="try"><b>Where is this on the river?</b>
+      <div class="place">${PLACES.map(([v, l, ic]) => `<button class="opt" type="button" data-p="${v}" aria-pressed="false">${ICON[ic]}<span>${l}</span></button>`).join('')}</div>
+    </div>
+    <label class="try" style="display:block"><b>Why? Say it in your own words</b><textarea class="say" id="why" placeholder="It's here because…"></textarea></label>
+    <div class="row"><button class="btn" id="cmp" type="button" disabled>Compare with the book</button></div>
+    <div class="answer" id="ans" hidden></div>
+  `, 'challenge');
+  let pick = null;
+  on('[data-p]', 'click', (e) => {
+    pick = e.currentTarget.dataset.p;
+    screenEl.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+    autopilot(+pick * 0.95, 1);
+    $('#cmp').disabled = false;
+  });
+  on('#cmp', 'click', () => {
+    const ok = M.ok.includes(pick);
+    const where = { '-1': 'on the chaos bank', '0': 'in the flow', '1': 'on the rigidity bank' };
+    S.placed[k] = ok;
+    const ans = $('#ans'); ans.hidden = false;
+    ans.innerHTML = `
+      <p><b>${pick === M.a ? 'Same place as the book.' : ok ? 'Close. It starts on the chaos bank, then you climb back into the boat.' : `The book places it ${where[M.a]}, not ${where[pick]}.`}</b></p>
+      <p class="fb">${M.book}</p>
+      <p>A good reason mentions something like: <i>${M.look}</i>.</p>
+      <div class="try"><b>Does your reason match?</b><div class="opts" style="grid-template-columns:1fr 1fr"><button class="opt" type="button" data-j="1">Yes, it matches</button><button class="opt" type="button" data-j="0">Not quite</button></div></div>
+    `;
+    $('#cmp').disabled = true;
+    screenEl.querySelectorAll('[data-p]').forEach((b) => { b.disabled = true; if (b.dataset.p === M.a) b.classList.add('right'); });
+    ans.querySelectorAll('[data-j]').forEach((b) => b.addEventListener('click', () => {
+      S.judged[k] = b.dataset.j === '1';
+      S.m++;
+      if (S.m < MOMENTS.length) moment(); else go('end');
+    }));
+    ans.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+  });
+}
+
+/* ---------- End: your morning, and the bridge ---------- */
+function end() {
+  canSteer(true); sim.drift = false; release(); sim.target = 0;
+  const placed = S.placed.filter(Boolean).length, said = S.judged.filter(Boolean).length;
+  render(`
+    <h2>Your morning on the river</h2>
+    <p class="key">You placed ${placed} of 6 where the book does, and ${said} of your reasons matched.</p>
+    <p>Here is the path your boat took through this chapter. Every bend toward a bank, and every way back.</p>
+    <canvas class="map" id="map" width="300" height="400" role="img" aria-label="A map of the river with the path your boat took"></canvas>
+    <ul class="faces">
+      <li><b>1</b>Integration: parts stay different and get linked.</li>
+      <li><b>2</b>Lose it, and you drift to chaos or rigidity.</li>
+      <li><b>3</b>The middle is FACES: flexible, adaptive, coherent, energized, stable.</li>
+    </ul>
+    <p class="bridge">This river runs through something. Where is your mind, anyway?</p>
+    <div class="row">
+      <a class="btn" href="02-triangle.html" data-turn="next" data-num="2" data-title="The Triangle of Well-Being">Next: Chapter 2<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <button class="link" type="button" id="again">Start the chapter again</button>
+    </div>
+    <p><a class="link" href="sources.html#ch1" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></p>
+  `, 'end');
+  const all = sim.path.length > 400 ? sim.path.filter((_, i) => i % Math.ceil(sim.path.length / 400) === 0) : sim.path;
+  drawRiverMap($('#map'), all, { labels: true });
+  on('#again', 'click', () => { sim.path = []; go('scene'); });
+}
+
+const SCREENS = { scene, choir, step1, step2, step3, challenge, end };
+function go(name) {
+  cancelAnimationFrame(choirRaf);
+  release();
+  sim.onBank = null; sim.onBuoy = null; toastEl.hidden = true; hint('');
+  if (name !== 'choir') audio.mode = 'river';
+  if (name !== 'step3') sim.buoys = [];
+  SCREENS[name]();
+}
+
+/* ===================== Main loop + renderers ===================== */
+let renderer3d = null, flat = null, last = performance.now(), wakeT = 0, running = true;
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  step(dt);
+  if (renderer3d) renderer3d.draw(dt); else if (flat) flat.draw(dt);
+  wakeT += dt;
+  if (wakeT > 0.2) { wakeT = 0; drawRiverMap(wake, sim.path.slice(-140)); }
+  if (running) requestAnimationFrame(loop);
+}
+document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(loop); } });
+
+/* Flat view: used only if this device can't draw 3D */
+function makeFlat() {
+  const cv = $('#flat'); cv.hidden = false; $('#gl').hidden = true;
+  const g = cv.getContext('2d'); let off = 0;
+  return {
+    draw(dt) {
+      const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      if (cv.width !== Math.round(r.width * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+      const W = cv.width, H = cv.height, L = W * 0.12, R = W * 0.88;
+      off = (off + sim.speed * dt * 40 * dpr) % (H / 6);
+      g.fillStyle = '#1E4D47'; g.fillRect(0, 0, L, H);
+      g.fillStyle = '#B9BFBB'; g.fillRect(R, 0, W - R, H);
+      g.fillStyle = '#2E6B62'; g.fillRect(L, 0, R - L, H);
+      g.fillStyle = '#9EA8A4'; g.fillRect(L + (R - L) * 0.68, 0, (R - L) * 0.32, H);
+      g.strokeStyle = '#F6F1E7'; g.lineWidth = 3 * dpr;
+      for (let y = -H / 6; y < H; y += H / 6) { g.beginPath(); g.moveTo(L + 10, y + off); g.lineTo(L + (R - L) * 0.25, y + off + 18 * dpr); g.stroke(); }
+      const bx = L + (sim.bx + 1) / 2 * (R - L);
+      g.fillStyle = '#C2603A'; g.beginPath(); g.moveTo(bx, H * 0.62); g.lineTo(bx - 18 * dpr, H * 0.8); g.lineTo(bx + 18 * dpr, H * 0.8); g.closePath(); g.fill();
+    },
+  };
+}
+
+async function make3d() {
+  let T;
+  try { T = await import('../lib/three.module.min.js'); } catch (e) { return null; }
+  const canvas = $('#gl');
+  let renderer;
+  try { renderer = new T.WebGLRenderer({ canvas, antialias: true }); } catch (e) { return null; }
+  if (!renderer.getContext()) return null;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  const CREAM = new T.Color('#F6F1E7'), GREY = new T.Color('#BCC2BF');
+  const scene = new T.Scene(); scene.background = CREAM.clone();
+  scene.fog = new T.Fog(CREAM.clone(), 18, 70);
+  const camera = new T.PerspectiveCamera(60, 1, 0.08, 120);
+  scene.add(camera);
+  scene.add(new T.HemisphereLight(0xffffff, 0x5d6f68, 1.9));
+  const sun = new T.DirectionalLight(0xffffff, 1.3); sun.position.set(3, 9, 4); scene.add(sun);
+
+  const X = 5.4;            // boat x (-1..1) to world units
+  const std = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 1, metalness: 0, flatShading: true }, o));
+
+  /* water: three strips that move at different speeds */
+  function waterTex(kind) {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d');
+    if (kind === 'chaos') {
+      g.fillStyle = '#3A786E'; g.fillRect(0, 0, 128, 256);
+      g.strokeStyle = '#F6F1E7'; g.lineWidth = 3; g.lineCap = 'round';
+      for (let i = 0; i < 26; i++) { const x = Math.random() * 128, y = Math.random() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y + 8); g.lineTo(x - 2, y + 16); g.lineTo(x + 8, y + 24); g.stroke(); }
+    } else if (kind === 'flow') {
+      g.fillStyle = '#2E6B62'; g.fillRect(0, 0, 128, 256);
+      g.strokeStyle = '#4C877C'; g.lineWidth = 2;
+      for (let y = 8; y < 256; y += 22) { g.beginPath(); for (let x = 0; x <= 128; x += 8) g.lineTo(x, y + Math.sin(x / 14 + y) * 3); g.stroke(); }
+    } else {
+      g.fillStyle = '#A3ADA9'; g.fillRect(0, 0, 128, 256);
+      g.strokeStyle = '#B3BCB8'; g.lineWidth = 1;
+      for (let y = 0; y < 256; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(128, y); g.stroke(); }
+    }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.repeat.set(1, 6); return t;
+  }
+  const strips = [['chaos', -X - 0.9, 3.2, 1.9], ['flow', 0, 7.4, 1], ['rig', X + 0.9, 3.2, 0.1]].map(([k, x, w, rate]) => {
+    const tex = waterTex(k);
+    const m = new T.Mesh(new T.PlaneGeometry(w, 130), new T.MeshBasicMaterial({ map: tex, fog: true }));
+    m.rotation.x = -Math.PI / 2; m.position.set(x, 0, -55); scene.add(m);
+    return { tex, rate };
+  });
+  /* the two banks: ground */
+  const gL = new T.Mesh(new T.PlaneGeometry(40, 130), std('#1E4D47')); gL.rotation.x = -Math.PI / 2; gL.position.set(-X - 2.5 - 20, 0.02, -55); scene.add(gL);
+  const gR = new T.Mesh(new T.PlaneGeometry(40, 130), std('#B4BBB7')); gR.rotation.x = -Math.PI / 2; gR.position.set(X + 2.5 + 20, 0.02, -55); scene.add(gR);
+
+  /* bank pieces that scroll past: chaos is jagged and messy, rigidity is straight and repeated */
+  const geo = { rock: new T.DodecahedronGeometry(0.9, 0), slab: new T.BoxGeometry(0.25, 2.2, 1.6), tree: new T.ConeGeometry(0.9, 3.2, 5), wall: new T.BoxGeometry(0.5, 1.6, 7.6), post: new T.BoxGeometry(0.22, 1.4, 0.22), ice: new T.BoxGeometry(2.2, 0.06, 3.4), foam: new T.PlaneGeometry(0.5, 1.6) };
+  const mat = { rock: std('#24332F'), slab: std('#2B5A52'), treeL: std('#2E5E52'), wall: std('#A2ABA7'), post: std('#8C9692'), treeR: std('#86918D'), ice: std('#DCE1DE'), foam: new T.MeshBasicMaterial({ color: '#F6F1E7', fog: true, side: T.DoubleSide }) };
+  const SEG = 8, N = 10, segs = [];
+  const r = (a, b) => a + Math.random() * (b - a);
+  for (let i = 0; i < N; i++) {
+    const s = new T.Group(); s.position.z = -i * SEG; scene.add(s); segs.push(s);
+    const add = (g, m, x, y, z, rx = 0, ry = 0, rz = 0, sc = 1) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.scale.setScalar(sc); s.add(o); return o; };
+    for (let k = 0; k < 2; k++) add(geo.rock, mat.rock, -X - r(2.4, 4.2), r(0.1, 0.5), -r(0, SEG), r(0, 3), r(0, 3), r(0, 3), r(0.6, 1.4));
+    add(geo.slab, mat.slab, -X - r(2.6, 3.4), 0.8, -r(0, SEG), r(-0.5, 0.5), r(0, 3), r(-0.6, 0.6));
+    add(geo.tree, mat.treeL, -X - r(5, 9), 1.5, -r(0, SEG), r(-0.3, 0.3), 0, r(-0.35, 0.35), r(0.8, 1.4));
+    for (let k = 0; k < 3; k++) add(geo.foam, mat.foam, -X - r(-0.6, 2.2), 0.04, -r(0, SEG), -Math.PI / 2, 0, r(-0.6, 0.6));
+    add(geo.wall, mat.wall, X + 3.2, 0.8, -SEG / 2);
+    add(geo.post, mat.post, X + 2.3, 0.7, -SEG / 2);
+    add(geo.tree, mat.treeR, X + 6, 1.6, -2);
+    add(geo.tree, mat.treeR, X + 6, 1.6, -6);
+    add(geo.ice, mat.ice, X + 1.2, 0.03, -SEG / 2);
+  }
+
+  /* the canoe's bow, seen from your seat */
+  const bow = new T.Group();
+  const hullShape = new T.Shape(); hullShape.moveTo(-0.62, 0); hullShape.quadraticCurveTo(-0.58, 1.1, 0, 2.2); hullShape.quadraticCurveTo(0.58, 1.1, 0.62, 0); hullShape.lineTo(-0.62, 0);
+  const inShape = new T.Shape(); inShape.moveTo(-0.5, 0); inShape.quadraticCurveTo(-0.46, 0.95, 0, 1.85); inShape.quadraticCurveTo(0.46, 0.95, 0.5, 0); inShape.lineTo(-0.5, 0);
+  const hull = new T.Mesh(new T.ExtrudeGeometry(hullShape, { depth: 0.16, bevelEnabled: false }), std('#C2603A'));
+  const inner = new T.Mesh(new T.ShapeGeometry(inShape), std('#1E4D47'));
+  hull.rotation.x = -Math.PI / 2; inner.rotation.x = -Math.PI / 2; inner.position.y = 0.17;
+  bow.add(hull, inner); bow.position.set(0, -0.78, -0.35); camera.add(bow);
+
+  /* spray near the chaos bank */
+  const NSP = 140, sp = new Float32Array(NSP * 3), spv = new Float32Array(NSP);
+  for (let i = 0; i < NSP; i++) { sp[i * 3] = r(-4.5, -0.6); sp[i * 3 + 1] = r(0, 1.6); sp[i * 3 + 2] = r(-7, -0.5); spv[i] = r(0.6, 1.6); }
+  const spGeo = new T.BufferGeometry(); spGeo.setAttribute('position', new T.BufferAttribute(sp, 3));
+  const spMat = new T.PointsMaterial({ color: '#FFFFFF', size: 0.07, transparent: true, opacity: 0, depthWrite: false });
+  const spray = new T.Points(spGeo, spMat); scene.add(spray);
+
+  /* FACES markers */
+  function letterTex(L) {
+    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    g.fillStyle = '#F6F1E7'; g.beginPath(); g.arc(64, 64, 60, 0, Math.PI * 2); g.fill();
+    g.lineWidth = 8; g.strokeStyle = '#C2603A'; g.stroke();
+    g.fillStyle = '#1E4D47'; g.font = '700 74px Alegreya, Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(L, 64, 70);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+  }
+  try { await document.fonts.load('700 74px Alegreya'); } catch (e) {}
+  const markers = {};
+  for (const [L] of FACES) {
+    const g = new T.Group();
+    const post = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 1.1, 6), std('#1E4D47')); post.position.y = 0.55;
+    const disc = new T.Sprite(new T.SpriteMaterial({ map: letterTex(L), fog: true })); disc.scale.set(0.9, 0.9, 1); disc.position.y = 1.35;
+    const ring = new T.Mesh(new T.TorusGeometry(0.42, 0.08, 6, 14), std('#C2603A')); ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;
+    g.add(post, disc, ring); g.visible = false; scene.add(g); markers[L] = g;
+  }
+
+  let W = 1, H = 1;
+  function fit() {
+    const rr = view.getBoundingClientRect(); W = Math.max(1, rr.width); H = Math.max(1, rr.height);
+    renderer.setSize(W, H, false); camera.aspect = W / H; camera.fov = W < H ? 74 : 58; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(fit).observe(view); fit();
+
+  let satNow = 1;
+  return {
+    draw(dt) {
+      const sp6 = sim.speed;
+      for (const s of segs) { s.position.z += sp6 * dt; if (s.position.z > SEG) s.position.z -= SEG * N; }
+      strips[0].tex.offset.y += sp6 * dt * strips[0].rate * (1 + sim.chaosP) / 22;
+      strips[1].tex.offset.y += sp6 * dt * strips[1].rate / 22;
+      strips[2].tex.offset.y += sp6 * dt * strips[2].rate / 22;
+      const cx = sim.bx * X;
+      const shake = still ? 0 : sim.chaosP * sim.chaosP;
+      const bob = still ? 0 : Math.sin(sim.t * 1.6) * 0.03 * (1 - sim.rigP);
+      camera.position.set(cx + (Math.random() - 0.5) * 0.12 * shake, 1.25 + bob + (Math.random() - 0.5) * 0.1 * shake, 2);
+      camera.lookAt(cx * 0.92, 0.55, -12);
+      camera.rotateZ((sim.target - sim.bx) * -0.12 + (still ? 0 : (Math.random() - 0.5) * 0.05 * shake));
+      /* rigidity: grey, close fog, drained colour */
+      scene.fog.color.copy(CREAM).lerp(GREY, sim.rigP); scene.background.copy(scene.fog.color);
+      scene.fog.near = 18 - 12 * sim.rigP; scene.fog.far = 70 - 38 * sim.rigP;
+      const sat = 1 - 0.8 * sim.rigP;
+      if (Math.abs(sat - satNow) > 0.02) { satNow = sat; canvas.style.filter = sat < 0.98 ? `saturate(${sat.toFixed(2)})` : ''; }
+      /* chaos: spray */
+      spMat.opacity = 0.85 * sim.chaosP;
+      if (sim.chaosP > 0.02) {
+        const a = spGeo.attributes.position.array;
+        for (let i = 0; i < NSP; i++) {
+          a[i * 3 + 1] += spv[i] * dt * (still ? 0.3 : 1.6); a[i * 3 + 2] += sp6 * dt * 0.6;
+          if (a[i * 3 + 1] > 1.8 || a[i * 3 + 2] > 1) { a[i * 3] = cx - X + r(-4.5, -0.4) + X; a[i * 3 + 1] = 0; a[i * 3 + 2] = r(-7, -1); }
+        }
+        spray.position.x = 0; spGeo.attributes.position.needsUpdate = true;
+      }
+      /* markers */
+      for (const [L, m] of Object.entries(markers)) {
+        const b = sim.buoys.find((q) => q.L === L);
+        m.visible = !!(b && !b.got && b.d < 60);
+        if (m.visible) m.position.set(b.x * X, 0, -b.d + 2);
+      }
+      renderer.render(scene, camera);
+    },
+  };
+}
+
+/* start */
+go('scene');
+requestAnimationFrame(loop);
+make3d().then((r) => { if (r) renderer3d = r; else flat = makeFlat(); }).catch(() => { flat = makeFlat(); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 22: The Nine Patterns</title>
+<meta name="claude:search" content="Chapter 22 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: the nine personality patterns of his Personality Palette (mapping, harmonizing, directing, immersing, producing, caregiving, preparing, questioning, seeking). A 3D campsite by a river with nine campers: switch each between its stuck level and its gifts level, and X-ray it to see the need that drives it, where its attention goes and how it handles feeling. Extras: bridges between patterns, the palette folded into a circle, a name game and nine gifts on one table. Ends with look-alike patterns told apart by why, not what, and a no-but to yes-and growth edge.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 22 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flat text{font-family:var(--tf)}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 18 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.lk a{display:inline-flex;align-items:center;min-height:44px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b,.moment p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.moment{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.moment .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 4px!important}
+.moment p{font-size:16px}
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.choice{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.ideas{display:grid;gap:6px;margin:8px 0}
+.ideas .opt{display:block;text-align:left;min-height:52px;padding:8px 12px}
+.ideas .opt b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.ideas .opt small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.ideas .opt[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.fact{display:flex;gap:12px;align-items:flex-start}
+.fact .num{flex:none;font:700 34px/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums;min-width:62px}
+
+
+/* Chapter 22's own pieces */
+:root{--na:#A84E2C;--nb:#835E12;--nc:#355F86;--nm:#6E5A9A}
+:root[data-theme=dark]{--na:#EBA584;--nb:#E6C67E;--nc:#A3C6E6;--nm:#C7B6EC}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--na:#EBA584;--nb:#E6C67E;--nc:#A3C6E6;--nm:#C7B6EC}}
+.full .scene{background:#E4EDE6}
+:root[data-theme=dark] .full .scene{background:#11201E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#11201E}}
+.nd{font-weight:700;white-space:nowrap}
+.nd.a{color:var(--na)}.nd.b{color:var(--nb)}.nd.c{color:var(--nc)}
+.lab.a{border-color:#C2603A;color:var(--na)}.lab.b{border-color:#C9922A;color:var(--nb)}.lab.c{border-color:#4F7CA8;color:var(--nc)}
+.lab.on{border-width:2.5px;box-shadow:0 0 0 3px rgba(194,96,58,.18)}
+.lab.say{font:700 15px/1.25 var(--hf);padding:6px 12px;border-radius:12px;white-space:normal;max-width:220px;text-align:center}
+.lab.xr{font:700 12px/1.2 var(--tf);border-radius:8px;border-style:dashed;white-space:normal;max-width:150px;text-align:center}
+@media(max-width:860px){.lab.say{font-size:13px;max-width:170px;padding:4px 9px}.lab.xr{font-size:11px;max-width:120px}}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px!important}
+.pmeta span{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px/1.2 var(--tf);color:var(--soft)}
+.pmeta span i{width:10px;height:10px;border-radius:50%}
+.pmeta .a i{background:#C2603A}.pmeta .b i{background:#D29A2E}.pmeta .c i{background:#4F7CA8}
+.pmeta .md{color:var(--head)}
+.lvl{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0 12px;min-height:70px}
+.lvl p{margin:0!important;font-size:16px}
+.lvl .lh{display:block;font:700 15px/1.2 var(--tf);color:var(--claytext);margin-bottom:4px}
+.edge{border:2px solid var(--clay);border-radius:14px;padding:10px 14px;margin:10px 0}
+.edge b{display:block;font:700 15px/1.2 var(--tf);color:var(--claytext);margin-bottom:2px}
+.edge p{margin:0!important;font:700 18px/1.35 var(--hf);color:var(--head)}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.row2 .seg{margin:0}
+.xbtn[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.pal{display:grid;grid-template-columns:86px repeat(3,minmax(0,1fr));gap:4px;margin:10px 0;font-size:14px}
+.pal>span,.pal>button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:4px;border-radius:8px;line-height:1.2}
+.pal .h{font-weight:700;color:var(--soft)}
+.pal .r{font-weight:700;align-items:flex-start}
+.pal .r.a{color:var(--na)}.pal .r.b{color:var(--nb)}.pal .r.c{color:var(--nc)}
+.pal .cell{border:1.5px solid var(--line);background:transparent;font:700 14px/1.2 var(--tf);color:var(--head);cursor:pointer}
+.pal span.cell{cursor:default}
+.pal .cell small{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}
+.pal .cell.on{border-color:var(--clay);background:var(--panel);color:var(--claytext)}
+.pal .cell.lean{border-style:dashed;border-color:var(--clay)}
+.pal .cell.got{border-color:var(--head);background:var(--panel)}
+.pal .cell.wrong{border-color:var(--clay)}
+@media(max-width:420px){.pal{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.pal>span:first-child{display:none}.pal .r{grid-column:1/-1;min-height:0;padding:6px 2px 0;align-items:flex-start}.pal>button,.pal>span.cell{padding:3px}}
+.leg{display:grid;gap:6px;margin:8px 0;padding:0;list-style:none}
+.leg li{display:flex;align-items:center;gap:10px;font-size:16px}
+.leg i{flex:none;width:26px;height:6px;border-radius:3px}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.names .opt{width:auto;min-height:44px;padding:6px 12px;font-weight:700;font-size:15px}
+.names .opt.a{color:var(--na)}.names .opt.b{color:var(--nb)}.names .opt.c{color:var(--nc)}
+.why{border-left:3px solid var(--clay);padding:4px 0 4px 12px;margin:8px 0}
+.why p{margin:0!important;font-size:16px}
+.who2{display:grid;gap:10px;margin:8px 0}
+.who2 .pp{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.who2 .pp>b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:4px}
+.who2 .pp>p{font-size:16px;margin:0 0 6px!important}
+.who2 .pp .try{margin:8px 0 0;padding:10px 12px}
+.who2 .pp.solved{border-color:var(--head)}
+.tally{margin:0 0 6px}
+.gift{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline;margin:6px 0}
+.gift b{font:700 15px/1.2 var(--tf)}
+.gift span{font-size:16px}
+.dial{display:grid;gap:4px;margin:6px 0 10px}
+.dial>span{font:700 15px/1.2 var(--tf);color:var(--head)}
+.out{border:2px solid var(--clay);border-radius:14px;padding:12px 14px;margin:10px 0}
+.out .lead{font:700 clamp(19px,2.1vw,22px)/1.3 var(--hf);color:var(--head);margin:0 0 6px!important}
+textarea.say.sm{min-height:80px}
+.mine{display:grid;gap:8px;margin:8px 0}
+.mine .card2{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.mine .card2 b{display:block;font:700 17px/1.2 var(--hf);color:var(--head)}
+.mine .card2 p{margin:4px 0 0!important;font-size:16px}
+/* the phone sheet: a 44px grip; on a phone turned sideways, the side panel (as Case Lab and Chapters 16 and 18 do) */
+@media(max-width:860px){
+  .full .grip{height:44px}
+  .full .panel.min{height:92px}
+  .full .panel.min .strip{top:44px}
+}
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){
+  .full .panel,.full .panel.min{left:8px;right:auto;top:8px;bottom:8px;width:min(380px,50vw);height:auto;border-radius:16px;border-width:1px;box-shadow:0 10px 28px rgba(27,36,34,.14)}
+  .full .grip,.full .strip,.full .panel.min .strip{display:none}
+  .full .panel.min .inner,.full .panel.min .foot{visibility:visible}
+  .full .inner{padding:12px 16px 18px}
+  .tools{top:8px;right:8px}
+}
+
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 22</small><span>The Nine Patterns</span></p>
+  <a class="pn" href="21-temperament.html" data-turn="prev" data-num="21" data-title="Temperament, Attachment and Personality" aria-label="Previous: Chapter 21, Temperament, Attachment and Personality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="23-love.html" data-turn="next" data-num="23" data-title="Love and Communication" aria-label="Next: Chapter 23, Love and Communication"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D campsite by a river, with a campfire, a half-pitched tent, a picnic table and nine campers in three groups of three around the fire. Each camper is one of Siegel's nine personality patterns and wears the colour of its need: clay for agency, gold for bonding, blue for certainty. A camper can be shown at its stuck level, inside a see-through box, or at its gifts level, on a small wooden platform. An X-ray turns a camper see-through and shows the light of its need in the gut, heart or head, a beam for where its attention goes, and a stream for how it handles feeling: held in and channeled, sent up and out, or shifted aside. The nine can also stand in a 3 by 3 grid or on a circle. Drag to turn the view, or tap a camper; the arrow keys and the buttons also turn it."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="labels"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Personality pattern</dt><dd>A way of feeling, thinking and acting that you fall back on, especially under stress. Siegel’s group describes nine.</dd>
+      <dt>PDP</dt><dd>Patterns of Developmental Pathways: the personality model Siegel built with colleagues over about 20 years.</dd>
+      <dt>Personality Palette</dt><dd>Siegel’s 3 × 3 grid of the nine patterns: three needs as rows, three directions of attention as columns.</dd>
+      <dt>Need (vector)</dt><dd>What drives the pattern. Agency: getting your body’s needs met and feeling strong. Bonding: connection. Certainty: safety and knowing what’s coming.</dd>
+      <dt>Alarm feeling</dt><dd>The feeling a need sets off when it’s blocked. Agency: anger. Bonding: sadness and separation distress. Certainty: fear and anxiety.</dd>
+      <dt>Attendency</dt><dd>A word Siegel made up: where your attention tends to go first. Inward, outward, or dyadic.</dd>
+      <dt>Dyadic</dt><dd>Attention that goes back and forth between inside and outside, never quite blending the two.</dd>
+      <dt>Contain and channel</dt><dd>Hold the alarm feeling in, and pour its energy into something else, like work. Turning it down.</dd>
+      <dt>Experience and express</dt><dd>Feel the alarm feeling fully and let it out. Turning it up.</dd>
+      <dt>Reframe and redirect (shift)</dt><dd>Move the feeling out of awareness and turn toward something else. An active process, not an empty space.</dd>
+      <dt>Need light</dt><dd>Our name for where a need’s energy tends to be felt: agency in the gut, bonding in the heart, certainty in the head. Siegel’s group calls the spot the ALEAF.</dd>
+      <dt>Stuck level, gifts level</dt><dd>The same pattern working poorly (a deep groove, prone to chaos or rigidity) or working well (flexible and generous).</dd>
+      <dt>Box and platform</dt><dd>Siegel’s picture: a pattern can be a box you’re trapped in without knowing it, or a platform that becomes a playground.</dd>
+      <dt>Growth edge</dt><dd>The specific place where a pattern can grow toward integration. Each pattern has its own.</dd>
+      <dt>No, but / yes, and</dt><dd>From improv theatre. “No, but” blocks what comes; “yes, and” takes it and builds on it. Siegel frames every growth edge as moving from one to the other.</dd>
+      <dt>Bridge</dt><dd>A pattern that shares something with yours: the same need, the same direction of attention, or the same way of handling feeling.</dd>
+      <dt>Lead with, lean into</dt><dd>The pattern you fall back on most, and ones you use often too. Siegel says “I lead with”, never “I am”.</dd>
+      <dt>Shape-shifting</dt><dd>Changing how you come across to fit what others need, or what they’ll approve of.</dd>
+      <dt>Enneagram</dt><dd>An older map of nine personality types, numbered 1 to 9. PDP began as a scientific look at the life stories behind it, and stands on its own.</dd>
+      <dt>Essence</dt><dd>In Enneagram writing, the deeper self under the personality. Some Go deeper boxes quote David Daniels on it.</dd>
+      <dt>Wholeness</dt><dd>Feeling complete, connected and content. Siegel’s group thinks every pattern is a way of searching for it.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked. It shows as flow that is flexible and steady.</dd>
+      <dt>Chaos and rigidity</dt><dd>From Chapter 1: the two banks of the river. Chaos is out of control; rigidity is stuck.</dd>
+      <dt>Adaptive override</dt><dd>From Chapter 21: living a pattern that isn’t your temperament’s, because a hard home needed it.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor who works with the mind. Dan Siegel is one.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the view, or tap a camper.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 22: The Nine Patterns =================
+   One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
+   reader's place in the book (book.js, on this device). What you type or pick stays only while the page is open.
+   Taught in three layers (gist, shape, real thing), in six parts of about 15 minutes.
+   The model: Siegel's own teaching lens, the nine patterns on a camping trip (TTP-0072), at their low and high
+   levels (TTP-0039 to TTP-0047). Nine campers stand round a fire in three trios, one per need (vector): agency,
+   bonding, certainty (TTP-0011, PWT-0375). Low level = a see-through box; high level = a small platform: Siegel's
+   box/prison and platform/playground (PWT-1141, TTP-0172). The X-ray shows, as pictures only: where the need's
+   energy is felt (gut, heart, head; PWT-0478), where attention goes (inward, outward, back and forth; TTP-0057),
+   and the emotion-regulation mode (contain and channel, experience and express, reframe and redirect; TTP-0011,
+   TTP-0177). The circle is laid out so the database's three statements about it all hold (TTP-0088).
+   Nothing in the 3D is an amount. The campsite, its rain and the campers' speech bubbles are written for the
+   book; what they teach comes from the database. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => matchMedia('(max-width:860px) and (orientation:landscape) and (max-height:520px)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches && !sideways();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const D2R = Math.PI / 180, TAU = Math.PI * 2;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+
+/* ---------------- the three needs, three directions, three modes ---------------- */
+const NEEDS = ['a', 'b', 'c'];
+const NN = { a: 'Agency', b: 'Bonding', c: 'Certainty' };
+const NHEX = { a: 0xC2603A, b: 0xD9A23A, c: 0x4F7CA8 };
+const NCSS = { a: '#C2603A', b: '#D29A2E', c: '#4F7CA8' };
+const ALEAF = { a: 'gut', b: 'heart', c: 'head' };
+const ALARM = { a: 'anger', b: 'sadness', c: 'fear' };
+const ATT = { i: 'Inward', d: 'Back and forth', o: 'Outward' };
+const MODE = { C: 'Contain and channel', E: 'Experience and express', S: 'Reframe and redirect' };
+const MSHORT = { C: 'Contain', E: 'Express', S: 'Shift' };
+const MPLAIN = { C: 'held in and channeled', E: 'turned up and let out', S: 'shifted aside' };
+const MHEX = { C: 0x1E4D47, E: 0xA33B6B, S: 0x6E5A9A };
+const nd = (k, t) => `<span class="nd ${k}">${t || NN[k]}</span>`;
+
+/* the nine (TTP-0011, TTP-0107); position in the circle: CIRC (TTP-0088) */
+const KEYS = ['Ai', 'Ad', 'Ao', 'Bi', 'Bd', 'Bo', 'Ci', 'Cd', 'Co'];
+const PT = {
+  Ai: { n: 'Mapping', v: 'a', at: 'i', m: 'C', enn: 1 }, Ad: { n: 'Harmonizing', v: 'a', at: 'd', m: 'S', enn: 9 }, Ao: { n: 'Directing', v: 'a', at: 'o', m: 'E', enn: 8 },
+  Bi: { n: 'Immersing', v: 'b', at: 'i', m: 'E', enn: 4 }, Bd: { n: 'Producing', v: 'b', at: 'd', m: 'C', enn: 3 }, Bo: { n: 'Caregiving', v: 'b', at: 'o', m: 'S', enn: 2 },
+  Ci: { n: 'Preparing', v: 'c', at: 'i', m: 'C', enn: 5 }, Cd: { n: 'Questioning', v: 'c', at: 'd', m: 'E', enn: 6 }, Co: { n: 'Seeking', v: 'c', at: 'o', m: 'S', enn: 7 }
+};
+const CIRC = ['Ai', 'Ad', 'Ao', 'Bi', 'Bd', 'Bo', 'Co', 'Cd', 'Ci'];
+/* speech bubbles at camp, written for the book from TTP-0039 to TTP-0047 */
+const BUB = {
+  Ai: { low: 'That’s not how a tent goes up.', high: 'I’ll plan the setup.' },
+  Ad: { low: 'I don’t know. Whatever you want.', high: 'What if we try it a way that works for all of us?' },
+  Ao: { low: 'Everyone, do it my way.', high: 'Follow me. Great hike today!' },
+  Bi: { low: 'Look, a butterfly! …Nobody’s looking.', high: 'Look at that sunrise.' },
+  Bd: { low: 'Nobody even noticed the meal.', high: 'Dinner’s ready!' },
+  Bo: { low: 'Let me help with your tent!', high: 'No problem.' },
+  Ci: { low: '(still reading about the river)', high: 'Here’s what I know about this river.' },
+  Cd: { low: 'It’s raining. Let’s not go.', high: 'I brought extra jackets.' },
+  Co: { low: 'Ooh, what’s over there?', high: 'There’s a waterfall up the trail!' }
+};
+/* bridges: the same need, the same direction of attention, or the same feeling mode (PWT-1150, TTP-0088) */
+function bridgesOf(k) {
+  const p = PT[k], out = [];
+  KEYS.forEach((j) => { if (j === k) return; const q = PT[j], why = []; if (q.v === p.v) why.push('v'); if (q.at === p.at) why.push('at'); if (q.m === p.m) why.push('m'); if (why.length) out.push({ k: j, why }); });
+  return out;
+}
+
+/* ---------------- what the scene shows right now (shared by the 3D and the flat picture) ---------------- */
+const ST = {
+  view: 'camp',      /* camp, tent, trio, one, pair, grid, circle, table */
+  trio: 'a', sel: null,
+  level: {},         /* per camper: 'low' | 'high' | undefined */
+  xray: {},          /* per camper: 1 */
+  names: 'all',      /* all, none, sel, trio */
+  rain: 0, form: 'ring', tri: 0, bridges: null, gifts: 0, you: 0, tentUp: 1, sectors: 0, mark: [],
+  pair: null,        /* { a: { k, show, x }, b: { k, show, x } } */
+  yaw: 0, pitch: 0, zoom: 1
+};
+const X = { ready: false, render() {}, anim: () => false, turned: false, pick: null };
+let isDirty = true; const dirty = () => { isDirty = true; };
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function viewRect() { const v = visibleRect(), top = 56; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top) }; }
+const capEl = $('#cap');
+function caption(html, ms = 5600) { capEl.innerHTML = html; capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- turning: drag, wheel, pinch, buttons, keys; a tap picks a camper ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+function nudge(dy, dp) { ST.yaw = clamp(ST.yaw + dy, -1.4, 1.4); ST.pitch = clamp(ST.pitch + dp, -0.35, 0.45); turned(); dirty(); }
+function wireDrag(el, onTap) {
+  let drag = null, t0 = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; t0 = null; return; }
+    drag = { x: e.clientX, y: e.clientY }; t0 = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { ST.zoom = clamp(pinch.z * d / pinch.d, 0.6, 1.8); turned(); dirty(); } return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    if (t0) t0.moved += Math.abs(dx) + Math.abs(dy);
+    if (t0 && t0.moved < 6) return;
+    nudge(-dx * 0.006, dy * 0.004);
+  });
+  const end = (e) => {
+    if (t0 && e.type === 'pointerup' && t0.moved < 6 && performance.now() - t0.t < 600 && ptrs.size === 1 && onTap) onTap(e.clientX, e.clientY);
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) { drag = null; t0 = null; }
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.6, 1.8); turned(); dirty(); }, { passive: false });
+}
+wireDrag($('#gl'), (x, y) => X.pickAt && X.pickAt(x, y));
+wireDrag(flat, (x, y) => flatPick(x, y));
+$('#turnL').onclick = () => nudge(-0.3, 0);
+$('#turnR').onclick = () => nudge(0.3, 0);
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+});
+let onPick = null;   /* set by a screen that lets the reader tap a camper */
+function picked(k) { if (onPick) onPick(k); }
+
+/* ================= where everything stands ================= */
+/* the ring: three trios round the fire, inward / back and forth / outward in each (θ measured from the river side) */
+const RING = 3.3, TRIOC = { a: -115, b: 0, c: 115 }, SEAT = { i: -30, d: 0, o: 30 };
+const thetaOf = (k) => (TRIOC[PT[k].v] + SEAT[PT[k].at]) * D2R;
+const HOME = {}; KEYS.forEach((k) => { const t = thetaOf(k); HOME[k] = [RING * Math.sin(t), -RING * Math.cos(t)]; });
+const GRID = {}; KEYS.forEach((k) => { const p = PT[k]; GRID[k] = [{ i: -2.2, d: 0, o: 2.2 }[p.at], { a: -1.9, b: 0, c: 1.9 }[p.v]]; });
+const CIRP = {}; CIRC.forEach((k, i) => { const t = (i * 40 - 20) * D2R; CIRP[k] = [2.7 * Math.sin(t), -2.7 * Math.cos(t)]; });
+const TENT = [-5.4, 2.4], TABLE = [4.6, 2.7], YOUAT = [-4.3, 3.3], PAIRAT = [[-0.85, 2.1], [0.85, 2.1]];
+const trioCentre = (v) => { const t = TRIOC[v] * D2R; return [Math.sin(t), -Math.cos(t)]; };
+function formPos(k) { return ST.form === 'grid' ? GRID[k] : ST.form === 'circle' ? CIRP[k] : HOME[k]; }
+
+function camFor() {
+  const v = ST.view;
+  if (v === 'tent') return { tgt: [-3.0, 0.8, 1.6], pos: [1.6, 4.4, 8.6], need: [5.6, 3.1] };
+  if (v === 'trio') { const d = trioCentre(ST.trio); return { tgt: [d[0] * RING, 0.95, d[1] * RING], pos: [-d[0] * 1.3, 2.7, -d[1] * 1.3], need: [3.9, 2.3] }; }
+  if (v === 'one' && ST.sel) {
+    const p = ST.form === 'ring' ? HOME[ST.sel] : formPos(ST.sel), L = Math.hypot(p[0], p[1]) || 1, d = ST.form === 'ring' ? [p[0] / L, p[1] / L] : [0, -1];
+    return { tgt: [p[0], 1.05, p[1]], pos: [p[0] - d[0] * 2.5, 1.95, p[1] - d[1] * 2.5], need: [1.6, 2.05] };
+  }
+  if (v === 'pair') return { tgt: [0, 1.05, 2.1], pos: [0, 1.9, 5.6], need: [2.9, 2.1] };
+  if (v === 'grid' || v === 'circle') return { tgt: [0, 0.6, 0.1], pos: [0, 8.6, 4.8], need: [7.6, 6.8] };
+  if (v === 'table') return { tgt: [TABLE[0], 0.95, TABLE[1]], pos: [TABLE[0] - 0.6, 2.7, TABLE[1] + 3.1], need: [2.4, 1.6] };
+  return { tgt: [0, 0.7, 0.2], pos: [0, 6.6, 9.4], need: [9.4, 5.6] };
+}
+
+/* ================= the 3D: the campsite ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!R.getContext()) return false; } catch (e) { return false; }
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+  const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const main = new THREE.Scene();
+  const hemi = new THREE.HemisphereLight(0xfffaf0, 0x8a8f86, 1.8); main.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.0); sun.position.set(4, 8, 6); main.add(sun);
+  const C = { grass: toon(0xC9D6C2), grass2: toon(0xB9C9B1), wood: toon(0xA77D58), dark: toon(0x6B5040), cream: toon(0xF6F1E7), green: toon(0x4F7F75), deep: toon(0x1E4D47), skin: 0xD9C4A5, stone: toon(0x9A9890), water: toon(0x9FC1C9), tree: toon(0x5E8A6E), tree2: toon(0x4F7F75) };
+
+  /* ground, river, trees */
+  add(new THREE.CircleGeometry(18, 60), C.grass, 0, 0, 0, main).rotation.x = -Math.PI / 2;
+  add(new THREE.CircleGeometry(5.6, 50), C.grass2, 0, 0.005, 0.3, main).rotation.x = -Math.PI / 2;
+  { const g = new THREE.PlaneGeometry(36, 2.6, 60, 1), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i); P.setY(i, P.getY(i) + Math.sin(x * 0.28) * 0.9); } g.computeVertexNormals(); const r = add(g, C.water, 0, 0.02, -8.2, main); r.rotation.x = -Math.PI / 2; }
+  { const rnd = (i) => { const s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); };
+    for (let i = 0; i < 46; i++) { const a = rnd(i) * TAU, r = 7.2 + rnd(i + 99) * 4.5, x = Math.cos(a) * r, z = Math.sin(a) * r; if (z > 2.2 || (z < -6.6 && z > -9.8)) continue; const h = 1.6 + rnd(i + 7) * 1.4;
+      add(new THREE.CylinderGeometry(0.08, 0.1, 0.5, 6), C.dark, x, 0.25, z, main); add(new THREE.ConeGeometry(0.55 + rnd(i + 3) * 0.3, h, 8), i % 2 ? C.tree : C.tree2, x, 0.5 + h / 2, z, main); } }
+  /* the fire */
+  const fireG = grp(main);
+  for (let i = 0; i < 9; i++) { const a = i * TAU / 9; add(new THREE.SphereGeometry(0.13, 8, 6), C.stone, Math.cos(a) * 0.55, 0.06, Math.sin(a) * 0.55, fireG); }
+  [0.5, -0.6, 1.6].forEach((r) => { const l = add(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 8), C.dark, 0, 0.1, 0, fireG); l.rotation.z = Math.PI / 2; l.rotation.y = r; });
+  const flame1 = add(new THREE.ConeGeometry(0.26, 0.7, 10), basic(0xE8894B), 0, 0.45, 0, fireG), flame2 = add(new THREE.ConeGeometry(0.14, 0.45, 10), basic(0xF2C46A), 0, 0.38, 0.02, fireG);
+  const fireL = new THREE.PointLight(0xFFB070, 1.4, 9, 1.6); fireL.position.set(0, 0.9, 0); fireG.add(fireL);
+  /* the tent: two sides hinged on the ridge; half up, one side hangs loose */
+  const tentG = grp(main, TENT[0], 0, TENT[1]); tentG.rotation.y = 0.5;
+  const sideL = grp(tentG, 0, 1.0, 0), sideR = grp(tentG, 0, 1.0, 0);
+  { const gL = new THREE.BoxGeometry(1.25, 0.02, 1.8); gL.translate(-0.625, 0, 0); add(gL, toon(0x4F7F75), 0, 0, 0, sideL);
+    const gR = new THREE.BoxGeometry(1.25, 0.02, 1.8); gR.translate(0.625, 0, 0); add(gR, toon(0x3F6B62), 0, 0, 0, sideR); }
+  add(new THREE.CylinderGeometry(0.025, 0.025, 1.0, 6), C.dark, 0, 0.5, -0.92, tentG); add(new THREE.CylinderGeometry(0.025, 0.025, 1.0, 6), C.dark, 0, 0.5, 0.92, tentG);
+  function setTent(up) { sideR.rotation.z = -0.95; sideL.rotation.z = lerp(1.52, 0.95, up); }
+  /* the picnic table, with room for nine gifts */
+  const tableG = grp(main, TABLE[0], 0, TABLE[1]);
+  box(1.8, 0.06, 0.85, C.wood, 0, 0.74, 0, tableG); [[-0.8, -0.35], [0.8, -0.35], [-0.8, 0.35], [0.8, 0.35]].forEach(([x, z]) => box(0.07, 0.72, 0.07, C.wood, x, 0.36, z, tableG));
+  box(1.8, 0.05, 0.28, C.wood, 0, 0.44, 0.72, tableG); box(1.8, 0.05, 0.28, C.wood, 0, 0.44, -0.72, tableG);
+  /* rain */
+  const RN = phone() ? 220 : 420, rainPos = new Float32Array(RN * 6);
+  { const rnd = (i) => { const s = Math.sin(i * 78.233) * 12345.678; return s - Math.floor(s); };
+    for (let i = 0; i < RN; i++) { const x = -9 + rnd(i) * 18, z = -6 + rnd(i + 500) * 13, y = rnd(i + 900) * 7; rainPos.set([x, y, z, x - 0.03, y - 0.32, z], i * 6); } }
+  const rainG = new THREE.BufferGeometry(); rainG.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+  const rain = new THREE.LineSegments(rainG, new THREE.LineBasicMaterial({ color: 0x6C8A94, transparent: true, opacity: 0.55 })); main.add(rain);
+
+  /* ---------------- a camper: a faceless figure with arms, a scarf in its need's colour, a prop ---------------- */
+  function figure(cloth, parent, x, z) {
+    const g = grp(parent, x, 0, z), up = grp(g);
+    const bm = toon(cloth, { transparent: true, opacity: 1 }), hm = toon(C.skin, { transparent: true, opacity: 1 });
+    const body = add(new THREE.CapsuleGeometry(0.2, 0.86, 4, 12), bm, 0, 0.66, 0, up);
+    const head = add(new THREE.SphereGeometry(0.18, 20, 14), hm, 0, 1.52, 0, up);
+    const arm = (sx) => { const pv = grp(up, sx * 0.25, 1.15, 0); add(new THREE.CapsuleGeometry(0.055, 0.4, 4, 8), bm, 0, -0.26, 0, pv); return pv; };
+    const armR = arm(1), armL = arm(-1);
+    return { g, up, bm, hm, body, head, armR, armL };
+  }
+  function addOutline(f) { const om = basic(0x1E4D47, { side: THREE.BackSide, transparent: true, opacity: 0, depthWrite: false }); f.ol = [add(new THREE.CapsuleGeometry(0.215, 0.86, 4, 16), om, 0, 0.66, 0, f.up), add(new THREE.SphereGeometry(0.195, 20, 14), om, 0, 1.52, 0, f.up)]; }
+  /* the X-ray: the need's light, the attention beam, and the stream that shows the feeling mode */
+  const LY = { a: 0.52, b: 0.93, c: 1.52 };
+  function rig(f) {
+    const R0 = grp(f.up); R0.visible = false;
+    const light = add(new THREE.SphereGeometry(0.075, 14, 10), basic(0xffffff), 0, 1, 0.03, R0);
+    const halo = add(new THREE.SphereGeometry(0.13, 18, 12), basic(0xffffff, { transparent: true, opacity: 0.3, depthWrite: false }), 0, 1, 0.03, R0);
+    const inGlow = add(new THREE.SphereGeometry(0.3, 18, 12), basic(0xF2D48A, { transparent: true, opacity: 0, depthWrite: false }), 0, 1, 0.03, R0);
+    const cone = add(new THREE.ConeGeometry(0.42, 1.3, 24, 1, true), basic(0xF2D48A, { transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }), 0, 1, 0.7, R0); cone.rotation.x = -Math.PI / 2;
+    const lid = add(new THREE.TorusGeometry(0.12, 0.018, 8, 24), basic(0x1E4D47), 0, 1, 0.03, R0);
+    const parts = []; const pm = basic(0xffffff, { transparent: true, opacity: 0.9, depthWrite: false });
+    for (let i = 0; i < 16; i++) parts.push(add(new THREE.SphereGeometry(0.032, 8, 6), pm, 0, 1, 0, R0));
+    /* drawn last and through the see-through body, like a real X-ray */
+    R0.traverse((o) => { if (o.material) { o.material.depthTest = false; o.material.transparent = true; o.renderOrder = 10; } });
+    light.renderOrder = 12; lid.renderOrder = 11;
+    return { R0, light, halo, inGlow, cone, lid, parts, pm, k: null };
+  }
+  function setRig(r, k) {
+    r.k = k; if (!k) return; const p = PT[k], y = LY[p.v];
+    [r.light, r.halo, r.inGlow, r.lid].forEach((o) => (o.position.y = y)); r.cone.position.y = y;
+    r.light.material.color.set(NHEX[p.v]); r.halo.material.color.set(NHEX[p.v]); r.pm.color.set(NHEX[p.v]);
+  }
+  const tA = new THREE.Vector3();
+  function drawRig(r, on, clock) {
+    r.R0.visible = on > 0.02; if (!r.R0.visible || !r.k) return;
+    const p = PT[r.k], y = LY[p.v], pulse = RM ? 1 : 0.8 + 0.2 * Math.sin(clock * 4);
+    /* attention: inward glows round the light; outward is a beam in front; back and forth shimmers between them (TTP-0057) */
+    let bin = p.at === 'i' ? 1 : 0, bout = p.at === 'o' ? 1 : 0;
+    if (p.at === 'd') { const ph = RM ? Math.floor(clock / 2.4) % 2 : Math.floor(clock / 1.5) % 2; bin = ph; bout = 1 - ph; }
+    r.inGlow.material.opacity = 0.35 * bin * on * pulse; r.cone.material.opacity = 0.26 * bout * on;
+    r.lid.visible = p.m === 'C';
+    r.light.material.opacity = 1; r.light.scale.setScalar(p.m === 'S' ? 0.75 : 1); r.halo.material.opacity = (p.m === 'S' ? 0.14 : 0.32) * on;
+    /* the stream: contain = into the hands (channeled), express = up and out, shift = off to the side and gone */
+    r.parts.forEach((o, i) => {
+      const t = ((RM ? i * 0.0625 : clock * 0.45 + i / r.parts.length) % 1);
+      if (p.m === 'C') { const hx = 0, hy = 0.82, hz = 0.38; const s = t; tA.set(lerp(0, hx, s) + Math.sin(s * 9 + i) * 0.02, lerp(y, hy, s) + Math.sin(s * Math.PI) * 0.12, lerp(0.03, hz, s)); }
+      else if (p.m === 'E') { const a = i * 2.39; tA.set(Math.cos(a) * 0.35 * t, y + t * (2.2 - y + 0.4), Math.sin(a) * 0.35 * t + 0.03); }
+      else { tA.set(0.05 + t * 0.95, y + Math.sin(t * Math.PI) * 0.25, 0.03 - t * t * 0.9); }
+      o.position.copy(tA); o.scale.setScalar(p.m === 'S' ? 1 - t * 0.85 : 1 - t * 0.3);
+    });
+    r.pm.opacity = 0.9 * on;
+  }
+
+  /* props (TTP-0039 to TTP-0047): a map, a mug, a paddle, a butterfly, a pot, a water jug, a book, a jacket, a guitar */
+  function prop(k, f, parent, gift) {
+    const g = grp(parent); const P = {};
+    if (k === 'Ai') { box(0.28, 0.012, 0.2, C.cream, 0, 0, 0, g); box(0.2, 0.014, 0.015, toon(0xC2603A), 0, 0.002, 0.03, g); box(0.012, 0.014, 0.14, toon(0x4F7CA8), -0.05, 0.002, 0, g); }
+    else if (k === 'Ad') { [-0.06, 0.06].forEach((x) => add(new THREE.CylinderGeometry(0.045, 0.04, 0.09, 12), C.cream, x, 0.045, 0, g)); }
+    else if (k === 'Ao') { add(new THREE.CylinderGeometry(0.018, 0.018, 0.9, 6), C.wood, 0, 0, 0, g); box(0.12, 0.26, 0.02, C.wood, 0, -0.5, 0, g); }
+    else if (k === 'Bi') { const wM = basic(0xE6A23C, { side: THREE.DoubleSide }); const wg = new THREE.CircleGeometry(0.08, 3); P.w1 = add(wg, wM, -0.05, 0, 0, g); P.w2 = add(wg, wM, 0.05, 0, 0, g); P.w2.rotation.y = Math.PI; add(new THREE.CapsuleGeometry(0.01, 0.07, 2, 4), C.dark, 0, 0, 0, g); }
+    else if (k === 'Bd') { add(new THREE.CylinderGeometry(0.17, 0.14, 0.16, 16), toon(0x3B3F3E), 0, 0.08, 0, g); add(new THREE.TorusGeometry(0.12, 0.012, 6, 16, Math.PI), toon(0x3B3F3E), 0, 0.2, 0, g); }
+    else if (k === 'Bo') { add(new THREE.CylinderGeometry(0.07, 0.08, 0.2, 12), toon(0x7FA8C9), 0, 0, 0, g); add(new THREE.CylinderGeometry(0.03, 0.03, 0.04, 8), C.cream, 0, 0.12, 0, g); }
+    else if (k === 'Ci') { box(0.17, 0.04, 0.23, C.deep, 0, 0, 0, g); box(0.16, 0.042, 0.005, C.cream, 0, 0, 0.112, g); }
+    else if (k === 'Cd') { box(0.26, 0.07, 0.2, toon(0xE0B84A), 0, 0, 0, g); box(0.1, 0.072, 0.21, toon(0xC9A23A), 0, 0.001, 0, g); }
+    else if (k === 'Co') { const gm = toon(0xB5844F); const a = add(new THREE.SphereGeometry(0.13, 14, 10), gm, 0, 0, 0, g); a.scale.set(1, 1, 0.35); const b = add(new THREE.SphereGeometry(0.1, 14, 10), gm, 0, 0.15, 0, g); b.scale.set(1, 1, 0.35); box(0.035, 0.36, 0.02, C.dark, 0, 0.36, 0, g); }
+    return Object.assign(g, { P });
+  }
+  /* poses at each level: [right arm forward, right arm out, left arm forward, left arm out, lean, turn] */
+  const POSE = {
+    Ai: { n: [-0.5, 0.1, -0.5, 0.1, 0, 0], low: [-1.25, 0.05, -0.7, 0.1, 0.06, 0], high: [-0.7, 0.1, -0.7, 0.1, 0, 0] },
+    Ad: { n: [-0.4, 0.1, -0.1, 0.15, 0, 0], low: [-0.2, 0.55, -0.2, 0.55, 0.05, 0], high: [-0.5, 0.95, -0.5, 0.95, 0, 0] },
+    Ao: { n: [-0.3, 0.1, -0.1, 0.1, 0, 0], low: [-1.6, 0.1, -0.2, 0.35, -0.05, 0], high: [-2.7, 0.15, -0.3, 0.2, -0.04, 0] },
+    Bi: { n: [-0.9, 0.2, -0.1, 0.1, 0, 0], low: [-1.7, 0.2, -0.3, 0.1, 0.08, 0.6], high: [-2.5, 0.2, -0.2, 0.15, -0.06, 0] },
+    Bd: { n: [-0.6, 0.1, -0.6, 0.1, 0.1, 0], low: [-0.1, 0.05, -0.1, 0.05, 0.25, 0], high: [-0.9, 0.1, -0.9, 0.1, 0.12, 0] },
+    Bo: { n: [-0.6, 0.1, -0.1, 0.1, 0, 0], low: [-1.4, 0.0, -1.4, 0.0, 0.12, -0.6], high: [-0.6, 0.1, -0.2, 0.1, 0, 0] },
+    Ci: { n: [-0.9, 0.05, -0.9, 0.05, 0.05, 0], low: [-1.3, 0.05, -1.3, 0.05, 0.14, 2.6], high: [-1.0, 0.05, -0.2, 0.4, 0, 0] },
+    Cd: { n: [-0.6, 0.1, -0.3, 0.1, 0, 0], low: [-0.9, -0.55, -0.9, -0.55, -0.04, 0.5], high: [-1.15, 0.1, -0.3, 0.1, 0, 0] },
+    Co: { n: [-0.9, 0.1, -0.9, 0.1, 0, 0], low: [-0.4, 0.2, -0.4, 0.2, 0, -2.4], high: [-0.95, 0.1, -0.95, 0.1, -0.03, 0] }
+  };
+  const CLOTH = { Ai: 0x8C7F72, Ad: 0x7F8E78, Ao: 0x6E6A6A, Bi: 0x8C7FA0, Bd: 0x7E8F99, Bo: 0xA98A7A, Ci: 0x6F8E8A, Cd: 0x93876E, Co: 0xA07A84 };
+  const CAMP = {};
+  KEYS.forEach((k) => {
+    const h = HOME[k], f = figure(CLOTH[k], main, h[0], h[1]); addOutline(f);
+    f.k = k; f.pos = [h[0], h[1]]; f.ry = Math.atan2(-h[0], -h[1]); f.turn = 0; f.g.rotation.y = f.ry;
+    add(new THREE.TorusGeometry(0.17, 0.05, 8, 20), toon(NHEX[PT[k].v]), 0, 1.32, 0, f.up).rotation.x = Math.PI / 2;
+    /* where the prop sits: in the right hand, or on the ground (the pot) */
+    const pr = prop(k, f, k === 'Bd' ? f.g : k === 'Co' ? f.up : f.armR);
+    if (k === 'Bd') pr.position.set(0, 0, 0.45);
+    else if (k === 'Co') { pr.position.set(0.02, 0.78, 0.24); pr.rotation.set(0.2, 0, -0.9); }
+    else if (k === 'Ao') { pr.position.set(0, -0.48, 0.05); pr.rotation.x = 0.4; }
+    else if (k === 'Bi') pr.position.set(0, -0.62, 0.02);
+    else pr.position.set(0, -0.52, 0.06);
+    f.prop = pr;
+    const cage = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.95, 1.95, 0.95)), new THREE.LineBasicMaterial({ color: 0x47524F, transparent: true, opacity: 0 }));
+    cage.position.y = 0.98; f.g.add(cage);
+    const cageF = add(new THREE.BoxGeometry(0.95, 1.95, 0.95), basic(0x9AA39F, { transparent: true, opacity: 0, depthWrite: false }), 0, 0.98, 0, f.g);
+    const plat = add(new THREE.CylinderGeometry(0.55, 0.6, 0.1, 24), C.wood, 0, 0.05, 0, f.g);
+    f.cage = cage; f.cageF = cageF; f.plat = plat;
+    f.rig = rig(f); setRig(f.rig, k);
+    /* a generous, invisible tap target */
+    f.hit = add(new THREE.CylinderGeometry(0.5, 0.5, 2.2, 10), basic(0xffffff), 0, 1.1, 0, f.g); f.hit.visible = false;
+    f.sm = { low: 0, high: 0, x: 0, pose: POSE[k].n.slice(), sel: 0 };
+    CAMP[k] = f;
+  });
+  /* you, by the tent */
+  const you = figure(0x5B6C8F, main, YOUAT[0], YOUAT[1]); you.g.rotation.y = Math.atan2(TENT[0] - YOUAT[0], TENT[1] - YOUAT[1]) + 0.6;
+  const youRing = add(new THREE.RingGeometry(0.32, 0.4, 32), basic(0xffffff, { transparent: true, opacity: 0.9 }), 0, 0.02, 0, you.g); youRing.rotation.x = -Math.PI / 2;
+  /* two people for the challenge: the same act, two whys */
+  const GUEST = PAIRAT.map((p) => { const f = figure(0xB8AE9B, main, p[0], p[1]); addOutline(f); f.rig = rig(f); f.g.visible = false; f.sm = { x: 0 }; return f; });
+  /* ground glow under each trio (Layer 2) */
+  const SECT = {};
+  NEEDS.forEach((v) => { const c = TRIOC[v], s0 = (90 - (c + 45)) * D2R; const m = add(new THREE.RingGeometry(2.6, 4.0, 40, 1, s0, 90 * D2R), basic(NHEX[v], { transparent: true, opacity: 0, depthWrite: false }), 0, 0.012, 0, main); m.rotation.x = -Math.PI / 2; SECT[v] = m; });
+  /* the circle's three triangles: patterns that share a feeling mode (TTP-0088) */
+  const TRI = {};
+  ['E', 'C', 'S'].forEach((m) => {
+    const ks = KEYS.filter((k) => PT[k].m === m), pts = ks.map((k) => new THREE.Vector3(CIRP[k][0], 0.05, CIRP[k][1])); pts.push(pts[0].clone());
+    const path = new THREE.CurvePath(); for (let i = 0; i < 3; i++) path.add(new THREE.LineCurve3(pts[i], pts[i + 1]));
+    const mm = basic(MHEX[m], { transparent: true, opacity: 0 }); const t = add(new THREE.TubeGeometry(path, 60, 0.04, 6, false), mm, 0, 0, 0, main); TRI[m] = { t, mm };
+  });
+  /* bridges: threads between campers, rebuilt when the chosen camper changes */
+  const BRG = grp(main); let brgKey = '';
+  const BCOL = { v: null, at: 0x1E4D47, m: 0x6E5A9A };
+  function buildBridges() {
+    const key = ST.bridges ? ST.bridges + ST.form : ''; if (key === brgKey) return; brgKey = key;
+    while (BRG.children.length) { const o = BRG.children.pop(); o.geometry.dispose(); }
+    if (!ST.bridges) return;
+    const a = formPos(ST.bridges);
+    bridgesOf(ST.bridges).forEach((b) => {
+      const p = formPos(b.k);
+      b.why.forEach((w, i) => {
+        const off = (i - (b.why.length - 1) / 2) * 0.12;
+        const A = new THREE.Vector3(a[0], 1.75 + off, a[1]), B = new THREE.Vector3(p[0], 1.75 + off, p[1]), M = A.clone().lerp(B, 0.5); M.y += 1.1 + off;
+        const col = w === 'v' ? NHEX[PT[ST.bridges].v] : BCOL[w];
+        add(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(A, M, B), 30, 0.025, 6, false), basic(col), 0, 0, 0, BRG);
+      });
+    });
+  }
+  /* nine gifts on the table (TTP-0070, TTP-0073) */
+  const GIFT = [];
+  KEYS.forEach((k, i) => { const g = prop(k, null, tableG); const col = i % 5, row = Math.floor(i / 5); g.position.set(-0.68 + col * 0.34 + row * 0.17, 0.8 + (k === 'Bd' ? -0.03 : 0.02), -0.18 + row * 0.34); if (k === 'Ao') { g.rotation.z = Math.PI / 2; g.position.y = 0.8; g.scale.setScalar(0.55); } if (k === 'Co') { g.rotation.x = -Math.PI / 2; g.scale.setScalar(0.8); } if (k === 'Bi') g.position.y = 0.92; g.visible = false; GIFT.push(g); });
+
+  /* ---------------- camera ---------------- */
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 400);
+  const tmp = new THREE.Vector3();
+  const camPos = new THREE.Vector3(0, 6.6, 9.4), camTgt = new THREE.Vector3(0, 0.7, 0.2); let camNeed = [9.4, 5.6], camInit = false;
+  function frame(rect, W, Hh, tv) { cam.aspect = W / Hh; cam.fov = 2 * Math.atan(tv * Hh / rect.h) / D2R; cam.setViewOffset(W, Hh, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - Hh / 2), W, Hh); cam.updateProjectionMatrix(); }
+  function wantCam() {
+    const c = camFor(), d = [c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]];
+    const cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), rx = d[0] * cy + d[2] * sy, rz = -d[0] * sy + d[2] * cy;
+    const L = Math.hypot(d[0], d[1], d[2]);
+    return { pos: [c.tgt[0] + rx, c.tgt[1] + d[1] + ST.pitch * L * 0.6, c.tgt[2] + rz], tgt: c.tgt, need: c.need };
+  }
+
+  /* ---------------- tapping a camper ---------------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  X.pickAt = (cx, cy) => {
+    const r = cv.getBoundingClientRect(); ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const targets = []; KEYS.forEach((k) => { const f = CAMP[k]; if (f.g.visible) targets.push(f.hit); });
+    const hit = ray.intersectObjects(targets, false)[0];
+    if (hit) { const k = KEYS.find((j) => CAMP[j].hit === hit.object); if (k) picked(k); }
+  };
+
+  /* ---------------- labels over the 3D ---------------- */
+  const labRoot = $('#labels'), labEls = {};
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function put(key, cls, html, world, used) {
+    const e = lab(key); tmp.set(world[0], world[1], world[2]).project(cam); used.add(key);
+    if (tmp.z > 1 || Math.abs(tmp.x) > 1.25 || Math.abs(tmp.y) > 1.25) { e.style.display = 'none'; return; }
+    const Wd = sceneEl.clientWidth, Hd = sceneEl.clientHeight; let x = (tmp.x + 1) / 2 * Wd, y = (1 - tmp.y) / 2 * Hd;
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    e.style.display = 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect();
+    x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(y - h / 2, v.y + 56, v.y + v.h - h - 4);
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+  const wpos = (f, y) => { f.g.getWorldPosition(tmp); return [tmp.x, y, tmp.z]; };
+
+  /* ---------------- drawing a frame ---------------- */
+  let lastW = 0, lastH = 0, clock = 0;
+  const bgCol = () => (isDark() ? 0x11201E : 0xE4EDE6);
+  function poseFig(f, P, s) {
+    f.armR.rotation.set(P[0], 0, P[1]); f.armL.rotation.set(P[2], 0, -P[3]); f.up.rotation.x = P[4];
+  }
+  function glassFig(f, x) {
+    const op = 1 - 0.72 * x, tr = x > 0.01;
+    [f.bm, f.hm].forEach((m) => { m.opacity = op; m.depthWrite = !tr; });
+    if (f.ol) f.ol.forEach((o) => (o.material.opacity = 0.4 * x));
+  }
+  X.render = (dt = 0) => {
+    const W = sceneEl.clientWidth, Hh = sceneEl.clientHeight; if (!W || !Hh) return;
+    if (W !== lastW || Hh !== lastH) { R.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); R.setSize(W, Hh, false); lastW = W; lastH = Hh; }
+    clock += RM ? 0 : dt;
+    const used = new Set(), v = ST.view, k1 = 1 - Math.exp(-dt * 5), kk = RM ? 1 : k1;
+    /* camera */
+    const w = wantCam(), kc = RM || !camInit ? 1 : 1 - Math.exp(-dt * 3.5);
+    camPos.lerp(tmp.set(w.pos[0], w.pos[1], w.pos[2]), kc); camTgt.lerp(tmp.set(w.tgt[0], w.tgt[1], w.tgt[2]), kc);
+    camNeed = [lerp(camNeed[0], w.need[0], kc), lerp(camNeed[1], w.need[1], kc)]; camInit = true;
+    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(camTgt);
+    const vr = viewRect(), asp = vr.w / vr.h, dist = Math.max(0.5, camPos.distanceTo(camTgt)), tvv = Math.max(camNeed[1], camNeed[0] / asp) / dist / ST.zoom;
+    frame(vr, W, Hh, tvv); cam.updateMatrixWorld();   /* labels below are placed with this frame's camera */
+    let moving = false;
+    /* fire and tent */
+    fireG.visible = ST.form === 'ring';
+    if (!RM) { flame1.scale.set(1, 0.9 + 0.15 * Math.sin(clock * 11), 1); flame2.scale.set(1, 0.85 + 0.2 * Math.sin(clock * 15 + 1), 1); fireL.intensity = 1.25 + 0.2 * Math.sin(clock * 9); }
+    setTent(ST.tentUp);
+    rain.visible = !!ST.rain;
+    if (ST.rain && !RM) { for (let i = 0; i < RN; i++) { const d = dt * 7; rainPos[i * 6 + 1] -= d; rainPos[i * 6 + 4] -= d; if (rainPos[i * 6 + 4] < 0) { rainPos[i * 6 + 1] += 7; rainPos[i * 6 + 4] += 7; } } rainG.attributes.position.needsUpdate = true; }
+    hemi.intensity = ST.rain ? 1.45 : 1.8;
+    you.g.visible = !!ST.you;
+    NEEDS.forEach((n) => { const t = ST.sectors ? 0.22 : 0; const m = SECT[n].material; m.opacity += (t - m.opacity) * kk; SECT[n].visible = m.opacity > 0.01; });
+    ['E', 'C', 'S'].forEach((m) => { const t = ST.tri && ST.form === 'circle' ? 1 : 0; const o = TRI[m].mm; o.opacity += (t - o.opacity) * kk; TRI[m].t.visible = o.opacity > 0.01; if (Math.abs(t - o.opacity) > 0.01) moving = true; });
+    buildBridges(); BRG.visible = !!ST.bridges && v !== 'pair';
+    GIFT.forEach((g, i) => { g.visible = i < ST.gifts; if (g.P.w1 && !RM) { const fl = Math.sin(clock * 12) * 0.7; g.P.w1.rotation.y = fl; g.P.w2.rotation.y = Math.PI - fl; } });
+    /* campers */
+    const pairOn = v === 'pair' && ST.pair;
+    KEYS.forEach((k) => {
+      const f = CAMP[k], lv = ST.level[k], s = f.sm;
+      f.g.visible = !pairOn && !(v === 'one' && ST.sel && ST.sel !== k);
+      if (!f.g.visible) return;
+      const tgt = formPos(k);
+      const ddx = tgt[0] - f.pos[0], ddz = tgt[1] - f.pos[1];
+      if (Math.abs(ddx) + Math.abs(ddz) > 0.002) { const kp = RM ? 1 : 1 - Math.exp(-dt * 2.6); f.pos[0] += ddx * kp; f.pos[1] += ddz * kp; moving = true; } else { f.pos[0] = tgt[0]; f.pos[1] = tgt[1]; }
+      const ryT = ST.form === 'ring' ? Math.atan2(-tgt[0], -tgt[1]) : 0;
+      let dr = ryT - f.ry; while (dr > Math.PI) dr -= TAU; while (dr < -Math.PI) dr += TAU; f.ry += dr * kk;
+      const P = POSE[k][lv || 'n'];
+      const e = (o, key, t) => { const d = t - o[key]; if (Math.abs(d) > 0.002) { o[key] += d * kk; moving = true; } else o[key] = t; };
+      for (let j = 0; j < 6; j++) e(s.pose, j, P[j]);
+      e(s, 'low', lv === 'low' ? 1 : 0); e(s, 'high', lv === 'high' ? 1 : 0); e(s, 'x', ST.xray[k] ? 1 : 0); e(s, 'sel', ST.sel === k || ST.mark.includes(k) ? 1 : 0);
+      /* low level: off to one side (Seeking walks off, Preparing turns away) */
+      const away = (k === 'Co' ? 0.55 : 0) * s.low;
+      const L = Math.hypot(f.pos[0], f.pos[1]) || 1;
+      f.g.position.set(f.pos[0] + (ST.form === 'ring' ? f.pos[0] / L * away : 0), 0.1 * s.high, f.pos[1] + (ST.form === 'ring' ? f.pos[1] / L * away : 0));
+      f.g.rotation.y = f.ry + s.pose[5];
+      poseFig(f, s.pose);
+      f.cage.material.opacity = 0.8 * s.low; f.cageF.material.opacity = 0.12 * s.low; f.cage.visible = f.cageF.visible = s.low > 0.02;
+      f.plat.visible = s.high > 0.02; f.plat.scale.setScalar(0.3 + 0.7 * s.high); f.plat.position.y = -0.04 + 0.05 * s.high;
+      glassFig(f, s.x); if (!s.x) f.ol.forEach((o) => (o.material.opacity = 0.35 * s.sel));
+      drawRig(f.rig, s.x, clock);
+      if (f.prop.P.w1 && !RM) { const fl = Math.sin(clock * 12) * 0.7; f.prop.P.w1.rotation.y = fl; f.prop.P.w2.rotation.y = Math.PI - fl; }
+      /* names and speech bubbles */
+      const showName = ST.names === 'all' ? (!phone() || v !== 'camp' || ST.sel === k || ST.mark.includes(k) || ST.form !== 'ring') : ST.names === 'sel' ? ST.sel === k || ST.mark.includes(k) : ST.names === 'trio' ? PT[k].v === ST.trio : false;
+      const close = v === 'one' ? ST.sel === k : v === 'trio' ? PT[k].v === ST.trio : false;
+      if (lv && close) put('b' + k, 'say ' + PT[k].v, BUB[k][lv], wpos(f, 2.4 + 0.1 * s.high), used);
+      else if (showName && !(v === 'one' && s.x > 0.5 && ST.sel === k)) put('n' + k, 'ttl ' + PT[k].v + (ST.sel === k || ST.mark.includes(k) ? ' on' : ''), PT[k].n, wpos(f, 2.0 + 0.1 * s.high), used);
+      if (s.x > 0.5 && v === 'one' && ST.sel === k) {
+        const p = PT[k], y = LY[p.v];
+        const side = (dx) => { tmp.set(dx, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), f.g.rotation.y); return tmp.clone(); };
+        const lat = phone() ? 0.95 : 0.62, sR = side(lat), sL = side(-lat); f.g.getWorldPosition(tA);
+        put('xn', 'xr ' + p.v, `Need: ${NN[p.v].toLowerCase()}, felt in the ${ALEAF[p.v]}`, [tA.x + sR.x, y + 0.12, tA.z + sR.z], used);
+        put('xa', 'xr', `Attention: ${ATT[p.at].toLowerCase()}`, [tA.x + sR.x, y - 0.32, tA.z + sR.z], used);
+        put('xm', 'xr', `Feeling: ${MPLAIN[p.m]}`, [tA.x + sL.x, p.m === 'E' ? Math.min(2.0, y + 0.6) : y, tA.z + sL.z], used);
+      }
+    });
+    if (ST.you && (v === 'tent' || v === 'camp')) put('you', 'ttl', 'You', [YOUAT[0], 2.05, YOUAT[1]], used);
+    /* the two people of the challenge */
+    GUEST.forEach((f, i) => {
+      const on = !!pairOn; f.g.visible = on; if (!on) return;
+      const G = ST.pair[i ? 'b' : 'a'];
+      if (f.rig.k !== G.k) setRig(f.rig, G.k);
+      f.g.rotation.y = 0; const e = G.x ? 1 : 0; f.sm.x += (e - f.sm.x) * kk; if (Math.abs(e - f.sm.x) > 0.01) moving = true;
+      f.bm.color.set(G.show ? CLOTH[G.k] : 0xB8AE9B); glassFig(f, f.sm.x); drawRig(f.rig, f.sm.x, clock);
+      poseFig(f, POSE[G.k].n);
+      put('g' + i, 'ttl' + (G.show ? ' ' + PT[G.k].v : ''), G.show ? `${i ? 'B' : 'A'}: ${PT[G.k].n}` : (i ? 'B' : 'A'), [PAIRAT[i][0], 2.05, PAIRAT[i][1]], used);
+    });
+    if (ST.form === 'grid' && v === 'grid') {
+      NEEDS.forEach((n) => put('gr' + n, 'note', NN[n], [-4.1, 0.3, GRID[KEYS.find((k) => PT[k].v === n)][1]], used));
+      ['i', 'd', 'o'].forEach((a) => put('gc' + a, 'note', ATT[a], [GRID[KEYS.find((k) => PT[k].at === a)][0], 0.1, 3.2], used));
+    }
+    if (ST.form === 'circle' && ST.tri) {
+      const MT = { E: 'Turn it up', C: 'Hold it in', S: 'Shift it aside' };
+      ['E', 'C', 'S'].forEach((m) => { const ks = KEYS.filter((k) => PT[k].m === m); let x = 0, z = 0; ks.forEach((k) => { x += CIRP[k][0]; z += CIRP[k][1]; }); put('tr' + m, 'note', MT[m], [x / 3, 0.1, z / 3], used); });
+    }
+    if (v === 'table' && ST.gifts) { const g = GIFT[ST.gifts - 1]; g.getWorldPosition(tA); put('gift', 'ttl ' + PT[KEYS[ST.gifts - 1]].v, PT[KEYS[ST.gifts - 1]].n + '’s gift', [tA.x, tA.y + 0.35, tA.z], used); }
+    R.setClearColor(bgCol(), 1); R.clear(); R.render(main, cam);
+    for (const key in labEls) if (!used.has(key)) labEls[key].style.display = 'none';
+    return moving;
+  };
+  X.anim = () => !RM && (true);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+
+/* ================= the flat stand-in, when 3D can't run: the camp from above ================= */
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const ftxt = (x, y, t, col = '#1E4D47', size = 11, w = 700) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="${w}" fill="${col}">${esc(t)}</text>`;
+const flatInk = () => (isDark() ? '#EEE8DC' : '#1E4D47');
+const hex = (n) => '#' + n.toString(16).padStart(6, '0');
+const CLOTHF = { Ai: '#8C7F72', Ad: '#7F8E78', Ao: '#6E6A6A', Bi: '#8C7FA0', Bd: '#7E8F99', Bo: '#A98A7A', Ci: '#6F8E8A', Cd: '#93876E', Co: '#A07A84' };
+let flatXf = null;
+function drawFlat() {
+  const fe = flat; const W = Math.max(200, fe.clientWidth), Hh = Math.max(140, fe.clientHeight), vw = 400, vh = Math.max(220, Math.round(400 * Hh / W));
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">`;
+  const ink = flatInk();
+  if (ST.view === 'pair' && ST.pair) {
+    ['a', 'b'].forEach((w, i) => {
+      const G = ST.pair[w], x = vw * (i ? 0.7 : 0.3), y = vh * 0.5, p = PT[G.k];
+      s += `<g transform="translate(${x},${y}) scale(2.2)"><rect x="-9" y="-4" width="18" height="30" rx="9" fill="${G.show ? CLOTHF[G.k] : '#B8AE9B'}" opacity="${G.x ? 0.35 : 1}"/><circle cx="0" cy="-14" r="9" fill="#D9C4A5" opacity="${G.x ? 0.35 : 1}"/>${G.x ? `<circle cx="0" cy="${{ a: 14, b: 4, c: -14 }[p.v]}" r="4" fill="${NCSS[p.v]}"/>` : ''}</g>`;
+      s += ftxt(x, y - 52, G.show ? `${i ? 'B' : 'A'}: ${p.n}` : (i ? 'B' : 'A'), G.show ? NCSS[p.v] : ink, 14);
+      if (G.x) s += ftxt(x, y + 92, `${ALEAF[p.v]} · ${ATT[p.at].toLowerCase()} · ${MPLAIN[p.m]}`, ink, 10, 400);
+    });
+  } else if (ST.view === 'table') {
+    s += `<rect x="${vw * 0.15}" y="${vh * 0.3}" width="${vw * 0.7}" height="${vh * 0.4}" rx="8" fill="#A77D58"/>`;
+    KEYS.slice(0, ST.gifts).forEach((k, i) => { const x = vw * (0.24 + (i % 5) * 0.13), y = vh * (0.42 + Math.floor(i / 5) * 0.16); s += `<circle cx="${x}" cy="${y}" r="9" fill="${NCSS[PT[k].v]}"/>` + ftxt(x, y + 22, PT[k].n, '#F6F1E7', 9); });
+  } else {
+    const sc = Math.min(vw / 12.5, vh / 10.5), cx = vw / 2, cy = vh * 0.5;
+    flatXf = { sc, cx, cy, vw, vh };
+    const P = (x, z) => [cx + x * sc, cy + z * sc];
+    if (ST.form === 'ring') {
+      s += `<rect x="0" y="0" width="${vw}" height="${Math.max(0, cy - 6.3 * sc)}" fill="#9FC1C9"/>`;
+      const f = P(0, 0); s += `<circle cx="${f[0]}" cy="${f[1]}" r="${0.6 * sc}" fill="#E8894B"/><circle cx="${f[0]}" cy="${f[1]}" r="${0.3 * sc}" fill="#F2C46A"/>`;
+      const t = P(TENT[0], TENT[1]); s += `<path d="M${t[0] - 0.9 * sc} ${t[1] + 0.6 * sc} L${t[0]} ${t[1] - 0.7 * sc} L${t[0] + 0.9 * sc} ${t[1] + 0.6 * sc} Z" fill="#4F7F75" opacity="${ST.tentUp ? 1 : 0.55}"/>`;
+      const tb = P(TABLE[0], TABLE[1]); s += `<rect x="${tb[0] - 0.9 * sc}" y="${tb[1] - 0.42 * sc}" width="${1.8 * sc}" height="${0.84 * sc}" rx="3" fill="#A77D58"/>`;
+      if (ST.sectors) NEEDS.forEach((n) => { const c = trioCentre(n), q = P(c[0] * RING, c[1] * RING); s += `<circle cx="${q[0]}" cy="${q[1]}" r="${1.7 * sc}" fill="${NCSS[n]}" opacity=".18"/>`; });
+      if (ST.you) { const y = P(YOUAT[0], YOUAT[1]); s += `<circle cx="${y[0]}" cy="${y[1]}" r="8" fill="#5B6C8F" stroke="#fff" stroke-width="2"/>` + ftxt(y[0], y[1] + 20, 'You', ink, 11); }
+    }
+    if (ST.form === 'circle' && ST.tri) ['E', 'C', 'S'].forEach((m) => { const pts = KEYS.filter((k) => PT[k].m === m).map((k) => P(CIRP[k][0], CIRP[k][1]).join(',')).join(' '); s += `<polygon points="${pts}" fill="none" stroke="${hex(MHEX[m])}" stroke-width="2.5"/>`; });
+    if (ST.bridges) { const a = P(...formPos(ST.bridges)); bridgesOf(ST.bridges).forEach((b) => { const q = P(...formPos(b.k)); b.why.forEach((w, i) => { const col = w === 'v' ? NCSS[PT[ST.bridges].v] : hex(BCOLF[w]); s += `<path d="M${a[0]} ${a[1]} Q${(a[0] + q[0]) / 2 + i * 8} ${(a[1] + q[1]) / 2 - 26 - i * 8} ${q[0]} ${q[1]}" fill="none" stroke="${col}" stroke-width="2.5"/>`; }); }); }
+    if (ST.form === 'grid') { NEEDS.forEach((n) => { const q = P(-4.1, GRID[KEYS.find((k) => PT[k].v === n)][1]); s += ftxt(q[0], q[1] + 4, NN[n], NCSS[n], 11); }); ['i', 'd', 'o'].forEach((a) => { const q = P(GRID[KEYS.find((k) => PT[k].at === a)][0], 3.9); s += ftxt(q[0], q[1], ATT[a], ink, 10); }); }
+    KEYS.forEach((k) => {
+      const p = PT[k], q = P(...formPos(k)), lv = ST.level[k], sel = ST.sel === k || ST.mark.includes(k);
+      if (lv === 'high') s += `<circle cx="${q[0]}" cy="${q[1]}" r="15" fill="#A77D58" opacity=".55"/>`;
+      s += `<circle cx="${q[0]}" cy="${q[1]}" r="${sel ? 11 : 9}" fill="${CLOTHF[k]}" stroke="${NCSS[p.v]}" stroke-width="${sel ? 4 : 3}" opacity="${ST.xray[k] ? 0.45 : 1}"/>`;
+      if (ST.xray[k]) s += `<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${NCSS[p.v]}"/>`;
+      if (lv === 'low') s += `<rect x="${q[0] - 15}" y="${q[1] - 15}" width="30" height="30" fill="none" stroke="#47524F" stroke-width="1.5"/>`;
+      s += ftxt(q[0], q[1] + 25, p.n, NCSS[p.v], sel ? 12 : 10);
+      if (ST.xray[k] && sel) s += ftxt(q[0], q[1] + 38, `${ALEAF[p.v]} · ${ATT[p.at].toLowerCase()} · ${MSHORT[p.m].toLowerCase()}`, ink, 9, 400);
+    });
+    if (ST.sel && ST.level[ST.sel] && (ST.view === 'one' || ST.view === 'trio')) s += ftxt(vw / 2, vh - 10, `${PT[ST.sel].n}: “${BUB[ST.sel][ST.level[ST.sel]]}”`, ink, 12);
+    if (ST.rain) for (let i = 0; i < 40; i++) { const x = (i * 97) % vw, y = (i * 53) % vh; s += `<path d="M${x} ${y} l-2 8" stroke="#6C8A94" stroke-width="1"/>`; }
+  }
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in. Tap a camper.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = s + '</svg>';
+}
+const BCOLF = { at: 0x1E4D47, m: 0x6E5A9A };
+function flatPick(cx, cy) {
+  if (!flatXf || ST.view === 'pair' || ST.view === 'table') return;
+  const sv = $('#fsv svg', flat); if (!sv) return; const r = sv.getBoundingClientRect(), vb = sv.viewBox.baseVal;
+  const k0 = Math.min(r.width / vb.width, r.height / vb.height), ox = r.left + (r.width - vb.width * k0) / 2, oy = r.top + (r.height - vb.height * k0) / 2;
+  const x = (cx - ox) / k0, y = (cy - oy) / k0; let best = null, bd = 22;
+  KEYS.forEach((k) => { const p = formPos(k), q = [flatXf.cx + p[0] * flatXf.sc, flatXf.cy + p[1] * flatXf.sc], d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = k; } });
+  if (best) picked(best);
+}
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 6;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+const softLine = '<div class="soft"><p>If something here touches a sore spot, talk it over with someone you trust, or a therapist. Every pattern in this chapter can grow.</p></div>';
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.innerHTML = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex, rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; onEach && onEach(+row.dataset.i, r[1]); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+function seg(el, on) { el.querySelectorAll('button').forEach((b) => (b.onclick = () => { el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); on(b.dataset.v, b); })); }
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+const pmeta = (k) => { const p = PT[k]; return `<p class="pmeta"><span class="${p.v}"><i></i>${NN[p.v]}</span><span>${ATT[p.at]}</span><span class="md">${MSHORT[p.m]}</span></p>`; };
+/* Siegel's Personality Palette (TTP-0011): needs as rows, where attention goes as columns. Cells can be buttons. */
+function palette(o = {}) {
+  const tag = o.buttons ? 'button type="button"' : 'span', end = o.buttons ? 'button' : 'span';
+  let s = `<div class="pal" role="${o.buttons ? 'group' : 'table'}" aria-label="Siegel’s Personality Palette: three needs by three directions of attention"><span class="h"></span>` + ['i', 'd', 'o'].map((d) => `<span class="h">${ATT[d]}</span>`).join('');
+  NEEDS.forEach((n) => { s += `<span class="r ${n}">${NN[n]}</span>` + ['i', 'd', 'o'].map((d) => { const k = n.toUpperCase() + d, cls = (o.cls && o.cls[k]) || ''; return `<${tag} class="cell ${cls}" data-k="${k}">${PT[k].n}${o.sub ? `<small>${o.sub(k)}</small>` : ''}</${end}>`; }).join(''); });
+  return s + '</div>';
+}
+const nameChips = (keys) => `<div class="names">${keys.map((k) => `<button type="button" class="opt ${PT[k].v}" data-k="${k}" aria-pressed="false">${PT[k].n}</button>`).join('')}</div>`;
+
+const done = {};
+let firstMove = null;     /* your first move in the rain; kept only while the page is open */
+function stage(o = {}) {
+  stopTweens();
+  ST.view = o.view || 'camp'; ST.trio = o.trio || ST.trio; ST.sel = o.sel || null;
+  ST.level = Object.assign({}, o.level || {}); ST.xray = Object.assign({}, o.xray || {});
+  ST.names = o.names || 'all'; ST.rain = o.rain || 0; ST.form = o.form || 'ring'; ST.tri = o.tri || 0; ST.bridges = o.bridges || null;
+  ST.gifts = o.gifts || 0; ST.you = o.you || 0; ST.tentUp = o.tentUp === undefined ? 1 : o.tentUp; ST.sectors = o.sectors || 0; ST.mark = o.mark || []; ST.pair = o.pair || null;
+  ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; onPick = null;
+  placeOverlays(); dirty();
+}
+const allLevel = (lv) => Object.fromEntries(KEYS.map((k) => [k, lv]));
+
+/* ---------------- the nine, from the database ---------------- */
+/* key: one plain sentence. drive: what drives it (TTP-0039..0047, PWT core beliefs) and where attention goes (MT-0577).
+   feel: how it handles its alarm feeling (TTP-0177). low/high: the camping trip (TTP-0039..0047). edge: its growth edge. */
+const PD = {
+  Ai: { key: 'Mapping keeps an inner map of how things should be, and works to make the world match it.',
+    drive: 'Its belief, often not even conscious: <i>I need an inner map of how things should be to get my needs met.</i> Its attention goes to right and wrong, errors and mistakes.',
+    feel: 'Irritation and anger come quickly, but they’re held in and channeled into making things match the map. Out loud, that sounds more like quiet judgment than shouting.',
+    low: 'Puts “shoulds” on how meals are cooked, tents pitched and hikes done, and blocks working together, and fun. Hardest of all on itself.',
+    high: 'Thorough, careful, full of integrity. You want this camper planning the trip and setting up camp.',
+    edge: 'My map isn’t the only map.',
+    deep: '<p><b>Strengths</b> (as David Daniels lists them): persistent effort, honesty, responsibility, high standards, dedication. <b>Hard parts:</b> critical of self and others, never quite satisfied, trouble accepting imperfection.</p><p><b>What sets it off:</b> unfairness, irresponsibility, things done the wrong way, being unjustly criticized.</p><p>Siegel has noticed this pattern leans on the brain’s left side and its narrow lists of how things should be; opening to the right side’s wider view has helped a lot.</p><p>The deeper invitation: many of life’s challenges don’t need your control, and aren’t your fault. Enneagram number: 1.</p>' },
+  Ad: { key: 'Harmonizing keeps the peace, so that everyone can get along.',
+    drive: 'It feels its needs inside but needs the world to meet them, and being too direct risks conflict. Its belief: <i>if conflict is avoided and everyone gets along, my needs will be met.</i> Its attention goes to keeping harmony with people and surroundings.',
+    feel: 'Anger would pull it off its watch on everyone, so the feeling is shifted out of awareness. Siegel stresses that shifting is active work, not an empty space; something can still stir in the gut.',
+    low: 'So far out of its own needs that it can’t say what it wants: “I don’t know” about dinner or which hike. It gives the group little of itself, and inside there can be an emptiness.',
+    high: 'A wonderful companion who helps everyone get along: hears views A, B and C, names what each person needs, and proposes a path D, while knowing and saying what it wants too.',
+    edge: 'Notice what you actually feel and want, and say it: I matter too.',
+    deep: '<p><b>Strengths:</b> caring, attentive, accepting, steady, calming, generally nonjudgmental. <b>Hard parts:</b> going along and then resenting it; forgetting the self; putting off decisions.</p><p><b>What sets it off:</b> being treated as unimportant or invisible, being pushed, being forced into conflict, saying yes when meaning no.</p><p>Siegel treated a father who kept everyone at home getting along but couldn’t give his young children structure. As he grew, he became a father they could push against, and he saw harmonizing as a superpower at home, not only at work.</p><p>The paradox: wholeness needs you to be your own person first, then link. Enneagram number: 9.</p>' },
+  Ao: { key: 'Directing goes after what it needs, out loud and up front.',
+    drive: 'Its belief: <i>if I can direct the world to meet my needs, I’ll feel whole.</i> Under the strength, the books say, there is often a surprisingly tender heart. Its attention goes to injustice, and to control.',
+    feel: 'Frustration and anger come easily and come out. For this pattern, a confrontation can even feel clarifying.',
+    low: 'Bosses everyone around without listening. People who lead with this pattern often say that although they care a lot, insight and empathy aren’t their strong suits.',
+    high: 'A positive leader who organizes great meals, hikes and rafting, with an engaged, caring stance. Protective, courageous and fair.',
+    edge: 'Real power comes with vulnerability: look inward, let yourself lean on others, get curious about their inner world.',
+    deep: '<p><b>Strengths:</b> strong, determined, courageous, protective, just, truthful, straightforward. <b>Hard parts:</b> too much, too soon, too loud, too long; denying fear and limits; mixing up justice and revenge.</p><p><b>What sets it off:</b> deceit, manipulation, indirectness, people who won’t stand up for themselves, injustice.</p><p>Siegel says empathy can be taught, by sitting with the feelings our mirror neurons pick up from others. David Daniels describes two shifts: from “my truth” toward trusting the world to find its own balance, and from pushing intense emotion outward toward an inner sense of innocence. Enneagram number: 8.</p>' },
+  Bi: { key: 'Immersing lives fully in feeling, and shares it so others will feel it too.',
+    drive: 'Something feels missing, and it finds connection by sharing its inner world so others resonate. Its attention goes to what’s missing and longed for.',
+    feel: 'Longing and sadness are turned up and shown, so others will pick them up.',
+    low: 'Wants you to see the butterfly while you’re busy cooking, and sinks into sadness when you don’t.',
+    high: 'Points out butterflies, sunrises and moons with full feeling, can let it go when others are busy, and is amused by its own pattern. At its best it’s good at keeping people company in grief.',
+    edge: 'Express your inner world as clearly as you can, without being so fragile when the world doesn’t answer.',
+    deep: '<p><b>Strengths:</b> sensitivity, empathy (especially with suffering), creativity, attunement to feelings, passion, love of the unique. <b>Hard parts:</b> “nothing is good enough”; being ruled by changing feelings; feeling a misfit; envy.</p><p><b>What sets it off:</b> feeling unheard, unseen, slighted or misunderstood; phoniness; meaninglessness.</p><p>Its thoughts circle five themes: what’s missing (“if only…”), seeing itself as lacking or an outsider, “people don’t understand me”, meaning and authenticity, and beauty. Siegel’s group reads the missing thing as the effortless, separation-free being of the womb.</p><p>David Daniels describes a shift from believing only you lack things to seeing that everyone has some things and not others. Siegel adds that this melancholy isn’t necessarily depression; if sadness weighs on you most days, talk to someone you trust or a therapist. Enneagram number: 4.</p>' },
+  Bd: { key: 'Producing gets things done, and hopes to be loved for it.',
+    drive: 'Inside, it feels the loss of connection; outside, it sees that connection lies with others. So it makes things (a performance, an object, a meal) that win approval. Stuck, its belief is <i>I must achieve to be loved.</i> Its attention goes to tasks, goals and achievement.',
+    feel: 'The need for connection is held in, so the doing can go out.',
+    low: 'Devastated if the carefully made meal goes unnoticed.',
+    high: 'Gets a great deal done for the group (meals, rafts, hikes) and enjoys appreciation without needing it. At its best, an inspiring leader who can also just be.',
+    edge: 'I have worth in my being, not my doing.',
+    deep: '<p><b>Strengths:</b> leadership, seeing possibility, enthusiasm, encouragement, problem solving, efficiency, competence. <b>Hard parts:</b> missing its own feelings; starting new tasks and leaving things unfinished; wanting too much admiration.</p><p><b>What sets it off:</b> obstacles, inefficiency, criticism, not being recognized when it’s due.</p><p>Practices from the books: slow down; do one thing at a time; ask what truly matters; let yourself lose sometimes; separate success and failure from being loved. To help someone with this pattern: encourage them to slow down, and let them know you care whatever they accomplish.</p><p>Siegel adds that social media pushes everyone toward this pattern’s stuck end. Enneagram number: 3.</p>' },
+  Bo: { key: 'Caregiving senses what others need, and meets it.',
+    drive: 'Out of touch with its own need for connection, it finds connection by sensing and meeting other people’s needs. Stuck, its belief is <i>I must give to be loved.</i> Its attention goes to others’ needs and wishes.',
+    feel: 'Its own feelings would get in the way of caring, so they’re shifted aside, and its needs get met without its noticing.',
+    low: '“Let me help with your tent!” Distressed when help is refused, unable to name its own needs. Makes sure everyone has water, and forgets to drink.',
+    high: 'Wonderfully kind, and says “no problem” when you’d rather pitch your own tent.',
+    edge: 'I have a right to be cared for too: name your needs and ask for them.',
+    deep: '<p><b>Strengths:</b> generous, helpful, sensitive to others’ feelings, appreciative, supportive. <b>Hard parts:</b> pushing down real needs, then sudden anger; hurt by rejection; feeling controlled by the people who depend on it.</p><p><b>What sets it off:</b> feeling unappreciated, its own needs unmet after giving so much, being blocked from giving.</p><p>Practices from the books: notice your own needs, use anger as a signal, bring hidden expectations into the open, and learn to receive. Daniels describes a shift from “others need me and I must give” to seeing that the world naturally gives and takes.</p><p>Siegel’s first impression is that this pattern’s mirror neurons act like “sponge neurons” that soak up others’ feelings. He finds caregiving and harmonizing are the patterns most common among therapists themselves. Enneagram number: 2.</p>' },
+  Ci: { key: 'Preparing meets an uncertain world by knowing a lot, and guarding its own reserves.',
+    drive: 'Its belief: <i>I can’t count on the world to be there, so I’ll make myself self-sufficient.</i> Worry becomes preparing: gathering knowledge and protecting its space and time. Its attention goes to what might intrude on its time, space and knowledge.',
+    feel: 'Fear is held in and channeled into building knowledge inside. Unlike the other patterns, it strongly needs time alone to recharge. (Inward attention isn’t the same as being an introvert.)',
+    low: 'So busy reading about the trails, the food and the river that it can’t take part.',
+    high: 'Generously shares deep knowledge of the land, the weather, the river and the rocks. Calm in a crisis; a wise, available friend.',
+    edge: 'Lighten up and let uncertainty in. Taking part in life’s mess can feed you, not drain you.',
+    deep: '<p><b>Strengths:</b> knowledgeable, thoughtful, calm in crisis, respectful, keeps confidences, dependable. <b>Hard parts:</b> cut off from its own feelings; withdrawing; lonely while longing for connection; hoarding time and space.</p><p><b>What sets it off:</b> being seen as wrong, emotional demands, intrusions on private time, overload.</p><p>Practices from the books: move toward feelings; notice how withdrawing actually invites intrusion; say feelings out loud; act as if there’s enough. To help someone with this pattern: respect their privacy without taking it as rejection, and tell your requests apart from demands.</p><p>In one research setting, the people who led with preparing were all heads of big Silicon Valley companies, and all said they recharged alone. Enneagram number: 5.</p>' },
+  Cd: { key: 'Questioning keeps watch for what could go wrong, inside and out, so it can’t be fooled.',
+    drive: 'It is aware of dangers outside and fear inside, and questions everything. Its belief: <i>I have to find security in a world that can’t be trusted.</i> Its attention goes to hazards, worst cases, and how to deal with them. Siegel leads with this pattern.',
+    feel: 'Worry and worst-case thinking are turned up and voiced: quietly doubting, or openly challenging.',
+    low: 'Worried, catastrophizing, challenging the trip leader. “It’s raining, let’s not go.” Hard on others, and on itself.',
+    high: 'Brings extra water and jackets because it doesn’t trust the forecast, and questions received wisdom usefully. Its courage comes from having thought about the worst.',
+    edge: 'Trust, and befriend uncertainty: relax out of “no, but it could be this or that”.',
+    deep: '<p><b>Strengths:</b> thoughtful, warm, protective, devoted, loyal, witty, full of ideas. <b>Hard parts:</b> doubts that stall action, trouble with authority, magnifying danger.</p><p><b>What sets it off:</b> being cornered or controlled, inconsistency, warnings not taken seriously.</p><p>Practices from the books: tell what you really see from what you project onto it; welcome fear; get reality checks; act before you feel fully ready. To help someone with this pattern: be consistent and trustworthy, and share your own feelings and thoughts. Daniels describes shifts from doubting toward accepting the world as it is, and from fear toward courage.</p><p>As a young doctor, Siegel told his therapist he feared he’d have nothing to say; she wondered if he was afraid of saying something about nothing. He says he’d never have written books if he had stayed at this pattern’s stuck level. Enneagram number: 6.</p>' },
+  Co: { key: 'Seeking stays a step ahead of uncertainty by always having something exciting going on.',
+    drive: 'It gains certainty by being involved in many exciting things, so nothing takes it by surprise; a full calendar means never facing empty time. Its belief: <i>keep your options open and stay upbeat.</i> Its attention goes to pleasant options, with planning.',
+    feel: 'With attention outward and few inner ways to calm fear, the fear is shifted into doing things, mostly without noticing.',
+    low: 'Jumps to the next exciting thing and skips commitments, like finishing the tent. Unaware of its own feelings, like the other shifting patterns.',
+    high: 'The life of the party: finds the exciting hikes, the waterfalls, the music and the play. Full of life, with focus and grounding too.',
+    edge: 'Learn to just be: turn toward the feelings you can’t plan. Keep the adventure, drop the control.',
+    deep: '<p><b>Strengths:</b> loving life, optimistic, playful, inventive, energetic, spontaneous. <b>Hard parts:</b> short-term gain, long-term pain; overload; drifting from deeper commitments.</p><p><b>What sets it off:</b> limits, feeling trapped, boredom, being told “you can’t”.</p><p>Practices from the books: treat over-scheduling as a clue you may be avoiding something; do one thing and finish it; watch impulses instead of following them; find the clouds in the silver lining. To help someone with this pattern: encourage deep commitments, and make your own needs and feelings count.</p><p>Siegel’s own bridge to seeking leads him to take on more than he can manage, so he practices saying no. Enneagram number: 7.</p>' }
+};
+/* why each pattern ends up with its mode (TTP-0177) */
+const LOGIC = {
+  Ai: 'Aware of anger inside, so it holds the anger in and channels it.',
+  Ad: 'Holding on to anger would pull it off its watch on everyone, so it shifts away.',
+  Ao: 'Its attention is out in the world, so the anger goes out too: it’s expressed.',
+  Bi: 'It turns longing and sadness up, so that others will pick them up.',
+  Bd: 'It holds in the need for connection, so it can perform outwardly.',
+  Bo: 'Its own feelings would get in the way of caring, so it shifts them aside.',
+  Ci: 'It holds fear in, to build up knowledge inside.',
+  Cd: 'Aware of uncertainty inside and out, it voices the worst case.',
+  Co: 'Attention outward, with few inner ways to calm fear, so fear is shifted into doing things.'
+};
+/* trios: the need, where it's felt, its alarm, three childhood lessons (PWT-0377, PWT-0382, PWT-0387), its paradox (PWT-1270) */
+const TRIO = {
+  a: { need: 'getting your body’s needs met and feeling strong', lessons: [['Temper it: hold it in and make it useful', 'Ai'], ['Express it fully', 'Ao'], ['Let it go', 'Ad']], energy: 'anger energy',
+    paradox: 'feeling empowered while living with the conflict that always comes.', alarm: 'frustration and anger, up to rage' },
+  b: { need: 'connection: being seen, soothed and belonging', lessons: [['Call out for connection', 'Bi'], ['Put others’ needs first', 'Bo'], ['Hold your need for others in, and head out on your own', 'Bd']], energy: 'the need for connection',
+    paradox: 'seeking connection while also becoming your own, authentic self.', alarm: 'separation distress and sadness, up to despair' },
+  c: { need: 'feeling safe and knowing what’s coming', lessons: [['Channel watchfulness into preparing', 'Ci'], ['Let watchfulness go and chase opportunity', 'Co'], ['Stay doubtful and watchful', 'Cd']], energy: 'watchfulness',
+    paradox: 'being confident and safe while having the courage to rest in not knowing.', alarm: 'worry and anxiety, up to fear and terror' }
+};
+const TKEYS = (v) => KEYS.filter((k) => PT[k].v === v);
+const DRIVE_Q = {
+  Ai: '“I need an inner map of how things should be.”', Ad: '“If everyone gets along, my needs will be met.”', Ao: '“If I can direct the world, I’ll feel whole.”',
+  Bi: '“Something is missing. If you feel what I feel, we’re connected.”', Bd: '“If I achieve, I’ll be loved.”', Bo: '“If I give, I’ll be loved.”',
+  Ci: '“I can’t count on the world, so I’ll be self-sufficient.”', Cd: '“The world can’t be trusted, so I question everything.”', Co: '“Keep the options open and stay upbeat.”'
+};
+/* where attention goes, MT-0577 */
+const FOCUS = {
+  Ai: 'right and wrong, errors and mistakes', Ad: 'keeping harmony with people and surroundings', Ao: 'injustice, and control',
+  Bi: 'what’s missing and longed for', Bd: 'tasks, goals and achievement', Bo: 'other people’s needs and wishes',
+  Ci: 'what might intrude on its time, space and knowledge', Cd: 'hazards, worst cases and how to cope', Co: 'pleasant options, with planning'
+};
+
+const S = [];
+const keepBind = { bind() { $('#keep').onclick = () => go(cur + 1); } };
+/* ---------------- Part 1: the scene, the gist and the shape ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Go to the campsite', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 21, before the campsite.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? What you need</b>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter comes mostly from his 2024 book on personality, written with colleagues, and from his 2025 training on it.</p>
+   <p><b>Chapter 21, temperament, attachment and personality.</b> Three needs pull at everyone: ${nd('a', 'agency')} (getting your body’s needs met; its alarm is anger), ${nd('b', 'bonding')} (connection; its alarm is sadness) and ${nd('c', 'certainty')} (knowing what’s coming; its alarm is fear). Your attention tends to go first inward, outward, or back and forth.</p>
+   <p>You’re born leaning toward one need and one direction. The people who raised you shape how well that works: a pattern can sit at its gifts level or get stuck. Siegel says “I lead with”, never “I am”.</p></div>
+  <p class="small lk">Chapter 21: <a href="21-temperament.html" data-turn="prev" data-num="21" data-title="Temperament, Attachment and Personality">Temperament, Attachment and Personality</a></p>`,
+  enter() { stage({ view: 'camp', names: 'none' }); },
+  bind() { quiz($('#q'), 'In Chapter 21, three needs pull at everyone. Which one has fear and anxiety as its alarm?', [
+    ['Agency', 'Agency’s alarm is anger: is my body getting what it needs? Try again.'],
+    ['Bonding', 'Bonding’s alarm is sadness: I don’t see anyone I know. Try again.'],
+    ['Certainty', 'Yes. Certainty is the need to feel safe and know what’s coming; its alarm runs from worry to fear. Today: what each need looks like in nine different people.', true]], () => pass()); } });
+
+const MOVES = [
+  { t: 'Grab the extra jackets I packed. I never trust a forecast.', why: [['I didn’t trust the forecast. I like to be ready for the worst.', 'Cd'], ['I’d read up on the weather and prepared for it.', 'Ci']] },
+  { t: 'Take charge: “You two hold the poles, I’ll stake it.”', why: [['Someone had to lead, so I did.', 'Ao'], ['I wanted it done well for the group, and I like being thanked.', 'Bd']] },
+  { t: 'Get the tent up properly, the way it should be done.', why: [['There’s a right way to do it, and it should be done right.', 'Ai'], ['I wanted it to come out well, so people would be glad of it.', 'Bd']] },
+  { t: 'Make sure everyone has a dry spot.', why: [['I could feel what everyone needed, so I took care of it.', 'Bo'], ['I wanted everyone okay, so nobody would argue.', 'Ad']] },
+  { t: 'Go along with whatever the group wants.', why: [['I didn’t really know what I wanted, and I didn’t want a fuss.', 'Ad'], ['I sensed what the others wanted and gave them that.', 'Bo']] },
+  { t: 'Laugh, and dance in the rain.', why: [['Why get stuck in a gloomy moment when it could be fun?', 'Co'], ['The rain was beautiful, and I wanted to feel it fully and share it.', 'Bi']] }
+];
+const RAINL = [
+  ['Saturday afternoon. A campsite by a river, with nine friends.', 3200],
+  ['The fire is going. The tent is half up.', 3000],
+  ['A drop lands on your hand. Then another.', 3600, () => { ST.rain = 1; dirty(); }],
+  ['Then it really rains.', 3800],
+  ['Everyone moves at once. So do you.', 3000]
+];
+S.push({ id: 'scene', part: 1, name: 'Rain at the campsite', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Rain at the campsite</h2>
+  <p class="key">A weekend away with friends, and the sky opens.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time. Never been camping? Picture any trip with a group.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>What do you do first?</b>
+   <p class="small">No wrong answer. It comes back at the end with one question, and nothing is saved.</p>
+   <div class="opts" id="mv">${MOVES.map((m, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${m.t}</button>`).join('')}</div>
+   <p class="fb" id="mfb" role="status"></p></div>`,
+  enter() { stage({ view: 'tent', you: 1, tentUp: 0, names: 'none' }); },
+  bind() {
+    paced($('#pc'), RAINL, () => { $('#q').hidden = false; ST.rain = 1; dirty(); later(() => reveal($('#q')), 200); });
+    screenEl.querySelectorAll('#mv .opt').forEach((b) => (b.onclick = () => {
+      firstMove = +b.dataset.i; screenEl.querySelectorAll('#mv .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#mfb').textContent = 'Noted. The question at the end: why did you do it?'; reveal($('#mfb')); pass();
+    }));
+  } });
+
+S.push({ id: 'known', part: 1, name: 'Every trip has its people', next: 'Next', gate: false,
+  html: () => `${ptag(1)}<h2>Every trip has its people</h2>
+  <p class="key">You’ve met them: the planner, the one with the spare jacket, the one making sure everyone has eaten, the one who finds the fun.</p>
+  <p>Siegel teaches personality exactly this way. He pictures each pattern on a camping or rafting trip, drawn from real trips: what it’s like at its stuck level, from inside and for the other campers; what it brings at its best; and why you’d want that camper to have done some growing.</p>
+  <p>Meet the nine round this fire. Tap a camper, or a name.</p>
+  ${nameChips(KEYS)}
+  <p class="fb" id="kfb" role="status"></p>`,
+  enter() { stage({ view: 'camp', names: 'all' }); onPick = meet; },
+  bind() { screenEl.querySelectorAll('.names .opt').forEach((b) => (b.onclick = () => meet(b.dataset.k))); } });
+function meet(k) {
+  ST.sel = k; dirty(); const fb = $('#kfb'); if (fb) { fb.innerHTML = `<b>${PT[k].n}.</b> ${PD[k].key}`; reveal(fb); }
+  screenEl.querySelectorAll('.names .opt').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === k)));
+}
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The gist</h2>
+  <p class="gist">The nine patterns are nine ways of chasing the same thing: feeling whole. You tell them apart by why someone does something, not by what they do.</p>
+  <p>Under every pattern, Siegel’s group sees the same search, for feeling complete, connected and content. Each pattern takes its own road there.</p>
+  <div class="try" id="q"></div>
+  <div id="got" hidden>
+   <div class="aha"><b>I had no idea</b><p>When Siegel asked about 1,700 therapists whether their training had covered personality, usually only 1 or 2 in every 100 said yes. He hadn’t had that training either.</p></div>
+   <div class="aha"><b>A map of health, not a diagnosis</b><p>Siegel built this model on health, on purpose: nine ways of being human. It isn’t a label for anyone, and nothing here diagnoses you.</p></div></div>`,
+  enter() { stage({ view: 'camp', names: 'all', mark: ['Ai', 'Bd'] }); },
+  bind() { quiz($('#q'), 'Two of your friends each cook the whole dinner at camp. Which pattern does each one lead with?', [
+    ['Both lead with producing: they both produced a meal.', 'That’s the trap: you’re reading the what. Look underneath. Try again.'],
+    ['You can’t tell yet. First you’d need to know why each one did it.', 'Yes. One might cook so it’s complete and right; another, for the group’s thanks. Same act, two patterns. That’s this whole chapter.', true],
+    ['Whoever cooks better leads with mapping.', 'Skill doesn’t show the pattern. Try again.']], () => { pass(); got(); }); } });
+
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape</h2>
+  <p class="key">Two things make a pattern. A third follows from them.</p>
+  <div class="shape">
+   <p><b>The need</b> sets the trio: ${nd('a', 'agency')}, ${nd('b', 'bonding')} or ${nd('c', 'certainty')}. Look at the campers’ scarves.</p>
+   <p><b>Where attention goes first</b> sets the seat in the trio: inward, back and forth, or outward.</p>
+   ${palette({ sub: (k) => MSHORT[PT[k].m] })}
+   <p><b>How it handles its alarm feeling</b> follows from those two: contain it, express it, or shift it.</p>
+   <p>And any pattern can live in a <b>box</b>, its stuck level, or on a <b>platform</b>, its gifts level.</p></div>
+  <p>Try it on one camper: questioning, the pattern Siegel leads with.</p>
+  <div class="row2"><button type="button" class="btn ghost xbtn" id="xr" aria-pressed="false">X-ray</button><div class="seg" id="lv"><button type="button" data-v="low" aria-pressed="false">Stuck level</button><button type="button" data-v="high" aria-pressed="false">Gifts level</button></div></div>
+  <div class="try"><b>Match each part of the picture.</b><div id="srt"></div></div>
+  <div id="got" hidden>
+   <div class="row"><button type="button" class="link" id="jump">Only need the gist today? Jump to the wrap-up</button></div>
+   ${deeper('<p><b>Where the model came from.</b> Siegel and four colleagues built it over about 20 years and call it PDP. They first tried to explain nine patterns with Siegel’s nine domains of integration, then with gut, heart and head. Neither worked. Needs crossed with attention did.</p><p><b>Someone else found the same needs.</b> Psychologist Carol Dweck, working from academic personality research and not knowing their work, reached three basic needs on her own: competence, acceptance and predictability. They line up with agency, bonding and certainty.</p><p><b>Not everyone fits one box.</b> In Siegel’s workshops about half resonate with one pattern, about a third more with two, and the rest with three or more. Perhaps 10 to 20% find no one pattern, and he warns against forcing anyone into one.</p>')}</div>`,
+  enter() { stage({ view: 'one', sel: 'Cd', names: 'sel' }); },
+  bind() {
+    xrayBtn('Cd'); levelSeg('Cd');
+    sortRows($('#srt'), [
+      ['The light in the gut, heart or head', 0, 'Yes: the need. Agency is felt in the gut, bonding in the heart, certainty in the head.', 'Its colour matches the scarf. Try again.'],
+      ['The beam of light', 1, 'Yes: where attention goes. A glow inside, a beam out front, or one then the other.', 'It points somewhere. Try again.'],
+      ['The stream out of the light', 2, 'Yes: how the feeling is handled: into the hands, up and out, or off to the side.', 'Watch where it flows. Try again.'],
+      ['The box or the platform', 3, 'Yes: the level. A box you’re stuck in without knowing it, or a platform that becomes a playground.', 'Flip the level switch. Try again.']],
+      ['The need', 'Attention', 'The feeling', 'The level'], () => { pass(); got(); $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'wrap')); });
+  } });
+/* the X-ray button and the level switch for one camper */
+function xrayBtn(k) { const b = $('#xr'); if (!b) return; b.onclick = () => { const on = !ST.xray[k]; ST.xray = on ? { [k]: 1 } : {}; b.setAttribute('aria-pressed', String(on)); dirty(); if (on) caption(`<b>X-ray.</b> The light is the need, the glow or beam is attention, the stream is how the feeling is handled.`, 5200); }; }
+function levelSeg(k, onBoth) {
+  const seen = new Set();
+  seg($('#lv'), (lv) => { ST.level = { [k]: lv }; dirty(); seen.add(lv); const t = $('#lvt'); if (t) { t.innerHTML = `<span class="lh">${lv === 'low' ? 'At camp, stuck: in a box' : 'At camp, at its gifts: on a platform'}</span><p>${PD[k][lv]}</p>`; reveal(t); } if (seen.size === 2 && onBoth) onBoth(); });
+}
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'Nine patterns, nine ways to feel whole. The need and the direction of attention make the pattern; the way of handling feeling follows. Read the why, not the what.'),
+  enter() { stage({ view: 'camp', names: 'all', sectors: 1 }); BK && BK.finish(1, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 2: why the feeling follows, and the agency trio ---------------- */
+S.push({ id: 'logic', part: 2, name: 'The feeling follows', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 5')}<h2>The feeling follows</h2>
+  <p class="key">Pick a need and a direction of attention. The way of handling feeling follows, and Siegel says there’s a reason.</p>
+  <div class="dial"><span>The need</span><div class="seg" id="dn">${NEEDS.map((n) => `<button type="button" data-v="${n}" aria-pressed="false">${NN[n]}</button>`).join('')}</div></div>
+  <div class="dial"><span>Attention goes first</span><div class="seg" id="da">${['i', 'd', 'o'].map((a) => `<button type="button" data-v="${a}" aria-pressed="false">${ATT[a]}</button>`).join('')}</div></div>
+  <div class="out" id="res" hidden></div>
+  <p class="small" id="cnt">Try three different pairs.</p>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>Researchers have long known these three ways of handling emotion: turning it down, turning it up, and shifting. Siegel says they had never before been linked to temperament or personality.</p></div>
+   ${propLine('Why each pattern ends up with its way of handling feeling is Siegel’s working explanation, not a settled finding.')}</div>`,
+  enter() { stage({ view: 'camp', names: 'all' }); },
+  bind() {
+    let n = null, a = null; const tried = new Set();
+    const show = () => {
+      if (!n || !a) return; const k = n.toUpperCase() + a, p = PT[k]; tried.add(k);
+      $('#res').hidden = false; $('#res').innerHTML = `<p class="lead">${p.n}</p>${pmeta(k)}<p>${LOGIC[k]}</p>`;
+      ST.view = 'one'; ST.sel = k; ST.xray = { [k]: 1 }; ST.names = 'sel'; dirty(); reveal($('#res'));
+      $('#cnt').textContent = tried.size >= 3 ? 'Try as many as you like.' : `${tried.size} of 3 tried.`;
+      if (tried.size >= 3) { pass(); got(); }
+    };
+    seg($('#dn'), (v) => { n = v; show(); }); seg($('#da'), (v) => { a = v; show(); });
+  } });
+
+function trioIntro(v, part, step) {
+  const T = TRIO[v], ks = TKEYS(v);
+  return { id: 'trio' + v, part, name: `The ${NN[v].toLowerCase()} trio`, next: 'Next', gate: true,
+    html: () => `${ptag(part)}${layer(3, `Step ${step} of 5`)}<h2>The ${NN[v].toLowerCase()} trio</h2>
+    <p class="key">${nd(v)} is the need for ${T.need}. It’s felt in the ${ALEAF[v]}, and its alarm runs from ${T.alarm}.</p>
+    <p>Growing up, every child learns three lessons about ${T.energy}. Siegel’s group sees each lesson as the root of one pattern in this trio.</p>
+    <div class="try"><b>Which pattern grew from which lesson?</b><div id="srt"></div></div>
+    <div id="got" hidden><div class="aha"><b>The ${NN[v].toLowerCase()} paradox</b><p>Each trio wrestles its own paradox. This one’s: ${T.paradox}</p></div></div>`,
+    enter() { stage({ view: 'trio', trio: v, names: 'trio' }); },
+    bind() { sortRows($('#srt'), T.lessons.map(([t, k]) => [t, ks.indexOf(k), `Yes: ${PT[k].n}.`, 'Not that one. Try again.']), ks.map((k) => PT[k].n), () => { pass(); got(); }); } };
+}
+function patternScreen(k, part) {
+  const p = PT[k], idx = TKEYS(p.v).indexOf(k);
+  return { id: 'p' + k, part, name: p.n, next: 'Next', gate: true,
+    html: () => `${ptag(part)}${layer(3, `${NN[p.v]} ${idx + 1} of 3`)}<h2>${p.n}</h2>${pmeta(k)}
+    <p class="key">${PD[k].key}</p>
+    <p><b>What drives it.</b> ${PD[k].drive}</p>
+    <p><b>How it handles feeling.</b> ${PD[k].feel}</p>
+    <div class="row2"><div class="seg" id="lv"><button type="button" data-v="low" aria-pressed="false">Stuck level</button><button type="button" data-v="high" aria-pressed="false">Gifts level</button></div><button type="button" class="btn ghost xbtn" id="xr" aria-pressed="false">X-ray</button></div>
+    <div class="lvl" id="lvt"><p class="small">Flip between the two levels to see this camper at camp.</p></div>
+    <div id="got" hidden><div class="edge"><b>Growth edge</b><p>${PD[k].edge}</p></div>${deeper(PD[k].deep, `Go deeper: ${p.n} in the books`)}</div>`,
+    enter() { stage({ view: 'one', sel: k, names: 'sel' }); },
+    bind() { xrayBtn(k); levelSeg(k, () => { pass(); got(); }); } };
+}
+const TSUM = {
+  a: 'Mapping holds anger in, harmonizing shifts it aside, directing lets it out. One feeling, three roads.',
+  b: 'Immersing turns longing up, producing holds the need in and gets things done, caregiving shifts its own needs aside.',
+  c: 'Preparing holds fear in and learns, questioning voices the worst case, seeking shifts fear into doing.'
+};
+const SHUF = [2, 0, 1];
+function trioCheck(v, part) {
+  const ks = TKEYS(v);
+  return { id: 'check' + v, part, name: 'Check', next: 'Next', gate: true,
+    html: () => `${ptag(part)}<h2>Check: the ${NN[v].toLowerCase()} trio</h2>
+    <p class="key">What drives each one, and how does each handle its alarm feeling?</p>
+    <div class="try"><b>Whose belief is this?</b><div id="s1"></div></div>
+    <div class="try"><b>How does each handle its ${ALARM[v]}?</b><div id="s2"></div></div>
+    <div id="got" hidden><div class="aha"><b>Three ways with one feeling</b><p>${TSUM[v]}</p></div></div>`,
+    enter() { stage({ view: 'trio', trio: v, names: 'trio' }); },
+    bind() {
+      let d = 0; const both = () => { if (++d === 2) { pass(); got(); ST.xray = Object.fromEntries(ks.map((k) => [k, 1])); dirty(); caption('All three, X-rayed.', 3600); } };
+      sortRows($('#s1'), SHUF.map((i) => ks[i]).map((k) => [DRIVE_Q[k], ks.indexOf(k), `Yes: ${PT[k].n}.`, 'Look at what it’s trying to get. Try again.']), ks.map((k) => PT[k].n), both);
+      sortRows($('#s2'), ks.map((k) => [PT[k].n, 'CES'.indexOf(PT[k].m), `Yes: ${MODE[PT[k].m].toLowerCase()}.`, 'Think back to its screen. Try again.']), ['Contain', 'Express', 'Shift'], both);
+    } };
+}
+S.push(trioIntro('a', 2, 2), patternScreen('Ai', 2), patternScreen('Ad', 2), patternScreen('Ao', 2), trioCheck('a', 2));
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, TSUM.a), enter() { stage({ view: 'trio', trio: 'a', names: 'trio', level: { Ai: 'high', Ad: 'high', Ao: 'high' } }); BK && BK.finish(2, cur + 1); }, ...keepBind });
+/* ---------------- Part 3: the bonding trio ---------------- */
+S.push(trioIntro('b', 3, 3), patternScreen('Bi', 3), patternScreen('Bd', 3), patternScreen('Bo', 3), trioCheck('b', 3));
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, TSUM.b), enter() { stage({ view: 'trio', trio: 'b', names: 'trio', level: { Bi: 'high', Bd: 'high', Bo: 'high' } }); BK && BK.finish(3, cur + 1); }, ...keepBind });
+/* ---------------- Part 4: the certainty trio, and roll call ---------------- */
+S.push(trioIntro('c', 4, 4), patternScreen('Ci', 4), patternScreen('Cd', 4), patternScreen('Co', 4), trioCheck('c', 4));
+const ROLL = ['Bd', 'Cd', 'Ai', 'Bo', 'Co', 'Ad', 'Ci', 'Bi', 'Ao'];
+S.push({ id: 'roll', part: 4, name: 'Roll call', next: 'Next', gate: true,
+  html: () => `${ptag(4)}<h2>Roll call: all nine</h2>
+  <p class="key">Nine campers, nine places their attention goes first. Tap the pattern on the palette.</p>
+  <div class="moment" id="rq"></div>
+  ${palette({ buttons: true })}
+  <p class="fb" id="rfb" role="status"></p>
+  <div id="got" hidden><div class="aha"><b>The whole palette</b><p>Each pattern’s attention is pulled toward what its need fears losing, and each handles the alarm in its own way. You’ve now met all nine.</p></div></div>`,
+  enter() { stage({ view: 'grid', form: 'grid', names: 'all' }); },
+  bind() {
+    let i = 0; const found = [];
+    const ask = () => { if (i >= ROLL.length) { $('#rq').innerHTML = '<p class="mn">All nine found</p>'; pass(); got(); return; } $('#rq').innerHTML = `<p class="mn">${i + 1} of 9</p><p>Attention goes first to <b>${FOCUS[ROLL[i]]}</b>.</p>`; };
+    screenEl.querySelectorAll('.pal .cell').forEach((c) => (c.onclick = () => {
+      const k = c.dataset.k; if (i >= ROLL.length || found.includes(k)) return;
+      if (k === ROLL[i]) { found.push(k); c.classList.add('got'); c.insertAdjacentHTML('beforeend', `<small>${MSHORT[PT[k].m]}</small>`); ST.mark = found.slice(); ST.xray[k] = 1; dirty();
+        $('#rfb').textContent = `Yes: ${PT[k].n}. It handles its ${ALARM[PT[k].v]} by ${MPLAIN[PT[k].m].replace('turned up and let out', 'turning it up').replace('held in and channeled', 'holding it in').replace('shifted aside', 'shifting it aside')}.`; i++; ask(); }
+      else { c.classList.add('wrong'); setTimeout(() => c.classList.remove('wrong'), 700); $('#rfb').textContent = `Not ${PT[k].n}: its attention goes to ${FOCUS[k]}. Try again.`; wobble(c); }
+      reveal($('#rfb'));
+    }));
+    ask();
+  } });
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, TSUM.c + ' All nine: done.'), enter() { stage({ view: 'grid', form: 'grid', names: 'all', level: allLevel('high') }); BK && BK.finish(4, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 5: bridges, the circle, the names, the gifts, the growth edge ---------------- */
+S.push({ id: 'bridges', part: 5, name: 'Bridges', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Bridges</h2>${extraNote}
+  <p class="key">A pattern that shares something with yours is easy to step into. Siegel calls it a bridge.</p>
+  <p>A bridge shares one of three things: the same need, the same direction of attention, or the same way of handling feeling. Tap any camper, or a name, and watch its bridges light up.</p>
+  <ul class="leg"><li><i style="background:#C2603A"></i>Same need, in that need’s colour</li><li><i style="background:#1E4D47"></i>Same direction of attention</li><li><i style="background:#6E5A9A"></i>Same way of handling feeling</li></ul>
+  ${nameChips(KEYS)}
+  <div class="out" id="bo" hidden></div>
+  <div class="aha"><b>Siegel’s own bridges</b><p>He leads with questioning. Through the same need he bridges to preparing (reading endlessly before workshops) and seeking (snorkeling, hiking, dancing on retreats). Through the same attention, to harmonizing (mediating conflicts) and producing (bringing his daughter dinner).</p><p>Through the same way of handling feeling, to immersing (awe at nature and music) and directing (being assertive at work). The two he doesn’t bridge to, mapping and caregiving, share nothing with his pattern.</p>
+   <div class="row"><button type="button" class="btn ghost" id="sb">Show his bridges</button></div></div>
+  ${deeper('<p>Asked whether the patterns they lead with or lean toward were bridges to each other, about 65% of one workshop said yes: roughly three times as many as said no.</p><p>And in Siegel’s experience so far, every adaptive override (Chapter 21: living a pattern that isn’t your temperament’s, because a hard home needed it) has run through a bridge: a pattern that shares a need, a direction of attention or a way of handling feeling with the person’s own.</p>')}`,
+  enter() { stage({ view: 'camp', names: 'all' }); onPick = showBridges; },
+  bind() { screenEl.querySelectorAll('.names .opt').forEach((b) => (b.onclick = () => showBridges(b.dataset.k))); $('#sb').onclick = () => showBridges('Cd'); } });
+function showBridges(k) {
+  ST.bridges = k; ST.sel = k; ST.mark = bridgesOf(k).map((b) => b.k); dirty();
+  const B = bridgesOf(k), by = (w) => B.filter((b) => b.why.includes(w)).map((b) => PT[b.k].n).join(' and ') || 'none';
+  const none = KEYS.filter((j) => j !== k && !B.some((b) => b.k === j)).map((j) => PT[j].n);
+  const o = $('#bo'); if (!o) return; o.hidden = false;
+  o.innerHTML = `<p class="lead">${PT[k].n}’s bridges</p><p><b>Same need:</b> ${by('v')}. <b>Same attention:</b> ${by('at')}. <b>Same way with feeling:</b> ${by('m')}.</p>${none.length ? `<p class="small">Shares nothing with: ${none.join(' and ')}.</p>` : ''}`;
+  screenEl.querySelectorAll('.names .opt').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === k)));
+  reveal(o);
+}
+
+S.push({ id: 'circle', part: 5, name: 'Fold the palette', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Fold the palette</h2>${extraNote}
+  <p class="key">In workshops, Siegel first taught the nine on a circle. Fold the palette and see what that circle holds.</p>
+  <div class="row"><button type="button" class="btn ghost" id="g1">Lay out the palette</button><button type="button" class="btn ghost" id="g2">Fold it into a circle</button><button type="button" class="btn ghost" id="g3" disabled>Who shares a way with feeling?</button></div>
+  <div id="got" hidden><div class="aha"><b>Side by side, and straight across</b><p>On the circle, two patterns that share a way of handling feeling stand side by side, and the third stands straight across from them. Turn it up: directing, immersing, questioning. Hold it in: mapping, producing, preparing. Shift it aside: harmonizing, caregiving, seeking. Siegel calls it an elegant pattern in nature’s design; it led him to the idea of bridges.</p></div>
+   <div class="aha"><b>I had no idea</b><p>The older Enneagram draws lines inside its circle to show which types are linked. Siegel reports that about 84% of those lines are predicted by bridges in his model.</p></div>
+   ${deeper('<p>Why a palette at all? In workshops, the nine on a circle proved overwhelming, so after the book Siegel made the 3 × 3 grid: easier to learn.</p><p>Like a painter’s palette, the patterns are colours that texture the canvas of a life. He suggests keeping it on your wall; over time you start to feel the logic of how nature spreads out the nine ways of being.</p>')}</div>`,
+  enter() { stage({ view: 'camp', names: 'all' }); },
+  bind() {
+    $('#g1').onclick = () => { ST.form = 'grid'; ST.view = 'grid'; ST.tri = 0; dirty(); caption('The palette: needs as rows, attention as columns.', 4200); };
+    $('#g2').onclick = () => { ST.form = 'circle'; ST.view = 'circle'; dirty(); $('#g3').disabled = false; caption('The same nine, on a circle.', 3800); };
+    $('#g3').onclick = () => { ST.form = 'circle'; ST.view = 'circle'; ST.tri = 1; dirty(); got(); caption('Each triangle joins three patterns that handle feeling the same way.', 5200); };
+  } });
+
+S.push({ id: 'names', part: 5, name: 'Name the patterns', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Name the patterns</h2>${extraNote}
+  <p class="key">Siegel gave the nine their everyday names after his book came out, because workshop groups couldn’t remember codes like “A-i”. Some names nearly went another way.</p>
+  <div class="try" id="q1"></div><div class="try" id="q2" hidden></div><div class="try" id="q3" hidden></div>
+  <div id="got" hidden><div class="aha"><b>Why -ing words?</b><p>Some older labels, like “perfectionist”, carry a sting: finding yourself under one can make you feel terrible. Each -ing name has an upside and a downside, and it sounds like something you do, which fits Siegel’s point that a pattern is a process, not a fixed type.</p></div></div>`,
+  enter() { stage({ view: 'camp', names: 'all' }); },
+  bind() {
+    quiz($('#q1'), 'Someone who leads with this pattern suggested calling it “the impressing pattern”. Which pattern?', [
+      ['Producing', 'Yes. “Impressing” captures its downside, the pressure to impress. “Producing” stayed, as more neutral.', true], ['Directing', 'Directing wants its needs met, not applause. Try again.'], ['Immersing', 'Immersing wants its inner world seen, not its work admired. Try again.']],
+      () => { $('#q2').hidden = false; ST.sel = 'Bd'; dirty(); reveal($('#q2')); });
+    quiz($('#q2'), 'People who lead with this pattern wanted it called “the learning pattern”. Which one?', [
+      ['Questioning', 'Questioning doubts and checks. Try again.'], ['Preparing', 'Yes. People in the other patterns objected that they learn too, so the more specific “preparing” stayed.', true], ['Mapping', 'Mapping keeps a map of how things should be. Try again.']],
+      () => { $('#q3').hidden = false; ST.sel = 'Ci'; dirty(); reveal($('#q3')); });
+    quiz($('#q3'), 'Siegel thought about calling this one “exploring”. Which pattern?', [
+      ['Immersing', 'Immersing explores feeling, but that isn’t it. Try again.'], ['Directing', 'Not this one. Try again.'], ['Seeking', 'Yes. But every pattern explores in its own way, so he kept “seeking”.', true]],
+      () => { ST.sel = 'Co'; dirty(); got(); });
+  } });
+
+const GIFTS = { Ai: 'a careful plan for setting up camp', Ad: 'a way forward that works for everyone', Ao: 'leading the hike and the rafting', Bi: 'the sunrise and the butterfly, noticed with full feeling', Bd: 'dinner, the rafts and the hikes, all done', Bo: 'water and kindness for everyone', Ci: 'all it knows about the land, the weather and the river', Cd: 'the extra water and jackets', Co: 'the waterfall, the music and the play' };
+S.push({ id: 'gifts', part: 5, name: 'Nine gifts', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Nine gifts on one table</h2>${extraNote}
+  <p class="key">At its gifts level, every camper brings the trip something it needs.</p>
+  <div class="row"><button type="button" class="btn" id="set">Set the table</button></div>
+  <div id="gl2"></div>
+  <div id="got" hidden>${propLine('Siegel suggests your temperament may be, in a way, the source of your gift. Drawing on Robin Wall Kimmerer’s <i>Braiding Sweetgrass</i>, he speaks of an invitation to grow your gift and offer it for the greater good.')}
+   <div class="aha"><b>All nine, in one person</b><p>While writing his personality book, Siegel says, he read deeply, helped people get along, directed, lost himself in poetry and guitar, worked out where the book should go, cared for a hurt teammate, chased exciting ideas, and asked how the book ought to be. All that on top of his own questioning.</p></div></div>`,
+  enter() { stage({ view: 'table', names: 'none', level: allLevel('high') }); },
+  bind() {
+    $('#set').onclick = () => {
+      $('#set').disabled = true; $('#gl2').innerHTML = ''; ST.gifts = 0; dirty();
+      KEYS.forEach((k, i) => later(() => { ST.gifts = i + 1; dirty(); $('#gl2').insertAdjacentHTML('beforeend', `<p class="gift"><b class="nd ${PT[k].v}">${PT[k].n}</b><span>${GIFTS[k]}</span></p>`); if (i === KEYS.length - 1) { got(); $('#set').disabled = false; $('#set').textContent = 'Set it again'; } else reveal($('#gl2').lastElementChild); }, 900 * i + 200));
+    };
+  } });
+
+S.push({ id: 'grow', part: 5, name: 'No, but / yes, and', next: 'Next', gate: true,
+  html: () => `${ptag(5)}${layer(3, 'Step 5 of 5')}<h2>From “no, but” to “yes, and”</h2>
+  <p class="key">Siegel frames every pattern’s growth edge the same way: moving from “no, but” to “yes, and”.</p>
+  <p>In improv theatre, “no, but” blocks whatever your partner offers; “yes, and” takes it and builds on it. At a low level of integration, Siegel says, a person is like an improviser who keeps saying “no, but”, clamped down and rigid. As integration grows, they go with the flow.</p>
+  <div class="try"><b>Sort these lines from the books.</b><div id="srt"></div></div>
+  <div id="got" hidden>
+   <div class="aha"><b>Lunch with his son</b><p>A father who led with mapping kept telling his grown children what they should do. He practised noticing his list of shoulds without saying them.</p><p>When his son said he’d take time off to explore new things instead of the career the father had mapped out, the father said that sounded exciting, and asked to hear more. Siegel imagines the son nearly fell off his chair.</p></div>
+   <div class="aha"><b>Growing isn’t getting rid of your pattern</b><p>Siegel describes two ways to grow: move your own pattern from its stuck level toward its gifts, then learn to reach the other eight when a moment calls for them. It isn’t permanent bliss, and under heavy stress the old sensitivities may still fire. It’s a lifelong journey.</p></div>
+   ${deeper('<p>When someone leads with two or three patterns, Siegel usually works on all their growth edges at once: it’s one person, whose different situations call up different patterns. And growth can widen how many patterns you can lead with; he says that’s exactly what therapy should do.</p>')}</div>`,
+  enter() { stage({ view: 'one', sel: 'Ai', names: 'sel', level: { Ai: 'low' } }); },
+  bind() {
+    sortRows($('#srt'), [
+      ['“That’s not how it should be. No, I’d do it this way.”', 0, 'Yes: “no, but”. Siegel’s example of the mapping pattern, stuck.', 'Does it take the offer, or block it? Try again.'],
+      ['“That sounds exciting. Tell me more.”', 1, 'Yes: “yes, and”.', 'Does it take the offer, or block it? Try again.'],
+      ['“No, but it could be this, or it could be that…”', 0, 'Yes: “no, but”. The questioning pattern, stuck.', 'Does it take the offer, or block it? Try again.'],
+      ['“Uncertainty is a friend, not an enemy.”', 1, 'Yes: “yes, and”. Siegel’s growth edge for questioning.', 'Does it take the offer, or block it? Try again.']],
+      ['No, but', 'Yes, and'], () => { pass(); got(); ST.level = { Ai: 'high' }; dirty(); caption('From a box to a platform: the same pattern, at its gifts.', 5000); });
+  } });
+S.push({ id: 'stop5', part: 5, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(5, 'Patterns bridge to each other, and every one brings a gift. Growth means moving from “no, but” to “yes, and”, not getting rid of your pattern.'),
+  enter() { stage({ view: 'table', names: 'none', gifts: 9, level: allLevel('high') }); BK && BK.finish(5, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 6: the challenge and the end ---------------- */
+/* the same act, two whys: pairs from the books (TTP-0126, TTP-0143, TTP-0169, PWT-0735, TTP-0074) */
+const PAIRS = [
+  { t: 'Two people who tell others how things should be',
+    a: { k: 'Ai', who: 'A father in his sixties', txt: 'He keeps telling his grown children what they should do with their careers and relationships, and his anger stays bottled up when they don’t listen. He is far harsher on himself.', why: 'Inside, he holds a list of how things should be. Matching it is how he feels whole.', opts: ['Ai', 'Ao', 'Cd'] },
+    b: { k: 'Ao', who: 'A wife in couples therapy', txt: 'Within 30 seconds of meeting her, you know her views.', why: 'Her energy is out in front of her: she takes charge and says what she thinks, with little room, yet, to look inward.', opts: ['Bd', 'Ao', 'Ai'] },
+    end: 'Both carry strong “shoulds”. Mapping keeps them in an inner map and holds the anger in; directing’s energy is out in front of the body, and the anger comes out.' },
+  { t: 'Two writers whose work met silence',
+    a: { k: 'Bi', who: 'A poet', txt: 'He sent his poems out to the world and to publishers. No one answered. He has felt a longing all his life, an emptiness he fears will never fill.', why: 'He longs for his inner world to be seen and felt.', opts: ['Bd', 'Bo', 'Bi'] },
+    b: { k: 'Bd', who: 'An award-winning writer in her seventies', txt: 'She decided to stop writing books and felt low. Yet with no need for the money, something kept pushing her to sign with publishers and take on projects.', why: 'Her worth felt tied to what she produced, and to having it admired.', opts: ['Bd', 'Bi', 'Ai'] },
+    end: 'Both put their work out into the world. Immersing wants its inner world seen; producing wants its talents and its work admired.' },
+  { t: 'Two people who can’t stop doing',
+    a: { k: 'Co', who: 'Meg, 73, who founded a consulting firm', txt: 'She dreads retiring. Her husband’s quiet days of reading and gardening seem to her like dying.', why: 'Not knowing what comes next makes her feel she could explode. A full calendar keeps the unknown away.', opts: ['Bd', 'Ao', 'Co'] },
+    b: { k: 'Bd', who: 'Andrea, 37, an award-winning actor', txt: 'She loves the applause, and also feels like a fake. When a long strike stops all work, she feels flat and meaningless.', why: 'Since childhood, entertaining people has earned appreciation, and appreciation beat being invisible.', opts: ['Co', 'Bd', 'Bi'] },
+    end: 'Both are driven to do. Seeking does it for certainty, so nothing takes it by surprise; producing does it for connection and approval.' },
+  { t: 'Two people who look after everyone, and are easy to be with',
+    a: { k: 'Ad', who: 'Allan, a lawyer and father of three teenagers', txt: 'He reads the room and takes care of everyone in it, and still seems somehow gently absent. Life is smooth sailing, he says.', why: 'His finely tuned attention is on keeping things smooth and avoiding conflict.', opts: ['Bo', 'Ad', 'Ci'] },
+    b: { k: 'Bo', who: 'Eliot, a heart doctor', txt: 'All his life he has been drawn to partners with big problems he could help fix. When his wife’s career took off and she no longer needed him, he felt threatened, not proud.', why: 'Being needed is how he feels connected.', opts: ['Ad', 'Bd', 'Bo'] },
+    end: 'Both set their own feelings aside. Harmonizing does it to avoid conflict; caregiving does it to connect.' },
+  { t: 'Twist: the same outcome, two reactions', twist: 1,
+    a: { k: 'Bd', who: 'One author whose book isn’t selling', txt: 'Keeps checking the sales figures, and is crushed.', why: 'Approval matters so much that the numbers feel like a verdict.', opts: ['Bi', 'Bd', 'Ai'] },
+    b: { k: 'Cd', who: 'Another author whose book isn’t selling', txt: 'Never looks at the numbers, and isn’t crushed.', why: 'He writes to get at the nature of reality, not to be approved of.', opts: ['Co', 'Ad', 'Cd'] },
+    end: 'The second author is Siegel himself, who leads with questioning. The same outcome devastates one person and barely registers for another; the motivation underneath explains why.' }
+];
+let pi = 0; const pdone = new Set();
+S.push({ id: 'challenge', part: 6, name: 'Challenge', next: 'Next', gate: true,
+  html: () => `${ptag(6)}<h2>Challenge: same act, different why</h2>
+  <p class="key">Five moments from Siegel’s books and trainings. Each time, two people do the same thing. Ask each one why, then name the pattern each leads with.</p>
+  <div class="tally" id="tl"></div>
+  <div class="moment" id="mm"></div>
+  <div class="who2" id="ww"></div>
+  <div id="pend"></div>
+  <div class="row" id="mnav"><button type="button" class="btn ghost" id="mprev">Previous moment</button><button type="button" class="btn" id="mnext">Next moment</button></div>
+  <div id="got" hidden><div class="aha"><b>You read all five</b><p>Every pair looked alike from outside. What told them apart was the why: the need underneath, and what the person was trying to feel.</p></div></div>`,
+  enter() { stage({ view: 'pair', pair: { a: { k: PAIRS[0].a.k, show: 0, x: 0 }, b: { k: PAIRS[0].b.k, show: 0, x: 0 } } }); },
+  bind() {
+    const show = () => {
+      const M = PAIRS[pi], solved = { a: pdone.has(pi), b: pdone.has(pi) };
+      $('#tl').innerHTML = `<span class="ptag" style="margin:0">Moment ${pi + 1} of ${PAIRS.length}</span>`;
+      $('#mm').innerHTML = `<p class="mn">${M.twist ? 'Twist' : 'Same act'}</p><p><b>${M.t}</b></p>`;
+      hideCap(); stage({ view: 'pair', pair: { a: { k: M.a.k, show: solved.a ? 1 : 0, x: solved.a ? 1 : 0 }, b: { k: M.b.k, show: solved.b ? 1 : 0, x: solved.b ? 1 : 0 } } });
+      $('#ww').innerHTML = ['a', 'b'].map((w) => { const P = M[w]; return `<div class="pp${solved[w] ? ' solved' : ''}" id="pp${w}"><b>${w.toUpperCase()}: ${P.who}</b><p>${P.txt}</p>
+        <div class="row"><button type="button" class="btn ghost" data-why="${w}">Ask why</button><button type="button" class="link" data-xr="${w}">Stuck? X-ray them</button></div>
+        <div class="why" id="why${w}" ${solved[w] ? '' : 'hidden'}><p>${P.why}</p></div><div class="try" id="q${w}" ${solved[w] ? 'hidden' : 'hidden'}></div></div>`; }).join('');
+      $('#pend').innerHTML = solved.a ? `<div class="aha"><b>What told them apart</b><p>${M.end}</p></div>` : '';
+      let left = solved.a ? 0 : 2;
+      ['a', 'b'].forEach((w) => {
+        const P = M[w];
+        $(`[data-why="${w}"]`).onclick = () => { $('#why' + w).hidden = false; const q = $('#q' + w); if (!solved[w]) { q.hidden = false; reveal(q); } };
+        $(`[data-xr="${w}"]`).onclick = () => { ST.pair[w].x = 1; dirty(); caption(`<b>${w.toUpperCase()}, X-rayed.</b> Look at the colour of the light, where attention goes, and the stream.`, 5200); };
+        if (solved[w]) return;
+        quiz($('#q' + w), `Which pattern does ${w.toUpperCase()} lead with?`, P.opts.map((k) => [PT[k].n, k === P.k ? `Yes: ${PT[k].n}. ${PD[k].key}` : `${PT[k].n}’s why would be different: ${FOCUS[k]} comes first there. Try again.`, k === P.k]), () => {
+          ST.pair[w].show = 1; ST.pair[w].x = 1; dirty(); $('#pp' + w).classList.add('solved');
+          if (--left === 0) { pdone.add(pi); $('#pend').innerHTML = `<div class="aha"><b>What told them apart</b><p>${M.end}</p></div>`; reveal($('#pend')); if (pdone.size === PAIRS.length) { got(); pass(); } $('#mnext').hidden = pi === PAIRS.length - 1; }
+        });
+      });
+      $('#mprev').hidden = pi === 0; $('#mnext').hidden = pi === PAIRS.length - 1 || !pdone.has(pi);
+      inner.scrollTop = 0;
+    };
+    $('#mnext').onclick = () => { if (pi < PAIRS.length - 1) { pi++; show(); } };
+    $('#mprev').onclick = () => { if (pi > 0) { pi--; show(); } };
+    show();
+    if (pdone.size === PAIRS.length) { $('#got').hidden = false; pass(); }
+  } });
+
+S.push({ id: 'back', part: 6, name: 'Back to the rain', next: 'Next', gate: false,
+  html: () => { const M = firstMove !== null ? MOVES[firstMove] : null;
+    return `${ptag(6)}<h2>Back to the rain</h2>
+    ${M ? `<p>When the rain came, your first move was: <span class="choice">${M.t}</span></p>
+    <div class="try" id="q"><b>Now the why. Which is closer to yours?</b><div class="opts">${M.why.map((w, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${w[0]}</button>`).join('')}<button type="button" class="opt" data-i="9" aria-pressed="false">Neither of these</button></div><p class="fb" id="bfb" role="status"></p></div>`
+      : '<p>When the rain came, everyone moved at once: someone grabbed jackets, someone took charge, someone made sure everyone was dry.</p>'}
+    <div class="aha"><b>Same move, two engines</b><p>That’s this whole chapter. Your move alone can’t name your pattern; the why behind it might start to. And one moment isn’t a pattern: even Siegel’s carefully built questionnaire matched people’s real pattern only about half the time, so he never released it.</p></div>`; },
+  enter() { stage({ view: 'tent', you: 1, rain: 1, names: 'none' }); },
+  bind() {
+    const M = firstMove !== null ? MOVES[firstMove] : null; if (!M) return;
+    screenEl.querySelectorAll('#q .opt').forEach((b) => (b.onclick = () => {
+      screenEl.querySelectorAll('#q .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const i = +b.dataset.i, fb = $('#bfb');
+      if (i === 9) fb.innerHTML = 'Then the why is yours to find. Notice it next time, without judging it.';
+      else { const k = M.why[i][1]; fb.innerHTML = `That why sounds like <b>${PT[k].n}</b>: ${PD[k].key} The other why sounds like ${PT[M.why[1 - i][1]].n}. Same move, two patterns.`; ST.view = 'one'; ST.sel = k; ST.xray = { [k]: 1 }; ST.names = 'sel'; dirty(); }
+      reveal(fb);
+    }));
+  } });
+
+S.push({ id: 'say', part: 6, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Say it in your own words</h2>
+  <p class="key">Explain to a friend, in two or three sentences, why you can’t tell someone’s pattern just from what they do.</p>
+  <textarea class="say" id="say" aria-label="Your explanation"></textarea>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <p class="fb" id="cFb" role="status"></p>
+  <p class="small">Nothing you type is saved or sent.</p>`,
+  enter() { stage({ view: 'camp', names: 'all' }); },
+  bind() { $('#cmp').onclick = () => { $('#cFb').innerHTML = '<b>The book:</b> each of the nine patterns is a way of chasing wholeness, built from one of three needs (agency, bonding, certainty) and one of three directions of attention (inward, outward, back and forth). The way it handles its alarm feeling, contain, express or shift, follows from those two. Two people can do the very same thing, like work all the time, for different reasons: one for approval, one for certainty. So you read the why, not the what. How close were you?'; reveal($('#cFb')); }; } });
+
+S.push({ id: 'wrap', part: 6, name: 'Wrap-up', next: 'Your week', gate: false,
+  html: () => `${ptag(6)}<h2>What you now know</h2>
+  ${layer(1)}<p>Nine patterns, nine ways of chasing the same thing: feeling whole. Tell them apart by why, not what.</p>
+  ${layer(2)}<p>Three needs times three directions of attention makes nine. The way of handling feeling follows: contain, express or shift. Any pattern can be a box or a platform.</p>
+  ${layer(3)}<ul class="take"><li>${nd('a', 'Agency')}: mapping holds anger in, harmonizing shifts it aside, directing lets it out.</li><li>${nd('b', 'Bonding')}: immersing turns longing up, producing holds the need in and gets things done, caregiving shifts its own needs aside.</li><li>${nd('c', 'Certainty')}: preparing holds fear in and learns, questioning voices the worst case, seeking shifts fear into doing.</li><li><b>Look-alikes:</b> producing and immersing, seeking and producing, mapping and directing. Read the motivation.</li><li><b>Bridges:</b> the same need, attention or way with feeling.</li><li><b>Growth:</b> from “no, but” to “yes, and”. “I lead with”, never “I am”.</li></ul>`,
+  enter() { stage({ view: 'camp', names: 'all', level: allLevel('high') }); } });
+
+/* your week: your growth edge, and one "yes, and" */
+const EX = {
+  Ai: 'A father who kept “shoulding” on his grown children learned to notice his shoulds without saying them, and to answer his son’s new plan with “Tell me more.”',
+  Ad: 'A father who kept everyone getting along learned to tell his wife he felt sad at how hard she was on him, and to give his children structure.',
+  Ao: 'A wife who led with directing learned that she needed her husband’s presence, and grew more curious about his inner world.',
+  Bi: 'A poet nobody read came to see his lifelong longing as a picture of something universal, not a verdict on him.',
+  Bd: 'A celebrated writer who couldn’t stop taking on projects now writes blogs for the love of language, not to impress.',
+  Bo: 'A woman who cared for everyone practised saying “I need time alone with you. Let’s hire a babysitter.”',
+  Ci: 'A man who understood where his drive to prepare came from felt it lighten, and began to accept that life is uncertain.',
+  Cd: 'Siegel, who leads with questioning, says the journey is to trust, to feel that love is real, and to find that uncertainty is a friend.',
+  Co: 'A founder who dreaded retirement felt relief when Siegel renamed it “preferment”: doing what she prefers.'
+};
+let mine = {};   /* k: 'lead' | 'lean'; kept only while the page is open */
+S.push({ id: 'end', part: 6, name: 'Your week', next: null, gate: false,
+  html: () => `${ptag(6)}<h2>Your week: your growth edge</h2>
+  <p class="key">Tap the pattern you lead with. Tap it again if it’s one you lean into. One or two is plenty.</p>
+  ${palette({ buttons: true })}
+  <p class="small">A starting point, not a verdict. Siegel found quick guesses like this match people’s real pattern only about half the time, and some people find no single pattern. Be careful about pinning a pattern on a child.</p>
+  <div id="mine" class="mine"></div>
+  <div id="yes" hidden>
+   <p><label for="nb"><b>Where might you say “no, but” this week?</b></label></p><textarea class="say sm" id="nb"></textarea>
+   <p><label for="ya"><b>Your “yes, and” for that moment</b></label></p><textarea class="say sm" id="ya"></textarea>
+   <div class="row"><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+   <p class="fb" id="wfb" role="status"></p>
+   <div class="picbox" id="pic" hidden><img id="picImg" alt="Your growth edge for this week, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
+   <p class="small">Nothing you pick or type is saved or sent.</p></div>
+  ${softLine}
+  <p class="bridge">Patterns meet every time two people talk. So how do two people really reach each other?</p>
+  <div class="go2"><a class="btn" href="23-love.html" data-turn="next" data-num="23" data-title="Love and Communication">Next: Chapter 23 ${ARR}</a><a class="link" href="sources.html#ch22" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { stage({ view: 'camp', names: 'all', level: allLevel('high') }); BK && BK.finish(6); },
+  bind() {
+    const draw = () => {
+      screenEl.querySelectorAll('.pal .cell').forEach((c) => { const m = mine[c.dataset.k]; c.classList.toggle('on', m === 'lead'); c.classList.toggle('lean', m === 'lean'); c.setAttribute('aria-pressed', String(!!m)); });
+      const ks = Object.keys(mine);
+      $('#mine').innerHTML = ks.map((k) => `<div class="card2"><b>I ${mine[k] === 'lead' ? 'lead with' : 'lean into'} ${PT[k].n}</b><p>Growth edge: ${PD[k].edge}</p><p class="small">From the books: ${EX[k]}</p></div>`).join('');
+      $('#yes').hidden = !ks.length; ST.mark = ks; ST.xray = Object.fromEntries(ks.map((k) => [k, 1])); dirty();
+    };
+    screenEl.querySelectorAll('.pal .cell').forEach((c) => (c.onclick = () => { const k = c.dataset.k; mine[k] = !mine[k] ? 'lead' : mine[k] === 'lead' ? 'lean' : undefined; if (!mine[k]) delete mine[k]; draw(); if (mine[k]) reveal($('#mine').lastElementChild || $('#mine')); }));
+    draw();
+    const txt = () => { const ks = Object.keys(mine); return `My growth edge this week\n${ks.map((k) => `I ${mine[k] === 'lead' ? 'lead with' : 'lean into'} ${PT[k].n}. Growth edge: ${PD[k].edge}`).join('\n')}\nMy “no, but”: ${$('#nb').value.trim() || '…'}\nMy “yes, and”: ${$('#ya').value.trim() || '…'}\n\nNine patterns, nine ways to feel whole. Read the why, not the what.\nFrom Understanding Your Mind, Chapter 22: The Nine Patterns`; };
+    $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt()); $('#wfb').textContent = 'Copied. Paste it wherever you keep your plans.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { const u = await picture(); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; firstMove = null; pi = 0; pdone.clear(); mine = {}; go(0); };
+  } });
+
+/* your growth edge, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrapT(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture() {
+  try { await document.fonts.ready; } catch (_) {}
+  const ks = Object.keys(mine); if (!ks.length) return null;
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; g.fillText('My growth edge this week', 80, 120);
+  g.fillStyle = '#F6F1E7'; g.font = `700 64px ${HF}`; g.fillText('From “no, but” to “yes, and”', 80, 205);
+  /* the palette, with my patterns marked */
+  const cols = { a: '#E8A07F', b: '#E6C67E', c: '#A3C6E6' }; const x0 = 80, y0 = 260, cw = 300, ch = 70;
+  NEEDS.forEach((n, r) => ['i', 'd', 'o'].forEach((d, cI) => { const k = n.toUpperCase() + d, on = mine[k]; g.strokeStyle = on ? '#C2603A' : '#3F6B62'; g.lineWidth = on ? 5 : 2; g.setLineDash(on === 'lean' ? [12, 8] : []); g.strokeRect(x0 + cI * (cw + 10), y0 + r * (ch + 10), cw, ch); g.setLineDash([]); g.fillStyle = on ? cols[n] : '#7FA39A'; g.font = `700 30px ${TF}`; g.fillText(PT[k].n, x0 + cI * (cw + 10) + 18, y0 + r * (ch + 10) + 46); }));
+  g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 540); g.bezierCurveTo(330, 490, 600, 600, 1000, 535); g.stroke();
+  let y = 620;
+  ks.slice(0, 2).forEach((k) => { g.fillStyle = cols[PT[k].v]; g.font = `700 44px ${HF}`; g.fillText(`I ${mine[k] === 'lead' ? 'lead with' : 'lean into'} ${PT[k].n}`, 80, y); g.fillStyle = '#F6F1E7'; g.font = `400 34px ${TF}`; y = wrapT(g, PD[k].edge, 80, y + 50, W - 160, 46) + 26; });
+  const nb = $('#nb').value.trim(), ya = $('#ya').value.trim();
+  if (nb) { g.fillStyle = '#A9D6CB'; g.font = `700 30px ${TF}`; g.fillText('My “no, but”', 80, y + 10); g.fillStyle = '#EEE8DC'; g.font = `400 32px ${TF}`; y = wrapT(g, nb, 80, y + 54, W - 160, 44) + 14; }
+  if (ya) { g.fillStyle = '#A9D6CB'; g.font = `700 30px ${TF}`; g.fillText('My “yes, and”', 80, y + 10); g.fillStyle = '#F6F1E7'; g.font = `700 36px ${HF}`; wrapT(g, ya, 80, y + 56, W - 160, 48); }
+  g.fillStyle = '#B9C2BE'; g.font = `400 24px ${TF}`; g.fillText('From Understanding Your Mind, Chapter 22: The Nine Patterns', 80, H - 70);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; [1, 2, 3, 4, 5, 6].forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['known', 'shape', 'bridges'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => { placeOverlays(); dirty(); }, RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(92, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; placeOverlays(); dirty(); } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now(), skip = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } }
+  const want = isDirty; isDirty = false;
+  if (X.ready) {
+    /* the fire, the rain and the X-ray streams keep moving: draw every other frame when nothing else changes */
+    if (want || tw.length || X.moving) { X.moving = X.render(dt + (X.acc || 0)); X.acc = 0; }
+    else if (X.anim()) { skip ^= 1; if (skip) X.acc = (X.acc || 0) + dt; else { X.moving = X.render(dt + (X.acc || 0)); X.acc = 0; } }
+  } else if (want) drawFlat();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5, 6].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); dirty(); if (['known', 'shape', 'bridges'].includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+</body>
+</html>

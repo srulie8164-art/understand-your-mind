@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 0: What IPNB Is</title>
+<meta name="claude:search" content="Chapter 0 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: What IPNB Is, the introduction. At 6:30 the alarm rings and you wake up heavy. Your home opens as a 3D dollhouse, and five science lenses each light up one part of your morning until, all on, they show one flow of energy and information through your body and between you and your family. You learn interpersonal neurobiology, consilience, Siegel's working definition of the mind, its four facets, findings versus proposals, and the three questions, with extras: guess the 95%, drive in fog, a flock with no leader, and how IPNB tried to prove itself wrong. It ends at three doors.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 0 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.c{display:none;align-items:center;gap:5px}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab i{width:8px;height:8px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true],.wbtn[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.gloss dd small{color:var(--soft)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(18px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+/* the drive and the flock: on-screen controls over the scene */
+.pad{position:absolute;z-index:3;display:none;gap:10px;align-items:center}
+.pad.on{display:flex}
+.pad button{width:60px;height:60px;border-radius:50%;border:2px solid var(--head);background:var(--paper);color:var(--head);display:grid;place-items:center;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.pad button svg{width:26px;height:26px}
+.pad button.held{background:var(--band);color:#F6F1E7}
+.meter{position:absolute;z-index:3;display:none;font:700 15px/1.3 var(--tf);color:var(--head);background:var(--paper);border:1.5px solid var(--head);border-radius:12px;padding:6px 12px}
+.meter.on{display:block}
+.meter small{display:block;font:400 14px var(--tf);color:var(--soft)}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:60px 12px 12px;gap:6px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg,.full .scene #fcv{width:min(100%,640px);height:min(100%,460px);touch-action:manipulation}
+.full .scene #fcv{display:none;position:static;inset:auto}
+.flat.cv svg{display:none}.full .scene .flat.cv #fcv{display:block}
+.no3d .flat{display:grid}
+.no3d #gl,.no3d #labels,.no3d #reset,.no3d .turn,.road .turn{display:none}
+/* lesson pieces shared with Chapters 7 to 11 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.tags{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:15px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b,.def b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chips .opt.on{background:var(--panel);border-color:var(--head)}
+.chips .opt i,.lensrow i{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ul{margin:0 0 10px;padding-left:20px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+/* Chapter 0's own pieces */
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.f{color:var(--head)}.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.lensrow{display:grid;gap:8px;margin:8px 0}
+.lens{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.lens b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.lens span.seen{font:700 13px var(--tf);color:var(--soft)}
+.lens[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.lens .ring{width:26px;height:26px;border-radius:50%;border:3px solid;display:inline-block}
+.defn{font:700 clamp(19px,2.1vw,22px)/1.45 var(--hf);color:var(--ink);margin:4px 0 12px!important}
+.defn button{display:inline-flex;align-items:center;min-height:44px;font:inherit;color:var(--head);background:var(--panel);border:0;border-bottom:2px solid var(--clay);border-radius:6px 6px 0 0;padding:2px 7px;margin:2px 1px;cursor:pointer;line-height:1.3;text-align:left}
+.defn button[aria-pressed=true]{background:var(--band);color:#F6F1E7;border-bottom-color:var(--band)}
+.big{font:700 clamp(44px,7vw,64px)/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums;margin:6px 0 4px}
+.cards3{display:grid;gap:8px;margin:8px 0}
+.piece{border:1.5px solid var(--head);border-radius:12px;padding:10px 12px;font:700 17px/1.35 var(--hf);color:var(--head);background:var(--panel)}
+.drs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.drs .opt{flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:64px;padding:8px 10px;font:700 14px/1.25 var(--tf)}
+.drs .opt small{font:400 12px var(--tf);color:var(--soft)}
+.drs .opt b{font:700 22px/1 var(--hf);color:var(--clay)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tally span{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.tally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.toggles button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.toggles button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.res{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:16px}
+.res b{color:var(--head)}
+.read{background:var(--panel);border-radius:12px;padding:12px 14px;margin:14px 0}
+.read b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:4px}
+.read ul{margin:4px 0 0;padding-left:20px;font-size:15px}.read li{margin:0 0 4px}
+@media (min-width:861px){.no3d .cap{top:auto!important;bottom:18px!important}}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}.stamp{transform:none}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 0</small><span>What IPNB Is</span></p>
+  <a class="pn" href="../index.html#contents" data-turn="prev" data-title="Contents" aria-label="Previous: Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="01-river.html" data-turn="next" data-num="1" data-title="The River of Integration" aria-label="Next: Chapter 1, The River of Integration"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="Your home at 6:30 in the morning, as a 3D dollhouse with the front open. You sit up in bed beside your sleeping partner; your child sleeps in the next room; family photos hang in the hall. Lenses from different sciences light up parts of the scene: nerves through your whole body, thoughts and feelings, threads between people, energy from the alarm and the window, and patterns that organize themselves. Drag to turn the view; pinch or scroll to zoom; the arrow keys also turn it."></canvas>
+  <div id="labels"></div>
+  <div class="flat" id="flat"></div>
+  <div class="pad" id="pad"><button type="button" id="padL" aria-label="Steer left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="padR" aria-label="Steer right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <p class="meter" id="meter" aria-live="polite"></p>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico turn" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico turn" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>IPNB</dt><dd>Short for interpersonal neurobiology: a way of joining many sciences to understand the mind, the brain and relationships together.</dd>
+      <dt>Interpersonal</dt><dd>Between people.</dd>
+      <dt>Neurobiology</dt><dd>The science of the nervous system: the brain and the nerves that run through the whole body.</dd>
+      <dt>Consilience</dt><dd>Finding what separate sciences agree on, each working in its own way.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor who works with the mind. Dan Siegel is one.</dd>
+      <dt>Mind</dt><dd>Siegel’s working definition: a process in your whole body and in your relationships that notices and steers the flow of energy and information.</dd>
+      <dt>Embodied</dt><dd>In the whole body, not only in the head.</dd>
+      <dt>Relational</dt><dd>Coming from your connections with other people, and with nature.</dd>
+      <dt>Brain</dt><dd>In this book, the whole nervous system, all through the body. It includes networks of nerves around the heart and the gut, sometimes called the heart-brain and the gut-brain.</dd>
+      <dt>Regulate</dt><dd>To monitor something and modify it, the way a driver watches the road and steers.</dd>
+      <dt>Monitor</dt><dd>To notice: to see where something is going.</dd>
+      <dt>Modify</dt><dd>To change or steer it.</dd>
+      <dt>Energy</dt><dd>The capacity to do something. Light, sound, movement and the electrical-chemical firing of nerves are all energy.</dd>
+      <dt>Information</dt><dd>Energy in a pattern that stands for something else, like the words “Eiffel Tower”, which aren’t the tower itself.</dd>
+      <dt>Flow</dt><dd>Change over time. Energy and information keep moving and changing.</dd>
+      <dt>Self-organizing</dt><dd>Shaping itself, with no one in charge, the way a choir with no conductor finds a way to sing together.</dd>
+      <dt>Emergent</dt><dd>Arising from many parts working together, and more than the parts added up.</dd>
+      <dt>Complex system</dt><dd>A system that’s open to outside influence, where a small push can make a big, hard-to-predict change, and that can become chaotic.</dd>
+      <dt>Facet</dt><dd>One side of something, like one face of a gem.</dd>
+      <dt>Subjective experience</dt><dd>What it feels like, from the inside, to be you right now.</dd>
+      <dt>Consciousness</dt><dd>Being aware: the knowing, and what you know.</dd>
+      <dt>Information processing</dt><dd>Perceiving, thinking, remembering. Much of it happens without your noticing.</dd>
+      <dt>Mental activities</dt><dd>Thoughts, feelings, memories, beliefs, hopes, dreams, intentions, images, moods and more.</dd>
+      <dt>Finding</dt><dd>Something research has shown.</dd>
+      <dt>Proposal</dt><dd>An idea Siegel puts forward from the research, his clinical work and reasoning across fields, for others to test.</dd>
+      <dt>Integration</dt><dd>Different parts kept different and linked, working as a whole. Siegel sees it as the heart of a healthy mind. Chapter 1 is all about it.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn it.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Before the day</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 0: What IPNB Is =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept
+   is the reader's place in the book (book.js, on this device).
+   Taught in three layers: the gist, the shape, the real thing. The introduction to the book: short, in two parts.
+   The model: your home at 6:30 as a 3D dollhouse. Five science lenses (PG-0014, DM-0054, PIO-0104, IPCP-0034)
+   each light one part of the morning; all on, they show one flow of energy and information through your body
+   and between you and others (DM-0063, PG-0040). The scene and the family in it are written for the book;
+   what it teaches comes from the Siegel database. Extras: the fog drive (PG-0042, PG-0276), the flock
+   (IPCP-1033..1036), the 95% (PG-0035) and the interns (DM-0009..0011). */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const D2R = Math.PI / 180, TAU = Math.PI * 2;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const css = (n) => '#' + n.toString(16).padStart(6, '0');
+
+/* ---------- the five lenses (the sciences each see one part: PG-0014, DM-0054, PIO-0104, IPCP-0034) ---------- */
+const LENS = [
+  { id: 'brain', n: 'Brain science', sees: 'Nerve signals, all through your body', c: 0xC2603A },
+  { id: 'psych', n: 'Psychology', sees: 'Thoughts, feelings, memories', c: 0x6E9C8E },
+  { id: 'people', n: 'Anthropology', sees: 'What’s shared between people, and passed down', c: 0xC89B45 },
+  { id: 'physics', n: 'Physics', sees: 'Energy: the alarm’s sound, the morning light', c: 0x4E7894 },
+  { id: 'pattern', n: 'Complex systems', sees: 'Patterns that organize themselves', c: 0x34425E }
+];
+const FLOWC = 0x5E8F86, INFOC = 0xC2603A, MINDC = 0x1E4D47;
+
+/* ---------- positions in the dollhouse (world units; the house is 7 wide, the front is open) ---------- */
+const P = {
+  youHead: [-2.15, 1.36, -1.22], youChest: [-2.15, 1.0, -1.2], youGut: [-2.15, 0.74, -1.18],
+  partner: [-1.42, 0.62, -1.1], child: [2.75, 0.56, -1.25], photos: [1.3, 1.62, -1.68],
+  clock: [-3.0, 0.68, -1.4], window: [-2.2, 1.55, -1.74]
+};
+/* the paths the flow travels along: nerves in you, threads between you and others (as point lists) */
+const PATHS = {
+  spine: [[-2.15, 1.36, -1.24], [-2.15, 1.12, -1.28], [-2.15, 0.85, -1.27], [-2.15, 0.6, -1.2]],
+  armL: [[-2.36, 1.12, -1.2], [-2.48, 0.86, -1.0], [-2.44, 0.62, -0.72]],
+  armR: [[-1.94, 1.12, -1.2], [-1.82, 0.86, -1.0], [-1.86, 0.62, -0.72]],
+  heart: [[-2.15, 1.12, -1.27], [-2.1, 1.02, -1.16], [-2.13, 0.98, -1.1]],
+  gut: [[-2.15, 0.86, -1.27], [-2.18, 0.76, -1.15], [-2.12, 0.72, -1.08]],
+  toPartner: [[-2.0, 1.02, -1.12], [-1.75, 1.16, -1.0], [-1.5, 0.86, -1.02], [-1.42, 0.66, -1.08]],
+  toChild: [[-2.0, 1.06, -1.1], [-0.6, 1.9, -0.5], [1.2, 1.95, -0.2], [2.4, 1.2, -0.9], [2.72, 0.62, -1.2]],
+  toPhotos: [[-2.06, 1.14, -1.15], [-0.7, 2.0, -1.2], [0.6, 2.0, -1.5], [1.3, 1.66, -1.64]]
+};
+const NERVES = ['spine', 'armL', 'armR', 'heart', 'gut'], THREADS = ['toPartner', 'toChild', 'toPhotos'];
+
+/* ---------- the state the scene draws (with or without 3D) ---------- */
+const ST = {
+  cam: 'house', ayaw: 0, el: 0.3, zoom: 1, mode: 'house',
+  lens: [0, 0, 0, 0, 0],       /* how much each lens shows */
+  flow: 0, ring: 0, ringMode: 'idle', heavy: 0, alarm: 0, see: 0, info: 0, dim: 0,
+  labs: [],
+  doors: { open: [0, 0, 0], hot: -1, flying: null },
+  flock: { coh: 1, ali: 1, sep: 1 }
+};
+const X = { ready: false, layout() {}, turned: false };
+let isDirty = true; const dirty = () => { isDirty = true; };
+
+/* ---------- small animations that run with or without 3D ---------- */
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+function to(obj, vals, dur = 0.8, done) {
+  const from = {}; for (const k in vals) from[k] = obj[k];
+  tween(dur, (e) => { for (const k in vals) obj[k] = lerp(from[k], vals[k], e); dirty(); }, done);
+}
+function lensTo(vals, dur = 0.7) { const a = ST.lens.slice(); tween(dur, (e) => { for (let i = 0; i < 5; i++) ST.lens[i] = lerp(a[i], vals[i], e); dirty(); }); }
+
+/* ---------- the flock: one simulation for both the 3D birds and the flat picture.
+   Reynolds' Flock of Boids: three local rules per bird, cohesion, alignment and separation (IPCP-1033..1036).
+   A soft edge keeps them in the sky over the house, and they steer round the chimney. ---------- */
+const FL = { n: 46, b: [], box: { x: [-4.3, 4.3], y: [3.0, 4.7], z: [-2.7, 0.5] }, chim: [2.6, -1.75, 0.42] };
+(function seedFlock() { let s = 7; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280); for (let i = 0; i < FL.n; i++) FL.b.push({ p: [-4 + rnd() * 3, 3.3 + rnd() * 1.2, -2 + rnd() * 2], v: [1.2 + rnd() * 0.4, (rnd() - 0.5) * 0.3, (rnd() - 0.5) * 0.4] }); })();
+function stepFlock(dt) {
+  const R = ST.flock, B = FL.b, N = B.length;
+  for (let i = 0; i < N; i++) {
+    const a = B[i]; let cx = 0, cy = 0, cz = 0, ax = 0, ay = 0, az = 0, sx = 0, sy = 0, sz = 0, n = 0;
+    for (let j = 0; j < N; j++) {
+      if (i === j) continue; const b = B[j];
+      const dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1], dz = b.p[2] - a.p[2], d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 < 1.0) { n++; cx += b.p[0]; cy += b.p[1]; cz += b.p[2]; ax += b.v[0]; ay += b.v[1]; az += b.v[2]; if (d2 < 0.16) { const k = 1 / (d2 + 0.02); sx -= dx * k; sy -= dy * k; sz -= dz * k; } }
+    }
+    const f = [0, 0, 0];
+    if (n) {
+      if (R.coh) { f[0] += (cx / n - a.p[0]) * 0.55; f[1] += (cy / n - a.p[1]) * 0.55; f[2] += (cz / n - a.p[2]) * 0.55; }
+      if (R.ali) { f[0] += (ax / n - a.v[0]) * 1.3; f[1] += (ay / n - a.v[1]) * 1.3; f[2] += (az / n - a.v[2]) * 1.3; }
+    }
+    if (R.sep) { f[0] += sx * 0.12; f[1] += sy * 0.12; f[2] += sz * 0.12; }
+    /* the soft edge of the sky */
+    const bx = FL.box;
+    [0, 1, 2].forEach((k) => { const lo = [bx.x, bx.y, bx.z][k][0], hi = [bx.x, bx.y, bx.z][k][1]; if (a.p[k] < lo) f[k] += (lo - a.p[k]) * 3; if (a.p[k] > hi) f[k] -= (a.p[k] - hi) * 3; });
+    /* steer round the chimney */
+    const ddx = a.p[0] - FL.chim[0], ddz = a.p[2] - FL.chim[1], dd = Math.hypot(ddx, ddz);
+    if (a.p[1] < 3.9 && dd < FL.chim[2] + 0.5) { const k = (FL.chim[2] + 0.5 - dd) * 9 / (dd + 0.01); f[0] += ddx * k; f[2] += ddz * k; }
+    for (let k = 0; k < 3; k++) a.v[k] += f[k] * dt;
+    const sp = Math.hypot(a.v[0], a.v[1], a.v[2]), want = clamp(sp, 1.2, 2.0);
+    for (let k = 0; k < 3; k++) a.v[k] = a.v[k] / (sp || 1) * want;
+  }
+  for (const a of B) for (let k = 0; k < 3; k++) a.p[k] += a.v[k] * dt;
+}
+
+/* ---------- the fog drive: one simulation for both the 3D road and the flat picture.
+   Siegel's picture of regulation: eyes on the road are monitoring; hands on the wheel and feet on the
+   pedals are modifying (PG-0042). Without steady monitoring it's like driving blindfolded: you may not crash,
+   but you're prone to accidents (PG-0276). The road, its bends and the count are the game's, not a measure. ---------- */
+const RD = { per: 160, half: 1.15, carHalf: 0.28, speed: 7.2, dur: 20, fog: true, run: false, t: 0, s: 160, lat: 0, steer: 0, off: false, count: 0, results: { fog: null, clear: null }, done: null };
+const roadC = (s) => 2.3 * Math.sin(s * TAU / RD.per) + 1.25 * Math.sin(s * 3 * TAU / RD.per + 1);
+function stepRoad(dt) {
+  if (!RD.run) return;
+  RD.t += dt; RD.s += RD.speed * dt; if (RD.s > 2 * RD.per) RD.s -= RD.per;
+  RD.lat += RD.steer * 3.3 * dt;
+  const rel = RD.lat - roadC(RD.s), now = Math.abs(rel) > RD.half - RD.carHalf;
+  if (now && !RD.off) RD.count++;
+  if (now && Math.abs(rel) > RD.half + 1.2) RD.lat = roadC(RD.s) + Math.sign(rel) * (RD.half + 1.2);
+  RD.off = now;
+  if (RD.t >= RD.dur) { RD.run = false; RD.results[RD.fog ? 'fog' : 'clear'] = RD.count; RD.done && RD.done(); }
+  dirty();
+}
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss'), padEl = $('#pad'), meterEl = $('#meter');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+  /* the steering pad sits low in the free area, the meter at its top left */
+  padEl.style.left = 'auto'; padEl.style.right = (sceneEl.clientWidth - (v.x + v.w) + 14) + 'px'; padEl.style.top = (v.y + v.h - 76) + 'px';
+  meterEl.style.left = (v.x + 12) + 'px'; meterEl.style.top = (v.y + 12) + 'px';
+}
+
+/* ---------- the Words card ---------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------- steering: buttons you hold, arrow keys, or dragging across the picture ---------- */
+let padL = 0, padR = 0, dragSteer = 0;
+function setSteer() { RD.steer = clamp(padR - padL + dragSteer, -1, 1); }
+[['#padL', 'L'], ['#padR', 'R']].forEach(([sel, side]) => {
+  const b = $(sel);
+  const on = (e) => { e.preventDefault(); if (side === 'L') padL = 1; else padR = 1; b.classList.add('held'); setSteer(); try { b.setPointerCapture(e.pointerId); } catch (_) {} };
+  const off = () => { if (side === 'L') padL = 0; else padR = 0; b.classList.remove('held'); setSteer(); };
+  b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+});
+document.addEventListener('keydown', (e) => { if (ST.mode !== 'road') return; if (e.key === 'ArrowLeft') { padL = 1; setSteer(); e.preventDefault(); } if (e.key === 'ArrowRight') { padR = 1; setSteer(); e.preventDefault(); } });
+document.addEventListener('keyup', (e) => { if (e.key === 'ArrowLeft') { padL = 0; setSteer(); } if (e.key === 'ArrowRight') { padR = 0; setSteer(); } });
+function steerFromPointer(clientX) { const v = visibleRect(), s = sceneEl.getBoundingClientRect(); const mid = s.left + v.x + v.w / 2; dragSteer = clamp((clientX - mid) / (v.w * 0.25), -1, 1); setSteer(); }
+
+/* ---------- doors: what a tap on a door means is decided by the current screen ---------- */
+let onDoor = null;
+
+/* ================= the flat stand-in: shown while 3D loads, or for good if it can't run ================= */
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D scene here, so this is a flat picture of it. Every step still works.</p><svg id="fsvg" viewBox="-3.9 -0.4 7.8 4.4" role="img" aria-label="A flat picture of your home at 6:30, seen from the front"></svg><canvas id="fcv" width="640" height="460" aria-label="A flat picture of the drive or the flock"></canvas>`;
+const fsvg = $('#fsvg'), fcv = $('#fcv'), fg = fcv.getContext('2d');
+const pts2 = (list) => list.map((p) => `${p[0].toFixed(2)},${(-p[1] + 3.2).toFixed(2)}`).join(' ');
+const Y = (y) => (-y + 3.2).toFixed(2);
+function bezierAt(list, t) { /* a point along a path given as a point list (straight segments, for the flat picture) */
+  const n = list.length - 1, f = clamp(t, 0, 0.9999) * n, i = Math.floor(f), k = f - i, a = list[i], b = list[i + 1];
+  return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+}
+const flowPhase = { t: 0 };
+function drawFlat() {
+  if (X.ready) return;
+  const dark = isDark(), head = dark ? '#A9D6CB' : '#1E4D47', soft = dark ? '#B9C2BE' : '#47524F', wall = dark ? '#1A302C' : '#DCE6E0', wood = dark ? '#2A3D3A' : '#E8DCC4', paper = dark ? '#11201E' : '#F6F1E7';
+  if (ST.mode === 'road' || ST.mode === 'flock') { flat.classList.add('cv'); drawFlatCanvas(dark, head, soft, paper); return; }
+  flat.classList.remove('cv');
+  let s = '';
+  if (ST.mode === 'doors') {
+    fsvg.setAttribute('viewBox', '-0.2 -0.6 7.4 4.2');
+    const T = ['What is the mind?', 'What is a healthy mind?', 'How do we grow one?'], CH = [['0', '2'], ['1', '12'], ['3–11', '13']];
+    for (let i = 0; i < 3; i++) {
+      const x = 0.3 + i * 2.4, open = ST.doors.open[i] > 0.5, hot = ST.doors.hot === i;
+      s += `<g data-door="${i}" style="cursor:pointer"><rect x="${x}" y="0.6" width="1.8" height="2.7" fill="${open ? paper : wall}" stroke="${hot ? '#C2603A' : head}" stroke-width="${hot ? 0.07 : 0.05}"/>`;
+      if (open) s += `<text x="${x + 0.9}" y="1.9" font-size="0.32" font-weight="700" fill="#C2603A" text-anchor="middle">${CH[i].join(' · ')}</text><text x="${x + 0.9}" y="2.3" font-size="0.15" fill="${soft}" text-anchor="middle">chapters</text>`;
+      else s += `<circle cx="${x + 1.55}" cy="2.0" r="0.07" fill="${head}"/>`;
+      s += `<text x="${x + 0.9}" y="0.4" font-size="0.17" font-weight="700" fill="${head}" text-anchor="middle">${T[i]}</text><text x="${x + 0.9}" y="-0.1" font-size="0.32" font-weight="700" fill="#C2603A" text-anchor="middle">${i + 1}</text></g>`;
+    }
+    fsvg.innerHTML = s; return;
+  }
+  fsvg.setAttribute('viewBox', '-3.9 -0.4 7.8 4.4');
+  /* the house, from the front */
+  s += `<path d="M-3.5 ${Y(2.4)} L0 ${Y(3.3)} L3.5 ${Y(2.4)}" fill="none" stroke="${head}" stroke-width="0.05"/>`;
+  s += `<rect x="-3.5" y="${Y(2.4)}" width="7" height="2.4" fill="${wall}"/><rect x="-3.6" y="${Y(0)}" width="7.2" height="0.14" fill="${wood}"/>`;
+  s += `<rect x="0.55" y="${Y(2.4)}" width="0.08" height="2.4" fill="${head}" opacity=".5"/><rect x="1.95" y="${Y(2.4)}" width="0.08" height="2.4" fill="${head}" opacity=".5"/>`;
+  s += `<rect x="-0.71" y="${Y(1.95)}" width="0.78" height="0.72" fill="${dark ? '#5a4a33' : '#F3D7A6'}" stroke="${head}" stroke-width="0.04"/>`;
+  [[0.95, 1.75], [1.3, 1.5], [1.65, 1.8]].forEach(([x, y]) => (s += `<rect x="${x - 0.12}" y="${Y(y + 0.13)}" width="0.24" height="0.26" fill="${paper}" stroke="#C89B45" stroke-width="0.03"/>`));
+  s += `<rect x="-2.95" y="${Y(0.45)}" width="2.0" height="0.45" rx="0.04" fill="${wood}" stroke="${head}" stroke-width="0.02"/>`; /* the bed */
+  s += `<rect x="-3.25" y="${Y(0.58)}" width="0.42" height="0.58" fill="${wood}"/><rect x="-3.12" y="${Y(0.76)}" width="0.2" height="0.16" rx="0.03" fill="${head}"/>`; /* nightstand, clock */
+  s += `<rect x="2.33" y="${Y(0.38)}" width="0.85" height="0.38" rx="0.04" fill="${wood}" stroke="${head}" stroke-width="0.02"/>`; /* the child's bed */
+  const shell = ST.lens[0] > 0.5 || ST.see ? 0.35 : 0.95;
+  s += `<g opacity="${shell}"><rect x="-2.37" y="${Y(1.18)}" width="0.44" height="0.7" rx="0.18" fill="${dark ? '#B9C2BE' : '#E7D9C3'}"/><circle cx="-2.15" cy="${Y(1.36)}" r="0.17" fill="${dark ? '#B9C2BE' : '#E7D9C3'}"/></g>`;
+  s += `<circle cx="-1.42" cy="${Y(0.62)}" r="0.14" fill="${dark ? '#8C9792' : '#D8C8AE'}"/><circle cx="2.75" cy="${Y(0.56)}" r="0.12" fill="${dark ? '#8C9792' : '#D8C8AE'}"/>`;
+  const op = (i) => Math.min(1, ST.lens[i] * (ST.dim ? 0.6 : 1));
+  if (ST.lens[0] > 0.02) { s += `<g opacity="${op(0)}" stroke="#C2603A" stroke-width="0.035" fill="none">${NERVES.map((k) => `<polyline points="${pts2(PATHS[k])}"/>`).join('')}<circle cx="-2.15" cy="${Y(1.38)}" r="0.08" fill="#C2603A"/><circle cx="-2.13" cy="${Y(0.98)}" r="0.05"/><circle cx="-2.12" cy="${Y(0.72)}" r="0.05"/></g>`; }
+  if (ST.lens[1] > 0.02 || ST.heavy) { s += `<g opacity="${Math.max(op(1), ST.heavy ? 1 : 0)}"><ellipse cx="-2.15" cy="${Y(2.05)}" rx="0.26" ry="0.13" fill="${dark ? '#6F7A76' : '#9AA29E'}"/>`; if (ST.lens[1] > 0.02) s += `<ellipse cx="-2.62" cy="${Y(1.86)}" rx="0.16" ry="0.1" fill="${paper}" stroke="#6E9C8E" stroke-width="0.03"/><rect x="-1.82" y="${Y(1.95)}" width="0.24" height="0.2" fill="${paper}" stroke="#6E9C8E" stroke-width="0.03"/>`; s += '</g>'; }
+  if (ST.lens[2] > 0.02) s += `<g opacity="${op(2)}" stroke="#C89B45" stroke-width="0.03" fill="none">${THREADS.map((k) => `<polyline points="${pts2(PATHS[k])}"/>`).join('')}</g>`;
+  if (ST.lens[3] > 0.02 || ST.alarm) { const o = Math.max(op(3), ST.alarm ? 1 : 0); s += `<g opacity="${o}" stroke="#4E7894" stroke-width="0.03" fill="none">${[0.25, 0.45, 0.65].map((r) => `<circle cx="-3.02" cy="${Y(0.68)}" r="${r}"/>`).join('')}</g>`; if (ST.lens[3] > 0.02) s += `<path d="M-0.7 ${Y(1.6)} L-1.9 ${Y(0.5)} L-1.2 ${Y(0.5)} L0.05 ${Y(1.6)}Z" fill="#F3C98B" opacity="${0.35 * op(3)}"/>`; }
+  if (ST.lens[4] > 0.02) s += `<g fill="#34425E" opacity="${op(4)}">${FL.b.map((b) => `<circle cx="${b.p[0].toFixed(2)}" cy="${Y(Math.min(b.p[1], 4.2) - 1.0)}" r="0.04"/>`).join('')}</g>`;
+  if (ST.flow > 0.02) {
+    let beads = '';
+    [...NERVES, ...THREADS].forEach((k, pi) => { const n = THREADS.includes(k) ? 6 : 3; for (let j = 0; j < n; j++) { const t = (flowPhase.t * (THREADS.includes(k) ? 0.18 : 0.3) + j / n + pi * 0.13) % 1; const p = bezierAt(PATHS[k], t); beads += `<circle cx="${p[0].toFixed(2)}" cy="${Y(p[1])}" r="0.045" fill="${(j + pi) % 4 === 0 ? '#C2603A' : '#5E8F86'}"/>`; } });
+    s += `<g opacity="${ST.flow}">${beads}</g>`;
+  }
+  if (ST.ring > 0.02) s += `<ellipse cx="-2.15" cy="${Y(0.98)}" rx="${0.5 + (ST.ringMode === 'monitor' ? 0.05 * Math.sin(flowPhase.t * 6) : 0)}" ry="0.2" fill="none" stroke="${head}" stroke-width="0.05" opacity="${ST.ring}"/>`;
+  if (ST.info) s += `<g><rect x="-2.55" y="${Y(2.0)}" width="1.25" height="0.26" rx="0.13" fill="${paper}" stroke="#C2603A" stroke-width="0.03"/><text x="-1.93" y="${Y(1.82)}" font-size="0.13" font-weight="700" fill="#C2603A" text-anchor="middle">Time to get up</text></g>`;
+  /* labels */
+  const L = (x, y, t, c) => (s += `<text x="${x}" y="${Y(y)}" font-size="0.13" font-weight="700" fill="${c || head}" text-anchor="middle">${t}</text>`);
+  if (ST.labs.includes('people')) { L(-2.15, 0.25, 'You'); L(-1.3, 0.25, 'Partner'); L(2.75, 0.2, 'Child'); L(1.3, 2.05, 'Photos'); }
+  fsvg.innerHTML = s;
+}
+fsvg.addEventListener('click', (e) => { const d = e.target.closest && e.target.closest('[data-door]'); if (d && onDoor) onDoor(+d.dataset.door); });
+
+/* the drive and the flock, flat: drawn on a canvas */
+function drawFlatCanvas(dark, head, soft, paper) {
+  const W = fcv.width, H = fcv.height, g = fg;
+  g.fillStyle = paper; g.fillRect(0, 0, W, H);
+  if (ST.mode === 'flock') {
+    const sx = (x) => W / 2 + x * 58, sy = (y) => H - 40 - (y - 2.4) * 120;
+    g.fillStyle = dark ? '#1A302C' : '#DCE6E0'; g.beginPath(); g.moveTo(sx(-3.5), sy(2.4)); g.lineTo(sx(0), sy(3.3)); g.lineTo(sx(3.5), sy(2.4)); g.closePath(); g.fill();
+    g.fillStyle = dark ? '#2A3D3A' : '#B9AE98'; g.fillRect(sx(FL.chim[0]) - 12, sy(3.6), 24, sy(2.6) - sy(3.6));
+    g.fillStyle = dark ? '#A9D6CB' : '#34425E';
+    for (const b of FL.b) { const x = sx(b.p[0]), y = sy(b.p[1]), a = Math.atan2(-b.v[1], b.v[0]); g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(8, 0); g.lineTo(-6, -4); g.lineTo(-6, 4); g.closePath(); g.fill(); g.restore(); }
+    return;
+  }
+  /* the road, from above, centred on the car; fog covers all but a circle around it */
+  const sc = 26, cxp = W / 2, cyp = H * 0.74;
+  const toX = (lat) => cxp + (lat - RD.lat) * sc, toY = (s) => cyp - (s - RD.s) * sc;
+  g.fillStyle = dark ? '#1A302C' : '#DCE6E0'; g.fillRect(0, 0, W, H);
+  g.fillStyle = dark ? '#3A4643' : '#59635F'; g.beginPath();
+  const s0 = RD.s - 8, s1 = RD.s + 24;
+  for (let s = s0; s <= s1; s += 0.5) g.lineTo(toX(roadC(s) - RD.half), toY(s));
+  for (let s = s1; s >= s0; s -= 0.5) g.lineTo(toX(roadC(s) + RD.half), toY(s));
+  g.closePath(); g.fill();
+  g.strokeStyle = '#F6F1E7'; g.lineWidth = 2; g.setLineDash([10, 12]); g.beginPath(); for (let s = s0; s <= s1; s += 0.5) g.lineTo(toX(roadC(s)), toY(s)); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#C2603A'; g.fillRect(cxp - 8, cyp - 13, 16, 26);
+  const vis = RD.fog ? 5 * sc : 40 * sc;
+  const grd = g.createRadialGradient(cxp, cyp - vis * 0.3, vis * 0.55, cxp, cyp - vis * 0.3, vis);
+  const fogc = dark ? '17,32,30' : '246,241,231';
+  grd.addColorStop(0, `rgba(${fogc},0)`); grd.addColorStop(1, `rgba(${fogc},1)`);
+  g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  if (RD.off && RD.run) { g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.strokeRect(3, 3, W - 6, H - 6); }
+}
+fcv.addEventListener('pointerdown', (e) => { if (ST.mode !== 'road') return; fcv.setPointerCapture(e.pointerId); steerFromPointer(e.clientX); });
+fcv.addEventListener('pointermove', (e) => { if (ST.mode !== 'road' || !e.buttons) return; steerFromPointer(e.clientX); });
+const endFlatSteer = () => { dragSteer = 0; setSteer(); };
+fcv.addEventListener('pointerup', endFlatSteer); fcv.addEventListener('pointercancel', endFlatSteer);
+
+/* ---------- camera targets ---------- */
+const CAMS = {
+  house: { t: [0, 1.15, -0.5], r: 4.15, yaw: 0, el: 0.3 },
+  you: { t: [-2.05, 1.12, -1.15], r: 1.25, yaw: 0.32, el: 0.42 },
+  wide: { t: [0, 1.9, -0.8], r: 5.0, yaw: 0, el: 0.18 },
+  roof: { t: [0, 3.5, -1.0], r: 5.3, yaw: 0, el: 0.1 },
+  doors: { t: [12, 1.35, 0], r: 3.4, yaw: 0, el: 0.12 },
+  road: { t: [0, 0, 0], r: 3, yaw: 0, el: 0.2 }
+};
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone(), alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+  const V3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 260);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b2, 1.7));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.25); sun.position.set(-4, 10, 8); scene.add(sun);
+  const gm = new THREE.DataTexture(new Uint8Array([160, 160, 160, 255, 212, 212, 212, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  const toon = (o) => new THREE.MeshToonMaterial(Object.assign({ gradientMap: gm }, o));
+  const box = (w, h, d, m, x, y, z, parent) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); (parent || scene).add(b); return b; };
+  const capsuleBetween = (a, b, r, m, parent) => {
+    const A = V3(a), B = V3(b), len = A.distanceTo(B);
+    const c = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(0.01, len), 6, 12), m);
+    c.position.copy(A).add(B).multiplyScalar(0.5);
+    c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
+    (parent || scene).add(c); return c;
+  };
+
+  /* ---------- materials (coloured by theme()) ---------- */
+  const M = {
+    ground: toon({}), floor: toon({}), wall: toon({}), trim: toon({}), wood: toon({}), sheet: toon({}), blanket: toon({}), kidBlanket: toon({}), pillow: toon({}),
+    skin: toon({}), shell: toon({ transparent: true }), other: toon({}), glass: toon({ emissive: 0x000000 }), frame: toon({}),
+    nerve: toon({ color: 0xC2603A, transparent: true }), psych: toon({ transparent: true }), heavy: toon({ transparent: true }), thread: toon({ color: 0xC89B45, transparent: true }),
+    ring: toon({ color: 0x4E7894, transparent: true }), shaft: new THREE.MeshBasicMaterial({ color: 0xF3C98B, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }),
+    bird: toon({}), bead: toon({}), mind: toon({ color: MINDC, transparent: true, emissive: 0x000000 }),
+    door: toon({}), tile: toon({}), card: toon({}), road: toon({}), line: toon({}), tree: toon({}), car: toon({ color: 0xC2603A }), cabin: toon({}), tyre: toon({ color: 0x1B2422 })
+  };
+
+  /* ---------- the ground the house sits on ---------- */
+  const ground = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 0.16, 90), M.ground); ground.position.y = -0.24; scene.add(ground);
+
+  /* ---------- the dollhouse: front open, a gable over the back wall ---------- */
+  const house = new THREE.Group(); scene.add(house);
+  box(7.2, 0.16, 2.9, M.floor, 0, -0.08, -0.4, house);
+  box(7.1, 2.4, 0.12, M.wall, 0, 1.2, -1.86, house);
+  box(0.12, 2.4, 2.9, M.wall, -3.56, 1.2, -0.4, house);
+  box(0.12, 2.4, 2.9, M.wall, 3.56, 1.2, -0.4, house);
+  box(0.08, 2.4, 1.2, M.wall, 0.6, 1.2, -1.2, house);
+  box(0.08, 2.4, 1.2, M.wall, 2.0, 1.2, -1.2, house);
+  { const sh = new THREE.Shape(); sh.moveTo(-3.62, 0); sh.lineTo(0, 0.95); sh.lineTo(3.62, 0); sh.lineTo(-3.62, 0);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 0.12, bevelEnabled: false }); const m = new THREE.Mesh(g, M.trim); m.position.set(0, 2.4, -1.92); house.add(m);
+    box(7.3, 0.08, 0.16, M.trim, 0, 2.42, -1.86, house); }
+  box(0.32, 1.1, 0.32, M.trim, FL.chim[0], 3.05, FL.chim[1], house);   /* the chimney */
+  /* the window, with the first light */
+  const WX = -0.32;
+  box(0.86, 0.08, 0.06, M.frame, WX, 1.98, -1.78, house); box(0.86, 0.08, 0.06, M.frame, WX, 1.22, -1.78, house);
+  box(0.08, 0.8, 0.06, M.frame, WX - 0.39, 1.6, -1.78, house); box(0.08, 0.8, 0.06, M.frame, WX + 0.39, 1.6, -1.78, house); box(0.04, 0.8, 0.05, M.frame, WX, 1.6, -1.78, house);
+  box(0.78, 0.72, 0.02, M.glass, WX, 1.6, -1.795, house);
+  const shaft = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 2.2), M.shaft); shaft.position.set(-0.9, 0.95, -1.1); shaft.rotation.set(-1.0, 0, 0.55); house.add(shaft);
+  /* family photos in the hall */
+  const photoXY = [[0.95, 1.75], [1.3, 1.5], [1.65, 1.8]];
+  photoXY.forEach(([x, y]) => { box(0.26, 0.3, 0.04, M.thread, x, y, -1.78, house); box(0.2, 0.24, 0.02, M.wall, x, y, -1.755, house); const h = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16), M.other); h.position.set(x, y + 0.03, -1.74); house.add(h); });
+  /* your bed */
+  box(1.72, 0.32, 2.0, M.wood, -1.95, 0.16, -0.75, house);
+  box(1.72, 0.72, 0.08, M.wood, -1.95, 0.5, -1.74, house);
+  box(1.66, 0.1, 1.94, M.sheet, -1.95, 0.37, -0.74, house);
+  box(0.56, 0.12, 0.32, M.pillow, -2.32, 0.48, -1.5, house); box(0.56, 0.12, 0.32, M.pillow, -1.55, 0.48, -1.5, house);
+  box(1.74, 0.1, 1.26, M.blanket, -1.95, 0.46, -0.36, house);
+  capsuleBetween([-2.15, 0.52, -0.9], [-2.15, 0.52, 0.1], 0.13, M.blanket, house);
+  capsuleBetween([-1.52, 0.52, -1.1], [-1.52, 0.52, 0.1], 0.15, M.blanket, house);
+  /* the nightstand and the alarm clock */
+  box(0.45, 0.56, 0.45, M.wood, -3.1, 0.28, -1.45, house);
+  const clock = box(0.24, 0.16, 0.1, M.trim, -3.08, 0.64, -1.42, house);
+  { const f = new THREE.Mesh(new THREE.CircleGeometry(0.055, 20), M.glass); f.position.set(-3.08, 0.645, -1.365); house.add(f); }
+  /* the child's room */
+  box(0.86, 0.3, 1.5, M.wood, 2.75, 0.15, -1.0, house);
+  box(0.84, 0.08, 1.46, M.sheet, 2.75, 0.33, -1.0, house);
+  box(0.5, 0.1, 0.26, M.pillow, 2.75, 0.42, -1.58, house);
+  box(0.88, 0.08, 0.98, M.kidBlanket, 2.75, 0.4, -0.74, house);
+  capsuleBetween([2.75, 0.44, -1.2], [2.75, 0.44, -0.4], 0.11, M.kidBlanket, house);
+
+  /* ---------- the people: faceless wooden figures; you are see-through when the nerves show ---------- */
+  const you = new THREE.Group(); house.add(you);
+  capsuleBetween([-2.15, 0.72, -1.22], [-2.15, 1.12, -1.26], 0.19, M.shell, you);
+  const youHead = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), M.shell); youHead.position.set(...P.youHead); you.add(youHead);
+  capsuleBetween(PATHS.armL[0], PATHS.armL[2], 0.055, M.shell, you); capsuleBetween(PATHS.armR[0], PATHS.armR[2], 0.055, M.shell, you);
+  const partnerHead = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 14), M.other); partnerHead.position.set(-1.52, 0.62, -1.42); house.add(partnerHead);
+  const childHead = new THREE.Mesh(new THREE.SphereGeometry(0.115, 20, 14), M.other); childHead.position.set(2.75, 0.55, -1.52); house.add(childHead);
+
+  /* ---------- lens 1, brain science: nerves through your whole body (PG-1294, PG-0015) ---------- */
+  const nerves = new THREE.Group(); house.add(nerves);
+  const curves = {}; for (const k in PATHS) curves[k] = new THREE.CatmullRomCurve3(PATHS[k].map(V3));
+  NERVES.forEach((k) => nerves.add(new THREE.Mesh(new THREE.TubeGeometry(curves[k], 24, k === 'spine' ? 0.022 : 0.013, 6), M.nerve)));
+  { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 1), M.nerve); b.position.set(P.youHead[0], P.youHead[1] + 0.02, P.youHead[2]); nerves.add(b);
+    const net = (p) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.055, 0), new THREE.MeshBasicMaterial({ color: 0xC2603A, wireframe: true, transparent: true })); m.position.set(...p); nerves.add(m); return m; };
+    net([-2.13, 0.99, -1.1]); net([-2.12, 0.73, -1.08]); }
+
+  /* ---------- lens 2, psychology: thoughts, feelings, memories (PG-0014, PG-0018) ---------- */
+  const psych = new THREE.Group(); house.add(psych);
+  const puff = (x, y, z, s, m, parent) => { const g = new THREE.Group(); [[0, 0, 0, 1], [-0.09, -0.02, 0, 0.75], [0.09, -0.02, 0, 0.78], [0.03, 0.05, 0, 0.7]].forEach(([dx, dy, dz, k]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.075 * k * s, 14, 10), m); b.position.set(dx * s, dy * s, dz); g.add(b); }); g.position.set(x, y, z); parent.add(g); return g; };
+  const thought = puff(-2.66, 1.86, -1.05, 1.0, M.psych, psych);
+  const memory = new THREE.Group(); memory.position.set(-1.66, 1.86, -1.05); psych.add(memory);
+  { const f = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.16, 0.02), M.psych); memory.add(f); const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.11), M.sheet); pic.position.z = 0.012; memory.add(pic); }
+  const heavy = puff(-2.12, 1.86, -1.1, 2.1, M.heavy, house);   /* the feeling: today, a heavy grey cloud */
+
+  /* ---------- lens 3, anthropology: threads between people, and to the generations in the photos ---------- */
+  const threads = new THREE.Group(); house.add(threads);
+  THREADS.forEach((k) => threads.add(new THREE.Mesh(new THREE.TubeGeometry(curves[k], 40, 0.012, 6), M.thread)));
+
+  /* ---------- lens 4, physics: energy from the alarm and the window ---------- */
+  const rings = [0, 1, 2].map(() => { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 6, 48), M.ring); r.position.set(...P.clock); r.rotation.y = 0.5; house.add(r); return r; });
+
+  /* ---------- lens 5, complex systems: the flock over the roof, no leader (IPCP-1033) ---------- */
+  const birdGeo = new THREE.ConeGeometry(0.06, 0.2, 5); birdGeo.rotateX(Math.PI / 2);
+  const birds = new THREE.InstancedMesh(birdGeo, M.bird, FL.n); birds.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(birds);
+  const dummy = new THREE.Object3D(), up = new THREE.Vector3(0, 1, 0), vtmp = new THREE.Vector3();
+
+  /* ---------- the flow: energy and information moving along the nerves and the threads ---------- */
+  const beadList = [];
+  [...NERVES, ...THREADS].forEach((k, pi) => { const n = THREADS.includes(k) ? 7 : 3; for (let j = 0; j < n; j++) beadList.push({ k, off: j / n + pi * 0.13, sp: THREADS.includes(k) ? 0.16 : 0.28, info: (j + pi) % 4 === 0 }); });
+  const beadGeo = new THREE.SphereGeometry(0.03, 10, 8);
+  const beads = new THREE.InstancedMesh(beadGeo, M.bead, beadList.length); beads.instanceMatrix.setUsage(THREE.DynamicDrawUsage); house.add(beads);
+  beadList.forEach((b, i) => beads.setColorAt(i, new THREE.Color(b.info ? INFOC : FLOWC)));
+  const mind = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.025, 8, 64), M.mind); mind.position.set(-2.15, 0.98, -1.2); mind.rotation.x = Math.PI / 2; house.add(mind);
+
+  /* ---------- the three doors (the challenge) ---------- */
+  const doorsG = new THREE.Group(); doorsG.position.set(12, 0, 0); scene.add(doorsG);
+  box(6.2, 0.12, 3.2, M.floor, 0, -0.06, -0.3, doorsG);
+  const leaves = [], tiles = [];
+  const CHAP = [['0', '2'], ['1', '12'], ['3–11', '13']];
+  function tileTex(txt) { const c = document.createElement('canvas'); c.width = 256; c.height = 160; const g = c.getContext('2d'); g.fillStyle = '#F6F1E7'; g.fillRect(0, 0, 256, 160); g.strokeStyle = '#C2603A'; g.lineWidth = 10; g.strokeRect(5, 5, 246, 150); g.fillStyle = '#C2603A'; g.font = "700 76px Alegreya, Georgia, serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 128, 74); g.fillStyle = '#47524F'; g.font = "700 24px 'Atkinson Hyperlegible', Arial, sans-serif"; g.fillText('Chapter', 128, 134); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+  [-1.5, 0, 1.5].forEach((x, i) => {
+    box(0.08, 2.0, 0.14, M.frame, x - 0.49, 1.0, 0, doorsG); box(0.08, 2.0, 0.14, M.frame, x + 0.49, 1.0, 0, doorsG); box(1.06, 0.1, 0.14, M.frame, x, 2.04, 0, doorsG);
+    const piv = new THREE.Group(); piv.position.set(x - 0.45, 0, 0.0); doorsG.add(piv);
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.98, 0.06), M.door); leaf.position.set(0.45, 0.99, 0); leaf.userData.door = i; piv.add(leaf);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), M.frame); knob.position.set(0.78, 0.98, 0.05); piv.add(knob);
+    leaves.push(piv);
+    const tg = new THREE.Group(); tg.position.set(x, 0, -0.7); doorsG.add(tg);
+    CHAP[i].forEach((t, j) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.39), new THREE.MeshBasicMaterial({ map: tileTex(t) })); m.position.set(0.08, 1.45 - j * 0.48, 0); tg.add(m); });
+    tg.scale.setScalar(0.001); tiles.push(tg);
+  });
+  const card = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.32, 0.02), M.card); card.visible = false; doorsG.add(card);
+
+  /* ---------- the road (the fog extra): it repeats every RD.per, so the car can loop with no seam ---------- */
+  const roadG = new THREE.Group(); roadG.position.set(60, 0, 0); scene.add(roadG);
+  { const plane = new THREE.Mesh(new THREE.PlaneGeometry(60, 3 * RD.per + 80), M.ground); plane.rotation.x = -Math.PI / 2; plane.position.set(0, -0.02, -1.5 * RD.per); roadG.add(plane);
+    const strip = (off0, off1, y, mat) => { const pos = [], idx = []; let n = 0; for (let s = 0; s <= 3 * RD.per; s += 1) { const c = roadC(s); pos.push(c + off0, y, -s, c + off1, y, -s); if (n) idx.push(2 * n - 2, 2 * n - 1, 2 * n, 2 * n - 1, 2 * n + 1, 2 * n); n++; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); roadG.add(m); return m; };
+    strip(-RD.half, RD.half, 0, M.road); strip(-RD.half, -RD.half + 0.08, 0.005, M.line); strip(RD.half - 0.08, RD.half, 0.005, M.line);
+    const dashes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.01, 1.4), M.line, Math.floor(3 * RD.per / 4)); let di = 0;
+    for (let s = 2; s < 3 * RD.per; s += 4) { const c = roadC(s), c2 = roadC(s + 0.5); dummy.position.set(c, 0.01, -s); dummy.rotation.set(0, Math.atan2(c2 - c, 0.5), 0); dummy.updateMatrix(); dashes.setMatrixAt(di++, dummy.matrix); }
+    dashes.count = di; roadG.add(dashes);
+    const treeN = 3 * 70, trees = new THREE.InstancedMesh(new THREE.ConeGeometry(0.5, 1.6, 6), M.tree, treeN); let ti = 0, sd = 11; const rnd = () => ((sd = (sd * 9301 + 49297) % 233280) / 233280);
+    const one = []; for (let k = 0; k < 70; k++) one.push([rnd() * RD.per, (rnd() < 0.5 ? -1 : 1) * (RD.half + 2 + rnd() * 6), 0.8 + rnd() * 0.7]);
+    for (let r = 0; r < 3; r++) one.forEach(([s, o, h]) => { dummy.position.set(roadC(s + r * RD.per) + o, 0.8 * h, -(s + r * RD.per)); dummy.rotation.set(0, 0, 0); dummy.scale.set(h, h, h); dummy.updateMatrix(); trees.setMatrixAt(ti++, dummy.matrix); });
+    dummy.scale.set(1, 1, 1); roadG.add(trees); }
+  const car = new THREE.Group(); roadG.add(car);
+  box(0.56, 0.22, 0.98, M.car, 0, 0.2, 0, car); box(0.46, 0.18, 0.48, M.cabin, 0, 0.39, 0.05, car);
+  [[-0.3, 0.33], [0.3, 0.33], [-0.3, -0.33], [0.3, -0.33]].forEach(([x, z]) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 12), M.tyre); w.rotation.z = Math.PI / 2; w.position.set(x, 0.1, z); car.add(w); });
+  const fog = new THREE.Fog(0xF6F1E7, 1.4, 7);
+
+  function theme() {
+    const d = isDark();
+    M.ground.color.set(d ? 0x1A302C : 0xDCE6E0); M.floor.color.set(d ? 0x3A4A46 : 0xE8DCC4); M.wall.color.set(d ? 0x223633 : 0xEFE8DA); M.trim.color.set(d ? 0x3E5550 : 0xB9AE98);
+    M.wood.color.set(d ? 0x5A4A3A : 0xC9AE88); M.sheet.color.set(d ? 0xCFC7B5 : 0xFBF8F1); M.blanket.color.set(d ? 0x4F7F75 : 0x8FB5AA); M.kidBlanket.color.set(d ? 0x8E6A45 : 0xE2B98A); M.pillow.color.set(d ? 0xDDD5C3 : 0xFFFFFF);
+    M.other.color.set(d ? 0xB8A98F : 0xD8C8AE); M.skin.color.set(d ? 0xC9BBA0 : 0xE7D9C3); M.shell.color.set(d ? 0xC9BBA0 : 0xE7D9C3);
+    M.glass.color.set(d ? 0x8A6A3A : 0xF3D7A6); M.glass.emissive.set(d ? 0x3A2810 : 0x5A3A10); M.frame.color.set(d ? 0xA9D6CB : 0x1E4D47);
+    M.psych.color.set(d ? 0xA9D6CB : 0x6E9C8E); M.heavy.color.set(d ? 0x6F7A76 : 0x8E9893); M.bird.color.set(d ? 0xC9D6E8 : 0x34425E); M.bead.color.set(0xffffff);
+    M.door.color.set(d ? 0x2F4A45 : 0xDCE6E0); M.card.color.set(d ? 0xEEE8DC : 0xFBF8F1);
+    M.road.color.set(d ? 0x3A4643 : 0x59635F); M.line.color.set(d ? 0xCFC7B5 : 0xF6F1E7); M.tree.color.set(d ? 0x3E6B60 : 0x6E9C8E); M.cabin.color.set(d ? 0xEEE8DC : 0xF6F1E7);
+    fog.color.set(d ? 0x11201E : 0xF6F1E7);
+  }
+  theme();
+
+  /* ---------- labels: HTML chips placed over the 3D ---------- */
+  const labRoot = $('#labels'), labEls = {}, wp = new THREE.Vector3();
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  const W3 = (p) => house.localToWorld(wp.set(p[0], p[1], p[2])).clone();
+  function wantLabels() {
+    const L = [], has = (k) => ST.labs.includes(k), on = (i) => ST.lens[i] > 0.5;
+    if (ST.mode === 'doors') { ['What is the mind?', 'What is a healthy mind?', 'How do we grow one?'].forEach((t, i) => { L.push(['d' + i, `${i + 1}. ${t}`, 'ttl', doorsG.localToWorld(wp.set(-1.5 + i * 1.5, 2.3, 0)).clone()]); if (ST.doors.open[i] > 0.5) L.push(['o' + i, ['Chapters 0 and 2', 'Chapters 1 and 12', 'Chapters 3 to 11, and 13'][i], 'note', doorsG.localToWorld(wp.set(-1.5 + i * 1.5, 0.35, 0.2)).clone()]); }); return L; }
+    if (ST.mode === 'road') return L;
+    if (ST.mode === 'flock') { L.push(['ch', 'Chimney', 'note', W3([FL.chim[0], 3.75, FL.chim[1]])]); return L; }
+    if (has('people')) { L.push(['you', 'You', 'ttl', W3([-2.78, 1.3, -1.2])]); L.push(['pa', 'Your partner', 'note', W3([-1.52, 0.86, -1.42])]); L.push(['ki', 'Your child', 'note', W3([2.75, 0.8, -1.5])]); L.push(['ph', 'Family photos', 'note', W3([1.3, 2.1, -1.7])]); }
+    if (has('lenses') && !ST.dim) {
+      if (on(0)) { L.push(['n1', 'Head', 'c', W3([-2.5, 1.45, -1.2]), 0xC2603A]); L.push(['n2', 'Heart', 'c', W3([-1.75, 1.0, -1.05]), 0xC2603A]); L.push(['n3', 'Gut', 'c', W3([-1.75, 0.72, -1.05]), 0xC2603A]); }
+      if (on(1)) { L.push(['p1', 'Thoughts', 'c', W3([-2.95, 2.05, -1.05]), 0x6E9C8E]); L.push(['p2', 'Feelings', 'c', W3([-2.15, 2.2, -1.05]), 0x6E9C8E]); L.push(['p3', 'Memories', 'c', W3([-1.4, 2.05, -1.05]), 0x6E9C8E]); }
+      if (on(2)) { L.push(['t1', 'Between you', 'c', W3([0.3, 1.78, 0.3]), 0xC89B45]); L.push(['t2', 'Passed down', 'c', W3([0.6, 2.1, -1.4]), 0xC89B45]); }
+      if (on(3)) { L.push(['e1', 'Sound', 'c', W3([-3.2, 1.25, -1.3]), 0x4E7894]); L.push(['e2', 'Light', 'c', W3([-0.32, 2.2, -1.7]), 0x4E7894]); }
+      if (on(4)) L.push(['f1', 'A flock, no leader', 'c', new THREE.Vector3(0, 4.4, -1.0), 0x34425E]);
+    }
+    if (has('def')) {
+      if (ST.defPart === 'emb') { L.push(['n1', 'Head', 'c', W3([-2.5, 1.45, -1.2]), 0xC2603A]); L.push(['n2', 'Heart', 'c', W3([-1.75, 1.0, -1.05]), 0xC2603A]); L.push(['n3', 'Gut', 'c', W3([-1.75, 0.72, -1.05]), 0xC2603A]); }
+      if (ST.defPart === 'rel') L.push(['t1', 'Between you and others', 'c', W3([0.3, 1.78, 0.3]), 0xC89B45]);
+      if (ST.defPart === 'ei') { L.push(['b1', 'Energy', 'c', W3([0.3, 1.78, 0.3]), FLOWC]); }
+    }
+    if (ST.ring > 0.5) L.push(['mr', ST.ringMode === 'modify' ? 'Your mind: steering' : ST.ringMode === 'monitor' ? 'Your mind: noticing' : 'Your mind', 'ttl', W3([-2.15, 0.62, -0.55])]);
+    if (ST.info > 0.5) L.push(['in', 'Information: “Time to get up”', 'ttl', W3([-2.15, 1.78, -1.2])]);
+    return L;
+  }
+  function drawLabels(vr) {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, placed = [];
+    for (const k in labEls) labEls[k].style.display = 'none';
+    const order = wantLabels().sort((a, b) => (a[2] === 'ttl' ? -1 : 0) - (b[2] === 'ttl' ? -1 : 0));
+    for (const [key, txt, cls, pos, col] of order) {
+      const p = pos.project(cam); if (p.z > 1) continue;
+      const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H;
+      if (x < vr.x - 30 || x > vr.x + vr.w + 30 || y < vr.y - 10 || y > vr.y + vr.h + 10) continue;
+      const e = lab(key); e.className = 'lab ' + cls;
+      e.innerHTML = col !== undefined ? `<i style="background:${css(col)}"></i>` : '';
+      e.append(document.createTextNode(txt));
+      e.style.display = col !== undefined ? 'inline-flex' : 'block';
+      const w = e.offsetWidth, hgt = e.offsetHeight;
+      let px = clamp(x - w / 2, vr.x + 4, vr.x + vr.w - w - 4), py = clamp(y - hgt / 2, vr.y + 58, vr.y + vr.h - hgt - 6);
+      for (let g = 0; g < 8; g++) { let hit = false; for (const r of placed) if (px < r.x + r.w + 3 && px + w + 3 > r.x && py < r.y + r.h + 2 && py + hgt + 2 > r.y) { py = r.y + r.h + 3; hit = true; } if (!hit) break; }
+      placed.push({ x: px, y: py, w, h: hgt });
+      e.style.transform = `translate(${px}px,${py}px)`;
+    }
+  }
+
+  /* ---------- turning it; in the drive, dragging steers; in the doors, tapping a door picks it ---------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let drag = null, pend = null; const ptrs = new Map(); let pinch = null;
+  cv.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ST.mode === 'road') { steerFromPointer(e.clientX); return; }
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; pend = null; return; }
+    drag = { x: e.clientX, y: e.clientY }; pend = { x: e.clientX, y: e.clientY, moved: false };
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ST.mode === 'road') { if (ptrs.size) steerFromPointer(e.clientX); return; }
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) ST.zoom = clamp(pinch.z * pinch.d / d, 0.45, 2.2); turned(); return; }
+    if (pend && Math.hypot(e.clientX - pend.x, e.clientY - pend.y) > 6) pend.moved = true;
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    ST.ayaw = clamp(ST.ayaw - dx * 0.006, -1.25, 1.25); ST.el = clamp(ST.el + dy * 0.004, -0.05, 1.2); turned();
+  });
+  const endPtr = (e) => {
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
+    if (ST.mode === 'road') { if (!ptrs.size) { dragSteer = 0; setSteer(); } return; }
+    if (pend && !pend.moved && e.type === 'pointerup' && ST.mode === 'doors' && onDoor) {
+      const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam);
+      const h = ray.intersectObjects(leaves.map((p) => p.children[0]), false)[0]; if (h) onDoor(h.object.userData.door);
+    }
+    if (!ptrs.size) { drag = null; pend = null; }
+  };
+  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+  cv.addEventListener('wheel', (e) => { if (ST.mode === 'road') return; e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 1.08 : 0.92), 0.45, 2.2); turned(); }, { passive: false });
+  ['L', 'R'].forEach((s) => { const b = document.getElementById('turn' + s); if (b) b.onclick = () => { if (ST.mode === 'road') return; ST.ayaw = clamp(ST.ayaw + (s === 'L' ? -0.3 : 0.3), -1.25, 1.25); turned(); }; });
+  cv.addEventListener('keydown', (e) => {
+    if (ST.mode === 'road') return;
+    const k = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key];
+    if (k) { ST.ayaw = clamp(ST.ayaw + k, -1.25, 1.25); turned(); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { ST.el = clamp(ST.el + (e.key === 'ArrowUp' ? 0.06 : -0.06), -0.05, 1.2); turned(); e.preventDefault(); }
+    if (e.key === '+' || e.key === '=') { ST.zoom = clamp(ST.zoom * 0.9, 0.45, 2.2); e.preventDefault(); }
+    if (e.key === '-') { ST.zoom = clamp(ST.zoom * 1.1, 0.45, 2.2); e.preventDefault(); }
+  });
+
+  /* ---------- camera: keep the model inside the part of the screen the panel leaves free ---------- */
+  let vfov = 40;
+  function wantFov() { const vr = visibleRect(), H = Math.max(1, sceneEl.clientHeight); return clamp(2 * Math.atan(Math.tan(20 * D2R) * H / vr.h) / D2R, 20, 150); }
+  function fitDist(r) { const vr = visibleRect(), tv = Math.tan(20 * D2R), half = Math.min(20 * D2R, Math.atan(tv * vr.w / vr.h)); return r / Math.sin(half); }
+  const camT = V3(CAMS.house.t), camPos = new THREE.Vector3(0, 3, 6);
+  let smAy = ST.ayaw, smEl = ST.el, smZ = 1, smR = CAMS.house.r, wasRoad = false;
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    const vr = visibleRect(); cam.aspect = W / H; cam.fov = vfov;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { vfov = wantFov(); fit(); };
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(sceneEl);
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(panel);
+
+  /* ---------- the frame ---------- */
+  let lastT = performance.now(), darkSeen = isDark();
+  const sm = { lens: [0, 0, 0, 0, 0], flow: 0, ring: 0, heavy: 0, see: 0, fogFar: 7, info: 0, doors: [0, 0, 0] };
+  const tmpC = new THREE.Vector3(), tgt = new THREE.Vector3();
+  let carYaw = 0;
+  function frameFn(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r)), q = now / 1000;
+    if (isDark() !== darkSeen) { darkSeen = isDark(); theme(); }
+    for (let i = 0; i < 5; i++) sm.lens[i] += (ST.lens[i] - sm.lens[i]) * kk(6);
+    ['flow', 'ring', 'heavy', 'see', 'info'].forEach((k) => (sm[k] += ((+ST[k] || 0) - sm[k]) * kk(5)));
+    const dimK = ST.dim ? 0.45 : 1, L = (i) => sm.lens[i] * dimK;
+    const inHouse = ST.mode === 'house' || ST.mode === 'flock';
+    house.visible = inHouse; ground.visible = inHouse;
+
+    /* you: see-through when the nerves show */
+    M.shell.opacity = lerp(1, 0.3, Math.max(sm.lens[0], sm.see)); M.shell.depthWrite = M.shell.opacity > 0.95;
+    const nervO = Math.max(L(0), sm.flow * 0.3); nerves.visible = nervO > 0.01; M.nerve.opacity = nervO;
+    nerves.children.forEach((m) => { if (m.material.wireframe) { m.material.opacity = nervO; m.rotation.y = RM ? 0 : q * 0.6; } });
+    psych.visible = sm.lens[1] > 0.01; M.psych.opacity = L(1); psych.scale.setScalar(Math.max(0.001, 0.6 + 0.4 * sm.lens[1]));
+    heavy.visible = Math.max(sm.lens[1], sm.heavy) > 0.01; M.heavy.opacity = Math.max(L(1), sm.heavy) * 0.95;
+    heavy.position.y = 1.86 + (RM ? 0 : Math.sin(q * 0.9) * 0.02);
+    const thrO = Math.max(L(2), sm.flow * 0.4); threads.visible = thrO > 0.01; M.thread.opacity = thrO;
+    /* the photo frames keep their colour; only the threads fade */
+    const ringOn = Math.max(L(3), ST.alarm ? 1 : 0);
+    rings.forEach((r, i) => { const ph = RM ? (i + 1) / 3 : ((q * 0.55 + i / 3) % 1); r.visible = ringOn > 0.02; r.scale.setScalar(0.12 + ph * 0.9); r.material.opacity = ringOn * (1 - ph); });
+    M.shaft.opacity = (isDark() ? 0.16 : 0.3) * L(3) * (ST.dim ? 0.5 : 1);
+    clock.position.x = -3.08 + (ST.alarm && !RM ? Math.sin(q * 60) * 0.006 : 0);
+    /* the flock */
+    const flockOn = ST.mode === 'flock' ? 1 : L(4);
+    birds.visible = flockOn > 0.02;
+    if (birds.visible) { FL.b.forEach((b, i) => { dummy.position.set(b.p[0], b.p[1], b.p[2]); vtmp.set(b.v[0], b.v[1], b.v[2]).normalize(); dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), vtmp); dummy.scale.setScalar(Math.max(0.001, flockOn)); dummy.updateMatrix(); birds.setMatrixAt(i, dummy.matrix); }); birds.instanceMatrix.needsUpdate = true; }
+    /* the flow */
+    beads.visible = sm.flow > 0.01;
+    if (beads.visible) {
+      beadList.forEach((b, i) => { const t = ((RM ? 0 : q * b.sp) + b.off) % 1; curves[b.k].getPointAt(t, tmpC); dummy.position.copy(tmpC); dummy.quaternion.identity(); dummy.scale.setScalar(Math.max(0.001, sm.flow * (b.info ? 1.25 : 1))); dummy.updateMatrix(); beads.setMatrixAt(i, dummy.matrix); });
+      beads.instanceMatrix.needsUpdate = true;
+    }
+    mind.visible = sm.ring > 0.01; M.mind.opacity = sm.ring;
+    const pulse = ST.ringMode === 'monitor' && !RM ? 1 + 0.08 * Math.sin(q * 6) : 1;
+    mind.scale.setScalar(Math.max(0.001, sm.ring * pulse));
+    mind.rotation.y = ST.ringMode === 'modify' && !RM ? Math.sin(q * 2) * 0.35 : 0;
+    M.mind.emissive.set(ST.ringMode === 'monitor' ? 0x123a34 : 0x000000);
+
+    /* the doors */
+    doorsG.visible = ST.mode === 'doors';
+    for (let i = 0; i < 3; i++) { sm.doors[i] += (ST.doors.open[i] - sm.doors[i]) * kk(3); leaves[i].rotation.y = 1.7 * sm.doors[i]; tiles[i].scale.setScalar(Math.max(0.001, sm.doors[i])); leaves[i].children[0].material = M.door; }
+    const fly = ST.doors.flying;
+    if (fly) { card.visible = true; const e = ease(clamp(fly.t, 0, 1)); card.position.set(lerp(0, -1.5 + fly.door * 1.5, e), lerp(1.0, 1.05, e) + Math.sin(e * Math.PI) * 0.4, lerp(2.0, -0.4, e)); card.rotation.y = e * 0.6; card.scale.setScalar(Math.max(0.001, 1 - e * 0.7)); } else card.visible = false;
+
+    /* the road */
+    roadG.visible = ST.mode === 'road';
+    if (ST.mode === 'road') {
+      scene.fog = fog; sm.fogFar += ((RD.fog ? 9.5 : 170) - sm.fogFar) * kk(3); fog.near = Math.min(4.6, sm.fogFar * 0.45); fog.far = sm.fogFar;
+      const latV = RD.run ? RD.steer * 3.3 : 0; carYaw += (-Math.atan2(latV, RD.speed) - carYaw) * kk(8);
+      car.position.set(RD.lat, 0, -RD.s); car.rotation.y = carYaw;
+      const shake = RD.off && RD.run && !RM ? Math.sin(q * 70) * 0.03 : 0;
+      const cl = roadC(RD.s - 3.4) * 0.35 + RD.lat * 0.65;
+      const want = tmpC.set(60 + cl + shake, 1.7 + shake, -RD.s + 3.6);
+      if (!wasRoad) camPos.copy(want); else camPos.lerp(want, kk(6));
+      tgt.set(60 + roadC(RD.s + 7) * 0.5 + RD.lat * 0.5, 0.35, -RD.s - 7);
+      const fw = wantFov(); if (Math.abs(fw - vfov) > 0.05) { vfov += (fw - vfov) * kk(6); fit(); }
+      cam.position.copy(camPos); cam.lookAt(tgt); wasRoad = true;
+    } else {
+      scene.fog = null;
+      if (wasRoad) { wasRoad = false; }
+      /* camera: an orbit around the current target */
+      const c = CAMS[ST.cam] || CAMS.house;
+      smAy += (ST.ayaw - smAy) * kk(5); smEl += (ST.el - smEl) * kk(5); smZ += (ST.zoom - smZ) * kk(6); smR += (c.r - smR) * kk(3);
+      camT.lerp(tmpC.set(...c.t), kk(3));
+      const fw = wantFov(); if (Math.abs(fw - vfov) > 0.05) { vfov += (fw - vfov) * kk(6); fit(); }
+      const dd = fitDist(smR) * smZ;
+      camPos.set(camT.x + Math.sin(smAy) * Math.cos(smEl) * dd, camT.y + Math.sin(smEl) * dd, camT.z + Math.cos(smAy) * Math.cos(smEl) * dd);
+      cam.position.copy(camPos); cam.lookAt(camT);
+    }
+    R.render(scene, cam); drawLabels(visibleRect());
+    requestAnimationFrame(frameFn);
+  }
+  X.ready = true;
+  vfov = wantFov(); fit();
+  requestAnimationFrame(frameFn);
+  return true;
+}
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+const done = {};
+let lastPick = -1; /* where you thought the heaviness came from; kept only while the page is open */
+const PICKS = ['Something in my head', 'My body: a short night, a tight chest', 'Last night, with someone', 'The mood in the house'];
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; } /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+let resetTo = null;
+$('#reset').onclick = () => { if (resetTo) resetTo(); };
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true"><i class="on"></i><i class="${n >= 2 ? 'on' : ''}"></i></span>Part ${n} of 2${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_F = '<span class="stamp f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Found</span>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* ---------- setting the scene ---------- */
+function stage(o = {}) {
+  stopTweens();
+  const c = CAMS[o.cam || 'house'];
+  Object.assign(ST, {
+    cam: o.cam || 'house', ayaw: c.yaw, el: c.el, zoom: 1, mode: o.mode || 'house',
+    lens: o.lens ? o.lens.slice() : [0, 0, 0, 0, 0], flow: o.flow || 0, ring: o.ring || 0, ringMode: o.ringMode || 'idle',
+    heavy: o.heavy || 0, alarm: o.alarm || 0, see: o.see || 0, info: 0, dim: o.dim || 0, defPart: '',
+    labs: o.labs || ['people']
+  });
+  RD.run = false; padEl.classList.toggle('on', ST.mode === 'road'); sceneEl.classList.toggle('road', ST.mode === 'road'); meterEl.classList.remove('on');
+  onDoor = null; dirty();
+  resetTo = () => { const cc = CAMS[ST.cam]; ST.ayaw = cc.yaw; ST.el = cc.el; ST.zoom = 1; dirty(); };
+}
+function setCam(name) { ST.cam = name; const c = CAMS[name]; ST.ayaw = c.yaw; ST.el = c.el; ST.zoom = 1; dirty(); }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  });
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; r[4] && r[4](); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.textContent = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+
+/* ---------- the screens ---------- */
+const S = [];
+const ALL = [1, 1, 1, 1, 1];
+
+/* Before the day: what a new reader needs (DM-0024, PG-0009) */
+S.push({ id: 'welcome', part: 1, name: 'Before the day', next: '6:30', gate: false,
+  html: () => `${ptag(1)}<h2>Before the day begins</h2>
+  <p class="key">This book follows one ordinary day, and you’re the main character.</p>
+  <p>Each chapter shows one of Dan Siegel’s big ideas as something you can turn and play with. This first one is the map: what the field is, and the questions the rest of the book answers.</p>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>The day so far.</b> It hasn’t started. It’s 6:30 in the morning, at home.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind, who set out to link brain science with how life feels from the inside.</p>
+   <p><b>What you need already.</b> Nothing. New words are under <b>Words</b>, top right of the picture.</p></div>
+  <p class="small">Drag the picture to turn it. On a phone, pull the sheet down to see all of it.</p>`,
+  enter() { stage({ labs: ['people'] }); } });
+
+/* The scene: 6:30 (written for the book) */
+S.push({ id: 'scene', part: 1, name: '6:30', next: 'A story you know', gate: true,
+  html: () => `${ptag(1)}<h2>6:30</h2>
+  <div class="try" id="pc">${pacedBox('Read it slowly. One line at a time will appear.', 'Start the morning')}</div>
+  <div class="try" id="q" hidden></div>`,
+  enter() { stage({ labs: ['people'] }); },
+  bind() {
+    paced($('#pc'), [
+      ['The alarm goes off.', 3000, () => { ST.alarm = 1; dirty(); caption('6:30. The alarm.', 2600); }],
+      ['You reach over and stop it.', 3200, () => { ST.alarm = 0; dirty(); }],
+      ['The house is quiet. Nothing has happened yet.', 4000],
+      ['And still, something feels heavy.', 5200, () => { ST.heavy = 1; dirty(); }],
+      ['Some mornings feel like this. Some don’t. Why?', 4600]
+    ], () => { const q = $('#q'); q.hidden = false; reveal(q); });
+    quiz($('#q'), 'Where do you think the heaviness comes from?', PICKS.map((s) => [s, 'Hold on to that. You’ll come back to it at the end of the chapter.', true]), (i) => { lastPick = i; pass(); });
+  } });
+
+/* Start from what everyone knows: the blind men and the elephant (DM-0121, PIO-0102, DM-0054) */
+S.push({ id: 'known', part: 1, name: 'A story you know', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>A story you know</h2>
+  <p class="key">Some blind men meet an elephant. Each touches one part: the trunk, a leg, an ear. Each is sure he knows what an elephant is.</p>
+  <div class="try" id="q"></div>
+  <div id="got" hidden><div class="aha"><b>The sciences of the mind</b><p>Siegel says they’ve been like those men. Brain science, psychology, anthropology and the rest each study one part of us, and they usually work apart.</p></div></div>`,
+  enter() { stage({ labs: ['people'], heavy: 1 }); },
+  bind() { quiz($('#q'), 'Who’s right?', [
+    ['The one holding the trunk', 'Right about the trunk. About the elephant? Try again.'],
+    ['The one holding a leg', 'Right about the leg. About the elephant? Try again.'],
+    ['Each one, about his own part, and none about the whole', 'Yes. Each sees a true part. Put the parts together and the elephant appears.', true]], () => { got(); pass(); }); } });
+
+/* Layer 1, the gist: lenses on your morning (PG-0014, DM-0054, PIO-0104, IPCP-0034, PG-1294, PG-0401, IPCP-1033, IPCP-0033, CC-0041) */
+const LCAP = [
+  '<b>Brain science:</b> nerves in your head, and all through your body, even around your heart and gut.',
+  '<b>Psychology:</b> your inner life. This morning, a heavy feeling.',
+  '<b>Anthropology:</b> what’s shared between people, and passed down the generations.',
+  '<b>Physics:</b> energy. The alarm’s sound, the light at the window.',
+  '<b>Complex systems:</b> patterns that organize themselves, like a flock with no leader.'];
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Extra: a number', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>Lenses on your morning</h2>
+  <p class="key">Each science is a lens. Tap each one to see what it sees in your 6:30.</p>
+  <div class="lensrow" id="lr">${LENS.map((l, i) => `<button type="button" class="lens" data-i="${i}" aria-pressed="false"><span class="ring" style="border-color:${css(l.c)}"></span><span><b>${l.n}</b>${l.sees}</span><span class="seen"></span></button>`).join('')}</div>
+  <div class="row" id="allrow" hidden><button type="button" class="btn" id="all">Put all five together</button></div>
+  <div id="got" hidden>
+   <p class="gist">Put the sciences together and a picture appears that none sees alone: your mind isn’t only in your head. It’s in your whole body, and between you and other people.</p>
+   <p class="small">This is Dan Siegel’s working idea of the mind, drawn from many sciences.</p>
+   <div class="try" id="q"></div></div>`,
+  enter() { stage({ cam: 'wide', labs: ['people', 'lenses'], heavy: 1 }); },
+  bind() {
+    const seen = new Set();
+    screenEl.querySelectorAll('.lens').forEach((b) => (b.onclick = () => {
+      const i = +b.dataset.i; seen.add(i);
+      screenEl.querySelectorAll('.lens').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      b.querySelector('.seen').textContent = 'Seen';
+      const v = [0, 0, 0, 0, 0]; v[i] = 1; lensTo(v); ST.flow = 0; ST.heavy = i === 1 ? 0 : 1; ST.see = i === 0 ? 1 : 0; dirty();
+      caption(LCAP[i], 6500);
+      if (seen.size === 5) { const r = $('#allrow'); if (r.hidden) { r.hidden = false; reveal(r); } }
+    }));
+    $('#all').onclick = () => {
+      screenEl.querySelectorAll('.lens').forEach((x) => x.setAttribute('aria-pressed', 'true'));
+      lensTo(ALL); ST.dim = 1; ST.flow = 1; ST.heavy = 0; ST.see = 1; dirty();
+      caption('All five at once: one flow of energy and information, through your body and between you and the people you love.', 7000, true);
+      got();
+    };
+    quiz($('#q'), 'In this picture, where is your mind?', [
+      ['Only in your head', 'That’s one lens on its own. What did anthropology see? Try again.'],
+      ['In your head and your nerves, nowhere else', 'Closer: that’s brain science’s whole-body view. What did anthropology see? Try again.'],
+      ['In your whole body, and between you and other people', 'Yes. Siegel puts it as inside and between: within your body and in your relationships.', true]], () => pass());
+  } });
+
+/* Extra: guess the 95% (PG-0035, PG-0272, DM-0053, PG-0019) */
+S.push({ id: 'guess', part: 1, name: 'Extra: a number', next: 'The shape', gate: false,
+  html: () => `${ptag(1)}<p class="layer">Extra</p><h2>Extra: guess the number</h2>
+  <p class="key">Siegel asked more than 100,000 mental health professionals: in your training, did anyone ever define the mind?</p>
+  <div class="try" id="q"></div>
+  <div id="got" hidden><p class="big">2 to 5%</p>
+   <div class="aha"><b>I had no idea</b><p>Psychiatrists, psychologists, social workers, nurses, therapists: only 2 to 5 in 100 had ever had one lecture defining the mind. Siegel had none himself. About 4,500 teachers answered much the same.</p></div>
+   <p>His point: if we can’t say what the mind is, it’s hard to say what a healthy one is. So he offers a working definition. It’s next.</p></div>
+  ${extraNote}`,
+  enter() { stage({ cam: 'house', lens: ALL, dim: 1, flow: 1, labs: [] }); },
+  bind() { quiz($('#q'), 'How many said yes?', [
+    ['Most of them', 'Far fewer. Look at the number below.'], ['About half', 'Far fewer. Look at the number below.'], ['About one in four', 'Fewer still. Look at the number below.'],
+    ['Hardly any', 'Yes: hardly any.', true]], null, () => { got(); pass(); }); } });
+
+/* Layer 2, the shape: the working definition (DM-0063, PG-1212..1219, PG-0015, PG-1294, PG-0038, PG-0042, PG-0016, PG-0017, PG-0036, DM-0066, DM-0059, PG-1421) */
+const DEF = {
+  emb: { t: '<b>Embodied:</b> in your whole body. In this book, “brain” means the whole nervous system, even the nerves around your heart and gut.', st: { lens: [1, 0, 0, 0, 0], see: 1 } },
+  rel: { t: '<b>Relational:</b> it arises in your connections with other people, and with nature.', st: { lens: [0, 0, 1, 0, 0] } },
+  reg: { t: '<b>Regulates:</b> it notices the flow and steers it, like a driver’s eyes on the road and hands on the wheel.', st: { ring: 1, flow: 1 } },
+  ei: { t: '<b>Energy and information:</b> energy is the capacity to do something, like the alarm’s sound. Information is energy that stands for something: “time to get up”. It keeps flowing.', st: { flow: 1, info: 1 } }
+};
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Checkpoint', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The mind in one sentence</h2>
+  <p class="key">Siegel’s working definition: a place to start, not the last word. Tap each part to see it on the picture.</p>
+  <p class="defn">A core part of your mind is an <button type="button" data-p="emb" aria-pressed="false">embodied</button> and <button type="button" data-p="rel" aria-pressed="false">relational</button> process that <button type="button" data-p="reg" aria-pressed="false">regulates</button> <button type="button" data-p="ei" aria-pressed="false">the flow of energy and information</button>.</p>
+  <div class="aha" id="dexp" hidden><p id="dtxt"></p></div>
+  <div id="got" hidden><div class="shape"><p><b>IPNB</b> means interpersonal neurobiology: <b>interpersonal</b>, between people, plus <b>neurobiology</b>, the science of the nervous system. It joins many sciences to find what they agree on, called <b>consilience</b>. Their common ground is this definition: your mind lives in your body and your relationships, noticing and steering a flow of energy and information.</p></div></div>`,
+  enter() { stage({ cam: 'house', labs: ['people', 'def'] }); },
+  bind() {
+    const seen = new Set();
+    screenEl.querySelectorAll('.defn button').forEach((b) => (b.onclick = () => {
+      const k = b.dataset.p, d = DEF[k]; seen.add(k);
+      screenEl.querySelectorAll('.defn button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#dexp').hidden = false; $('#dtxt').innerHTML = d.t;
+      lensTo(d.st.lens || [0, 0, 0, 0, 0]); Object.assign(ST, { flow: d.st.flow || 0, ring: d.st.ring || 0, see: d.st.see || 0, info: d.st.info || 0, defPart: k, ringMode: d.st.ring ? 'monitor' : 'idle' }); dirty();
+      clearTimers();
+      if (k === 'reg') { const flip = () => { ST.ringMode = ST.ringMode === 'monitor' ? 'modify' : 'monitor'; dirty(); later(flip, 2600); }; later(flip, 2600); }
+      if (k === 'ei') { ST.alarm = 1; ST.info = 0; later(() => { ST.info = 1; dirty(); }, 1400); later(() => { ST.alarm = 0; dirty(); }, 2600); }
+      if (k === 'emb') setCam('you'); else setCam('house');
+      reveal($('#dexp'));
+      if (seen.size === 4) { got(); pass(); }
+    }));
+  } });
+
+/* Layer 2 checkpoint: match the parts (PG-1294, CC-0041, PG-0042, PG-0017) */
+S.push({ id: 'match', part: 1, name: 'Checkpoint', next: 'Step 1', gate: true,
+  html: () => `${ptag(1)}${layer(2, 'checkpoint')}<h2>Match the parts</h2>
+  <p class="key">Which part of the definition does each line show?</p>
+  <div class="try" id="sr"></div>
+  <div id="got" hidden><div class="soft"><p>That’s the shape of the whole chapter. Only need the gist today? <button type="button" class="link" id="jump" style="padding-left:0">Jump to the wrap-up</button></p></div></div>`,
+  enter() { stage({ cam: 'house', lens: ALL, dim: 1, flow: 1, ring: 1, labs: ['people'] }); },
+  bind() {
+    sortRows($('#sr'), [
+      ['Your heart and your gut have networks of nerves too.', 0, 'Yes: the mind runs through the whole body.', 'Where are those nerves? Try again.'],
+      ['You walk into a room and can feel what’s going on between the people there.', 1, 'Yes: Siegel says you may be feeling a mind between people.', 'Is it inside one body, or between people? Try again.'],
+      ['Watching where you’re going, then steering.', 2, 'Yes: monitoring, then modifying.', 'Noticing and steering: which part is that? Try again.'],
+      ['The words “Eiffel Tower” aren’t the tower, but they bring it to mind.', 3, 'Yes: energy in a pattern that stands for something is information.', 'A pattern that stands for something else: which part? Try again.']
+    ], ['Embodied', 'Relational', 'Regulates', 'Energy and information'], () => { got(); pass(); $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'end')); });
+  } });
+
+/* Layer 3, Step 1: many sciences, one picture (DM-0059, DM-0064, IPCP-0021, IPCP-0023, DM-0066, IPCP-0025, DM-0069, PIO-0108, PWT-0229, IPCP-0026, IPCP-0032, PIO-0104) */
+S.push({ id: 'step1', part: 1, name: 'Step 1', next: 'Extra: prove it wrong', gate: true,
+  html: () => `${ptag(1)}${layer(3, 'Step 1 of 6')}<h2>Step 1: Many sciences, one picture</h2>
+  <p class="key">Consilience means finding what separate sciences agree on, each by its own road.</p>
+  <p>In the early 1990s, Siegel offered his definition to more than forty scientists, from anthropologists to neuroscientists. It gave them common ground. They met for over four years, and IPNB grew from those meetings.</p>
+  <p>IPNB isn’t a therapy, or a branch of brain science. It joins what many fields know, and can guide therapy, parenting, teaching and more. It aims at people thriving, not only less suffering.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>IPNB’s three basic principles</b></p><ul><li>The mind is a process that regulates the flow of energy and information.</li><li>The flow happens in our nervous systems and in our relationships: the mind is embodied within us and embedded between us.</li><li>The mind grows as the brain’s built-in growth meets experience, including relationships and our own reflection.</li></ul><p>The fields it draws on include anthropology, psychology, brain science, psychiatry, linguistics, education, communication, complex-systems science, physics and mathematics. Siegel has also set out five foundations and a dozen principles; they rest on these same ideas.</p><p>Three cornerstones run through all of it: this definition of the mind; “where attention goes, neural firing flows and neural connection grows”; and integration as the root of well-being.</p>`)}`,
+  enter() { stage({ cam: 'wide', lens: ALL, dim: 1, flow: 1, labs: [] }); },
+  bind() { quiz($('#q'), 'So what is IPNB?', [
+    ['A type of therapy', 'Not a therapy, though it can guide one. Try again.'],
+    ['A branch of brain science', 'Brain science is one lens, not the whole. Try again.'],
+    ['A way of joining many sciences to understand the mind, the brain and relationships', 'Yes. That’s what the name holds: interpersonal neurobiology.', true]], () => pass()); } });
+
+/* Extra: try to prove it wrong (DM-0009, DM-0010, DM-0011, DM-0019) */
+S.push({ id: 'prove', part: 1, name: 'Extra: prove it wrong', next: 'Stop here?', gate: false,
+  html: () => `${ptag(1)}<p class="layer">Extra</p><h2>Extra: try to prove it wrong</h2>
+  <p class="key">How do you check a big idea? Hand it to people whose job is to knock it down.</p>
+  <p>For a new edition of his textbook <i>The Developing Mind</i>, Siegel gave fifteen research interns one task: prove IPNB’s ideas wrong. They reviewed more than 2,000 new scientific papers, and went through every paragraph together.</p>
+  <div class="try" id="q"></div>
+  ${extraNote}`,
+  enter() { stage({ cam: 'house', lens: ALL, dim: 1, flow: 1, labs: [] }); },
+  bind() { quiz($('#q'), 'What do you think they found?', [
+    ['Most of the ideas fell apart', 'The other way round: most held up. Outdated or unsupported claims were dropped, and guesses stayed labeled as guesses.'],
+    ['About half held up', 'More than that: most held up. Outdated or unsupported claims were dropped, and guesses stayed labeled as guesses.'],
+    ['Most of the ideas were supported', 'Yes. Most of the first edition’s proposals were supported by newer findings. Outdated or unsupported claims were dropped, and guesses stayed labeled as guesses.', true]], null, () => pass()); } });
+
+/* Stop screen, part 1 */
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false, stop: 1,
+  html: () => `<h2 class="sr">Part 1 finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(1, true)}
+   <p class="recap">IPNB joins many sciences. Together they say your mind isn’t only in your head: it’s in your whole body, and between you and others.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { stage({ cam: 'house', lens: ALL, dim: 1, flow: 1, labs: ['people'] }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2 ---------------- */
+
+/* Step 2: energy and information (PG-0016, PG-0017, BS-0178, BS-0179, AW-0150, PG-0046, DM-0229, DM-0230) */
+S.push({ id: 'step2', part: 2, name: 'Step 2', next: 'Step 3', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 6')}<h2>Step 2: Energy, and energy that means something</h2>
+  <p class="key">Energy is the capacity to do something. Information is energy in a pattern that stands for something else.</p>
+  <p>Light, sound and the firing of your nerves are all energy. The words “Eiffel Tower” aren’t the tower, yet they bring it to mind: information, if you can read the pattern.</p>
+  <div class="try" id="sr"><b>Energy only, or information too?</b></div>`,
+  enter() { stage({ cam: 'you', flow: 1, labs: ['def'] }); ST.defPart = 'ei'; const cyc = () => { ST.alarm = 1; ST.info = 0; dirty(); later(() => { ST.info = 1; dirty(); }, 1400); later(() => { ST.alarm = 0; dirty(); }, 2600); later(cyc, 6500); }; cyc(); },
+  bind() {
+    const holder = document.createElement('div'); $('#sr').append(holder);
+    sortRows(holder, [
+      ['Someone speaks Greek to you, and you don’t know Greek.', 0, 'Yes: sound, but no meaning for you.', 'Can you read the pattern? Try again.'],
+      ['You read the words “Golden Gate Bridge”.', 1, 'Yes: the words stand for the bridge.', 'Do the words stand for something? Try again.'],
+      ['A loud bang that means nothing.', 0, 'Yes: plenty of energy, no meaning.', 'Does it stand for anything? Try again.'],
+      ['A photo arrives by email, and you open it.', 1, 'Yes: electrical energy, turned back into a picture.', 'Does it show you something? Try again.']
+    ], ['Energy only', 'Information too'], () => pass());
+  } });
+
+/* Step 3: monitor and modify (PG-0042, PG-1523, BS-0176, PG-0036, PG-0040, PG-0839, DM-0092, PG-0043, AW-0157) */
+S.push({ id: 'step3', part: 2, name: 'Step 3', next: 'Extra: the fog', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 3 of 6')}<h2>Step 3: Your mind notices and steers</h2>
+  <p class="key">To regulate is to monitor and modify: notice where the flow is going, then shape it.</p>
+  <p>Siegel pictures driving. Eyes on the road: monitoring. Hands on the wheel, feet on the pedals: modifying. Your mind does both, inside you and between you and others.</p>
+  ${propLine('Siegel’s proposal: his working definition of the mind.')}
+  <div class="try" id="sr"><b>Monitoring or modifying?</b></div>
+  ${deeper('<p>Siegel puts mind, brain and relationships together as one flow seen three ways: relationships share it, the brain (the whole nervous system) is its mechanism, and the mind regulates it. Chapter 2 is all about this triangle.</p><p>He suggests strengthening the mind in two steps: first steady your monitoring, so you sense the flow with more depth and clarity; then steer it, more skillfully, toward linking. Later chapters are full of ways to do both.</p>')}`,
+  enter() { stage({ cam: 'you', flow: 1, ring: 1, ringMode: 'monitor', labs: [] }); const flip = () => { ST.ringMode = ST.ringMode === 'monitor' ? 'modify' : 'monitor'; dirty(); later(flip, 2800); }; later(flip, 2800); },
+  bind() {
+    const holder = document.createElement('div'); $('#sr').append(holder);
+    sortRows(holder, [
+      ['Keeping your eyes on the road', 0, 'Yes: monitoring.', 'Is that seeing, or steering? Try again.'],
+      ['Turning the wheel', 1, 'Yes: modifying.', 'Is that seeing, or steering? Try again.'],
+      ['Seeing the bend ahead clearly', 0, 'Yes: monitoring.', 'Is that seeing, or steering? Try again.'],
+      ['Pressing the brake', 1, 'Yes: modifying.', 'Is that seeing, or steering? Try again.']
+    ], ['Monitoring', 'Modifying'], () => pass());
+  } });
+
+/* Extra: drive in the fog (PG-0042, PG-0276, PG-0043) */
+S.push({ id: 'fog', part: 2, name: 'Extra: the fog', next: 'Step 4', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: drive in the fog</h2>
+  <p class="key">Drive a winding road twice: in fog, then on a clear day. Each drive takes 20 seconds.</p>
+  <p class="small">Steer with the arrows on the picture, your arrow keys, or by dragging across it.</p>
+  <div class="toggles"><button type="button" id="dFog" aria-pressed="false">Drive in fog</button><button type="button" id="dClear" aria-pressed="false">Drive on a clear day</button></div>
+  <div class="res" id="res" hidden></div>
+  <div id="got" hidden><div class="aha"><b>Siegel’s picture</b><p>Without steady monitoring it’s like driving blindfolded: you may not crash, but you’re prone to accidents.</p></div></div>
+  <p class="small">The count is this game’s, not a measure. This is an extra; skip it with Next if you like.</p>`,
+  enter() { stage({ mode: 'road', cam: 'road', labs: [] }); RD.lat = roadC(RD.s); RD.count = 0; RD.off = false; meterEl.classList.add('on'); meter(); },
+  leave() { RD.run = false; RD.done = null; },
+  bind() {
+    const res = $('#res');
+    const show = () => { const r = RD.results; res.hidden = false; res.innerHTML = `<b>In fog</b><span>${r.fog === null ? 'not yet' : `off the road ${r.fog} ${r.fog === 1 ? 'time' : 'times'}`}</span><b>Clear day</b><span>${r.clear === null ? 'not yet' : `off the road ${r.clear} ${r.clear === 1 ? 'time' : 'times'}`}</span>`; if (r.fog !== null && r.clear !== null) got(); };
+    const run = (fogOn) => {
+      RD.fog = fogOn; RD.t = 0; RD.count = 0; RD.off = false; RD.s = RD.per; RD.lat = roadC(RD.s); RD.run = true;
+      $('#dFog').setAttribute('aria-pressed', String(fogOn)); $('#dClear').setAttribute('aria-pressed', String(!fogOn));
+      RD.done = () => { $('#dFog').setAttribute('aria-pressed', 'false'); $('#dClear').setAttribute('aria-pressed', 'false'); show(); meter(); pass(); };
+      try { $('#gl').focus({ preventScroll: true }); } catch (_) {}
+    };
+    $('#dFog').onclick = () => run(true); $('#dClear').onclick = () => run(false);
+    if (RD.results.fog !== null || RD.results.clear !== null) show();
+  } });
+function meter() { meterEl.innerHTML = RD.run ? `${RD.fog ? 'In fog' : 'Clear day'}: ${Math.max(0, Math.ceil(RD.dur - RD.t))} s<small>Off the road: ${RD.count}</small>` : 'Ready<small>Pick a drive in the lesson</small>'; }
+
+/* Step 4: no one's in charge (AW-0151, PG-0847, PG-0039, PG-0040, DM-0098, PG-0041, IPCP-0050, IPCP-0120..0124) */
+S.push({ id: 'step4', part: 2, name: 'Step 4', next: 'Extra: the flock', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 4 of 6')}<h2>Step 4: No one’s in charge</h2>
+  <p class="key">Your mind organizes itself: it arises from the flow, then turns back and shapes that flow.</p>
+  <p>Clouds are never in neat rows, nor just random: they organize themselves. Singers with no conductor usually find a way to sing together.</p>
+  ${propLine('Siegel’s proposal: the mind works like this. It’s less a thing than a verb, a process that keeps happening.')}
+  <div class="try" id="q"></div>
+  ${deeper('<p>Scientists call such a whole a <b>complex system</b>: it’s open to outside influence, a small push can cause a big, hard-to-predict change, and it can become chaotic. Siegel proposes the mind is the self-organizing process of one: your body and your relationships.</p><p>Philosophers of the mind make a related point: thinking is embodied (in the body), enacted (in action), extended (into tools and the world) and embedded (in a culture).</p>')}`,
+  enter() { stage({ cam: 'wide', lens: [0, 0, 0, 0, 1], flow: 1, labs: ['lenses'] }); },
+  bind() { quiz($('#q'), 'A choir with no conductor finds its harmony. Who’s in charge?', [
+    ['The loudest singer', 'Then the others would just follow. Try again.'],
+    ['The audience', 'The audience only listens. Try again.'],
+    ['No one: the harmony comes from the singers linking', 'Yes. Each voice keeps its part; linking makes the harmony.', true]], () => pass()); } });
+
+/* Extra: a flock with no leader (IPCP-1033..1036, IPCP-1037) */
+S.push({ id: 'flock', part: 2, name: 'Extra: the flock', next: 'Step 5', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: a flock with no leader</h2>
+  <p class="key">In 1982, Craig Reynolds made computer birds that flock with three rules each, and no leader.</p>
+  <ul class="take"><li><b>Cohesion:</b> stay near your neighbours.</li><li><b>Alignment:</b> head their way.</li><li><b>Separation:</b> don’t crowd.</li></ul>
+  <div class="try"><b>Switch a rule off, then on</b><div class="toggles" id="tg"><button type="button" data-r="coh" aria-pressed="true">Cohesion</button><button type="button" data-r="ali" aria-pressed="true">Alignment</button><button type="button" data-r="sep" aria-pressed="true">Separation</button></div><p class="small" style="margin:0">In Reynolds’ flock, birds split round an obstacle and join up again: watch the chimney. A soft edge keeps these birds over the house.</p></div>
+  ${extraNote}`,
+  enter() { stage({ mode: 'flock', cam: 'roof', labs: [] }); },
+  leave() { Object.assign(ST.flock, { coh: 1, ali: 1, sep: 1 }); },
+  bind() {
+    screenEl.querySelectorAll('#tg button').forEach((b) => (b.onclick = () => { const k = b.dataset.r; ST.flock[k] = ST.flock[k] ? 0 : 1; b.setAttribute('aria-pressed', String(!!ST.flock[k])); caption(ST.flock[k] ? `${b.textContent} is back on.` : `${b.textContent} is off. Watch what changes.`, 3500); pass(); }));
+  } });
+
+/* Step 5: four facets (IPCP-0045..0049, AW-0143..0147, PG-0031, DM-0314, PG-0660, PG-0027, PG-0842, DM3S-0003, AW-0464, PG-0997, PG-0033, PG-0028, PIO-0147) */
+S.push({ id: 'step5', part: 2, name: 'Step 5', next: 'Step 6', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 5 of 6')}<h2>Step 5: Four sides of one mind</h2>
+  <p class="key">Siegel names at least four facets of the mind: four sides of one flow.</p>
+  <ul class="take"><li><b>Subjective experience:</b> what it’s like to be you, like this morning’s heaviness.</li><li><b>Consciousness:</b> being aware; the knowing.</li><li><b>Information processing:</b> perceiving, thinking, remembering, mostly unnoticed.</li><li><b>Self-organization:</b> the process that regulates the flow, aware or not.</li></ul>
+  <div class="try" id="sr"><b>Checkpoint: which facet?</b></div>
+  ${deeper('<p>Siegel’s lists vary a little. Some name three: subjective experience, awareness, and the regulating process. One lists mental activities, like thoughts, feelings and memories, as a facet. His newer writing names these four, and proposes they may all come from the same thing: energy flow.</p><p>Everyday things are hard to pin down: Siegel’s classes sometimes spend a whole week on one question, what is a thought?</p><p>At its simplest, a nervous system takes something in, processes it inside, and responds: input, processing, output. Siegel treats every mental activity as a verb: emoting, thinking, perceiving, remembering, imagining, intending, believing, hoping, dreaming, desiring. And he asks: what is perceiving, compared with a perception?</p>')}`,
+  enter() { stage({ cam: 'you', heavy: 1, flow: 1, ring: 1, ringMode: 'monitor', labs: [] }); },
+  bind() {
+    const holder = document.createElement('div'); $('#sr').append(holder);
+    sortRows(holder, [
+      ['What it’s like, from the inside, to be you right now', 0, 'Yes: subjective experience.', 'The felt, inside view: which facet? Try again.'],
+      ['Knowing that you’re remembering yesterday', 1, 'Yes: consciousness, the knowing.', 'Knowing that you know: which facet? Try again.'],
+      ['Perceiving and remembering, mostly without noticing', 2, 'Yes: information processing.', 'Much of it out of awareness: which facet? Try again.'],
+      ['A process that shapes the flow it comes from, with no one in charge', 3, 'Yes: self-organization.', 'No one in charge: which facet? Try again.']
+    ], ['Subjective experience', 'Consciousness', 'Information processing', 'Self-organization'], () => pass());
+  } });
+
+/* Step 6: found, or proposed? (DM-0120, DM-0019, PG-0006, PG-0459, PG-0035, AW-0156, PG-0040, PG-1009, AW-0557, CC-0045, CC-0733, PG-0279..0286, AW-0559, AW-0561) */
+S.push({ id: 'found', part: 2, name: 'Step 6', next: 'Challenge', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 6 of 6')}<h2>Step 6: Found, or proposed?</h2>
+  <p class="key">Siegel keeps a clear line between what research has found and what he proposes from it.</p>
+  <p>From here on, this book marks it too.</p>
+  <p class="tags">${STAMP_F} ${STAMP_P}</p>
+  <div class="try" id="sr"><b>Stamp each one</b></div>
+  ${deeper('<p>Siegel’s <i>Pocket Guide</i> marks each term <b>Res</b>, from research, or <b>App</b>, from applying the ideas in therapy, teaching, parenting and reflection.</p><p>He’s made seven proposals to the mental health field: offer a definition of mental health; connect the disorders with one framework; take a health-focused approach; use working definitions of mind and of health (health as integration, Chapter 1); see emotion as shifts in integration; move toward well-being practices, not only easing symptoms; and use attention, together, to grow integration.</p><p>Where the mind lives is still debated: views run from the brain alone, to the whole body, to culture and relationships, to something universal. Siegel invites us to rest in that uncertainty while we learn.</p>')}`,
+  enter() { stage({ cam: 'house', lens: ALL, dim: 1, flow: 1, labs: [] }); },
+  bind() {
+    const holder = document.createElement('div'); $('#sr').append(holder);
+    sortRows(holder, [
+      ['Holding the hand of someone warm and supportive changes how the brain responds to a threat.', 0, 'Found: studies show it.', 'This one comes from studies. Try again.'],
+      ['The mind is a self-organizing process that regulates the flow of energy and information.', 1, 'Proposed: his working definition.', 'This is Siegel’s own definition, a starting point. Try again.'],
+      ['In meditation studies, more well-being goes with growth in the brain’s linking areas.', 0, 'Found: from studies.', 'This one comes from studies. Try again.'],
+      ['Mind and brain shape each other: the brain doesn’t simply create the mind.', 1, 'Proposed: Siegel calls it a view outside the mainstream.', 'Siegel calls this his own reading, outside the mainstream. Try again.']
+    ], ['Found', 'Proposed'], () => pass());
+  } });
+
+/* Challenge: three doors (CT-0002, DM-0063, IPCP-0045, PG-0283, IPCP-0053, IPCP-0054, CC-0044, AW-0152, AW-0157, PG-0043, IPCP-0068, BS-1019) */
+const DOORQ = ['What is the mind?', 'What is a healthy mind?', 'How do we grow one?'];
+const PIECES = [
+  ['An embodied and relational process that regulates the flow of energy and information', 0, 'Yes: what the mind is.', 'This one describes what the mind is.'],
+  ['Integration: different parts kept different, and linked', 1, 'Yes: Siegel’s answer for a healthy mind.', 'Siegel uses this to say what a healthy mind is.'],
+  ['Steady your noticing, then steer toward linking', 2, 'Yes: two steps to grow a mind.', 'Those are steps to take: how do we grow one?'],
+  ['Four facets: subjective experience, consciousness, information processing, self-organization', 0, 'Yes: four sides of the mind.', 'These describe what the mind is.'],
+  ['A flow that’s flexible, adaptive, coherent, energized and stable', 1, 'Yes: how a healthy mind flows.', 'This describes a mind that’s doing well.'],
+  ['Where attention goes, neural firing flows, and neural connection grows', 2, 'Yes: attention grows the brain.', 'This is about how we grow a mind.'],
+  ['When linking is blocked: chaos or rigidity', 1, 'Yes: signs a mind isn’t healthy.', 'Chaos and rigidity are signs about health.'],
+  ['Seven kinds of time a day: the Healthy Mind Platter', 2, 'Yes: a daily recipe.', 'Something to do each day: how we grow a mind.']
+];
+S.push({ id: 'doors', part: 2, name: 'Challenge', next: 'Wrap-up', gate: true,
+  html: () => `${ptag(2)}<p class="layer">Challenge</p><h2>Challenge: three doors</h2>
+  <p class="key">Siegel opens his clinical course on three questions. Each is a door.</p>
+  <ol class="take"><li>What is the mind?</li><li>What is a healthy mind?</li><li>How do we grow one?</li></ol>
+  <div class="try" id="q"></div>
+  <div id="play" hidden>
+   <div class="try" id="pt"><b>Send each piece through its door</b><p class="small">Tap a door, here or in the picture.</p>
+    <div class="piece" id="piece" aria-live="polite"></div>
+    <div class="drs" id="drs">${DOORQ.map((t, i) => `<button type="button" class="opt" data-d="${i}"><b>${i + 1}</b>${t}</button>`).join('')}</div>
+    <p class="fb" id="dfb" role="status"></p>
+    <div class="tally" id="tally"></div></div></div>
+  <div id="got" hidden><div class="aha"><b>Behind the doors</b><p>The chapters that answer each one. Door 1: this chapter and Chapter 2. Door 2: Chapters 1 and 12. Door 3: Chapters 3 to 11, then Case Lab.</p></div>
+   ${propLine('Siegel’s proposal: a healthy mind is an integrated one. Chapter 1 shows what that means.')}</div>
+  ${deeper('<p>Siegel also sums up the mind with a reporter’s six questions. <b>What</b> are we? Energy and information flow, and the mind’s four facets. <b>Where</b> is the mind? Within us and between us. <b>When</b>? Now. <b>Who</b> are we? A conduit, letting the world flow through us, and a constructor of ideas and plans; a me and a we. <b>How</b> does it work? Integration brings well-being; blocked, it brings chaos or rigidity. <b>Why</b> are we here? He offers a careful guess, with question marks: perhaps to bring more integration, and kindness, into the world.</p>', 'Go deeper: six questions')}`,
+  enter() { stage({ mode: 'doors', cam: 'doors', labs: [] }); ST.doors.open = [0, 0, 0]; ST.doors.hot = -1; ST.doors.flying = null; },
+  leave() { ST.doors.flying = null; },
+  bind() {
+    let k = 0, busy = false; const left = PIECES.map((_, i) => i);
+    const tally = () => { $('#tally').innerHTML = DOORQ.map((t, d) => { const n = PIECES.filter((p, i) => p[1] === d && left.indexOf(i) < 0).length, all = PIECES.filter((p) => p[1] === d).length; return `<span class="${n === all ? 'done' : ''}">Door ${d + 1}: ${n} of ${all}</span>`; }).join(''); };
+    const showPiece = () => { $('#piece').textContent = PIECES[left[k]][0]; };
+    const pick = (d) => {
+      if (busy || !left.length) return;
+      const p = PIECES[left[k]], fb = $('#dfb');
+      ST.doors.hot = d; dirty();
+      if (d !== p[1]) { fb.textContent = p[3] + ' Try another door.'; wobble($('#pt')); reveal(fb); return; }
+      fb.textContent = p[2]; busy = true;
+      ST.doors.flying = { door: d, t: 0 }; tween(0.9, (e) => { if (ST.doors.flying) ST.doors.flying.t = e; dirty(); }, () => { ST.doors.flying = null; ST.doors.hot = -1; dirty(); });
+      left.splice(k, 1); tally();
+      later(() => {
+        busy = false;
+        if (!left.length) {
+          $('#piece').textContent = 'All eight through. The doors open.'; $('#drs').hidden = true;
+          [0, 1, 2].forEach((i) => later(() => { ST.doors.open[i] = 1; dirty(); }, 300 + i * 500));
+          caption('Behind each door: the chapters that answer it.', 6000, true); got(); pass(); return;
+        }
+        k = k % left.length; showPiece();
+      }, RM ? 200 : 950);
+    };
+    onDoor = (d) => { if (!$('#play').hidden) pick(d); };
+    screenEl.querySelectorAll('#drs .opt').forEach((b) => (b.onclick = () => pick(+b.dataset.d)));
+    quiz($('#q'), 'First: which door did this chapter open?', [
+      ['Door 1: What is the mind?', 'Yes. Now sort the pieces.', true],
+      ['Door 2: What is a healthy mind?', 'That door is next, in Chapter 1. Try again.'],
+      ['Door 3: How do we grow one?', 'That’s most of the book, from Chapter 3 on. Try again.']], () => { $('#play').hidden = false; showPiece(); tally(); reveal($('#play')); });
+  } });
+
+/* The end: back to 6:30, the three layers, the weekly challenge, Siegel's own reading list, the bridge
+   (CC-0041, IPCP-0033, DM-0063, AW-0157, AW-0148, PG-0025) */
+S.push({ id: 'end', part: 2, name: 'Wrap-up', next: null, gate: false,
+  html: () => `${ptag(2)}<h2>Back to 6:30</h2>
+  <div class="aha"><b>The heaviness</b><p>${lastPick >= 0 ? `You picked “${PICKS[lastPick]}”.` : 'You skipped the choice.'} Your mind lives in all four places at once: head, body, relationships, the room.</p></div>
+  <div class="try"><b>Say it in your own words</b><p>In two or three lines: what is IPNB, and what is your mind?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  ${layer(1)}<p class="gist">Put the sciences together and a picture appears that none sees alone: your mind isn’t only in your head. It’s in your whole body, and between you and other people.</p>
+  ${layer(2)}<div class="shape"><p>IPNB joins many sciences to find what they agree on (consilience). The mind: an embodied and relational process that regulates the flow of energy and information.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>It notices and steers, and organizes itself. Four facets: experience, consciousness, information processing, self-organization.</li>
+   <li>Three questions: what is the mind, what is a healthy mind, how do we grow one.</li></ul>
+  <div class="aha"><b>Your challenge this week</b><p>Each morning before you get up, notice what’s going on in your body, and between you and the people around you. Write one line about it. Siegel says writing it down helps.</p></div>
+  ${deeper('<p>His own suggestions: <i>The Developing Mind</i> for the science; <i>Parenting from the Inside Out</i> and <i>The Whole-Brain Child</i> for parents; <i>The Mindful Brain</i> on mindfulness; <i>The Mindful Therapist</i> for therapists; <i>Mindsight</i> for stories of change.</p>', 'Want to read Siegel himself?')}
+  <p class="bridge">Door 2 is next: what makes a mind healthy?</p>
+  <div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(2, true)}
+   <p class="recap">Your mind: in your body and between you and others, noticing and steering a flow.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="01-river.html" data-turn="next" data-num="1" data-title="The River of Integration">Next: Chapter 1 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch0" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { stage({ cam: 'house', lens: ALL, dim: 1, flow: 1, ring: 1, labs: ['people'] }); BK && BK.finish(2); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: IPNB joins many sciences to find what they agree on (consilience). Siegel’s working definition: your mind is an embodied and relational process that regulates the flow of energy and information. It’s in your body and between you and others, noticing and steering. How close was yours?'; reveal($('#cFb')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; lastPick = -1; go(0); };
+  } });
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = { 1: 0, 2: S.findIndex((x) => x.part === 2) };
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, 2); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['welcome', 'scene', 'gist'].includes(s.id) && !X.turned ? 1 : 0;
+  X.layout();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D: tweens, the flock, the drive, the flat picture ---------- */
+let lastL = performance.now(), meterT = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } }
+  if (ST.mode === 'flock' || ST.lens[4] > 0.02) { stepFlock(dt); if (!X.ready) dirty(); }
+  if (ST.mode === 'road') { stepRoad(dt); meterT += dt; if (meterT > 0.2) { meterT = 0; meter(); } }
+  if (!X.ready && (ST.flow > 0.02 || ST.ring > 0.02)) { flowPhase.t += RM ? 0 : dt; dirty(); }
+  if (!X.ready && isDirty) { isDirty = false; drawFlat(); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(placeOverlays).observe(sceneEl);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.layout(); }
+  else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); dirty(); }
+});
+</script>
+</body>
+</html>

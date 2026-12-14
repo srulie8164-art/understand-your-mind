@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 16: The Teenage Brain</title>
+<meta name="claude:search" content="Chapter 16 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Teenage Brain. Part 2, go deeper. You wake up fifteen again for one day and live four moments: a plain comment at breakfast, a choice at the lunch table, a steep hill with friends and longboards, and big questions at 11:30 at night. At each one a Teen eyes / Grown-up eyes switch replays the moment, and a see-through 3D brain shows why: the faster road to the alarm, reward turned up, the front under construction, pruning and myelin. Siegel's ESSENCE: emotional spark, social engagement, novelty seeking and creative explorations, each with an upside and a downside; the three myths about adolescence; why grown-ups need the ESSENCE too. Extras: the blank face test, prune it yourself, not just humans, relight your own. Challenge: read the moment.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 16 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lab.c{display:none;align-items:center;gap:5px}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.now{border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab i{width:8px;height:8px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(17px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 11 and 0 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.piece{border:1.5px solid var(--head);border-radius:12px;padding:10px 12px;font:700 17px/1.35 var(--hf);color:var(--head);background:var(--panel)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tally span{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);font:700 14px var(--tf);color:var(--soft)}
+.tally span.done{background:var(--panel);border-color:var(--head);color:var(--head)}
+.wk{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:10px 0}
+.wk b{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+/* Chapter 16's own pieces */
+.full .scene{background:#EDE6D8}
+:root[data-theme=dark] .full .scene{background:#11201E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#11201E}}
+.pip{position:absolute;z-index:2;border:1.5px solid var(--head);border-radius:16px;pointer-events:none;display:none}
+.pip.on{display:block}
+.pip b{position:absolute;left:8px;top:8px;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border-radius:999px;padding:3px 9px;border:1.5px solid var(--head)}
+.pip b.teen{border-color:var(--clay);color:var(--claytext)}
+.lab.say{font:700 15px/1.25 var(--hf);padding:6px 12px;border-radius:12px;white-space:normal;max-width:220px;text-align:center}
+.lab.say.hot{border:2px solid var(--clay);color:var(--claytext);box-shadow:0 0 0 4px rgba(194,96,58,.18)}
+.lab.say.dim{opacity:.45;font-size:13px}
+.lab.tok{font:700 13px/1.15 var(--tf);border-radius:10px;padding:3px 8px}
+.lab.tok.pro{border-color:#B8862B;color:#7A5714}
+.lab.tok.con{border-color:var(--clay);color:var(--claytext)}
+.lab.tok.gut{border-color:var(--head);background:var(--panel)}
+.lab.card{font:700 15px/1.25 var(--hf);white-space:normal;max-width:190px;border-radius:12px;padding:6px 10px}
+.lab.card.routine{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+.lab.part{font:700 13px/1.15 var(--tf)}
+.lab.part.lit{border-color:var(--clay);color:var(--claytext)}
+.lab.ess{font:700 15px/1 var(--hf);border-radius:10px;padding:5px 9px}
+.lab.ess.off{opacity:.4}
+@media(max-width:860px){.lab.say{font-size:13px;max-width:170px;padding:4px 9px}.lab.card{font-size:13px;max-width:150px}.lab.tok,.lab.part{font-size:11px}}
+.flat text{font-family:var(--tf)}
+.myths{display:grid;gap:8px;margin:8px 0}
+.myth{display:block;width:100%;text-align:left;min-height:56px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 16px/1.35 var(--tf);cursor:pointer}
+.myth b{display:block;font:700 16px/1.25 var(--hf);color:var(--head);margin-bottom:2px}
+.myth .t{display:none}
+.myth[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.myth[aria-pressed=true] .m{text-decoration:line-through;text-decoration-color:var(--clay);color:var(--soft)}
+.myth[aria-pressed=true] .t{display:block;margin-top:6px}
+.myth small{font:700 14px var(--tf);color:var(--claytext);display:block;margin-bottom:2px;letter-spacing:.02em}
+.eyes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.eyes button{min-height:48px;border-radius:12px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 16px var(--tf);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.eyes button svg{width:22px;height:22px}
+.eyes button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.eyes button.teen[aria-pressed=true]{background:var(--clay);border-color:var(--clay)}
+.eyesay{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:4px 0 12px}
+.eyesay.teen{border-color:var(--clay)}
+.eyesay p{font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}
+.two div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.two div.up{border-color:var(--head)}
+.two div.down{border-color:var(--clay)}
+.two h3{font:700 16px/1.2 var(--hf);margin:0 0 4px}
+.two div.down h3{color:var(--claytext)}
+.two p{font-size:15px!important;line-height:1.4;margin:0!important}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+.ess4{display:grid;gap:6px;margin:8px 0}
+.ess4 .opt{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;text-align:left;min-height:52px;padding:6px 12px}
+.ess4 .opt i{font:700 20px/1 var(--hf);font-style:normal;color:var(--claytext)}
+.ess4 .opt span{font:400 15px/1.3 var(--tf)}
+.ess4 .opt span b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.ess4 .opt[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.hsw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);text-align:left;cursor:pointer;margin:10px 0}
+.hsw .knob{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .2s}
+.hsw .knob::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.hsw[aria-checked=true]{border-style:solid;border-color:var(--head)}
+.hsw[aria-checked=true] .knob{background:var(--head)}
+.hsw[aria-checked=true] .knob::after{transform:translateX(18px)}
+.hsw b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.hard{border:1.5px solid var(--clay);border-radius:12px;padding:10px 14px;margin:6px 0 12px}
+.hard p,.hard li{font-size:16px}
+.hard ul{margin:0 0 8px;padding-left:20px}
+.face{display:grid;place-items:center;margin:8px 0;min-height:180px}
+.face svg{width:170px;height:170px}
+.face svg .ring{opacity:0;transition:opacity .4s}
+.face.teen svg .ring{opacity:1}
+.chips .opt[aria-pressed=true]{border-color:var(--head);background:var(--panel);color:var(--head)}
+.chips .opt.yes{border-color:var(--head);background:var(--panel);color:var(--head)}
+.moment{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.moment .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 4px!important}
+.moment p{font-size:16px}
+.qual{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.qual .opt{min-height:48px;padding:6px 10px;font:700 15px/1.2 var(--tf);justify-content:center;text-align:center}
+.qual .opt.right{border-color:var(--head);background:var(--panel);color:var(--head)}
+.lamps{display:grid;gap:6px;margin:8px 0}
+.lamps button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;text-align:left;min-height:52px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.lamps button i{width:22px;height:22px;border-radius:50%;background:#E8C97A;box-shadow:0 0 0 4px rgba(232,201,122,.3);display:block}
+.lamps button b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.lamps button[aria-pressed=true] i{background:var(--line);box-shadow:none}
+.lamps button[aria-pressed=true]{border-style:dashed}
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.word{display:inline-block;font:700 20px/1.2 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.owninp{display:flex;gap:8px;margin:8px 0}
+.owninp input{flex:1;min-height:44px;border:1.5px solid var(--head);border-radius:10px;padding:0 12px;font:400 16px var(--tf);background:var(--paper);color:var(--ink)}
+/* the phone sheet: a 44px grip; on a phone turned sideways, the side panel (as Case Lab does) */
+@media(max-width:860px){
+  .full .grip{height:44px}
+  .full .panel.min{height:92px}
+  .full .panel.min .strip{top:44px}
+}
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){
+  .full .panel,.full .panel.min{left:8px;right:auto;top:8px;bottom:8px;width:min(380px,50vw);height:auto;border-radius:16px;border-width:1px;box-shadow:0 10px 28px rgba(27,36,34,.14)}
+  .full .grip,.full .strip,.full .panel.min .strip{display:none}
+  .full .panel.min .inner,.full .panel.min .foot{visibility:visible}
+  .full .inner{padding:12px 16px 18px}
+  .tools{top:8px;right:8px}
+}
+@media (prefers-reduced-motion:reduce){.hsw .knob,.hsw .knob::after,.face svg .ring{transition:none}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 16</small><span>The Teenage Brain</span></p>
+  <a class="pn" href="15-growing.html" data-turn="prev" data-num="15" data-title="How a Mind Grows" aria-label="Previous: Chapter 15, How a Mind Grows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="17-parenting.html" data-turn="next" data-num="17" data-title="Whole-Brain Parenting and Discipline" aria-label="Next: Chapter 17, Whole-Brain Parenting and Discipline"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D scene of one day when you are fifteen again: your old bedroom, the kitchen at breakfast, the lunch table with friends, a steep street with longboards, and your bed late at night. Beside each moment, a see-through 3D brain shows which parts are busy: the front behind the forehead, the alarm, the reward center, the brainstem and the thinking cortex with its connections. Drag to turn the view or the brain; the arrow keys also turn it."></canvas>
+  <div class="flat" id="flat"></div>
+  <div class="pip" id="pip"><b id="pipLab">Your brain right now</b></div>
+  <div id="labels"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Adolescence</dt><dd>The teenage years. Siegel counts them from about 12 to about 24.</dd>
+      <dt>ESSENCE</dt><dd>Siegel’s name for four qualities of the teenage mind: <b>E</b>motional <b>S</b>park, <b>S</b>ocial <b>E</b>ngagement, <b>N</b>ovelty seeking, <b>C</b>reative <b>E</b>xplorations.</dd>
+      <dt>Emotional spark</dt><dd>Feelings that come faster and stronger.</dd>
+      <dt>Social engagement</dt><dd>A strong pull toward friends and belonging.</dd>
+      <dt>Novelty seeking</dt><dd>A pull toward what’s new and exciting.</dd>
+      <dt>Creative explorations</dt><dd>New, big-picture thinking: about meaning, who you are, how the world could be.</dd>
+      <dt>Remodeling</dt><dd>The brain rebuilding its own wiring during the teen years.</dd>
+      <dt>Neurons</dt><dd>Brain cells. The connections between them carry signals.</dd>
+      <dt>Pruning</dt><dd>Trimming away connections that aren’t being used.</dd>
+      <dt>Myelin</dt><dd>A coating wrapped around the connections that are kept, so signals run faster and in step.</dd>
+      <dt>Cortex</dt><dd>The brain’s thinking outer layer: the fingers in Chapter 3’s hand.</dd>
+      <dt>The front (prefrontal cortex)</dt><dd>The part just behind your forehead, the fingertips in the hand. It calms and links the rest.</dd>
+      <dt>The alarm (amygdala)</dt><dd>A small almond-shaped part that sets off fast feelings like fear and anger.</dd>
+      <dt>Limbic area</dt><dd>The feeling area under the cortex: the thumb in the hand.</dd>
+      <dt>Brainstem</dt><dd>The base of the brain: the palm in the hand.</dd>
+      <dt>Reward center</dt><dd>A deep area that sends out dopamine.</dd>
+      <dt>Dopamine</dt><dd>A chemical brain cells use to pass on messages. It drives the pull toward reward.</dd>
+      <dt>Fast road and slow road</dt><dd>Two ways a sight reaches the alarm: straight there, or through the thinking cortex first.</dd>
+      <dt>Hyperrational</dt><dd>Siegel’s word for weighing the pros so heavily that the cons hardly count. It isn’t “not thinking”.</dd>
+      <dt>Impulsive</dt><dd>Acting with no pause to think.</dd>
+      <dt>Gist thinking</dt><dd>Seeing the big picture, with your gut feeling in the decision.</dd>
+      <dt>Puberty</dt><dd>The body’s changes from child to adult.</dd>
+      <dt>Hormones</dt><dd>Chemical messengers carried in the blood.</dd>
+      <dt>Peers</dt><dd>People your own age.</dd>
+      <dt>Interdependence</dt><dd>Giving care and getting help from others. The grown-up goal, instead of needing no one.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked.</dd>
+      <dt>Chaos and rigidity</dt><dd>Chapter 1’s two banks of the river: too wild, or too stuck.</dd>
+      <dt>Flipping your lid</dt><dd>From Chapter 3: the front stops calming the feeling area underneath.</dd>
+      <dt>Eudaimonia</dt><dd>A Greek word for a lasting good life of meaning, connection and calm balance.</dd>
+      <dt>MWe</dt><dd>Siegel’s word for a self that’s both a me and a we.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor who works with the mind. Dan Siegel is one.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the view.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 16: The Teenage Brain =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept
+   is the reader's place in the book (book.js, on this device). The harder-topics switch is not kept.
+   Taught in three layers (gist, shape, real thing), in five parts of about 15 minutes.
+   The model: you wake up fifteen again for one day. Four moments (7:15 kitchen, 12:30 lunch, 4:00 the hill,
+   11:30 bed), one for each ESSENCE quality (BS-0044, AW-0894), each replayed through Teen eyes and Grown-up eyes,
+   with a see-through 3D brain beside you showing which parts are busy. The brain's regions follow the hand
+   model (BS-0388) and Brainstorm's brain chapters: lower brain more active (BS-0485), the fast road to the
+   alarm (BS-0488, BS-0489), dopamine reward drive (BS-0298, BS-0319), the front under construction
+   (BS-0470, BS-0471), pruning and myelin (BS-0375). Brightness and tilts are comparisons, never amounts.
+   The day, its people and its words are written for the book; what they teach comes from the database. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => matchMedia('(max-width:860px) and (orientation:landscape) and (max-height:520px)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches && !sideways();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const D2R = Math.PI / 180, TAU = Math.PI * 2;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+
+/* ---------------- what the scene shows right now (shared by the 3D and the flat picture) ---------------- */
+const PARTS = ['front', 'alarm', 'reward', 'stem', 'cortex', 'fast', 'slow', 'gut'];
+const zero = () => Object.fromEntries(PARTS.map((p) => [p, 0]));
+const ST = {
+  mode: 'room',        /* room: a place of your day; stop: the place plus the brain in a corner; brain: the brain alone */
+  set: 'bed',          /* bed (morning), kitchen, lunch, hill, night */
+  eyes: null,          /* null, 'teen' or 'adult' */
+  lit: zero(), open: 0, scaf: 0, prune: 0, myelin: 0, keep: null, beads: 0, labels: 0,
+  ess: 0, essOn: [1, 1, 1, 1], focus: null,
+  yaw: 0, pitch: 0, byaw: 0, bpitch: 0, zoom: 1
+};
+const sm = { lit: zero(), open: 0, scaf: 0, prune: 0, myelin: 0, ess: 0, essOn: [1, 1, 1, 1], teen: 0, adult: 0, night: 0 };
+const X = { ready: false, render() {}, turned: false, labels() {} };
+let isDirty = true; const dirty = () => { isDirty = true; };
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+
+/* the four ESSENCE qualities (BS-0044, BS-0023, AW-0894) */
+const ESS = [
+  { k: 'ES', name: 'Emotional spark', plain: 'Feelings come faster and stronger.' },
+  { k: 'SE', name: 'Social engagement', plain: 'Friends and belonging matter more than ever.' },
+  { k: 'N', name: 'Novelty seeking', plain: 'A pull toward the new and exciting.' },
+  { k: 'CE', name: 'Creative explorations', plain: 'New, big-picture ways of thinking.' }
+];
+/* what each place of the day looks like through each pair of eyes */
+const SETTXT = {
+  kitchen: { say: 'Dinner’s at six.' },
+  lunch: { say: 'You in?', phone: 'Home: come straight back today, OK?' },
+  hill: { pro: ['Thrill', 'Friends watching', 'The story'], con: ['A bad fall'], gut: 'Gut feeling' },
+  night: { teen: ['Who am I, really?', 'Why do grown-ups pretend?', 'What should the world be like?'], adult: ['Pay the bills', 'Lunches for tomorrow', 'Same as yesterday'] }
+};
+const PARTNAME = { front: 'The front', alarm: 'The alarm', reward: 'Reward center', stem: 'Brainstem', cortex: 'Cortex', fast: 'Fast road', slow: 'Slow road', gut: 'Gut feeling' };
+
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss'), pipEl = $('#pip');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+/* the part the camera frames: below the Words and turn buttons */
+function viewRect() { const v = visibleRect(), top = 56; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top) }; }
+/* the brain's corner, when a place of the day is showing */
+function pipRect() {
+  const v = visibleRect(), sz = Math.round(clamp(Math.min(v.w * (phone() ? 0.4 : 0.42), v.h * 0.5), 116, 300));
+  return { x: v.x + v.w - sz - 10, y: v.y + v.h - sz - 10, w: sz, h: sz };
+}
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+  const pr = pipRect(); pipEl.classList.toggle('on', ST.mode === 'stop');
+  Object.assign(pipEl.style, { left: pr.x + 'px', top: pr.y + 'px', width: pr.w + 'px', height: pr.h + 'px' });
+  if (ST.mode === 'stop' && phone()) capEl.style.maxWidth = Math.max(150, v.w - pr.w - 34) + 'px';
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- turning: drag, wheel, buttons, keys ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+const inPip = (x, y) => { if (ST.mode !== 'stop') return false; const r = pipRect(); return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h; };
+function nudge(dy, dp, brain) {
+  if (brain || ST.mode === 'brain') { ST.byaw = clamp(ST.byaw + dy, -2.6, 2.6); ST.bpitch = clamp(ST.bpitch + dp, -0.7, 0.9); }
+  else { ST.yaw = clamp(ST.yaw + dy, -0.45, 0.45); ST.pitch = clamp(ST.pitch + dp, -0.25, 0.25); }
+  turned(); dirty();
+}
+function wireDrag(el) {
+  let drag = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    const s = sceneEl.getBoundingClientRect();
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY, brain: inPip(e.clientX - s.left, e.clientY - s.top) };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { ST.zoom = clamp(pinch.z * pinch.d / d, 0.6, 1.6); turned(); dirty(); } return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    const br = drag.brain || ST.mode === 'brain';
+    nudge(-dx * (br ? 0.012 : 0.004), dy * (br ? 0.008 : 0.003), drag.brain);
+  });
+  const end = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 1.08 : 0.92), 0.6, 1.6); turned(); dirty(); }, { passive: false });
+}
+wireDrag($('#gl')); wireDrag(flat);
+$('#turnL').onclick = () => nudge(ST.mode === 'room' ? -0.15 : -0.35, 0, ST.mode === 'stop');
+$('#turnR').onclick = () => nudge(ST.mode === 'room' ? 0.15 : 0.35, 0, ST.mode === 'stop');
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; ST.byaw = 0; ST.bpitch = 0; ST.zoom = 1; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key];
+  if (k) { nudge(k[0], k[1], ST.mode === 'stop' && e.shiftKey); e.preventDefault(); }
+});
+
+/* ================= the 3D: the places of your day, and the see-through brain ================= */
+const SETCAM = {
+  bed: { pos: [0.75, 1.55, 1.9], tgt: [-0.35, 1.0, -1.1], need: [0.56, 0.4] },
+  night: { pos: [0.75, 1.55, 1.9], tgt: [-0.35, 1.2, -1.1], need: [0.56, 0.42] },
+  kitchen: { pos: [0, 1.6, 2.2], tgt: [0, 1.32, -1.0], need: [0.4, 0.3] },
+  lunch: { pos: [0, 1.45, 1.35], tgt: [0, 1.0, -0.9], need: [0.56, 0.36] },
+  hill: { pos: [0, 1.75, 2.4], tgt: [0, 1.1, -1.6], need: [0.5, 0.4] }
+};
+const BRAIN_T = [0.2, -0.2, 0];
+const BP = {   /* where things sit in the brain (front of the brain toward +x) */
+  front: [0.98, 0.2, 0], alarmL: [0.28, -0.34, 0.3], alarmR: [0.28, -0.34, -0.3], reward: [0.32, -0.2, 0],
+  stem: [-0.22, -0.9, 0], cortex: [-0.3, 0.85, 0.35], eye: [1.62, -0.1, 0.22], gut: [-0.42, -1.72, 0]
+};
+const ESSPOS = [[0.6, 1.3, 0.55], [-1.1, 0.95, 0.5], [0.75, -1.05, 0.7], [1.55, 1.0, 0.2]];
+
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!R.getContext()) return false; } catch (e) { return false; }
+  R.autoClear = false;
+  const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+
+  /* ---------------- the places of your day ---------------- */
+  const main = new THREE.Scene();
+  const hemi = new THREE.HemisphereLight(0xfffaf0, 0x8a8f86, 1.9); main.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(3, 6, 4); main.add(sun);
+  const C = { wall: toon(0xDCE6E0), wall2: toon(0xCFDCD5), floor: toon(0xCDBFA4), wood: toon(0xA77D58), cream: toon(0xF3EEE3), sage: toon(0x9DB4AA), green: toon(0x4F7F75), deep: toon(0x1E4D47), clay: toon(0xC2603A), gold: toon(0xE0B65A), skin: toon(0xD9C4A5), ink: basic(0x1B2422), grass: toon(0x86A894), road: toon(0x8E948F), roof: toon(0x6E5A4B) };
+  function person(cloth, sitting, parent, x, z, ry = 0) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; parent.add(g);
+    const len = sitting ? 0.42 : 0.86, cy = sitting ? 0.72 : 0.66;
+    add(new THREE.CapsuleGeometry(0.2, len, 4, 12), toon(cloth), 0, cy, 0, g);
+    const hy = sitting ? 1.36 : 1.52;
+    const head = add(new THREE.SphereGeometry(0.18, 20, 14), C.skin, 0, hy, 0, g);
+    [-1, 1].forEach((s) => add(new THREE.SphereGeometry(0.021, 8, 6), C.ink, s * 0.062, hy + 0.03, 0.165, g));
+    box(0.085, 0.013, 0.01, C.ink, 0, hy - 0.055, 0.175, g);
+    return { g, head, hy };
+  }
+  const SET = {};
+  /* your old bedroom (morning and night) */
+  {
+    const g = new THREE.Group(); main.add(g); SET.bed = g;
+    box(4.2, 0.05, 4.2, C.floor, 0, 0, -0.2, g); box(4.2, 0.05, 4.2, C.cream, 0, 2.8, -0.2, g); box(4.2, 2.8, 0.08, C.wall, 0, 1.4, -2.3, g); box(0.08, 2.8, 4.2, C.wall2, -2.1, 1.4, -0.2, g);
+    box(1.1, 0.98, 0.06, C.wood, 0.45, 1.6, -2.24, g);
+    const glass = add(new THREE.PlaneGeometry(0.96, 0.84), basic(0xBFE0E8), 0.45, 1.6, -2.2, g); SET.glass = glass;
+    const sp = []; for (let i = 0; i < 26; i++) sp.push(0.45 + (Math.sin(i * 12.9898) * 0.5) * 0.9, 1.6 + (Math.sin(i * 78.233) * 0.5) * 0.78, -2.19);
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+    SET.stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xF6F1E7, size: 0.035, transparent: true, opacity: 0 })); g.add(SET.stars);
+    box(1.0, 0.42, 2.0, C.wood, -1.5, 0.21, -1.0, g); box(0.96, 0.12, 1.96, C.cream, -1.5, 0.48, -1.0, g);
+    box(0.98, 0.07, 1.25, C.green, -1.5, 0.56, -0.62, g); box(0.62, 0.12, 0.36, C.cream, -1.5, 0.6, -1.72, g);
+    box(1.2, 0.05, 0.55, C.wood, 1.25, 0.76, -1.95, g);
+    [[-0.55, -0.24], [0.55, -0.24], [-0.55, 0.22], [0.55, 0.22]].forEach(([dx, dz]) => box(0.05, 0.74, 0.05, C.wood, 1.25 + dx, 0.37, -1.95 + dz, g));
+    add(new THREE.CylinderGeometry(0.08, 0.1, 0.04, 16), C.deep, 1.6, 0.8, -2.0, g); add(new THREE.CylinderGeometry(0.015, 0.015, 0.36, 8), C.deep, 1.6, 0.98, -2.0, g);
+    SET.shade = add(new THREE.ConeGeometry(0.15, 0.16, 18, 1, true), toon(0xE0B65A, { side: THREE.DoubleSide }), 1.6, 1.18, -2.0, g);
+    box(0.62, 0.82, 0.02, C.clay, -0.85, 1.75, -2.25, g); box(0.46, 0.04, 0.025, C.cream, -0.85, 1.9, -2.24, g); box(0.34, 0.04, 0.025, C.cream, -0.85, 1.78, -2.24, g);
+    box(0.5, 0.06, 0.5, C.sage, 1.15, 0.46, -1.35, g); box(0.5, 0.5, 0.06, C.sage, 1.15, 0.72, -1.12, g);
+    SET.cardAt = [[-1.55, 1.42, -0.9], [-0.55, 1.9, -1.4], [0.55, 1.5, -1.25]];
+  }
+  /* the kitchen at 7:15 */
+  {
+    const g = new THREE.Group(); main.add(g); SET.kitchen = g;
+    box(5, 0.05, 4.4, C.floor, 0, 0, -0.6, g); box(5, 0.05, 4.4, C.cream, 0, 2.8, -0.6, g); box(5, 2.8, 0.08, C.wall, 0, 1.4, -2.3, g);
+    const adult = person(0x5B6C8F, false, g, 0, -1.25); SET.adult = adult;
+    box(2.4, 0.95, 0.66, C.sage, 0, 0.475, -0.55, g); box(2.5, 0.05, 0.72, C.cream, 0, 0.97, -0.55, g);
+    add(new THREE.CylinderGeometry(0.05, 0.045, 0.11, 14), C.clay, -0.5, 1.05, -0.45, g); add(new THREE.CylinderGeometry(0.05, 0.045, 0.11, 14), C.gold, 0.55, 1.05, -0.6, g);
+    box(0.8, 1.9, 0.7, C.cream, -1.95, 0.95, -1.85, g);
+    box(1.0, 0.8, 0.05, C.wood, 0.95, 1.75, -2.24, g); add(new THREE.PlaneGeometry(0.88, 0.68), basic(0xBFE0E8), 0.95, 1.75, -2.21, g);
+    const clock = new THREE.Group(); clock.position.set(-0.85, 2.1, -2.24); g.add(clock);
+    const face = add(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 28), C.cream, 0, 0, 0.02, clock); face.rotation.x = Math.PI / 2;
+    const rim = add(new THREE.TorusGeometry(0.2, 0.015, 8, 28), C.deep, 0, 0, 0.035, clock);
+    const hand = (len, ang, w) => { const p = new THREE.Group(); p.position.z = 0.045; p.rotation.z = -ang; clock.add(p); box(w, len, 0.01, C.ink, 0, len / 2, 0, p); };
+    hand(0.15, Math.PI / 2, 0.016); hand(0.1, (7.25 / 12) * TAU, 0.024);   /* 7:15 */
+    /* the jagged ring teen eyes see around a plain face */
+    const pts = []; const NS = 22;
+    for (let i = 0; i < NS; i++) { const a0 = i / NS * TAU, a1 = (i + 0.5) / NS * TAU, a2 = (i + 1) / NS * TAU; pts.push(Math.cos(a0) * 0.27, Math.sin(a0) * 0.27, 0, Math.cos(a1) * 0.37, Math.sin(a1) * 0.37, 0, Math.cos(a2) * 0.27, Math.sin(a2) * 0.27, 0); }
+    const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    SET.ring = new THREE.Mesh(rg, basic(0xC2603A, { transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+    SET.ring.position.set(0, adult.hy, -1.25); g.add(SET.ring);
+  }
+  /* the lunch table at 12:30 */
+  {
+    const g = new THREE.Group(); main.add(g); SET.lunch = g;
+    box(6, 0.05, 5, C.floor, 0, 0, -1, g); box(6, 0.05, 5, C.cream, 0, 2.8, -1, g); box(6, 2.8, 0.08, C.wall, 0, 1.4, -3.2, g);
+    box(2.3, 0.07, 1.0, C.wood, 0, 0.76, -0.75, g); box(0.07, 0.74, 0.8, C.wood, -0.95, 0.37, -0.75, g); box(0.07, 0.74, 0.8, C.wood, 0.95, 0.37, -0.75, g);
+    box(2.3, 0.06, 0.34, C.wood, 0, 0.44, -1.5, g);
+    SET.friends = [person(0xC2603A, true, g, -0.72, -1.45), person(0x1E4D47, true, g, 0, -1.5), person(0xE0B65A, true, g, 0.72, -1.45), person(0x6F8F86, true, g, 1.45, -0.75, -Math.PI / 2)];
+    box(0.34, 0.07, 0.6, C.wood, 1.45, 0.44, -0.75, g);
+    [-0.72, 0, 0.72].forEach((x) => { box(0.42, 0.025, 0.3, C.cream, x, 0.81, -0.98, g); add(new THREE.SphereGeometry(0.06, 10, 8), C.gold, x + 0.08, 0.85, -0.98, g); });
+    box(0.15, 0.016, 0.27, C.ink, 0.42, 0.805, -0.42, g); SET.phoneGlow = add(new THREE.PlaneGeometry(0.12, 0.23), basic(0xBFE0E8, { transparent: true, opacity: 1 }), 0.42, 0.815, -0.42, g); SET.phoneGlow.rotation.x = -Math.PI / 2;
+    SET.halo = add(new THREE.TorusGeometry(1.35, 0.035, 8, 64), basic(0xE0B65A, { transparent: true, opacity: 0 }), 0, 0.04, -1.25, g); SET.halo.rotation.x = Math.PI / 2;
+    SET.phoneAt = [0.42, 0.86, -0.42];
+  }
+  /* the steepest street in town, at 4:00 */
+  {
+    const g = new THREE.Group(); main.add(g); SET.hill = g;
+    const a = 0.24, dir = [0, -Math.sin(a), -Math.cos(a)], top = [0, 0, 0.8];
+    const at = (d, x = 0, up = 0) => [x, top[1] + dir[1] * d + up, top[2] + dir[2] * d];
+    const plane = (w, l, m, y0) => { const p = add(new THREE.PlaneGeometry(w, l), m, 0, 0, 0, g); p.rotation.x = -Math.PI / 2 - a; const c = at(l / 2, 0, y0); p.position.set(c[0], c[1], c[2]); return p; };
+    plane(14, 26, C.grass, -0.02); plane(3.0, 26, C.road, 0);
+    box(8, 0.1, 3, C.road, 0, -0.05, 2.2, g);
+    for (let i = 0; i < 7; i++) [-1, 1].forEach((s) => { const d = 2.2 + i * 2.6, p = at(d, s * (3.0 + (i % 2) * 0.4)); const h = 1.3 + (i * 7 % 3) * 0.35; box(1.6, h, 1.8, i % 2 ? C.cream : C.wall2, p[0], p[1] + h / 2 - 0.1, p[2], g); const r = add(new THREE.ConeGeometry(1.25, 0.7, 4), C.roof, p[0], p[1] + h + 0.25, p[2], g); r.rotation.y = Math.PI / 4; });
+    for (let i = 0; i < 6; i++) [-1, 1].forEach((s) => { const p = at(1.2 + i * 2.6, s * 1.9); add(new THREE.ConeGeometry(0.32, 0.9, 10), C.green, p[0], p[1] + 0.75, p[2], g); add(new THREE.CylinderGeometry(0.05, 0.05, 0.35, 6), C.wood, p[0], p[1] + 0.17, p[2], g); });
+    SET.riders = [person(0xC2603A, false, g, -1.75, -0.5, 0.7), person(0x1E4D47, false, g, 1.75, -0.6, -0.7), person(0xE0B65A, false, g, -2.4, 0.3, 0.9)];
+    [[-1.75, -1.05], [1.75, -1.15], [-2.4, -0.25]].forEach(([x, z]) => { box(0.22, 0.03, 0.82, C.deep, x, 0.07, z, g); [-0.3, 0.3].forEach((dz) => [-0.08, 0.08].forEach((dx) => add(new THREE.SphereGeometry(0.035, 8, 6), C.gold, x + dx, 0.035, z + dz, g))); });
+    /* the scale: pros on the left, cons on the right */
+    const piv = new THREE.Vector3(0, 1.5, -1.1);
+    add(new THREE.CylinderGeometry(0.035, 0.05, 1.1, 10), C.deep, 0, 0.95, -1.1, g);
+    const beam = new THREE.Group(); beam.position.copy(piv); g.add(beam); box(2.0, 0.05, 0.05, C.deep, 0, 0, 0, beam);
+    const pan = (side) => { const p = new THREE.Group(); g.add(p); add(new THREE.CylinderGeometry(0.34, 0.3, 0.04, 22), side < 0 ? C.gold : C.clay, 0, 0, 0, p); add(new THREE.CylinderGeometry(0.006, 0.006, 0.5, 4), C.ink, 0, 0.25, 0, p); return p; };
+    SET.beam = beam; SET.panL = pan(-1); SET.panR = pan(1); SET.piv = piv;
+    SET.proTok = [-0.13, 0, 0.13].map((dx) => add(new THREE.SphereGeometry(0.06, 12, 8), C.gold, dx, 0.07, 0, SET.panL));
+    SET.conTok = add(new THREE.SphereGeometry(0.07, 12, 8), C.clay, -0.08, 0.08, 0, SET.panR);
+    SET.gutTok = add(new THREE.SphereGeometry(0.075, 12, 8), C.green, 0.1, 0.08, 0, SET.panR);
+  }
+
+  /* ---------------- the see-through brain ---------------- */
+  const bscene = new THREE.Scene();
+  bscene.add(new THREE.HemisphereLight(0xffffff, 0x7d8a85, 2.0));
+  const bl = new THREE.DirectionalLight(0xffffff, 1.0); bl.position.set(2, 4, 5); bscene.add(bl);
+  const brain = new THREE.Group(); bscene.add(brain);
+  const top = new THREE.Group(); brain.add(top);   /* the cortex: lifts off with "Open the top" */
+  const lower = new THREE.Group(); brain.add(lower);
+  function half(zs) {
+    const geo = new THREE.SphereGeometry(1, 64, 40), p = geo.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      const w = 1 + 0.045 * Math.sin(v.x * 11 + v.y * 7) * Math.sin(v.y * 13 - v.z * 5) + 0.025 * Math.sin(v.z * 17 + v.x * 3);
+      const flatMid = zs * v.z < -0.2 ? 0.55 : 1;   /* the flat inner side where the halves meet */
+      p.setXYZ(i, v.x * 1.3 * w, (v.y < 0 ? v.y * 0.78 : v.y * 0.98) * w, v.z * 0.62 * w * (zs * v.z < 0 ? flatMid : 1));
+    }
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, toon(0xC3D8CE, { transparent: true, opacity: 0.42, depthWrite: false }));
+    m.position.set(0, 0.15, zs * 0.34); m.renderOrder = 5; top.add(m); return m;
+  }
+  const halves = [half(1), half(-1)];
+  const glow = (r, col, pos, parent) => { const m = add(new THREE.SphereGeometry(r, 24, 16), basic(col, { transparent: true, opacity: 0, depthWrite: false }), pos[0], pos[1], pos[2], parent); m.renderOrder = 6; return m; };
+  const frontGlow = glow(0.46, 0x3E8E7C, BP.front, top); frontGlow.scale.set(0.62, 0.85, 1.25);
+  const cortexGlow = glow(0.9, 0x6FB09F, [0, 0.35, 0], top); cortexGlow.scale.set(1.35, 0.7, 0.9);
+  const amyg = [BP.alarmL, BP.alarmR].map((p) => { const m = add(new THREE.SphereGeometry(0.1, 16, 12), toon(0xC2603A), p[0], p[1], p[2], lower); m.scale.set(1.3, 0.75, 0.75); return m; });
+  const amygGlow = [BP.alarmL, BP.alarmR].map((p) => glow(0.22, 0xC2603A, p, lower));
+  add(new THREE.SphereGeometry(0.085, 16, 12), toon(0xD9A441), BP.reward[0], BP.reward[1], BP.reward[2], lower);
+  const rewGlow = glow(0.3, 0xE0B65A, BP.reward, lower);
+  const stem = add(new THREE.CylinderGeometry(0.11, 0.16, 1.05, 18), toon(0x8FA9A0), -0.2, -0.92, 0, lower); stem.rotation.z = -0.22;
+  const stemGlow = glow(0.26, 0x8FA9A0, BP.stem, lower); stemGlow.scale.set(0.8, 2.0, 0.8);
+  const cere = add(new THREE.SphereGeometry(1, 28, 18), toon(0xA9BFB6, { transparent: true, opacity: 0.85 }), -0.85, -0.62, 0, lower); cere.scale.set(0.42, 0.25, 0.56);
+  const eyeDot = add(new THREE.SphereGeometry(0.035, 10, 8), C.ink, BP.eye[0], BP.eye[1], BP.eye[2], lower);
+  /* connections inside the cortex: six groups, for pruning and myelin */
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const shell = () => { const th = rnd() * TAU, ph = Math.acos(lerp(-0.15, 0.95, rnd())); const zs = rnd() < 0.5 ? 1 : -1; return new THREE.Vector3(Math.cos(th) * Math.sin(ph) * 1.0, 0.15 + Math.cos(ph) * 0.72, zs * (0.34 + Math.sin(th) * Math.sin(ph) * 0.4)); };
+  const PATHS = [];
+  for (let i = 0; i < 48; i++) {
+    const a = shell(), b = shell(), mid = a.clone().add(b).multiplyScalar(0.5); mid.y += 0.25; mid.multiplyScalar(1.05);
+    const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, 0.011, 5), basic(0x1E4D47, { transparent: true, opacity: 0.6, depthWrite: false }));
+    const sh = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, 0.027, 7), basic(0x6FB09F, { transparent: true, opacity: 0, depthWrite: false }));
+    m.renderOrder = 7; sh.renderOrder = 7; top.add(m); top.add(sh);
+    PATHS.push({ curve, m, sh, g: i % 6, off: rnd() });
+  }
+  const beadGeo = new THREE.SphereGeometry(0.024, 8, 6);
+  const beads = new THREE.InstancedMesh(beadGeo, basic(0xC2603A), PATHS.length); beads.renderOrder = 8; top.add(beads);
+  beads.instanceMatrix.setUsage(THREE.DynamicDrawUsage); beads.frustumCulled = false;
+  /* the roads to the alarm, and the gut's road up to the front */
+  const road = (pts, col, r, parent) => { const c = new THREE.CatmullRomCurve3(pts.map(V)); const m = new THREE.Mesh(new THREE.TubeGeometry(c, 40, r, 7), basic(col, { transparent: true, opacity: 0, depthWrite: false })); m.renderOrder = 9; parent.add(m); const bd = add(new THREE.SphereGeometry(r * 2.1, 10, 8), basic(col, { transparent: true, opacity: 0 }), 0, 0, 0, parent); bd.renderOrder = 10; return { c, m, bd }; };
+  const fast = road([BP.eye, [1.05, -0.38, 0.32], BP.alarmL], 0xC2603A, 0.022, lower);
+  const slow = road([BP.eye, [1.25, 0.45, 0.4], [0.35, 0.82, 0.45], [0.95, 0.3, 0.28], [0.6, -0.15, 0.32], BP.alarmL], 0x2F7A6A, 0.02, lower);
+  const gut = road([BP.gut, [-0.36, -1.35, 0], [-0.14, -0.55, 0.02], [0.45, -0.05, 0.05], BP.front], 0x4F7F75, 0.022, lower);
+  /* scaffolding over the front: under construction */
+  const scaf = new THREE.Group(); top.add(scaf); const wood = toon(0xB07A4A, { transparent: true, opacity: 0 });
+  [[1.3, 0.72], [1.3, -0.72], [1.55, 0.36], [1.55, -0.36]].forEach(([x, z]) => box(0.03, 1.5, 0.03, wood, x, 0.15, z, scaf));
+  [-0.35, 0.2, 0.75].forEach((y) => { box(0.03, 0.03, 1.5, wood, 1.3, y, 0, scaf); box(0.03, 0.03, 0.78, wood, 1.55, y, 0, scaf); });
+  [0.72, -0.72].forEach((z) => [-0.35, 0.2, 0.75].forEach((y) => { const b = box(0.3, 0.03, 0.03, wood, 1.42, y, z * 0.75, scaf); b.rotation.y = z > 0 ? 0.9 : -0.9; }));
+  /* ESSENCE: four lights around the brain */
+  const essLights = ESSPOS.map((p) => { const m = add(new THREE.SphereGeometry(0.11, 16, 12), basic(0xE0B65A, { transparent: true, opacity: 0 }), p[0], p[1], p[2], brain); const h = glow(0.24, 0xE0B65A, p, brain); return { m, h }; });
+
+  /* ---------------- cameras ---------------- */
+  const cam = new THREE.PerspectiveCamera(45, 1, 0.05, 200), bcam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  const tmp = new THREE.Vector3(), dummy = new THREE.Object3D();
+  function aim(c, pos, tgt) { c.position.set(pos[0], pos[1], pos[2]); c.up.set(0, 1, 0); c.lookAt(tgt[0], tgt[1], tgt[2]); }
+  function frame(c, rect, W, H, tv) { c.aspect = W / H; c.fov = 2 * Math.atan(tv * H / rect.h) / D2R; c.setViewOffset(W, H, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - H / 2), W, H); c.updateProjectionMatrix(); }
+  function placeCam() {
+    const sc = SETCAM[ST.set], d = [sc.pos[0] - sc.tgt[0], sc.pos[1] - sc.tgt[1], sc.pos[2] - sc.tgt[2]];
+    const cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), rx = d[0] * cy + d[2] * sy, rz = -d[0] * sy + d[2] * cy;
+    return { pos: [sc.tgt[0] + rx, sc.tgt[1] + d[1] + ST.pitch * 3, sc.tgt[2] + rz], tgt: sc.tgt, need: sc.need };
+  }
+  function brainPos(dist) {
+    const az = ST.byaw, el = clamp(0.14 + ST.bpitch, -0.6, 1.0), t = [BRAIN_T[0], BRAIN_T[1] + 0.42 * sm.open, BRAIN_T[2]];
+    return { pos: [t[0] + Math.sin(az) * Math.cos(el) * dist, t[1] + Math.sin(el) * dist, t[2] + Math.cos(az) * Math.cos(el) * dist], tgt: t };
+  }
+
+  /* ---------------- labels over the 3D ---------------- */
+  const labRoot = $('#labels'), labEls = {};
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function put(key, cls, html, world, c, rect, W, H) {
+    const e = lab(key); tmp.set(world[0], world[1], world[2]).project(c);
+    if (tmp.z > 1) { e.style.display = 'none'; return; }
+    let x, y; if (rect) { x = rect.x + (tmp.x + 1) / 2 * rect.w; y = rect.y + (1 - tmp.y) / 2 * rect.h; } else { x = (tmp.x + 1) / 2 * W; y = (1 - tmp.y) / 2 * H; }
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    e.style.display = 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect();
+    if (rect) { x = clamp(x - w / 2, rect.x + 4, rect.x + rect.w - w - 4); y = clamp(y - h / 2, rect.y + 32, rect.y + rect.h - h - 4); }
+    else {
+      x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(y - h / 2, v.y + 4, v.y + v.h - h - 4);
+      if (ST.mode === 'stop') { const pr = pipRect(); if (x + w > pr.x - 4 && y + h > pr.y - 4) { if (pr.x - w - 8 >= v.x + 4) x = pr.x - w - 8; else y = pr.y - h - 8; } }
+    }
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+  const wp = (o, dy = 0) => { o.getWorldPosition(tmp); return [tmp.x, tmp.y + dy, tmp.z]; };
+  function brainLabels(c, rect, W, H, used, all) {
+    const L = ST.lit, ls = [['front', [1.15, 0.72, 0.2]], ['alarm', [0.25, -0.62, 0.5]], ['reward', [0.55, -0.02, 0.1]], ['stem', [-0.55, -1.25, 0]], ['cortex', [-0.5, 1.12, 0.3]], ['fast', [1.25, -0.55, 0.4]], ['slow', [0.55, 1.05, 0.5]], ['gut', [-0.6, -1.65, 0.1]]];
+    ls.forEach(([k, p]) => {
+      const show = all ? !['fast', 'slow', 'gut'].includes(k) || L[k] > 0.5 : L[k] > 0.5 && !(rect && k === 'cortex' && L.front > 0.5);
+      if (!show) return; const q = k === 'cortex' || k === 'front' ? [p[0], p[1] + 0.95 * sm.open, p[2]] : p;
+      put('b' + k, 'part' + (L[k] > 0.5 ? ' lit' : ''), PARTNAME[k], q, c, rect, W, H); used.add('b' + k);
+    });
+    if (!rect && sm.ess > 0.5) ESS.forEach((q, i) => { const p = ESSPOS[i]; put('e' + i, 'ess' + (ST.essOn[i] ? '' : ' off'), q.k + ' <small style="font:400 12px var(--tf)">' + q.name + '</small>', [p[0], p[1] + 0.25, p[2]], c, rect, W, H); used.add('e' + i); });
+  }
+
+  /* ---------------- drawing a frame ---------------- */
+  let lastW = 0, lastH = 0, clock = 0;
+  const bgCol = () => (isDark() ? 0x11201E : 0xEDE6D8), pipCol = () => (isDark() ? 0x182B28 : 0xF6F1E7);
+  X.render = (dt = 0) => {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    if (W !== lastW || H !== lastH) { R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false); lastW = W; lastH = H; }
+    clock += RM ? 0 : dt;
+    const vr = viewRect(), L = sm.lit, used = new Set();
+    /* the places */
+    ['bed', 'kitchen', 'lunch', 'hill'].forEach((k) => (SET[k].visible = ST.mode !== 'brain' && (k === ST.set || (k === 'bed' && ST.set === 'night'))));
+    const nt = sm.night; hemi.intensity = lerp(1.9, 0.75, nt); sun.intensity = lerp(1.1, 0.25, nt);
+    SET.glass.material.color.setHex(nt > 0.5 ? 0x1D2C4A : 0xBFE0E8); SET.stars.material.opacity = nt; SET.shade.material.color.setHex(nt > 0.5 ? 0xF2D48A : 0xE0B65A);
+    SET.ring.material.opacity = 0.9 * sm.teen * (ST.set === 'kitchen' ? 1 : 0); SET.ring.lookAt(cam.position); if (!RM) SET.ring.rotation.z += dt * 0.6;
+    SET.halo.material.opacity = 0.85 * sm.teen; SET.phoneGlow.material.opacity = 1 - 0.65 * sm.teen;
+    const tilt = 0.24 * sm.teen - 0.12 * sm.adult; SET.beam.rotation.z = tilt;
+    [[SET.panL, -0.95], [SET.panR, 0.95]].forEach(([p, x]) => { p.position.set(SET.piv.x + Math.cos(tilt) * x, SET.piv.y + Math.sin(tilt) * x - 0.5, SET.piv.z); });
+    SET.gutTok.visible = sm.adult > 0.5;
+    if (ST.mode !== 'brain') {
+      const c = placeCam(), pw = pipRect().w, mr = ST.mode !== 'stop' ? vr : !phone() ? { x: vr.x, y: vr.y, w: Math.max(160, vr.w - pw - 16), h: vr.h } : { x: vr.x, y: vr.y, w: vr.w - pw * 0.55, h: vr.h };
+      const asp = mr.w / mr.h, tv = Math.max(c.need[1], c.need[0] / asp) / ST.zoom;
+      aim(cam, c.pos, c.tgt); frame(cam, mr, W, H, tv);
+      R.setScissorTest(false); R.setViewport(0, 0, W, H); R.setClearColor(bgCol(), 1); R.clear(); R.render(main, cam);
+      /* the words in the place */
+      const tn = ST.eyes === 'teen', ad = ST.eyes === 'adult';
+      if (ST.set === 'kitchen' && ST.eyes !== undefined && ST.showSay) { put('say', 'say' + (tn ? ' hot' : ''), SETTXT.kitchen.say, wp(SET.adult.head, 0.42), cam, null, W, H); used.add('say'); }
+      if (ST.set === 'lunch' && ST.showSay) { put('say', 'say' + (tn ? ' hot' : ''), SETTXT.lunch.say, wp(SET.friends[1].head, 0.42), cam, null, W, H); put('ph', 'say' + (tn ? ' dim' : ''), SETTXT.lunch.phone, [SET.phoneAt[0], SET.phoneAt[1] - 0.12, SET.phoneAt[2] + 0.2], cam, null, W, H); used.add('say'); used.add('ph'); }
+      if (ST.set === 'hill' && ST.showSay) {
+        SETTXT.hill.pro.forEach((t, i) => { put('p' + i, 'tok pro', t, wp(SET.panL, 0.24 + i * 0.25), cam, null, W, H); used.add('p' + i); });
+        put('c0', 'tok con', SETTXT.hill.con[0], wp(SET.panR, 0.24), cam, null, W, H); used.add('c0');
+        if (sm.adult > 0.5) { put('g0', 'tok gut', SETTXT.hill.gut, wp(SET.panR, 0.49), cam, null, W, H); used.add('g0'); }
+      }
+      if (ST.set === 'night' && ST.eyes) { const list = tn ? SETTXT.night.teen : SETTXT.night.adult; list.forEach((t, i) => { put('n' + i, 'card' + (tn ? '' : ' routine'), t, SET.cardAt[i], cam, null, W, H); used.add('n' + i); }); }
+    }
+    /* the brain: full, or in its corner */
+    top.position.y = 0.95 * sm.open; halves.forEach((h) => (h.material.opacity = lerp(0.42, 0.24, sm.open))); eyeDot.visible = L.fast > 0.3 || L.slow > 0.3;
+    const pulse = RM ? 1 : 0.85 + 0.15 * Math.sin(clock * 5);
+    frontGlow.material.opacity = 0.62 * L.front; cortexGlow.material.opacity = 0.2 * L.cortex;
+    amygGlow.forEach((m) => { m.material.opacity = 0.55 * L.alarm * pulse; m.scale.setScalar(0.7 + 0.5 * L.alarm * pulse); });
+    rewGlow.material.opacity = 0.6 * L.reward; rewGlow.scale.setScalar(0.5 + 1.2 * L.reward * pulse);
+    stemGlow.material.opacity = 0.35 * L.stem;
+    wood.opacity = sm.scaf;
+    [[fast, L.fast, 0.9], [slow, L.slow, 0.32], [gut, L.gut, 0.45]].forEach(([r, o, sp]) => { r.m.material.opacity = 0.85 * o; r.bd.material.opacity = o; const t = RM ? 0.6 : (clock * sp) % 1; r.c.getPointAt(t, tmp); r.bd.position.copy(tmp); });
+    const pathCol = isDark() ? 0x8CC3B4 : 0x1E4D47;
+    PATHS.forEach((p, i) => {
+      p.m.material.color.setHex(pathCol);
+      const kept = !ST.keep || ST.keep.includes(p.g), pr = kept ? 0 : sm.prune;
+      p.m.material.opacity = 0.6 * (1 - pr * 0.94); p.sh.material.opacity = kept ? 0.75 * sm.myelin : 0;
+      const sp = (0.18 + 0.5 * (kept ? sm.myelin : 0)) * (ST.beads ? 1 : 0), t = RM ? p.off : (p.off + clock * sp) % 1;
+      p.curve.getPoint(t, tmp); dummy.position.copy(tmp); const s = ST.beads && !(pr > 0.6) ? 1 : 0.0001; dummy.scale.set(s, s, s); dummy.updateMatrix(); beads.setMatrixAt(i, dummy.matrix);
+    });
+    beads.instanceMatrix.needsUpdate = true;
+    essLights.forEach((e, i) => { const o = sm.ess * sm.essOn[i]; e.m.material.opacity = 0.25 + 0.75 * o; e.m.visible = sm.ess > 0.02; e.h.material.opacity = 0.35 * o * pulse; });
+    if (ST.mode === 'brain') {
+      const b = brainPos(5.4), asp = vr.w / vr.h, tv = Math.max(0.38 + 0.12 * sm.open, 0.4 / asp) / ST.zoom;
+      aim(bcam, b.pos, b.tgt); frame(bcam, vr, W, H, tv);
+      R.setScissorTest(false); R.setViewport(0, 0, W, H); R.setClearColor(bgCol(), 1); R.clear(); R.render(bscene, bcam);
+      brainLabels(bcam, null, W, H, used, !!ST.labels);
+    } else if (ST.mode === 'stop') {
+      const pr = pipRect(), b = brainPos(4.7);
+      aim(bcam, b.pos, b.tgt); bcam.aspect = pr.w / pr.h; bcam.fov = 2 * Math.atan(0.4) / D2R; bcam.clearViewOffset(); bcam.updateProjectionMatrix();
+      R.setScissorTest(true); R.setViewport(pr.x, H - pr.y - pr.h, pr.w, pr.h); R.setScissor(pr.x, H - pr.y - pr.h, pr.w, pr.h);
+      R.setClearColor(pipCol(), 1); R.clear(); R.render(bscene, bcam); R.setScissorTest(false); R.setViewport(0, 0, W, H);
+      if (!phone()) brainLabels(bcam, pr, W, H, used, false);
+    }
+    for (const k in labEls) if (!used.has(k)) labEls[k].style.display = 'none';
+  };
+  X.anim = () => !RM && (ST.mode !== 'room' && (sm.lit.fast > 0.05 || sm.lit.slow > 0.05 || sm.lit.gut > 0.05 || sm.lit.alarm > 0.05 || sm.lit.reward > 0.05 || ST.beads || sm.ess > 0.05) || (ST.set === 'kitchen' && sm.teen > 0.05));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+
+/* ================= the flat picture, when 3D isn't available: the same states, drawn in 2D ================= */
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function fbrain(x, y, s, L, full) {
+  const op = (v, a = 0.15, b = 0.85) => (a + (b - a) * v).toFixed(2), lift = (full ? 26 : 18) * sm.open;
+  let g = `<g transform="translate(${x},${y}) scale(${s})">`;
+  g += `<ellipse cx="-40" cy="34" rx="30" ry="17" fill="#A9BFB6"/><path d="M-6 30 L-14 92 L6 92 L10 30Z" fill="#8FA9A0" opacity="${op(L.stem, 0.8, 1)}"/>`;
+  g += `<g transform="translate(0,${-lift})"><path d="M-78 10 C-82 -40 -40 -66 6 -64 C52 -62 84 -38 82 2 C80 30 58 40 30 38 C8 36 -10 30 -30 34 C-54 38 -76 32 -78 10Z" fill="#CFE0D8" stroke="#1E4D47" stroke-width="2" opacity="${(0.92 - 0.25 * sm.open).toFixed(2)}"/>`;
+  g += `<ellipse cx="0" cy="-18" rx="70" ry="36" fill="#6FB09F" opacity="${(0.35 * L.cortex).toFixed(2)}"/><ellipse cx="56" cy="-8" rx="24" ry="32" fill="#3E8E7C" opacity="${(0.7 * L.front).toFixed(2)}"/>`;
+  for (let i = 0; i < 12; i++) { const kept = !ST.keep || ST.keep.includes(i % 6), o = kept ? 0.6 : 0.6 * (1 - 0.94 * sm.prune); const a = i * 0.52, x1 = -55 + (i * 37 % 100), y1 = -40 + (i * 23 % 50), x2 = x1 + 30 * Math.cos(a), y2 = y1 + 16 * Math.sin(a); g += `<path d="M${x1} ${y1} Q${(x1 + x2) / 2} ${y1 - 18} ${x2} ${y2}" fill="none" stroke="#1E4D47" stroke-width="${kept && sm.myelin > 0.5 ? 4 : 1.6}" opacity="${o.toFixed(2)}" ${kept && sm.myelin > 0.5 ? 'stroke-linecap="round"' : ''}/>`; }
+  if (sm.scaf > 0.3) g += `<g stroke="#B07A4A" stroke-width="3" opacity="${sm.scaf.toFixed(2)}"><path d="M86 -52V44M100 -40V44M78 -30H104M78 0H104M78 28H104"/></g>`;
+  g += `</g><ellipse cx="24" cy="22" rx="${(7 + 5 * L.alarm).toFixed(1)}" ry="5" fill="#C2603A" opacity="${op(L.alarm, 0.6, 1)}"/><circle cx="18" cy="12" r="${(4 + 6 * L.reward).toFixed(1)}" fill="#E0B65A" opacity="${op(L.reward, 0.6, 1)}"/>`;
+  if (L.fast > 0.3) g += `<path d="M112 16 Q70 30 28 22" fill="none" stroke="#C2603A" stroke-width="3"/>`;
+  if (L.slow > 0.3) g += `<path d="M112 16 C110 -40 40 -60 20 -30 C10 -10 60 0 28 22" fill="none" stroke="#2F7A6A" stroke-width="3"/>`;
+  if (L.gut > 0.3) g += `<path d="M-14 118 L-6 40 C0 20 40 10 56 -8" fill="none" stroke="#4F7F75" stroke-width="3"/>`;
+  if (L.fast > 0.3 || L.slow > 0.3) g += `<circle cx="112" cy="16" r="3" fill="#1B2422"/>`;
+  if (full) {
+    const dk = isDark(), lb = (t, x2, y2, lit) => `<text x="${x2}" y="${y2}" font-size="9" font-weight="700" fill="${lit ? (dk ? '#E59A78' : '#A54A2A') : (dk ? '#A9D6CB' : '#1E4D47')}">${t}</text>`;
+    if (ST.labels) g += lb('The front', 66, -66 - lift, L.front > 0.5) + lb('Cortex', -70, -62 - lift, L.cortex > 0.5) + lb('The alarm', 30, 44, L.alarm > 0.5) + lb('Reward center', -24, 4, L.reward > 0.5) + lb('Brainstem', 12, 92, L.stem > 0.5);
+    if (sm.ess > 0.5) ESS.forEach((q, i) => { const p = [[-20, -84], [-110, -30], [40, 76], [104, -70]][i]; g += `<g opacity="${ST.essOn[i] ? 1 : 0.35}"><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#E0B65A"/><text x="${p[0] + 12}" y="${p[1] + 4}" font-size="10" font-weight="700" fill="${isDark() ? '#A9D6CB' : '#1E4D47'}">${q.k}</text></g>`; });
+  }
+  return g + '</g>';
+}
+const person2 = (x, y, col, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><rect x="-14" y="-6" width="28" height="44" rx="14" fill="${col}"/><circle cx="0" cy="-20" r="13" fill="#D9C4A5"/><circle cx="-5" cy="-21" r="1.6" fill="#1B2422"/><circle cx="5" cy="-21" r="1.6" fill="#1B2422"/><path d="M-4 -14H4" stroke="#1B2422" stroke-width="1.4"/></g>`;
+const bub = (x, y, t, hot, dim) => `<g opacity="${dim ? 0.45 : 1}"><rect x="${x - 4.2 * t.length}" y="${y - 13}" width="${8.4 * t.length}" height="22" rx="8" fill="#F6F1E7" stroke="${hot ? '#C2603A' : '#1E4D47'}" stroke-width="${hot ? 2.5 : 1.5}"/><text x="${x}" y="${y + 3}" text-anchor="middle" font-size="12" font-weight="700" fill="${hot ? '#A54A2A' : '#1E4D47'}">${esc(t)}</text></g>`;
+function drawFlat() {
+  const fe = flat; const W = Math.max(200, fe.clientWidth), H = Math.max(140, fe.clientHeight), vw = 400, vh = Math.round(400 * H / W);
+  const L = sm.lit, tn = ST.eyes === 'teen';
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">`;
+  if (ST.mode === 'brain') s += fbrain(vw / 2 - 10, vh / 2 + 10, Math.min(1.6, vh / 190), L, true);
+  else {
+    const cx = ST.mode === 'stop' ? vw * 0.4 : vw / 2, cy = vh * 0.52;
+    if (ST.set === 'bed' || ST.set === 'night') {
+      const nt = ST.set === 'night';
+      s += `<rect x="${cx - 150}" y="${cy - 110}" width="300" height="170" fill="${nt ? '#2B3C38' : '#DCE6E0'}"/><rect x="${cx + 30}" y="${cy - 90}" width="70" height="60" fill="${nt ? '#1D2C4A' : '#BFE0E8'}" stroke="#A77D58" stroke-width="4"/>`;
+      if (nt) for (let i = 0; i < 8; i++) s += `<circle cx="${cx + 38 + (i * 23 % 56)}" cy="${cy - 82 + (i * 17 % 44)}" r="1.4" fill="#F6F1E7"/>`;
+      s += `<rect x="${cx - 140}" y="${cy + 10}" width="130" height="34" rx="4" fill="#4F7F75"/><rect x="${cx - 140}" y="${cy + 4}" width="40" height="12" rx="3" fill="#F3EEE3"/><rect x="${cx + 40}" y="${cy + 6}" width="90" height="6" fill="#A77D58"/>`;
+      if (nt && ST.eyes) { const list = tn ? SETTXT.night.teen : SETTXT.night.adult; list.forEach((t, i) => (s += bub(cx - 60 + i * 50, cy - 70 + i * 30, t, tn, !tn))); }
+    } else if (ST.set === 'kitchen') {
+      s += `<rect x="${cx - 150}" y="${cy - 110}" width="300" height="170" fill="#DCE6E0"/>` + person2(cx, cy - 10, '#5B6C8F', 1.4) + `<rect x="${cx - 110}" y="${cy + 10}" width="220" height="50" fill="#9DB4AA"/>`;
+      if (tn) { let p = ''; for (let i = 0; i < 22; i++) { const a = i / 22 * TAU, b = (i + 0.5) / 22 * TAU; p += `${cx + 28 * Math.cos(a)},${cy - 38 + 28 * Math.sin(a)} ${cx + 38 * Math.cos(b)},${cy - 38 + 38 * Math.sin(b)} `; } s += `<polygon points="${p}" fill="none" stroke="#C2603A" stroke-width="2.5"/>`; }
+      if (ST.showSay) s += bub(cx, cy - 92, SETTXT.kitchen.say, tn);
+    } else if (ST.set === 'lunch') {
+      s += `<rect x="${cx - 150}" y="${cy - 110}" width="300" height="170" fill="#DCE6E0"/>`;
+      if (tn) s += `<ellipse cx="${cx}" cy="${cy}" rx="120" ry="40" fill="none" stroke="#E0B65A" stroke-width="4"/>`;
+      s += person2(cx - 60, cy - 20, '#C2603A') + person2(cx, cy - 24, '#1E4D47') + person2(cx + 60, cy - 20, '#E0B65A') + `<rect x="${cx - 120}" y="${cy + 10}" width="240" height="14" fill="#A77D58"/>`;
+      if (ST.showSay) s += bub(cx, cy - 70, SETTXT.lunch.say, tn) + bub(cx + 40, cy + 46, 'Home: come straight back, OK?', false, tn);
+    } else if (ST.set === 'hill') {
+      s += `<rect x="${cx - 150}" y="${cy - 110}" width="300" height="190" fill="#BFD8CC"/><path d="M${cx - 40} ${cy + 80} L${cx - 12} ${cy - 40} L${cx + 12} ${cy - 40} L${cx + 40} ${cy + 80}Z" fill="#8E948F"/>`;
+      s += person2(cx - 100, cy + 40, '#C2603A', 0.8) + person2(cx + 100, cy + 40, '#1E4D47', 0.8);
+      if (ST.showSay) {
+        const t = (0.24 * sm.teen - 0.12 * sm.adult), dx = 80 * Math.cos(t), dy = 80 * Math.sin(t), px = cx, py = cy - 50;
+        s += `<path d="M${px} ${py} V${py + 50}" stroke="#1E4D47" stroke-width="3"/><path d="M${px - dx} ${py + dy} L${px + dx} ${py - dy}" stroke="#1E4D47" stroke-width="4"/>`;
+        s += `<ellipse cx="${px - dx}" cy="${py + dy + 22}" rx="26" ry="5" fill="#E0B65A"/><ellipse cx="${px + dx}" cy="${py - dy + 22}" rx="26" ry="5" fill="#C2603A"/>`;
+        SETTXT.hill.pro.forEach((w, i) => (s += `<text x="${px - dx}" y="${py + dy + 12 - i * 12}" text-anchor="middle" font-size="9" font-weight="700" fill="#7A5714">${esc(w)}</text>`));
+        s += `<text x="${px + dx}" y="${py - dy + 12}" text-anchor="middle" font-size="9" font-weight="700" fill="#A54A2A">A bad fall</text>`;
+        if (sm.adult > 0.5) s += `<text x="${px + dx}" y="${py - dy}" text-anchor="middle" font-size="9" font-weight="700" fill="#1E4D47">Gut feeling</text>`;
+      }
+    }
+    if (ST.mode === 'stop') {   /* the brain's corner, drawn exactly where the 3D one would be */
+      const v = visibleRect(), pr = pipRect(), k = vw / W, x0 = (pr.x - v.x) * k, y0 = (pr.y - v.y) * k, sz = pr.w * k;
+      s += `<rect x="${x0}" y="${y0}" width="${sz}" height="${sz}" rx="${12 * k}" fill="${isDark() ? '#182B28' : '#F6F1E7'}"/>` + fbrain(x0 + sz * 0.48, y0 + sz * 0.5, sz / 250, L, false);
+    }
+  }
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = s + '</svg>';
+}
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 5;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+const softLine = '<div class="soft"><p>If this stirs up something hard from your own teen years, or a teen you love is struggling, talk it over with someone you trust, or a therapist.</p></div>';
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex, rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; onEach && onEach(+row.dataset.i); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+
+/* ---------- setting the scene ---------- */
+
+/* ================= the lesson ================= */
+const done = {};
+let word = '';        /* your one word for being fifteen; kept only while the page is open */
+let hard = false;     /* the harder-topics switch: off by default, never kept */
+const I_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const FACE = '<svg viewBox="0 0 120 120" aria-hidden="true"><g class="ring" fill="none" stroke="#C2603A" stroke-width="3"><polygon points="60,6 66,16 76,8 79,19 91,15 90,27 102,28 97,39 108,45 99,52 106,61 96,66 100,77 88,79 89,91 77,89 73,100 63,94 56,104 50,94 39,100 36,88 24,90 25,78 13,75 19,65 9,58 18,51 11,41 22,37 19,25 31,26 32,14 43,18 47,7 55,15"/></g><circle cx="60" cy="56" r="34" fill="#D9C4A5"/><path d="M28 50c2-20 16-30 32-30s30 10 32 30c-8-8-20-12-32-12s-24 4-32 12z" fill="#6E5A4B"/><circle cx="48" cy="58" r="3.2" fill="#1B2422"/><circle cx="72" cy="58" r="3.2" fill="#1B2422"/><path d="M50 74h20" stroke="#1B2422" stroke-width="2.6" stroke-linecap="round"/><path d="M40 51h12M68 51h12" stroke="#6E5A4B" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const HARDTXT = `<div class="hard" id="hardBox"><p><b>The book’s harder examples.</b> Risks teens take when the pros outweigh the cons include unprotected sex, with the risk of disease or pregnancy, and mixing street drugs, with unknown and sometimes deadly effects.</p><p>The teen brain is more open to addiction than at any other age, and the earlier someone first uses alcohol or drugs, the more likely addiction becomes. Most smokers, and most people with drug addictions, start in their teens.</p><p>Surveys find most high-school juniors and seniors have tried alcohol and marijuana. Siegel says that makes it likely, not safe or right, and that looking away doesn’t help. Some families ask a teen who does drink to call for a ride home, no questions asked.</p><div class="soft"><p>If a teen you know is struggling with this, talk to someone you trust, a doctor or a therapist.</p></div></div>`;
+const hardSwitch = () => `<button type="button" class="hsw" role="switch" aria-checked="${hard}" id="hsw"><span class="knob" aria-hidden="true"></span><span><b>Show harder topics</b>Alcohol, drugs and sex, as the book discusses them. Off unless you turn it on.</span></button>`;
+function bindHard(onChange) { const b = $('#hsw'); if (!b) return; b.onclick = () => { hard = !hard; b.setAttribute('aria-checked', String(hard)); onChange && onChange(); }; }
+
+function stage(o = {}) {
+  stopTweens();
+  ST.mode = o.mode || 'brain'; if (o.set) ST.set = o.set; ST.eyes = o.eyes || null; ST.showSay = !!o.say;
+  ST.lit = Object.assign(zero(), o.lit || {}); ST.open = o.open || 0; ST.scaf = o.scaf || 0; ST.beads = o.beads || 0; ST.labels = o.labels || 0;
+  ST.ess = o.ess || 0; if (!o.keepEss) ST.essOn = [1, 1, 1, 1]; ST.keep = o.keep || null; ST.prune = o.prune || 0; ST.myelin = o.myelin || 0;
+  ST.yaw = 0; ST.pitch = 0; ST.byaw = o.byaw || 0; ST.bpitch = 0; ST.zoom = 1;
+  pipLabel(); placeOverlays(); dirty();
+}
+function pipLabel() { const l = $('#pipLab'); l.textContent = ST.eyes === 'teen' ? 'Teen brain' : ST.eyes === 'adult' ? 'Grown-up brain' : 'Your brain right now'; l.classList.toggle('teen', ST.eyes === 'teen'); }
+const eyesBox = () => `<div class="eyes" role="group" aria-label="Whose eyes"><button type="button" class="teen" data-e="teen" aria-pressed="false">${I_EYE}Teen eyes</button><button type="button" data-e="adult" aria-pressed="false">${I_EYE}Grown-up eyes</button></div><div class="eyesay" id="es" aria-live="polite"><p class="small">Try both.</p></div>`;
+function bindEyes(cfg, onBoth) {
+  const seen = new Set();
+  screenEl.querySelectorAll('.eyes button').forEach((b) => (b.onclick = () => {
+    const e = b.dataset.e, c = cfg[e]; ST.eyes = e; ST.lit = Object.assign(zero(), c.lit); ST.beads = c.beads || 0; ST.scaf = c.scaf || 0;
+    screenEl.querySelectorAll('.eyes button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const es = $('#es'); es.className = 'eyesay' + (e === 'teen' ? ' teen' : ''); es.innerHTML = '<p>' + c.txt + '</p>';
+    seen.add(e); pipLabel(); dirty(); reveal(es);
+    if (seen.size === 2) onBoth();
+  }));
+}
+/* a moment of your day: paced lines, then the eyes switch */
+function moment(lines, cfg, onDone) {
+  paced($('#pc'), lines, () => { $('#sw').hidden = false; later(() => reveal($('#sw')), 150); bindEyes(cfg, () => { got(); onDone(); }); });
+}
+const twoSides = (up, down) => `<div class="two"><div class="up"><h3>Bright side</h3><p>${up}</p></div><div class="down"><h3>Shadow side</h3><p>${down}</p></div></div>`;
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+const EYECFG = {
+  kitchen: { teen: { lit: { alarm: 1, fast: 1, front: 0.12 }, txt: '<b>Teen eyes.</b> The same plain face looks like an attack. In the corner, the alarm lights up, reached by the fast road.' },
+    adult: { lit: { front: 1, slow: 1, alarm: 0.15 }, txt: '<b>Grown-up eyes.</b> It’s just news about dinner. The signal takes the slow road, through the thinking front, and the alarm stays quiet.' } },
+  lunch: { teen: { lit: { reward: 0.85, front: 0.12 }, txt: '<b>Teen eyes.</b> The friends’ question glows and the promise fades. In the corner, the reward center brightens and the front dims: with friends watching, or even imagined, the pull toward reward rises and risks weigh less.' },
+    adult: { lit: { front: 1, reward: 0.2 }, txt: '<b>Grown-up eyes.</b> The promise and the friends both count. The front stays steady.' } },
+  hill: { teen: { lit: { reward: 1, front: 0.2 }, txt: '<b>Teen eyes.</b> You see the risk: it’s on the scale. But the pros weigh far more. In the corner, the reward center blazes: dopamine, the brain’s reward chemical, turns the volume up on the pros.' },
+    adult: { lit: { front: 0.9, gut: 1, reward: 0.3 }, txt: '<b>Grown-up eyes.</b> A gut feeling joins the cons, and the scale tips back. Siegel calls this gist thinking: the big picture, with your gut in the decision.' } },
+  night: { teen: { lit: { cortex: 0.7, front: 0.5 }, beads: 1, scaf: 1, txt: '<b>Teen eyes.</b> Big questions about meaning, who you are and how the world should be. In the corner, the cortex is under construction, and that remodel is what lets new, abstract thinking show up.' },
+    adult: { lit: { cortex: 0.7, front: 0.5 }, txt: '<b>Grown-up eyes.</b> Tomorrow’s to-do list. Siegel sees many grown-ups running on autopilot: the same routines, imagination switched off.' } }
+};
+
+const S = [];
+/* ---------------- Part 1 ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Wake up', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 3, before you wake up fifteen.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind, and the father of two teenagers when he wrote <i>Brainstorm</i>, his book on the teenage brain.</p>
+   <p><b>Chapter 1, the river.</b> A healthy mind keeps its parts different and linked, flowing down the middle. Drift one way and you hit the bank of chaos (too wild); the other way, the bank of rigidity (too stuck).</p>
+   <p><b>Chapter 3, the hand.</b> Make a fist with your thumb tucked in: that’s your brain. The palm is the brainstem, the thumb the feeling area with the alarm, the fingers the thinking cortex, the fingertips the front that calms it all. When the fingers lift, you’ve flipped your lid.</p></div>`,
+  enter() { stage({ mode: 'room', set: 'bed' }); },
+  bind() { quiz($('#q'), 'In the hand model, what happens when you flip your lid?', [
+    ['The fingertips, the calming front, lift off the feeling area, and the calming stops.', 'Yes. Keep that hand in mind: in teens, the front is still being built.', true],
+    ['You suddenly think faster and more clearly.', 'The opposite: clear thinking goes offline for a while.'],
+    ['Your memory empties out.', 'Not that. Look at the fingertips: what do they stop doing?']], () => pass()); } });
+
+S.push({ id: 'scene', part: 1, name: 'You wake up 15', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>You wake up fifteen</h2>
+  <p class="key">One ordinary day, lived again from the inside.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly. One line at a time will appear.', 'Open your eyes')}</div>
+  <div class="try" id="q" hidden><b>Before you get up: one word for being fifteen?</b>
+   <p class="small">Siegel once asked a group of teens and grown-ups for one word for their teenage years. These were some of their answers. Pick one or type your own. It comes back at the end, and nothing is saved.</p>
+   <div class="chips" id="words">${['Seeking', 'Wild', 'Confused', 'Lost', 'Alone', 'A mess'].map((w) => `<button type="button" class="opt" aria-pressed="false">${w}</button>`).join('')}</div>
+   <div class="owninp"><input id="own" type="text" maxlength="24" aria-label="Your own word" placeholder="My own word"><button type="button" class="btn ghost" id="ownOk">Use it</button></div>
+   <p class="fb" id="wfb" role="status"></p></div>`,
+  enter() { stage({ mode: 'room', set: 'bed' }); },
+  bind() {
+    paced($('#pc'), [
+      ['You open your eyes. The ceiling is the one from your old room.', 4200],
+      ['Your hands look younger. Your voice cracks when you yawn.', 4200],
+      ['You’re fifteen again, for one day.', 3600],
+      ['But you remember everything you know as a grown-up.', 4600],
+      ['So today you’ll see each moment twice: through teen eyes, and through grown-up eyes.', 5200]
+    ], () => { $('#q').hidden = false; later(() => reveal($('#q')), 150); });
+    const pick = (w) => { word = w; $('#wfb').textContent = `“${w}.” Hold on to it.`; reveal($('#wfb')); pass(); };
+    screenEl.querySelectorAll('#words .opt').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll('#words .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); pick(b.textContent); }));
+    $('#ownOk').onclick = () => { const v = $('#own').value.trim(); if (v) pick(v); };
+    $('#own').onkeydown = (e) => { if (e.key === 'Enter') $('#ownOk').click(); };
+  } });
+
+S.push({ id: 'known', part: 1, name: 'What everyone knows', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>What everyone “knows”</h2>
+  <p class="key">You’ve probably heard these about teenagers. Tap each one to see what the science says.</p>
+  <div class="myths">
+   <button type="button" class="myth" aria-pressed="false"><small>You’ve heard</small><b class="m">“It’s raging hormones. They make teens crazy.”</b><span class="t">Hormones do rise. But Siegel says what teens go through comes mainly from changes in the brain.</span></button>
+   <button type="button" class="myth" aria-pressed="false"><small>You’ve heard</small><b class="m">“It’s just immaturity. Wait it out.”</b><span class="t">Teens can thrive because of these years. Testing limits and a passion for the unknown build courage and purpose.</span></button>
+   <button type="button" class="myth" aria-pressed="false"><small>You’ve heard</small><b class="m">“Growing up means needing no one.”</b><span class="t">Pushing away is natural, but the healthy goal is interdependence: giving care and getting help. We need close relationships all our lives.</span></button>
+  </div>
+  <div id="got" hidden><div class="aha"><b>Why it matters</b><p>What grown-ups believe about teens rubs off. Teens absorb labels like “out of control” or “lazy” and can sink to them. Siegel says to treat them as who they can become.</p></div></div>`,
+  enter() { stage({ mode: 'room', set: 'bed' }); },
+  bind() { const seen = new Set(); screenEl.querySelectorAll('.myth').forEach((b, i) => (b.onclick = () => { b.setAttribute('aria-pressed', 'true'); seen.add(i); reveal(b); if (seen.size === 3) { got(); pass(); } })); } });
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The whole chapter in one sentence</h2>
+  <p class="gist">The teenage brain isn’t broken or crazy: it’s being remodeled, and the remodel brings four powers, each with a bright side and a shadow side.</p>
+  <p>Siegel goes further: no time of life holds more power for courage and creativity.</p>
+  <div class="try" id="q"><b>Checkpoint: myth or true?</b><div id="qs"></div></div>`,
+  enter() { stage({ mode: 'brain', scaf: 1, labels: 0 }); caption('Your brain at fifteen. Drag to turn it.', 5000); },
+  bind() { sortRows($('#qs'), [
+    ['Teen moods come mostly from raging hormones.', 0, 'Myth. It’s mainly changes in the brain.', 'Look again: what does the science point to instead?'],
+    ['The teenage brain is being remodeled.', 1, 'True. Rebuilt from about 12 to about 24.', 'This one is true. It’s the heart of the chapter.'],
+    ['Adolescence is just something to survive.', 0, 'Myth. These years build courage and creativity.', 'Siegel would say the opposite. Try again.'],
+    ['A mature grown-up needs no one.', 0, 'Myth. The goal is interdependence.', 'Look again: what’s the grown-up goal?'],
+    ['Teens still need grown-ups, even as friends matter more.', 1, 'True. The bond changes; the need stays.', 'This one is true. Try again.']
+  ], ['Myth', 'True'], () => pass()); } });
+
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape: a brain under construction</h2>
+  <div class="shape"><p>From about <b>12 to 24</b>, three things change at once. The <b>lower brain</b>, with the alarm and the reward center, is more active than in children or adults. The <b>front</b>, which calms and links, is under construction. And all through the cortex, connections are <b>trimmed</b>, and the ones that stay are <b>sped up</b>.</p></div>
+  <p class="key">Tap each change to see it on the brain.</p>
+  <div class="ess4" id="ch">
+   <button type="button" class="opt" aria-pressed="false"><i>1</i><span><b>The lower brain runs hot</b>The alarm and the reward center</span></button>
+   <button type="button" class="opt" aria-pressed="false"><i>2</i><span><b>The front is under construction</b>Behind the forehead: calming and linking</span></button>
+   <button type="button" class="opt" aria-pressed="false"><i>3</i><span><b>Trim and speed up</b>Connections all through the cortex</span></button>
+  </div>
+  <div id="got" hidden><div class="aha"><b>Siegel’s picture</b><p>A building being remodeled: for a while the plumbing or the stairs may be offline, but nobody calls the building faulty. It’s being made better.</p></div>
+  ${deeper(`<p>Two changes happen to every teenager, everywhere: <b>puberty</b> changes the body and the feelings, and teens <b>push away</b> from parents toward friends and new ways of doing things. The brain changes can even start before puberty.</p><p>Adolescence is also longer than it used to be. A century ago, puberty came at about 15 or 16 for girls, and adult work and family followed a few years later. Now puberty often comes before the teen years, and work and family come a decade or two later.</p>`, 'Go deeper: puberty and a longer adolescence')}</div>`,
+  enter() { stage({ mode: 'brain', scaf: 1, labels: 1 }); },
+  bind() {
+    const seen = new Set(), L = [
+      () => { ST.open = 1; ST.scaf = 0; ST.beads = 0; ST.lit = Object.assign(zero(), { alarm: 1, reward: 1 }); caption('The top lifts off: underneath, the alarm and the reward center.', 5000); },
+      () => { ST.open = 0; ST.scaf = 1; ST.beads = 0; ST.lit = Object.assign(zero(), { front: 1 }); caption('Scaffolding over the front: under construction.', 5000); },
+      () => { ST.open = 0; ST.scaf = 1; ST.beads = 1; ST.lit = Object.assign(zero(), { cortex: 1 }); caption('Signals running along the connections in the cortex.', 5000); }
+    ];
+    screenEl.querySelectorAll('#ch .opt').forEach((b, i) => (b.onclick = () => { screenEl.querySelectorAll('#ch .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); L[i](); dirty(); seen.add(i); if (seen.size === 3) { got(); pass(); } }));
+  } });
+
+S.push({ id: 'essence', part: 1, name: 'ESSENCE', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>Four powers: ESSENCE</h2>
+  <div class="shape"><p>Siegel says these changes set up four qualities. Their first letters spell <b>ESSENCE</b>: <b>E</b>motional <b>S</b>park, <b>S</b>ocial <b>E</b>ngagement, <b>N</b>ovelty seeking, <b>C</b>reative <b>E</b>xplorations. He writes it as adol-ESSENCE: adolescence as “adult essence”, because grown-ups need the same four.</p></div>
+  <div class="try" id="q"><b>Checkpoint: match each power to how it feels</b><div id="qs"></div></div>
+  <div id="got" hidden><p class="small">Only need the gist today? <button type="button" class="link" id="jump">Jump to the wrap-up</button></p></div>`,
+  enter() { stage({ mode: 'brain', scaf: 1, labels: 0, ess: 1 }); },
+  bind() {
+    sortRows($('#qs'), [
+      ['Feelings come faster and stronger', 0, 'Yes: emotional spark.', 'Which one is about feelings?'],
+      ['Friends and belonging matter more than ever', 1, 'Yes: social engagement.', 'Which one is about other people?'],
+      ['A pull toward the new and exciting', 2, 'Yes: novelty seeking.', 'Which one is about the new?'],
+      ['New, big-picture ways of thinking', 3, 'Yes: creative explorations.', 'Which one is about thinking?']
+    ], ['Spark', 'Social', 'Novelty', 'Creative'], () => { got(); pass(); });
+    $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'wrap'));
+  } });
+
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'The teenage brain is being remodeled, and that sets up four powers: ESSENCE.'),
+  enter() { stage({ mode: 'brain', scaf: 1, ess: 1 }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2: emotional spark and social engagement ---------------- */
+S.push({ id: 'spark', part: 2, name: '7:15, the kitchen', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'emotional spark')}<h2>7:15, the kitchen</h2>
+  <p class="key">At fifteen, feelings come faster and bigger, even from a plain face.</p>
+  <div class="try" id="pc">${pacedBox('You’re fifteen. One line at a time.', 'Go downstairs')}</div>
+  <div id="sw" hidden><p><b>Now replay it.</b> Flip between the two, and watch the brain in the corner.</p>${eyesBox()}</div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>In brain scans, a plain, neutral face sets off the alarm (the amygdala) in teens. In adults, the same face mostly lights up the thinking front.</p></div>
+  ${deeper(`<p>Siegel describes two roads to the alarm. The <b>slow road</b> goes through the thinking cortex first, which sorts things out and calms the alarm. The <b>fast road</b> goes straight there. Teens take the fast road more easily than at any other age, even when they’re calm.</p><p>The lower brain is simply more active in teens than in children or adults, so big feelings can rise before the front has a chance to calm them.</p>`)}</div>`,
+  enter() { stage({ mode: 'room', set: 'kitchen' }); },
+  bind() { moment([
+    ['7:15. You come down to the kitchen.', 3600, () => { stage({ mode: 'room', set: 'kitchen' }); }],
+    ['Someone who raised you looks up from the counter.', 3800],
+    ['“Dinner’s at six.” A plain voice. A plain face.', 4600, () => { ST.showSay = true; dirty(); }],
+    ['Something hot flashes up your chest. Why are they always on your case?', 5200, () => { ST.mode = 'stop'; ST.showSay = true; placeOverlays(); dirty(); }]
+  ], EYECFG.kitchen, () => pass()); } });
+
+S.push({ id: 'spark2', part: 2, name: 'Spark: two sides', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'emotional spark')}<h2>Emotional spark: two sides</h2>
+  <p class="key">The same fire that burns can also warm.</p>
+  ${twoSides('Passion and zest. A life lived with strong feeling is full of energy and vitality.', 'Moodiness, irritability, and big reactions that come out before any thinking.')}
+  <div class="try" id="q"></div>
+  <div id="got" hidden>${deeper(`<p>Echoing Fred Rogers, Siegel says feelings you can mention become manageable. Naming a feeling to yourself can calm the alarm (Chapter 8’s name it to tame it). Learning to handle big feelings is part of how a teen becomes independent and strong.</p>`)}</div>`,
+  enter() { stage({ mode: 'stop', set: 'kitchen', eyes: 'teen', say: 1, lit: EYECFG.kitchen.teen.lit }); },
+  bind() { quiz($('#q'), 'Switch roles. You’re the grown-up who said “Dinner’s at six,” and your teen storms off. What does Siegel suggest?', [
+    ['Take a breath. Remember a plain face can land as an attack. Later, talk about what each of you meant and heard.', 'Yes. Siegel found his own “neutral” comments landed on his teens as aggressive. He takes a breath, and his family learned to say what was going on inside and listen for what the other meant.', true],
+    ['Demand respect right away, so it doesn’t happen again.', 'That meets a fired-up alarm head on. Siegel starts by understanding why a plain comment landed hard.'],
+    ['Stop talking to them. Teens are just moody.', 'Siegel calls keeping the lines of communication open the most basic principle of these years.']
+  ], () => { got(); pass(); }); } });
+
+S.push({ id: 'face', part: 2, name: 'Extra: blank face', next: 'Next', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: the blank face test</h2>${extraNote}
+  <p class="key">A quick look, then a guess.</p>
+  <div class="try" id="pc">${pacedBox('A face will show for a few seconds. Just notice your first impression.', 'Show the face')}</div>
+  <div class="face" id="fc" hidden>${FACE}</div>
+  <div class="try" id="q" hidden></div>
+  <div id="got" hidden><p>Now flip the same face between the two pairs of eyes.</p>
+   <div class="seg" id="fe"><button type="button" aria-pressed="false" data-e="teen">Teen eyes</button><button type="button" aria-pressed="true" data-e="adult">Grown-up eyes</button></div>
+   <div class="aha"><b>Why it matters</b><p>In brain scans, a face like this sets off the alarm in teens. A teen can feel sure that a blank look, or a bump in the hallway, was on purpose, and answer with irritation.</p></div></div>`,
+  enter() { stage({ mode: 'stop', set: 'kitchen' }); },
+  bind() {
+    const fc = $('#fc');
+    paced($('#pc'), [['Look at the face.', 3200, () => { fc.hidden = false; reveal(fc); }], ['And it’s gone.', 1400, () => { fc.hidden = true; }]], () => {
+      fc.hidden = true; $('#q').hidden = false;
+      quiz($('#q'), 'What was that person feeling?', [
+        ['Angry', 'Many teens would agree with you. It was a neutral face.', true], ['Annoyed', 'That’s how a teen’s alarm often reads it. It was a neutral face.', true],
+        ['Nothing much', 'Right: it was a neutral face. Most grown-ups see it that way.', true], ['Sad', 'Not quite: it was a neutral face, nothing much on it.', true]
+      ], () => { fc.hidden = false; got(); });
+      reveal($('#q'));
+    });
+    screenEl.querySelectorAll('#fe button').forEach((b) => (b.onclick = () => { screenEl.querySelectorAll('#fe button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fc.classList.toggle('teen', b.dataset.e === 'teen'); }));
+  } });
+
+S.push({ id: 'social', part: 2, name: '12:30, lunch', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'social engagement')}<h2>12:30, the lunch table</h2>
+  <p class="key">With friends around, the teen brain weighs things differently.</p>
+  <div class="try" id="pc">${pacedBox('Still fifteen. One line at a time.', 'Sit down')}</div>
+  <div id="sw" hidden><p><b>Now replay it.</b> Flip between the two, and watch the brain in the corner.</p>${eyesBox()}</div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>By the middle teens, a teen who is calm and away from friends can reason as well as an adult. Add strong feelings or friends, and the reasoning can tilt.</p></div>
+  ${deeper(`<p>Why fitting in can feel like life or death: as teens leave the nest, sticking with friends has meant safety in numbers. Siegel calls the feeling a survival holdover from our past. And rejection really hurts: it uses the same brain circuits as physical pain.</p>`)}</div>`,
+  enter() { stage({ mode: 'room', set: 'lunch' }); },
+  bind() { moment([
+    ['12:30. Your friends are already at the table.', 3600, () => { stage({ mode: 'room', set: 'lunch' }); }],
+    ['Everyone’s going to Sam’s after school. “You in?”', 4400, () => { ST.showSay = true; dirty(); }],
+    ['Your phone buzzes. You promised to come straight home.', 4400],
+    ['Every face at the table turns to you.', 4600, () => { ST.mode = 'stop'; placeOverlays(); dirty(); }]
+  ], EYECFG.lunch, () => pass()); } });
+
+S.push({ id: 'social2', part: 2, name: 'Social: two sides', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'social engagement')}<h2>Social engagement: two sides</h2>
+  <p class="key">The pull toward friends is a strength with a cost.</p>
+  ${twoSides('Connection. Close, supportive relationships are the best predictors of well-being, long life and happiness. Friends can comfort you and make you stronger and more creative.', 'Peer pressure, and losing your own compass to fit in. Teens cut off from all grown-ups take more risks.')}
+  <div class="try" id="q"></div>
+  <div id="got" hidden>${deeper(`<p>Teens still need to feel seen, safe, soothed and secure (Chapter 10’s four S’s). In adolescence those needs reach out to friends too, who start to serve as attachment figures.</p><p>When parents are the only close grown-ups, a teen pushing away has nowhere to turn but other teens; Siegel hopes for other trusted grown-ups in teens’ lives, the way a village once offered.</p>`)}</div>`,
+  enter() { stage({ mode: 'stop', set: 'lunch', eyes: 'teen', say: 1, lit: EYECFG.lunch.teen.lit }); },
+  bind() { quiz($('#q'), 'You’re the grown-up. Your teen picks friends over the family plan, again. What does the book suggest?', [
+    ['Keep the door open: stay interested in their friends, and keep talking.', 'Yes. Pushing away is natural; shutting grown-ups out completely is not. Siegel’s most basic rule for these years: keep the lines of communication open.', true],
+    ['Cut them off from those friends.', 'Siegel warns that when grown-ups push back hard, rejecting teens as teens reject them, communication can shut down completely.'],
+    ['Take the hint: they don’t need you anymore.', 'They do. The bond with parents changes, but the need for close grown-ups doesn’t end.']
+  ], () => { got(); pass(); }); } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, 'Feelings fire faster and friends weigh more: emotional spark and social engagement, each with two sides.'),
+  enter() { stage({ mode: 'brain', ess: 1, essOn: 1 }); ST.essOn = [1, 1, 0, 0]; BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 3: novelty seeking and creative explorations ---------------- */
+S.push({ id: 'novel', part: 3, name: '4:00, the hill', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'novelty seeking')}<h2>4:00, the hill</h2>
+  <p class="key">Teens usually know the risks. The reward side just weighs more.</p>
+  <div class="try" id="pc">${pacedBox('Still fifteen. One line at a time.', 'Go outside')}</div>
+  <div id="sw" hidden><p><b>Now replay it.</b> Flip between the two. Watch the scale, and the brain in the corner.</p>${eyesBox()}</div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>Studies find teens are usually aware of the risks, and sometimes even overestimate them. What differs is the weighing. Siegel calls it hyperrational: a scale tipped toward the pros, not a lack of thought.</p></div>
+  ${deeper(`<p>Siegel lists three ways the stronger reward drive shows up: <b>impulsiveness</b>, acting with no pause; being <b>more easily hooked</b> on whatever spikes the reward chemical; and <b>hyperrational</b> thinking.</p><p>A teen’s everyday level of dopamine also seems to be lower, while its release is higher. That’s why ordinary life can feel boring, and something new feels powerfully alive.</p><p>Friends watching, or even imagined, tip the scale further: in driving-simulator studies, teens took more risks with friends than alone.</p>`)}
+  ${hardSwitch()}<div id="hardWrap"></div></div>`,
+  enter() { stage({ mode: 'room', set: 'hill' }); },
+  bind() {
+    moment([
+      ['4:00. The steepest street in town.', 3600, () => { stage({ mode: 'room', set: 'hill' }); }],
+      ['Your friends have longboards. Nobody has a helmet.', 4200],
+      ['You know you could fall. You’ve seen someone fall.', 4400, () => { ST.showSay = true; dirty(); }],
+      ['Your heart pounds. It’s the most alive you’ve felt all day.', 5000, () => { ST.mode = 'stop'; placeOverlays(); dirty(); }]
+    ], EYECFG.hill, () => pass());
+    const showHard = () => { $('#hardWrap').innerHTML = hard ? HARDTXT : ''; if (hard) reveal($('#hardBox')); };
+    bindHard(showHard); showHard();
+  } });
+
+S.push({ id: 'novel2', part: 3, name: 'Novelty: two sides', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'novelty seeking')}<h2>Novelty seeking: two sides</h2>
+  <p class="key">The pull toward the new is how we leave the nest.</p>
+  ${twoSides('Courage and adventure. Openness to change, and the push to leave home and explore. Siegel notes that never taking risks can be more dangerous.', 'Thrill drowns out risk: speeding, a dare, staying up all night before a test, a cruel post a college sees later.')}
+  <div class="try" id="q"></div>
+  <div id="got" hidden>${deeper(`<p>“Don’t do it” on its own rarely does it. Living well, Siegel says, is less about only blocking impulses and more about reaching for positive goals that truly mean something to you.</p><p>Siegel also names a tension to hold: the new is enriching, but sticking with one hard passion, an instrument, a language, a sport, takes steady focus. Holding both is part of the work of these years.</p>`)}</div>`,
+  enter() { stage({ mode: 'stop', set: 'hill', eyes: 'teen', say: 1, lit: EYECFG.hill.teen.lit }); },
+  bind() { quiz($('#q'), 'You’re the grown-up. Your teen craves speed and thrills. What does the book suggest?', [
+    ['Channel it: find a safer way to get the same thrill, with the right gear.', 'Yes. Siegel says there’s nothing wrong with the drive; the job is to channel it. He and his son raced long skateboards down closed parking garages, in helmets and hard gloves. Fast sports like running, cycling or skiing are outlets too.', true],
+    ['Ban it. The thrill is the problem.', 'Siegel warns that shutting down all experimenting backfires: teens become disillusioned and disconnected.'],
+    ['Let it slide and say nothing.', 'Risky behavior with no consequence tends to repeat itself. Siegel suggests channeling it instead.']
+  ], () => { got(); pass(); }); } });
+
+S.push({ id: 'animals', part: 3, name: 'Extra: not just humans', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: not just humans</h2>${extraNote}
+  <p class="key">Which of these animals have a teenage stage? Tap all you think do, then check.</p>
+  <div class="chips" id="an">${['Dogs', 'Cheetahs', 'Parrots', 'Finches', 'Hyenas', 'Dolphins', 'Elephants', 'Horses', 'Otters'].map((a) => `<button type="button" class="opt" aria-pressed="false">${a}</button>`).join('')}</div>
+  <div class="row"><button type="button" class="btn" id="chk">Check</button></div>
+  <div id="got" hidden><div class="aha"><b>All of them</b><p>Scientists see a distinct adolescent stage in dogs, cheetahs, parrots and finches, which suggests it’s written into our genes. Across species, the young lose some fear of risk and find new pleasure in it: it pushes young birds out of the nest and hyenas out of the den, and moves dolphins, elephants, horses and otters into groups of peers.</p></div>
+  <p>One more: young elephants with no grown males around can run wild and destructive. Siegel’s point for people: teens cut off from every grown-up aren’t better off.</p></div>`,
+  enter() { stage({ mode: 'brain', lit: { reward: 1 }, open: 1 }); },
+  bind() {
+    screenEl.querySelectorAll('#an .opt').forEach((b) => (b.onclick = () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+    $('#chk').onclick = () => { screenEl.querySelectorAll('#an .opt').forEach((b) => b.classList.add('yes')); got(); };
+  } });
+
+S.push({ id: 'create', part: 3, name: '11:30, bed', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'creative explorations')}<h2>11:30, lights out</h2>
+  <p class="key">The remodel lets teens think in new, big-picture ways, and big questions come with it.</p>
+  <div class="try" id="pc">${pacedBox('Still fifteen. One line at a time.', 'Lie down')}</div>
+  <div id="sw" hidden><p><b>Now replay it.</b> Flip between the two, and watch the brain in the corner.</p>${eyesBox()}</div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>A fifteen-year-old isn’t a ten-year-old plus five years. Teens can think in abstract ways a ten-year-old can’t even imagine. Siegel says this is when we first know that we know.</p></div>
+  ${deeper(`<p>Siegel names three sources of this creative power: abstract, big-picture thinking; the stronger reward drive; and the pull toward the new. They work best blended with steady study, so knowledge feeds new ideas.</p><p>Teens also start acting differently with different groups, often without noticing. Siegel remembers feeling split into many people at about fourteen, confused about who he really was.</p>`)}</div>`,
+  enter() { stage({ mode: 'room', set: 'night' }); },
+  bind() { moment([
+    ['11:30. Lights out, but your mind is wide awake.', 3800, () => { stage({ mode: 'room', set: 'night' }); }],
+    ['Who am I, really? Not who my parents think. Not who my friends think.', 5000],
+    ['Why do grown-ups pretend everything’s fine?', 4200],
+    ['What should the world be like?', 4200],
+    ['The questions feel huge, and a little thrilling.', 4600, () => { ST.mode = 'stop'; placeOverlays(); dirty(); }]
+  ], EYECFG.night, () => pass()); } });
+
+S.push({ id: 'create2', part: 3, name: 'Creative: two sides', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'creative explorations')}<h2>Creative explorations: two sides</h2>
+  <p class="key">Questioning everything is how new ideas are born.</p>
+  ${twoSides('Imagination and new ideas. Questioning how things are done, and seeing the ordinary as extraordinary.', 'Who am I? An identity crisis, no sense of direction, and disappointment when admired grown-ups turn out to be just people.')}
+  <div class="try" id="q"></div>
+  <div id="got" hidden>${deeper(`<p>Not every exploration is easy for a grown-up to understand or accept. Siegel’s advice to both sides: keep your eye on the inner drive to create, and it helps you stay present for the journey.</p>`)}</div>`,
+  enter() { stage({ mode: 'stop', set: 'night', eyes: 'teen', lit: EYECFG.night.teen.lit, beads: 1, scaf: 1 }); },
+  bind() { quiz($('#q'), 'You’re the grown-up. Your teen has gone quiet and inward, full of big questions. What does the book suggest?', [
+    ['Let them be who they are right now, and stay open for when they want to talk.', 'Yes. A young adult once advised Siegel: teens change a lot, so let them be who they are in that moment, not who you expect them to be.', true],
+    ['Tell them to cheer up and smile.', 'Their new inner world can feel overwhelming. Pushing for the old smile skips right past it.'],
+    ['Give them the right answers so they stop worrying.', 'Questioning old ways and finding new ones is the very work of these years, Siegel says. Your answer can be one view, not the last word.']
+  ], () => { got(); pass(); }); } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, 'The new pulls hard and big questions open up: novelty seeking and creative explorations, each with two sides.'),
+  enter() { stage({ mode: 'brain', ess: 1 }); BK && BK.finish(3, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 4: the remodel, and grown-ups ---------------- */
+S.push({ id: 'build', part: 4, name: 'Trim, then speed up', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'under construction')}<h2>Trim, then speed up</h2>
+  <p class="key">The teen brain trims what it doesn’t use and speeds up what it keeps.</p>
+  <p>Childhood grows far more connections than we need. In the teens the brain <b>prunes</b> them: use it or lose it. Then it wraps the ones that stay in <b>myelin</b>, a coating that makes signals run faster and in step.</p>
+  <div class="row mv"><button type="button" class="btn" id="bP">Prune</button><button type="button" class="btn ghost" id="bM">Add myelin</button></div>
+  <p class="fb" id="mfb" role="status"></p>`,
+  enter() { stage({ mode: 'brain', beads: 1, lit: { cortex: 0.5 } }); },
+  bind() {
+    let p = false;
+    $('#bP').onclick = () => { ST.keep = [0, 1, 2]; ST.prune = 1; p = true; $('#mfb').textContent = 'Half the connections fade: the ones not being used.'; dirty(); };
+    $('#bM').onclick = () => { if (!p) { $('#mfb').textContent = 'Prune first: myelin goes on the connections that stay.'; return; } ST.myelin = 1; $('#mfb').textContent = 'The kept connections get a coat, and the signals speed up.'; dirty(); pass(); };
+  } });
+
+S.push({ id: 'build2', part: 4, name: 'Different, then linked', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'under construction')}<h2>Different, then linked</h2>
+  <div class="aha"><b>That’s Chapter 1’s river</b><p>Pruning makes the brain’s parts more different and specialized. Myelin links them. Different and linked: the brain is becoming more integrated.</p></div>
+  <p>While the remodel runs, the front’s jobs, like balancing feelings, planning and empathy, get knocked offline more easily by big feelings and by friends: Chapter 3’s flipped lid, more likely during construction. Siegel’s advice to both sides: cut yourselves some slack.</p>
+  <div class="try" id="q"><b>Checkpoint: pruning or myelin?</b><div id="qs"></div></div>
+  <div id="got" hidden>${deeper(`<p>Pruning is shaped by experience, and stress makes it stronger. When stress runs high it can trim more than it should. If a teen’s mood or thinking stays stuck in chaos or rigidity for a long time, it may be more than ordinary teen intensity, and Siegel advises a good evaluation with an open mind.</p><p>Girls and boys remodel different areas at different times, and end up in much the same place.</p>${softLine}`)}</div>`,
+  enter() { stage({ mode: 'brain', beads: 1, keep: [0, 1, 2], prune: 1, myelin: 1, lit: { cortex: 0.5, front: 0.6 }, scaf: 1 }); },
+  bind() { sortRows($('#qs'), [
+      ['Trims connections that aren’t used', 0, 'Pruning.', 'That’s the trimming one.'],
+      ['Wraps kept connections so signals run faster', 1, 'Myelin.', 'That’s the coating one.'],
+      ['Makes parts more different and specialized', 0, 'Pruning: differentiation.', 'Which one carves out separate parts?'],
+      ['Links the parts together', 1, 'Myelin: linkage.', 'Which one connects?']
+    ], ['Pruning', 'Myelin'], () => { got(); pass(); }); } });
+
+S.push({ id: 'prune', part: 4, name: 'Extra: prune it yourself', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: prune it yourself</h2>${extraNote}
+  <p class="key">Pick two things a teen spends real time on. Then see what the brain keeps.</p>
+  <div class="chips" id="act">${['Music', 'A sport', 'Drawing', 'A new language', 'Building things', 'Cooking'].map((a, i) => `<button type="button" class="opt" aria-pressed="false" data-g="${i}">${a}</button>`).join('')}</div>
+  <div class="row"><button type="button" class="btn" id="go" disabled>Prune</button></div>
+  <p class="small">A picture, not a count: the books give no numbers here.</p>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>Because experience decides what stays, Siegel notes that a musical skill is best started before adolescence ends, and a future Olympic champion should start the sport before adolescence begins.</p></div>
+  <p>Siegel’s course compares it to a garden: where everything grows, you can’t walk through it. Pruning clears the paths. And attention is the gardener: whatever you keep putting it on grows stronger.</p></div>`,
+  enter() { stage({ mode: 'brain', beads: 1, lit: { cortex: 0.5 } }); },
+  bind() {
+    const sel = [];
+    screenEl.querySelectorAll('#act .opt').forEach((b) => (b.onclick = () => {
+      const g = +b.dataset.g, k = sel.indexOf(g);
+      if (k >= 0) sel.splice(k, 1); else { if (sel.length === 2) { const old = sel.shift(); screenEl.querySelector(`#act .opt[data-g="${old}"]`).setAttribute('aria-pressed', 'false'); } sel.push(g); }
+      b.setAttribute('aria-pressed', String(sel.includes(g))); $('#go').disabled = sel.length < 2;
+      ST.keep = null; ST.prune = 0; ST.myelin = 0; dirty();
+    }));
+    $('#go').onclick = () => { ST.keep = sel.slice(); ST.prune = 1; later(() => { ST.myelin = 1; dirty(); }, RM ? 0 : 1600); dirty(); got(); };
+  } });
+
+S.push({ id: 'adults', part: 4, name: 'Grown-ups too', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'for grown-ups too')}<h2>Adol-ESSENCE is adult essence</h2>
+  <p class="key">The four teen powers are what keep grown-ups alive too.</p>
+  <p>Many adults Siegel sees feel stuck, empty and bored: the same things over and over, alone, flat. In ESSENCE terms, they’ve lost the four. He even wonders whether a teen’s energy annoys some grown-ups because it reminds them of what they lost.</p>
+  ${propLine('That last one is Siegel’s hunch, not a finding.')}
+  <div class="try" id="q"><b>How would each power look in grown-up life?</b><div id="qs"></div></div>
+  <div id="got" hidden>${deeper(`<p><b>Siegel’s candle.</b> If you think you’re only the wax, a self that is only a body, you never light. If you think you must be the brightest candle, every other flame becomes a threat. But we’re both the wax and the flame: lighting someone else’s candle costs you nothing and makes the world brighter.</p><p>He offered this picture to high school students and their families.</p><p><b>Eudaimonia.</b> The Yes Brain calls the goal a lasting good life of meaning, connection and calm balance, which comes from honoring your own inner spark.</p><p>Siegel ends <i>Brainstorm</i> by asking us to carry the ESSENCE through life, as part of a self that’s both a me and a we (MWe, Chapter 26).</p>`)}</div>`,
+  enter() { stage({ mode: 'brain', ess: 1 }); ST.essOn = [0, 0, 0, 0]; },
+  bind() { sortRows($('#qs'), [
+    ['Feel fully alive, not just in your teens', 0, 'Emotional spark.', 'Which one is about feeling?'],
+    ['Brainstorm with others; find deep friendship', 1, 'Social engagement.', 'Which one is about other people?'],
+    ['Make life an adventure; find something new in each day', 2, 'Novelty seeking.', 'Which one is about the new?'],
+    ['Bring fresh ideas to the world’s problems', 3, 'Creative explorations.', 'Which one is about new thinking?']
+  ], ['Spark', 'Social', 'Novelty', 'Creative'], () => { ST.essOn = [1, 1, 1, 1]; dirty(); got(); pass(); }, (i) => { ST.essOn[[0, 1, 2, 3][i]] = 1; dirty(); }); } });
+
+S.push({ id: 'relight', part: 4, name: 'Extra: relight', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: relight your own</h2>${extraNote}
+  <p class="key">Which of the four have dimmed for you as a grown-up? Tap to dim them. Nothing is saved.</p>
+  <div class="lamps" id="lp">${ESS.map((q, i) => `<button type="button" aria-pressed="false" data-i="${i}"><i></i><span><b>${q.name}</b>${q.plain}</span></button>`).join('')}</div>
+  <div id="rl" hidden><p><b>Pick one to relight this week.</b></p><div class="chips" id="rc"></div><p class="fb" id="rfb" role="status"></p></div>
+  <div class="aha"><b>Next time a teen gets on your nerves</b><p>Siegel suggests using a strong reaction to a teen as a cue to look inward: what is it stirring up in you?</p></div>`,
+  enter() { stage({ mode: 'brain', ess: 1 }); },
+  bind() {
+    const LINE = ['Let the spark that makes you feel alive back in. It isn’t only for teens.', 'Use other people to brainstorm, and look for deep, sustaining friendships.', 'Make life an adventure: find the unique in an ordinary day.', 'Let new thinking loose on a real problem, big or small.'];
+    const draw = () => {
+      const dim = ESS.map((_, i) => !ST.essOn[i]); $('#rl').hidden = !dim.some(Boolean);
+      $('#rc').innerHTML = ESS.map((q, i) => (dim[i] ? `<button type="button" class="opt" data-i="${i}">${q.name}</button>` : '')).join('');
+      screenEl.querySelectorAll('#rc .opt').forEach((b) => (b.onclick = () => { const i = +b.dataset.i; ST.essOn[i] = 1; dirty(); $('#rfb').textContent = 'Relit: ' + LINE[i]; screenEl.querySelector(`#lp button[data-i="${i}"]`).setAttribute('aria-pressed', 'false'); draw(); reveal($('#rfb')); }));
+    };
+    screenEl.querySelectorAll('#lp button').forEach((b) => (b.onclick = () => { const i = +b.dataset.i, off = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(off)); ST.essOn[i] = off ? 0 : 1; dirty(); $('#rfb').textContent = ''; draw(); }));
+  } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, 'Trim what isn’t used, speed up what’s kept, and keep the four powers alive at any age.'),
+  enter() { stage({ mode: 'brain', ess: 1, keepEss: 1 }); BK && BK.finish(4, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 5: the challenge and the wrap-up ---------------- */
+const MOMENTS = [
+  { who: 'The low-slung pants', t: () => 'A teen you know turns up with pants worn way down low. You ask why, kindly. “To be like everyone else who’s trying to be different.”', q: [1, 3], qfb: 'Social engagement: being like the group. Creative explorations too: trying to be different. Either counts.', set: 'lunch',
+    r: [['Ask with curiosity and respect, as you just did, and listen.', 'Yes. That’s what Siegel did with a teen patient. Teens need their peers, and their efforts to be different are part of how our species adapts.', true], ['Tell them it looks ridiculous.', 'That shuts the conversation down. Siegel asked with curiosity and respect.'], ['Ignore it. It’s just a phase.', 'Siegel did more: he showed curious, respectful interest.']] },
+  { who: 'The cliff', t: () => 'Your nephew, thirteen, is at sea cliffs with six other boys. A local boy jumps, then one by one, they all do. Nobody tells him how to land.', q: [2, 1], qfb: 'Novelty seeking, with social engagement driving it. Asked later if he’d have jumped alone, the real boy, Benji, said absolutely not.', set: 'hill',
+    r: [['Be, or find, a trusted grown-up who goes along and shows them how to do it safely.', 'Yes. Siegel hopes for grown-ups who support teens’ risk-taking while keeping the danger down. Benji landed badly and broke his leg; nobody had told him to bend his legs as he hit the water.', true], ['Forbid cliffs, forever.', 'Shutting down all experimenting tends to backfire, Siegel warns.'], ['Trust the group to work it out.', 'A group of friends can be wise, and it can also lead you off a cliff. Siegel’s answer: grown-ups in the mix.']] },
+  { who: 'The planned stunt', t: () => (hard ? 'A seventeen-year-old plans for a long time to bring hard liquor to a party at her school director’s house and get his daughter drinking too. She knows what might happen. The fun seems too good to turn down. She ends up in the hospital, and then expelled.' : 'A seventeen-year-old plans for a long time to pull off a stunt at a party at her school director’s house, under his nose. She knows what might happen. The fun seems too good to turn down.'), q: [2, 1], qfb: 'Novelty seeking, hyperrational style: planned, not impulsive. Social engagement too: she kept picturing her friends’ reaction.', set: 'night',
+    r: [['Help her tune in to her gut and heart about the downside, and to what she really values.', 'Yes. That was Siegel’s work with Katey: her choice was planned and reward-driven, so the work was hearing her gut and heart.', true], ['Teach her to stop acting on impulse.', 'She didn’t act on impulse: she planned it long in advance. Siegel calls that hyperrational.'], ['Show her frightening facts about what could happen.', 'She already knew the risks. Teens usually do.']] },
+  { who: 'The neutral comment', t: () => 'You make a comment you think is perfectly neutral. Your teen reacts as if you’d attacked them.', q: [0], qfb: 'Emotional spark: a neutral face can set off a teen’s alarm.', set: 'kitchen',
+    r: [['Take a breath, remember a plain face can read as hostile, and later talk about what each of you meant and heard.', 'Yes. Siegel says knowing this helped him understand his own teens’ reactions to his “neutral” comments.', true], ['Punish the tone.', 'That answers an alarm with more alarm. Siegel started with understanding.'], ['Stop commenting at all.', 'Silence closes the lines Siegel says to keep open.']] },
+  { who: 'The boy who stopped smiling', t: () => 'A boy who smiled all the time as a child turns grumpy, inward and thoughtful in his early teens. His father asks why he doesn’t smile anymore. He can’t answer.', q: [3, 0], qfb: 'Creative explorations: a new awareness of himself and the world, which felt overwhelming. Emotional spark counts too.', set: 'night',
+    r: [['Let him be who he is right now, and stay close.', 'Yes. And the boy? He was Dan Siegel himself. He grew up to write the book this chapter comes from.', true], ['Insist on the old cheerful kid.', 'His new inner world was overwhelming. Let teens be who they are in that moment.'], ['Leave him alone until he grows out of it.', 'Letting him be isn’t leaving: the line stays open.']] },
+  { who: 'The anti-smoking ads', t: () => 'Health campaigns tried to stop teens smoking with medical facts and frightening pictures, like graveyards. Nothing changed.', q: [3, 2], qfb: 'Creative explorations: pushing back on grown-ups’ ways. Novelty seeking too: the teen brain gets hooked more easily.', set: 'lunch',
+    r: [['Tell teens the cigarette companies’ owners were manipulating them, for money.', 'Yes. That’s what worked, and teen smoking dropped. It gave teens a positive value to stand for: not being manipulated by grown-ups out to get rich.', true], ['Bigger, scarier pictures.', 'Fear and facts were exactly what didn’t work.'], ['Stricter rules and punishments.', '“Don’t do it” doesn’t do it, Siegel says. What worked appealed to a positive value.']] }
+];
+S.push({ id: 'challenge', part: 5, name: 'Read the moment', next: 'Next', gate: true,
+  html: () => `${ptag(5)}<h2>Challenge: read the moment</h2>
+  <p class="key">Six moments from Siegel’s books. Spot the power that’s showing, then choose what helps.</p>
+  ${hardSwitch()}
+  <div class="tally" id="tal">${MOMENTS.map((m, i) => `<span data-i="${i}">${i + 1}</span>`).join('')}</div>
+  <div id="mbox"></div>`,
+  enter() { stage({ mode: 'room', set: 'lunch' }); },
+  bind() {
+    let k = 0;
+    const show = () => {
+      const m = MOMENTS[k], box = $('#mbox');
+      stage({ mode: 'room', set: m.set });
+      box.innerHTML = `<div class="moment"><p class="mn">Moment ${k + 1} of 6: ${m.who}</p><p>${m.t()}</p></div>
+       <div class="try"><b>Which power is showing? Tap one or more.</b><div class="qual">${ESS.map((q, i) => `<button type="button" class="opt" aria-pressed="false" data-i="${i}">${q.name}</button>`).join('')}</div>
+       <div class="row"><button type="button" class="btn" id="qchk" disabled>Check</button></div><p class="fb" id="qfb" role="status"></p></div>
+       <div class="try" id="rq" hidden></div><div class="row" id="nx" hidden><button type="button" class="btn" id="nxb">${k < 5 ? 'Next moment' : 'Finish the challenge'}</button></div>`;
+      const sel = new Set();
+      box.querySelectorAll('.qual .opt').forEach((b) => (b.onclick = () => { const i = +b.dataset.i; if (sel.has(i)) sel.delete(i); else sel.add(i); b.setAttribute('aria-pressed', String(sel.has(i))); $('#qchk').disabled = !sel.size; }));
+      $('#qchk').onclick = () => {
+        const hit = m.q.some((i) => sel.has(i));
+        box.querySelectorAll('.qual .opt').forEach((b) => { b.disabled = true; if (m.q.includes(+b.dataset.i)) b.classList.add('right'); });
+        $('#qchk').hidden = true; $('#qfb').textContent = (hit ? 'Yes. ' : 'The book’s answer: ') + m.qfb;
+        $('#rq').hidden = false; quiz($('#rq'), 'What helps, according to the book?', m.r, () => { $('#nx').hidden = false; screenEl.querySelector(`#tal span[data-i="${k}"]`).classList.add('done'); reveal($('#nx')); });
+        reveal($('#rq'));
+      };
+      $('#nxb').onclick = () => { if (k < 5) { k++; show(); reveal($('#mbox'), true); } else { $('#nx').hidden = true; got('fin'); pass(); } };
+    };
+    $('#mbox').insertAdjacentHTML('afterend', `<div id="fin" hidden><div class="aha"><b>All six read</b><p>Every moment had a power with two sides, and every helpful move kept the teen connected to a grown-up.</p></div></div>`);
+    bindHard(() => { const t = screenEl.querySelector('.moment p:not(.mn)'); if (t) t.textContent = MOMENTS[k].t(); });
+    show();
+  } });
+
+S.push({ id: 'back', part: 5, name: 'Back to the morning', next: 'Next', gate: true,
+  html: () => `${ptag(5)}<h2>Back to the morning</h2>
+  <p class="key">${word ? `This morning you picked one word for being fifteen: <span class="word">${esc(word)}</span>.` : 'This morning you could have picked one word for being fifteen. Pick one now, in your head.'}</p>
+  <div class="try" id="q"><b>Look at it again through the four. Which power does it hold?</b>
+   <div class="chips" id="wq">${ESS.map((q) => `<button type="button" class="opt" aria-pressed="false">${q.name}</button>`).join('')}<button type="button" class="opt" aria-pressed="false">None of them</button></div><p class="fb" id="wfb" role="status"></p></div>
+  <div id="got" hidden><div class="try" id="pc">${pacedBox('One last moment. One line at a time.', 'Close your eyes')}</div>${softLine}</div>`,
+  enter() { stage({ mode: 'room', set: 'bed' }); },
+  bind() {
+    screenEl.querySelectorAll('#wq .opt').forEach((b, i) => (b.onclick = () => {
+      screenEl.querySelectorAll('#wq .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#wfb').textContent = i < 4 ? `${ESS[i].name}. Whatever that year was like, that power had a bright side too, even if it was hard to see then.` : 'That’s fine. Some years feel like none of them. Every teen still had all four, waiting.';
+      reveal($('#wfb')); got();
+    }));
+    paced($('#pc'), [['The day is over. You close your eyes.', 3800], ['When you open them, you’re you again, grown-up brain and all.', 4600], ['But now you remember what fifteen felt like from the inside.', 4800]], () => pass());
+  } });
+
+S.push({ id: 'say', part: 5, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Say it in your own words</h2>
+  <p class="key">Explain ESSENCE to a friend who has never heard of it: the four powers, and a bright side and a shadow side of each.</p>
+  <textarea class="say" id="say" aria-label="Your explanation"></textarea>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <p class="fb" id="cFb" role="status"></p>
+  <p class="small">Nothing you type is saved or sent.</p>`,
+  enter() { stage({ mode: 'brain', ess: 1, labels: 0 }); },
+  bind() { $('#cmp').onclick = () => { $('#cFb').innerHTML = '<b>The book:</b> from about 12 to 24 the brain is remodeling, and that sets up four qualities, ESSENCE. Emotional spark: passion and vitality, or moodiness. Social engagement: connection, or peer pressure. Novelty seeking: courage and adventure, or thrills that drown out risk. Creative explorations: imagination, or an identity crisis. The job is to support the bright sides, and grown-ups need all four too. How close was yours?'; reveal($('#cFb')); }; } });
+
+const WEEK = {
+  teen: 'Pick an easy moment with a teen: a drive, a walk, a snack. Ask, with real curiosity, about something new they’re into, or trade one word each for your teenage years. Listen for the bright side before you mention any shadow. If a comment lands wrong, take a breath and keep the line open.',
+  self: 'Sit quietly with the fifteen-year-old you were. Which of the four powers did that teen have most? What did they need to hear? Say it to them, kindly. Siegel says a younger part of us lives on inside, still needing to be seen, safe, soothed and secure.'
+};
+S.push({ id: 'wrap', part: 5, name: 'Wrap-up', next: 'Your week', gate: false,
+  html: () => `${ptag(5)}<h2>What you now know</h2>
+  ${layer(1)}<p>The teenage brain isn’t broken: it’s being remodeled, and that brings four powers, each with a bright side and a shadow side.</p>
+  ${layer(2)}<p>From about 12 to 24 the lower brain runs hot, the front is under construction, and the cortex is pruned and sped up. That sets up ESSENCE: emotional spark, social engagement, novelty seeking, creative explorations.</p>
+  ${layer(3)}<ul class="take"><li>A plain face can set off a teen’s alarm.</li><li>Friends tip the scale, and teens still need grown-ups.</li><li>Teens know the risks; the reward drive makes the pros weigh more.</li><li>Abstract thinking switches on, and big questions with it.</li><li>The myths, corrected: it’s mainly the brain, not hormones; these years build courage; the goal is interdependence.</li></ul>
+  ${deeper(`<p>This chapter comes mostly from Siegel’s <i>Brainstorm</i>, written for teens and the grown-ups around them. It has four parts: the essence of adolescence, the brain, relationships and attachment, and staying present through changes like romance, leaving home and coming back. Between them sit Mindsight Tools to practice.</p>`, 'Go deeper: where this comes from')}`,
+  enter() { stage({ mode: 'brain', ess: 1, scaf: 1, labels: 1 }); } });
+
+S.push({ id: 'end', part: 5, name: 'Your week', next: null, gate: false,
+  html: () => `${ptag(5)}<h2>Your week</h2>
+  <p class="key">Take one power into a real conversation.</p>
+  <div class="wk"><b>Your week: one ESSENCE-friendly talk</b>
+   <div class="seg" id="wseg"><button type="button" aria-pressed="false" data-w="teen">With a teen</button><button type="button" aria-pressed="false" data-w="self">With my teenage self</button></div>
+   <p id="wx" class="small">Pick one.</p>
+   <div class="row" id="wrow" hidden><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+   <p class="fb" id="wfb" role="status"></p>
+   <div class="picbox" id="pic" hidden><img id="picImg" alt="Your ESSENCE talk for this week, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div></div>
+  ${softLine}
+  <p class="bridge">Teens need grown-ups who keep the line open. So what does discipline look like, at fifteen or at four?</p>
+  <div class="go2"><a class="btn" href="17-parenting.html" data-turn="next" data-num="17" data-title="Whole-Brain Parenting and Discipline">Next: Chapter 17 ${ARR}</a><a class="link" href="sources.html#ch16" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { stage({ mode: 'brain', ess: 1, scaf: 1 }); BK && BK.finish(5); },
+  bind() {
+    let w = null;
+    screenEl.querySelectorAll('#wseg button').forEach((b) => (b.onclick = () => { w = b.dataset.w; screenEl.querySelectorAll('#wseg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('#wx').className = ''; $('#wx').textContent = WEEK[w]; $('#wrow').hidden = false; $('#pic').hidden = true; $('#wfb').textContent = ''; reveal($('#wrow')); }));
+    $('#wcp').onclick = async () => { if (!w) return; const txt = `My ESSENCE talk this week (${w === 'teen' ? 'with a teen' : 'with my teenage self'})\n${WEEK[w]}\nFrom Understanding Your Mind, Chapter 16: The Teenage Brain`;
+      try { await navigator.clipboard.writeText(txt); $('#wfb').textContent = 'Copied. Paste it wherever you keep your plans.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { if (!w) return; const u = await picture(w); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; word = ''; go(0); };
+  } });
+
+/* the picture of your talk for the week, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrap(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture(w) {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#A9D6CB'; g.font = "400 34px 'Atkinson Hyperlegible', Arial, sans-serif"; g.fillText('My ESSENCE talk this week', 80, 130);
+  g.fillStyle = '#F6F1E7'; g.font = '700 78px Alegreya, Georgia, serif'; g.fillText(w === 'teen' ? 'With a teen' : 'With my teenage self', 80, 240);
+  ESS.forEach((q, i) => { const x = 80 + i * 235; g.fillStyle = '#E0B65A'; g.beginPath(); g.arc(x + 30, 345, 30, 0, TAU); g.fill(); g.fillStyle = '#1E4D47'; g.font = '700 26px Alegreya, Georgia, serif'; g.textAlign = 'center'; g.fillText(q.k, x + 30, 354); g.textAlign = 'left'; g.fillStyle = '#EEE8DC'; g.font = "400 22px 'Atkinson Hyperlegible', Arial, sans-serif"; wrap(g, q.name, x, 410, 200, 28); });
+  g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 500); g.bezierCurveTo(330, 450, 600, 560, 1000, 495); g.stroke();
+  g.fillStyle = '#F6F1E7'; g.font = "400 40px 'Atkinson Hyperlegible', Arial, sans-serif"; wrap(g, WEEK[w], 80, 600, W - 160, 58);
+  g.fillStyle = '#B9C2BE'; g.font = "400 24px 'Atkinson Hyperlegible', Arial, sans-serif"; g.fillText('From Understanding Your Mind, Chapter 16: The Teenage Brain', 80, H - 70);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; [1, 2, 3, 4, 5].forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  const hint = $('#hint'); hint.textContent = ST.mode === 'brain' ? 'Drag to turn the brain.' : 'Drag the corner to turn the brain.';
+  hint.style.opacity = ['gist', 'shape', 'spark'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => { placeOverlays(); dirty(); }, RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(92, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; placeOverlays(); dirty(); } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } }
+  const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+  let moving = isDirty; isDirty = false;
+  const e1 = (o, k, target, r) => { const d = target - o[k]; if (Math.abs(d) > 0.001) { o[k] += d * kk(r); moving = true; } else o[k] = target; };
+  PARTS.forEach((p) => e1(sm.lit, p, ST.lit[p], 4));
+  e1(sm, 'open', ST.open, 3); e1(sm, 'scaf', ST.scaf, 3); e1(sm, 'prune', ST.prune, 1.1); e1(sm, 'myelin', ST.myelin, 1.1); e1(sm, 'ess', ST.ess, 3);
+  e1(sm, 'teen', ST.eyes === 'teen' ? 1 : 0, 4); e1(sm, 'adult', ST.eyes === 'adult' ? 1 : 0, 4); e1(sm, 'night', ST.set === 'night' ? 1 : 0, 3);
+  for (let i = 0; i < 4; i++) e1(sm.essOn, i, ST.essOn[i], 3);
+  if (X.ready) { if (moving || tw.length || X.anim()) X.render(dt); }
+  else if (moving) drawFlat();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); dirty(); if (['gist', 'shape', 'spark'].includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+</body>
+</html>

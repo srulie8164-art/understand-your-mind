@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Me and We</title>
+<meta name="claude:search" content="The closing page of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Me and We. The book's 3D tools come off a shelf and link into a ring, each keeping its own shape and colour. Tap one to open its chapter, pick one for this week, and get a fourteen-week practice plan (Chapter 0 to 13) to copy or keep as a picture, with links to Part 2 (go deeper) and Part 3 (for therapists and professionals).">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Closing page. The full-screen layout itself lives in style.css (body.lesson.full); these rules are copied from Chapter 13, Case Lab. */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+.full .scene{transition:background-color 1.2s}
+.scene.night{background:#16233A}
+@media (prefers-reduced-motion:reduce){.full .scene{transition:none}}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab.place{border-color:var(--line);color:var(--ink)}
+.lab.here{border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 12px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn svg{width:20px;height:20px}
+.wbtn[aria-expanded=true],.wbtn[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(370px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.gloss dd small{color:var(--soft)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(18px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.full .scene canvas{z-index:1}
+
+/* thoughts: the guide's moves, tapped right in the scene */
+#thoughts{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.th{position:absolute;left:0;top:0;pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px 6px 9px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 14px/1.15 var(--tf);cursor:pointer;box-shadow:0 4px 12px rgba(27,36,34,.14);white-space:nowrap}
+.th svg{width:22px;height:22px;flex:none}
+.th[aria-pressed=true]{background:var(--band);color:#F6F1E7;border-color:var(--band)}
+.th.book{border-color:var(--clay);box-shadow:0 0 0 3px rgba(194,96,58,.35)}
+.th.wz{min-width:92px;justify-content:center}
+.th.nb{border-style:dashed}
+.bub{position:absolute;left:0;top:0;pointer-events:none;max-width:min(260px,70%);background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px;font:700 15px/1.35 var(--hf);box-shadow:0 4px 12px rgba(27,36,34,.12);white-space:normal}
+.bub.you{border-color:var(--head);border-radius:16px 16px 4px 16px}
+.night .bub{box-shadow:none}
+/* the carousel: one big tool at a time */
+.car{position:absolute;z-index:5;left:0;top:0;pointer-events:none}
+.car>*{pointer-events:auto}
+.carnav{position:absolute;top:38%;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px rgba(27,36,34,.14)}
+.carnav svg{width:24px;height:24px}
+.carnav.l{left:10px}.carnav.r{right:10px}
+.carbar{position:absolute;left:10px;right:10px;bottom:10px;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(27,36,34,.14)}
+.carbar .cn{display:flex;align-items:baseline;gap:8px;margin:0}
+.carbar .cn b{font:700 19px/1.2 var(--hf);color:var(--head)}
+.carbar .cn small{font-size:13px;color:var(--soft);white-space:nowrap}
+.carbar .cl{margin:4px 0 8px;font-size:14px;line-height:1.4}
+.carbar .row{margin-top:0;gap:8px}
+.carbar .btn{min-height:44px;padding:8px 18px;font-size:16px}
+.carbar .link{min-height:44px}
+.carbig{position:absolute;inset:0 0 auto 0;display:none;place-items:center;color:var(--head)}
+.carbig svg{width:min(42%,180px);height:auto}
+.no3d .carbig{display:grid;background:var(--paper);border-radius:0 0 18px 18px}
+.no3d .carbig svg{color:var(--head)}
+#thoughts.off .th{display:none!important}
+.cardots{display:flex;gap:4px;margin:0 0 6px}
+.cardots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.cardots i.on{background:var(--clay)}
+.picked{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.picked span{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border-radius:999px;padding:4px 12px 4px 8px;font:700 14px var(--tf);color:var(--head)}
+.picked svg{width:20px;height:20px}
+.cmp{margin:8px 0 12px}
+.cr{border-top:1px solid var(--line);padding:9px 0 8px}
+.cr:last-child{border-bottom:1px solid var(--line)}
+.cr h4{font:700 15px/1.2 var(--tf);color:var(--head);margin:0 0 5px;display:flex;justify-content:space-between;gap:10px}
+.cr p{font-size:15px;line-height:1.45;margin:0 0 3px}
+.cr .who{display:inline-block;min-width:68px;font:700 13px/1.4 var(--tf);color:var(--soft)}
+.cr .ok,.cr .no{font:700 13px/1.2 var(--tf);color:var(--head);white-space:nowrap}
+.cr .no{color:var(--claytext)}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:60px 12px 12px;gap:6px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,640px);height:min(100%,560px);touch-action:manipulation}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d #labels,.no3d #reset{display:none}
+.night .flatnote{color:#C9D3DF}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.round{display:inline-flex;align-items:center;gap:8px;font:700 13px/1.2 var(--tf);color:var(--head);background:var(--panel);border-radius:999px;padding:4px 12px;margin:0 0 10px!important}
+.round.nt{background:#16233A;color:#F6F1E7}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:15px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b,.ours p b,.mv p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.opt.soft{border-color:var(--head);border-style:dashed}
+.opt svg{color:var(--head)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chips .opt{width:auto;min-height:44px;padding:6px 12px 6px 9px;font-weight:700;font-size:15px}
+.chips .opt svg{width:22px;height:22px}
+.chips .opt.right{background:var(--panel)}
+.sure{display:none;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--panel)}
+.sure.on{display:block}
+.sure p{margin:0 0 6px!important;font:700 15px/1.3 var(--tf);color:var(--head)}
+.sure div{display:flex;flex-wrap:wrap;gap:6px}
+.sure button{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.mv{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+.mv.on{border-color:var(--head)}
+.mv>h3{display:flex;align-items:baseline;gap:8px;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 6px}
+.mv>h3 .n{font:700 22px/1 var(--hf);color:var(--clay)}
+.mv>p.q{font-weight:700;margin:4px 0 8px!important}
+.mv .opts{gap:6px}
+.mv .opt{min-height:44px;padding:8px 12px}
+.hintbtn{padding-left:0}
+.moment{font:700 clamp(17px,1.9vw,19px)/1.4 var(--hf);color:var(--ink);margin:6px 0 10px}
+.lines p{transition:opacity .4s}
+.lines p.wait{opacity:0}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.ours{border:1.5px dashed var(--clay);border-radius:12px;padding:10px 12px;margin:10px 0}
+.ours p{margin:0!important;font-size:15px}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pack{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;padding:0;list-style:none}
+.pack li{width:38px;height:38px;border-radius:10px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--line)}
+.pack li.in{border-style:solid;border-color:var(--head);color:var(--head);background:var(--panel)}
+.pack li svg{width:24px;height:24px}
+.qnum{font:700 13px/1.2 var(--tf);color:var(--soft);margin:0 0 6px!important}
+.order{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.order .opt{width:auto}
+.seq{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.seq li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 12px;border-radius:12px;background:var(--panel)}
+.seq li .n{font:700 20px/1 var(--hf);color:var(--clay)}
+.seq li b{color:var(--head)}
+.tally{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 14px;align-items:baseline}
+.tally dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.tally dd{margin:0}
+.mine{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:12px 0}
+.mine h3{font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.mine p{margin:0 0 6px!important}
+.look{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.look.on{border-color:var(--head)}
+.look h3{font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 6px}
+.look .seen{font-size:15px}
+@media (min-width:861px){.no3d .cap{top:auto!important;bottom:18px!important}}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.lines p{transition:none}}
+/* Closing page only */
+.ringbtns{position:absolute;inset:0;z-index:2;pointer-events:none}
+.rb{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:2px solid var(--c);background:var(--paper);color:var(--c);display:grid;place-items:center;padding:0;cursor:pointer;pointer-events:auto;transition:transform .9s cubic-bezier(.4,0,.2,1),border-color .9s,color .9s,opacity .6s}
+.rb svg{width:28px;height:28px}
+.rb.fz{border-color:#8F9C95;color:#8F9C95}
+.rb[aria-pressed=true]{background:var(--c);color:#F6F1E7}
+.ringsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.rb{transition:none}}
+.no3d .ringbtns{display:block}
+.ringbtns{display:none}
+.states{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.states .opt{flex:1 1 auto;min-width:92px;text-align:center}
+.tcard{border:1.5px solid var(--head);border-radius:16px;padding:12px 14px;margin:12px 0;background:var(--paper)}
+.tcard h3{display:flex;align-items:center;gap:10px;font:700 19px/1.2 var(--hf);color:var(--head);margin:0 0 4px}
+.tcard h3 svg{width:28px;height:28px;flex:none}
+.tcard p{margin:4px 0 8px}
+.chlist{list-style:none;padding:0;margin:8px 0 12px}
+.chlist li{border-top:1px solid var(--line)}
+.chlist li:last-child{border-bottom:1px solid var(--line)}
+.chlist a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 2px;color:var(--ink);text-decoration:none}
+.chlist a:hover b,.chlist a:focus-visible b{text-decoration:underline}
+.chlist .n{font:700 15px/1 var(--hf);color:var(--claytext);min-width:22px;text-align:right}
+.chlist svg{width:24px;height:24px;flex:none;color:var(--head)}
+.chlist b{font:700 16px/1.3 var(--tf);color:var(--head)}
+.chlist small{display:block;font-size:14px;color:var(--soft);font-weight:400}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips2 .opt{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;padding:6px 12px 6px 9px}
+.chips2 .opt svg{width:20px;height:20px}
+.plan{counter-reset:wk;list-style:none;padding:0;margin:8px 0}
+.plan li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.plan li .w{font:700 14px/1.6 var(--tf);color:var(--claytext);min-width:64px}
+.plan li.me{background:var(--mist,#DCE6E0);border-radius:10px;padding:7px 8px;border-top-color:transparent}
+.plan li.me .w{color:var(--head)}
+:root[data-theme=dark] .plan li.me{background:#1E3330}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .plan li.me{background:#1E3330}}
+.pic{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:10px 0 4px;-webkit-touch-callout:default}
+.endlinks{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.panel .mk{margin:22px 0 8px}
+/* phone check fixes for this page: every tap target at least 44 x 44 (the grip, Back, and links inside the lesson) */
+#back{min-width:44px}
+.inner a.link{display:inline-flex;align-items:center}
+@media(max-width:860px){
+  .full .grip{height:44px}
+  .full .inner{padding-top:0}
+  .full .panel.min{height:92px}
+  .full .panel.min .strip{top:44px}
+}
+/* a phone turned sideways: the lesson sits down the left side, full height, so the reading area isn't a sliver */
+@media (max-width:860px) and (max-height:500px) and (orientation:landscape){
+  .full .panel{left:10px;right:auto;top:10px;bottom:10px;width:min(400px,48vw);height:auto;border-radius:18px;border-width:1px;box-shadow:0 10px 28px rgba(27,36,34,.14)}
+  .full .panel.min{height:auto}
+  .full .grip,.full .panel.min .strip,.full .strip{display:none}
+  .full .panel.min .inner,.full .panel.min .foot{visibility:visible}
+  .full .inner{padding:14px 16px 18px}
+}
+
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Closing</small><span>Me and We</span></p>
+  <a class="pn" href="13-case-lab.html" data-turn="prev" data-num="13" data-title="Case Lab" aria-label="Previous: Chapter 13, Case Lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="14-attachment.html" data-turn="next" data-num="14" data-title="Attachment: How We Learn to Feel Safe" aria-label="Next: Chapter 14, Attachment: How We Learn to Feel Safe"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A wooden shelf holding a small 3D version of every tool in the book: a river, a triangle, a hand, a window, two halves, a wheel, a plane, a sifter, a puzzle, threads and a plate. The tools come off the shelf and stand apart, crowd into one heap, or form a ring linked by threads."></canvas>
+  <div id="labels"></div>
+  <div class="ringbtns" id="rbs"><svg class="ringsvg" id="rsvg" aria-hidden="true"></svg></div>
+  <div class="tools"><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn it. Tap a tool.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Me and We</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Closing page: Me and We =================
+   Uses the shared tools module from Chapter 13 (Case Lab) and the book's own three.js. Nothing is saved or sent anywhere.
+   Sources (codes stay in comments and on the Sources page): who we are is both me and we, a plural verb (AW-1114,
+   DM-2230, DM3S-0212); MWe honours each one's uniqueness while linking (AW-1118); an intraconnected identity links
+   inner and inter without losing integrity (CT-0011); integration honours differences while linking (WBC-0339);
+   integration is not fusion: embracing we doesn't require losing me (PG-1152, HT-0004); belonging to a we doesn't
+   mean letting the embodied me disappear (AW-1113); kindness and compassion are integration made visible (DM-2233).
+   The week-by-week plan is each chapter's own weekly challenge, in one line: week 1 is Chapter 0, week 14 is Chapter 13
+   (Case Lab). Chapters 0 and 12 have no 3D tool, so they're on the list with a flat badge (tools.js). */
+import { TOOLS, TOOL, ICON, FLAT, buildTool, animTool } from './tools.js';
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the bottom-sheet layout: a phone held upright. A phone turned sideways (short and wide) gets the side panel instead. */
+const phone = () => matchMedia('(max-width:860px) and (min-height:501px), (max-width:860px) and (orientation:portrait)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const D2R = Math.PI / 180;
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAB_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20v-7l4-3 4 3v7"/><path d="M14 20v-9l3-2 3 2v9"/><path d="M8 20v-3h2v3"/></svg>';
+
+/* each chapter's weekly challenge, in one line (from the chapters themselves) */
+const WEEK = {
+  lens: 'Each morning before you get up, notice what’s going on in your body, and between you and the people around you. Write one line about it.',
+  river: 'Notice when you drift toward a bank, chaos or rigidity, and steer back toward the flow.',
+  triangle: 'At breakfast, notice who sets the mood, and where in your body you feel it first.',
+  hand: 'When you feel your lid lifting: do no harm, collect yourself, then go back and repair.',
+  window: 'Notice which feeling tips you out of your window fastest, and whether you go above or below.',
+  halves: 'When someone you love is upset, try one connecting move before any reasons.',
+  wheel: 'Once a day, take a short spin around the rim, and try “I have…” instead of “I am…”.',
+  plane: 'When a mood hangs on, notice it, look for its peaks, name them, and let them soften.',
+  sifter: 'Once a day, close your eyes and SIFT: sensations, images, feelings, thoughts.',
+  puzzle: 'When your feelings heat up, jot down what happened and what set you off.',
+  threads: 'Pick one relationship with a recent rupture, and reach out to reconnect once you’re calm.',
+  plate: 'Each evening, look back at your day’s platter, and add a bit of the missing slice tomorrow.',
+  map: 'Pick the one domain of integration that would help you most, and do its practice from Chapter 12 every day.',
+  lab: 'Once a day, when a moment goes wrong, take its temperature, find the domain that isn’t linking, and pick one tool.'
+};
+const entry = (t) => ({ id: t.id, ch: t.ch, file: t.file, title: t.title, name: t.name, line: t.line, ico: ICON[t.id] });
+const ALL = [entry(FLAT[0]), ...TOOLS.map(entry), entry(FLAT[1]),
+  { id: 'lab', ch: 13, file: '13-case-lab.html', title: 'Case Lab', name: 'Case Lab', line: 'Diagnose, locate, choose: you can be the guide for someone else too.', ico: LAB_ICON }];
+const BY = Object.fromEntries(ALL.map((a) => [a.id, a]));
+
+const sceneEl = $('#scene'), panel = $('#panel'), inner = $('#inner'), screenEl = $('#screen'), dotsEl = $('#dots');
+const nextBtn = $('#next'), backBtn = $('#back'), capEl = $('#cap');
+const ST = { mode: 'shelf', sel: null, play: {} };
+const X = { ready: false, layout: () => placeFlat(), anchors: {} };
+let dirtyF = true; const dirty = () => (dirtyF = true);
+
+/* ---------- small helpers ---------- */
+const timers = new Set();
+const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
+const clearTimers = () => { timers.forEach(clearTimeout); timers.clear(); };
+let capT = 0;
+function caption(t, ms = 4200) { capEl.textContent = t; capEl.classList.add('on'); clearTimeout(capT); capT = setTimeout(() => capEl.classList.remove('on'), ms); }
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect();
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  const hint = $('#hint'); hint.style.left = (v.x + v.w / 2) + 'px'; hint.style.top = (v.y + v.h - 40) + 'px';
+}
+function reveal(el) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (r.height > p.height - 20 || r.top < p.top) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+function show(id) { const e = $('#' + id); if (e && e.hidden) { e.hidden = false; later(() => reveal(e), 120); } return e; }
+
+/* ---------- where each tool stands in each arrangement ---------- */
+const N = TOOLS.length;
+const APART = [[-2.1, 0.6], [-1.2, -1.3], [0.1, 1.5], [1.4, -0.9], [2.3, 0.8], [-0.3, -0.2], [0.9, 0.5], [-2.4, -0.6], [1.9, 1.9], [-1.1, 1.9], [0.4, -1.9]];
+function target(i, mode) {
+  if (mode === 'shelf') { const row = Math.floor(i / 4), col = i % 4, n = row < 2 ? 4 : 3; return { x: (col - (n - 1) / 2) * 0.72, y: 1.38 - row * 0.56, z: -1.55, s: 0.3 }; }
+  if (mode === 'apart') { const [x, z] = APART[i]; return { x, y: 0, z, s: 0.5 }; }
+  if (mode === 'fused') { const a = i * 2.4; return { x: Math.cos(a) * 0.12, y: (i % 3) * 0.04, z: Math.sin(a) * 0.12, s: 0.34 }; }
+  const a = (i / N) * Math.PI * 2; return { x: Math.sin(a) * 2.05, y: 0, z: Math.cos(a) * 2.05, s: 0.6 };
+}
+
+/* ---------- 3D ---------- */
+const CAMS = { shelf: { t: [0, 0.95, -1.4], r: 1.55, el: 0.18 }, ring: { t: [0, 0.3, 0], r: 2.75, el: 0.62 } };
+let camName = 'shelf', yaw = 0, elev = CAMS.shelf.el;
+function setCam(n) { camName = n; yaw = 0; elev = CAMS[n].el; dirty(); }
+async function start3D() {
+  let T;
+  try {
+    const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return false;
+    T = await import('../lib/three.module.min.js');
+  } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { return false; }
+  R.setClearColor(0x000000, 0);
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, 0.05, 80);
+  const hemi = new T.HemisphereLight(0xffffff, 0x8A9A92, 1.7), sun = new T.DirectionalLight(0xffffff, 1.3); sun.position.set(3, 6, 4); scene.add(hemi, sun);
+  const toon = (c, o = {}) => new T.MeshToonMaterial(Object.assign({ color: c }, o));
+  const box = (w, h, d, m, x, y, z) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return b; };
+  /* ground and shelf */
+  const ground = new T.Mesh(new T.CircleGeometry(4.2, 64), toon(0xDCE6E0)); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+  const wood = toon(0xB98E66), shelf = new T.Group(); scene.add(shelf);
+  [1.38, 0.82, 0.26].forEach((y) => shelf.add(box(3.1, 0.06, 0.5, wood, 0, y - 0.03, -1.55)));
+  shelf.add(box(0.07, 1.75, 0.5, wood, -1.585, 0.86, -1.55), box(0.07, 1.75, 0.5, wood, 1.585, 0.86, -1.55), box(3.24, 1.75, 0.04, toon(0xCDB48F), 0, 0.86, -1.82));
+  /* the tools, each with a big invisible target so a tap lands easily */
+  const hitM = new T.MeshBasicMaterial({ visible: false }), FUSE = new T.Color(0x9AA3A0);
+  const G = TOOLS.map((t, i) => {
+    const w = new T.Group(), g = buildTool(T, t.id); w.add(g);
+    const hit = new T.Mesh(new T.SphereGeometry(0.85, 10, 8), hitM); hit.position.y = 0.45; hit.userData.id = t.id; w.add(hit);
+    const mats = []; g.traverse((o) => { if (o.isMesh && o.material && o.material.color) { o.material = o.material.clone(); o.material.userData.c0 = o.material.color.clone(); mats.push(o.material); } });
+    const p = target(i, 'shelf'); w.position.set(p.x, p.y, p.z); w.scale.setScalar(p.s); scene.add(w);
+    return { w, g, mats, hit, i, id: t.id, lift: 0, fz: 0 };
+  });
+  /* threads between neighbours in the ring */
+  const thM = [], threads = [];
+  for (let i = 0; i < N; i++) {
+    const m = toon(i % 2 ? 0x6E9C8E : 0xC2603A, { transparent: true, opacity: 0 }); thM.push(m);
+    const tube = new T.Mesh(new T.BufferGeometry(), m); scene.add(tube); threads.push(tube);
+  }
+  const rebuildThreads = () => {
+    for (let i = 0; i < N; i++) {
+      const a = G[i].w.position, b = G[(i + 1) % N].w.position;
+      const mid = a.clone().add(b).multiplyScalar(0.5); mid.y = 0.42;
+      const p0 = a.clone().setY(0.3), p1 = b.clone().setY(0.3);
+      const curve = new T.CatmullRomCurve3([p0, mid, p1]);
+      threads[i].geometry.dispose(); threads[i].geometry = new T.TubeGeometry(curve, 16, 0.022, 6, false);
+    }
+  };
+  /* camera fitting the free part of the screen */
+  let vfov = 40;
+  const wantFov = (vr) => clamp(2 * Math.atan(Math.tan(20 * D2R) * Math.max(1, sceneEl.clientHeight) / vr.h) / D2R, 20, 150);
+  const fitDist = (r, vr) => { const tv = Math.tan(20 * D2R), half = Math.min(20 * D2R, Math.atan(tv * vr.w / vr.h)); return r / Math.sin(half); };
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return; const vr = visibleRect();
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    cam.aspect = W / H; cam.fov = vfov; cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H); cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { vfov = wantFov(visibleRect()); fit(); };
+  new ResizeObserver(() => X.layout()).observe(sceneEl); new ResizeObserver(() => X.layout()).observe(panel);
+  /* turning and tapping */
+  let drag = null; const ray = new T.Raycaster(), ndc = new T.Vector2();
+  cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yaw, elev, moved: false }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', (e) => {
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+    if (drag.moved) { yaw = drag.yaw - dx * 0.008; elev = clamp(drag.elev + dy * 0.005, 0.08, 1.25); $('#hint').style.opacity = 0; dirty(); }
+  });
+  cv.addEventListener('pointerup', (e) => {
+    if (drag && !drag.moved) {
+      const r = cv.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, cam); const hit = ray.intersectObjects(G.map((g) => g.hit))[0]; if (hit) onTool(hit.object.userData.id);
+    }
+    drag = null;
+  });
+  cv.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { yaw -= 0.15; dirty(); } if (e.key === 'ArrowRight') { yaw += 0.15; dirty(); } });
+  $('#reset').onclick = () => { yaw = 0; elev = CAMS[camName].el; dirty(); };
+  /* chapter numbers beside the tools */
+  const labEl = $('#labels'), labs = G.map((g) => { const l = document.createElement('span'); l.className = 'lab'; l.textContent = TOOLS[g.i].ch; labEl.append(l); return l; });
+  /* the frame */
+  const camT = new T.Vector3(...CAMS.shelf.t), tmp = new T.Vector3(); let smR = CAMS.shelf.r, smYaw = 0, smEl = elev, last = performance.now(), linkF = 0;
+  function frame(now, manual) {
+    if (X.paused && !manual) return;
+    const dt = clamp((now - last) / 1000, 0, 0.05); last = now; const q = now / 1000;
+    const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+    let moved = false;
+    G.forEach((g) => {
+      const p = target(g.i, ST.mode), lift = ST.sel === g.id ? 0.32 : 0;
+      g.lift += (lift - g.lift) * kk(6);
+      const k = kk(ST.mode === 'shelf' ? 3 : 2.6);
+      g.w.position.x += (p.x - g.w.position.x) * k; g.w.position.z += (p.z - g.w.position.z) * k;
+      const hop = ST.mode === 'shelf' ? 0 : Math.max(0, Math.sin(clamp(Math.hypot(p.x - g.w.position.x, p.z - g.w.position.z) / 3, 0, 1) * Math.PI)) * 0.5;
+      g.w.position.y += (p.y + g.lift + hop - g.w.position.y) * k;
+      g.w.scale.setScalar(g.w.scale.x + (p.s - g.w.scale.x) * k);
+      if (Math.abs(p.x - g.w.position.x) + Math.abs(p.z - g.w.position.z) > 0.002) moved = true;
+      const fz = ST.mode === 'fused' ? 1 : 0; g.fz += (fz - g.fz) * kk(3);
+      g.mats.forEach((m) => m.color.copy(m.userData.c0).lerp(FUSE, g.fz * 0.85));
+      animTool(g.g, q + g.i, ST.play[g.id] || 0, RM);
+    });
+    shelf.position.z += ((ST.mode === 'shelf' ? 0 : -2.2) - shelf.position.z) * kk(2);
+    linkF += ((ST.mode === 'linked' ? 1 : 0) - linkF) * kk(2.2);
+    if (moved || linkF > 0.01) rebuildThreads();
+    thM.forEach((m) => { m.opacity = clamp(linkF * 1.4 - 0.3, 0, 1); }); threads.forEach((t) => (t.visible = linkF > 0.05));
+    /* camera */
+    const c = CAMS[camName]; smR += (c.r - smR) * kk(2.2); camT.lerp(tmp.set(...c.t), kk(2.2)); smYaw += (yaw - smYaw) * kk(5); smEl += (elev - smEl) * kk(5);
+    const vr = visibleRect(), fw = wantFov(vr); if (Math.abs(fw - vfov) > 0.05) { vfov += (fw - vfov) * kk(6); fit(); }
+    const d = fitDist(smR, vr);
+    cam.position.set(camT.x + Math.sin(smYaw) * Math.cos(smEl) * d, camT.y + Math.sin(smEl) * d, camT.z + Math.cos(smYaw) * Math.cos(smEl) * d); cam.lookAt(camT);
+    R.render(scene, cam);
+    /* labels */
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, showL = ST.mode === 'linked' || ST.mode === 'apart';
+    G.forEach((g, i) => {
+      const l = labs[i]; if (!showL) { l.style.display = 'none'; return; }
+      g.w.getWorldPosition(tmp); tmp.y += g.w.scale.x * 1.15 + 0.05; const p = tmp.project(cam);
+      if (p.z > 1) { l.style.display = 'none'; return; }
+      const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H;
+      if (x < vr.x || x > vr.x + vr.w || y < vr.y + 50 || y > vr.y + vr.h) { l.style.display = 'none'; return; }
+      l.style.display = 'block'; l.style.transform = `translate(${Math.round(x - l.offsetWidth / 2)}px,${Math.round(y - l.offsetHeight)}px)`;
+      l.classList.toggle('here', ST.sel === g.id);
+    });
+    if (!X.paused || X.manual) {}
+    if (!X.paused) requestAnimationFrame(frame);
+  }
+  X.step = (n = 1) => { X.paused = true; for (let i = 0; i < n; i++) frame(last + 50, true); };
+  X.resume = () => { if (!X.paused) return; X.paused = false; last = performance.now(); requestAnimationFrame(frame); };
+  X.ready = true; X.G = G; X.cam = cam; X.layout(); requestAnimationFrame(frame);
+  return true;
+}
+
+/* ---------- without 3D: the same tools as buttons on a flat picture ---------- */
+const rbs = $('#rbs'), rsvg = $('#rsvg');
+const RB = TOOLS.map((t) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'rb'; b.innerHTML = ICON[t.id];
+  b.style.setProperty('--c', '#' + t.col.toString(16).padStart(6, '0')); b.setAttribute('aria-label', `Chapter ${t.ch}: ${t.title}`);
+  b.onclick = () => onTool(t.id); rbs.append(b); return b;
+});
+function placeFlat() {
+  placeOverlays();
+  if (X.ready) return;
+  const v = visibleRect(), cx = v.x + v.w / 2, cy = v.y + 40 + (v.h - 40) / 2, rad = Math.max(70, Math.min(v.w, v.h - 70) / 2 - 36);
+  const pts = TOOLS.map((t, i) => {
+    const p = target(i, ST.mode);
+    if (ST.mode === 'shelf') return [cx + p.x / 1.2 * rad * 0.9, cy + (1.38 - p.y) / 1.12 * rad * 0.9 - rad * 0.45];
+    if (ST.mode === 'linked') { const a = (i / N) * Math.PI * 2; return [cx + Math.sin(a) * rad, cy - Math.cos(a) * rad]; }
+    return [cx + p.x / 2.6 * rad, cy + p.z / 2.2 * rad];
+  });
+  RB.forEach((b, i) => { b.style.transform = `translate(${pts[i][0]}px,${pts[i][1]}px)${ST.sel === TOOLS[i].id ? ' scale(1.18)' : ''}`; b.classList.toggle('fz', ST.mode === 'fused'); b.setAttribute('aria-pressed', String(ST.sel === TOOLS[i].id)); });
+  rsvg.innerHTML = ST.mode === 'linked' ? pts.map((p, i) => { const q = pts[(i + 1) % N]; return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${i % 2 ? '#6E9C8E' : '#C2603A'}" stroke-width="3" stroke-linecap="round"/>`; }).join('') : '';
+}
+function setMode(m) { ST.mode = m; dirty(); if (!X.ready) placeFlat(); }
+function playTool(id) { ST.play[id] = 0; const t0 = performance.now(); const tick = () => { const k = (performance.now() - t0) / 1800; ST.play[id] = k >= 1 ? 0 : k; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+
+/* tapping a tool does what the current screen asks */
+let onPick = null;
+function onTool(id) { if (onPick) onPick(id); }
+function selectTool(id) { ST.sel = id; if (id && TOOL[id]) playTool(id); dirty(); if (!X.ready) placeFlat(); }
+
+/* ---------- the screens ---------- */
+const S = [];
+const done = {};
+let cur = 0;
+
+S.push({ id: 'mewe', name: 'Me and We', next: 'Your book, in one ring', gate: true,
+  html: () => `<h2>Me and We</h2>
+  <p class="key">Who you are is both a me and a we.</p>
+  <p>Your shelf holds a small tool from each of Chapters 1 to 11. Each has its own shape and its own colour.</p>
+  <div class="try" id="pl"><b>Take them off the shelf</b><div class="row" style="margin-top:6px"><button type="button" class="btn" id="off">Take them down</button></div></div>
+  <div class="try" id="q" hidden><b>Arrange them three ways. Which one is integration?</b>
+   <div class="states" id="sts"><button type="button" class="opt" data-m="apart">Each on its own</button><button type="button" class="opt" data-m="fused">All one</button><button type="button" class="opt" data-m="linked">Linked</button></div>
+   <p class="fb" id="qfb" role="status"></p></div>
+  <div id="got" hidden>
+   <div class="aha"><b>I had no idea</b><p>Integration isn’t fusion. Being part of a we doesn’t mean your me disappears: each part keeps its own shape and colour, and the parts link. Siegel’s short word for a self that is both is MWe, me plus we.</p></div>
+   <p>That’s the same move as every chapter in this book: honour the differences, then link them.</p>
+   <p class="small">Belonging to a we still means caring for your own me: your body, your sleep, your story. And kindness and compassion, Siegel says, are integration you can see.</p>
+  </div>`,
+  enter() { setMode('shelf'); setCam('shelf'); selectTool(null); onPick = null; },
+  bind() {
+    const FB = { apart: 'Each keeps its own shape and colour, but nothing links. A me with no we.', fused: 'Now they’re all one heap, and each has lost its own shape and colour. Siegel calls that fusion, not integration.', linked: 'Yes. Each keeps its own shape and colour, and every one is linked to the next. That’s integration: honouring differences while linking.' };
+    $('#off').onclick = () => { $('#pl').hidden = true; setCam('ring'); setMode('apart'); caption('Each one its own shape and colour.'); later(() => show('q'), RM ? 200 : 1400); };
+    $('#sts').querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+      const m = b.dataset.m; setMode(m); $('#sts').querySelectorAll('.opt').forEach((x) => { x.setAttribute('aria-pressed', String(x === b)); x.classList.remove('right', 'wrong'); });
+      b.classList.add(m === 'linked' ? 'right' : 'wrong'); $('#qfb').textContent = FB[m]; reveal($('#qfb'));
+      if (m === 'linked') { show('got'); pass(); }
+    }));
+  } });
+
+/* where to go next: Part 2 and Part 3 open the contents at their part */
+const PART23 = [
+  { href: '../index.html#part2', t: 'Go deeper: pick what pulls you', s: 'Part 2, Chapters 14 to 26. Read them in any order: each one stands on its own.',
+    ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M6 19V9h3v10M10.5 19V5h3v14M15 19v-7h3v7"/></svg>' },
+  { href: '../index.html#part3', t: 'For therapists and professionals', s: 'Part 3, Chapters 27 to 33: the same ideas in the therapy room.',
+    ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-1a4 4 0 0 1 4-4h0M15 15h0a4 4 0 0 1 4 4v1"/><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/></svg>' }
+];
+function cardHTML(a) {
+  return `<div class="tcard"><h3>${a.ico}<span>Chapter ${a.ch}: ${esc(a.title)}</span></h3><p>${esc(a.line)}</p><a class="link" href="${a.file}" data-turn="prev" data-num="${a.ch}" data-title="${esc(a.title)}">Open Chapter ${a.ch}</a></div>`;
+}
+S.push({ id: 'ring', name: 'Your book, in one ring', next: 'This week', gate: false,
+  html: () => `<h2>Your book, in one ring</h2>
+  <p class="key">Every tool links back to the chapter that taught it.</p>
+  <p>Tap a tool in the picture to see its idea, or open any chapter below. Come back any time: this page works as a reference.</p>
+  <p class="small">Chapters 0 and 12 have no tool on the ring, so they’re in the list: the lens (many sciences, one picture) and the star map (nine areas, one move).</p>
+  <div id="tc"></div>
+  <ul class="chlist">${ALL.map((a) => `<li><a href="${a.file}" data-turn="prev" data-num="${a.ch}" data-title="${esc(a.title)}"><span class="n">${a.ch}</span>${a.ico}<span><b>${esc(a.title)}</b><small>${esc(a.line)}</small></span></a></li>`).join('')}
+   ${PART23.map((q) => `<li><a href="${q.href}" data-turn="prev" data-title="Contents"><span class="n"></span>${q.ico}<span><b>${q.t}</b><small>${q.s}</small></span></a></li>`).join('')}
+   <li><a href="sources.html" data-turn="next" data-title="Sources"><span class="n"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg><span><b>Sources</b><small>Where every fact in this book comes from.</small></span></a></li></ul>`,
+  enter() { setMode('linked'); setCam('ring'); selectTool(null); onPick = (id) => { selectTool(id); $('#tc').innerHTML = cardHTML(BY[id]); reveal($('#tc')); if (phone() && panel.classList.contains('min')) setMin(false); }; } });
+
+let weekPick = null;
+function planLines() {
+  const t = BY[weekPick], lines = [`This week: ${t.name} (Chapter ${t.ch}, ${t.title})`, WEEK[weekPick], '', 'Then, one chapter a week:'];
+  ALL.forEach((a, i) => lines.push(`Week ${i + 1}: ${a.title}. ${WEEK[a.id]}`));
+  lines.push('', 'Then start again with whichever week helped most.', '', 'Understanding Your Mind: a guided tour of Dan Siegel’s big ideas');
+  return lines;
+}
+async function makePicture() {
+  try { await document.fonts.ready; } catch (e) {}
+  const t = BY[weekPick], W = 1080, pad = 72, cv = document.createElement('canvas'), g = cv.getContext('2d');
+  const wrap = (text, font, max) => { g.font = font; const out = []; let line = ''; for (const w of text.split(' ')) { const tryL = line ? line + ' ' + w : w; if (g.measureText(tryL).width > max && line) { out.push(line); line = w; } else line = tryL; } if (line) out.push(line); return out; };
+  const F = { h: '700 64px Alegreya, Georgia, serif', s: '700 34px Alegreya, Georgia, serif', b: '400 30px "Atkinson Hyperlegible", Arial, sans-serif', bb: '700 28px "Atkinson Hyperlegible", Arial, sans-serif', sm: '400 24px "Atkinson Hyperlegible", Arial, sans-serif' };
+  const blocks = [];
+  blocks.push(['h', ['This week'], 76]); blocks.push(['s', wrap(`${t.name}: Chapter ${t.ch}, ${t.title}`, F.s, W - pad * 2), 46]);
+  blocks.push(['b', wrap(WEEK[weekPick], F.b, W - pad * 2), 42]); blocks.push(['gap', [], 34]);
+  blocks.push(['s', ['Then, one chapter a week'], 50]);
+  ALL.forEach((a, i) => { blocks.push(['bb', [`Week ${i + 1} · ${a.title}`], 38]); blocks.push(['b', wrap(WEEK[a.id], F.b, W - pad * 2), 40]); blocks.push(['gap', [], 12]); });
+  blocks.push(['gap', [], 18]); blocks.push(['s', wrap('Then start again with whichever week helped most.', F.s, W - pad * 2), 46]);
+  blocks.push(['gap', [], 26]); blocks.push(['sm', ['Understanding Your Mind: a guided tour of Dan Siegel’s big ideas'], 32]);
+  let H = pad + 20; blocks.forEach(([k, ls, lh]) => { H += k === 'gap' ? lh : ls.length * lh; }); H += pad;
+  cv.width = W; cv.height = H;
+  g.fillStyle = '#F6F1E7'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = '#C2603A'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath();
+  for (let x = pad; x <= W - pad; x += 6) { const y = pad - 18 + Math.sin(x / 70) * 9; x === pad ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke();
+  let y = pad + 20; g.textBaseline = 'top';
+  blocks.forEach(([k, ls, lh]) => {
+    if (k === 'gap') { y += lh; return; }
+    g.font = F[k]; g.fillStyle = k === 'h' || k === 's' ? '#1E4D47' : k === 'bb' ? '#A54A2A' : k === 'sm' ? '#47524F' : '#1B2422';
+    ls.forEach((l) => { g.fillText(l, pad, y); y += lh; });
+  });
+  return cv.toDataURL('image/png');
+}
+S.push({ id: 'week', name: 'This week', next: null, gate: false,
+  html: () => `<h2>One tool, this week</h2>
+  <p class="key">Pick one tool and use it this week, in your own life.</p>
+  <p>Tap one in the picture, or here. Whichever feels most useful right now is the right one.</p>
+  <div class="chips2" id="wk">${ALL.map((a) => `<button type="button" class="opt" data-id="${a.id}">${a.ico}${esc(a.name)}</button>`).join('')}</div>
+  <div id="plan" hidden>
+   <div class="tcard" id="mine"></div>
+   <h3 style="font:700 19px/1.25 var(--hf);color:var(--head);margin:16px 0 4px">Then, one chapter a week</h3>
+   <ol class="plan" id="pl2"></ol>
+   <p><b>Then start again with whichever week helped most.</b></p>
+   <div class="row"><button type="button" class="btn" id="pic">Make it a picture</button><button type="button" class="btn ghost" id="copy">Copy as text</button></div>
+   <p class="small" id="cpok" role="status"></p>
+   <div id="picbox" hidden><p class="small">Press and hold the picture to save or share it.</p><img class="pic" id="picimg" alt="Your plan: this week’s tool, then one chapter a week."></div>
+   <p class="small">Nothing here is saved or sent anywhere.</p>
+  </div>
+  <p class="bridge">Thank you for reading. Come back to any chapter, any time.</p>
+  <h3 style="font:700 19px/1.25 var(--hf);color:var(--head);margin:16px 0 4px">Where next</h3>
+  <ul class="chlist">${PART23.map((q) => `<li><a href="${q.href}" data-turn="prev" data-title="Contents"><span class="n"></span>${q.ico}<span><b>${q.t}</b><small>${q.s}</small></span></a></li>`).join('')}</ul>
+  <div class="endlinks"><a class="btn" href="sources.html" data-turn="next" data-title="Sources">Where every fact comes from ${ARROW}</a><a class="link" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div>
+  <div class="mk">
+    <p class="by">Created by Yisroel Hirsh, LSW</p>
+    <img class="lo-l" src="../lib/integrate-logo.png" alt="Integrate Therapy" width="900" height="298">
+    <img class="lo-d" src="../lib/integrate-logo-white.png" alt="Integrate Therapy" width="900" height="298">
+  </div>`,
+  enter() { setMode('linked'); setCam('ring'); selectTool(weekPick && TOOL[weekPick] ? weekPick : null); onPick = (id) => pickWeek(id); },
+  bind() {
+    $('#wk').querySelectorAll('.opt').forEach((b) => (b.onclick = () => pickWeek(b.dataset.id)));
+    $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(planLines().join('\n')); $('#cpok').textContent = 'Copied.'; } catch (e) { $('#cpok').textContent = 'Copying isn’t allowed here. Make it a picture instead, or select the text and copy it.'; } };
+    $('#pic').onclick = async () => { $('#picimg').src = await makePicture(); $('#picbox').hidden = false; later(() => reveal($('#picbox')), 150); };
+    if (weekPick) pickWeek(weekPick);
+  } });
+function pickWeek(id) {
+  weekPick = id; selectTool(TOOL[id] ? id : null);
+  $('#wk').querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.id === id)));
+  const a = BY[id];
+  $('#mine').innerHTML = `<h3>${a.ico}<span>This week: ${esc(a.name)}</span></h3><p>${esc(WEEK[id])}</p><a class="link" href="${a.file}" data-turn="prev" data-num="${a.ch}" data-title="${esc(a.title)}">Open Chapter ${a.ch} again</a>`;
+  $('#pl2').innerHTML = ALL.map((b, i) => `<li class="${b.id === id ? 'me' : ''}"><span class="w">Week ${i + 1}</span><span><b>${esc(b.title)}.</b> ${esc(WEEK[b.id])}</span></li>`).join('');
+  $('#picbox').hidden = true; $('#cpok').textContent = '';
+  const wasHidden = $('#plan').hidden; $('#plan').hidden = false; if (wasHidden) later(() => reveal($('#mine')), 150);
+}
+
+/* ---------- moving between screens ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  clearTimers(); cur = i; const s = S[i];
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name; inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = i === 1 ? 1 : 0;
+  X.layout();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(92, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- start ---------- */
+sceneEl.classList.add('no3d');
+go(0); placeFlat();
+new ResizeObserver(() => { if (!X.ready) placeFlat(); else placeOverlays(); }).observe(sceneEl);
+new ResizeObserver(() => { if (!X.ready) placeFlat(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.layout(); }
+  else { $('#hint').textContent = 'Tap a tool.'; caption('This browser can’t draw 3D here, so the tools are shown flat. Everything still works.', 6000); placeFlat(); }
+});
+</script>
+</body>
+</html>

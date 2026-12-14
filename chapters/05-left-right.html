@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 5: Left and Right</title>
+<meta name="claude:search" content="Chapter 5 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Left and Right, Connect and Redirect. At 12:30 your partner gets louder the more calmly you explain. Two see-through people sit at a lunch table, each brain in two halves; you can lift a brain out, turn it and pull the halves apart to see the bridge of fibers between them, and a switch flips between watching from above and sitting in your partner's chair. Words fly left to left as cards; tone, face and touch travel right to right as a warm wave; the two channels cross. Four steps: the two modes; the two channels, with a text-message switch and the double message of 'I'm fine' said with a sad face; connect with the right before you redirect with the left (soothe before you solve), with the hand-holding study; and feelings live on both sides, with a swimmer who goes in circles with one arm. Then a challenge with five moments from Siegel's books: pick the connect move, then the redirect move.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 5 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+.scene .lab{position:absolute;left:0;top:0;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:4px 10px;white-space:nowrap;pointer-events:none;display:none}
+.scene .lab.clay{border-color:var(--clay);color:var(--claytext)}
+.scene .lab.grey{border-color:#7E918A;color:var(--soft)}
+.scene .lab.big{font:700 15px/1.2 var(--hf)}
+.scene .lab.job{font:400 14px/1.2 var(--tf);border-width:1px}
+.scene .lab.q{font:700 22px/1 var(--hf);padding:4px 12px;border-color:var(--clay);color:var(--claytext)}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.vsw{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:3px;gap:2px}
+.vsw button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:0 12px;min-height:38px;font:700 14px var(--tf);color:var(--head);cursor:pointer;white-space:nowrap}
+.vsw button svg{width:18px;height:18px;flex:none}
+.vsw button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+@media(max-width:420px){.vsw button{padding:0 9px;font-size:13px}}
+.cap{position:absolute;z-index:3;margin:0;max-width:min(420px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap.clay{border-color:var(--clay)}
+.cap b{color:var(--head)}
+.cap.clay b{color:var(--claytext)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none}
+/* sitting in their chair: a flooded right side is a jagged clay frame around what you see */
+.fp{position:absolute;z-index:2;pointer-events:none;opacity:0}
+.fp svg{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;z-index:3;pointer-events:none;background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:6px 10px 4px;display:none;text-align:center}
+.hud small{display:block;font:700 12px/1.2 var(--tf);color:var(--head)}
+.hud svg{width:96px;height:58px;display:block;margin:2px auto 0}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:56px 16px 16px;gap:8px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,560px);height:min(100%,440px)}
+.flat .fhalf{cursor:pointer}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d #reset{display:none}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.checks{list-style:none;padding:0;margin:6px 0 4px;display:grid;gap:6px}
+.checks li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--soft)}
+.checks li::before{content:"";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1 var(--tf);color:#F6F1E7}
+.checks li.ok{color:var(--ink)}
+.checks li.ok::before{content:"✓";background:var(--band);box-shadow:none}
+.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:40px;font:700 15px var(--tf);color:var(--head);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow .pair{display:flex;gap:6px}
+.srow .opt{min-height:44px;width:auto;padding:6px 14px;font-weight:700}
+.srow.done span.s{color:var(--head);font-weight:700}
+@media(max-width:420px){.srow{grid-template-columns:minmax(0,1fr)}}
+/* moves you can send: right channel (connect) in clay, left channel (redirect) in green */
+.moves{display:grid;gap:8px;margin:6px 0 4px}
+.moves .lbl{font:700 14px/1.2 var(--tf);color:var(--soft);margin:6px 0 0}
+.mv{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;text-align:left;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 16px/1.3 var(--tf);cursor:pointer}
+.mv:hover{border-color:var(--head)}
+.mv .tag{flex:none;font:700 12px/1 var(--tf);padding:5px 8px;border-radius:999px;color:#F6F1E7;background:var(--band)}
+.mv.r .tag{background:var(--clay)}
+.mv.r:hover{border-color:var(--clay)}
+.mv[disabled]{opacity:.5;cursor:default}
+.mv.sent{border-color:var(--head);background:var(--panel)}
+.mv.r.sent{border-color:var(--clay)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 12px;font:700 16px/1.2 var(--tf)}
+.flow span{padding:6px 12px;border-radius:999px;border:1.5px solid var(--clay);color:var(--claytext)}
+.flow span.l{border-color:var(--head);color:var(--head)}
+.flow i{font-style:normal;color:var(--soft)}
+.cmp{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:16px}
+.cmp th,.cmp td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.cmp th{font:700 14px var(--tf);color:var(--soft)}
+.cmp td b{color:var(--head)}
+.cmp td.more{color:var(--claytext);font-weight:700}
+.sig{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 12px}
+.sig li{border:1.5px solid var(--clay);color:var(--claytext);border-radius:999px;padding:4px 10px;font-size:15px}
+.plan{padding-left:22px;margin:6px 0 12px}.plan li{margin:0 0 6px}
+.moment{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.score div{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
+.score b{display:block;font:700 34px/1.1 var(--hf);color:var(--clay)}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 5</small><span>Left and Right</span></p>
+  <a class="pn" href="04-window.html" data-turn="prev" data-num="4" data-title="The Window of Tolerance" aria-label="Previous: Chapter 4, The Window of Tolerance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="06-wheel.html" data-turn="next" data-num="6" data-title="The Wheel of Awareness" aria-label="Next: Chapter 6, The Wheel of Awareness"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="Two see-through people at a lunch table, each with a brain in two halves. Drag to turn the view."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="fp" id="fp" aria-hidden="true"><svg id="fpSvg" preserveAspectRatio="none"></svg></div>
+  <div class="hud" id="hud" aria-hidden="true"><small>Their two halves</small><svg viewBox="0 0 100 60"><path id="hudL" d="M49 4C24 4 8 16 8 31C8 47 22 56 49 56Z" stroke="#1E4D47" stroke-width="2.5"/><path id="hudR" d="M51 4C76 4 92 16 92 31C92 47 78 56 51 56Z" stroke="#1E4D47" stroke-width="2.5"/><text x="30" y="36" font-size="14" font-weight="700" fill="#1B2422" text-anchor="middle">L</text><text x="70" y="36" font-size="14" font-weight="700" fill="#1B2422" text-anchor="middle">R</text></svg></div>
+  <div class="flat" id="flat"></div>
+  <div class="tools"><div class="vsw" id="vsw" role="group" aria-label="Where you watch from"><button type="button" id="vAbove" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Above</button><button type="button" id="vChair" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v10h10M7 13v8M17 13v8M7 9h9"/></svg>Their chair</button></div><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the view. Switch seats at the top.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 5: Left and Right =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   The books describe states, not amounts: a right side that is flooded or settled, a channel that is
+   open or blocked, a gap that widens. So the model shows those few states and no meters or scales. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ---------- what the scene shows ----------
+   view: where the reader watches from at the table ('above' or 'chair', their partner's seat)
+   station: 'table', 'brain' (a brain lifted out), 'river' (the swimmer)
+   open: whether the other person's left channel can take words in right now */
+const ST = {
+  view: 'above', station: 'table', lanes: 0, text: 0, flood: 0, excited: 0, gap: 0, hand: 0, loud: 0,
+  yFace: 'calm', pFace: 'calm', lift: null, split: 0, show: null, open: true, pSize: 1, pLabel: 'Your partner',
+  swim: 'none', dbl: null, q: 0, dimR: 0
+};
+/* smoothed copies the 3D eases toward */
+const SM = { lanes: 0, text: 0, flood: 0, excited: 0, gap: 0, hand: 0, split: 0, lift: 0, litL: 0, litR: 0, pSize: 1, dimR: 0, q: 0 };
+const pile = []; /* cards that bounced: they stay on the table */
+
+/* What the lesson can ask of the scene. Replaced by the real thing once 3D is ready. */
+const X = {
+  ready: false,
+  layout() {}, reset() {}, view() {}, station() {}, clear() { pile.length = 0; },
+  sendWords(text, cb) { later(() => arriveWord(text, cb), 650); },
+  sendRight(kind, cb) { if (kind === 'touch') ST.hand = 1; later(() => arriveRight(kind, cb), 650); },
+  onPick: null, turned: false
+};
+/* shared by the 3D and the flat picture: what happens when a message reaches the other person */
+function arriveWord(text, cb) {
+  if (ST.open) { SM.litL = 1; cb && cb('land'); }
+  else { pile.push(text); if (pile.length > 9) pile.shift(); ST.gap = Math.min(1, ST.gap + 0.34); if (ST.flood > 0.5) ST.loud = 1; cb && cb('bounce'); }
+  drawFlat();
+}
+function arriveRight(kind, cb) { SM.litR = 1; cb && cb(kind); drawFlat(); }
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600, clay) { capEl.innerHTML = html; capEl.classList.toggle('clay', !!clay); capEl.classList.add('show'); clearTimeout(caption.t); caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), fpEl = $('#fp'), hudEl = $('#hud');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(120, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(160, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(420, v.w - 24) + 'px';
+  /* on a phone the picture is short, so captions sit at its foot instead of over the people's heads */
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 30) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  Object.assign(fpEl.style, { left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  hudEl.style.left = (v.x + 12) + 'px';
+  if (phone()) { hudEl.style.bottom = 'auto'; hudEl.style.top = (v.y + 62) + 'px'; } else { hudEl.style.top = 'auto'; hudEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 12) + 'px'; }
+  drawFrame(v.w, v.h);
+}
+/* the jagged clay frame you see from their chair while their right side is flooded */
+function drawFrame(w, h) {
+  const s = $('#fpSvg'); if (!w || !h) return; s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const d = 14, step = 22; let p = `M0 0H${w}V${h}H0Z M${d} ${d}`;
+  for (let x = d; x < w - d; x += step) p += ` L${Math.min(w - d, x + step / 2)} ${d * 2.1} L${Math.min(w - d, x + step)} ${d}`;
+  for (let y = d; y < h - d; y += step) p += ` L${w - d * 2.1} ${Math.min(h - d, y + step / 2)} L${w - d} ${Math.min(h - d, y + step)}`;
+  for (let x = w - d; x > d; x -= step) p += ` L${Math.max(d, x - step / 2)} ${h - d * 2.1} L${Math.max(d, x - step)} ${h - d}`;
+  for (let y = h - d; y > d; y -= step) p += ` L${d * 2.1} ${Math.max(d, y - step / 2)} L${d} ${Math.max(d, y - step)}`;
+  s.innerHTML = `<path d="${p} Z" fill="#C2603A" fill-rule="evenodd"/>`;
+}
+/* the little picture of their two halves, shown while you sit in their chair */
+const hudL = $('#hudL'), hudR = $('#hudR');
+function hudColors(fl, lit, dim, ex) {
+  hudL.setAttribute('fill', lit > 0.3 ? '#EEF7F2' : '#CFE1D9');
+  hudR.setAttribute('fill', dim > 0.5 ? '#B4BDB9' : fl > 0.5 ? '#C2603A' : ex > 0.5 ? '#F4BE98' : '#F1D6C3');
+}
+
+/* ---------- flat stand-in: shown while 3D loads, or for good if it can't run ---------- */
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D scene here, so this is a flat picture. Every step still works.</p><svg id="fsvg" viewBox="0 0 360 300" role="img" aria-label="A flat picture of the scene"></svg>`;
+const fsvg = $('#fsvg');
+const HEX = { green: '#1E4D47', mist: '#DCE6E0', cream: '#FFF8EA', clay: '#C2603A', leftC: '#CFE1D9', rightC: '#F1D6C3', grey: '#B4BDB9', ink: '#1B2422', soft: '#47524F', excite: '#F4BE98' };
+function rightCol() { return ST.dimR ? HEX.grey : ST.flood > 0.5 ? HEX.clay : ST.excited ? HEX.excite : HEX.rightC; }
+/* a head seen from above: two halves; flip = true when the person faces down the page (their left is on the page's right) */
+function headTop(cx, cy, flip, rc, lc, label) {
+  const L = flip ? 1 : -1;
+  return `<circle cx="${cx}" cy="${cy}" r="33" fill="${HEX.cream}" stroke="${HEX.green}" stroke-width="2"/>
+   <path d="M${cx + L * 2} ${cy - 25}C${cx + L * 26} ${cy - 25} ${cx + L * 29} ${cy - 10} ${cx + L * 29} ${cy}C${cx + L * 29} ${cy + 14} ${cx + L * 22} ${cy + 25} ${cx + L * 2} ${cy + 25}Z" fill="${lc}" stroke="${HEX.green}" stroke-width="1.5"/>
+   <path d="M${cx - L * 2} ${cy - 25}C${cx - L * 26} ${cy - 25} ${cx - L * 29} ${cy - 10} ${cx - L * 29} ${cy}C${cx - L * 29} ${cy + 14} ${cx - L * 22} ${cy + 25} ${cx - L * 2} ${cy + 25}Z" fill="${rc}" stroke="${HEX.green}" stroke-width="1.5"/>
+   <text x="${cx + L * 15}" y="${cy + 5}" font-size="12" font-weight="700" fill="${HEX.ink}" text-anchor="middle">L</text><text x="${cx - L * 15}" y="${cy + 5}" font-size="12" font-weight="700" fill="${HEX.ink}" text-anchor="middle">R</text>
+   <text x="${cx + 44}" y="${cy + 5}" font-size="13" font-weight="700" fill="${HEX.green}">${label}</text>`;
+}
+const card = (x, y, t, rot = 0) => `<g transform="rotate(${rot} ${x} ${y})"><rect x="${x - 40}" y="${y - 10}" width="80" height="20" rx="4" fill="${HEX.cream}" stroke="${HEX.green}" stroke-width="1.4"/><text x="${x}" y="${y + 4}" font-size="10" fill="${HEX.green}" text-anchor="middle">${esc(t).slice(0, 16)}</text></g>`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let flatSwim = null;
+function drawFlat() {
+  if (!fsvg || X.ready) return;
+  clearInterval(flatSwim); flatSwim = null;
+  if (ST.station === 'brain') {
+    const g = ST.split * 40, lc = ST.show === 'R' ? HEX.mist : HEX.leftC, rc = ST.show === 'L' ? HEX.mist : HEX.rightC;
+    let s = `<text x="180" y="24" font-size="14" font-weight="700" fill="${HEX.green}" text-anchor="middle">Your brain, seen from above and behind</text>`;
+    s += `<path class="fhalf" data-h="L" d="M${176 - g} 60C${110 - g} 60 ${92 - g} 110 ${92 - g} 150C${92 - g} 200 ${116 - g} 250 ${176 - g} 250Z" fill="${lc}" stroke="${HEX.green}" stroke-width="2.5"/>`;
+    s += `<path class="fhalf" data-h="R" d="M${184 + g} 60C${250 + g} 60 ${268 + g} 110 ${268 + g} 150C${268 + g} 200 ${244 + g} 250 ${184 + g} 250Z" fill="${rc}" stroke="${HEX.green}" stroke-width="2.5"/>`;
+    if (g > 2) for (let k = 0; k < 9; k++) s += `<line x1="${176 - g}" y1="${110 + k * 9}" x2="${184 + g}" y2="${110 + k * 9}" stroke="${HEX.green}" stroke-width="2"/>`;
+    s += `<text x="${134 - g}" y="158" font-size="15" font-weight="700" fill="${HEX.ink}" text-anchor="middle">Left</text><text x="${226 + g}" y="158" font-size="15" font-weight="700" fill="${HEX.ink}" text-anchor="middle">Right</text>`;
+    s += `<text x="180" y="282" font-size="12" fill="${HEX.soft}" text-anchor="middle">Front of the head is at the top. Tap a half.</text>`;
+    fsvg.setAttribute('viewBox', '0 0 360 300'); fsvg.innerHTML = s;
+    return;
+  }
+  if (ST.station === 'river') {
+    let x = 180, y = 270, h = -Math.PI / 2, pts = [], k = 0;
+    const draw = () => {
+      let s = `<rect x="70" y="0" width="220" height="300" fill="${HEX.mist}"/><line x1="70" y1="0" x2="70" y2="300" stroke="${HEX.clay}" stroke-width="4"/><line x1="290" y1="0" x2="290" y2="300" stroke="${HEX.clay}" stroke-width="4"/>`;
+      if (pts.length > 1) s += `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${HEX.green}" stroke-width="2" stroke-dasharray="5 4"/>`;
+      s += `<circle cx="${x}" cy="${y}" r="9" fill="${HEX.cream}" stroke="${HEX.green}" stroke-width="2.5"/>`;
+      s += `<text x="180" y="20" font-size="13" font-weight="700" fill="${HEX.green}" text-anchor="middle">${ST.swim === 'both' ? 'Both arms: straight down the river' : ST.swim === 'left' ? 'Left arm only: in circles' : ST.swim === 'right' ? 'Right arm only: in circles' : 'Pick an arm'}</text>`;
+      fsvg.innerHTML = s;
+    };
+    fsvg.setAttribute('viewBox', '0 0 360 300'); draw();
+    if (ST.swim !== 'none') flatSwim = setInterval(() => {
+      const w = ST.swim === 'left' ? 1 : ST.swim === 'right' ? -1 : 0, v = w ? 2.2 : 3;
+      h += w * 0.09; x += Math.cos(h) * v; y += Math.sin(h) * v; k++;
+      if (y < 10) { x = 180; y = 270; h = -Math.PI / 2; pts = []; }
+      pts.push([x.toFixed(1), y.toFixed(1)]); if (pts.length > 90) pts.shift(); draw();
+      if (k > 400) clearInterval(flatSwim);
+    }, RM ? 120 : 50);
+    return;
+  }
+  const rc = rightCol(), lcP = SM.litL > 0.3 ? '#EEF7F2' : HEX.leftC, yR = ST.dimR ? HEX.grey : HEX.rightC;
+  const py = 70 - ST.gap * 18;
+  if (ST.view === 'chair') {
+    let s = `<rect x="0" y="0" width="360" height="300" fill="#EFE6D6"/><rect x="0" y="200" width="360" height="100" fill="${HEX.mist}" stroke="${HEX.green}" stroke-width="2"/>`;
+    s += `<path d="M130 200C130 160 150 146 180 146C210 146 230 160 230 200Z" fill="#3E7D70" stroke="${HEX.green}" stroke-width="2"/><circle cx="180" cy="106" r="38" fill="${HEX.cream}" fill-opacity=".5" stroke="${HEX.green}" stroke-width="2"/>`;
+    s += `<circle cx="168" cy="102" r="3.5" fill="${HEX.ink}"/><circle cx="192" cy="102" r="3.5" fill="${HEX.ink}"/><path d="${ST.yFace === 'warm' ? 'M168 120 Q180 130 192 120' : ST.yFace === 'sad' ? 'M168 126 Q180 116 192 126' : 'M168 122 H192'}" fill="none" stroke="${HEX.ink}" stroke-width="2.5" stroke-linecap="round"/>`;
+    s += `<text x="180" y="52" font-size="13" font-weight="700" fill="${HEX.green}" text-anchor="middle">You, across the table</text>`;
+    pile.slice(-4).forEach((t, i) => { s += card(70 + i * 70, 232 + (i % 2) * 18, t, (i % 2 ? 8 : -6)); });
+    if (ST.hand) s += `<ellipse cx="200" cy="250" rx="26" ry="15" fill="#F3E3CF" stroke="${HEX.green}" stroke-width="2"/><text x="200" y="285" font-size="12" fill="${HEX.green}" text-anchor="middle">a hand holding yours</text>`;
+    if (ST.text) s += `<rect x="150" y="214" width="60" height="34" rx="6" fill="${HEX.ink}"/><text x="180" y="236" font-size="11" fill="${HEX.cream}" text-anchor="middle">texting</text>`;
+    if (ST.flood > 0.5) s += `<rect x="4" y="4" width="352" height="292" fill="none" stroke="${HEX.clay}" stroke-width="14" stroke-dasharray="10 6"/>`;
+    s += `<g transform="translate(286 14)"><rect width="66" height="42" rx="8" fill="${HEX.cream}" stroke="${HEX.green}" stroke-width="1.5"/><path d="M32 6C18 6 10 13 10 21C10 30 18 36 32 36Z" fill="${lcP}" stroke="${HEX.green}"/><path d="M34 6C48 6 56 13 56 21C56 30 48 36 34 36Z" fill="${rc}" stroke="${HEX.green}"/><text x="22" y="25" font-size="10" font-weight="700" fill="${HEX.ink}">L</text><text x="40" y="25" font-size="10" font-weight="700" fill="${HEX.ink}">R</text></g>`;
+    fsvg.setAttribute('viewBox', '0 0 360 300'); fsvg.innerHTML = s; return;
+  }
+  let s = `<rect x="95" y="105" width="170" height="90" rx="14" fill="${HEX.mist}" stroke="${HEX.green}" stroke-width="2"/>`;
+  if (ST.lanes) {
+    s += `<path d="M166 236 C150 200 200 140 196 ${py + 20}" fill="none" stroke="${HEX.green}" stroke-width="2" stroke-dasharray="5 5"/>`;
+    s += `<path d="M196 236 C200 220 186 210 192 200 C198 190 186 180 192 170 C198 160 182 150 188 140 C194 130 178 120 168 ${py + 20}" fill="none" stroke="${ST.text ? HEX.grey : HEX.clay}" stroke-width="3" stroke-linecap="round" ${ST.text ? 'stroke-dasharray="3 6"' : ''}/>`;
+    s += `<text x="12" y="176" font-size="11" fill="${HEX.green}">Words: left to left</text><text x="250" y="176" font-size="11" fill="${ST.text ? HEX.soft : '#A54A2A'}">${ST.text ? 'Nothing travels here' : 'Tone, face, touch:'}</text>${ST.text ? '' : `<text x="250" y="190" font-size="11" fill="#A54A2A">right to right</text>`}`;
+  }
+  s += headTop(180, py, true, rc, lcP, esc(ST.pLabel));
+  s += headTop(180, 252, false, yR, HEX.leftC, 'You');
+  pile.slice(-4).forEach((t, i) => { s += card(120 + i * 40, py + 40 + (i % 2) * 14, t, i % 2 ? 10 : -8); });
+  if (ST.hand) s += `<ellipse cx="200" cy="150" rx="22" ry="13" fill="#F3E3CF" stroke="${HEX.green}" stroke-width="2"/><text x="226" y="154" font-size="11" fill="${HEX.green}">holding hands</text>`;
+  if (ST.text) s += `<rect x="150" y="207" width="26" height="14" rx="3" fill="${HEX.ink}"/><rect x="186" y="${py + 34}" width="26" height="14" rx="3" fill="${HEX.ink}"/>`;
+  if (ST.loud) s += `<path d="M128 ${py - 8} q-10 8 0 16 M120 ${py - 14} q-16 14 0 28" fill="none" stroke="${HEX.clay}" stroke-width="2.5" stroke-linecap="round"/>`;
+  if (ST.q) s += `<text x="140" y="${py - 30}" font-size="26" font-weight="700" fill="${HEX.clay}" text-anchor="middle">?</text>`;
+  fsvg.setAttribute('viewBox', '0 0 360 300'); fsvg.innerHTML = s;
+}
+fsvg.addEventListener('click', (e) => { const h = e.target.closest('.fhalf'); if (h && X.onPick) X.onPick(h.dataset.h); });
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE, OrbitControls;
+  try { THREE = await import('../lib/three.module.min.js'); ({ OrbitControls } = await import('../lib/OrbitControls.js')); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+  try { await document.fonts.load('700 48px "Atkinson Hyperlegible"'); } catch (e) { /* the canvas falls back to a system font */ }
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.03, 300);
+  const ctl = new OrbitControls(cam, cv);
+  ctl.enablePan = false; ctl.enableDamping = !RM; ctl.dampingFactor = 0.08;
+  let camGoal = null, tgtGoal = null, fovGoal = 30;
+  ctl.addEventListener('start', () => { camGoal = tgtGoal = null; $('#hint').style.opacity = 0; X.turned = true; });
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9ccb4, 1.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.45); sun.position.set(-3, 6, 5); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(4, 1, -4); scene.add(fill);
+
+  const gm = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 206, 206, 206, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  const M = (c, o) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gm }, o || {}));
+  const olMat = (t = 0.012, op = 1) => new THREE.ShaderMaterial({
+    uniforms: { c: { value: new THREE.Color(0x1E4D47) }, o: { value: op }, t: { value: t } },
+    vertexShader: 'uniform float t;void main(){vec3 p=position+normal*t;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
+    fragmentShader: 'uniform vec3 c;uniform float o;void main(){gl_FragColor=vec4(c,o);\n#include <colorspace_fragment>\n}',
+    side: THREE.BackSide, transparent: op < 1, depthWrite: op >= 1
+  });
+  const COL = { green: 0x1E4D47, mist: 0xDCE6E0, cream: 0xFFF8EA, clay: 0xC2603A, skin: 0xF3E3CF, ink: 0x1B2422, you: 0x3E7D70, them: 0xE7D9C4, leftC: 0xCFE1D9, rightC: 0xF1D6C3, grey: 0xB4BDB9, excite: 0xF4BE98, lit: 0xEEF7F2 };
+  function merge(g) {
+    g = g.index ? g.toNonIndexed() : g;
+    const p = g.attributes.position, map = new Map(), idx = [], pos = [];
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const k = Math.round(x * 1e4) + ',' + Math.round(y * 1e4) + ',' + Math.round(z * 1e4);
+      let j = map.get(k); if (j === undefined) { j = pos.length / 3; map.set(k, j); pos.push(x, y, z); } idx.push(j);
+    }
+    const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.setIndex(idx); o.computeVertexNormals(); return o;
+  }
+  function rbox(w, h, d, r) {
+    const g = new THREE.BoxGeometry(w, h, d, 6, 6, 6), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3(), a = w / 2 - r, b = h / 2 - r, e = d / 2 - r;
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); c.set(Math.max(-a, Math.min(a, v.x)), Math.max(-b, Math.min(b, v.y)), Math.max(-e, Math.min(e, v.z))); v.sub(c).normalize().multiplyScalar(r).add(c); p.setXYZ(i, v.x, v.y, v.z); }
+    return merge(g);
+  }
+  const solid = (g, m, t) => { const me = new THREE.Mesh(g, m); me.add(new THREE.Mesh(g, olMat(t))); return me; };
+
+  /* ---------- a brain hemisphere: an ellipsoid with a flat inner wall, a temporal lobe and winding grooves ---------- */
+  const perm = new Uint8Array(512); { const p = [...Array(256).keys()]; let s = 7; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) perm[i] = p[i & 255]; }
+  const G3 = [[1, 1, 0], [-1, 1, 0], [1, -1, 0], [-1, -1, 0], [1, 0, 1], [-1, 0, 1], [1, 0, -1], [-1, 0, -1], [0, 1, 1], [0, -1, 1], [0, 1, -1], [0, -1, -1]];
+  function noise3(x, y, z) {
+    const F = 1 / 3, Gg = 1 / 6, s = (x + y + z) * F, i = Math.floor(x + s), j = Math.floor(y + s), k = Math.floor(z + s), t = (i + j + k) * Gg;
+    const x0 = x - (i - t), y0 = y - (j - t), z0 = z - (k - t); let i1, j1, k1, i2, j2, k2;
+    if (x0 >= y0) { if (y0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 1; k2 = 0; } else if (x0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 0; k2 = 1; } else { i1 = 0; j1 = 0; k1 = 1; i2 = 1; j2 = 0; k2 = 1; } }
+    else { if (y0 < z0) { i1 = 0; j1 = 0; k1 = 1; i2 = 0; j2 = 1; k2 = 1; } else if (x0 < z0) { i1 = 0; j1 = 1; k1 = 0; i2 = 0; j2 = 1; k2 = 1; } else { i1 = 0; j1 = 1; k1 = 0; i2 = 1; j2 = 1; k2 = 0; } }
+    const c = (tt, gi, a, b, d) => { if (tt < 0) return 0; tt *= tt; const g = G3[gi]; return tt * tt * (g[0] * a + g[1] * b + g[2] * d); };
+    const ii = i & 255, jj = j & 255, kk = k & 255;
+    const x1 = x0 - i1 + Gg, y1 = y0 - j1 + Gg, z1 = z0 - k1 + Gg, x2 = x0 - i2 + 2 * Gg, y2 = y0 - j2 + 2 * Gg, z2 = z0 - k2 + 2 * Gg, x3 = x0 - 1 + 3 * Gg, y3 = y0 - 1 + 3 * Gg, z3 = z0 - 1 + 3 * Gg;
+    return 32 * (c(0.6 - x0 * x0 - y0 * y0 - z0 * z0, perm[ii + perm[jj + perm[kk]]] % 12, x0, y0, z0) + c(0.6 - x1 * x1 - y1 * y1 - z1 * z1, perm[ii + i1 + perm[jj + j1 + perm[kk + k1]]] % 12, x1, y1, z1)
+      + c(0.6 - x2 * x2 - y2 * y2 - z2 * z2, perm[ii + i2 + perm[jj + j2 + perm[kk + k2]]] % 12, x2, y2, z2) + c(0.6 - x3 * x3 - y3 * y3 - z3 * z3, perm[ii + 1 + perm[jj + 1 + perm[kk + 1]]] % 12, x3, y3, z3));
+  }
+  /* one hemisphere, outer side toward +x (the brain's left, see below); the right one is its mirror image */
+  const A = 0.4, B = 0.31, C = 0.5, OFF = 0.054;
+  function hemiGeo() {
+    const g = new THREE.SphereGeometry(1, 128, 96), p = g.attributes.position, v = new THREE.Vector3(), n = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i); const x = v.x, y = v.y, z = v.z;
+      let X = (x < 0 ? x * 0.12 : x) * A, Y = y * B, Z = z * C;
+      if (Y < -0.07) Y = -0.07 + (Y + 0.07) * 0.6;                   /* a flatter underside */
+      const tl = Math.exp(-(((y + 0.5) / 0.38) ** 2 + ((z - 0.08) / 0.42) ** 2)) * Math.max(0, x); /* temporal lobe */
+      X += tl * 0.04; Y -= tl * 0.035;
+      Z *= 1 - 0.08 * Math.max(0, -y) * Math.max(0, z);              /* a slightly tucked front underside */
+      n.set(X / (A * A), Y / (B * B), Z / (C * C)).normalize();
+      const n1 = noise3(x * 2.7 + 5, y * 2.7, z * 2.7), n2 = noise3(x * 5.4 + 11, y * 5.4 + 3, z * 5.4 - 7);
+      let d = -0.03 * Math.exp(-((n1 / 0.085) ** 2)) - 0.016 * Math.exp(-((n2 / 0.075) ** 2)) + 0.006 * n1;
+      const sy = -0.12 + 0.32 * z;                                   /* the lateral fissure above the temporal lobe */
+      if (z > -0.35 && z < 0.5 && x > 0.25) d -= 0.034 * Math.exp(-(((y - sy) / 0.055) ** 2));
+      if (x < 0) d *= 0.3;                                           /* the inner wall stays smoother */
+      p.setXYZ(i, X + n.x * d + OFF, Y + n.y * d, Z + n.z * d);
+    }
+    return merge(g);
+  }
+  const HG = hemiGeo();
+  /* Brain axes: front is +z, and the brain's LEFT is +x. (Facing +z with +y up, your right hand points to -x.) */
+  function makeBrain() {
+    const g = new THREE.Group();
+    const mk = (side) => {
+      const h = new THREE.Group(); const m = M(side > 0 ? COL.leftC : COL.rightC);
+      const me = new THREE.Mesh(HG, m); me.add(new THREE.Mesh(HG, olMat(0.0045))); me.userData.half = side > 0 ? 'L' : 'R';
+      h.add(me); if (side < 0) h.scale.x = -1; g.add(h); return { h, me, m };
+    };
+    const L = mk(1), Rr = mk(-1);
+    /* the bridge of fibers between the halves; seen once the halves are pulled apart */
+    /* an arched band of fibers, front to back along the middle */
+    const cc = new THREE.Group(); g.add(cc); const fm = M(0xF4EBDC), fG = new THREE.CylinderGeometry(0.0055, 0.0055, 1, 5); fG.rotateZ(Math.PI / 2);
+    for (let k = 0; k < 64; k++) { const a = -0.3 + (k / 63) * 0.58, f = new THREE.Mesh(fG, fm); f.position.set(0, 0.02 + 0.075 * Math.cos(a * 3.6) + ((k * 37) % 5) * 0.008, a + (((k * 53) % 7) - 3) * 0.002); cc.add(f); }
+    cc.visible = false;
+    return { g, L, R: Rr, cc };
+  }
+
+  /* ---------- the table ---------- */
+  const room = new THREE.Group(); scene.add(room);
+  const tableTop = solid(rbox(1.72, 0.07, 1.18, 0.03), M(COL.mist)); tableTop.position.y = 0.75; room.add(tableTop);
+  const legG = new THREE.CylinderGeometry(0.035, 0.035, 0.72, 10);
+  for (const [x, z] of [[-0.76, -0.5], [0.76, -0.5], [-0.76, 0.5], [0.76, 0.5]]) { const l = solid(legG, M(COL.green)); l.position.set(x, 0.36, z); room.add(l); }
+  const plateG = new THREE.CylinderGeometry(0.17, 0.14, 0.022, 32);
+  for (const z of [-0.34, 0.34]) { const p = solid(plateG, M(COL.cream)); p.position.set(-0.18, 0.795, z); room.add(p); }
+
+  /* ---------- a person: torso, glass head with a face, two arms, a brain inside ---------- */
+  /* the glass head: nearly clear in the middle, a green rim at the edge */
+  const glassMat = new THREE.ShaderMaterial({
+    uniforms: { c: { value: new THREE.Color(COL.cream) }, r: { value: new THREE.Color(COL.green) } },
+    vertexShader: 'varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+    fragmentShader: 'uniform vec3 c;uniform vec3 r;varying vec3 vN;varying vec3 vV;void main(){float f=1.0-abs(dot(normalize(vN),normalize(vV)));float rim=smoothstep(0.62,0.9,f);gl_FragColor=vec4(mix(c,r,rim),mix(0.12,0.9,rim));\n#include <colorspace_fragment>\n}',
+    transparent: true, depthWrite: false
+  });
+  function makePerson(shirt) {
+    const g = new THREE.Group();
+    const chair = new THREE.Group(); g.add(chair);
+    const back = solid(rbox(0.62, 0.7, 0.06, 0.03), M(COL.green)); back.position.set(0, 0.92, -0.25); chair.add(back);
+    const seat = solid(rbox(0.6, 0.06, 0.5, 0.03), M(COL.green)); seat.position.set(0, 0.47, 0); chair.add(seat);
+    const torso = solid(rbox(0.56, 0.6, 0.3, 0.13), M(shirt)); torso.position.set(0, 1.0, -0.02); g.add(torso);
+    const head = new THREE.Group(); head.position.set(0, 1.58, 0); g.add(head);
+    const glassG = new THREE.SphereGeometry(0.3, 40, 28);
+    const glass = new THREE.Mesh(glassG, glassMat); glass.renderOrder = 2; head.add(glass);
+    const face = new THREE.Group(); head.add(face);
+    /* the face is skin on the lower front of the head; the brain shows through the glass above it */
+    const mask = new THREE.Mesh(new THREE.SphereGeometry(0.296, 36, 18, Math.PI / 2 - 1.05, 2.1, Math.PI / 2 - 0.13, 1.12), M(COL.skin, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+    face.add(mask);
+    const ink = new THREE.MeshBasicMaterial({ color: COL.ink });
+    const onS = (x, y) => [x, y, Math.sqrt(Math.max(0, 0.3 * 0.3 - x * x - y * y)) + 0.004];
+    const eyeG = new THREE.SphereGeometry(0.024, 12, 8);
+    const eyes = [-1, 1].map((s) => { const e = new THREE.Mesh(eyeG, ink); e.position.set(...onS(s * 0.095, -0.025)); face.add(e); return e; });
+    /* each feature sits flat on the glass, facing out */
+    const Z1 = new THREE.Vector3(0, 0, 1);
+    const pivot = (x, y) => { const pv = new THREE.Group(), p = onS(x, y); pv.position.set(...p); pv.quaternion.setFromUnitVectors(Z1, new THREE.Vector3(...p).normalize()); face.add(pv); return pv; };
+    const browG = new THREE.BoxGeometry(0.085, 0.016, 0.014);
+    const brows = [-1, 1].map((s) => { const b = new THREE.Mesh(browG, ink); b.userData.s = s; pivot(s * 0.1, 0.045).add(b); return b; });
+    const mouths = {
+      flat: new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.016, 0.014), ink),
+      smile: new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.011, 6, 18, Math.PI), ink),
+      sad: new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.011, 6, 18, Math.PI), ink),
+      open: new THREE.Mesh(new THREE.CircleGeometry(0.052, 20), ink),
+      o: new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.01, 6, 18), ink)
+    };
+    mouths.smile.rotation.z = Math.PI; mouths.smile.position.y = 0.035; mouths.sad.position.y = -0.035; mouths.open.scale.set(1, 0.8, 1);
+    const mp = pivot(0, -0.155);
+    for (const k in mouths) { mp.add(mouths[k]); mouths[k].visible = false; }
+    mouths.flat.visible = true;
+    const arms = [-1, 1].map((s) => {
+      const armG = new THREE.CapsuleGeometry(0.055, 1, 4, 10); const arm = solid(armG, M(shirt), 0.01); g.add(arm);
+      const hand = solid(new THREE.SphereGeometry(0.068, 16, 12), M(COL.skin), 0.01); hand.scale.set(1, 0.7, 1.25); g.add(hand);
+      return { s, arm, hand, sh: new THREE.Vector3(s * 0.25, 1.2, 0.02), rest: new THREE.Vector3(s * 0.17, 0.81, 0.45), cur: new THREE.Vector3(s * 0.17, 0.81, 0.45) };
+    });
+    const phoneM = new THREE.Mesh(rbox(0.1, 0.014, 0.18, 0.006), M(COL.ink)); phoneM.position.set(0, 0.8, 0.44); phoneM.visible = false; g.add(phoneM);
+    const brain = makeBrain(); scene.add(brain.g);
+    return { g, chair, torso, head, glass, face, eyes, brows, mouths, arms, phone: phoneM, brain, faceName: 'calm' };
+  }
+  const you = makePerson(COL.you), them = makePerson(COL.them);
+  you.g.rotation.y = Math.PI; you.g.position.z = 0.93; them.g.position.z = -0.93;
+  room.add(you.g, them.g);
+  /* the arm is one capsule stretched from the shoulder to the hand */
+  const Yv = new THREE.Vector3(0, 1, 0), tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+  function poseArm(a) {
+    tmpA.copy(a.cur).sub(a.sh); const L = Math.max(0.05, tmpA.length());
+    a.arm.position.copy(a.sh).addScaledVector(tmpA, 0.5); a.arm.quaternion.setFromUnitVectors(Yv, tmpA.normalize()); a.arm.scale.set(1, L / 1.11, 1);
+    a.hand.position.copy(a.cur);
+  }
+  function setFace(P, name) {
+    if (P.faceName === name) return; P.faceName = name;
+    const m = { calm: 'flat', warm: 'smile', smile: 'smile', soft: 'smile', loud: 'open', sad: 'sad', confused: 'o' }[name] || 'flat';
+    for (const k in P.mouths) P.mouths[k].visible = k === m;
+    const tilt = { loud: -0.45, sad: 0.35, warm: 0.12, soft: 0.12, confused: 0, calm: 0, smile: 0.1 }[name] || 0;
+    P.brows.forEach((b) => { b.rotation.z = b.userData.s * tilt; b.position.y = (name === 'confused' && b.userData.s > 0 ? 0.03 : 0) + (name === 'loud' ? -0.01 : 0); });
+  }
+
+  /* ---------- sound rings when they get louder ---------- */
+  const ringG = new THREE.TorusGeometry(1, 0.045, 6, 32);
+  const rings = Array.from({ length: 6 }, () => { const m = new THREE.Mesh(ringG, new THREE.MeshBasicMaterial({ color: COL.clay, transparent: true, depthWrite: false })); m.visible = false; m.userData.t = 1; scene.add(m); return m; });
+  let ringClock = 0;
+
+  /* ---------- canvas textures for word cards and right-channel signs ---------- */
+  function cardTex(text, bubble) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d');
+    x.fillStyle = '#FFF8EA'; x.strokeStyle = '#1E4D47'; x.lineWidth = 8;
+    x.beginPath(); x.roundRect(6, 6, 500, 116, bubble ? 54 : 18); x.fill(); x.stroke();
+    x.fillStyle = '#1E4D47'; let fs = 52; x.font = `700 ${fs}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+    while (x.measureText(text).width > 460 && fs > 26) { fs -= 2; x.font = `700 ${fs}px "Atkinson Hyperlegible", system-ui, sans-serif`; }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 256, 66);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  }
+  const signTex = {};
+  function sign(kind) {
+    if (signTex[kind]) return signTex[kind];
+    const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d');
+    x.fillStyle = '#FFF8EA'; x.strokeStyle = '#C2603A'; x.lineWidth = 8; x.beginPath(); x.arc(80, 80, 72, 0, 7); x.fill(); x.stroke();
+    x.strokeStyle = '#A54A2A'; x.fillStyle = '#A54A2A'; x.lineWidth = 8; x.lineCap = 'round'; x.lineJoin = 'round';
+    const face = (mouth) => { x.beginPath(); x.arc(58, 66, 7, 0, 7); x.arc(102, 66, 7, 0, 7); x.fill(); x.beginPath(); mouth(); x.stroke(); };
+    if (kind === 'touch') { x.beginPath(); x.moveTo(52, 118); x.lineTo(52, 72); x.quadraticCurveTo(52, 60, 62, 60); x.lineTo(62, 44); x.moveTo(62, 64); x.lineTo(62, 40); x.quadraticCurveTo(70, 32, 76, 40); x.lineTo(76, 64); x.moveTo(76, 44); x.quadraticCurveTo(84, 34, 90, 44); x.lineTo(90, 66); x.moveTo(90, 52); x.quadraticCurveTo(98, 44, 104, 54); x.lineTo(104, 92); x.quadraticCurveTo(104, 118, 80, 118); x.lineTo(52, 118); x.stroke(); }
+    else if (kind === 'tone') { x.beginPath(); x.moveTo(40, 66); x.lineTo(54, 66); x.lineTo(72, 48); x.lineTo(72, 112); x.lineTo(54, 94); x.lineTo(40, 94); x.closePath(); x.stroke(); x.beginPath(); x.arc(78, 80, 22, -0.8, 0.8); x.stroke(); x.beginPath(); x.arc(78, 80, 40, -0.8, 0.8); x.stroke(); }
+    else if (kind === 'face') face(() => { x.arc(80, 82, 30, 0.35, Math.PI - 0.35); });
+    else if (kind === 'sad') face(() => { x.arc(80, 122, 28, Math.PI + 0.55, -0.55); });
+    else if (kind === 'empathy') { x.beginPath(); x.moveTo(80, 120); x.bezierCurveTo(30, 88, 36, 40, 66, 46); x.quadraticCurveTo(76, 48, 80, 60); x.quadraticCurveTo(84, 48, 94, 46); x.bezierCurveTo(124, 40, 130, 88, 80, 120); x.fill(); }
+    else if (kind === 'pause') { x.fillRect(56, 48, 16, 64); x.fillRect(88, 48, 16, 64); }
+    else if (kind === 'q') { x.font = '700 96px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', 80, 86); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; signTex[kind] = t; return t;
+  }
+  const qSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: sign('q'), depthTest: false, transparent: true })); qSprite.scale.setScalar(0.2); qSprite.visible = false; qSprite.renderOrder = 9; scene.add(qSprite);
+
+  /* ---------- the two channels ---------- */
+  const laneMat = (col, dash) => new THREE.ShaderMaterial({
+    uniforms: { c: { value: new THREE.Color(col) }, t: { value: 0 }, o: { value: 0 }, dash: { value: dash ? 1 : 0 }, cut: { value: 1 } },
+    vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'uniform vec3 c;uniform float t;uniform float o;uniform float dash;uniform float cut;varying vec2 vUv;void main(){if(vUv.x>cut)discard;float f=fract(vUv.x*26.0-t);if(dash>0.5&&f>0.55)discard;float b=dash>0.5?1.0:0.78+0.22*smoothstep(0.55,1.0,fract(vUv.x*7.0-t));gl_FragColor=vec4(c*b,o);\n#include <colorspace_fragment>\n}',
+    transparent: true, depthWrite: false
+  });
+  const lmL = laneMat(COL.green, true), lmR = laneMat(COL.clay, false);
+  const laneL = new THREE.Mesh(new THREE.BufferGeometry(), lmL), laneR = new THREE.Mesh(new THREE.BufferGeometry(), lmR); scene.add(laneL, laneR);
+  let curveL = null, curveR = null; const builtEnds = [];
+  /* the middle of one half (each half's mesh is mirrored for the right side, so the same local point works for both) */
+  const hp = (P, half) => P.brain[half].me.localToWorld(new THREE.Vector3(0.24, 0.02, 0));
+  const brainHome = (P) => P.head.localToWorld(new THREE.Vector3(0, 0.095, -0.02));
+  /* rebuilt only when an end has moved (the other person sits back, or is smaller) */
+  function lanesStale() {
+    const e = [hp(you, 'L'), hp(them, 'L'), hp(you, 'R'), hp(them, 'R')];
+    if (builtEnds.length && e.every((v, i) => v.distanceToSquared(builtEnds[i]) < 1e-5)) return null; return e;
+  }
+  function buildLanes(e) {
+    const [a, b, c, d] = e; builtEnds.length = 0; builtEnds.push(...e.map((v) => v.clone()));
+    const midL = a.clone().add(b).multiplyScalar(0.5).add(new THREE.Vector3(0, 0.36, 0));
+    curveL = new THREE.CatmullRomCurve3([a, a.clone().lerp(midL, 0.5).add(new THREE.Vector3(0, 0.1, 0)), midL, b.clone().lerp(midL, 0.5).add(new THREE.Vector3(0, 0.1, 0)), b]);
+    const base = new THREE.QuadraticBezierCurve3(c, c.clone().add(d).multiplyScalar(0.5).add(new THREE.Vector3(0, -0.24, 0)), d), pts = [], side = new THREE.Vector3();
+    side.copy(d).sub(c).cross(Yv).normalize();
+    for (let k = 0; k <= 60; k++) { const u = k / 60, p = base.getPoint(u); p.addScaledVector(side, Math.sin(u * Math.PI * 10) * 0.045 * Math.sin(u * Math.PI)); pts.push(p); }
+    curveR = new THREE.CatmullRomCurve3(pts);
+    laneL.geometry.dispose(); laneL.geometry = new THREE.TubeGeometry(curveL, 90, 0.007, 6);
+    laneR.geometry.dispose(); laneR.geometry = new THREE.TubeGeometry(curveR, 160, 0.011, 6);
+  }
+
+  /* ---------- messages in flight ---------- */
+  const flights = [], cardG = new THREE.PlaneGeometry(0.46, 0.115), TOP = 0.79;
+  const pileMeshes = [];
+  X.sendWords = (text, cb) => {
+    if (!curveL || ST.station !== 'table') { later(() => arriveWord(text, cb), 650); return; }
+    const m = new THREE.Mesh(cardG, new THREE.MeshBasicMaterial({ map: cardTex(text, ST.text > 0), transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    m.renderOrder = 5; scene.add(m);
+    flights.push({ m, kind: 'w', u: 0, dur: RM ? 0.2 : 1.35, text, cb, st: 'fly' });
+  };
+  X.sendRight = (kind, cb) => {
+    if (kind === 'touch') ST.hand = 1;
+    if (!curveR || ST.station !== 'table') { later(() => arriveRight(kind, cb), 650); return; }
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: sign(kind), transparent: true, depthWrite: false })); s.scale.setScalar(0.17); s.renderOrder = 6; scene.add(s);
+    flights.push({ m: s, kind: 'r', sign: kind, u: 0, dur: RM ? 0.2 : (kind === 'touch' ? 1.6 : 1.3), cb, st: 'fly' });
+  };
+  X.clear = () => {
+    for (const f of flights) scene.remove(f.m); flights.length = 0;
+    for (const p of pileMeshes) scene.remove(p); pileMeshes.length = 0; pile.length = 0;
+  };
+  function addToPile(m) { pileMeshes.push(m); if (pileMeshes.length > 9) scene.remove(pileMeshes.shift()); }
+
+  /* the glass you see through from their chair: a bounced card hits it and a ripple spreads */
+  const ripple = new THREE.Mesh(new THREE.RingGeometry(0.02, 0.03, 40), new THREE.MeshBasicMaterial({ color: COL.cream, transparent: true, depthWrite: false, depthTest: false }));
+  ripple.visible = false; ripple.renderOrder = 8; ripple.userData.t = 1; scene.add(ripple);
+
+  /* ---------- the swimmer: one arm goes in circles, two go straight ---------- */
+  const river = new THREE.Group(); river.visible = false; scene.add(river);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 16), new THREE.MeshBasicMaterial({ color: COL.mist })); water.rotation.x = -Math.PI / 2; water.position.z = -5; river.add(water);
+  for (const x of [-1.7, 1.7]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 16), new THREE.MeshBasicMaterial({ color: COL.clay })); b.position.set(x, 0.04, -5); river.add(b); }
+  const swimmer = new THREE.Group(); river.add(swimmer);
+  const sBody = solid(new THREE.CapsuleGeometry(0.11, 0.42, 4, 10), M(COL.you), 0.01); sBody.rotation.x = Math.PI / 2; sBody.position.y = 0.06; swimmer.add(sBody);
+  const sHead = solid(new THREE.SphereGeometry(0.1, 16, 12), M(COL.skin), 0.01); sHead.position.set(0, 0.1, 0.36); swimmer.add(sHead);
+  const sArms = [1, -1].map((s) => { const piv = new THREE.Group(); piv.position.set(s * 0.15, 0.08, 0.2); swimmer.add(piv); const a = solid(new THREE.CapsuleGeometry(0.04, 0.34, 4, 8), M(COL.you), 0.008); a.position.z = 0.22; a.rotation.x = Math.PI / 2; piv.add(a); return { s, piv }; });
+  const trailPts = [], trailMax = 260, trailGeo = new THREE.BufferGeometry(), trailArr = new Float32Array(trailMax * 3);
+  trailGeo.setAttribute('position', new THREE.BufferAttribute(trailArr, 3));
+  const trail = new THREE.Line(trailGeo, new THREE.LineDashedMaterial({ color: COL.green, dashSize: 0.08, gapSize: 0.06 })); river.add(trail);
+  const SW = { x: 0, z: 0.5, h: Math.PI, ph: 0 };
+  function swimReset() { SW.x = 0; SW.z = 0.5; SW.h = Math.PI; trailPts.length = 0; }
+  /* one arm pushes you round toward the other side; two arms together go straight */
+  function swimStep(dt, on) {
+    const one = on[0] !== on[1], v = one ? 0.55 : 0.85, w = one ? 1.05 : 0;
+    SW.h += (on[0] && !on[1] ? -w : on[1] && !on[0] ? w : 0) * dt;
+    SW.x += Math.sin(SW.h) * v * dt; SW.z += Math.cos(SW.h) * v * dt;
+    if (SW.z < -4.6) { swimReset(); }
+    trailPts.push(SW.x, 0.02, SW.z); if (trailPts.length > trailMax * 3) trailPts.splice(0, 3);
+  }
+  X.swimReset = swimReset;
+
+  /* ---------- labels drawn over the scene ---------- */
+  const labRoot = $('#labels'), labEls = {}, wp = new THREE.Vector3();
+  function lab(k) { if (!labEls[k]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[k] = e; } return labEls[k]; }
+  const JOBS = {
+    L: ['Words', 'Logic', 'Step by step', 'Literal', 'Lists'],
+    R: ['Faces', 'Tone of voice', 'Feelings', 'The body', 'The whole picture', 'Your life’s memories']
+  };
+  function drawLabels(vr) {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [];
+    if (ST.station === 'table') {
+      const yh = you.head.getWorldPosition(new THREE.Vector3()), th = them.head.getWorldPosition(new THREE.Vector3());
+      if (ST.lift) { /* the brain has the stage */ }
+      else if (ST.view === 'above') { L.push(['you', yh.x, yh.y + 0.42, yh.z, 'You', 'big']); L.push(['them', th.x, th.y + 0.42 * SM.pSize, th.z, ST.pLabel, 'big']); }
+      else L.push(['you', yh.x, yh.y + 0.42, yh.z, 'You, across the table', 'big']);
+      if (SM.lanes > 0.5 && curveL && ST.view === 'above' && !ST.lift) {
+        const a = curveL.getPoint(0.5), b = curveR.getPoint(0.62);
+        L.push(['lw', a.x, a.y + 0.07, a.z, 'Words: left to left', '']);
+        L.push(['lr', b.x, b.y - 0.07, b.z, ST.text ? 'Nothing travels here' : 'Tone, face, touch: right to right', ST.text ? 'grey' : 'clay']);
+        for (const [P, k] of [[you, 'y'], [them, 't']]) for (const h of ['L', 'R']) {
+          const p = hp(P, h), c = P.brain.g.getWorldPosition(new THREE.Vector3()), o = p.clone().sub(c); o.y = 0; o.normalize().multiplyScalar(0.3 * (k === 't' ? SM.pSize : 1));
+          L.push([k + h, p.x + o.x, p.y, p.z + o.z, h, h === 'R' ? 'clay' : '']);
+        }
+      }
+      if (ST.dbl && ST.view === 'above') { const a = hp(them, 'L'), b = hp(them, 'R'); L.push(['dl', a.x, a.y - 0.24, a.z, ST.dbl[0], '']); L.push(['dr', b.x, b.y - 0.24, b.z, ST.dbl[1], 'clay']); }
+      if (ST.lift) {
+        const P = ST.lift === 'you' ? you : them, a = hp(P, 'L'), b = hp(P, 'R');
+        L.push(['bl', a.x, a.y + 0.42, a.z, 'Left side', 'big']); L.push(['br', b.x, b.y + 0.42, b.z, 'Right side', 'big clay']);
+        if (SM.split > 0.4) { const c = P.brain.cc.getWorldPosition(new THREE.Vector3()); L.push(['cc', c.x, c.y - 0.3, c.z, 'The bridge between them', '']); }
+        if (ST.show) {
+          const P2 = ST.show === 'L' ? a : b, list = JOBS[ST.show];
+          const c = P.brain.g.getWorldPosition(new THREE.Vector3()), o = P2.clone().sub(c); o.y = 0; o.normalize();
+          list.forEach((t, i) => { const v = (i / (list.length - 1) - 0.5) * 2; L.push(['j' + i, P2.x + o.x * (0.62 - 0.12 * v * v), P2.y - v * 0.42, P2.z + o.z * (0.62 - 0.12 * v * v), t, 'job' + (ST.show === 'R' ? ' clay' : '')]); });
+        }
+      }
+    }
+    const on = new Set(L.map((l) => l[0])), placed = [];
+    for (const k in labEls) if (!on.has(k)) labEls[k].style.display = 'none';
+    for (const [k, x, y, z, t, cls] of L) {
+      const e = lab(k); if (e.textContent !== t) e.textContent = t; e.className = 'lab ' + cls;
+      wp.set(x, y, z).project(cam); if (wp.z > 1 || wp.z < -1) { e.style.display = 'none'; continue; }
+      e.style.display = 'block';
+      const sx = (wp.x + 1) / 2 * W, sy = (1 - wp.y) / 2 * H, w = e.offsetWidth, hgt = e.offsetHeight || 26;
+      const px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, sx - w / 2))); let py = Math.round(Math.min(vr.y + vr.h - 34, Math.max(vr.y + 56, sy - hgt / 2)));
+      for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) py = r.y + r.h + 4;
+      placed.push({ x: px, y: py, w, h: hgt }); e.style.transform = `translate(${px}px,${py}px)`;
+    }
+  }
+
+  /* ---------- camera views and the part of the screen the panel leaves free ---------- */
+  const LIFT = new THREE.Vector3(0, 2.2, 0.05);
+  const frameRect = () => { const v = visibleRect(); const top = phone() ? 52 : 60, bot = phone() ? 28 : 40; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top - bot) }; };
+  function dist(sx, sy) { const vr = frameRect(), H = Math.max(1, sceneEl.clientHeight), tf = Math.tan(cam.fov * Math.PI / 360); return Math.max(sy * H / (vr.h * tf), sx * H / (vr.w * tf)); }
+  let mode = 'above';
+  function goal() {
+    if (ST.station === 'river') { fovGoal = 30; const t = new THREE.Vector3(0, 0, -1.1), d = dist(2.1, 2.3); ctl.minDistance = d * 0.6; ctl.maxDistance = d * 1.6; return [new THREE.Vector3(0.0, 1.55, 1).normalize().multiplyScalar(d).add(t), t]; }
+    if (ST.lift) { fovGoal = 30; const s = ST.lift === 'you' ? 1 : -1, d = dist(1.25, 0.78); ctl.minDistance = d * 0.55; ctl.maxDistance = d * 1.8; return [new THREE.Vector3(0.1 * s, 0.95, 1 * s).normalize().multiplyScalar(d).add(LIFT), LIFT.clone()]; }
+    if (ST.view === 'chair') {
+      /* the camera's field covers the whole canvas, but only the part the lesson leaves free is seen: widen it so that part shows about this much */
+      const want = (phone() ? 64 : 66) * Math.PI / 180, vr = frameRect(), H = Math.max(1, sceneEl.clientHeight);
+      fovGoal = Math.min(125, 2 * Math.atan(Math.tan(want / 2) * H / vr.h) * 180 / Math.PI);
+      const e = them.head.localToWorld(new THREE.Vector3(0, -0.02, 0.14)), t = you.head.getWorldPosition(new THREE.Vector3()); t.y -= 0.62;
+      return [e, t];
+    }
+    fovGoal = 30; const t = new THREE.Vector3(0, 1.08, -0.05), d = dist(1.6, 1.3); ctl.minDistance = d * 0.55; ctl.maxDistance = d * 1.7;
+    return [new THREE.Vector3(0.55, 1.25, 1.0).normalize().multiplyScalar(d).add(t), t];
+  }
+  X.view = (now) => {
+    mode = ST.station === 'table' && !ST.lift && ST.view === 'chair' ? 'chair' : 'orbit';
+    ctl.enabled = mode !== 'chair';
+    const [p, t] = goal();
+    if (now || RM) { cam.position.copy(p); ctl.target.copy(t); cam.fov = fovGoal; fit(); camGoal = tgtGoal = null; ctl.update(); } else { camGoal = p; tgtGoal = t; }
+  };
+  X.reset = () => X.view();
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    const vr = frameRect(); cam.aspect = W / H;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { fit(); X.view(true); };
+  new ResizeObserver(() => fit()).observe(sceneEl);
+  new ResizeObserver(() => fit()).observe(panel);
+  panel.addEventListener('transitionend', (e) => { if (e.target === panel) X.layout(); });
+
+  /* ---------- tapping a half of a lifted brain ---------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let down = null;
+  cv.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  cv.addEventListener('pointerup', (e) => {
+    if (!down) return; const d = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+    if (d > 8 || dt > 650 || !ST.lift || !X.onPick) return;
+    const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam);
+    const P = ST.lift === 'you' ? you : them, hits = ray.intersectObjects([P.brain.L.me, P.brain.R.me], false);
+    if (hits.length) X.onPick(hits[0].object.userData.half);
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || !ST.lift || !X.onPick) { cv.style.cursor = ''; return; }
+    const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam);
+    const P = ST.lift === 'you' ? you : them; cv.style.cursor = ray.intersectObjects([P.brain.L.me, P.brain.R.me], false).length ? 'pointer' : '';
+  });
+
+  /* ---------- one frame ---------- */
+  const cL = new THREE.Color(COL.leftC), cR = new THREE.Color(COL.rightC), cClay = new THREE.Color(COL.clay), cGrey = new THREE.Color(COL.grey), cEx = new THREE.Color(COL.excite), cLit = new THREE.Color(COL.lit), cMist = new THREE.Color(COL.mist);
+  const tmpC = new THREE.Color(), eOff = new THREE.Color(0), eWarm = new THREE.Color(0x3a2014);
+  const ease = (t) => t * t * (3 - 2 * t);
+  const camQ = new THREE.Quaternion(), fwd = new THREE.Vector3();
+  let last = performance.now(), fpOp = -1;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const k = RM ? 1 : Math.min(1, dt * 5), t = now / 1000;
+    const tgt = { lanes: ST.lanes, text: ST.text, flood: ST.flood, excited: ST.excited, gap: ST.gap, hand: ST.hand, split: ST.split, lift: ST.lift ? 1 : 0, pSize: ST.pSize, dimR: ST.dimR, q: ST.q };
+    for (const key in tgt) SM[key] += (tgt[key] - SM[key]) * (key === 'lift' ? Math.min(1, k * 0.8) : k);
+    SM.litL = Math.max(0, SM.litL - dt * 0.6); SM.litR = Math.max(0, SM.litR - dt * 0.6);
+    const table = ST.station === 'table'; room.visible = table; river.visible = ST.station === 'river';
+
+    /* the other person: size, distance (the gap), face */
+    const s = SM.pSize; them.g.scale.setScalar(s); them.g.position.set(0, 0.8 * (1 - s), -0.93 - SM.gap * 0.34);
+    setFace(you, ST.yFace); setFace(them, ST.pFace);
+    scene.updateMatrixWorld();
+    const chairView = mode === 'chair';
+    them.torso.visible = them.head.visible = !chairView; them.chair.visible = !chairView;
+    them.head.rotation.x = you.head.rotation.x = SM.text * 0.32;
+    /* a face is drawn only when you can see it from the front, not through the back of the glass */
+    for (const P of [you, them]) { P.head.getWorldDirection(fwd); tmpA.copy(cam.position).sub(P.head.getWorldPosition(tmpB)).normalize(); P.face.visible = fwd.dot(tmpA) > 0.05; }
+    you.phone.visible = them.phone.visible = SM.text > 0.5;
+    /* arms: your right hand reaches across to hold their hand */
+    for (const P of [you, them]) for (const a of P.arms) {
+      const reach = SM.hand * (P === you ? (a.s < 0 ? 1 : 0) : (a.s > 0 ? 1 : 0));
+      tmpA.copy(a.rest);
+      if (reach > 0.001) {
+        const meet = new THREE.Vector3(0.19, 0.83, 0.1);
+        P.g.worldToLocal(tmpB.copy(meet).add(new THREE.Vector3(0, P === you ? 0.035 : 0, P === you ? 0.07 : -0.06)));
+        tmpA.lerp(tmpB, ease(reach));
+      }
+      a.cur.copy(tmpA); poseArm(a);
+    }
+    /* brains: at home inside the head, or lifted out over the table and pulled apart */
+    for (const P of [you, them]) {
+      const b = P.brain, lifted = ST.lift === (P === you ? 'you' : 'them'), f = lifted ? ease(clamp(SM.lift, 0, 1)) : 0;
+      const home = brainHome(P), q = P.g.getWorldQuaternion(new THREE.Quaternion());
+      b.g.position.copy(home).lerp(LIFT, f); b.g.quaternion.copy(q);
+      b.g.scale.setScalar((0.4 + (1.2 - 0.4) * f) * (P === them ? s : 1));
+      const sp = lifted ? SM.split : 0; b.L.h.position.x = sp * 0.3; b.R.h.position.x = -sp * 0.3;
+      b.cc.visible = sp > 0.02; b.cc.scale.x = Math.max(0.001, 2 * OFF + sp * 0.6);
+      b.g.visible = table && !(chairView && P === them);
+      /* colors */
+      const shownDim = (h) => lifted && ST.show && ST.show !== h;
+      b.L.m.color.copy(cL); b.R.m.color.copy(cR); b.L.m.emissive.copy(eOff); b.R.m.emissive.copy(eOff);
+      if (P === them) {
+        if (SM.flood > 0.01) b.R.m.color.lerp(cClay, SM.flood);
+        if (SM.excited > 0.01) { b.R.m.color.lerp(cEx, SM.excited); b.R.m.emissive.lerpColors(eOff, eWarm, SM.excited * (0.6 + 0.4 * Math.sin(t * 3))); }
+        if (SM.litL > 0.01) { b.L.m.color.lerp(cLit, SM.litL); b.L.m.emissive.setRGB(0.08 * SM.litL, 0.12 * SM.litL, 0.1 * SM.litL); }
+        if (SM.litR > 0.01 && SM.flood < 0.5) b.R.m.emissive.setRGB(0.12 * SM.litR, 0.07 * SM.litR, 0.04 * SM.litR);
+        const pulse = SM.flood > 0.3 && !RM ? 1 + 0.03 * Math.sin(t * 9) * SM.flood : 1; b.R.me.scale.setScalar(pulse);
+      }
+      if (SM.dimR > 0.01) b.R.m.color.lerp(cGrey, SM.dimR);
+      if (shownDim('L')) b.L.m.color.lerp(cMist, 0.55); if (shownDim('R')) b.R.m.color.lerp(cMist, 0.55);
+    }
+    /* louder: rings roll out of their mouth toward you */
+    ringClock -= dt;
+    if (ST.loud && table && ringClock <= 0 && !RM) { ringClock = 0.55; const r = rings.find((x) => x.userData.t >= 1); if (r) { r.userData.t = 0; r.visible = true; } }
+    const mouthW = them.head.localToWorld(new THREE.Vector3(0, -0.155, 0.3)), toYou = new THREE.Vector3(0, 0, 1);
+    for (const r of rings) {
+      if (r.userData.t >= 1) { r.visible = false; continue; }
+      r.userData.t += dt / 1.1; const u = r.userData.t;
+      r.position.copy(mouthW).addScaledVector(toYou, u * 0.55 * s); r.scale.setScalar((0.05 + u * 0.15) * s); r.lookAt(r.position.clone().add(toYou));
+      r.material.opacity = (1 - u) * 0.9; r.visible = table && !chairView;
+    }
+    if (RM && ST.loud && table && !chairView) { const r = rings[0]; r.visible = true; r.position.copy(mouthW).addScaledVector(toYou, 0.2 * s); r.scale.setScalar(0.12 * s); r.lookAt(r.position.clone().add(toYou)); r.material.opacity = 0.9; }
+    qSprite.visible = table && SM.q > 0.5 && !chairView; qSprite.position.copy(them.head.getWorldPosition(new THREE.Vector3())).add(new THREE.Vector3(-0.42 * s, 0.22 * s, 0));
+
+    /* the channels */
+    if (table && !ST.lift && SM.lift < 0.01) { const e = lanesStale(); if (e) buildLanes(e); }
+    lmL.uniforms.o.value = SM.lanes * 0.9; lmR.uniforms.o.value = SM.lanes * (1 - 0.6 * SM.text);
+    lmR.uniforms.c.value.lerpColors(cClay, cGrey, SM.text); lmR.uniforms.dash.value = SM.text > 0.5 ? 1 : 0;
+    if (!RM) { lmL.uniforms.t.value = t * 0.9; lmR.uniforms.t.value = SM.text > 0.5 ? 0 : t * 0.8; }
+    /* from their chair the guide lines would run across your face, so only the messages themselves show */
+    laneL.visible = laneR.visible = table && SM.lanes > 0.02 && !ST.lift && !chairView;
+
+    /* messages in flight */
+    cam.getWorldQuaternion(camQ); cam.getWorldDirection(fwd);
+    for (let i = flights.length - 1; i >= 0; i--) {
+      const f = flights[i];
+      if (f.st === 'fly') {
+        f.u = Math.min(1, f.u + dt / f.dur);
+        const cv2 = f.kind === 'w' ? curveL : curveR;
+        let u = f.u;
+        /* from their chair, a card that won't land stops at the glass in front of your eyes */
+        const blocked = f.kind === 'w' && !ST.open;
+        const stopU = chairView ? (blocked ? 0.8 : 0.9) : 1;
+        u = Math.min(u, stopU);
+        if (cv2) f.m.position.copy(cv2.getPoint(u));
+        if (f.kind === 'w') f.m.quaternion.copy(camQ);
+        if (f.u >= stopU - 1e-4) {
+          if (f.kind === 'w') {
+            const out = ST.open ? 'land' : 'bounce';
+            arriveWord(f.text, f.cb);
+            if (out === 'land') { f.st = 'in'; f.k = 1; }
+            else {
+              f.st = 'fall'; const away = new THREE.Vector3(0, 0, 1);
+              f.v = away.multiplyScalar(0.7 + Math.random() * 0.3).add(new THREE.Vector3((Math.random() - 0.5) * 0.6, 0.6, 0)); f.spin = (Math.random() - 0.5) * 6;
+              if (chairView) { ripple.position.copy(f.m.position).addScaledVector(fwd, -0.01); ripple.quaternion.copy(camQ); ripple.userData.t = 0; ripple.visible = true; f.v.set((Math.random() - 0.5) * 0.4, 0.2, 0.25); }
+            }
+          } else { f.st = 'in'; f.k = 1; arriveRight(f.sign, f.cb); }
+        }
+      } else if (f.st === 'in') {
+        f.k -= dt * (RM ? 10 : 3); f.m.scale.multiplyScalar(f.k > 0 ? 0.92 : 0);
+        if (f.k <= 0) { scene.remove(f.m); flights.splice(i, 1); }
+      } else if (f.st === 'fall') {
+        f.v.y -= 3.2 * dt; f.m.position.addScaledVector(f.v, dt); f.m.rotation.z += f.spin * dt;
+        if (f.m.position.y <= TOP + 0.004 || RM) {
+          f.m.position.y = TOP + 0.004 + pileMeshes.length * 0.002; f.m.rotation.set(-Math.PI / 2, 0, Math.random() * 1.2 - 0.6);
+          f.m.position.x = clamp(f.m.position.x, -0.75, 0.75); f.m.position.z = clamp(f.m.position.z, -0.55, 0.1);
+          addToPile(f.m); flights.splice(i, 1);
+        }
+      }
+    }
+    if (ripple.userData.t < 1) { ripple.userData.t += dt / 0.7; const u = ripple.userData.t; ripple.scale.setScalar(1 + u * 5); ripple.material.opacity = 1 - u; ripple.visible = u < 1 && chairView; } else ripple.visible = false;
+
+    /* the swimmer */
+    if (ST.station === 'river') {
+      const on = { left: [1, 0], right: [0, 1], both: [1, 1], none: [0, 0] }[ST.swim];
+      const going = on[0] || on[1];
+      if (going && !RM) { SW.ph += dt * 4.2; swimStep(dt, on); }
+      else if (going && RM && !trailPts.length) for (let n = 0; n < 200; n++) swimStep(1 / 30, on); /* reduced motion: the whole path at once */
+      swimmer.position.set(SW.x, 0, SW.z); swimmer.rotation.y = SW.h;
+      sArms.forEach((a, j) => { const act = on[j]; a.piv.rotation.x = act ? (RM ? 0.6 : Math.sin(SW.ph + j * Math.PI) * 1.3) : 0.15; });
+      trailArr.fill(0); trailArr.set(trailPts.slice(-trailMax * 3)); trailGeo.setDrawRange(0, trailPts.length / 3); trailGeo.attributes.position.needsUpdate = true; trail.computeLineDistances();
+    }
+
+    /* the chair view's frame and the little picture of their halves */
+    const fo = chairView ? Math.max(SM.flood, 0) * 0.92 : 0;
+    if (Math.abs(fo - fpOp) > 0.01) { fpEl.style.opacity = fo.toFixed(2); fpOp = fo; }
+    hudEl.style.display = chairView ? 'block' : 'none';
+    if (chairView) hudColors(SM.flood, SM.litL, SM.dimR, SM.excited);
+
+    if (camGoal) { cam.position.lerp(camGoal, 0.08); ctl.target.lerp(tgtGoal, 0.08); if (cam.position.distanceTo(camGoal) < 0.005) camGoal = tgtGoal = null; }
+    if (Math.abs(cam.fov - fovGoal) > 0.05) { cam.fov += (fovGoal - cam.fov) * (RM ? 1 : 0.1); fit(); }
+    if (mode === 'chair') { if (!camGoal) { const [p, tt] = goal(); cam.position.copy(p); ctl.target.copy(tt); } cam.lookAt(ctl.target); } else ctl.update();
+    R.render(scene, cam);
+    drawLabels(visibleRect());
+    requestAnimationFrame(frame);
+  }
+
+  X.ready = true; flat.style.display = '';
+  if (ST.station === 'brain') ST.station = 'table';
+  fit(); X.view(true);
+  for (const key in SM) if (key in ST) SM[key] = typeof ST[key] === 'number' ? ST[key] : SM[key];
+  requestAnimationFrame(frame);
+  return true;
+}
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const done = {};
+let sceneChoice = -1; /* what the reader chose at 12:30; kept only while the page is open */
+const SAID = ['Explain it again, more slowly', 'Stop talking, and reach for their hand', '“You’re overreacting.”'];
+let cur = 0, timers = [], onViewChange = null;
+function later(fn, ms) { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; }
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+/* setting the scene */
+function calm() {
+  Object.assign(ST, { station: 'table', lanes: 0, text: 0, flood: 0, excited: 0, gap: 0, hand: 0, loud: 0, yFace: 'calm', pFace: 'calm', lift: null, split: 0, show: null, open: true, pSize: 1, pLabel: 'Your partner', swim: 'none', dbl: null, q: 0, dimR: 0 });
+  X.clear(); X.onPick = null; onViewChange = null; X.view(); setTools(); drawFlat();
+}
+function storm() { Object.assign(ST, { flood: 1, open: false, loud: 1, pFace: 'loud' }); drawFlat(); }
+function settle() { Object.assign(ST, { flood: 0, open: true, loud: 0, pFace: 'soft', gap: 0 }); drawFlat(); }
+
+/* where you watch from: above the table, or in their chair */
+const vA = $('#vAbove'), vC = $('#vChair');
+function setView(v) { ST.view = v; vA.setAttribute('aria-pressed', String(v === 'above')); vC.setAttribute('aria-pressed', String(v === 'chair')); X.view(); drawFlat(); onViewChange && onViewChange(v); }
+vA.onclick = () => setView('above'); vC.onclick = () => setView('chair');
+function setTools() { $('#vsw').hidden = !(ST.station === 'table' && !ST.lift); }
+$('#reset').onclick = () => X.reset();
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); shake(el); }
+  });
+}
+function shake(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a toggle with two or three buttons */
+function seg(el, labels, i0, on) {
+  el.innerHTML = labels.map((l, i) => `<button type="button" aria-pressed="${i === i0}">${l}</button>`).join('');
+  const bs = [...el.children]; bs.forEach((b, i) => (b.onclick = () => { bs.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i))); on(i); }));
+  return (i) => bs.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i)));
+}
+function checks(ul, n, onAll) {
+  const li = [...ul.children], ok = Array(n).fill(0);
+  return (k) => { if (ok[k]) return; ok[k] = 1; li[k].classList.add('ok'); if (ok.every(Boolean)) onAll && onAll(); };
+}
+
+/* ---------- the screens ---------- */
+const S = [];
+
+/* Quick check on Chapter 4 */
+S.push({ id: 'check', name: 'Quick check', next: 'Lunch', gate: true,
+  html: () => `<h2>Quick check: Chapter 4</h2>
+  <p class="key">Before lunch, one question on the window.</p>
+  <div class="try" id="q"></div>
+  <p><a class="link" href="04-window.html" data-turn="prev" data-num="4" data-title="The Window of Tolerance">Back to Chapter 4</a></p>`,
+  enter() { calm(); },
+  bind() { quiz($('#q'), 'Someone’s ball is way above their window. What happens to their clear thinking?', [
+    ['It gets sharper under pressure', 'Not quite. Above the window the mind turns chaotic. What happens to clear thinking out there?'],
+    ['It goes offline', 'Yes. Outside the window, clear thinking shuts down. Hold on to that: it’s about to matter at lunch.', true],
+    ['Nothing changes', 'Remember the page scattering when your ball went above the window? Something does change.']], () => pass()); } });
+
+/* The scene */
+const LUNCH = ['We can go next week', 'It’s not a big deal', 'Here’s the plan'];
+function playLunch() { X.clear(); storm(); ST.gap = 0; LUNCH.forEach((w, i) => later(() => X.sendWords(w), 700 + i * 1100)); }
+S.push({ id: 'scene', name: '12:30', next: 'Where words fail', gate: true,
+  html: () => `<h2>12:30</h2>
+  <p>Lunch. Your partner sits down hard. The plans you were both looking forward to tonight just fell through.</p>
+  <p>“It’s ruined. The whole evening is ruined.”</p>
+  <p>You stay calm. You explain, clearly and logically. You can go next week. It’s really not a big deal. Here’s what you’ll do instead.</p>
+  <p>Every reason is a good one. And with every one, your partner only gets louder.</p>
+  <p><button type="button" class="link" id="again">Play it again</button></p>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); playLunch(); },
+  bind() {
+    $('#again').onclick = playLunch;
+    quiz($('#q'), 'What do you do next?', SAID.map((s) => [s, 'Hold on to that. You’ll come back to it at the end of the chapter.', true]), (i) => { sceneChoice = i; pass(); });
+  } });
+
+/* Start from what everyone knows */
+S.push({ id: 'known', name: 'Where words fail', next: 'Meet your two halves', gate: true,
+  html: () => `<h2>Where words fail</h2>
+  <p class="key">Everyone knows this one: a hug can work where words fail.</p>
+  <p>Think of a time someone was upset, and a hug, a hand on the shoulder, or just sitting close helped more than any good advice.</p>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); storm(); },
+  bind() { quiz($('#q'), 'Why might the hug work when the good reasons didn’t?', [
+    ['The reasons were wrong', 'Your reasons at lunch were good ones. So that’s not it. Try again.'],
+    ['The hug went down a different channel', 'Yes. You have two ways of reaching someone, and two ways of taking things in. Your reasons went down one channel. The upset was on the other. Let’s look inside.', true],
+    ['A hug just distracts people', 'The books say something more interesting. Try again.']], () => pass()); } });
+
+/* Meet the model: lift it out, turn it, pull it apart */
+S.push({ id: 'meet', name: 'Meet your two halves', next: 'Step 1', gate: true,
+  html: () => `<h2>Meet your two halves</h2>
+  <p class="key">Inside your head is a brain with two halves, a left and a right. They work very differently, almost as if each had a mind of its own.</p>
+  <div class="try"><b>Try it</b>
+   <ul class="checks" id="ck"><li>Lift your brain out</li><li>Turn it around</li><li>Pull the halves apart</li></ul>
+   <div class="row"><button type="button" class="btn" id="lift">Lift it out</button><button type="button" class="btn ghost" id="split" hidden>Pull them apart</button></div>
+   <p class="small" id="turnNote" hidden>Turn it: drag on the picture.</p></div>
+  <div class="aha" id="got" hidden><b>The bridge in the middle</b><p>A bundle of fibers runs along the middle and joins the two halves. Messages crossing it let the two sides work as a team.</p></div>`,
+  enter() { calm(); },
+  bind() {
+    const mark = checks($('#ck'), 3, () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 300); });
+    $('#lift').onclick = () => {
+      if (ST.lift) { ST.lift = null; ST.split = 0; ST.station = 'table'; $('#lift').textContent = 'Lift it out'; $('#split').hidden = true; X.view(); setTools(); drawFlat(); return; }
+      ST.lift = 'you'; ST.station = X.ready ? 'table' : 'brain'; X.turned = false; X.view(); setTools(); drawFlat(); mark(0);
+      $('#lift').textContent = 'Put it back'; $('#split').hidden = false; $('#turnNote').hidden = !X.ready;
+      if (!X.ready) later(() => mark(1), 400);
+      const poll = () => { if (X.turned) mark(1); else later(poll, 300); }; later(poll, 300);
+    };
+    $('#split').onclick = () => { ST.split = ST.split ? 0 : 1; $('#split').textContent = ST.split ? 'Push them together' : 'Pull them apart'; drawFlat(); if (ST.split) { mark(2); caption('<b>The bridge between them:</b> a bundle of fibers joining the two halves.'); } };
+  } });
+
+/* Step 1: two modes */
+const SORT = [
+  ['The words in a sentence', 'L', 'Left: words are its language.'],
+  ['The tone of a voice', 'R', 'Right: it sends and reads tone.'],
+  ['A step-by-step plan', 'L', 'Left: one thing after another.'],
+  ['The look on a face', 'R', 'Right: faces are its specialty.'],
+  ['A gut feeling', 'R', 'Right: it gets the body’s signals.'],
+  ['Taking words literally', 'L', 'Left: it reads the letter of things, not the spirit.']
+];
+const JOBTXT = { L: '<b>Left side:</b> words, logic, step by step, literal, lists.', R: '<b>Right side:</b> faces, tone of voice, feelings, the body, the whole picture, your life’s memories.' };
+S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `<h2>Step 1: Two ways of knowing</h2>
+  <p class="key">Your left side loves words, logic and order. Your right side reads the body, feelings, faces, tone and the whole picture.</p>
+  <div class="try"><b>Tap a half</b><div class="seg2" id="half" role="group" aria-label="Which half"></div><p class="small">Or tap a half on the brain itself.</p><p class="fb" id="hFb" role="status"></p></div>
+  <div class="aha"><b>I had no idea</b><p>Only your right side keeps a map of your body’s insides: your heart, lungs and gut. Signals from the body reach the right side first. That’s why people call it the “emotional” side: it’s more directly in touch with the body.</p></div>
+  <div class="try" id="sort"><b>Left or right?</b>
+   ${SORT.map((s, k) => `<div class="srow" data-k="${k}"><span class="s">${s[0]}</span><span class="pair"><button type="button" class="opt" data-a="L">Left</button><button type="button" class="opt" data-a="R">Right</button></span></div>`).join('')}
+   <p class="fb" role="status"></p></div>`,
+  enter() { calm(); ST.lift = 'you'; ST.split = 1; ST.station = X.ready ? 'table' : 'brain'; X.view(); setTools(); drawFlat(); },
+  bind() {
+    const setSeg = seg($('#half'), ['Left side', 'Right side'], -1, (i) => show(i ? 'R' : 'L'));
+    const show = (h) => { ST.show = h; setSeg(h === 'L' ? 0 : 1); $('#hFb').innerHTML = JOBTXT[h]; drawFlat(); };
+    X.onPick = show;
+    const fb = $('#sort .fb'), got = new Set();
+    $('#sort').querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+      const k = +row.dataset.k, s = SORT[k];
+      if (b.dataset.a === s[1]) {
+        b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); got.add(k);
+        show(s[1]); fb.textContent = s[2] + (got.size === SORT.length ? ' All six sorted.' : '');
+        if (got.size === SORT.length) pass();
+      } else { b.classList.add('wrong'); fb.textContent = s[1] === 'L' ? 'Look again: is it about words and order?' : 'Look again: is it about the body, faces or feelings?'; shake(row); }
+      reveal(fb);
+    })));
+  },
+  leave() { ST.show = null; } });
+
+/* Step 2: two channels */
+const HELLO = ['How was your morning?', 'I got the tickets', 'Let’s eat'];
+S.push({ id: 's2', name: 'Step 2', next: 'Two experiments', gate: true,
+  html: () => `<h2>Step 2: Two channels at once</h2>
+  <p class="key">When two people talk, two channels run at the same time. Words go left to left. Tone and face go right to right.</p>
+  <p>Facing each other, your left side sits across from their right. So the two channels cross.</p>
+  <div class="try"><b>Send something</b>
+   <div class="row" style="margin-top:4px"><button type="button" class="btn" id="sw">Send words</button><button type="button" class="btn ghost" id="sr">Send a warm tone</button></div>
+   <ul class="checks" id="ck"><li>Words, left to left</li><li>Tone, right to right</li><li>Watch from their chair</li></ul>
+   <p class="small">The switch at the top of the picture puts you in your partner’s seat.</p></div>
+  <p>The right channel carries seven kinds of signal:</p>
+  <ul class="sig"><li>Eye contact</li><li>Facial expression</li><li>Tone of voice</li><li>Posture</li><li>Gestures and touch</li><li>Timing</li><li>Intensity</li></ul>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); ST.lanes = 1; drawFlat(); },
+  bind() {
+    let ok = 0; const both = () => { if (ok === 2) pass(); };
+    const mark = checks($('#ck'), 3, () => { ok++; both(); });
+    let n = 0;
+    $('#sw').onclick = () => { ST.yFace = 'calm'; X.sendWords(HELLO[n++ % HELLO.length], () => { mark(0); caption('<b>Left to left.</b> The words landed in their left side.'); }); };
+    $('#sr').onclick = () => { ST.yFace = 'warm'; X.sendRight('tone', () => { mark(1); ST.pFace = 'soft'; caption('<b>Right to right.</b> A warm tone reaches their right side.', 5600, true); }); };
+    onViewChange = (v) => { if (v === 'chair') mark(2); };
+    if (ST.view === 'chair') mark(2);
+    quiz($('#q'), 'Your partner says “Fine,” with a sigh, arms crossed, eyes on the floor. Which channel tells you more?', [
+      ['The words: they said fine', 'The words say fine. What do the sigh, the arms and the eyes say?'],
+      ['The sigh, the arms and the eyes', 'Yes. Face, voice and gesture carry how someone feels more fully, and faster, than words can.', true]], () => { ok++; both(); });
+  } });
+
+/* Two experiments: turn one channel off; make the channels disagree */
+S.push({ id: 's2x', name: 'Two experiments', next: 'Step 3', gate: true,
+  html: () => `<h2>Two experiments</h2>
+  <p class="key">Turn one channel off, or make the two channels disagree, and see what happens.</p>
+  <div class="try"><b>1. Text instead of talk</b><div class="seg2" id="tx" role="group" aria-label="Talking or texting"></div>
+   <p class="fb" id="txFb" role="status"></p></div>
+  <div class="try"><b>2. Same words, two faces</b>
+   <div class="row" style="margin-top:4px"><button type="button" class="btn" id="d1">Say “I’m fine” with a sad face</button></div>
+   <div class="row" id="d2r" hidden><button type="button" class="btn ghost" id="d2">Now say it with words that match</button></div>
+   <p class="fb" id="dFb" role="status"></p></div>`,
+  enter() { calm(); ST.lanes = 1; drawFlat(); },
+  bind() {
+    let a = 0, b = 0; const both = () => { if (a && b) pass(); };
+    const setTx = seg($('#tx'), ['Talking', 'Texting'], 0, (i) => {
+      ST.text = i; ST.dimR = i; ST.dbl = null; ST.q = 0; drawFlat();
+      if (i) { X.sendWords('Running late, sorry', () => { a = 1; both(); }); $('#txFb').textContent = 'Texting carries the words and leaves out all seven signals: no face, no tone, no touch, no timing. Much of the brain is left with nothing to work with.'; }
+      else $('#txFb').textContent = 'Back to talking: both channels open again.';
+      reveal($('#txFb'));
+    });
+    let arrived = 0;
+    const dbl = (words, onBoth) => { arrived = 0; const one = () => { if (++arrived === 2) onBoth(); }; ST.yFace = 'sad'; X.sendWords(words, one); X.sendRight('sad', one); };
+    $('#d1').onclick = () => {
+      if (ST.text) { setTx(0); ST.text = 0; ST.dimR = 0; }
+      ST.q = 0; ST.dbl = null; ST.pFace = 'calm';
+      dbl('I’m fine', () => {
+        ST.dbl = ['“fine”', 'sad']; ST.q = 1; ST.pFace = 'confused'; drawFlat();
+        $('#dFb').textContent = 'Two messages at once: the words say fine, the face says sad. The books call it a double message. In their example, a sad mother forces a smile and tells her daughter everything’s fine, and the girl is left confused, trying to make the two fit.';
+        $('#d2r').hidden = false; reveal($('#d2r'));
+      });
+    };
+    $('#d2').onclick = () => dbl('I’m a bit sad today', () => {
+      ST.dbl = ['“sad”', 'sad']; ST.q = 0; ST.pFace = 'soft'; drawFlat();
+      $('#dFb').textContent = 'Now the words and the face agree, and the message makes sense.'; b = 1; both(); reveal($('#dFb'));
+    });
+  },
+  leave() { ST.text = 0; ST.dimR = 0; ST.dbl = null; ST.q = 0; } });
+
+/* Step 3: connect, then redirect */
+const MOVES = [
+  ['r', 'touch', 'Hold their hand'], ['r', 'tone', 'Soften your voice'], ['r', 'face', 'A kind face'], ['r', 'empathy', '“That’s so disappointing.”'], ['r', 'pause', 'Pause'],
+  ['l', 'Logically, it’s fine', '“Logically, it’s fine.”'], ['l', 'A new plan for next week', '“Let’s make a new plan for next week.”'], ['l', 'Let’s keep our voices down', '“Let’s keep our voices down.”']
+];
+S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
+  html: () => `<h2>Step 3: Connect, then redirect</h2>
+  <p class="key">Soothe before you solve. Connect with the right first: touch, tone, face, empathy, a pause. Then redirect with the left: words, plans, limits.</p>
+  <div class="flow"><span>Connect: right</span><i>then</i><span class="l">Redirect: left</span></div>
+  <p>Back to 12:30. Your partner’s right side is flooded. Try the moves in any order, and watch what lands. Try it from their chair too.</p>
+  <div class="try"><b>Your moves</b>
+   <div class="moves" id="mv">
+    <p class="lbl">Right channel: connect</p>
+    ${MOVES.filter((m) => m[0] === 'r').map((m, i) => `<button type="button" class="mv r" data-i="${i}"><span class="tag">Right</span>${m[2]}</button>`).join('')}
+    <p class="lbl">Left channel: redirect</p>
+    ${MOVES.filter((m) => m[0] === 'l').map((m, i) => `<button type="button" class="mv" data-i="${i + 5}"><span class="tag">Left</span>${m[2]}</button>`).join('')}
+   </div>
+   <p class="fb" id="mFb" role="status"></p>
+   <button type="button" class="link" id="redo">Start lunch over</button></div>
+  <div class="aha"><b>I had no idea: hold my hand</b><p>In experiments by the neuroscientist James Coan, people waiting for a shock felt less anxious, and even felt less pain, when their partner held their hand.</p>
+   <div class="seg2" id="coan" role="group" aria-label="Alone or holding a hand"></div>
+   <table class="cmp"><tr><th>Waiting for the shock</th><th>Anxiety</th><th>Pain</th></tr><tr><td><b id="cw">Alone</b></td><td id="ca" class="more">More</td><td id="cp" class="more">More</td></tr></table></div>
+  <p class="small">Think of a lifeguard: swim out, hold them, bring them to shore. The talk about not swimming out so far comes after.</p>
+  <p class="small">It won’t always work right away. Sometimes the storm has to pass, or someone needs food or sleep first. The redirect can wait, even until the next day. And connecting isn’t giving in: limits still hold.</p>`,
+  enter() { calm(); ST.lanes = 1; storm(); },
+  bind() {
+    const fb = $('#mFb'); let connected = false, finished = false;
+    const say = (html, clay) => { caption(html, 6000, clay); fb.innerHTML = html; reveal(fb); };
+    $('#mv').querySelectorAll('.mv').forEach((b) => (b.onclick = () => {
+      const m = MOVES[+b.dataset.i]; b.classList.add('sent');
+      if (m[0] === 'r') {
+        if (m[1] !== 'pause') ST.yFace = 'warm';
+        X.sendRight(m[1], () => {
+          if (ST.flood > 0.5) { settle(); connected = true; say('<b>Right to right.</b> Their right side settles. Now there’s room for words.'); }
+          else say('<b>Right to right.</b> They’re already settled. Connection keeps the channel open.');
+        });
+      } else {
+        X.sendWords(m[1], (out) => {
+          if (out === 'bounce') say('<b>Bounced.</b> Logic aimed at a flooded right side lands on a brain that can’t take it in. They feel misunderstood, and the gap gets wider.', true);
+          else { say('<b>Now the words land.</b> Connecting right to right is what makes left-to-left problem solving possible.'); if (connected && !finished) { finished = true; pass(); } }
+        });
+      }
+    }));
+    $('#redo').onclick = () => { X.clear(); Object.assign(ST, { hand: 0, gap: 0, yFace: 'calm' }); storm(); connected = false; $('#mv').querySelectorAll('.mv').forEach((b) => b.classList.remove('sent')); fb.textContent = ''; };
+    seg($('#coan'), ['Alone', 'Holding a partner’s hand'], 0, (i) => {
+      $('#cw').textContent = i ? 'Holding a partner’s hand' : 'Alone';
+      for (const id of ['ca', 'cp']) { $('#' + id).textContent = i ? 'Less' : 'More'; $('#' + id).classList.toggle('more', !i); }
+    });
+  } });
+
+/* Step 4: feelings on both sides; the swimmer */
+const SWIM = ['left', 'right', 'both'];
+const SWIMTXT = [
+  'Left side only: words and order, with the feelings cut off. The book calls it an emotional desert, near the rigid bank of the river.',
+  'Right side only: images, body sensations and feelings, with nothing to put them in order. The book calls it a flood, near the chaotic bank.',
+  'Both sides together: straight down the river.'
+];
+S.push({ id: 's4', name: 'Step 4', next: 'The challenge', gate: true,
+  html: () => `<h2>Step 4: Don’t oversell it</h2>
+  <p class="key">Feelings aren’t only on the right. Both sides are full of feeling and meaning. The goal isn’t right beats left: it’s the two sides working together.</p>
+  <div class="aha"><b>I had no idea</b><p>Anger, a so-called negative feeling, goes with more activity at the front of the <em>left</em> side. The left front goes with moving toward things; the right front with pulling back.</p></div>
+  <p>So be careful with neat labels like “right is emotional, left is cold.” Siegel compares the two sides to a good marriage: they don’t become the same, and together they’re more than either one alone.</p>
+  <div class="try"><b>Swim with one arm</b><p class="small">The book’s picture: using only one side is like swimming with one arm. You can do it, but you go in circles.</p>
+   <div class="seg2" id="sw3" role="group" aria-label="Which arms"></div>
+   <ul class="checks" id="ck"><li>Left arm only</li><li>Right arm only</li><li>Both arms</li></ul>
+   <p class="fb" id="swFb" role="status"></p></div>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); ST.station = 'river'; X.view(); setTools(); drawFlat(); },
+  bind() {
+    let ok = 0; const both = () => { if (ok === 2) pass(); };
+    const mark = checks($('#ck'), 3, () => { ok++; both(); });
+    seg($('#sw3'), ['Left arm', 'Right arm', 'Both arms'], -1, (i) => { ST.swim = SWIM[i]; X.swimReset && X.swimReset(); drawFlat(); mark(i); $('#swFb').textContent = SWIMTXT[i]; reveal($('#swFb')); });
+    quiz($('#q'), 'True or false: the right side is where all your feelings live.', [
+      ['True', 'That’s the popular idea, and the books call it too simple. Try again.'],
+      ['False', 'Right. Feeling and meaning live on both sides. The right is more directly tied to the body and to reading faces and tone, but the left has feelings too.', true]], () => { ok++; both(); });
+  },
+  leave() { ST.swim = 'none'; ST.station = 'table'; } });
+
+/* The challenge: five moments from Siegel's books */
+const MOM = [
+  { who: 'Your seven-year-old', size: 0.72, start: 'storm',
+    s: 'After bedtime, your seven-year-old comes out, upset that you never leave him notes at night. Then it all pours out: you never do anything nice, his birthday is ten months away, he hates homework.',
+    c: [['“Of course I’m nice to you. I made pancakes this morning.”', 0, { w: 'I made pancakes!' }, 'That’s defending yourself with logic. It lands on a flooded right side, and he feels misunderstood.'],
+      ['Pull him close, rub his back, and say warmly how hard things feel', 1, { r: 'touch' }, ''],
+      ['“It’s late. Back to bed.”', 0, { w: 'Back to bed' }, 'That’s a limit: a left-channel move. Connect first.']],
+    r: [['Promise a note tonight, and talk more in the morning', 1, 'A note tonight'],
+      ['Explain why notes don’t really matter', 0, 'That argues with the feeling. A redirect solves the problem with him.'],
+      ['Keep rubbing his back, and say nothing about the notes', 0, 'Connection came first. Now bring in the left: a plan.']],
+    say: 'That’s how Tina Payne Bryson handled it with her own son. Once he felt understood, he told her what was really going on: his brother seemed to get more attention, and homework ate his free time. He was back in bed within five minutes.' },
+  { who: 'Your preschooler', size: 0.6, start: 'storm',
+    s: 'Your preschooler was hoping a friend could come over. The friend can’t. She falls apart, and she’s rough with you.',
+    c: [['“Friends can’t always come. That’s life.”', 0, { w: 'That’s life' }, 'True, and it’s logic. It bounces off a flooded right side.'],
+      ['Hug her, and say it back gently: “You’re really disappointed she can’t come?”', 1, { r: 'touch' }, ''],
+      ['“Go to your room until you can be nice.”', 0, { w: 'Go to your room' }, 'That’s a limit, with no connection first.']],
+    r: [['“Let’s be gentle with each other. Any other play ideas? Maybe she can come tomorrow.”', 1, 'Maybe tomorrow?'],
+      ['Hand her a new toy so the crying stops', 0, 'That steers away from the feeling. The books say distracting leaves a child still holding the big feeling, without help.'],
+      ['Keep telling her how disappointed she is', 0, 'She feels felt now. Time for the left: a plan, and a gentle limit.']],
+    say: 'Straight from the book’s advice for ages three to six: hear what upset her, hug her, reflect it back, then steer toward a plan and gentler behavior.' },
+  { who: 'Your nine-year-old', size: 0.78, start: 'storm',
+    s: 'Your nine-year-old, raging, smashes his sister’s new walkie-talkie.',
+    c: [['Right now, talk about respecting other people’s things and saying sorry', 0, { w: 'Say sorry!' }, 'Mid-meltdown isn’t the time. He can’t take it in yet.'],
+      ['Stay close and soothe him first: a calm voice, a calm face', 1, { r: 'tone' }, ''],
+      ['Walk away until he’s done', 0, null, 'The books say stay close and available, so he knows he’s not alone.']],
+    r: [['Once he’s calm: make it right with his sister, maybe save allowance to replace it, and plan for anger next time', 1, 'Let’s make it right'],
+      ['Let it go: he’s calm now', 0, 'Connecting isn’t letting it go. The limits still hold.'],
+      ['Tell him he’s a terrible brother', 0, 'That’s shame, not teaching.']],
+    say: 'Soothe first. Once he’s back inside his window (the books call it the green zone), redirect: make things right with his sister, perhaps save allowance to replace it, and a better plan for anger next time. If someone could get hurt, you stop that first.' },
+  { who: 'Your middle-schooler', size: 0.88, start: 'storm',
+    s: 'Your middle-schooler gets home from a field trip. Two friends ditched him, and he sat alone on the bus. Now he’s sure everyone hates him and he’ll never have friends.',
+    c: [['“That’s not true. You have lots of friends.”', 0, { w: 'Lots of friends!' }, 'That rushes him back to happy. His parents in the book didn’t.'],
+      ['Listen, and say back how lonely and worried that sounds', 1, { r: 'empathy' }, ''],
+      ['Text the other kids’ parents right away', 0, null, 'That jumps straight to fixing.']],
+    r: [['When he’s ready: pain like this helps us understand others who feel lonely. Then solve it together', 1, 'What could help?'],
+      ['Tell him to forget about it', 0, 'That brushes the feeling aside.'],
+      ['Never bring it up again', 0, 'There’s a time for the left too: once he’d said it all, his parents problem-solved with him.']],
+    say: 'His parents listened first, and reflected his loneliness and worry. Once he could take it in, they linked his pain to caring for others who feel lonely, then solved problems together. The book says this grows empathy.' },
+  { who: 'Your teenager', size: 0.96, start: 'excited',
+    s: 'Your teenager bursts in, lit up: she wants to travel abroad with her friends. Your mind races to every danger.',
+    c: [['List the dangers, one by one', 0, { w: 'Here are the dangers' }, 'Siegel says jumping straight to the dangers would miss the chance to connect.'],
+      ['Open up to her excitement first, and share in it', 1, { r: 'face' }, ''],
+      ['Say yes to everything', 0, null, 'Understanding isn’t the same as agreeing to every plan.']],
+    r: [['Then explore together how she can stay safe', 1, 'How will you stay safe?'],
+      ['Then forbid it, end of discussion', 0, 'The book’s way is to explore safety together, after connecting.'],
+      ['Keep celebrating, and skip the safety talk', 0, 'Connecting first doesn’t mean skipping the left. Safety still gets planned.']],
+    say: 'A twist: connecting isn’t only for storms. This was Siegel and his own daughter. Understanding doesn’t mean going along with every plan. It means starting with connection, then exploring together how she can stay safe.' }
+];
+S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
+  html: () => `<h2>Challenge: connect, then redirect</h2>
+  <p class="key">Five moments from Siegel’s books. In each one, pick the connect move first, then the redirect move.</p>
+  <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
+  enter() { calm(); ST.lanes = 1; drawFlat(); },
+  bind() {
+    const ch = $('#ch'); let i = 0, firstTry = 0, miss = false, stage = 0;
+    const setUp = (m) => {
+      X.clear(); Object.assign(ST, { hand: 0, gap: 0, yFace: 'calm', pSize: m.size, pLabel: m.who, excited: 0, flood: 0, loud: 0, open: true, pFace: 'calm' });
+      if (m.start === 'storm') storm(); else Object.assign(ST, { excited: 1, open: false, pFace: 'smile' });
+      X.view(); drawFlat();
+    };
+    const start = () => {
+      const m = MOM[i]; miss = false; stage = 1; setUp(m);
+      ch.innerHTML = `<p class="small">Moment ${i + 1} of 5</p><p class="moment">${m.s}</p>
+       <div class="try" id="c1"><b>1. Connect: what first?</b><div class="opts">${m.c.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+       <div class="try" id="c2" hidden><b>2. Redirect: what next?</b><div class="opts">${m.r.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+       <div id="c3"></div>`;
+      ch.querySelectorAll('#c1 .opt').forEach((b) => (b.onclick = () => a1(b)));
+      ch.querySelectorAll('#c2 .opt').forEach((b) => (b.onclick = () => a2(b)));
+      reveal(ch, true);
+    };
+    const a1 = (b) => {
+      if (stage !== 1) return; const m = MOM[i], c1 = $('#c1'), fb = $('.fb', c1), o = m.c[+b.dataset.k];
+      c1.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (!o[1]) { miss = true; b.classList.add('wrong'); fb.textContent = o[3]; shake(c1); reveal(fb); if (o[2] && o[2].w) X.sendWords(o[2].w); return; }
+      stage = 1.5; b.classList.add('right'); c1.querySelectorAll('.opt').forEach((x) => (x.disabled = true));
+      fb.textContent = 'Right to right.'; ST.yFace = 'warm';
+      X.sendRight(o[2].r, () => {
+        if (m.start === 'storm') settle(); else ST.open = true;
+        stage = 2; fb.textContent = m.start === 'storm' ? 'Right to right. Their right side settles, and the left channel opens.' : 'Right to right. She feels met, and the left channel opens.';
+        $('#c2').hidden = false; later(() => reveal($('#c2')), 60);
+      });
+    };
+    const a2 = (b) => {
+      if (stage !== 2) return; const m = MOM[i], c2 = $('#c2'), fb = $('.fb', c2), o = m.r[+b.dataset.k];
+      c2.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (!o[1]) { miss = true; b.classList.add('wrong'); fb.textContent = o[2]; shake(c2); reveal(fb); return; }
+      stage = 3; b.classList.add('right'); c2.querySelectorAll('.opt').forEach((x) => (x.disabled = true));
+      if (!miss) firstTry++;
+      X.sendWords(o[2], () => {
+        fb.textContent = m.say;
+        const lastOne = i === MOM.length - 1;
+        $('#c3').innerHTML = lastOne ? `<div class="score"><div><b>${firstTry} of 5</b>in the right order the first time</div></div>` : `<button type="button" class="btn" id="nm">Next moment</button>`;
+        later(() => reveal($('#c3')), 60);
+        if (lastOne) pass(); else $('#nm').onclick = () => { i++; start(); };
+      });
+    };
+    $('#go').onclick = start;
+  } });
+
+/* The end, and the bridge */
+const BACK = [
+  'You chose to explain it again, more slowly. More words down the left channel would have bounced again.',
+  'You chose to stop talking and reach for their hand. That’s the connect move: right to right.',
+  'You chose “You’re overreacting.” That’s a verdict sent down the left channel, and it would have bounced too, leaving them feeling even less understood.'
+];
+S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
+  html: () => `<h2>Now you know why your reasons bounced</h2>
+  <div class="aha"><b>Back to 12:30</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}Your partner’s right side was flooded. Your reasons were good, but they went down the left channel, and a flooded right side couldn’t take them in. A hand, a softer voice, “That’s so disappointing,” and then the plan for next week: that order is what lets the words land.</p></div>
+  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines, what does “connect and redirect” mean?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  <ul class="take">
+   <li>Your left side works in words, logic and order. Your right side reads faces, tone, feelings, the body and the whole picture.</li>
+   <li>Two people talk on two channels at once: words left to left, tone and face right to right. Texting drops the right channel.</li>
+   <li>When someone’s right side is flooded, logic bounces. Connect first, then redirect. Soothe before you solve.</li>
+   <li>Feelings live on both sides. The goal is the two sides working together, like swimming with both arms.</li></ul>
+  <div class="aha"><b>Your challenge this week</b><p>When someone you love is upset, try one right-channel move before any reasons: a hand, a softer voice, a kind face, a pause. When they’ve settled, bring in the plan. And when it matters, say it face to face, not by text.</p></div>
+  <p class="bridge">Connecting helps the other person. What helps you step back from your own storm?</p>
+  <div class="go2"><a class="btn" href="06-wheel.html" data-turn="next" data-num="6" data-title="The Wheel of Awareness">Next: Chapter 6 ${ARROW}</a></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch5" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { calm(); ST.lanes = 1; ST.hand = 1; ST.yFace = 'warm'; ST.pFace = 'soft'; drawFlat(); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: when someone is upset, connect first with the right brain, through touch, tone, face, empathy and a pause, so they feel felt. Then redirect with the left: words, plans and limits. Soothe before you solve. How close was yours?'; };
+    $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); };
+  } });
+
+/* ---------- moving between screens ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers();
+  capEl.classList.remove('show');
+  cur = i; const s = S[i];
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); drawFlat();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  if (i > 4) $('#hint').style.opacity = 0;
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- start ---------- */
+go(0); placeOverlays();
+
+sceneEl.classList.add('no3d');
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.layout(); }
+  else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); drawFlat(); new ResizeObserver(placeOverlays).observe(sceneEl); }
+});
+</script>
+</body>
+</html>

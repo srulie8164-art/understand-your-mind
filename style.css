@@ -1,0 +1,246 @@
+/* Understanding Your Mind: one shared style for every page of the book.
+   VOICE   calm, warm teacher; lots of air
+   IDEA    a real hardback: deep green boards, cream pages, clay line drawings
+   COLOUR  Deep River #1E4D47 (cover, bars), Cream #F6F1E7 (pages), Clay #C2603A (numbers, drawings), Mist #DCE6E0 (panels)
+   TYPE    Alegreya Bold for titles, Atkinson Hyperlegible for reading (both stored in lib/fonts)
+   MOTION  pages turn in 3D around the spine; nothing moves on its own except the cover's one hint */
+
+@font-face{font-family:'Alegreya';font-weight:700;font-style:normal;font-display:swap;src:url(lib/fonts/alegreya-700.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;font-style:normal;font-display:swap;src:url(lib/fonts/atkinson-400.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;font-style:normal;font-display:swap;src:url(lib/fonts/atkinson-700.woff2) format('woff2')}
+
+:root{color-scheme:light dark;--paper:#F6F1E7;--ink:#1B2422;--soft:#47524F;--head:#1E4D47;--panel:#DCE6E0;--line:#BFCBC4;--band:#1E4D47;--clay:#C2603A;--claytext:#A54A2A;--hf:'Alegreya',Georgia,'Times New Roman',serif;--tf:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--bar:52px}
+@supports (color:light-dark(red,red)){:root{--paper:light-dark(#F6F1E7,#11201E);--ink:light-dark(#1B2422,#EEE8DC);--soft:light-dark(#47524F,#B9C2BE);--head:light-dark(#1E4D47,#A9D6CB);--panel:light-dark(#DCE6E0,#1A302C);--line:light-dark(#BFCBC4,#2F4A45);--band:light-dark(#1E4D47,#163B36);--claytext:light-dark(#A54A2A,#E59A78)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--band)}
+body{margin:0;position:relative;background:var(--band);color:var(--ink);font:17px/1.6 var(--tf);overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);font-weight:700;line-height:1.08;margin:0;text-wrap:balance;color:var(--head)}
+p{margin:0}
+a{color:var(--head)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* The leaf: every page's content sits on one sheet of paper that can turn. */
+.leaf{position:relative;z-index:1;background:var(--paper);min-height:100vh;min-height:100dvh;transform-origin:0 50%;backface-visibility:hidden}
+.leaf.out{animation:leafout .56s cubic-bezier(.55,.05,.7,.4) forwards}
+@keyframes leafout{to{transform:rotateY(-89deg);filter:brightness(.78)}}
+
+/* The sheet you see under (next) or over (previous) a turning page. */
+.sheet{position:absolute;left:0;width:100%;background:var(--paper);display:grid;place-items:center;padding:24px;pointer-events:none}
+.sheet.under{z-index:0}
+.sheet.over{z-index:9;transform-origin:0 50%;transform:rotateY(-89deg);filter:brightness(.78);animation:sheetin .56s cubic-bezier(.3,.6,.45,1) forwards}
+@keyframes sheetin{to{transform:none;filter:none}}
+.sheet div{display:grid;justify-items:center;gap:8px;text-align:center}
+.sheet b{font:700 clamp(72px,14vw,140px)/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums}
+.sheet span{font:700 clamp(28px,4.6vw,46px)/1.1 var(--hf);color:var(--head);max-width:14em;text-wrap:balance}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font:700 17px/1.1 var(--tf);text-decoration:none;background:var(--band);color:#F6F1E7}
+.btn.ghost{background:transparent;color:var(--head);box-shadow:inset 0 0 0 1.5px var(--head)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* The book bar: on every chapter page. Contents, where you are, Previous, Next. */
+.bar{position:sticky;top:0;z-index:5;height:var(--bar);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:4px;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));background:var(--band);color:#F6F1E7}
+.bar a{display:inline-flex;align-items:center;gap:8px;height:44px;min-width:44px;justify-content:center;padding:0 12px;border-radius:999px;color:#F6F1E7;text-decoration:none;font:700 15px/1 var(--tf)}
+.bar a:hover{background:rgba(246,241,231,.12)}
+.bar a svg{width:20px;height:20px;flex:none}
+.bar .where{display:grid;justify-items:center;line-height:1.15;text-align:center;overflow:hidden}
+.bar .where small{font:400 14px/1.2 var(--tf);color:#DCE6E0;white-space:nowrap}
+.bar .where span{font:700 17px/1.15 var(--hf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:640px){.bar .pn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.bar .pn{padding:0}.bar a.home{padding:0 10px 0 8px}}
+@media(max-width:440px){.bar{gap:0}.bar a.home{padding:0}.bar a.home span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.bar .where span{font-size:16px}}
+
+/* A chapter that holds an existing interactive model: bar on top, model fills the rest. */
+.shell .leaf{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.shell iframe{flex:1;width:100%;border:0;display:block;background:var(--paper)}
+
+/* A chapter that is not written yet. */
+.soon{max-width:760px;margin:0 auto;padding:clamp(36px,8vw,88px) max(5vw,20px) 56px}
+.soon .num{font:700 clamp(96px,22vw,180px)/.85 var(--hf);color:var(--clay);font-variant-numeric:lining-nums}
+.soon h1{font-size:clamp(36px,7vw,56px);margin-top:18px}
+.soon .scene{font-size:clamp(19px,2.6vw,22px);margin-top:18px;max-width:30em}
+.soon .scene b{display:block;font:400 14px/1.4 var(--tf);color:var(--soft);margin-bottom:4px}
+.soon svg.river{display:block;width:100%;height:auto;margin:clamp(28px,6vw,48px) 0}
+.soon .note{color:var(--soft);max-width:32em}
+.soon .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.soon .go .btn{text-align:left}
+.soon .part{margin-top:20px;font:700 15px/1.3 var(--tf);color:var(--claytext)}
+.soon .part+h1{margin-top:6px}
+.soon .note b{color:var(--head)}
+.soon .lean{margin-top:26px;padding:16px 18px;background:var(--panel);border-radius:14px;max-width:34em}
+.soon .lean h2{font-size:21px}
+.soon .lean p{color:var(--soft);font-size:16px;margin-top:4px}
+.soon .lean ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.soon .lean li{display:flex;align-items:center;min-height:44px;gap:10px}
+.soon .lean li b{font:700 22px/1 var(--hf);color:var(--clay);min-width:1.6em;font-variant-numeric:lining-nums}
+.soon .lean a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.soon .lean small{color:var(--soft);font-size:15px}
+@media(max-height:500px){.soon{padding-top:24px}.soon .num{font-size:88px}.soon svg.river{margin:20px 0}}
+
+/* Cover (index.html) */
+.cover{position:fixed;inset:0;z-index:2;background:var(--paper);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity .5s}
+.cover canvas:active{cursor:grabbing}
+.cover.ready canvas{opacity:1}
+.cover .flat{--fw:min(70vw,calc((100vh - 200px) * .738),380px);place-self:center;width:var(--fw);height:calc(var(--fw) * 1.355);background:#1E4D47;color:#F6F1E7;border-radius:4px 10px 10px 4px;padding:calc(var(--fw) * .09) calc(var(--fw) * .09) calc(var(--fw) * .08);display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(27,36,34,.22);transform-origin:0 50%;backface-visibility:hidden;transition:opacity .4s,transform .7s cubic-bezier(.4,.1,.3,1);cursor:pointer}
+.cover.ready .flat{opacity:0;pointer-events:none}
+.cover .flat.open{transform:perspective(1400px) rotateY(-150deg)}
+.flat .ft{font:700 calc(var(--fw) * .118)/1.02 var(--hf);color:#F6F1E7}
+.flat .fs{font:400 max(14px,calc(var(--fw) * .048))/1.35 var(--tf);margin-top:calc(var(--fw) * .045)}
+.flat svg{width:100%;height:auto;margin:auto 0}
+.flat .fa{font:700 max(11px,calc(var(--fw) * .045))/1.2 var(--tf)}
+.flat .fmk{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flat .fmk img{width:36%;height:auto;flex:0 0 auto}
+.cover .foot{position:relative;z-index:3;display:grid;justify-items:center;gap:12px;padding:12px 20px max(24px,env(safe-area-inset-bottom));text-align:center}
+.cover .hint{color:var(--soft);font-size:15px;display:flex;align-items:center;gap:8px}
+.cover .hint svg{width:22px;height:22px;color:var(--clay)}
+.cover.opening .foot{opacity:0;transition:opacity .3s}
+.cover[hidden],.at-toc .cover{display:none}
+.at-toc #contents[hidden]{display:block}
+
+/* Contents (index.html#contents) */
+.toc{max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,80px) max(5vw,20px) 64px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);grid-template-areas:'intro list' 'how list';grid-template-rows:auto 1fr;gap:0 clamp(40px,6vw,96px);align-items:start}
+.toc .intro{grid-area:intro}.toc .howto{grid-area:how}.toc nav{grid-area:list}
+#toc-h:focus{outline:none}
+.toc h1{font-size:clamp(40px,5.4vw,60px);line-height:1}
+.toc .sub{font-size:clamp(18px,2vw,21px);margin-top:14px;color:var(--ink)}
+.toc .by{margin-top:10px;color:var(--soft);font-weight:700}
+.toc .mk{margin-top:14px}
+.mk img{display:block;width:min(250px,64vw);height:auto;margin:6px 0 0 -6px}
+.mk .lo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mk .lo-l{display:none}:root:not([data-theme=light]) .mk .lo-d{display:block}}
+:root[data-theme=dark] .mk .lo-l{display:none}:root[data-theme=dark] .mk .lo-d{display:block}
+.how{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:18px}
+.how li{padding-left:18px;border-left:3px solid var(--clay)}
+.how b{display:block;font:700 19px/1.25 var(--hf);color:var(--head)}
+.how span{color:var(--soft);font-size:16px}
+.toc .back{margin-top:32px}
+.toc h2{font-size:clamp(32px,4vw,44px);margin-bottom:6px}
+.chs{list-style:none;padding:0;margin:0}
+.chs li{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;gap:0 14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.chs .n{font:700 34px/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums}
+.chs h4{font:700 22px/1.2 var(--hf);color:var(--head);margin:0;text-wrap:balance}
+.chs h4 a{display:inline-block;padding:9px 0;margin:-9px 0;text-decoration:none;color:var(--head)}
+.chs h4 a:hover{text-decoration:underline;text-underline-offset:4px}
+.chs p{grid-column:2;color:var(--soft);font-size:16px;margin-top:2px}
+.chs .st{grid-column:3;grid-row:1/span 2;align-self:center;font-size:14px;color:var(--soft);white-space:nowrap}
+.chs .st.go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--band);color:#F6F1E7;font-weight:700;font-size:15px;text-decoration:none}
+.chs .st.go svg{width:18px;height:18px}
+.chs li.later h4{color:var(--soft)}
+/* The three parts: a short divider before each part's chapters. */
+.pt{margin:44px 0 2px;padding-top:16px;border-top:2px solid var(--head)}
+.pt.first{margin-top:22px}
+.pt h3{font-size:clamp(25px,3vw,30px);line-height:1.15}
+.pt h3 span{display:block;font:700 15px/1.3 var(--tf);color:var(--claytext);margin-bottom:4px}
+.pt p{color:var(--soft);font-size:16px;margin-top:4px}
+.chs.back{margin-top:36px;border-top:2px solid var(--head)}
+/* Each chapter's parts and minutes (filled in by book.js from the line's data-parts), ticked when finished. */
+.chs .pts{grid-column:2;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0;padding:0}
+.chs .pts li{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;font-size:14px;line-height:1.3;color:var(--soft)}
+.chs .pts li.done{border-color:var(--head);color:var(--head);font-weight:700}
+.chs .pts svg{width:15px;height:15px;color:var(--clay);flex:none}
+/* Continue where you left off: a bookmark ribbon in the contents. Hidden until a place is saved. */
+.cont{position:relative;margin:20px 0 4px;padding:18px 18px 18px 34px;background:var(--panel);border-radius:14px;display:grid;justify-items:start;gap:6px}
+.cont[hidden]{display:none}
+.cont::before{content:"";position:absolute;left:12px;top:-6px;width:12px;height:46px;background:var(--clay);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.cont .btn{text-align:left;line-height:1.2;background:var(--head);color:var(--paper)}
+.cont .ct{color:var(--soft);font-size:16px;padding-left:4px}
+.cont .ct:empty{display:none}
+@media(max-width:860px){.toc{grid-template-columns:minmax(0,1fr);grid-template-areas:'intro' 'list' 'how';grid-template-rows:none}.toc nav{margin-top:32px}.how{margin-top:40px}}
+@media(max-width:480px){.chs li{grid-template-columns:2.4rem minmax(0,1fr)}.chs .n{font-size:28px}.chs .st{grid-column:2;grid-row:auto;justify-self:start;margin-top:8px}.chs .st.go{min-height:44px}.cont{padding-left:30px}.cont::before{left:10px}}
+
+/* ---------- Lesson pages (shared by every built chapter) ----------
+   A 3D view and a lesson card. Laptop: side by side. Phone: view on top, card below. */
+.lesson .leaf{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,440px)}
+.view{position:relative;min-height:0;overflow:hidden;background:#F6F1E7;touch-action:none;user-select:none;-webkit-user-select:none}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card{min-height:0;overflow-y:auto;background:var(--paper);border-left:1px solid var(--line);padding:22px clamp(18px,2.4vw,30px) 40px;overscroll-behavior:contain}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46%) minmax(0,1fr)}.card{border-left:0;border-top:1px solid var(--line);padding:18px 18px 36px}}
+.dots{display:flex;gap:6px;margin-bottom:16px}
+.dots i{height:6px;flex:1;max-width:44px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--clay)}
+.card h2{font-size:clamp(26px,3vw,32px);margin:0 0 10px}
+.card p{margin:0 0 12px;max-width:34em}
+.card .key{font:700 clamp(19px,2.1vw,22px)/1.3 var(--hf);color:var(--head);margin-bottom:14px}
+.src{display:inline-block;font:400 13px/1.3 var(--tf);font-style:normal;color:var(--soft);white-space:nowrap;border-bottom:1.5px solid var(--clay);margin-left:4px;padding-bottom:1px}
+.aha{background:var(--panel);border-radius:12px;padding:14px 16px;margin:16px 0}
+.aha b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:4px}
+.aha p:last-child{margin-bottom:0}
+.try{border:1.5px solid var(--head);border-radius:14px;padding:14px 16px;margin:18px 0 8px}
+.try>b{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 16px/1.35 var(--tf);cursor:pointer}
+.opt:hover{border-color:var(--head)}
+.opt[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.opt.right{border-color:var(--head);box-shadow:inset 0 0 0 1.5px var(--head)}
+.opt svg{width:22px;height:22px;flex:none;color:var(--clay)}
+.fb{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--clay);background:var(--panel);border-radius:0 10px 10px 0}
+.fb:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--soft);font:400 15px var(--tf);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+textarea.say{width:100%;min-height:92px;font:400 16px/1.45 var(--tf);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+textarea.say:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:var(--head)}
+.card h2:focus{outline:none}
+
+/* ---------- Full-screen lesson pages (Chapter 3 on): <body class="lesson full"> ----------
+   Under the bar, the 3D scene (.scene) fills the rest of the screen and never shrinks into a box.
+   The lesson floats on top of it in .panel: on a laptop a panel down the left side, about 430px wide;
+   on a phone a sheet at the bottom, about half the screen, with a .grip to pull it down to a thin
+   .strip and back up. .panel holds .inner (scrolls) and .foot (Back and Next).
+   The old .stage/.view/.card rules above stay as they are for Chapters 1 and 2. */
+.lesson.full .leaf{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.full .scene{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--paper);touch-action:none;user-select:none;-webkit-user-select:none}
+.full .scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.full .panel{position:absolute;z-index:4;left:16px;top:16px;bottom:16px;width:min(430px,44vw);display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 28px rgba(27,36,34,.14);overflow:hidden;user-select:text;-webkit-user-select:text;touch-action:auto}
+.full .grip,.full .strip{display:none}
+.full .inner{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px clamp(18px,2vw,26px) 26px}
+.full .foot{flex:none;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+.full .foot .btn{min-height:46px;padding:10px 20px}
+.full .inner h2{font-size:clamp(25px,2.6vw,30px);margin:0 0 10px}
+.full .inner p{margin:0 0 12px;max-width:34em}
+.full .inner .key{font:700 clamp(19px,2vw,21px)/1.3 var(--hf);color:var(--head);margin-bottom:14px}
+@media(max-width:860px){
+  .full .panel{left:0;right:0;top:auto;bottom:0;width:auto;height:52%;border-radius:20px 20px 0 0;border-width:1px 0 0;box-shadow:0 -8px 24px rgba(27,36,34,.12);transition:height .3s ease}
+  .full .panel.min{height:74px}
+  .full .panel.drag{transition:none}
+  .full .grip{display:grid;place-items:center;flex:none;width:100%;height:26px;border:0;padding:0;background:none;cursor:grab;touch-action:none}
+  .full .grip::before{content:"";width:46px;height:5px;border-radius:3px;background:var(--line)}
+  .full .inner{padding:4px 18px 22px}
+  .full .panel.min .inner,.full .panel.min .foot{visibility:hidden}
+  .full .panel.min .strip{display:flex;position:absolute;left:0;right:0;top:26px;height:44px;align-items:center;justify-content:center;gap:8px;padding:0 18px;font:700 16px/1.2 var(--hf);color:var(--head);cursor:pointer}
+  .full .panel.min .strip small{font:400 14px var(--tf);color:var(--soft)}
+}
+@media (prefers-reduced-motion:reduce){.full .panel{transition:none}}
+
+/* ---------- Parts of about 15 minutes (every chapter from the three-part plan on) ----------
+   Part tag, at the top of every screen, above the Layer tag:
+     <p class="ptag"><span class="pd" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Part 2 of 3</p>
+   Stop screen, the last screen of every part:
+     <div class="stop">
+       <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+       <p class="ptag">…Part 1 of 3, finished</p>
+       <p class="recap">One line: what this part was about.</p>
+       <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+       <div class="row"><button class="btn" type="button">Keep going</button>
+         <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div>
+     </div>
+   When the stop screen shows, call Book.place.finish(part, nextScreen). With storage blocked, book.js adds
+   "no-store" to <html> and the "Your place is saved" sentence hides itself. */
+.ptag{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:4px 12px 4px 10px;border-radius:999px;background:var(--panel);font:700 14px/1.3 var(--tf);color:var(--head)}
+.full .inner .ptag{margin:0 0 10px}
+.ptag .pd{display:inline-flex;gap:4px}
+.ptag .pd i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.ptag .pd i.on{background:var(--clay)}
+.stop{display:grid;justify-items:start;gap:14px;padding:6px 0 4px}
+.stop p,.full .inner .stop p{margin:0;max-width:30em}
+.stop .mark{width:58px;height:58px;fill:none;stroke:var(--clay);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.stop .ptag,.full .inner .stop .ptag{margin:0}
+.stop .recap,.full .inner .stop .recap{font:700 clamp(20px,2.2vw,23px)/1.3 var(--hf);color:var(--head)}
+.stop .saved,.full .inner .stop .saved{color:var(--soft)}
+.stop .row{margin-top:6px}
+.no-store .if-saved{display:none}

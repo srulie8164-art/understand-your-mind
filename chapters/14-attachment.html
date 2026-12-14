@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 14: Attachment: How We Learn to Feel Safe</title>
+<meta name="claude:search" content="Chapter 14 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: attachment, how a child learns to feel safe. A 3D row of four identical nurseries holds the same four-month-old baby; four fathers answer her cry the four ways the books describe, and you can open each room, look inside her, age her to one for the reunion and to grown-up as she tells her story. Covers safe, seen, soothed and secure; secure, avoidant, ambivalent and disorganized as patterns of a relationship and adaptations, never labels; how the story is told; why making sense matters more than what happened; and earned security, with Siegel's own story.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 14 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 13px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}.lab.ttl{font-size:12px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;touch-action:none}
+.flatnote{position:absolute;left:10px;right:10px;bottom:6px;z-index:3;margin:0;font-size:14px;line-height:1.3;color:#B9C2BE;text-align:center;pointer-events:none;transition:opacity 1s}
+.flatnote.gone{opacity:0}
+.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flat text{font-family:var(--tf)}
+.no3d .flat{display:block}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 7 to 18 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.lk a{display:inline-flex;align-items:center;min-height:44px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b,.moment p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.foot #back{min-width:44px;min-height:44px}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ol,.deep ul{margin:0 0 10px;padding-left:22px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:16px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.slow p small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.moment{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.moment .mn{font:700 14px var(--tf);color:var(--claytext);margin:0 0 4px!important}
+.moment p{font-size:16px}
+.picbox img{width:100%;max-width:360px;border-radius:12px;border:1px solid var(--line);display:block;margin:8px 0}
+textarea.say{width:100%;min-height:120px}
+.choice{display:inline-block;font:700 18px/1.3 var(--hf);color:var(--claytext);border-bottom:3px solid var(--clay)}
+.ideas{display:grid;gap:6px;margin:8px 0}
+.ideas .opt{display:block;text-align:left;min-height:52px;padding:8px 12px}
+.ideas .opt b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.ideas .opt small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.ideas .opt[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.fact{display:flex;gap:12px;align-items:flex-start}
+.fact .num{flex:none;font:700 34px/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums;min-width:62px}
+
+/* the phone sheet: a 44px grip; on a phone turned sideways, the side panel (as Case Lab and Chapters 16 and 18 do) */
+@media(max-width:860px){
+  .full .grip{height:44px}
+  .full .panel.min{height:92px}
+  .full .panel.min .strip{top:44px}
+}
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){
+  .full .panel,.full .panel.min{left:8px;right:auto;top:8px;bottom:8px;width:min(380px,50vw);height:auto;border-radius:16px;border-width:1px;box-shadow:0 10px 28px rgba(27,36,34,.14)}
+  .full .grip,.full .strip,.full .panel.min .strip{display:none}
+  .full .panel.min .inner,.full .panel.min .foot{visibility:visible}
+  .full .inner{padding:12px 16px 18px}
+  .tools{top:8px;right:8px}
+}
+
+/* Chapter 14's own pieces: the four relationships (secure, avoidant, ambivalent, disorganized) */
+:root{--ps:#1E6B5C;--pa:#3F6488;--pb:#8A6314;--pd:#7A3F70}
+:root[data-theme=dark]{--ps:#8FD3BF;--pa:#A9C4E2;--pb:#E6C67E;--pd:#D9AED2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ps:#8FD3BF;--pa:#A9C4E2;--pb:#E6C67E;--pd:#D9AED2}}
+.full .scene{background:#E6EDE7}
+:root[data-theme=dark] .full .scene{background:#11201E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .full .scene{background:#11201E}}
+.pt{font-weight:700;white-space:nowrap}
+.pt.S{color:var(--ps)}.pt.A{color:var(--pa)}.pt.B{color:var(--pb)}.pt.D{color:var(--pd)}
+.lab.S{border-color:#2F7A6B;color:var(--ps)}.lab.A{border-color:#5B7FA6;color:var(--pa)}.lab.B{border-color:#C9922A;color:var(--pb)}.lab.D{border-color:#9A5B8F;color:var(--pd)}
+.lab.on{border-width:2.5px;box-shadow:0 0 0 3px rgba(194,96,58,.18)}
+.lab.say{font:700 15px/1.25 var(--hf);padding:6px 12px;border-radius:12px;white-space:normal;max-width:240px;text-align:center}
+.lab.lamp{font:700 12px/1.2 var(--tf);border-radius:8px;border-style:dashed;white-space:nowrap}
+@media(max-width:860px){.lab.say{font-size:13px;max-width:180px;padding:4px 9px}.lab.lamp{font-size:11px}}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.rooms .opt{min-height:52px;display:block;padding:8px 12px}
+.rooms .opt b{display:block;font:700 16px/1.2 var(--hf)}
+.rooms .opt small{display:block;font:400 14px/1.3 var(--tf);color:var(--soft);margin-top:2px}
+.rooms .opt.S b{color:var(--ps)}.rooms .opt.A b{color:var(--pa)}.rooms .opt.B b{color:var(--pb)}.rooms .opt.D b{color:var(--pd)}
+.rooms .opt.seen{border-color:var(--head)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ctl .seg{margin:0}
+.ctl .btn{min-height:44px;padding:8px 18px;font-size:16px}
+.lesson4{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0 12px;min-height:64px}
+.lesson4 .lh{display:block;font:700 15px/1.2 var(--tf);color:var(--claytext);margin-bottom:4px}
+.lesson4 p{margin:0!important;font-size:16px}
+.wired{border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:8px 0 12px}
+.wired b{display:block;font:700 14px/1.2 var(--tf);color:var(--claytext);margin-bottom:2px}
+.wired p{margin:0!important;font:700 18px/1.4 var(--hf);color:var(--head)}
+.tbl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;margin:10px 0;font-size:15px}
+.tbl>span{padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);line-height:1.3}
+.tbl>span.h{border:0;font-weight:700;color:var(--soft);padding:2px 10px}
+.tbl>span b{display:block;font:700 15px/1.2 var(--tf)}
+.tbl .S b{color:var(--ps)}.tbl .A b{color:var(--pa)}.tbl .B b{color:var(--pb)}.tbl .D b{color:var(--pd)}
+.qs{display:grid;gap:6px;margin:8px 0}
+.qs .opt{display:block;text-align:left;min-height:52px;padding:8px 12px;font-size:16px}
+.qs .opt[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
+.tell{display:grid;gap:10px;margin:8px 0}
+.tell .pp{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.tell .pp>b{display:block;font:700 16px/1.2 var(--hf);color:var(--head);margin-bottom:4px}
+.tell .pp>p{font-size:16px;margin:0 0 6px!important;font-style:italic}
+.tell .pp .opts{margin-top:6px}
+.tell .pp.solved{border-color:var(--head)}
+.mstep{font:700 14px var(--tf);color:var(--claytext);margin:0 0 4px!important}
+.leg3{display:grid;gap:6px;margin:8px 0;padding:0;list-style:none}
+.leg3 li{display:flex;align-items:center;gap:10px;font-size:16px}
+.leg3 i{flex:none;width:14px;height:14px;border-radius:50%}
+.heart{display:inline-block;color:var(--clay)}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 14</small><span>Attachment: How We Learn to Feel Safe</span></p>
+  <a class="pn" href="closing.html" data-turn="prev" data-title="Me and We" aria-label="Previous: Closing, Me and We"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="15-growing.html" data-turn="next" data-num="15" data-title="How a Mind Grows" aria-label="Next: Chapter 15, How a Mind Grows"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D row of four identical nurseries with open fronts, like a dollhouse. In each one the same four-month-old baby lies in a crib and her father sits reading in a chair. When she cries, rings rise from her, and each father answers differently: in the secure room he picks her up and feeds her and a soft glow settles round them; in the avoidant room he keeps reading while the wall clock turns; in the ambivalent room he rushes in under a grey cloud of old worries; in the disorganized room he grabs her too tight and yells, and she goes still. You can age her to one, when her father leaves the room and comes back, and to grown-up, when she sits in an armchair and tells her story. An inside view shows three small lights in her: reward, body and mindsight. Drag to turn the view, or tap a room; the arrow keys and the buttons also turn it."></canvas>
+  <div class="flat" id="flat"></div>
+  <div id="labels"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="turnL" aria-label="Turn the view left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16a7 6 0 0 0-14 0"/><path d="M2 13.5L5 16l2.5-3"/></svg></button><button type="button" class="ico" id="turnR" aria-label="Turn the view right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16a7 6 0 0 1 14 0"/><path d="M22 13.5L19 16l-2.5-3"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Attachment</dt><dd>The deep bond a child forms with the few people who care for her, and what she learns from it about whether people will be there.</dd>
+      <dt>Attachment figure</dt><dd>One of those few people: someone the child turns to for closeness and comfort. Usually a parent, but not only.</dd>
+      <dt>Safe haven</dt><dd>The person a child runs back to for comfort when she’s upset.</dd>
+      <dt>Secure base</dt><dd>The sense of that person, carried inside, that lets a child go off and explore.</dd>
+      <dt>Safe, seen, soothed, secure</dt><dd>The four S’s. When a child is kept safe, seen for what’s going on inside her and soothed when upset, again and again, she comes to feel secure.</dd>
+      <dt>Sensitive responsiveness</dt><dd>Noticing a child’s signal, making sense of what it means inside her, and answering in a timely, caring way.</dd>
+      <dt>Secure</dt><dd>A relationship where the child can count on being cared for. Not perfect: consistent, and repaired when it goes wrong.</dd>
+      <dt>Avoidant</dt><dd>A relationship where the child’s feelings mostly go unanswered, so she learns to turn her call for connection down.</dd>
+      <dt>Ambivalent</dt><dd>A relationship where care comes sometimes and not other times, so she learns to turn her call up and stay on edge. Also called anxious.</dd>
+      <dt>Disorganized</dt><dd>A relationship where the caregiver is sometimes frightening or frightened, so the child can find no way to cope.</dd>
+      <dt>Nonsecure</dt><dd>A word Siegel made up for the three that aren’t secure, because “insecure” can sound like “I am an insecure person”.</dd>
+      <dt>Stance</dt><dd>Siegel’s word for an attachment pattern: a stance you learned, not a style or a trait. “It’s not a shoe,” his mentor said.</dd>
+      <dt>Minimize, maximize</dt><dd>Turning the call for connection down (avoidant) or up (ambivalent). Both are ways of coping.</dd>
+      <dt>Strange Situation</dt><dd>The well-known study of one-year-olds: the parent leaves the room for a short time and comes back, and researchers watch the reunion.</dd>
+      <dt>Adult Attachment Interview</dt><dd>A long interview in which a grown-up tells the story of their childhood. Researchers listen to how it’s told.</dd>
+      <dt>Free (secure-autonomous)</dt><dd>The grown-up version of secure: free to look at the past, be themselves now and go after their dreams.</dd>
+      <dt>Dismissing</dt><dd>The grown-up version of avoidant: playing down relationships, feelings and the past.</dd>
+      <dt>Preoccupied</dt><dd>The grown-up version of ambivalent: caught up in the past, which keeps spilling into now.</dd>
+      <dt>Unresolved</dt><dd>The grown-up version of disorganized: the story breaks up around fear or loss.</dd>
+      <dt>Coherent story</dt><dd>A story about your life that makes sense: clear, honest, neither waving the past away nor lost in it.</dd>
+      <dt>Making sense</dt><dd>Looking at what happened, and why the people who raised you acted as they did, and seeing how it shaped you.</dd>
+      <dt>Earned security</dt><dd>Security built later in life, by making sense of your story and by being in secure relationships.</dd>
+      <dt>Reward, body, mindsight</dt><dd>Three brain systems attachment weaves together: feeling good in connection, keeping the body steady, and sensing minds.</dd>
+      <dt>Mindsight</dt><dd>Siegel’s word for seeing the mind: your own and other people’s.</dd>
+      <dt>Implicit memory</dt><dd>From Chapter 9: memory that shapes you without feeling like a memory.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked. Chaos and rigidity are what you get when it’s blocked.</dd>
+      <dt>Dissociation</dt><dd>When the parts of experience that usually flow together come apart: “going away” inside.</dd>
+      <dt>Psychiatrist</dt><dd>A medical doctor who works with the mind. Dan Siegel is one.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the view, or tap a room.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 14: Attachment: How We Learn to Feel Safe =================
+   One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
+   reader's place in the book (book.js, on this device). What you type or pick stays only while the page is open.
+   Taught in three layers (gist, shape, real thing), in parts of about 15 minutes.
+   The model: the books' own example, the same four-month-old crying, answered four ways by her father (PSU-0146,
+   PSU-0152, PSU-0177, PSU-0196), in four identical nurseries, because the pattern belongs to the relationship, not
+   the child (PSU-0126, AW-0918). Age one is the reunion study (PSU-0128 to PSU-0136, DM-0920, CC-0172); grown up
+   is how she tells her story (PSU-0228, PSU-0229, PSU-0231, PSU-0233, MT-0272). The cry rings show turning the call
+   for connection down, up, or breaking apart (TTP-0016, PSU-0135). The inside lights are the three systems
+   attachment weaves together (PSU-0159, PSU-0163, PSU-0177, PSU-0189). Nothing in the 3D is an amount: only
+   stages, shown one after another. The gathering scene, the grown-up's words and the rooms are written for the
+   book; what they teach comes from the database. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sideways = () => matchMedia('(max-width:860px) and (orientation:landscape) and (max-height:520px)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches && !sideways();   /* an upright phone: the sheet */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const sg = (t, a, b) => ease(clamp((t - a) / (b - a), 0, 1));
+const D2R = Math.PI / 180, TAU = Math.PI * 2;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+
+/* ---------------- the four relationships ---------------- */
+const PAT = ['S', 'A', 'B', 'D'];
+const PN = { S: 'Secure', A: 'Avoidant', B: 'Ambivalent', D: 'Disorganized' };
+const PADULT = { S: 'Free (secure)', A: 'Dismissing', B: 'Preoccupied', D: 'Unresolved' };
+const PHEX = { S: 0x2F7A6B, A: 0x5B7FA6, B: 0xC9922A, D: 0x9A5B8F };
+const PCSS = { S: '#2F7A6B', A: '#5B7FA6', B: '#C9922A', D: '#9A5B8F' };
+const pt = (k, t) => `<span class="pt ${k}">${t || PN[k]}</span>`;
+const RX = [-6.6, -2.2, 2.2, 6.6];            /* room centres, left to right: secure, avoidant, ambivalent, disorganized */
+const STAGES = { baby: '4 months', one: '1 year', grown: 'Grown up' };
+
+/* ---------------- what the scene shows right now (shared by the 3D and the flat picture) ---------------- */
+const ST = {
+  view: 'row',        /* row, room, scene */
+  room: 0, stage: 'baby', names: 0, inside: 0, earned: {}, two: 0, twoWho: 'f', sceneCry: 1,
+  play: [null, null, null, null],   /* per room: performance.now() at start, or 'end', or null (start state) */
+  yaw: 0, pitch: 0, zoom: 1
+};
+const X = { ready: false, render() {}, anim: () => false, turned: false };
+let isDirty = true; const dirty = () => { isDirty = true; };
+
+/* ---------------- the scripts: what happens in each room, as a pure function of time ----------------
+   Every room shares these spots (room coordinates): the chair, the crib, the rug, the doorway at the front left. */
+const CHAIR = [-1.05, -0.55], CRIB = [0.95, -0.85], ATCRIB = [0.32, -0.5], RUG = [0.2, 0.45], DOOR = [-1.95, 1.75], NEARRUG = [-0.45, 0.55];
+const LEN = { baby: { S: 8, A: 10.5, B: 9.5, D: 8.5 }, one: { S: 9.5, A: 8.5, B: 9, D: 8.6 }, grown: { S: 7, A: 7, B: 7, D: 7 } };
+/* captions in time: from the books (PSU-0146, PSU-0152, PSU-0177, PSU-0196; PSU-0128, PSU-0129, PSU-0133, PSU-0136) */
+const CAPS = {
+  baby: {
+    S: [[0.3, 'She cries.'], [1.4, 'He hears her and stops what he’s doing.'], [3.3, 'He picks her up. “Are you hungry?”'], [4.9, 'He feeds her, tenderly. She settles.']],
+    A: [[0.3, 'She cries.'], [1.4, 'He keeps reading.'], [4.3, 'Irritated, he changes her diaper and puts her back.'], [6.9, 'He decides she must be tired.'], [8.6, 'Only after an hour of hunger, a bottle.']],
+    B: [[0.3, 'She cries.'], [0.9, 'He rushes in, wanting to help, already looking upset.'], [2.8, 'Anxious he can’t soothe her, he’s flooded: his boss’s criticism, his mother’s insults.'], [6.0, 'Sometimes he soothes her. Sometimes he can’t.']],
+    D: [[0.3, 'She cries.'], [1.0, 'Her crying stirs up his own childhood fear.'], [2.6, 'He grabs her and holds her too tight. She cries harder.'], [3.6, 'Panicked, he yells at her to be quiet.'], [4.7, 'She goes still and stares. Both are shaken.']]
+  },
+  one: {
+    S: [[0.8, 'Her father steps out of the room.'], [2.6, 'She misses him, and stops playing.'], [5.0, 'He’s back. She goes to him and settles quickly…'], [7.9, '…and goes back to play.']],
+    A: [[0.8, 'Her father steps out of the room.'], [2.6, 'She keeps her eyes on the toys. Hardly upset.'], [5.2, 'He’s back. She doesn’t go to him. She turns away.']],
+    B: [[0.8, 'Her father steps out of the room.'], [2.4, 'She can’t be comforted.'], [5.2, 'He’s back. She clings, but even in his arms she can’t settle.']],
+    D: [[0.8, 'Her father steps out of the room.'], [5.0, 'He’s back. She starts toward him…'], [6.3, '…backs away…'], [7.0, '…and freezes.']]
+  },
+  grown: { S: [[0, 'Grown up, she’s asked about her childhood.']], A: [[0, 'Grown up, she’s asked about her childhood.']], B: [[0, 'Grown up, she’s asked about her childhood.']], D: [[0, 'Grown up, she’s asked about her childhood.']] }
+};
+/* grown up: how she tells it. Our examples of what the books describe (MT-0272, PSU-0229, PSU-0165, PSU-0231,
+   PSU-0233); the earned versions follow PSU-0249 and PSU-0235. */
+const SAYS = {
+  S: ['Dad wasn’t perfect. Some nights he was short with me.', 'But when I cried, he usually came. I can tell you about both.'],
+  A: ['It was fine. Normal.', 'Loving? Sure. Examples? I don’t really remember.'],
+  B: ['Dad was always so stressed… my boss did the same thing last week,', '…and when I was seven… sorry, what was the question?'],
+  D: ['When he got angry, he would… I…', '…where was I?']
+};
+const EARNED = {
+  A: ['He let me down. But nobody ever gave him the tools.', 'I want my kids to know they can come to me.'],
+  B: ['Dad was anxious. His own mother was hard on him.', 'That wasn’t about me. I can see it now, and I can say it calmly.'],
+  D: ['It was frightening, and it wasn’t my fault.', 'With help, I can tell it now, start to finish.']
+};
+const STILL = { fa: null };
+/* one frame of one room: every value is a stage or a position, never an amount */
+function pose(k, stage, t, earned, two, twoWho) {
+  const o = { fa: { x: CHAIR[0], z: CHAIR[1], ry: 0.35, sit: 1, read: 1, hold: 0, bend: 0, clamp: 0, jit: 0, tint: 0, out: 0, show: 1 },
+    baby: { show: stage === 'baby', h: 0, bottle: 0, still: 0 }, cry: 0, yell: 0, glow: 0, cloud: 0, clock: 0,
+    tod: { show: stage === 'one', x: RUG[0], z: RUG[1], ry: 0, sit: 1, h: 0, still: 0, play: 1 },
+    heart: 0, lamps: k, say: -1, other: 0 };
+  const walk = (A, B, a, b) => { const s = sg(t, a, b); o.fa.x = lerp(A[0], B[0], s); o.fa.z = lerp(A[1], B[1], s); if (s > 0 && s < 1) o.fa.ry = Math.atan2(B[0] - A[0], B[1] - A[1]); return s; };
+  const face = (P) => Math.atan2(P[0] - o.fa.x, P[1] - o.fa.z);
+  if (stage === 'baby') {
+    if (k === 'S') {
+      o.cry = t > 0.3 && t < 5.0 ? 1 : 0; o.fa.read = t < 1.4 ? 1 : 0; o.fa.sit = 1 - sg(t, 1.4, 2.0);
+      if (t > 2.0) { walk(CHAIR, ATCRIB, 2.0, 3.2); if (t > 3.2) o.fa.ry = face(CRIB); }
+      o.baby.h = sg(t, 3.3, 4.3); if (t > 4.3) o.fa.ry = lerp(face(CRIB), 0.2, sg(t, 4.3, 5));
+      o.fa.hold = o.baby.h; o.baby.bottle = t > 4.9 ? 1 : 0; o.glow = sg(t, 5.0, 6.6);
+    } else if (k === 'A') {
+      o.cry = t > 0.3 && t < 8.7 ? 1 : 0; o.fa.read = t < 4.3 ? 1 : 0; o.clock = sg(t, 0.8, 8.5); o.fa.sit = 1 - sg(t, 4.3, 4.6);
+      if (t > 4.6) { walk(CHAIR, ATCRIB, 4.6, 5.3); if (t > 5.3) o.fa.ry = face(CRIB); }
+      o.fa.bend = sg(t, 5.3, 5.7) * (1 - sg(t, 6.5, 6.9)); o.baby.h = 0.18 * o.fa.bend;
+      if (t > 6.9) { o.fa.ry = lerp(face(CRIB), -0.6, sg(t, 6.9, 7.6)); }
+      o.baby.bottle = t > 8.6 ? 1 : 0; if (t > 8.6) o.fa.ry = face(CRIB);
+    } else if (k === 'B') {
+      o.cry = t > 0.3 ? (t > 2.8 && t < 6.0 ? 2 : t > 6.0 && t < 7.4 ? 0.6 : t > 7.4 ? 1.4 : 1) : 0;
+      o.fa.read = t < 0.9 ? 1 : 0; o.fa.sit = 1 - sg(t, 0.9, 1.15);
+      if (t > 1.15) { walk(CHAIR, ATCRIB, 1.15, 1.8); if (t > 1.8) o.fa.ry = face(CRIB); }
+      o.baby.h = sg(t, 1.9, 2.5); o.fa.hold = o.baby.h; if (t > 2.5) o.fa.ry = lerp(face(CRIB), 0.1, sg(t, 2.5, 3.2));
+      o.fa.jit = t > 2.6 ? (t > 6.0 && t < 7.4 ? 0.3 : 1) : 0; o.cloud = sg(t, 2.8, 4.0);
+    } else {
+      o.cry = t > 0.3 && t < 4.5 ? (t > 2.6 ? 2 : 1) : 0; o.fa.read = t < 1.0 ? 1 : 0; o.fa.tint = sg(t, 1.0, 2.0) * (1 - 0.6 * sg(t, 6.5, 8.4));
+      o.fa.sit = 1 - sg(t, 1.6, 1.9);
+      if (t > 1.9) { walk(CHAIR, ATCRIB, 1.9, 2.5); if (t > 2.5) o.fa.ry = face(CRIB); }
+      o.baby.h = sg(t, 2.55, 2.85); o.fa.hold = o.baby.h; o.fa.clamp = o.baby.h; o.fa.jit = t > 2.9 && t < 4.6 ? 1 : 0;
+      o.yell = t > 3.6 && t < 4.7 ? 1 : 0; o.baby.still = sg(t, 4.5, 5.4);
+      if (t > 2.9) o.fa.ry = lerp(face(CRIB), 0.15, sg(t, 2.9, 3.4));
+    }
+  } else if (stage === 'one') {
+    /* the reunion study: her father leaves the room, then comes back (CC-0172, PG-0622) */
+    const leave = (a) => { o.fa.read = 0; o.fa.sit = 1 - sg(t, a, a + 0.35); if (t > a + 0.35) walk(CHAIR, DOOR, a + 0.35, a + 1.5); o.fa.out = sg(t, a + 1.2, a + 1.6) * (1 - sg(t, a + 3.6, a + 4.0)); if (t > a + 3.8) walk(DOOR, NEARRUG, a + 3.8, a + 4.8); if (t > a + 4.8) o.fa.ry = face([o.tod.x, o.tod.z]); };
+    o.fa.read = 0; o.fa.ry = 0.5;
+    if (two && k === 'A' && twoWho === 'm') o.other = 1;   /* her mother, the other caregiver (PSU-0132) */
+    leave(0.6);
+    o.tod.ry = 0.25;
+    const kk = o.other ? 'S' : k;
+    if (kk === 'S') {
+      if (t > 2.2 && t < 5.0) { o.tod.play = 0; o.tod.ry = Math.atan2(DOOR[0] - RUG[0], DOOR[1] - RUG[1]); o.cry = t > 2.6 ? 0.6 : 0; }
+      if (t > 5.0 && t < 7.9) { o.tod.play = 0; o.tod.sit = 1 - sg(t, 5.0, 5.3); const s = sg(t, 5.3, 6.0); o.tod.x = lerp(RUG[0], NEARRUG[0] + 0.32, s); o.tod.z = lerp(RUG[1], NEARRUG[1] + 0.05, s); o.tod.ry = -1.5; o.tod.h = sg(t, 6.0, 6.5) * (1 - sg(t, 7.4, 7.9)); o.glow = sg(t, 6.2, 7.0) * (1 - sg(t, 7.6, 8.4)); }
+      if (t > 7.9) { const s = sg(t, 7.9, 8.6); o.tod.x = lerp(NEARRUG[0] + 0.32, RUG[0], s); o.tod.z = lerp(NEARRUG[1] + 0.05, RUG[1], s); o.tod.sit = sg(t, 8.6, 8.9); o.tod.play = t > 8.9 ? 1 : 0; o.tod.ry = t > 8.6 ? 0.25 : 1.5; o.fa.ry = 0.6; }
+      o.fa.hold = o.tod.h;
+    } else if (kk === 'A') {
+      o.tod.play = 1; if (t > 5.2) o.tod.ry = lerp(0.25, 1.9, sg(t, 5.2, 5.9));
+      o.heart = t > 5.0 ? 2 : t > 2.2 ? 1 : 1;   /* inside: her heart shows stress at the reunion (PSU-0158, DM-0920) */
+    } else if (kk === 'B') {
+      if (t > 2.2 && t < 5.2) { o.tod.play = 0; o.cry = 2; o.tod.ry = Math.atan2(DOOR[0] - RUG[0], DOOR[1] - RUG[1]); }
+      if (t > 5.2) { o.tod.play = 0; o.tod.sit = 1 - sg(t, 5.2, 5.5); const s = sg(t, 5.5, 6.2); o.tod.x = lerp(RUG[0], NEARRUG[0] + 0.32, s); o.tod.z = lerp(RUG[1], NEARRUG[1] + 0.05, s); o.tod.ry = -1.5; o.tod.h = sg(t, 6.2, 6.7); o.fa.hold = o.tod.h; o.cry = 1.4; o.fa.jit = t > 6.7 ? 0.6 : 0; }
+    } else {
+      if (t > 5.0) {
+        o.tod.play = 0; o.tod.sit = 1 - sg(t, 5.0, 5.3);
+        const fwd = sg(t, 5.3, 6.2), back = sg(t, 6.3, 6.9), mid = [lerp(RUG[0], NEARRUG[0] + 0.55, 0.55), lerp(RUG[1], NEARRUG[1], 0.55)];
+        o.tod.x = lerp(lerp(RUG[0], mid[0], fwd), RUG[0] + 0.25, back); o.tod.z = lerp(lerp(RUG[1], mid[1], fwd), RUG[1] + 0.15, back);
+        o.tod.ry = -1.5; o.tod.still = sg(t, 7.0, 7.4);
+      }
+    }
+  } else {
+    /* grown up: she sits in an armchair and tells her story; the interviewer sits across from her */
+    o.fa.show = 0; o.say = t < 3.2 ? 0 : 1;
+  }
+  return o;
+}
+function roomTime(i) {
+  const p = ST.play[i]; const k = PAT[i], L = LEN[ST.stage][k];
+  if (p === null) return 0;
+  if (p === 'end') return L;
+  let t = (performance.now() - p) / 1000; if (t >= L) { ST.play[i] = 'end'; return L; }
+  if (RM) { /* reduced motion: the same story, as stills held long enough to read */ const cs = CAPS[ST.stage][k]; let s = 0; cs.forEach((c) => { if (t >= c[0]) s = c[0] + 0.9; }); t = Math.min(L, s); }
+  return t;
+}
+const playing = () => ST.play.some((p) => typeof p === 'number');
+/* the caption of what is happening now, in the room being watched */
+let lastCap = '';
+function capNow() {
+  if (ST.view !== 'room' || ST.stage === 'grown') return;
+  const i = ST.room, p = ST.play[i]; if (typeof p !== 'number') return;
+  const t = (performance.now() - p) / 1000; const cs = CAPS[ST.stage][(ST.two && i === 1 && ST.twoWho === 'm') ? 'S' : PAT[i]];
+  let c = ''; cs.forEach((x) => { if (t >= x[0]) c = x[1]; });
+  if (ST.two && i === 1 && ST.twoWho === 'm' && c) c = c.replace(/Her father|He’s back|him\b/g, (m) => ({ 'Her father': 'Her mother', 'He’s back': 'She’s back', him: 'her' }[m]));
+  if (c && c !== lastCap) { lastCap = c; caption(`<b>${PN[PAT[i]]} room.</b> ${c}`, 0); }
+}
+function playRoom(i, all) {
+  const now = performance.now();
+  if (all) PAT.forEach((_, j) => (ST.play[j] = now)); else ST.play[i] = now;
+  lastCap = ''; dirty();
+}
+function resetRooms(endState) { ST.play = PAT.map(() => (endState ? 'end' : null)); lastCap = ''; dirty(); }
+
+/* ---------------- layout: the part of the scene the panel leaves free ---------------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function viewRect() { const v = visibleRect(), top = 56; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top) }; }
+const capEl = $('#cap');
+function caption(html, ms = 5600) { capEl.innerHTML = html; capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); lastCap = ''; };
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------------- the Words card ---------------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------------- turning: drag, wheel, pinch, buttons, keys; a tap picks a room ---------------- */
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+function nudge(dy, dp) { ST.yaw = clamp(ST.yaw + dy, -1.2, 1.2); ST.pitch = clamp(ST.pitch + dp, -0.3, 0.5); turned(); dirty(); }
+function wireDrag(el, onTap) {
+  let drag = null, t0 = null; const ptrs = new Map(); let pinch = null;
+  el.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; t0 = null; return; }
+    drag = { x: e.clientX, y: e.clientY }; t0 = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) { ST.zoom = clamp(pinch.z * d / pinch.d, 0.6, 1.8); turned(); dirty(); } return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    if (t0) t0.moved += Math.abs(dx) + Math.abs(dy);
+    if (t0 && t0.moved < 6) return;
+    nudge(-dx * 0.006, dy * 0.004);
+  });
+  const end = (e) => {
+    if (t0 && e.type === 'pointerup' && t0.moved < 6 && performance.now() - t0.t < 600 && ptrs.size === 1 && onTap) onTap(e.clientX, e.clientY);
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) { drag = null; t0 = null; }
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.6, 1.8); turned(); dirty(); }, { passive: false });
+}
+wireDrag($('#gl'), (x, y) => X.pickAt && X.pickAt(x, y));
+wireDrag(flat, (x, y) => flatPick(x, y));
+$('#turnL').onclick = () => nudge(-0.3, 0);
+$('#turnR').onclick = () => nudge(0.3, 0);
+$('#reset').onclick = () => { ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; dirty(); };
+$('#gl').addEventListener('keydown', (e) => {
+  const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.06], ArrowDown: [0, -0.06] }[e.key];
+  if (k) { nudge(k[0], k[1]); e.preventDefault(); }
+});
+let onPick = null;   /* set by a screen that lets the reader tap a room */
+function picked(i) { if (onPick) onPick(i); }
+
+/* ---------------- cameras ---------------- */
+const GATHER = [-15.5, 0];
+function camFor() {
+  if (ST.view === 'scene') return { tgt: [GATHER[0], 1.0, GATHER[1] + 0.1], pos: [GATHER[0] + 0.5, 2.3, GATHER[1] + 5.2], need: [2.9, 1.35] };
+  if (ST.view === 'room') { const x = RX[ST.room]; return { tgt: [x, 1.0, -0.1], pos: [x, 2.75, 5.4], need: [2.55, 1.55] }; }
+  return { tgt: [0, 1.15, 0], pos: [0, 4.2, 12.5], need: [8.9, 1.7] };
+}
+
+/* ================= the 3D: four nurseries ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: !phone() }); if (!R.getContext()) return false; } catch (e) { return false; }
+  const gmT = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1);
+  gmT.minFilter = gmT.magFilter = THREE.NearestFilter; gmT.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gmT }, o));
+  const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o); return o; };
+  const box = (w, h, d, m, x, y, z, parent) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z, parent);
+  const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const main = new THREE.Scene();
+  const hemi = new THREE.HemisphereLight(0xfffaf0, 0x8a8f86, 1.85); main.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(3, 8, 7); main.add(sun);
+  const C = { floor: toon(0xD8C3A3), wall: toon(0xF2ECDF), wall2: toon(0xE5DCCB), wood: toon(0xA77D58), dark: toon(0x6B5040), cream: toon(0xF6F1E7), green: toon(0x4F7F75), deep: toon(0x1E4D47), mist: toon(0xDCE6E0), skin: 0xD9C4A5, win: toon(0xBFD7DC), rug: toon(0xB7C9B9), white: toon(0xFFFFFF) };
+  add(new THREE.PlaneGeometry(80, 40), toon(0xCBD7CD), 0, -0.01, 0, main).rotation.x = -Math.PI / 2;
+
+  /* ---------------- a person: a faceless figure with arms (as in Chapters 21 and 22) ---------------- */
+  function figure(cloth, parent, x, z, sc = 1) {
+    const g = grp(parent, x, 0, z), up = grp(g); g.scale.setScalar(sc);
+    const bm = toon(cloth), hm = toon(C.skin);
+    const body = add(new THREE.CapsuleGeometry(0.2, 0.86, 4, 12), bm, 0, 0.66, 0, up);
+    const head = add(new THREE.SphereGeometry(0.18, 20, 14), hm, 0, 1.52, 0, up);
+    const arm = (sx) => { const pv = grp(up, sx * 0.25, 1.15, 0); add(new THREE.CapsuleGeometry(0.055, 0.4, 4, 8), bm, 0, -0.26, 0, pv); return pv; };
+    return { g, up, bm, hm, body, head, armR: arm(1), armL: arm(-1), cloth };
+  }
+  function babyFig(parent) {
+    const g = grp(parent); g.scale.setScalar(1.3); const bm = toon(0xF0E2C8), hm = toon(C.skin);
+    const b = add(new THREE.CapsuleGeometry(0.075, 0.16, 4, 10), bm, 0, 0, 0, g); b.rotation.z = Math.PI / 2;
+    const h = add(new THREE.SphereGeometry(0.085, 14, 10), hm, -0.17, 0.01, 0, g);
+    return { g, bm, hm };
+  }
+
+  /* ---------------- one nursery ---------------- */
+  const ROOMS = [];
+  const ringGeo = new THREE.TorusGeometry(0.2, 0.012, 6, 40), jagGeo = new THREE.TorusGeometry(0.25, 0.02, 4, 7);
+  PAT.forEach((k, i) => {
+    const r = { k, i }, G = grp(main, RX[i], 0, 0); r.G = G;
+    box(3.92, 0.08, 3.6, C.floor, 0, 0.04, 0, G);
+    box(3.92, 2.6, 0.08, C.wall, 0, 1.3, -1.8, G);
+    box(0.08, 2.6, 3.6, C.wall2, -1.96, 1.3, 0, G); box(0.08, 2.6, 3.6, C.wall2, 1.96, 1.3, 0, G);
+    box(0.9, 0.7, 0.02, C.win, -0.35, 1.65, -1.75, G);
+    box(0.94, 0.05, 0.05, C.wood, -0.35, 1.28, -1.73, G);
+    /* a colour strip over the doorway shows whose room is whose, once the names are shown */
+    r.band = box(3.92, 0.12, 0.1, basic(PHEX[k]), 0, 2.66, -1.78, G);
+    /* the wall clock: in the avoidant room it turns once, an hour (PSU-0152) */
+    const ck = grp(G, 1.15, 1.85, -1.75); add(new THREE.CircleGeometry(0.2, 24), C.cream, 0, 0, 0.0, ck); add(new THREE.RingGeometry(0.19, 0.22, 24), C.deep, 0, 0, 0.002, ck);
+    r.hand = grp(ck, 0, 0, 0.006); box(0.02, 0.15, 0.005, C.deep, 0, 0.07, 0, r.hand);
+    /* the crib */
+    const cb = grp(G, CRIB[0], 0, CRIB[1]); r.crib = cb;
+    box(1.05, 0.08, 0.66, C.cream, 0, 0.5, 0, cb);
+    [[-0.5, -0.3], [0.5, -0.3], [-0.5, 0.3], [0.5, 0.3]].forEach(([x, z]) => box(0.05, 0.95, 0.05, C.wood, x, 0.47, z, cb));
+    box(1.05, 0.04, 0.04, C.wood, 0, 0.9, -0.3, cb); box(1.05, 0.04, 0.04, C.wood, 0, 0.76, 0.3, cb);
+    for (let s = -4; s <= 4; s++) box(0.02, 0.22, 0.02, C.wood, s * 0.11, 0.65, 0.3, cb);
+    box(0.04, 0.04, 0.6, C.wood, -0.5, 0.9, 0, cb); box(0.04, 0.04, 0.6, C.wood, 0.5, 0.9, 0, cb);
+    /* the chair with a book; the rug; toys for age one */
+    const ch = grp(G, CHAIR[0], 0, CHAIR[1]); ch.rotation.y = 0.35; r.chair = ch;
+    box(0.62, 0.1, 0.58, C.green, 0, 0.44, 0, ch); box(0.62, 0.62, 0.1, C.green, 0, 0.8, -0.26, ch); box(0.1, 0.25, 0.5, C.green, -0.31, 0.6, 0.02, ch); box(0.1, 0.25, 0.5, C.green, 0.31, 0.6, 0.02, ch);
+    [[-0.26, -0.24], [0.26, -0.24], [-0.26, 0.24], [0.26, 0.24]].forEach(([x, z]) => box(0.05, 0.4, 0.05, C.dark, x, 0.2, z, ch));
+    r.bookArm = box(0.16, 0.03, 0.22, C.deep, 0.31, 0.75, 0.05, ch);
+    const rug = add(new THREE.CircleGeometry(0.85, 30), C.rug, RUG[0], 0.085, RUG[1], G); rug.rotation.x = -Math.PI / 2; r.rug = rug;
+    r.toys = grp(G, RUG[0], 0.09, RUG[1]);
+    box(0.12, 0.12, 0.12, toon(0xC2603A), 0.28, 0.06, 0.12, r.toys); box(0.11, 0.11, 0.11, toon(0x4F7CA8), 0.38, 0.06, -0.05, r.toys); box(0.1, 0.1, 0.1, toon(0xD9A23A), 0.33, 0.17, 0.05, r.toys);
+    add(new THREE.SphereGeometry(0.08, 14, 10), toon(0x6E5A9A), -0.25, 0.08, 0.3, r.toys);
+    /* grown up: two armchairs, a lamp, and a picture on the wall when her story makes sense */
+    r.grown = grp(G);
+    const arm2 = (x, ry) => { const a = grp(r.grown, x, 0, 0.15); a.rotation.y = ry; box(0.66, 0.12, 0.6, C.deep, 0, 0.44, 0, a); box(0.66, 0.66, 0.12, C.deep, 0, 0.82, -0.26, a); box(0.12, 0.28, 0.52, C.deep, -0.33, 0.62, 0.02, a); box(0.12, 0.28, 0.52, C.deep, 0.33, 0.62, 0.02, a); };
+    arm2(-0.85, 1.35); arm2(0.9, -1.35);
+    box(0.3, 0.5, 0.3, C.wood, 0.05, 0.25, -0.85, r.grown);
+    r.frame = grp(r.grown, 0.75, 1.6, -1.74);
+    box(0.7, 0.5, 0.03, C.wood, 0, 0, 0, r.frame); box(0.6, 0.4, 0.01, C.cream, 0, 0, 0.02, r.frame);
+    { const pts = []; for (let s = 0; s <= 16; s++) { const u = s / 16; pts.push(new THREE.Vector3(-0.27 + u * 0.54, Math.sin(u * Math.PI * 1.6) * 0.08, 0.03)); }
+      add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.012, 5), basic(0xC2603A), 0, 0, 0, r.frame); }
+    r.lampG = add(new THREE.SphereGeometry(0.13, 16, 12), basic(0xFFF1C9, { transparent: true, opacity: 0.25 }), 0.05, 0.72, -0.85, r.grown);
+    r.warm = add(new THREE.CircleGeometry(1.15, 36), basic(0xFFE8B8, { transparent: true, opacity: 0, depthWrite: false }), 0.05, 0.09, 0.05, r.grown); r.warm.rotation.x = -Math.PI / 2;
+    /* people: her father; her (a baby, a one-year-old, a grown woman); the interviewer; for one extra, her mother */
+    r.fa = figure(0x7F8E78, G, CHAIR[0], CHAIR[1]);
+    r.book = box(0.16, 0.03, 0.22, C.deep, 0, -0.5, 0.06, r.fa.armR);
+    r.baby = babyFig(G);
+    r.bottle = add(new THREE.CylinderGeometry(0.03, 0.03, 0.12, 10), C.white, 0, 0, 0, G);
+    r.tod = figure(0xF0D9A8, G, RUG[0], RUG[1], 0.46);
+    r.woman = figure(0x8C7FA0, G, -0.85, 0.15); r.woman.g.rotation.y = 1.35;
+    r.inter = figure(0x8E8A80, G, 0.9, 0.15); r.inter.g.rotation.y = -1.35;
+    if (k === 'A') { r.mom = figure(0xA98A7A, G, DOOR[0], DOOR[1]); r.mom.g.visible = false; }
+    /* rings from her cry; jagged rings from his yelling; the glow of being soothed; his cloud */
+    r.rings = []; for (let j = 0; j < 5; j++) { const m = add(ringGeo, basic(0xC2603A, { transparent: true, opacity: 0, depthWrite: false }), 0, 0, 0, G); m.rotation.x = -Math.PI / 2; r.rings.push(m); }
+    r.jag = []; for (let j = 0; j < 3; j++) { const m = add(jagGeo, basic(0x8E2F1F, { transparent: true, opacity: 0, depthWrite: false }), 0, 0, 0, G); m.rotation.y = 0.3; r.jag.push(m); }
+    r.glow = add(new THREE.SphereGeometry(0.55, 24, 16), basic(0xFFE3A8, { transparent: true, opacity: 0, depthWrite: false }), 0, 1, 0, G);
+    r.cloud = grp(G); [[0, 0, 0.17], [0.16, -0.03, 0.13], [-0.16, -0.03, 0.13], [0.07, 0.08, 0.12]].forEach(([x, y, s]) => add(new THREE.SphereGeometry(s, 12, 10), toon(0x8E9592, { transparent: true, opacity: 0.9 }), x, y, 0, r.cloud));
+    /* inside her: three lights, reward (heart), body (belly), mindsight (head) (PSU-0159), and her heartbeat */
+    r.lamps = grp(G);
+    const lampM = (c) => basic(c, { transparent: true, depthTest: false });
+    r.lR = add(new THREE.SphereGeometry(0.05, 12, 10), lampM(0xE0A83A), 0, 0, 0, r.lamps);
+    r.lB = add(new THREE.SphereGeometry(0.05, 12, 10), lampM(0x4F9F7A), 0, 0, 0, r.lamps);
+    r.lM = add(new THREE.SphereGeometry(0.05, 12, 10), lampM(0x5B8FC9), 0, 0, 0, r.lamps);
+    r.lFog = add(new THREE.SphereGeometry(0.11, 12, 10), lampM(0xB8BDBA), 0, 0, 0, r.lamps); r.lFog.material.opacity = 0;
+    r.link = add(new THREE.TorusGeometry(0.16, 0.008, 6, 30), lampM(0xF6F1E7), 0, 0, 0, r.lamps);
+    r.frag = []; for (let j = 0; j < 9; j++) r.frag.push(add(new THREE.SphereGeometry(0.022, 8, 6), lampM([0xE0A83A, 0x4F9F7A, 0x5B8FC9][j % 3]), 0, 0, 0, r.lamps));
+    r.lamps.traverse((o) => { if (o.isMesh) o.renderOrder = 10; });
+    r.heart = add(new THREE.SphereGeometry(0.045, 12, 10), lampM(0xC2603A), 0, 0, 0, G); r.heart.renderOrder = 11;
+    /* the father's own three lights, in the ambivalent room (PSU-0177) */
+    if (k === 'B') { r.fl = grp(r.fa.up); [[0, 1.0, 0xE0A83A], [0, 0.6, 0x4F9F7A], [0, 1.52, 0x5B8FC9]].forEach(([x, y, c]) => add(new THREE.SphereGeometry(0.07, 12, 10), lampM(c), x, y, 0.05, r.fl)); r.ffog = add(new THREE.SphereGeometry(0.2, 12, 10), lampM(0xB8BDBA), 0, 1.52, 0.05, r.fl); r.ffog.material.opacity = 0.55; r.fl.traverse((o) => { if (o.isMesh) o.renderOrder = 10; }); r.fl.visible = false; }
+    r.hit = add(new THREE.BoxGeometry(3.9, 2.6, 3.6), basic(0xffffff), 0, 1.3, 0, G); r.hit.visible = false;
+    ROOMS.push(r);
+  });
+
+  /* ---------------- the family gathering: you, holding a crying four-month-old ---------------- */
+  const GA = grp(main, GATHER[0], 0, GATHER[1]);
+  box(5.4, 0.08, 3.4, C.floor, 0, 0.04, 0, GA); box(5.4, 2.6, 0.08, C.wall, 0, 1.3, -1.7, GA);
+  box(1.0, 0.7, 0.02, C.win, 1.6, 1.65, -1.65, GA);
+  const sofa = grp(GA, -0.6, 0, -1.05); box(2.2, 0.4, 0.75, toon(0x7FA39A), 0, 0.3, 0, sofa); box(2.2, 0.6, 0.18, toon(0x7FA39A), 0, 0.7, -0.3, sofa);
+  box(0.9, 0.32, 0.55, C.wood, -0.4, 0.2, 0.05, GA);
+  const kin = [figure(0xA98A7A, GA, -1.2, -0.95), figure(0x6F8E8A, GA, -0.15, -0.95), figure(0x93876E, GA, 1.55, -0.4)];
+  kin.forEach((f, j) => { if (j < 2) { f.up.position.y = -0.36; } f.g.rotation.y = j === 2 ? -0.7 : 0.2; });
+  const youF = figure(0x5B6C8F, GA, 0.75, 0.55); youF.g.rotation.y = -0.25;
+  const youRing = add(new THREE.RingGeometry(0.32, 0.4, 32), basic(0xffffff, { transparent: true, opacity: 0.9 }), 0, 0.09, 0, youF.g); youRing.rotation.x = -Math.PI / 2;
+  youF.armR.rotation.set(-1.25, 0, 0.12); youF.armL.rotation.set(-1.25, 0, -0.12);
+  const gBaby = babyFig(youF.up); gBaby.g.position.set(0.02, 1.03, 0.3); gBaby.g.scale.setScalar(1.25);
+  const gRings = []; for (let j = 0; j < 5; j++) { const m = add(ringGeo, basic(0xC2603A, { transparent: true, opacity: 0, depthWrite: false }), 0, 0, 0, GA); m.rotation.x = -Math.PI / 2; gRings.push(m); }
+
+  /* ---------------- camera ---------------- */
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 400);
+  const tmp = new THREE.Vector3(), tA = new THREE.Vector3(), tB = new THREE.Vector3();
+  const camPos = new THREE.Vector3(0, 4.2, 12.5), camTgt = new THREE.Vector3(0, 1.15, 0); let camNeed = [8.9, 1.7], camInit = false;
+  function frame(rect, W, Hh, tv) { cam.aspect = W / Hh; cam.fov = 2 * Math.atan(tv * Hh / rect.h) / D2R; cam.setViewOffset(W, Hh, -((rect.x + rect.w / 2) - W / 2), -((rect.y + rect.h / 2) - Hh / 2), W, Hh); cam.updateProjectionMatrix(); }
+  function wantCam() {
+    const c = camFor(), d = [c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]];
+    const cy = Math.cos(ST.yaw), sy = Math.sin(ST.yaw), rx = d[0] * cy + d[2] * sy, rz = -d[0] * sy + d[2] * cy;
+    const L = Math.hypot(d[0], d[1], d[2]);
+    return { pos: [c.tgt[0] + rx, c.tgt[1] + d[1] + ST.pitch * L * 0.6, c.tgt[2] + rz], tgt: c.tgt, need: c.need };
+  }
+
+  /* ---------------- tapping a room ---------------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  X.pickAt = (cx, cy) => {
+    if (ST.view === 'scene') return;
+    const r = cv.getBoundingClientRect(); ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const hit = ray.intersectObjects(ROOMS.map((q) => q.hit), false)[0];
+    if (hit) { const i = ROOMS.findIndex((q) => q.hit === hit.object); if (i >= 0) picked(i); }
+  };
+
+  /* ---------------- labels over the 3D ---------------- */
+  const labRoot = $('#labels'), labEls = {};
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function put(key, cls, html, world, used) {
+    const e = lab(key); tmp.set(world[0], world[1], world[2]).project(cam); used.add(key);
+    if (tmp.z > 1 || Math.abs(tmp.x) > 1.25 || Math.abs(tmp.y) > 1.25) { e.style.display = 'none'; return; }
+    const Wd = sceneEl.clientWidth, Hd = sceneEl.clientHeight; let x = (tmp.x + 1) / 2 * Wd, y = (1 - tmp.y) / 2 * Hd;
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    if (e.dataset.c !== cls) { e.className = 'lab ' + cls; e.dataset.c = cls; }
+    e.style.display = 'block';
+    const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect();
+    x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(y - h / 2, v.y + 56, v.y + v.h - h - 4);
+    e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+
+  /* ---------------- posing a person ---------------- */
+  function setPerson(f, x, z, ry, P) {
+    f.g.position.set(x, 0.08, z); f.g.rotation.y = ry;
+    f.up.position.y = -0.36 * (P.sit || 0); f.up.rotation.x = 0.45 * (P.bend || 0);
+    const hold = P.hold || 0, read = P.read || 0, cl = P.clamp || 0;
+    const fwd = -0.35 - 0.85 * Math.max(hold, read) - 0.25 * cl, out = 0.1 + 0.25 * hold - 0.2 * cl;
+    f.armR.rotation.set(fwd, 0, out); f.armL.rotation.set(fwd + 0.1 * read, 0, -out);
+  }
+  let lastW = 0, lastH = 0, clock = 0;
+  const bgCol = () => (isDark() ? 0x11201E : 0xE6EDE7);
+  const now0 = performance.now(), TINT = new THREE.Color(0x9A4A35), GREY = new THREE.Color(0xA8ABA8), GREY2 = new THREE.Color(0xB5B2AD);
+  const TH = { baby: { S: 5.0, A: 4.3, B: 2.8, D: 4.5 }, one: { S: 6.2, A: 5.2, B: 5.2, D: 6.3 } };
+  X.render = (dt = 0) => {
+    const W = sceneEl.clientWidth, Hh = sceneEl.clientHeight; if (!W || !Hh) return;
+    if (W !== lastW || Hh !== lastH) { R.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); R.setSize(W, Hh, false); lastW = W; lastH = Hh; }
+    clock += RM ? 0 : dt;
+    const used = new Set(), kk = RM ? 1 : 1 - Math.exp(-dt * 5);
+    /* camera */
+    const w = wantCam(), kc = RM || !camInit ? 1 : 1 - Math.exp(-dt * 3.2);
+    camPos.lerp(tmp.set(w.pos[0], w.pos[1], w.pos[2]), kc); camTgt.lerp(tmp.set(w.tgt[0], w.tgt[1], w.tgt[2]), kc);
+    camNeed = [lerp(camNeed[0], w.need[0], kc), lerp(camNeed[1], w.need[1], kc)]; camInit = true;
+    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(camTgt);
+    const vr = viewRect(), asp = vr.w / vr.h, dist = Math.max(0.5, camPos.distanceTo(camTgt)), tvv = Math.max(camNeed[1], camNeed[0] / asp) / dist / ST.zoom;
+    frame(vr, W, Hh, tvv); cam.updateMatrixWorld();   /* labels below are placed with this frame's camera */
+    let moving = camPos.distanceTo(tmp.set(w.pos[0], w.pos[1], w.pos[2])) > 0.01;
+    const st = ST.stage, tnow = (performance.now() - now0) / 1000, wob = RM ? 0 : 1;
+    main.updateMatrixWorld();
+    ROOMS.forEach((r, i) => {
+      const k = r.k, t = roomTime(i), two = !!(ST.two && k === 'A'), P = pose(k, st, t, ST.earned[k], two, ST.twoWho);
+      const near = ST.view === 'row' || (ST.view === 'room' && ST.room === i);
+      r.G.visible = ST.view !== 'scene';
+      if (!r.G.visible) return;
+      r.band.visible = !!ST.names;
+      r.crib.visible = st !== 'grown'; r.chair.visible = st !== 'grown'; r.toys.visible = st === 'one'; r.grown.visible = st === 'grown'; r.rug.visible = st !== 'grown';
+      r.hand.rotation.z = -TAU * P.clock;
+      /* her father, or her mother in the "same child, two parents" extra */
+      const f = r.fa, other = r.mom;
+      const who = (P.other && other) ? other : f;
+      f.g.visible = !!P.fa.show && !(P.other && other) && P.fa.out < 0.98; if (other) other.g.visible = !!(P.other && P.fa.out < 0.98 && st === 'one');
+      if (who.g.visible) {
+        const jx = P.fa.jit * wob ? Math.sin(tnow * 23 + i) * 0.03 : 0, jz = P.fa.jit * wob ? Math.cos(tnow * 19 + i) * 0.02 : 0;
+        setPerson(who, P.fa.x + jx, P.fa.z + jz, P.fa.ry, P.fa);
+        const op = 1 - P.fa.out; who.bm.transparent = op < 1; who.bm.opacity = op; who.hm.transparent = op < 1; who.hm.opacity = op;
+        if (who === f) f.bm.color.set(0x7F8E78).lerp(TINT, P.fa.tint * 0.55);
+        who.g.updateMatrixWorld(true);
+      }
+      r.book.visible = P.fa.read > 0.5 && who === f; r.bookArm.visible = !r.book.visible && st === 'baby';
+      /* the baby: in the crib, or in his arms */
+      const bb = r.baby; bb.g.visible = P.baby.show;
+      if (bb.g.visible) {
+        tA.set(CRIB[0], 0.66, CRIB[1]);
+        tB.set(0, 1.03, 0.3); who.up.localToWorld(tB); r.G.worldToLocal(tB);
+        const h = P.baby.h; bb.g.position.set(lerp(tA.x, tB.x, h), lerp(tA.y, tB.y, h), lerp(tA.z, tB.z, h));
+        bb.g.rotation.y = h > 0.5 ? who.g.rotation.y : 0;
+        bb.bm.color.set(0xF0E2C8).lerp(GREY, P.baby.still * 0.7); bb.hm.color.set(C.skin).lerp(GREY2, P.baby.still * 0.6);
+      }
+      r.bottle.visible = !!P.baby.bottle && P.baby.show;
+      if (r.bottle.visible) { r.bottle.position.set(bb.g.position.x + 0.12, bb.g.position.y + 0.07, bb.g.position.z + 0.08); r.bottle.rotation.z = 1.1; }
+      /* her at one */
+      const td = r.tod; td.g.visible = P.tod.show;
+      if (td.g.visible) {
+        let tx = P.tod.x, tz = P.tod.z, ty = 0.08;
+        if (P.tod.h > 0) { tB.set(0, 0.78, 0.34); who.up.localToWorld(tB); r.G.worldToLocal(tB); tx = lerp(tx, tB.x, P.tod.h); tz = lerp(tz, tB.z, P.tod.h); ty = lerp(0.08, tB.y - 0.36, P.tod.h); }
+        td.g.position.set(tx, ty, tz); td.g.rotation.y = P.tod.ry; td.up.position.y = -0.42 * P.tod.sit;
+        const play = P.tod.play * (RM ? 0 : Math.sin(tnow * 4 + i) * 0.35);
+        td.armR.rotation.set(-0.7 * P.tod.play + play - 0.5 * P.tod.h, 0, 0.15 + 0.3 * P.tod.still); td.armL.rotation.set(-0.7 * P.tod.play - play * 0.6 - 0.5 * P.tod.h, 0, -0.15 - 0.3 * P.tod.still);
+        td.bm.color.set(0xF0D9A8).lerp(GREY, P.tod.still * 0.6);
+      }
+      /* her, grown up, and the interviewer */
+      r.woman.g.visible = r.inter.g.visible = st === 'grown';
+      if (st === 'grown') { setPerson(r.woman, -0.85, 0.15, 1.35, { sit: 1 }); setPerson(r.inter, 0.9, 0.15, -1.35, { sit: 1 }); r.woman.armR.rotation.x = -0.9; r.inter.armR.rotation.x = -0.7; }
+      const earned = !!(st === 'grown' && ST.earned[k] && k !== 'S');
+      r.frame.visible = st === 'grown' && (k === 'S' || earned);
+      { const m = r.warm.material, tg = st === 'grown' && (k === 'S' || earned) ? 0.22 : 0; m.opacity += (tg - m.opacity) * kk; if (Math.abs(tg - m.opacity) > 0.01) moving = true; r.lampG.material.opacity = 0.25 + 0.6 * (tg > 0 ? 1 : 0); }
+      /* her cry rings: up from her (TTP-0016: turned down, turned up, broken apart) */
+      const src = P.baby.show ? bb.g.position : td.g.position, srcY = P.baby.show ? bb.g.position.y + 0.08 : (td.g.position.y + 0.65 * (1 - P.tod.sit * 0.5));
+      r.rings.forEach((m, j) => {
+        const on = P.cry > 0.01; m.visible = on; if (!on) return;
+        const per = P.cry > 1.5 ? 0.9 : 1.4, ph = RM ? (j / r.rings.length) : ((tnow / per + j / r.rings.length) % 1);
+        const big = P.cry > 1.5 ? 1.7 : P.cry < 0.8 ? 0.7 : 1.1;
+        m.position.set(src.x, srcY + ph * 0.5, src.z); m.scale.setScalar((0.4 + ph * 1.6) * big); m.material.opacity = (1 - ph) * 0.85;
+      });
+      if (P.cry > 0.01 && !RM) moving = true;
+      r.jag.forEach((m, j) => {
+        const on = !!P.yell; m.visible = on; if (!on) return;
+        const ph = RM ? (j / 3) : ((tnow / 0.6 + j / 3) % 1);
+        tmp.set(0, 1.5, 0.15); who.up.localToWorld(tmp); r.G.worldToLocal(tmp);
+        m.position.copy(tmp); m.lookAt(camPos); m.scale.setScalar(0.45 + ph * 1.1); m.material.opacity = (1 - ph) * 0.7;
+      });
+      if (P.yell && !RM) moving = true;
+      r.glow.visible = P.glow > 0.01; if (r.glow.visible) { r.glow.position.set(who.g.position.x, 1.0, who.g.position.z + 0.15); r.glow.material.opacity = 0.32 * P.glow; }
+      r.cloud.visible = P.cloud > 0.01; if (r.cloud.visible) { r.cloud.position.set(who.g.position.x, 2.05 + 0.04 * Math.sin(tnow * 2) * wob, who.g.position.z); r.cloud.scale.setScalar(0.4 + 0.6 * P.cloud); }
+      /* inside: her three lights (PSU-0159) */
+      const insideOn = !!ST.inside && near && st !== 'grown';
+      r.lamps.visible = insideOn;
+      if (insideOn) {
+        const b = P.baby.show, base = b ? bb.g.position : td.g.position;
+        const hy = b ? 0.04 : 0.55 - 0.2 * P.tod.sit, s = b ? 0.75 : 1;
+        const tl = (o, dx, dy) => o.position.set(base.x + dx * s, base.y + dy * s, base.z + 0.05);
+        if (b) { tl(r.lR, -0.03, 0.06); tl(r.lB, 0.07, 0.06); tl(r.lM, -0.17, 0.08); } else { tl(r.lR, 0, hy + 0.12); tl(r.lB, 0, hy - 0.08); tl(r.lM, 0, hy + 0.32); }
+        tl(r.lFog, b ? -0.17 : 0, b ? 0.08 : hy + 0.32);
+        tl(r.link, b ? -0.04 : 0, b ? 0.07 : hy + 0.12); r.link.lookAt(camPos);
+        const end = ST.play[i] === 'end' || (typeof ST.play[i] === 'number' && t > TH[st][P.other ? 'S' : k]);
+        const pat = (P.other ? 'S' : k);
+        let rw = 1, bd = 1, md = 1, fog = 0, frag = 0, fl = 0;
+        if (pat === 'A') { rw = 0.18; md = 0.18; }          /* reward and mindsight switched off; the body kept steady (PSU-0163) */
+        if (pat === 'B') { fl = 1; }                          /* she takes in his anxious, confused state (PSU-0177) */
+        if (pat === 'D') { frag = 1; rw = bd = md = 0; }      /* all three disrupted (PSU-0189) */
+        if (!end) { rw = bd = md = 1; fog = 0; frag = 0; fl = 0; }
+        const flick = fl ? (RM ? 0.6 : 0.45 + 0.55 * Math.abs(Math.sin(tnow * 7 + i))) : 1;
+        r.lR.material.opacity = rw * flick; r.lB.material.opacity = bd * (fl ? 0.45 + 0.55 * Math.abs(Math.sin(tnow * 9)) : 1); r.lM.material.opacity = md * flick;
+        r.lFog.material.opacity = fog; r.link.visible = pat === 'S' && end && !frag; r.link.material.opacity = 0.9;
+        r.frag.forEach((o, j) => { o.visible = !!frag; if (!frag) return; const a = j * 2.3 + (RM ? 0 : tnow * 0.6); o.position.set(base.x + Math.cos(a) * 0.17, base.y + (b ? 0.06 : hy + 0.12) + Math.sin(a * 1.7) * 0.11, base.z + 0.08); });
+        if (fl && !RM) moving = true; if (frag && !RM) moving = true;
+        if (ST.view === 'room') { const wx = base.x + RX[i]; put('l' + i + 'r', 'lamp', 'Reward', [wx + 0.45, base.y + (b ? 0.3 : hy + 0.22), base.z], used); put('l' + i + 'b', 'lamp', 'Body', [wx + 0.45, base.y + (b ? 0.06 : hy - 0.1), base.z], used); put('l' + i + 'm', 'lamp', 'Mindsight', [wx - 0.45, base.y + (b ? 0.32 : hy + 0.42), base.z], used); }
+      }
+      /* her heartbeat at the reunion (PSU-0158, DM-0920) */
+      const hb = insideOn && st === 'one' && P.heart > 0 && !P.other;
+      r.heart.visible = hb;
+      if (hb) { const fast = P.heart > 1.5; const beat = RM ? 1 : 1 + 0.35 * Math.max(0, Math.sin(tnow * (fast ? 16 : 7))); r.heart.position.set(td.g.position.x + 0.07, td.g.position.y + 0.3, td.g.position.z + 0.06); r.heart.scale.setScalar(beat * (fast ? 1.3 : 1)); moving = true;
+        if (ST.view === 'room') put('hb' + i, 'lamp', fast ? 'Heart: racing' : 'Heart', [td.g.position.x + RX[i] - 0.5, td.g.position.y + 0.3, td.g.position.z], used); }
+      /* the father's own lights in the ambivalent room */
+      if (r.fl) { r.fl.visible = !!ST.inside && near && st === 'baby' && (ST.play[i] === 'end' || (typeof ST.play[i] === 'number' && t > 2.8)); if (r.fl.visible) { r.fl.children[0].material.opacity = RM ? 1 : 0.7 + 0.3 * Math.sin(tnow * 11); r.fl.children[1].material.opacity = RM ? 0.8 : 0.4 + 0.6 * Math.abs(Math.sin(tnow * 13)); if (ST.view === 'room') put('fl', 'lamp', 'His lights: reward up, body distressed, mindsight clouded', [r.fa.g.position.x + RX[i] - 0.1, 2.25, r.fa.g.position.z], used); moving = true; } }
+      if (P.cloud > 0.5 && ST.view === 'room' && ST.room === i && !ST.inside && !phone() && !sideways()) put('cl', 'note', 'Old criticism, old insults', [RX[i] + who.g.position.x, 2.45, who.g.position.z], used);
+      /* names over the rooms; what she says, grown up */
+      const ttl = PN[k] + (st === 'grown' ? ` · ${PADULT[k]}` : '');
+      if (ST.names && (ST.view === 'row' || ST.room === i)) put('n' + i, 'ttl ' + k + (ST.view === 'room' ? ' on' : ''), ttl, [RX[i], ST.view === 'room' ? 2.25 : 2.95, ST.view === 'room' ? -1.7 : -1.2], used);
+      else if (!ST.names && ST.view === 'row') put('n' + i, 'ttl', `Home ${i + 1}`, [RX[i], 2.98, -1.2], used);
+      if (st === 'grown' && (ST.view === 'room' ? ST.room === i : true) && ST.play[i] !== null) {
+        const lines = earned ? EARNED[k] : SAYS[k], txt = ST.play[i] === 'end' ? lines.join(' ') : lines[P.say < 0 ? 0 : P.say];
+        if (ST.view === 'room') put('s' + i, 'say ' + k, `“${txt}”`, [RX[i] - 0.85, 2.2, 0.15], used);
+      }
+      if (typeof ST.play[i] === 'number') moving = true;
+    });
+    if (ST.two && ST.view === 'room' && ST.room === 1 && st === 'one') put('two', 'note', ST.twoWho === 'm' ? 'With her mother' : 'With her father', [RX[1] - 1.2, 2.5, 1.2], used);
+    /* the gathering */
+    GA.visible = ST.view === 'scene';
+    if (GA.visible) {
+      gRings.forEach((m, j) => { const on = !!ST.sceneCry; m.visible = on; if (!on) return; const ph = RM ? j / 5 : (tnow / 1.3 + j / 5) % 1; youF.up.updateMatrixWorld(true); tmp.set(0, 1.12, 0.3); youF.up.localToWorld(tmp); GA.worldToLocal(tmp); m.position.set(tmp.x, tmp.y + ph * 0.5, tmp.z); m.scale.setScalar(0.4 + ph * 1.7); m.material.opacity = (1 - ph) * 0.85; });
+      if (ST.sceneCry && !RM) moving = true;
+      put('you', 'ttl', 'You', [GATHER[0] + 0.75, 2.05, GATHER[1] + 0.55], used);
+    }
+    R.setClearColor(bgCol(), 1); R.clear(); R.render(main, cam);
+    for (const key in labEls) if (!used.has(key)) labEls[key].style.display = 'none';
+    capNow();
+    return moving;
+  };
+  X.anim = () => !RM || playing();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', dirty);
+  X.ready = true;
+  return true;
+}
+
+/* ================= the flat stand-in, when 3D can't run: the rooms from the front ================= */
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const ftxt = (x, y, t, col = '#1E4D47', size = 11, w = 700) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="${w}" fill="${col}">${esc(t)}</text>`;
+const flatInk = () => (isDark() ? '#EEE8DC' : '#1E4D47');
+let flatXf = null;
+/* one room, drawn in a box w × h at (x0, y0), from the same pose() the 3D uses */
+function flatRoom(i, x0, y0, w, h, big) {
+  const k = PAT[i], t = roomTime(i), st = ST.stage, P = pose(k, st, t, ST.earned[k], !!(ST.two && k === 'A'), ST.twoWho), ink = flatInk();
+  const X0 = (x) => x0 + (x + 2) / 4 * w, Z0 = (z) => y0 + h * 0.55 + (z + 1.8) / 3.6 * h * 0.4;   /* floor seen from the front */
+  let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${h * 0.6}" fill="${isDark() ? '#1C302D' : '#F2ECDF'}" stroke="${ST.names ? PCSS[k] : '#B9C2BE'}" stroke-width="${ST.names ? 3 : 1.5}"/>`;
+  s += `<rect x="${x0}" y="${y0 + h * 0.6}" width="${w}" height="${h * 0.4}" fill="#D8C3A3"/>`;
+  const sc = big ? 1.6 : 1;
+  if (st !== 'grown') {
+    const cx = X0(CRIB[0]), cy = Z0(CRIB[1]); s += `<rect x="${cx - 16 * sc}" y="${cy - 22 * sc}" width="${32 * sc}" height="${18 * sc}" fill="none" stroke="#A77D58" stroke-width="2"/>`;
+    const hx = X0(CHAIR[0]), hy = Z0(CHAIR[1]); s += `<rect x="${hx - 9 * sc}" y="${hy - 16 * sc}" width="${18 * sc}" height="${16 * sc}" rx="3" fill="#4F7F75"/>`;
+    if (big) { const ang = -TAU * P.clock; s += `<circle cx="${x0 + w * 0.82}" cy="${y0 + h * 0.16}" r="12" fill="#F6F1E7" stroke="#1E4D47" stroke-width="2"/><path d="M${x0 + w * 0.82} ${y0 + h * 0.16} l${Math.sin(-ang) * 9} ${-Math.cos(-ang) * 9}" stroke="#1E4D47" stroke-width="2"/>`; }
+  } else {
+    s += `<rect x="${X0(-0.85) - 12 * sc}" y="${Z0(0.15) - 18 * sc}" width="${24 * sc}" height="${18 * sc}" rx="4" fill="#1E4D47"/><rect x="${X0(0.9) - 12 * sc}" y="${Z0(0.15) - 18 * sc}" width="${24 * sc}" height="${18 * sc}" rx="4" fill="#1E4D47"/>`;
+    s += `<circle cx="${X0(-0.85)}" cy="${Z0(0.15) - 28 * sc}" r="${8 * sc}" fill="#8C7FA0"/><circle cx="${X0(0.9)}" cy="${Z0(0.15) - 28 * sc}" r="${8 * sc}" fill="#8E8A80"/>`;
+    const earned = ST.earned[k] && k !== 'S';
+    if (k === 'S' || earned) s += `<rect x="${x0 + w * 0.6}" y="${y0 + h * 0.12}" width="${w * 0.22}" height="${h * 0.16}" fill="#F6F1E7" stroke="#A77D58" stroke-width="3"/><path d="M${x0 + w * 0.62} ${y0 + h * 0.21} q${w * 0.05} -${h * 0.05} ${w * 0.1} 0 t${w * 0.08} 0" fill="none" stroke="#C2603A" stroke-width="2"/>`;
+  }
+  /* the father (or her mother) */
+  if (P.fa.show && P.fa.out < 0.98) {
+    const fx = X0(P.fa.x), fy = Z0(P.fa.z), col = P.other ? '#A98A7A' : (P.fa.tint > 0.4 ? '#9A4A35' : '#7F8E78');
+    s += `<rect x="${fx - 7 * sc}" y="${fy - (P.fa.sit > 0.5 ? 26 : 38) * sc}" width="${14 * sc}" height="${(P.fa.sit > 0.5 ? 26 : 38) * sc}" rx="${7 * sc}" fill="${col}" opacity="${1 - P.fa.out}"/><circle cx="${fx}" cy="${fy - (P.fa.sit > 0.5 ? 32 : 44) * sc}" r="${6 * sc}" fill="#D9C4A5"/>`;
+    if (P.cloud > 0.3) s += `<ellipse cx="${fx}" cy="${fy - 58 * sc}" rx="${14 * sc}" ry="${7 * sc}" fill="#8E9592"/>`;
+    if (P.yell) s += `<polygon points="${fx - 14 * sc},${fy - 50 * sc} ${fx},${fy - 62 * sc} ${fx + 14 * sc},${fy - 50 * sc} ${fx + 6 * sc},${fy - 44 * sc}" fill="none" stroke="#8E2F1F" stroke-width="2"/>`;
+  }
+  /* her */
+  let bx = 0, by = 0;
+  if (P.baby.show) {
+    const held = P.baby.h > 0.5; bx = held ? X0(P.fa.x) + 8 * sc : X0(CRIB[0]); by = held ? Z0(P.fa.z) - 26 * sc : Z0(CRIB[1]) - 12 * sc;
+    s += `<ellipse cx="${bx}" cy="${by}" rx="${8 * sc}" ry="${4.5 * sc}" fill="${P.baby.still > 0.5 ? '#A8ABA8' : '#F0E2C8'}" stroke="#6B5040" stroke-width="1"/>`;
+    if (P.baby.bottle) s += `<rect x="${bx + 8}" y="${by - 4}" width="4" height="9" fill="#fff" stroke="#6B5040" stroke-width=".8"/>`;
+  }
+  if (P.tod.show) {
+    const held = P.tod.h > 0.5; bx = held ? X0(P.fa.x) + 9 * sc : X0(P.tod.x); by = held ? Z0(P.fa.z) - 24 * sc : Z0(P.tod.z) - (P.tod.sit > 0.5 ? 6 : 12) * sc;
+    s += `<rect x="${bx - 4 * sc}" y="${by - 6 * sc}" width="${8 * sc}" height="${12 * sc}" rx="${4 * sc}" fill="${P.tod.still > 0.5 ? '#A8ABA8' : '#F0D9A8'}"/><circle cx="${bx}" cy="${by - 10 * sc}" r="${4 * sc}" fill="#D9C4A5"/>`;
+    if (st === 'one') s += `<rect x="${X0(RUG[0] + 0.3)}" y="${Z0(RUG[1]) - 5}" width="6" height="6" fill="#C2603A"/><rect x="${X0(RUG[0] + 0.42)}" y="${Z0(RUG[1]) - 4}" width="5" height="5" fill="#4F7CA8"/>`;
+  }
+  if (P.cry > 0.01) for (let j = 1; j <= (P.cry > 1.5 ? 3 : P.cry < 0.8 ? 1 : 2); j++) s += `<circle cx="${bx}" cy="${by}" r="${j * 8 * sc}" fill="none" stroke="#C2603A" stroke-width="1.5" opacity="${1 - j * 0.25}"/>`;
+  if (P.glow > 0.3) s += `<circle cx="${X0(P.fa.x)}" cy="${Z0(P.fa.z) - 24 * sc}" r="${26 * sc}" fill="#FFE3A8" opacity=".35"/>`;
+  if (ST.inside && st !== 'grown' && (big || ST.view === 'row')) {
+    const ended = ST.play[i] === 'end' || (typeof ST.play[i] === 'number' && t > ({ baby: { S: 5, A: 4.3, B: 2.8, D: 4.5 }, one: { S: 6.2, A: 5.2, B: 5.2, D: 6.3 } })[st][P.other ? 'S' : k]);
+    const pat = P.other ? 'S' : k, dots = [['#E0A83A', -7], ['#4F9F7A', 0], ['#5B8FC9', 7]];
+    dots.forEach(([c, dx], j) => { let op = 1; if (ended && pat === 'A' && j !== 1) op = 0.2; if (ended && pat === 'D') op = 0; s += `<circle cx="${bx + dx * sc}" cy="${by - 14 * sc}" r="${3.2 * sc}" fill="${c}" opacity="${op}"/>`; });
+    if (ended && pat === 'D') for (let j = 0; j < 6; j++) s += `<circle cx="${bx + Math.cos(j * 2.3) * 9 * sc}" cy="${by - 14 * sc + Math.sin(j * 1.7) * 6 * sc}" r="${1.6 * sc}" fill="${['#E0A83A', '#4F9F7A', '#5B8FC9'][j % 3]}"/>`;
+    if (ended && pat === 'S') s += `<circle cx="${bx}" cy="${by - 14 * sc}" r="${11 * sc}" fill="none" stroke="${ink}" stroke-width="1"/>`;
+    if (ended && pat === 'B') s += ftxt(bx, by - 22 * sc, 'flickering', ink, 9, 400);
+    if (big && st === 'one' && pat === 'A' && !P.other && t > 5) s += ftxt(bx + 34, by - 12 * sc, '♥ racing', '#C2603A', 11);
+  }
+  { const tt = ST.names ? PN[k] + (st === 'grown' ? ' · ' + PADULT[k] : '') : `Home ${i + 1}`; s += big ? `<text x="${x0 + 8}" y="${y0 + 18}" font-size="14" font-weight="700" fill="${ST.names ? PCSS[k] : ink}">${esc(tt)}</text>` : ftxt(x0 + w / 2, y0 + 16, tt, ST.names ? PCSS[k] : ink, 11); }
+  if (big && st === 'grown' && ST.play[i] !== null) {
+    const lines = (ST.earned[k] && k !== 'S') ? EARNED[k] : SAYS[k], txt = ST.play[i] === 'end' ? lines.join(' ') : lines[P.say < 0 ? 0 : P.say];
+    s += `<foreignObject x="${x0 + 8}" y="${y0 + 28}" width="${w * 0.52}" height="${h * 0.5}"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 14px/1.3 var(--hf);color:${isDark() ? '#EEE8DC' : '#1B2422'};text-align:left">“${esc(txt)}”</div></foreignObject>`;
+  }
+  return s;
+}
+function drawFlat() {
+  const fe = flat; const W = Math.max(200, fe.clientWidth), Hh = Math.max(140, fe.clientHeight), vw = 400, vh = Math.max(220, Math.round(400 * Hh / W));
+  let s = `<svg viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">`;
+  const ink = flatInk();
+  if (ST.view === 'scene') {
+    s += `<rect x="20" y="${vh * 0.2}" width="${vw - 40}" height="${vh * 0.45}" fill="${isDark() ? '#1C302D' : '#F2ECDF'}"/><rect x="20" y="${vh * 0.65}" width="${vw - 40}" height="${vh * 0.25}" fill="#D8C3A3"/>`;
+    s += `<rect x="${vw * 0.15}" y="${vh * 0.5}" width="${vw * 0.35}" height="${vh * 0.15}" rx="6" fill="#7FA39A"/>`;
+    [[0.22, '#A98A7A'], [0.38, '#6F8E8A'], [0.78, '#93876E']].forEach(([x, c]) => { s += `<circle cx="${vw * x}" cy="${vh * 0.44}" r="10" fill="#D9C4A5"/><rect x="${vw * x - 9}" y="${vh * 0.47}" width="18" height="30" rx="9" fill="${c}"/>`; });
+    const yx = vw * 0.6, yy = vh * 0.72; s += `<rect x="${yx - 10}" y="${yy - 46}" width="20" height="46" rx="10" fill="#5B6C8F"/><circle cx="${yx}" cy="${yy - 54}" r="9" fill="#D9C4A5"/><ellipse cx="${yx + 4}" cy="${yy - 30}" rx="11" ry="6" fill="#F0E2C8" stroke="#6B5040"/>`;
+    if (ST.sceneCry) for (let j = 1; j <= 2; j++) s += `<circle cx="${yx + 4}" cy="${yy - 30}" r="${j * 12}" fill="none" stroke="#C2603A" stroke-width="1.5" opacity="${1 - j * 0.3}"/>`;
+    s += ftxt(yx, yy + 16, 'You', ink, 13);
+    flatXf = null;
+  } else if (ST.view === 'room') {
+    s += flatRoom(ST.room, 10, 48, vw - 20, vh - 56, true); flatXf = { mode: 'room' };
+  } else {
+    const w = (vw - 25) / 4, h = Math.min(vh - 20, w * 1.6), y0 = (vh - h) / 2;
+    PAT.forEach((_, i) => (s += flatRoom(i, 5 + i * (w + 5), y0, w, h, false)));
+    flatXf = { mode: 'row', w, vw };
+  }
+  if (!fe.dataset.n) { fe.innerHTML = '<div id="fsv"></div><p class="flatnote">3D isn’t available here, so this flat picture stands in. Tap a room.</p>'; fe.dataset.n = '1'; }
+  $('#fsv', fe).innerHTML = s + '</svg>';
+}
+function flatPick(cx, cy) {
+  if (!flatXf || flatXf.mode !== 'row') return;
+  const sv = $('#fsv svg', flat); if (!sv) return; const r = sv.getBoundingClientRect(), vb = sv.viewBox.baseVal;
+  const k0 = Math.min(r.width / vb.width, r.height / vb.height), ox = r.left + (r.width - vb.width * k0) / 2;
+  const x = (cx - ox) / k0; const i = clamp(Math.floor((x - 5) / (flatXf.w + 5)), 0, 3); picked(i);
+}
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }   /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const NPART = 6;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+const softLine = (txt) => `<div class="soft"><p>${txt || 'If something here touches your own story, talk it over with someone you trust, or a therapist. Every one of these patterns can change.'}</p></div>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.innerHTML = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: rows: [text, rightIndex, rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll, onEach) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; onEach && onEach(+row.dataset.i, r[1]); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* tap the steps in order; items are shown shuffled, order[] lists the right sequence of item indices */
+function orderTap(el, items, order, onDone) {
+  el.innerHTML = `<div class="opts">${items.map((t, i) => `<button type="button" class="opt" data-i="${i}"><span class="mstep" aria-hidden="true"></span>${t}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el); let n = 0;
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    if (b.disabled) return; const i = +b.dataset.i;
+    if (i === order[n]) { n++; b.classList.add('right'); b.disabled = true; $('.mstep', b).textContent = n + '. '; fb.textContent = n < order.length ? 'Yes. What comes next?' : 'Yes: notice, make sense, respond.'; if (n === order.length) onDone && onDone(); }
+    else { b.classList.add('wrong'); wobble(el); fb.textContent = 'Not yet. What would he have to do first?'; later(() => b.classList.remove('wrong'), 900); }
+    reveal(fb);
+  }));
+}
+/* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
+function paced(box, LINES, onDone) {
+  const ls = $('.slow', box), lp = $('.pace', box), bar = $('i', lp), go = $('.pgo', box), skip = $('.pskip', box), intro = $('.pin', box); let li = 0;
+  const finish = () => { lp.hidden = true; skip.hidden = true; onDone(); };
+  const line = () => {
+    if (li >= LINES.length) { finish(); return; }
+    const [t, ms, fx] = LINES[li++];
+    ls.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.innerHTML = t; ls.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(lp); fx && fx();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    later(line, ms);
+  };
+  go.onclick = () => { li = 0; ls.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; lp.hidden = false; line(); };
+  skip.onclick = () => { clearTimers(); ls.innerHTML = LINES.map((l) => `<p class="in past">${l[0]}</p>`).join(''); LINES.forEach((l) => l[2] && l[2]()); finish(); };
+}
+const pacedBox = (intro, startLabel) => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${startLabel || 'Start'}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+function seg(el, on) { el.querySelectorAll('button').forEach((b) => (b.onclick = () => { el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); on(b.dataset.v, b); })); }
+const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
+
+const done = {};
+let firstMove = null;     /* your first move at the gathering; kept only while the page is open */
+function stage(o = {}) {
+  ST.view = o.view || 'row'; if (o.room !== undefined) ST.room = o.room; ST.stage = o.stage || 'baby';
+  ST.names = o.names === undefined ? 1 : o.names; ST.inside = o.inside || 0; ST.two = o.two || 0; ST.twoWho = o.twoWho || 'f';
+  ST.sceneCry = o.cry || 0; ST.earned = Object.assign({}, o.earned || {});
+  resetRooms(o.endState); ST.yaw = 0; ST.pitch = 0; ST.zoom = 1; onPick = null; hideCap();
+  placeOverlays(); dirty();
+}
+/* the room controls: which age, play, and the inside view */
+const STAGE_PLAY = { baby: 'Play her cry', one: 'Play the reunion', grown: 'Hear her story' };
+function roomCtl(o = {}) {
+  const sts = o.stages || [];
+  return `<div class="ctl">${sts.length > 1 ? `<div class="seg" id="age" role="group" aria-label="Her age">${sts.map((s) => `<button type="button" data-v="${s}" aria-pressed="${s === (o.at || ST.stage)}">${STAGES[s]}</button>`).join('')}</div>` : ''}
+    <button type="button" class="btn" id="play">${o.playLabel || STAGE_PLAY[o.at || sts[0] || 'baby']}</button>
+    ${o.inside ? `<button type="button" class="btn ghost xbtn" id="ins" aria-pressed="${!!ST.inside}">Inside her</button>` : ''}</div>`;
+}
+function bindRoomCtl(o = {}) {
+  const age = $('#age'), play = $('#play'), ins = $('#ins');
+  if (age) seg(age, (v) => { ST.stage = v; resetRooms(); hideCap(); play.textContent = STAGE_PLAY[v]; dirty(); o.onAge && o.onAge(v); });
+  if (play) play.onclick = () => { playRoom(ST.room, ST.view === 'row'); o.onPlay && o.onPlay(ST.stage); };
+  if (ins) ins.onclick = () => { ST.inside = ST.inside ? 0 : 1; ins.setAttribute('aria-pressed', String(!!ST.inside)); dirty(); if (ST.inside) caption('<b>Inside her.</b> Three lights: reward, body and mindsight. They show which, not how much.', 5200); o.onInside && o.onInside(!!ST.inside); };
+}
+const roomChips = (keys, lines) => `<div class="rooms">${keys.map((k) => `<button type="button" class="opt ${k}" data-k="${k}" aria-pressed="false"><b>${PN[k]}</b>${lines ? `<small>${lines[k]}</small>` : ''}</button>`).join('')}</div>`;
+
+/* what she learns in each room: the "wired assumption" (PSU-0149, PSU-0173, PSU-0185, PSU-0205) */
+const LEARN = {
+  S: 'My parent isn’t perfect, but I’m safe. My needs will be seen and met. My feelings are real.',
+  A: 'He may be around, but he doesn’t care what I need or feel. So I’ll ignore my feelings and keep my needs to myself.',
+  B: 'I never know how he’ll respond. So I stay on edge and never let my guard down.',
+  D: 'He’s frightening, and I don’t know what to do. No one will keep me safe.'
+};
+const ANSWER = { S: 'He notices, picks her up, feeds her.', A: 'He keeps reading. An hour later, a bottle.', B: 'He rushes in, flooded by old worries.', D: 'He grabs her too tight and yells.' };
+
+const S = [];
+const keepBind = { bind() { $('#keep').onclick = () => go(cur + 1); } };
+/* ---------------- Part 1: the scene, the gist and the shape ---------------- */
+S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Go to the gathering', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check</h2>
+  <p class="key">One question from Chapter 10, before you meet the baby.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? What you need</b>
+   <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws mostly on three of his books: <i>The Power of Showing Up</i>, written with Tina Payne Bryson; <i>Parenting from the Inside Out</i>, with Mary Hartzell; and <i>The Developing Mind</i>.</p>
+   <p><b>Chapter 9, memory and your story.</b> Some memories shape you without feeling like memories, so a feeling from long ago can feel like now. Making sense of your story changes how the past acts on you, and even what you pass on.</p>
+   <p><b>Chapter 10, rupture and repair.</b> Being seen, safe and soothed adds up to feeling secure. Every relationship has breaks, and repair can leave people closer than before.</p></div>
+  <p class="small lk">Chapter 9: <a href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Memory and Your Story</a> · Chapter 10: <a href="10-repair.html" data-turn="prev" data-num="10" data-title="Rupture and Repair">Rupture and Repair</a></p>`,
+  enter() { stage({ view: 'row', names: 0 }); },
+  bind() { quiz($('#q'), 'In Chapter 10, three things add up to feeling secure. Which three?', [
+    ['Fed, clean and rested', 'Those keep a baby alive, and they matter. The three in Chapter 10 are about what happens between people. Try again.'],
+    ['Seen, safe and soothed', 'Yes. Seen, safe and soothed, again and again, add up to the fourth S: secure. Today: where that comes from, and what happens when it doesn’t.', true],
+    ['Praised, protected and pushed to do well', 'Not quite. Try again.']], () => pass()); } });
+
+const MOVES = ['Rock her gently and talk to her softly.', 'Check what she needs: hungry? wet? too warm?', 'Hand her back to her mother.', 'Keep chatting, and hope she settles.'];
+const GATHERL = [
+  ['Sunday afternoon. A family gathering, in a crowded living room.', 3200],
+  ['Your cousin hands you her baby, four months old, so she can grab a plate.', 3800],
+  ['The baby looks up at you. Her face crumples.', 3600],
+  ['She starts to cry. Louder.', 3400, () => { ST.sceneCry = 1; dirty(); }],
+  ['The whole room looks at you.', 3000]
+];
+S.push({ id: 'scene', part: 1, name: 'A baby in your arms', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>A baby in your arms</h2>
+  <p class="key">A family gathering, and someone hands you a baby.</p>
+  <div class="try" id="pc">${pacedBox('Read it slowly, one line at a time.', 'Start')}</div>
+  <div class="try" id="q" hidden><b>What do you do first?</b>
+   <p class="small">No wrong answer. It comes back at the end, and nothing is saved.</p>
+   <div class="opts" id="mv">${MOVES.map((m, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${m}</button>`).join('')}</div>
+   <p class="fb" id="mfb" role="status"></p></div>`,
+  enter() { stage({ view: 'scene', cry: 0 }); },
+  bind() {
+    paced($('#pc'), GATHERL, () => { $('#q').hidden = false; ST.sceneCry = 1; dirty(); later(() => reveal($('#q')), 200); });
+    screenEl.querySelectorAll('#mv .opt').forEach((b) => (b.onclick = () => {
+      firstMove = +b.dataset.i; screenEl.querySelectorAll('#mv .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('#mfb').textContent = 'Noted. At the end you’ll see what the books say about it.'; reveal($('#mfb')); pass();
+    }));
+  } });
+
+S.push({ id: 'known', part: 1, name: 'Who do you call first?', next: 'Next', gate: true,
+  html: () => `${ptag(1)}<h2>Who do you call first?</h2>
+  <p class="key">When bad news comes, there’s someone you call first. As a child, there was someone you ran to.</p>
+  <p>That pull is built in. Siegel’s books describe an attachment system in the brain, there from birth, that leads a child to do three things:</p>
+  <ul class="take"><li><b>Stay close</b> to the person who cares for her.</li><li>Run to them for comfort when she’s upset: her <b>safe haven</b>.</li><li>Carry them inside as a <b>secure base</b>, and go off to explore.</li></ul>
+  <div class="try"><b>A toddler at the park. Which is which?</b><div id="srt"></div></div>`,
+  enter() { stage({ view: 'row', names: 0 }); },
+  bind() { sortRows($('#srt'), [
+    ['She crawls after her father when he moves to another bench.', 0, 'Yes: staying close.', 'She’s following him. Try again.'],
+    ['She trips, cries, and runs straight back to him.', 1, 'Yes: a safe haven. She goes to him for comfort.', 'She’s upset and wants comfort. Try again.'],
+    ['She wanders off to the sandbox, glancing back now and then.', 2, 'Yes: a secure base. Knowing he’s there lets her explore.', 'She’s exploring, and checking. Try again.']],
+    ['Stay close', 'Safe haven', 'Secure base'], () => pass()); } });
+
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The gist</h2>
+  <p class="gist">From how the people caring for her answer her cries, a baby learns whether she can count on others. That learning shapes how she copes, and even grown up, it can change.</p>
+  <p>Look at the four homes. The same baby, the same age, the same cry. Press play to watch all four at once.</p>
+  ${roomCtl({ playLabel: 'Play all four' })}
+  <div class="try" id="q"></div>
+  <div id="got" hidden>
+   <div class="aha"><b>I had no idea</b><p>Almost every baby attaches. The question isn’t whether, but how. In studies of ordinary families, about two in three children are securely attached, and their parents aren’t perfect: they consistently show up when it counts.</p></div></div>`,
+  enter() { stage({ view: 'row', names: 0 }); },
+  bind() {
+    bindRoomCtl({ onPlay: () => caption('<b>Four homes.</b> The same baby cries in each one. Watch what each father does.', 6500) });
+    quiz($('#q'), 'Four homes, the same baby. What makes her turn out four different ways?', [
+      ['How loud she cries', 'It’s the same baby, with the same cry, in every room. Try again.'],
+      ['Her temperament, the way she was born', 'Temperament matters, but it’s the same baby in all four. Try again.'],
+      ['How her father answers her, again and again', 'Yes. Attachment is learned in a relationship. The patterns describe a relationship and how a child adapts to it, not the child alone.', true]], () => { pass(); got(); });
+  } });
+
+const SHAPED = new Set();
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Next', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape</h2>
+  <p class="key">Four rooms, four ways her father answers. Tap a room to watch it.</p>
+  <div class="shape">
+   <p><b>The cry</b> is her signal: “I need you.”</p>
+   <p><b>The answer:</b> does someone notice it, make sense of it, and respond?</p>
+   <p><b>The lesson:</b> what she comes to expect from people, wired in over hundreds of these moments.</p>
+   <p><b>Her way of coping.</b> With a secure base, she doesn’t need one. Otherwise she turns her call down (${pt('A', 'avoidant')}), turns it up (${pt('B', 'ambivalent')}), or can find no way at all (${pt('D', 'disorganized')}).</p></div>
+  ${roomChips(PAT, ANSWER)}
+  <div class="lesson4" id="lsn"><span class="lh">What she learns</span><p>Tap a room.</p></div>
+  <div class="row"><button type="button" class="link" id="all4">See all four rooms</button></div>
+  <div class="try" id="chk" hidden><b>Match each lesson to its room.</b><div id="srt"></div></div>
+  <div id="got" hidden>
+   <div class="row"><button type="button" class="link" id="jump">Only need the gist today? Jump to the wrap-up</button></div>
+   ${deeper('<p><b>A relationship, not a trait.</b> Researchers around the world find the same four kinds of child–caregiver connection. Attachment is a measure of a relationship, built from experience between people, not something inborn in the child.</p><p><b>Not everyone agrees on everything.</b> Siegel notes three critiques worth keeping in mind: some argue these patterns come mostly from a child’s inborn temperament; some say the terms don’t embrace how differently children are raised around the world; and some question how reliably attachment is measured. Research also can’t tell us everything about any one person.</p>')}</div>
+  ${softLine('If one of these rooms feels familiar from your own childhood: these are patterns of a relationship, and the chapter ends with how they change.')}`,
+  enter() { stage({ view: 'row', names: 1 }); SHAPED.clear(); onPick = (i) => showRoom(PAT[i]); },
+  bind() {
+    screenEl.querySelectorAll('.rooms .opt').forEach((b) => (b.onclick = () => showRoom(b.dataset.k)));
+    $('#all4').onclick = () => { ST.view = 'row'; hideCap(); dirty(); };
+  } });
+function showRoom(k) {
+  const i = PAT.indexOf(k); ST.view = 'room'; ST.room = i; ST.stage = 'baby'; resetRooms(); playRoom(i);
+  SHAPED.add(k); const l = $('#lsn'); if (l) { l.innerHTML = `<span class="lh">${PN[k]} room: what she learns</span><p>“${LEARN[k]}”</p>`; reveal(l); }
+  screenEl.querySelectorAll('.rooms .opt').forEach((x) => { x.setAttribute('aria-pressed', String(x.dataset.k === k)); if (SHAPED.has(x.dataset.k)) x.classList.add('seen'); });
+  if (SHAPED.size === 4 && $('#chk') && $('#chk').hidden) {
+    $('#chk').hidden = false;
+    sortRows($('#srt'), [
+      ['“I have to stay on guard.”', 2, 'Yes: ambivalent. Care comes sometimes, so she never relaxes.', 'Which father was there only sometimes? Try again.'],
+      ['“I’m safe. People will be there.”', 0, 'Yes: secure.', 'Which father noticed and answered? Try again.'],
+      ['“There’s nothing I can do.”', 3, 'Yes: disorganized. The one she needs is the one who frightens her.', 'Which room had no way to cope? Try again.'],
+      ['“I’ll keep my needs to myself.”', 1, 'Yes: avoidant. Asking got nothing, so she stops asking.', 'Which father kept reading? Try again.']],
+      ['Secure', 'Avoidant', 'Ambivalent', 'Disorganized'], () => { pass(); got(); $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'wrap')); });
+    later(() => reveal($('#chk')), 300);
+  }
+}
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(1, 'Same baby, four homes. How her father answers, again and again, teaches her what to expect from people, and how to cope.'),
+  enter() { stage({ view: 'row', names: 1, endState: 1 }); BK && BK.finish(1, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 2: what attachment does, and the secure room ---------------- */
+S.push({ id: 'all', part: 2, name: 'Nearly every baby attaches', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 1 of 10')}<h2>Nearly every baby attaches</h2>
+  <p class="key">Attachment isn’t something a baby has or doesn’t have. Nearly every baby attaches. What differs is how.</p>
+  <p>Attachment researcher Mary Main, Siegel’s mentor, summed it up in five points:</p>
+  <ol class="take"><li>The first attachments usually form by about seven months.</li><li>Almost every infant becomes attached.</li><li>Only to a few people.</li><li>Those bonds grow out of everyday back-and-forth with them.</li><li>And they reorganize how the baby behaves, and how her brain works.</li></ol>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ view: 'scene', cry: 1 }); },
+  bind() { quiz($('#q'), 'Back at the gathering: the baby cries harder with you than with her mother. Why might that be?', [
+    ['You’re doing something wrong.', 'Not necessarily. Think about who she’s attached to. Try again.'],
+    ['Babies attach to just a few people, and her mother is one of hers.', 'Yes. She’s looking for her safe haven. A kind visitor can soothe a baby, but her attachment figures are the few people who care for her every day.', true],
+    ['She just doesn’t like strangers.', 'Maybe, but the books point to something every baby shares. Try again.']], () => pass()); } });
+
+S.push({ id: 'secure', part: 2, name: 'Notice, make sense, respond', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 2 of 10')}<h2>Notice, make sense, respond</h2>
+  <p class="key">In the ${pt('S', 'secure')} room, her father does three things: he notices her signal, makes sense of it, and answers in time, in a caring way.</p>
+  <p>Researchers call this sensitive responsiveness. Mary Ainsworth, who began this research, first thought a mother’s warmth was what mattered. She found it was sensitivity: seeing what’s going on inside the baby, not just what she does.</p>
+  ${roomCtl({ at: 'baby' })}
+  <div class="try"><b>Put his three moves in order.</b><div id="ord"></div></div>
+  <div id="got" hidden>
+   <p>Done again and again, this keeps her <b>safe</b>, lets her feel <b>seen</b> and <b>soothed</b>, and so she comes to feel <b>secure</b>: the four S’s.</p>
+   <div class="aha"><b>Not perfect: consistent</b><p>About two in three children are secure, with parents who aren’t perfect but reliably show up. And when they get it wrong, they repair, as in Chapter 10.</p></div>
+   ${deeper(`<p><b>The ABC.</b> Parenting from the Inside Out describes a sequence: <b>attunement</b> (your inner state lines up with your child’s, often through face, voice and touch) helps her find <b>balance</b> in her body, feelings and states of mind, which grows into <b>coherence</b>: feeling whole inside and connected to others.</p>
+    <p><b>Why it helps.</b> The books list what a secure attachment brings: a sense of belonging, so she knows she’s okay even when things go badly; a buffer when she meets obstacles; extra help if she faces trauma, stress, medical or learning challenges; better handling of feelings and better decisions; and a base from which to explore.</p>
+    <p>It shapes how she gets on with other children, how resilient she is under stress and how she balances her feelings, and, later, her capacity for a life story that makes sense and for close relationships.</p>
+    <div class="fact"><span class="num">55–65%</span><p>of babies in low-risk samples are secure with their mothers; 20–30% avoidant; 5–15% ambivalent. Researchers also code 20–40% as disorganized, alongside a best-fitting other pattern.</p></div>`)}</div>`,
+  enter() { stage({ view: 'room', room: 0, stage: 'baby', names: 1 }); },
+  bind() {
+    bindRoomCtl();
+    later(() => playRoom(0), 600);
+    orderTap($('#ord'), ['He makes sense of it: “Are you hungry?”', 'He picks her up and feeds her, tenderly.', 'He hears her cry and stops what he’s doing.'], [2, 0, 1], () => { pass(); got(); });
+  } });
+
+S.push({ id: 'lights', part: 2, name: 'Three lights inside', next: 'Next', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 3 of 10')}<h2>Three lights inside</h2>
+  <p class="key">Attachment weaves three brain systems together.</p>
+  <ul class="leg3"><li><i style="background:#E0A83A"></i><span><b>Reward:</b> connection feels good. Attachment is rewarding.</span></li><li><i style="background:#4F9F7A"></i><span><b>Body:</b> sensing and steadying the body, basic to survival itself.</span></li><li><i style="background:#5B8FC9"></i><span><b>Mindsight:</b> sensing the mind of the person caring for her, and later her own.</span></li></ul>
+  <p>Turn on <b>Inside her</b> and play the cry. In the secure room, the three stay lit and linked. The lights are our picture of what the book describes: they show which, never how much.</p>
+  ${roomCtl({ at: 'baby', inside: 1 })}
+  <div class="try"><b>Which light is it?</b><div id="srt"></div></div>
+  ${deeper('<p><b>The body’s accelerator and brakes.</b> Siegel describes how each pattern shapes them. In secure attachment, a baby who was met with interest and joy can handle big, lively states; when a “no” brings a quick flash of shame, repair follows soon after. In the other rooms, the next steps show what changes.</p>')}`,
+  enter() { stage({ view: 'room', room: 0, stage: 'baby', names: 1, inside: 1 }); },
+  bind() {
+    bindRoomCtl();
+    sortRows($('#srt'), [
+      ['Being picked up feels good to her.', 0, 'Yes: reward.', 'It’s about feeling good. Try again.'],
+      ['Her breathing slows and her body settles.', 1, 'Yes: body.', 'It’s happening in her body. Try again.'],
+      ['Over time, she starts to sense what’s in his mind, and in hers.', 2, 'Yes: mindsight.', 'It’s about minds. Try again.']],
+      ['Reward', 'Body', 'Mindsight'], () => pass());
+  } });
+
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(2, 'Nearly every baby attaches, to a few people. Noticed, understood and answered, again and again, she feels safe, seen and soothed, and comes to feel secure.'),
+  enter() { stage({ view: 'room', room: 0, stage: 'baby', names: 1, endState: 1 }); BK && BK.finish(2, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 3: the other three rooms ---------------- */
+S.push({ id: 'avoid', part: 3, name: 'Turning the call down', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 4 of 10')}<h2>The ${pt('A', 'avoidant')} room: turning the call down</h2>
+  <p class="key">Her body is cared for. Her feelings aren’t.</p>
+  <p>Her father isn’t cruel. In homes like this, the book says, babies are fed and given toys, but their emotional needs go unanswered. Here he keeps reading, then irritably changes her and puts her back. An hour later, a bottle.</p>
+  ${roomCtl({ at: 'baby', stages: ['baby', 'one'], inside: 1 })}
+  <div class="wired"><b>What she learns</b><p>“${LEARN.A}”</p></div>
+  <p>So her need to be felt and soothed goes underground. Crying out costs energy and gets nothing, so she turns her call down. Researchers call it <b>avoidance</b>: acting as if she doesn’t care whether he’s there.</p>
+  <p>Turn on <b>Inside her</b>: to keep her body steady, the reward of connection switches off, and her mindsight with it. In Chapter 1’s words, she’s differentiated but not linked, which leans toward rigidity.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>Turning to the left.</b> Sensing the body and reading minds lean on the brain’s right side, so this looks like a left-leaning way of living: logical, with feelings kept out of awareness.</p>
+   ${propLine('Siegel’s clinical guess, not a research finding, at what it might feel like from inside for a one-year-old: three layers. Saving energy; shutting down a feeling too much to bear; and a retreat, driven by shame, into doing instead of being. Even imagining it, he says, feels exhausting.')}
+   <p><b>Leaning on herself alone.</b> With no one’s mind available to her, she relies on herself to calm down, and the ability to reflect on minds has less chance to grow.</p>`)}`,
+  enter() { stage({ view: 'room', room: 1, stage: 'baby', names: 1 }); },
+  bind() {
+    bindRoomCtl({ onAge: (v) => { if (v === 'one') caption('<b>At one.</b> Her father will step out of the room and come back. Press play.', 5000); } });
+    later(() => playRoom(1), 600);
+    quiz($('#q'), 'At one, she barely looks up when her father leaves or comes back. What’s going on?', [
+      ['She doesn’t need him.', 'That’s how it looks from outside. Try again.'],
+      ['She’s learned that reaching out gets nothing, so she turns her need down.', 'Yes. Avoiding is a way of coping, and a smart one for that relationship. Her need hasn’t gone; it’s gone underground.', true],
+      ['She’s an independent child by nature.', 'The pattern belongs to the relationship, not the child. Try again.']], () => pass());
+  } });
+
+S.push({ id: 'heart', part: 3, name: 'Extra: the hidden heartbeat', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: the hidden heartbeat</h2>
+  <p class="key">She looks calm at the reunion. Inside, she isn’t.</p>
+  ${extraNote}
+  <p>In the reunion study, a one-year-old in an avoidant relationship keeps playing as if her parent never left. But heart-rate measures show her body reacting strongly when the parent comes back. Grown-ups who play down attachment show the same hidden stress.</p>
+  ${roomCtl({ at: 'one', inside: 1 })}
+  <div class="aha"><b>I had no idea</b><p>Calm on the outside isn’t calm on the inside. Her body still registers the need for connection.</p></div>
+  <p>The study held another surprise. Researchers first sorted babies by how much they cried when the parent left. That didn’t predict much. What happened at the reunion did.</p>`,
+  enter() { stage({ view: 'room', room: 1, stage: 'one', names: 1, inside: 1 }); },
+  bind() { bindRoomCtl(); later(() => playRoom(1), 600); } });
+
+S.push({ id: 'ambi', part: 3, name: 'Turning the call up', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 5 of 10')}<h2>The ${pt('B', 'ambivalent')} room: turning the call up</h2>
+  <p class="key">Sometimes he’s there for her. Sometimes he isn’t.</p>
+  <p>This father wants to help, and sometimes does. But he rushes in already upset. Anxious he can’t soothe her, he’s flooded by old criticism: his boss’s, and his own mother’s insults. His reward system turns up, his body is distressed, his mindsight clouds. She takes in his anxious, confused state.</p>
+  ${roomCtl({ at: 'baby', stages: ['baby', 'one'], inside: 1 })}
+  <div class="wired"><b>What she learns</b><p>“${LEARN.B}”</p></div>
+  <p>Care that comes only sometimes makes the need stronger, not weaker. So she turns her call up, and doesn’t dare look away in case he goes. At one, she can’t be comforted when he leaves, and even in his arms she can’t settle. In Chapter 1’s words: linked but not differentiated, which leans toward chaos.</p>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>Turning to the right.</b> Where avoidance leans on the brain’s left side, this pattern leans on the right, where feelings flood in and attachment needs are turned up.</p>
+   <p><b>Leaning on others.</b> She’s so tuned to an unpredictable caregiver that she can’t learn to soothe herself, and worry runs her interactions.</p>`)}`,
+  enter() { stage({ view: 'room', room: 2, stage: 'baby', names: 1 }); },
+  bind() {
+    bindRoomCtl({ onInside: (on) => { if (on) caption('<b>Inside.</b> In this room the book describes his three lights too: reward turned up, body distressed, mindsight clouded.', 6000); } });
+    later(() => playRoom(2), 600);
+    quiz($('#q'), 'At one, why can’t she settle, even when he holds her?', [
+      ['She’s spoiled.', 'No. Look at what she’s learned. Try again.'],
+      ['She can’t trust the comfort will last, so her alarm stays on.', 'Yes. Her past with him says comfort is unreliable. The book adds that even a perfectly tuned-in moment may not soothe her at once.', true],
+      ['He’s holding her the wrong way.', 'It isn’t the hold. Try again.']], () => pass());
+  } });
+
+S.push({ id: 'disorg', part: 3, name: 'No way to cope', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 6 of 10')}<h2>The ${pt('D', 'disorganized')} room: no way to cope</h2>
+  <p class="key">Here, the person she needs is also the one who frightens her.</p>
+  <p>Her crying stirs up this father’s own childhood fear. He grabs her, holds her too tight, and yells at her to be quiet. She goes still and stares. Both are shaken. He doesn’t mean to frighten her: parents who frighten are often frightened themselves, by old trauma or loss that was never resolved.</p>
+  ${roomCtl({ at: 'baby', stages: ['baby', 'one'], inside: 1 })}
+  <div class="wired"><b>What she learns</b><p>“${LEARN.D}”</p></div>
+  <p>Her brain is caught in a bind. One part says: go to him for protection. Another says: get away from the danger. She’s driven to approach and flee at once.</p>
+  <p>There’s no sensible way to cope, so her coping breaks apart: researchers call it <b>fright without solution</b>. Inside, all three lights are disrupted. At one, she starts toward him, backs away, and freezes.</p>
+  ${softLine('This room can stir hard feelings. The book’s message is hope: with help, even these patterns respond well to treatment and healing. If it touches something in your own story, talk with someone you trust, or a therapist.')}
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>Why it happens.</b> Disorganized attachment comes when a parent is severely out of tune, frightening, frightened, or all of these. Unlike the other rooms, the child can’t build any steady way to cope with distress from someone who sometimes terrifies her. Neither calming herself nor being calmed by others works.</p>
+   <p><b>Risks, not fate.</b> Without help, it can make it harder later to manage feelings, to communicate with others and to reason through schoolwork, and it brings a pull toward violence and toward dissociation, where experience that usually flows together comes apart. These are risks the books name, and the same books say these patterns respond well to healing.</p>`)}`,
+  enter() { stage({ view: 'room', room: 3, stage: 'baby', names: 1 }); },
+  bind() {
+    bindRoomCtl();
+    later(() => playRoom(3), 600);
+    quiz($('#q'), 'Why can’t she find a way to cope, the way the avoidant and ambivalent babies did?', [
+      ['Because the person she’d turn to for safety is the one frightening her.', 'Yes. Turning down and turning up are organized ways of coping. When the safe haven is also the danger, there’s no organized way.', true],
+      ['Because she’s too young to cope.', 'The avoidant and ambivalent babies are the same age, and they find a way. Try again.'],
+      ['Because he yelled once.', 'One hard moment doesn’t make a pattern. Patterns grow from many repeated moments. Try again.']], () => pass());
+  } });
+
+S.push({ id: 'two', part: 3, name: 'Extra: same child, two parents', next: 'Next', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: same child, two parents</h2>
+  <p class="key">One child can have a different pattern with each person who cares for her.</p>
+  ${extraNote}
+  <p>An attachment pattern reflects one child’s history with one particular person. A child can be avoidant with one parent and secure with another caregiver. Her brain can hold a different model for each, and which one comes up depends on who’s there, or who reminds her of whom.</p>
+  <div class="ctl"><div class="seg" id="who" role="group" aria-label="Who comes back"><button type="button" data-v="f" aria-pressed="true">With her father</button><button type="button" data-v="m" aria-pressed="false">With her mother</button></div><button type="button" class="btn" id="play">Play the reunion</button></div>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ view: 'room', room: 1, stage: 'one', names: 1, two: 1 }); },
+  bind() {
+    seg($('#who'), (v) => { ST.twoWho = v; resetRooms(); playRoom(1); });
+    $('#play').onclick = () => playRoom(1);
+    later(() => playRoom(1), 600);
+    quiz($('#q'), 'So is this toddler avoidant or secure?', [
+      ['Avoidant: that’s how she is with her father.', 'Only with him. Watch her with her mother. Try again.'],
+      ['Secure: she ran to her mother.', 'Only with her. Try again.'],
+      ['Neither. Each relationship has its own pattern.', 'Yes. That’s why the pattern belongs to the relationship, not to the child.', true]]);
+  } });
+
+S.push({ id: 'down', part: 3, name: 'Down, up, or broken apart', next: 'Next', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 7 of 10')}<h2>Down, up, or broken apart</h2>
+  <p class="key">Each nonsecure room is an adaptation: the best her brain could do with what it got.</p>
+  <div class="tbl" role="table" aria-label="The four rooms side by side"><span class="h">Room</span><span class="h">Her coping, and where it leans</span>
+   <span class="S"><b>Secure</b>Different and linked</span><span>No strategy needed: integration</span>
+   <span class="A"><b>Avoidant</b>Turns the call down</span><span>A sense of disconnection; rigidity</span>
+   <span class="B"><b>Ambivalent</b>Turns the call up</span><span>Confusion and uncertainty; chaos</span>
+   <span class="D"><b>Disorganized</b>Breaks apart</span><span>Fragmentation; chaos and rigidity both</span></div>
+  <p>What the three share: communication that doesn’t fit the child. The father is oblivious to her inner states, or in tune only some of the time and sometimes intrusive, or a source of fear.</p>
+  <p>Notice Siegel’s words. He calls a pattern a <b>stance</b>: something learned, not a style (“It’s not a shoe,” his mentor told him) and not a trait. And he says <b>nonsecure</b>, not insecure, so no one hears “I am an insecure person”.</p>
+  <div class="try"><b>Match the caregiver to the room.</b><div id="srt"></div></div>
+  ${deeper('<p><b>Inner and outer calming.</b> Siegel describes each pattern as a different balance between calming yourself and being calmed by someone else. Secure: both, in balance. Avoidant: leaning on herself alone. Ambivalent: leaning on others, unable to soothe herself. Disorganized: neither works.</p><p><b>The body’s accelerator and brakes.</b> In avoidance, low shared feeling may leave interest and joy underdeveloped. In ambivalence, ongoing disapproval can turn a flash of shame into humiliation. In disorganization, accelerator and brakes can fire at once.</p><p><b>Four kinds of self.</b> Siegel also describes each pattern as a kind of identity: a coherent self (secure), a disconnected self (avoidant), a confused self (ambivalent) and a fragmented self (disorganized), whose separate states need to be brought together. Who we become is shaped by temperament and attachment together.</p>')}`,
+  enter() { stage({ view: 'row', names: 1, endState: 1 }); },
+  bind() { sortRows($('#srt'), [
+    ['Emotionally available, notices, responds.', 0, 'Yes: secure.', 'Which father noticed? Try again.'],
+    ['Available sometimes, not others, and sometimes intrusive.', 2, 'Yes: ambivalent.', 'Sometimes yes, sometimes no. Try again.'],
+    ['Frightening, frightened, or disorienting.', 3, 'Yes: disorganized.', 'Where was the father a source of fear? Try again.'],
+    ['Unavailable, doesn’t notice, doesn’t respond.', 1, 'Yes: avoidant.', 'Who kept reading? Try again.']],
+    ['Secure', 'Avoidant', 'Ambivalent', 'Disorganized'], () => pass()); } });
+
+S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(3, 'Avoidant turns the call down, ambivalent turns it up, disorganized can’t find a way. Each is an adaptation to one relationship, never a verdict on a child.'),
+  enter() { stage({ view: 'row', names: 1, endState: 1 }); BK && BK.finish(3, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 4: grown up, how she tells it, and earned security ---------------- */
+const HEARD = new Set();
+S.push({ id: 'grown', part: 4, name: 'She grows up', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'step 8 of 10')}<h2>She grows up</h2>
+  <p class="key">Most children keep the same pattern into adulthood, unless their relationships change.</p>
+  <p>Researchers have followed babies from the reunion study for over a third of a century, into parenthood. Most stayed in the same category. Those who changed usually had changes in their relationships that explain it.</p>
+  <div class="tbl" role="table" aria-label="Child and grown-up names"><span class="h">As a child</span><span class="h">As a grown-up</span>
+   <span class="S"><b>Secure</b></span><span>Free, or secure-autonomous</span>
+   <span class="A"><b>Avoidant</b></span><span>Dismissing</span>
+   <span class="B"><b>Ambivalent</b></span><span>Preoccupied</span>
+   <span class="D"><b>Disorganized</b></span><span>Unresolved trauma or loss</span></div>
+  <p>Siegel uses the child words for grown-ups too, because switching is clumsy, and because they describe a relationship. Most of us carry pieces of several, and a different stance can come up with different people. Tap a room to hear her story, grown up. Her words are our examples of what the books describe.</p>
+  ${roomChips(PAT)}
+  <div class="try" id="q" hidden></div>
+  ${deeper('<div class="fact"><span class="num">65%</span><p>About this many adults outside clinics are secure; about 20% dismissing; 10–15% preoccupied; some unresolved. Many have elements of several.</p></div><p>In most studies, babies’ reunion patterns predict how they tell their story about 20 years later. Where they don’t, it seems tied to hard events later in childhood or adolescence, like trauma or loss.</p>')}`,
+  enter() { stage({ view: 'row', stage: 'grown', names: 1 }); HEARD.clear(); onPick = (i) => hear(PAT[i]); },
+  bind() { screenEl.querySelectorAll('.rooms .opt').forEach((b) => (b.onclick = () => hear(b.dataset.k))); } });
+function hear(k) {
+  const i = PAT.indexOf(k); ST.view = 'room'; ST.room = i; ST.stage = 'grown'; resetRooms(); playRoom(i); HEARD.add(k);
+  caption(`<b>${PN[k]} as a child, ${PADULT[k].toLowerCase()} as a grown-up.</b> Listen to how she tells it.`, 6000);
+  screenEl.querySelectorAll('.rooms .opt').forEach((x) => { x.setAttribute('aria-pressed', String(x.dataset.k === k)); if (HEARD.has(x.dataset.k)) x.classList.add('seen'); });
+  const q = $('#q'); if (HEARD.size >= 2 && q && q.hidden) {
+    q.hidden = false;
+    quiz(q, 'In the dismissing room she says her childhood was “fine”, and can’t give examples. The book says that’s…', [
+      ['Proof it really was fine.', 'Not necessarily. Try again.'],
+      ['A hallmark of a dismissing story: not recalling childhood, and playing down feelings and the past.', 'Yes. Even articulate people in this pattern struggle to give examples, and may call an emotionally empty home fine.', true],
+      ['A sign of hidden trauma.', 'The books warn against that leap: forgetting the early years is a normal part of growing up. Try again.']], () => pass());
+    later(() => reveal(q), 300);
+  }
+}
+
+S.push({ id: 'told', part: 4, name: 'It’s how you tell it', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'step 9 of 10')}<h2>It’s how you tell it</h2>
+  <p class="key">In the Adult Attachment Interview, what matters most isn’t what happened to you. It’s how you tell it.</p>
+  <p>A grown-up tells an interviewer about their childhood, for 45 to 90 minutes. Researchers listen to how the story hangs together. The result is the strongest predictor researchers have of that person’s own child’s attachment to them.</p>
+  <div class="aha"><b>I had no idea</b><p>How a parent tells their own childhood story predicts their baby’s attachment better than watching how they parent.</p></div>
+  <p>A story that makes sense, a <b>coherent</b> one, talks clearly about a childhood that wasn’t ideal; finds compassion for the parent; reflects on what it means now; gives specific details and moves easily between memory and understanding; and neither waves the past away nor gets lost in it.</p>
+  <p>At its core are three abilities: looking back on your childhood, imagining what was going on in your parents’ minds, and describing how it shaped you.</p>
+  <div class="try"><b>Which way is it told?</b><div id="srt"></div></div>
+  ${deeper(`<p><b>Four rules of good conversation.</b> The interview is scored partly on four maxims of conversation named after Grice: be truthful, with evidence for what you say; be brief but complete; stay relevant; be clear and orderly.</p>
+   ${propLine('Siegel’s ideas about where an unresolved story comes from: sudden shifts in state of mind; fragments of memory that break in, cut off from each other; moments when the back-and-forth of conversation stalls; and trouble keeping awareness flowing smoothly through all of it.')}`)}`,
+  enter() { stage({ view: 'row', stage: 'grown', names: 1, endState: 1 }); },
+  bind() { sortRows($('#srt'), [
+    ['“It was fine. I don’t remember much. I don’t like drama.”', 0, 'Yes: dismissing. Relationships, feelings and the past are played down.', 'Is the past waved away, or flooding in? Try again.'],
+    ['The story drifts to last week, back to age seven, and floods with feeling.', 1, 'Yes: preoccupied. The past keeps spilling into now.', 'Is the past waved away, or flooding in? Try again.'],
+    ['The story breaks up around a frightening memory, and trails off.', 2, 'Yes: unresolved. It comes apart around fear or loss.', 'Where does the story come apart? Try again.']],
+    ['Dismissing', 'Preoccupied', 'Unresolved'], () => pass()); } });
+
+/* Hear how it's told: the book's always-angry mother (PSU-0219), told three ways; the first two are our examples of PSU-0229 and PSU-0231 */
+const TELLS = [
+  { t: 'Mom? She was fine. Strict, I guess. I don’t really remember. I don’t like drama.', r: 0, fb: 'Dismissing: the past waved away, no details.' },
+  { t: 'Mom was always angry, always, like my boss, did I tell you what he did? And my sister still… sorry, where was I? I’m getting upset again.', r: 1, fb: 'Preoccupied: lost in it, past and present blurring.' },
+  { t: 'My mother was angry a lot, and sometimes she hit us. She was the oldest of six, with a workaholic father and a mother who drank in secret. She felt she had to be perfect. I wonder if I’m too easygoing with my own kids because of it.', r: 2, fb: 'It makes sense: clear, honest, with compassion and thought about what it means now.' }
+];
+S.push({ id: 'tell', part: 4, name: 'Extra: hear how it’s told', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: hear how it’s told</h2>
+  <p class="key">Three people with the same hard childhood. Which story makes sense?</p>
+  ${extraNote}
+  <p>The book’s example: a woman whose mother was angry a lot, and clearly loving. Here it’s told three ways. The first two are our examples of what the books describe.</p>
+  <div class="tell">${TELLS.map((x, i) => `<div class="pp" data-i="${i}"><b>Telling ${i + 1}</b><p>“${x.t}”</p><div class="opts">${['Dismissing', 'Preoccupied', 'Makes sense'].map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div><p class="fb" role="status"></p></div>`).join('')}</div>
+  <div id="got" hidden><div class="aha"><b>Same childhood, three stories</b><p>The third telling is the one researchers call coherent. The woman in the book had a hard childhood, and made sense of it. That’s what the next step is about.</p></div></div>`,
+  enter() { stage({ view: 'row', stage: 'grown', names: 1, endState: 1 }); },
+  bind() {
+    let left = TELLS.length;
+    screenEl.querySelectorAll('.tell .pp').forEach((pp) => pp.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+      const x = TELLS[+pp.dataset.i], fb = $('.fb', pp); if (pp.classList.contains('solved')) return;
+      if (+b.dataset.j === x.r) { b.classList.add('right'); pp.classList.add('solved'); pp.querySelectorAll('.opt').forEach((o) => (o.disabled = true)); fb.textContent = x.fb; if (--left === 0) got(); }
+      else { b.classList.add('wrong'); fb.textContent = 'Listen again: is the past waved away, flooding in, or told clearly?'; wobble(pp); }
+      reveal(fb);
+    })));
+  } });
+
+S.push({ id: 'earned', part: 4, name: 'Earned security', next: 'Next', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'step 10 of 10')}<h2>Earned security</h2>
+  <p class="key">You can’t change what happened. You can change how you make sense of it.</p>
+  <p>How you were parented shapes you. What matters even more is how you’ve made sense of it. Grown-ups who had a hard childhood and made sense of it are called <b>earned secure</b>, and research shows they parent as well as people who were secure all along.</p>
+  <p><b>How it’s earned:</b> look at your story, especially your parents, and understand why they acted as they did. See how it shaped you, and still shapes your relationships.</p>
+  <p>It can happen in quiet reflection, or with others: a secure partner, close friends, or a therapist, where you can feel safe, seen, soothed and secure while you weave your parents’ stories together.</p>
+  <p>Pick a room and press <b>Make sense of it</b>.</p>
+  ${roomChips(['A', 'B', 'D'])}
+  <div class="ctl"><button type="button" class="btn" id="ms">Make sense of it</button></div>
+  <p class="fb" id="efb" role="status"></p>
+  <div class="aha"><b>Never too late</b><p>Siegel worked with a man in his nineties who changed how he showed up for his wife and family. His wife asked Siegel if he’d given him a brain transplant.</p></div>
+  <p>Forgiveness, the book says, quoting Jack Kornfield, means giving up all hope for a better past: not saying it was fine, but letting go of changing it. That includes forgiving yourself for the ways you adapted.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ view: 'room', room: 1, stage: 'grown', names: 1 }); onPick = (i) => { if (i > 0) pickE(PAT[i]); }; later(() => playRoom(1), 500); },
+  bind() {
+    screenEl.querySelectorAll('.rooms .opt').forEach((b) => (b.onclick = () => pickE(b.dataset.k)));
+    pickE('A', true);
+    $('#ms').onclick = () => { const k = PAT[ST.room]; if (k === 'S') return; ST.earned[k] = 1; resetRooms(); playRoom(ST.room); $('#efb').innerHTML = `<b>${PN[k]} room, made sense of.</b> A light comes on, and a picture goes up: the story can be told now.`; reveal($('#efb')); };
+    quiz($('#q'), 'Two parents had equally hard childhoods. Which one is more likely to raise a securely attached child?', [
+      ['The one who remembers less of it.', 'Not remembering is a sign of a dismissing story. Try again.'],
+      ['The one who has made sense of it: can tell it clearly, with some compassion for their parents, and see how it shaped them.', 'Yes. That’s earned security. What happened matters; how you’ve made sense of it matters more.', true],
+      ['Neither: a hard childhood decides it.', 'It doesn’t. Earned-secure parents do as well as parents who were secure all along. Try again.']], () => pass());
+  } });
+function pickE(k, quiet) {
+  const i = PAT.indexOf(k); ST.view = 'room'; ST.room = i; ST.stage = 'grown'; resetRooms(); playRoom(i);
+  screenEl.querySelectorAll('.rooms .opt').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === k)));
+  if (!quiet) { $('#efb').textContent = ''; }
+}
+
+S.push({ id: 'siegel', part: 4, name: 'Extra: Siegel’s own story', next: 'Next', gate: false,
+  html: () => `${ptag(4)}<h2>Extra: Siegel’s own story</h2>
+  <p class="key">The man who wrote these books grew up in two of these rooms.</p>
+  ${extraNote}
+  <p>After his mother died, Siegel shared what she had asked him not to talk about while she was alive. With his mother, who withdrew from her two sons, he developed an avoidant attachment. With his father, who raged and then denied it, a disorganized one, with some ambivalence too.</p>
+  <p>Through his own therapy and reflection, and his relationships with his wife, his family, good friends and his therapist, he moved toward security. All of those stances are still available to him, he says.</p>
+  <p>His mother changed too. After his father died, from about 83 to 95, she became deeply present and loving. She let her son interview her about her own childhood over 12 years, and the night before she died, at 95, she was preparing for a class.</p>
+  <div class="aha"><b>I had no idea</b><p>Earned security isn’t only for other people. It’s how the author got here too.</p></div>`,
+  enter() { stage({ view: 'room', room: 3, stage: 'grown', names: 1, earned: { D: 1 } }); later(() => playRoom(3), 500); } });
+
+S.push({ id: 'stop4', part: 4, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(4, 'Most patterns carry into adulthood, in how we tell our story. Making sense of it, alone or with others, earns security, at any age.'),
+  enter() { stage({ view: 'row', stage: 'grown', names: 1, endState: 1, earned: { A: 1, B: 1, D: 1 } }); BK && BK.finish(4, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 5: the challenge, and back to the baby ---------------- */
+/* each moment comes from the books; q1 asks for the relationship (or how it's told), q2 what she learns or what helps */
+const CH = ['Secure', 'Avoidant', 'Ambivalent', 'Disorganized'], CA = ['Free (secure)', 'Dismissing', 'Preoccupied', 'Unresolved'];
+const MOM = [
+  { set: { view: 'room', room: 1, stage: 'one' }, t: 'You’re watching the reunion study. A one-year-old plays with the toys the whole time her mother is gone, hardly upset. When her mother comes back, she keeps playing and turns away.',
+    q1: ['What does this relationship show?', CH, 1, 'Look at the reunion, not the separation.'],
+    q2: ['What might she be learning?', [['“My needs will be seen and met.”', 0], ['“She may be around, but she doesn’t care what I feel. I’ll keep my needs to myself.”', 1], ['“I never know what she’ll do, so I stay on guard.”', 0]]],
+    book: 'Avoidant. Her calm is a way of coping; inside, her heart shows stress when her mother comes back. What helps: when a caregiver changes how they connect, a child’s pattern can change too.' },
+  { set: { view: 'room', room: 2, stage: 'one' }, t: 'Another one-year-old can’t be comforted when his father leaves. When his father comes back, he clings, but even in his father’s arms he can’t settle.',
+    q1: ['What does this relationship show?', CH, 2, 'He wants his father badly, and still can’t settle.'],
+    q2: ['What might he be learning?', [['“I never know how he’ll respond, so I never let my guard down.”', 1], ['“He doesn’t care what I feel.”', 0], ['“He’ll always be there.”', 0]]],
+    book: 'Ambivalent. Comfort has come only sometimes, so the call stays turned up. What builds security is care that comes predictably, and repair when it goes wrong.' },
+  { set: { view: 'room', room: 3, stage: 'one' }, t: 'At the reunion, a toddler starts toward her mother, stops, backs away, and freezes.', soft: 1,
+    q1: ['What does this relationship show?', CH, 3, 'She can’t decide whether to go toward her mother or away.'],
+    q2: ['What might she be learning?', [['“I’ll keep my needs to myself.”', 0], ['“She’s frightening, and I don’t know what to do.”', 1], ['“I have to stay on guard.”', 0]]],
+    book: 'Disorganized. When the person she needs also frightens her, there’s no way to cope, and her coping breaks apart. What helps: the books say these patterns respond well to treatment and healing.' },
+  { set: { view: 'room', room: 1, stage: 'one', two: 1, twoWho: 'm' }, twist: 1, t: 'A toddler ignores her father at the reunion. With her mother, she runs to her and settles quickly.',
+    q1: ['Which pattern does the toddler have?', ['Avoidant', 'Secure', 'Neither: each relationship has its own'], 2, 'Which relationship are you asking about?'],
+    book: 'A twist. An attachment pattern reflects a child’s history with one particular person. She can be avoidant with one parent and secure with another. The pattern belongs to the relationship.' },
+  { set: { view: 'room', room: 1, stage: 'grown' }, t: 'You’re the interviewer. A woman says her childhood was fine and her mother was loving. You ask for an example. “I don’t really remember. I don’t like drama.”',
+    q1: ['How is she telling it?', CA, 1, 'Is the past waved away, or flooding in?'],
+    q2: ['What could help her toward security?', [['Forgetting the past and moving on.', 0], ['Looking at her story, and understanding why her parents acted as they did.', 1], ['Deciding his childhood was terrible.', 0]]],
+    book: 'Dismissing: no examples, the past played down. One father in the book was raised by parents who worked long hours and told him to stop whining. Making sense of that, his grown child could say: he let me down, but he was never given the tools.' },
+  { set: { view: 'room', room: 2, stage: 'grown' }, t: 'Next, a woman starts telling you about her father. Within a minute she’s on her boss last week, then back to age seven, getting more and more upset.',
+    q1: ['How is she telling it?', CA, 2, 'Is the past waved away, or flooding in?'],
+    q2: ['What could help her toward security?', [['Telling it again and again, louder.', 0], ['Making sense of it, perhaps with a therapist, until it can be told clearly: not run from, not lost in.', 1], ['Never talking about it again.', 0]]],
+    book: 'Preoccupied: the past keeps spilling into now. Telling it clearly, neither running from it nor caught up in it, is how healing starts, and therapy can be a safe place to do it.' },
+  { set: { view: 'row', stage: 'grown', endState: 1, earned: { A: 1, B: 1, D: 1 } }, twist: 1, t: 'Last, a woman says her mother was angry a lot, and sometimes hit. Then she explains: her mother was the oldest of six, with a workaholic father and a mother who drank in secret, and felt she had to be perfect. She wonders if she’s too easygoing with her own kids because of it.',
+    q1: ['How is she telling it?', CA, 0, 'A hard childhood isn’t the same as an unresolved story. Listen to how she tells it.'],
+    book: 'A twist: secure. A hard childhood, told coherently, with compassion for her mother and thought about what it means now. That’s earned security.' }
+];
+let mi = 0; const mdone = new Set();
+S.push({ id: 'chal', part: 5, name: 'Read the relationship', next: 'Next', gate: true,
+  html: () => `${ptag(5)}<h2>Challenge: read the relationship</h2>
+  <p class="key">Seven moments from the books. For each, read the relationship, never the person.</p>
+  <p class="tally small" id="tal"></p>
+  <div id="mom"></div>
+  <div class="row"><button type="button" class="btn ghost" id="nm" hidden>Next moment</button></div>`,
+  enter() { stage({ view: 'row', names: 1 }); },
+  bind() {
+    const show = () => {
+      const m = MOM[mi]; stage(Object.assign({ names: 1 }, m.set)); if (m.set.view === 'room') later(() => playRoom(ST.room), 500);
+      $('#tal').textContent = `Moment ${mi + 1} of ${MOM.length}${m.twist ? ' · a twist' : ''}`;
+      $('#mom').innerHTML = `<div class="moment"><p class="mn">Moment ${mi + 1}</p><p>${m.t}</p></div><div class="try" id="q1"></div><div class="try" id="q2" hidden></div><div class="fb" id="mbk" hidden></div>${m.soft ? softLine() : ''}`;
+      $('#nm').hidden = true;
+      const finish = () => { const b = $('#mbk'); b.hidden = false; b.innerHTML = `<b>The book:</b> ${m.book}`; reveal(b); mdone.add(mi); if (mi < MOM.length - 1) { $('#nm').hidden = false; } else { pass(); $('#tal').textContent = 'All seven read. Well done.'; } };
+      quiz($('#q1'), m.q1[0], m.q1[1].map((l, j) => [l, j === m.q1[2] ? 'Yes.' : m.q1[3] + ' Try again.', j === m.q1[2]]), () => {
+        if (!m.q2) { finish(); return; }
+        $('#q2').hidden = false; quiz($('#q2'), m.q2[0], m.q2[1].map((o) => [o[0], o[1] ? 'Yes.' : 'Not this one. Try again.', !!o[1]]), finish); later(() => reveal($('#q2')), 200);
+      });
+    };
+    $('#nm').onclick = () => { mi++; show(); inner.scrollTop = 0; };
+    if (mi >= MOM.length) mi = 0;
+    if (mdone.size === MOM.length) pass();
+    show();
+  } });
+
+/* back to the gathering: what the books say about your first move (PSU-0120, PSU-0146, DM-0738, PIO-0402, PSU-0152) */
+const BACK = [
+  'Your voice and touch are a way to soothe her. The father in the secure room also checked what she needed. Notice, make sense, respond.',
+  'That’s making sense of her signal, just what the father in the secure room did: “Are you hungry?” Notice, make sense, respond.',
+  'That makes sense too. Babies attach to just a few people, and her mother is one of hers: her safe haven. You found her the right person.',
+  'A cry is a signal: “I need someone.” The books say answering in time matters. But one moment doesn’t make a pattern. Next time, try noticing, making sense, and responding.'
+];
+S.push({ id: 'back', part: 5, name: 'Back to the baby', next: 'Next', gate: false,
+  html: () => `${ptag(5)}<h2>Back to the baby in your arms</h2>
+  ${firstMove === null ? '<p class="key">At the gathering, you didn’t pick a first move. Here’s what each would mean.</p>' + BACK.map((b, i) => `<div class="lesson4"><span class="lh">${MOVES[i]}</span><p>${b}</p></div>`).join('') :
+    `<p class="key">At the gathering, your first move was:</p><p class="choice">${MOVES[firstMove]}</p><div class="lesson4"><span class="lh">What the books say</span><p>${BACK[firstMove]}</p></div>`}
+  <p>Whatever you did, she won’t carry this one afternoon as a pattern. Patterns grow from the same answer, again and again, from the few people she’s attached to.</p>
+  <div class="aha"><b>Not only for babies</b><p>The books describe therapy in the same terms: a relationship where a grown-up can feel safe, seen, soothed and secure, at any age.</p></div>`,
+  enter() { stage({ view: 'scene', cry: 0 }); } });
+
+S.push({ id: 'stop5', part: 5, name: 'Stop here?', next: null, gate: false,
+  html: () => stopScreen(5, 'You read seven relationships from the books, and went back to the baby in your arms. Notice, make sense, respond.'),
+  enter() { stage({ view: 'row', names: 1, endState: 1 }); BK && BK.finish(5, cur + 1); }, ...keepBind });
+
+/* ---------------- Part 6: say it, the wrap-up, your week ---------------- */
+S.push({ id: 'say', part: 6, name: 'Say it', next: 'Next', gate: false,
+  html: () => `${ptag(6)}<h2>Say it in your own words</h2>
+  <p class="key">Explain to a friend, in two or three sentences, how a baby comes to feel secure.</p>
+  <textarea class="say" id="say" aria-label="Your explanation"></textarea>
+  <div class="row"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div>
+  <p class="fb" id="cFb" role="status"></p>
+  <p class="small">Nothing you type is saved or sent.</p>`,
+  enter() { stage({ view: 'room', room: 0, stage: 'baby', names: 1, endState: 1 }); },
+  bind() { $('#cmp').onclick = () => { $('#cFb').innerHTML = '<b>The book:</b> a baby comes to feel secure when the few people who care for her, again and again, keep her <b>safe</b>, see what’s going on inside her (<b>seen</b>), and help her calm down when she’s upset (<b>soothed</b>). They notice her signals, make sense of them and respond in time. Not perfectly: about two in three children are secure, with parents who consistently show up and repair when they get it wrong. She learns “I’m safe, my needs will be met, my feelings are real”, and carries that inside as a secure base. How close were you?'; reveal($('#cFb')); }; } });
+
+S.push({ id: 'wrap', part: 6, name: 'Wrap-up', next: 'Your week', gate: false,
+  html: () => `${ptag(6)}<h2>What you now know</h2>
+  ${layer(1)}<p>From how the people caring for her answer, a baby learns whether she can count on others. That learning shapes how she copes, and grown up, it can still change.</p>
+  ${layer(2)}<p>The cry, the answer, the lesson, the way of coping. ${pt('S', 'Secure')} needs no strategy; ${pt('A', 'avoidant')} turns the call down, ${pt('B', 'ambivalent')} turns it up, ${pt('D', 'disorganized')} breaks apart. Each is a relationship and an adaptation, never a label.</p>
+  ${layer(3)}<ul class="take"><li>Nearly every baby attaches, to a few people. Safe, seen, soothed adds up to secure; notice, make sense, respond.</li><li>Attachment weaves together reward, body and mindsight.</li><li>Patterns belong to each relationship: one child can be avoidant with one parent and secure with another.</li><li>Grown up: free, dismissing, preoccupied, unresolved. How a parent tells their story predicts their child’s attachment.</li><li>Making sense matters more than what happened. Security can be earned, inside or with others, at any age.</li></ul>`,
+  enter() { stage({ view: 'row', names: 1, endState: 1 }); } });
+
+/* your week: the books' gentle questions about your own story (PSU-0663, PSU-0375, PSU-0584, PIO-0517, PSU-0666, PSU-0669) */
+const QS = [
+  'Of safe, seen and soothed, which did the people who raised you give best?',
+  'Was there someone, inside or outside your family, you could turn to as a safe refuge?',
+  'When you were upset as a child, who showed up for you? What do you remember them doing?',
+  'If childhood was hard, were there dependable people who helped? How might people like that help now?',
+  'What could you do now to show up for yourself, so you feel more safe, seen, soothed and secure?',
+  'If you have children, what one thing could you do today to help them feel more secure?'
+];
+let picks = new Set();
+S.push({ id: 'end', part: 6, name: 'Your week', next: null, gate: false,
+  html: () => `${ptag(6)}<h2>Your week: your own story</h2>
+  <p class="key">One gentle question a day, from the books. Write, or just think. Tap the ones you want to keep.</p>
+  <div class="qs">${QS.map((q, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="${picks.has(i)}">${q}</button>`).join('')}</div>
+  <p><label for="nt"><b>Your notes, if you like</b></label></p><textarea class="say sm" id="nt"></textarea>
+  <p class="small">The books suggest telling your story to yourself, or to other close adults, rather than to your children. Writing it down can help too.</p>
+  <div class="row"><button type="button" class="btn ghost" id="wcp">Copy as text</button><button type="button" class="btn ghost" id="wpic">Make it a picture</button></div>
+  <p class="fb" id="wfb" role="status"></p>
+  <div class="picbox" id="pic" hidden><img id="picImg" alt="Your questions for this week, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
+  <p class="small">Nothing you pick or type is saved or sent.</p>
+  ${softLine('Questions like these can stir up guilt, sadness, longing or other hard feelings. The books say that’s normal, and security can still be earned. If they stir up a lot, talk with someone you trust, or a therapist.')}
+  <p class="bridge">Every answer to her cry left a trace in her brain. How does experience actually wire a growing mind?</p>
+  <div class="go2"><a class="btn" href="15-growing.html" data-turn="next" data-num="15" data-title="How a Mind Grows">Next: Chapter 15 ${ARR}</a><a class="link" href="sources.html#ch14" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  enter() { stage({ view: 'row', names: 1, stage: 'grown', endState: 1, earned: { A: 1, B: 1, D: 1 } }); BK && BK.finish(6); },
+  bind() {
+    screenEl.querySelectorAll('.qs .opt').forEach((b) => (b.onclick = () => { const i = +b.dataset.i; if (picks.has(i)) picks.delete(i); else picks.add(i); b.setAttribute('aria-pressed', String(picks.has(i))); }));
+    const chosen = () => (picks.size ? [...picks].sort() : [0, 1, 2]).map((i) => QS[i]);
+    const txt = () => `My questions this week\n${chosen().map((q, i) => `${i + 1}. ${q}`).join('\n')}${$('#nt').value.trim() ? `\n\nMy notes: ${$('#nt').value.trim()}` : ''}\n\nWhat happened matters. How you make sense of it matters more.\nFrom Understanding Your Mind, Chapter 14: Attachment`;
+    $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt()); $('#wfb').textContent = 'Copied. Paste it wherever you keep your notes.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
+    $('#wpic').onclick = async () => { const u = await picture(chosen()); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; firstMove = null; mi = 0; mdone.clear(); picks = new Set(); go(0); };
+  } });
+
+/* your questions, drawn on a canvas and shown on the page; nothing is kept or sent */
+function wrapT(g, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } return y; }
+async function picture(qs) {
+  try { await document.fonts.ready; } catch (_) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; g.fillText('My questions this week', 80, 120);
+  g.fillStyle = '#F6F1E7'; g.font = `700 62px ${HF}`; g.fillText('Safe, seen, soothed, secure', 80, 205);
+  g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 260); g.bezierCurveTo(330, 210, 600, 320, 1000, 255); g.stroke();
+  let y = 350;
+  qs.slice(0, 4).forEach((q, i) => { g.fillStyle = '#E8A07F'; g.font = `700 44px ${HF}`; g.fillText(String(i + 1), 80, y); g.fillStyle = '#F6F1E7'; g.font = `400 36px ${TF}`; y = wrapT(g, q, 140, y, W - 220, 50) + 34; });
+  g.fillStyle = '#A9D6CB'; g.font = `700 36px ${HF}`; wrapT(g, 'What happened matters. How you make sense of it matters more.', 80, Math.max(y + 20, H - 230), W - 160, 46);
+  g.fillStyle = '#B9C2BE'; g.font = `400 24px ${TF}`; g.fillText('From Understanding Your Mind, Chapter 14: Attachment', 80, H - 70);
+  try { return c.toDataURL('image/png'); } catch (_) { return null; }
+}
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; [1, 2, 3, 4, 5, 6].forEach((p) => (PART_START[p] = S.findIndex((x) => x.part === p)));
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARR}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['known', 'shape', 'grown'].includes(s.id) && !X.turned && X.ready ? 1 : 0;
+  placeOverlays();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => { placeOverlays(); dirty(); }, RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(92, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; placeOverlays(); dirty(); } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now(), skip = 0, lastFlat = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  const want = isDirty; isDirty = false;
+  if (X.ready) {
+    /* rings, the toddler's play and the stories keep moving: draw every other frame when nothing else changes */
+    if (want || X.moving) { X.moving = X.render(dt + (X.acc || 0)); X.acc = 0; }
+    else if (X.anim()) { skip ^= 1; if (skip) X.acc = (X.acc || 0) + dt; else { X.moving = X.render(dt + (X.acc || 0)); X.acc = 0; } }
+  } else if (want || (playing() && now - lastFlat > 120)) { lastFlat = now; drawFlat(); capNow(); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5, 6].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
+new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(panel);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); dirty(); if (['known', 'shape', 'grown'].includes(S[cur].id) && !X.turned) $('#hint').style.opacity = 1; }
+  else { $('#hint').hidden = true; placeOverlays(); dirty(); setTimeout(() => { const n = $('.flatnote'); if (n) n.classList.add('gone'); }, 9000); }
+});
+</script>
+</body>
+</html>

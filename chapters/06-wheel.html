@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 6: The Wheel of Awareness</title>
+<meta name="claude:search" content="Chapter 6 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Wheel of Awareness, with mindsight and its lens. At 1:30 you walk off the lunch argument, lost in the replay, and walk right past the café. A café table with a glass center, a wooden rim and legs that show through like spokes (Siegel's real office table) grows into a wheel you stand inside: the hub is the knowing, the rim is the known in four parts (five senses, body, mental activities, connection), and a spoke is your attention. Four steps: mindsight (seeing your own mind, another's mind, and linking them, shown as two wheels), the mindsight lens steadied by openness, observation and objectivity (you look through a shaky, blurry lens), 'I am sad' versus 'I have sadness', and how the hub feels: COAL, curiosity, openness, acceptance and love. Extras: a short voiced spin around the rim, bending the spoke back into the hub, holding the hub while thoughts rise, and placing what is on your own rim right now. Challenge: six inner experiences from Siegel's books; place each on the rim, then have it instead of being it.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 6 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+:root{--s1:#2F6690;--s2:#A54A2A;--s3:#6A4C8C;--s4:#2B6B57}
+@supports (color:light-dark(red,red)){:root{--s1:light-dark(#2F6690,#93C3E8);--s2:light-dark(#A54A2A,#E59A78);--s3:light-dark(#6A4C8C,#C9AEE8);--s4:light-dark(#2B6B57,#8FD1B8)}}
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:4px 10px;white-space:nowrap;pointer-events:none;transform-origin:50% 50%}
+.lab.item{pointer-events:auto;cursor:pointer;font:400 14px/1.2 var(--tf);border-color:var(--c,var(--head));color:var(--ink);min-height:30px}
+.lab.item:hover{box-shadow:0 0 0 2px var(--c,var(--head))}
+.lab.item.on{background:var(--c,var(--head));color:var(--paper);font-weight:700}
+.lab.item.lit{box-shadow:0 0 0 3px var(--c,var(--head))}
+.lab.item.dim{opacity:.35}
+.lab.seg{font:700 15px/1.2 var(--hf);color:var(--c);border-color:var(--c);border-width:2px}
+.lab.part{font:700 15px/1.2 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.mark{pointer-events:auto;cursor:pointer;min-width:40px;height:40px;padding:0 12px;text-align:center;font:700 17px/36px var(--hf);border:2px solid var(--clay);color:var(--claytext);animation:bob 2s ease-in-out infinite}
+.lab.mark.got{animation:none;background:var(--clay);color:#F6F1E7;font:700 14px/36px var(--tf)}
+.lab.coal{font:700 19px/34px var(--hf);width:38px;height:38px;padding:0;text-align:center;border:2px solid var(--clay);color:var(--claytext)}
+.lab.coal.hi{background:var(--clay);color:#F6F1E7}
+.lab.lure{pointer-events:auto;cursor:pointer;border-color:var(--clay);color:var(--claytext);font:400 14px/1.2 var(--tf)}
+.lab.mine{border-style:dashed}
+.lab.being{font:700 16px/1.2 var(--hf);z-index:3}
+.lab.big{font:700 15px/1.2 var(--hf)}
+.lab.huge{font:700 22px/1.2 var(--hf);border-width:0;background:transparent}
+.lab.known{border-style:dashed}
+@keyframes bob{50%{transform:var(--t) translateY(-4px)}}
+@media(max-width:860px){.lab.item{font-size:13px;padding:3px 8px;min-height:28px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.vsw{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:3px;gap:2px}
+.vsw button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:0 12px;min-height:38px;font:700 14px var(--tf);color:var(--head);cursor:pointer;white-space:nowrap}
+.vsw button svg{width:18px;height:18px;flex:none}
+.vsw button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+@media(max-width:420px){.vsw button{padding:0 9px;font-size:13px}}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(18px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.thoughts{position:absolute;z-index:3;pointer-events:none}
+.thought{position:absolute;max-width:min(300px,80%);background:var(--paper);border:1.5px solid var(--head);border-radius:18px;padding:10px 14px;font:700 16px/1.3 var(--hf);color:var(--head);opacity:0;transform:scale(.9);transition:opacity .5s,transform .5s;box-shadow:0 6px 18px rgba(27,36,34,.12)}
+.thought.show{opacity:.96;transform:none}
+.thought.fade{opacity:0;transform:translateY(-14px)}
+.lens{position:absolute;z-index:2;pointer-events:none;display:none}
+.lens svg{position:absolute;inset:0;width:100%;height:100%}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:60px 12px 12px;gap:6px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,560px);height:min(100%,460px)}
+.flat .fi{cursor:pointer}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d #labels,.no3d #reset{display:none}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.checks{list-style:none;padding:0;margin:6px 0 4px;display:grid;gap:6px}
+.checks li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--soft)}
+.checks li::before{content:"";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1 var(--tf);color:#F6F1E7}
+.checks li.ok{color:var(--ink)}
+.checks li.ok::before{content:"✓";background:var(--band);box-shadow:none}
+.segs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.segs button{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--c);background:transparent;color:var(--ink);font:700 15px/1.2 var(--tf);text-align:left;cursor:pointer}
+.segs button i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.segs button.wrong{opacity:.45}
+.segs button.right{background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--c)}
+.segs button[disabled]{cursor:default}
+.parts{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:8px}
+.parts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:baseline}
+.parts li i{width:14px;height:14px;border-radius:50%;background:var(--c);transform:translateY(2px)}
+.parts li b{color:var(--head)}
+.parts li span{grid-column:2;color:var(--soft);font-size:15px}
+.card1{font:700 clamp(19px,2vw,21px)/1.3 var(--hf);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 12px;text-align:center}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.legs{display:grid;gap:8px;margin:6px 0}
+.leg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.35 var(--tf);cursor:pointer}
+.leg b{font:700 17px/1.2 var(--hf);color:var(--head)}
+.leg svg{grid-row:1/span 2;width:28px;height:28px;color:var(--clay)}
+.leg span{display:none;grid-column:2}
+.leg.on{border-color:var(--head);background:var(--panel)}
+.leg.on span{display:block}
+.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:42px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.hold{position:relative;display:grid;place-items:center;width:132px;height:132px;margin:8px auto;border-radius:50%;border:0;background:var(--panel);color:var(--head);font:700 15px/1.2 var(--tf);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.hold svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hold circle{fill:none;stroke-width:7}
+.hold .track{stroke:var(--line)}
+.hold .prog{stroke:var(--head);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327}
+.hold span{position:relative;max-width:92px;text-align:center}
+.hold.on{background:var(--line)}
+.hold.full .prog{stroke:var(--clay)}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.tog .sw{width:30px;height:18px;border-radius:9px;background:var(--line);position:relative}
+.tog .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--paper);transition:left .2s}
+.tog[aria-pressed=true] .sw{background:var(--band)}
+.tog[aria-pressed=true] .sw::after{left:14px}
+.words{font:700 clamp(18px,2vw,20px)/1.35 var(--hf);color:var(--head);min-height:2.7em;margin:10px 0 4px}
+input.mine{width:100%;font:400 16px/1.3 var(--tf);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:var(--head)}
+.mylist{padding-left:20px;margin:10px 0 0}.mylist li{margin:0 0 6px}
+.moment{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.score div{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
+.score b{display:block;font:700 34px/1.1 var(--hf);color:var(--clay)}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.cap,.thought{transition:none}.lab.mark{animation:none}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 6</small><span>The Wheel of Awareness</span></p>
+  <a class="pn" href="05-left-right.html" data-turn="prev" data-num="5" data-title="Left and Right" aria-label="Previous: Chapter 5, Left and Right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="07-plane.html" data-turn="next" data-num="7" data-title="The Plane of Possibility" aria-label="Next: Chapter 7, The Plane of Possibility"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D scene: a park path, then a wheel you stand inside. Drag to look around; the arrow keys also turn the view."></canvas>
+  <div class="lens" id="lens" aria-hidden="true"><svg id="lensSvg" preserveAspectRatio="none"></svg></div>
+  <div id="labels"></div>
+  <div class="thoughts" id="thoughts" aria-hidden="true"></div>
+  <div class="flat" id="flat"></div>
+  <div class="tools"><div class="vsw" id="vsw" role="group" aria-label="Where you watch from" hidden><button type="button" id="vIn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21c0-4 3-7 6-7s6 3 6 7"/></svg>Inside</button><button type="button" id="vAbove" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="15" rx="9" ry="4"/><path d="M12 3v8"/></svg>Above</button></div><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to look around.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 6: The Wheel of Awareness =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   Everything the scene shows is a state the books describe (lost in a thought or not, a spoke aimed or not,
+   a lens shaky or steady, a feeling filling you or sitting on the rim). No meters, no amounts. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const D2R = Math.PI / 180;
+
+/* ---------- the wheel: four parts of the rim (BS-0562..0566, PG-0765..0769) ----------
+   c = the part's center, in degrees around you; 0 is straight ahead when you first stand in the hub. */
+const SEG = {
+  1: { name: 'Five senses', c: 180, hex: 0x3E79A8, css: 'var(--s1)' },
+  2: { name: 'Body', c: 270, hex: 0xC2603A, css: 'var(--s2)' },
+  3: { name: 'Mental activities', c: 0, hex: 0x7E5FA3, css: 'var(--s3)' },
+  4: { name: 'Connection', c: 90, hex: 0x3B8A6E, css: 'var(--s4)' }
+};
+const RIM_R = 12, ITEM_R = 11.4;
+const SLOT = [[-24, 1.5], [0, 3.1], [24, 1.5]];
+const XSLOT = [[0, 0.8], [-22, 3.7], [22, 3.7], [-36, 0.8], [36, 0.8], [0, 4.6]];
+/* what was around you and in you on the walk, each on the part of the rim the books give it */
+const ITEMS = [
+  { id: 'birds', seg: 1, s: 0, t: 'Birdsong' }, { id: 'sun', seg: 1, s: 1, t: 'Sunlight on the path' }, { id: 'air', seg: 1, s: 2, t: 'The air on your skin' },
+  { id: 'jaw', seg: 2, s: 0, t: 'A tight jaw' }, { id: 'heart', seg: 2, s: 1, t: 'Your heartbeat' }, { id: 'breath', seg: 2, s: 2, t: 'Your breath' },
+  { id: 'replay', seg: 3, s: 0, t: 'Lunch, replaying' }, { id: 'sad', seg: 3, s: 1, t: 'Sadness about tonight' }, { id: 'later', seg: 3, s: 2, t: 'What do I say later?' },
+  { id: 'partner', seg: 4, s: 0, t: 'Connection to your partner' }, { id: 'family', seg: 4, s: 1, t: 'Friends and family' }, { id: 'world', seg: 4, s: 2, t: 'People you’ve never met' }
+];
+const byId = (id) => ITEMS.find((i) => i.id === id) || ST.extra.find((i) => i.id === id);
+function itemAngle(it) { return it.th != null ? it.th : SEG[it.seg].c + (it.x ? XSLOT[it.s][0] : SLOT[it.s][0]); }
+function itemPos(it) { const th = itemAngle(it) * D2R, y = it.y != null ? it.y : it.x ? XSLOT[it.s][1] : SLOT[it.s][1]; return [Math.sin(th) * ITEM_R, y, -Math.cos(th) * ITEM_R]; }
+function addExtra(o) { const used = ST.extra.filter((e) => e.seg === o.seg).length; const it = Object.assign({ x: true, s: used % XSLOT.length }, o); ST.extra.push(it); dirty(); return it; }
+
+/* ---------- what the scene shows ----------
+   station: 'walk' (the park path), 'table' (the café table), 'morph' (table becoming the wheel), 'wheel'
+   view (in the wheel): 'inside' (you stand in the hub) or 'above'; two = your partner's wheel is out too */
+const ST = {
+  station: 'walk', view: 'inside', two: 0, walkZ: 4, walkYaw: 0, lost: 0, marks: false, got: {},
+  tableTop: 0, morph: 0, wheel: 0, colored: 0, parts: 0, spoke: null, bent: 0, dimOthers: false, hiSeg: 0,
+  mind: { me: 0, you: 0, link: 0 }, lens: 0, open: 0, obs: 0, obj: 0, being: 0, beingId: null,
+  glow: 0, coal: 0, coalHi: null, lures: [], extra: [], chId: null, chFloat: 0, hide: {},
+  yaw: 0, pitch: -0.08, ayaw: 0
+};
+const X = { ready: false, layout() {}, turned: false };
+let onPick = null; /* what a tap on a rim point does on this screen */
+let isDirty = true; const dirty = () => { isDirty = true; };
+
+/* ---------- small animations that run with or without 3D ---------- */
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), lensEl = $('#lens'), thoughtsEl = $('#thoughts');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  for (const el of [lensEl, thoughtsEl]) Object.assign(el.style, { left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  placeThoughts(); drawLens(true);
+}
+
+/* ---------- the lunch replay: thoughts that cover the walk ---------- */
+const REPLAY = ['“It’s ruined. The whole evening is ruined.”', '“We can go next week.”', '“It’s not a big deal.”', 'Why did they only get louder?'];
+function showThoughts(n) {
+  thoughtsEl.innerHTML = REPLAY.map((t) => `<div class="thought">${t}</div>`).join('');
+  placeThoughts();
+  [...thoughtsEl.children].forEach((d, i) => { if (i < n) d.classList.add('show'); });
+}
+function placeThoughts() {
+  const w = thoughtsEl.clientWidth || 300, h = thoughtsEl.clientHeight || 300;
+  const spots = [[0.06, 0], [0.42, 0.27], [0.1, 0.54], [0.4, 0.8]];
+  [...thoughtsEl.children].forEach((d, i) => { const [x, y] = spots[i % 4]; d.style.left = Math.round(x * w) + 'px'; d.style.top = Math.round(Math.min(h - 70, 56 + y * (h - 110))) + 'px'; });
+}
+function thought(i, cls) { const d = thoughtsEl.children[i]; if (d) d.classList.add(cls); }
+const clearThoughts = () => { thoughtsEl.innerHTML = ''; };
+
+/* ---------- the lens (step 2): narrow and shaky until the tripod's legs go in ---------- */
+let lensR = 0;
+function drawLens(force) {
+  const on = ST.lens > 0.5; lensEl.style.display = on ? 'block' : 'none'; if (!on) return;
+  const w = lensEl.clientWidth, h = lensEl.clientHeight; if (!w || !h) return;
+  const want = ST.open ? Math.hypot(w, h) * 0.62 : Math.min(w, h) * 0.3;
+  lensR = force || RM ? want : lensR + (want - lensR) * 0.08;
+  const cx = w / 2, cy = h / 2 + (phone() ? 10 : 0), r = Math.max(30, lensR);
+  $('#lensSvg').setAttribute('viewBox', `0 0 ${w} ${h}`);
+  $('#lensSvg').innerHTML = `<path d="M0 0H${w}V${h}H0Z M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z" fill="var(--paper)" fill-opacity=".94" fill-rule="evenodd"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--head)" stroke-width="4"/>`;
+}
+function lensBlur() { if (ST.lens < 0.5) return 0; const n = ST.open + ST.obs + ST.obj; return [6, 3.5, 1.6, 0][n]; }
+
+/* ---------- flat stand-in: shown while 3D loads, or for good if it can't run ---------- */
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D scene here, so this is a flat picture. Every step still works.</p><svg id="fsvg" viewBox="0 0 360 300" role="img" aria-label="A flat picture of the scene"></svg>`;
+const fsvg = $('#fsvg');
+const HX = { green: '#1E4D47', mist: '#DCE6E0', cream: '#FFF8EA', clay: '#C2603A', ink: '#1B2422', soft: '#47524F', path: '#EDE3D0', fog: '#8E9BA6' };
+const segHex = (n) => '#' + SEG[n].hex.toString(16).padStart(6, '0');
+function drawFlat() {
+  if (!fsvg || X.ready) return;
+  let s = '';
+  if (ST.station === 'walk') {
+    s += `<rect width="360" height="300" fill="${HX.mist}"/><rect x="160" y="0" width="40" height="300" fill="${HX.path}"/>`;
+    for (let i = 0; i < 10; i++) { const y = 20 + i * 30, x = i % 2 ? 110 : 250; s += `<circle cx="${x}" cy="${y}" r="16" fill="#3E7D70"/><circle cx="${x + (i % 2 ? -40 : 40)}" cy="${y + 14}" r="13" fill="${HX.green}"/>`; }
+    s += `<rect x="222" y="120" width="70" height="56" rx="4" fill="#EFE6D6" stroke="${HX.green}" stroke-width="2"/><text x="257" y="152" font-size="12" font-weight="700" fill="${HX.green}" text-anchor="middle">Café</text><circle cx="212" cy="148" r="9" fill="#CFE6E0" stroke="#A0714A" stroke-width="4"/>`;
+    const yy = 270 - (4 - ST.walkZ) / 44 * 250; s += `<circle cx="180" cy="${yy}" r="10" fill="${HX.clay}" stroke="${HX.green}" stroke-width="2"/><text x="196" y="${yy + 4}" font-size="11" font-weight="700" fill="${HX.green}">You</text>`;
+    if (ST.marks) [['birds', 120, 40, 'Birdsong'], ['sun', 180, 70, 'Sunlight on the path'], ['air', 150, 100, 'The air on your skin']].forEach(([id, x, y, t]) => {
+      s += `<g class="fi" data-mk="${id}"><circle cx="${x}" cy="${y}" r="13" fill="${ST.got[id] ? HX.clay : HX.cream}" stroke="${HX.clay}" stroke-width="2"/><text x="${x}" y="${y + 5}" font-size="13" font-weight="700" fill="${ST.got[id] ? HX.cream : HX.clay}" text-anchor="middle">${ST.got[id] ? '✓' : '?'}</text>${ST.got[id] ? `<text x="${x + 18}" y="${y + 4}" font-size="10" fill="${HX.ink}">${t}</text>` : ''}</g>`;
+    });
+  } else if (ST.station === 'table' || (ST.station === 'morph' && ST.morph < 0.5)) {
+    s += `<rect width="360" height="300" fill="${HX.mist}"/><circle cx="180" cy="150" r="110" fill="#A0714A" stroke="${HX.green}" stroke-width="2"/><circle cx="180" cy="150" r="60" fill="#CFE6E0" stroke="${HX.green}" stroke-width="2"/>`;
+    for (let k = 0; k < 4; k++) { const a = (45 + k * 90) * D2R; s += `<line x1="180" y1="150" x2="${180 + Math.cos(a) * 58}" y2="${150 + Math.sin(a) * 58}" stroke="#5B4636" stroke-width="5" opacity=".75"/>`; }
+    if (ST.tableTop) s += `<text x="180" y="146" font-size="12" font-weight="700" fill="${HX.green}" text-anchor="middle">Glass center</text><text x="180" y="248" font-size="12" font-weight="700" fill="${HX.cream}" text-anchor="middle">Wooden rim</text><text x="180" y="20" font-size="12" font-weight="700" fill="${HX.green}" text-anchor="middle">Legs show through the glass, like spokes</text>`;
+  } else {
+    const two = ST.two > 0.5, cx = two ? 112 : 180, cy = 150, R = two ? 86 : 118, sc = R / 118;
+    if (ST.being > 0.5) { s += `<rect width="360" height="300" fill="${HX.fog}" opacity=".5"/>`; }
+    s += `<circle cx="${cx}" cy="${cy}" r="${R + 14}" fill="${HX.mist}"/>`;
+    for (const n of [1, 2, 3, 4]) {
+      const a0 = (SEG[n].c - 40) * D2R, a1 = (SEG[n].c + 40) * D2R, rr = R + 6;
+      const col = ST.colored ? segHex(n) : '#9FB3AB', op = ST.hiSeg && ST.hiSeg !== n ? 0.3 : 1;
+      s += `<path d="M${cx + Math.sin(a0) * rr} ${cy - Math.cos(a0) * rr}A${rr} ${rr} 0 0 1 ${cx + Math.sin(a1) * rr} ${cy - Math.cos(a1) * rr}" fill="none" stroke="${col}" stroke-width="6" opacity="${op}"/>`;
+      if (ST.colored && !two) { const a = SEG[n].c * D2R; s += `<text x="${cx + Math.sin(a) * (R + 20)}" y="${cy - Math.cos(a) * (R + 22) + 4}" font-size="10" font-weight="700" fill="${segHex(n)}" text-anchor="${n === 4 ? 'start' : n === 2 ? 'end' : 'middle'}">${SEG[n].name}</text>`; }
+    }
+    s += `<circle cx="${cx}" cy="${cy}" r="${28 * sc + ST.glow * 6}" fill="${ST.being > 0.5 ? HX.fog : '#E6F0EB'}" stroke="${HX.green}" stroke-width="2"/>`;
+    if (ST.coal) ['C', 'O', 'A', 'L'].forEach((l, i) => { s += `<text x="${cx - 21 + i * 14}" y="${cy + 5}" font-size="13" font-weight="700" fill="${ST.coalHi === l ? HX.clay : HX.green}">${l}</text>`; });
+    const pt = (it) => { const a = itemAngle(it) * D2R, rr = (it.x ? (it.s % 2 ? 0.8 : 0.58) : 0.92) * R; return [cx + Math.sin(a) * rr, cy - Math.cos(a) * rr]; };
+    if (ST.spoke && ST.spoke !== 'hub') { let p = null; if (ST.spoke.startsWith('seg:')) { const a = SEG[+ST.spoke.slice(4)].c * D2R; p = [cx + Math.sin(a) * R, cy - Math.cos(a) * R]; } else { const it = byId(ST.spoke); if (it) p = pt(it); } if (p) s += `<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="${HX.clay}" stroke-width="3"/>`; }
+    if (ST.bent) s += `<path d="M${cx} ${cy} C ${cx + 40} ${cy - 50} ${cx + 70} ${cy + 10} ${cx + 4} ${cy + 4}" fill="none" stroke="${HX.clay}" stroke-width="3"/>`;
+    if (ST.wheel > 0.5) for (const it of [...ITEMS, ...ST.extra]) {
+      if (ST.hide[it.id] || it.id === ST.beingId && ST.being > 0.5) continue;
+      if (two && !(it.id === 'sad' && ST.mind.me)) continue;
+      if (!it.x && ST.walkItems !== true && it.id !== ST.spoke) continue;
+      const [x, y] = pt(it), lit = ST.spoke === it.id;
+      s += `<text class="fi" data-id="${it.id}" x="${x}" y="${y + 3}" font-size="${it.big ? 12 : 9}" font-weight="${lit || it.big ? 700 : 400}" fill="${lit ? HX.clay : HX.ink}" text-anchor="middle">${esc(it.t)}</text>`;
+    }
+    ST.lures.forEach((l) => { const a = l.th * D2R; s += `<text x="${cx + Math.sin(a) * R * 0.7}" y="${cy - Math.cos(a) * R * 0.7}" font-size="10" fill="${HX.clay}" text-anchor="middle">${esc(l.t)}</text>`; });
+    if (two) {
+      const px = 270, pr = 62; s += `<circle cx="${px}" cy="${cy}" r="${pr + 10}" fill="${HX.mist}"/><circle cx="${px}" cy="${cy}" r="${pr}" fill="none" stroke="#C9A68E" stroke-width="5"/><circle cx="${px}" cy="${cy}" r="18" fill="#F3E3CF" stroke="${HX.green}" stroke-width="2"/><text x="${px}" y="${cy + 92}" font-size="11" font-weight="700" fill="${HX.green}" text-anchor="middle">Your partner’s wheel</text><text x="${cx}" y="${cy + R + 30}" font-size="11" font-weight="700" fill="${HX.green}" text-anchor="middle">Your wheel</text>`;
+      if (ST.mind.you) s += `<path d="M${cx} ${cy} Q ${(cx + px) / 2} ${cy - 70} ${px - pr + 4} ${cy - 10}" fill="none" stroke="${HX.clay}" stroke-width="3"/><text x="${px}" y="${cy - pr - 16}" font-size="10" fill="${HX.ink}" text-anchor="middle">Disappointment about tonight</text>`;
+      if (ST.mind.link) s += `<line x1="${cx + 28 * sc}" y1="${cy}" x2="${px - 18}" y2="${cy}" stroke="${HX.green}" stroke-width="5"/>`;
+    }
+    if (ST.being > 0.5 && ST.beingId) { const it = byId(ST.beingId); s += `<text x="180" y="${cy + 6}" font-size="20" font-weight="700" fill="${HX.ink}" text-anchor="middle">${esc(it ? it.t : '')}</text>`; }
+    if (ST.chId && ST.chFloat > 0.5) { const it = byId(ST.chId); s += `<text x="180" y="28" font-size="14" font-weight="700" fill="${HX.clay}" text-anchor="middle">${esc(it ? it.t : '')}</text>`; }
+    if (ST.lens > 0.5) { const n = ST.open + ST.obs + ST.obj; s += `<text x="180" y="292" font-size="11" font-weight="700" fill="${HX.green}" text-anchor="middle">${n === 3 ? 'The lens is steady' : `Tripod legs set: ${n} of 3`}</text>`; }
+  }
+  fsvg.innerHTML = s;
+  fsvg.style.filter = ST.lens > 0.5 ? `blur(${lensBlur() / 2}px)` : '';
+}
+fsvg.addEventListener('click', (e) => {
+  const m = e.target.closest('[data-mk]'); if (m && markHandler) return markHandler(m.dataset.mk);
+  const i = e.target.closest('[data-id]'); if (i && onPick) onPick(i.dataset.id);
+});
+let markHandler = null;
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+  try { await document.fonts.load('700 16px "Atkinson Hyperlegible"'); } catch (e) { /* labels fall back to a system font */ }
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(60, 1, 0.05, 400);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9ccb4, 1.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(-6, 12, 8); scene.add(sun);
+  const fog = new THREE.Fog(0xF6F1E7, 30, 95); scene.fog = fog;
+  const gm = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 206, 206, 206, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  const parkMats = [], tableMats = [], wheelMats = [], partMats = [];
+  const M = (c, list, o) => { const m = new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gm }, o || {})); if (list) list.push(m); return m; };
+  const B = (c, list, o) => { const m = new THREE.MeshBasicMaterial(Object.assign({ color: c }, o || {})); if (list) list.push(m); return m; };
+  function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  const COL = {};
+  const groundMat = M(0xDCE6E0, parkMats), pathMat = M(0xEDE3D0, parkMats), floorMat = B(0xDCE6E0, wheelMats, { transparent: true }), hubMat = B(0xE6F0EB, wheelMats, { transparent: true });
+  const fogBase = new THREE.Color(), fogBeing = new THREE.Color();
+  function theme() {
+    const d = isDark();
+    COL.paper = d ? 0x11201E : 0xF6F1E7; COL.ring = d ? 0xA9D6CB : 0x1E4D47;
+    groundMat.color.set(d ? 0x1A302C : 0xDCE6E0); pathMat.color.set(d ? 0x2A4842 : 0xEDE3D0);
+    floorMat.color.set(d ? 0x1A302C : 0xDCE6E0); hubMat.color.set(d ? 0x24403B : 0xE6F0EB);
+    fogBase.set(COL.paper); fogBeing.set(d ? 0x2E3B44 : 0x9AA6AF);
+    ringMats.forEach((m) => m.color.set(COL.ring));
+    if (pFloorM) pFloorM.color.set(d ? 0x1A302C : 0xDCE6E0);
+  }
+  let pFloorM = null;
+  const ringMats = [];
+
+  /* ---------- the park ---------- */
+  const park = new THREE.Group(); scene.add(park);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), groundMat); ground.rotation.x = -Math.PI / 2; park.add(ground);
+  const path = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 130), pathMat); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.012, -30); park.add(path);
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const trunkG = new THREE.CylinderGeometry(0.12, 0.17, 1.7, 7), crownG = new THREE.IcosahedronGeometry(1.25, 0);
+  const trunkM = M(0x7A5A3E, parkMats), crownM = [M(0x1E4D47, parkMats), M(0x3E7D70, parkMats), M(0x2F6355, parkMats)];
+  const crowns = [];
+  function tree(x, z, s) {
+    const t = new THREE.Mesh(trunkG, trunkM); t.position.set(x, 0.85 * s, z); t.scale.setScalar(s); park.add(t);
+    const c = new THREE.Mesh(crownG, crownM[Math.floor(rnd() * 3)]); c.position.set(x, (2.3 + rnd() * 0.5) * s, z); c.scale.setScalar(s * (0.9 + rnd() * 0.35)); c.rotation.set(rnd(), rnd(), rnd()); park.add(c); crowns.push(c); return c;
+  }
+  for (let i = 0; i < 46; i++) {
+    const side = i % 2 ? 1 : -1, z = 8 - i * 1.9 + rnd() * 1.2, x = side * (3.8 + rnd() * 9);
+    if (side > 0 && z < -23 && z > -37 && x < 12) continue; /* room for the café */
+    tree(x, z, 0.9 + rnd() * 0.4);
+  }
+  const birdTree = tree(-4.2, -33.5, 1.15);
+  for (let i = 0; i < 26; i++) { const a = rnd() * Math.PI * 2, r = 24 + rnd() * 30; tree(Math.cos(a) * r, -30 + Math.sin(a) * r, 1 + rnd() * 0.6); }
+  /* the café */
+  const wallM = M(0xEFE6D6, parkMats), clayM = M(0xC2603A, parkMats), darkM = M(0x1E4D47, parkMats);
+  const cafe = new THREE.Mesh(new THREE.BoxGeometry(5, 3.2, 7), wallM); cafe.position.set(9, 1.6, -30.5); park.add(cafe);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2, 1.1), darkM); door.position.set(6.48, 1, -30.5); park.add(door);
+  for (let k = 0; k < 7; k++) { const a = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.06, 1), k % 2 ? wallM : clayM); a.position.set(5.9, 2.75, -33.5 + k); a.rotation.z = 0.32; park.add(a); }
+  /* a round table: glass center, wooden rim, legs that show through the glass like spokes (BS-0560) */
+  function makeTable(glassM, woodM, legM) {
+    const g = new THREE.Group();
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.02, 48), glassM); glass.position.y = 0.746; g.add(glass);
+    const prof = [new THREE.Vector2(0.3, 0.733), new THREE.Vector2(0.56, 0.733), new THREE.Vector2(0.56, 0.758), new THREE.Vector2(0.3, 0.758), new THREE.Vector2(0.3, 0.733)];
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 64), woodM));
+    const hubc = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 20), legM); hubc.position.y = 0.7; g.add(hubc);
+    for (let k = 0; k < 4; k++) {
+      const a = (45 + k * 90) * D2R;
+      const st = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.46), legM); st.position.set(Math.cos(a) * 0.28, 0.705, Math.sin(a) * 0.28); st.rotation.y = -a + Math.PI / 2; g.add(st);
+      const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.7, 10), legM); lg.position.set(Math.cos(a) * 0.5, 0.35, Math.sin(a) * 0.5); g.add(lg);
+    }
+    return g;
+  }
+  const glassM = B(0xBFE3DA, parkMats, { transparent: true, opacity: 0.38, depthWrite: false }), woodM = M(0xA0714A, parkMats), legM = M(0x5B4636, parkMats);
+  const TABLE = new THREE.Vector3(3.0, 0, -29.2);
+  const table = makeTable(glassM, woodM, legM); table.position.copy(TABLE); park.add(table);
+  const t2 = makeTable(glassM, woodM, legM); t2.position.set(3.7, 0, -33); park.add(t2);
+  for (const [x, z, r] of [[3.9, -28.6, 1.2], [2.3, -30.0, -0.6], [4.5, -33.6, 2.2]]) { const ch = new THREE.Group(); const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.05, 0.42), darkM); seat.position.y = 0.45; ch.add(seat); const bk = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.45, 0.04), darkM); bk.position.set(0, 0.68, -0.2); ch.add(bk); for (const [lx, lz] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.45, 0.03), darkM); l.position.set(lx, 0.22, lz); ch.add(l); } ch.position.set(x, 0, z); ch.rotation.y = r; park.add(ch); }
+  /* things you walked right past: birds, sunlight, the air */
+  const birdM = M(0xC2603A, parkMats), birds = [];
+  function bird() { const g = new THREE.Group(); const body = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), birdM); body.scale.set(1, 0.8, 1.5); g.add(body); const wg = new THREE.BoxGeometry(0.26, 0.015, 0.1); const wl = new THREE.Mesh(wg, birdM), wr = new THREE.Mesh(wg, birdM); wl.position.x = -0.13; wr.position.x = 0.13; const pl = new THREE.Group(), pr = new THREE.Group(); pl.add(wl); pr.add(wr); g.add(pl, pr); g.userData = { pl, pr }; park.add(g); birds.push(g); return g; }
+  const BIRD = new THREE.Vector3(-3.4, 3.9, -33.0);
+  const perched = [bird(), bird()]; perched[0].position.copy(BIRD); perched[1].position.set(-4.9, 3.5, -34.0);
+  const fliers = [bird(), bird(), bird()];
+  const sunM = B(0xF6DFA6, parkMats, { transparent: true, opacity: 0.9, depthWrite: false }), SUNP = new THREE.Vector3(0.1, 0.03, -34.6);
+  for (const [x, z, s] of [[0.1, -34.6, 1], [-0.4, -36.2, 0.7], [0.5, -32.8, 0.8], [0, -38.5, 0.9], [-0.3, -24, 1], [0.4, -12, 0.8], [-0.2, -4, 0.9]]) { const p = new THREE.Mesh(new THREE.CircleGeometry(0.55, 28), sunM); p.rotation.x = -Math.PI / 2; p.scale.set(s * 1.3, s, 1); p.position.set(x, 0.022, z); park.add(p); }
+  const airM = B(0x6E968C, parkMats, { transparent: true, opacity: 0.75 }), airs = [], AIRP = new THREE.Vector3(1.4, 1.75, -35.2);
+  for (let k = 0; k < 3; k++) { const pts = []; for (let j = 0; j <= 16; j++) pts.push(new THREE.Vector3(j * 0.1 - 0.8, Math.sin(j * 0.7) * 0.06, 0)); const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.012, 5), airM); m.userData.y = 1.5 + k * 0.28; m.userData.o = k * 0.9; park.add(m); airs.push(m); }
+
+  /* ---------- the morph group: the big table and the wheel, scaled together ---------- */
+  const MG = new THREE.Group(); scene.add(MG);
+  const S0 = 1 / 21.8, TOP = new THREE.Vector3(TABLE.x, 0.746, TABLE.z);
+  const bigGlass = B(0xBFE3DA, tableMats, { transparent: true, opacity: 0.38, depthWrite: false }), bigWood = M(0xA0714A, tableMats, { transparent: true }), bigLeg = M(0x5B4636, tableMats, { transparent: true });
+  const bigT = makeTable(bigGlass, bigWood, bigLeg); bigT.scale.setScalar(21.8); bigT.position.y = -0.746 * 21.8; MG.add(bigT); bigT.visible = false;
+  const Wg = new THREE.Group(); MG.add(Wg);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(15.2, 96), floorMat); floor.rotation.x = -Math.PI / 2; Wg.add(floor);
+  const hub = new THREE.Mesh(new THREE.CircleGeometry(2.5, 72), hubMat); hub.rotation.x = -Math.PI / 2; hub.position.y = 0.03; Wg.add(hub);
+  const ringM = B(0x1E4D47, wheelMats, { transparent: true }); ringMats.push(ringM);
+  const hubRing = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.06, 8, 120), ringM); hubRing.rotation.x = -Math.PI / 2; hubRing.position.y = 0.05; Wg.add(hubRing);
+  const glowM = B(0xC2603A, null, { transparent: true, opacity: 0, depthWrite: false });
+  const glowRing = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.05, 8, 120), glowM); glowRing.rotation.x = -Math.PI / 2; glowRing.position.y = 0.06; Wg.add(glowRing);
+  const arcs = {}, arcMats = {}, neutral = new THREE.Color(0x9FB3AB);
+  for (const n of [1, 2, 3, 4]) {
+    const pts = []; for (let a = SEG[n].c - 40; a <= SEG[n].c + 40; a += 4) pts.push(new THREE.Vector3(Math.sin(a * D2R) * RIM_R, 1.2, -Math.cos(a * D2R) * RIM_R));
+    arcMats[n] = B(0x9FB3AB, wheelMats, { transparent: true });
+    arcs[n] = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.1, 8), arcMats[n]); Wg.add(arcs[n]);
+  }
+  /* the four parts, tinted faintly on the floor just inside the rim */
+  const secMats = {};
+  for (const n of [1, 2, 3, 4]) { secMats[n] = new THREE.MeshBasicMaterial({ color: SEG[n].hex, transparent: true, opacity: 0, depthWrite: false }); const r = new THREE.Mesh(new THREE.RingGeometry(9.4, 12.6, 40, 1, (50 - SEG[n].c) * D2R, 80 * D2R), secMats[n]); r.rotation.x = -Math.PI / 2; r.position.y = 0.015; Wg.add(r); }
+  /* your partner's wheel, for mindsight (step 1); it faces you */
+  const PW = new THREE.Group(); PW.position.set(0, 0, -36); PW.visible = false; scene.add(PW);
+  pFloorM = B(0xDCE6E0, partMats, { transparent: true }); const pFloor = new THREE.Mesh(new THREE.CircleGeometry(15.2, 96), pFloorM); pFloor.rotation.x = -Math.PI / 2; PW.add(pFloor);
+  const pHub = new THREE.Mesh(new THREE.CircleGeometry(2.5, 72), B(0xF3E3CF, partMats, { transparent: true })); pHub.rotation.x = -Math.PI / 2; pHub.position.y = 0.03; PW.add(pHub);
+  const pRing = new THREE.Mesh(new THREE.TorusGeometry(RIM_R, 0.1, 8, 160), B(0xC9A68E, partMats, { transparent: true })); pRing.rotation.x = -Math.PI / 2; pRing.position.y = 1.2; PW.add(pRing);
+  const pHubRing = new THREE.Mesh(new THREE.TorusGeometry(2.5, 0.06, 8, 120), B(0xC2603A, partMats, { transparent: true })); pHubRing.rotation.x = -Math.PI / 2; pHubRing.position.y = 0.05; PW.add(pHubRing);
+  const P_ITEM = new THREE.Vector3(Math.sin(25 * D2R) * ITEM_R, 1.9, -36 + Math.cos(25 * D2R) * ITEM_R);
+  theme();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+
+  /* ---------- beams: the spoke, the bent spoke, empathy, the link ---------- */
+  function beam(curve, color, seg = 64, rad = 0.07, taper) { const g = new THREE.TubeGeometry(curve, seg, rad, 8); if (taper) { const pa = g.attributes.position, P = new THREE.Vector3(), v = new THREE.Vector3(); for (let i = 0; i <= seg; i++) { curve.getPointAt(i / seg, P); const f = taper + (1 - taper) * i / seg; for (let j = 0; j <= 8; j++) { const n = i * 9 + j; v.fromBufferAttribute(pa, n).sub(P).multiplyScalar(f).add(P); pa.setXYZ(n, v.x, v.y, v.z); } } pa.needsUpdate = true; } const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.92, depthWrite: false })); m.renderOrder = 3; m.frustumCulled = false; m.userData.n = m.geometry.index.count; m.userData.k = RM ? 1 : 0; m.geometry.setDrawRange(0, RM ? m.userData.n : 0); scene.add(m); return m; }
+  function drop(m) { if (!m) return null; scene.remove(m); m.geometry.dispose(); m.material.dispose(); return null; }
+  let spokeKey = null, spokeM = null, bentM = null, youM = null, linkM = null;
+  function spokeTo(key) {
+    spokeM = drop(spokeM); spokeKey = key; if (!key || key === 'hub') return;
+    let p; if (key.startsWith('seg:')) { const a = SEG[+key.slice(4)].c * D2R; p = new THREE.Vector3(Math.sin(a) * RIM_R, 1.2, -Math.cos(a) * RIM_R); } else { const it = byId(key); if (!it) return; p = new THREE.Vector3(...itemPos(it)); }
+    const d = new THREE.Vector3(p.x, 0, p.z).normalize();
+    const col = ST.colored ? SEG[key.startsWith('seg:') ? +key.slice(4) : byId(key).seg].hex : 0xC2603A;
+    spokeM = beam(new THREE.QuadraticBezierCurve3(d.clone().multiplyScalar(2.2).setY(0.6), new THREE.Vector3(p.x * 0.5, Math.max(p.y, 1) + 0.9, p.z * 0.5), p.clone().multiplyScalar(0.985)), col, 64, 0.09, 0.2);
+  }
+  function bendSpoke(on) {
+    bentM = drop(bentM); if (!on) return;
+    const a = ST.yaw + (ST.view === 'above' ? 0.9 : 0), Q = (r, y) => new THREE.Vector3(Math.sin(a) * r, y, -Math.cos(a) * r);
+    bentM = beam(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.08, 0), Q(3.5, 1), Q(7, 2.6), Q(7.6, 4.6), Q(5.5, 6.4), Q(2.2, 6.6), new THREE.Vector3(0, 5, 0), new THREE.Vector3(0, 2.4, 0), new THREE.Vector3(0, 0.15, 0)]), 0xC2603A, 140);
+  }
+  function mindBeams() {
+    if (ST.mind.you && !youM) youM = beam(new THREE.QuadraticBezierCurve3(new THREE.Vector3(0.8, 0.3, -1.4), new THREE.Vector3(7, 9, -13), P_ITEM.clone().setY(1.5)), 0xC2603A, 80, 0.12);
+    if (!ST.mind.you) youM = drop(youM);
+    if (ST.mind.link && !linkM) linkM = beam(new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0.15, -2.4), new THREE.Vector3(0, 2.4, -18), new THREE.Vector3(0, 0.15, -33.6)), COL.ring, 80, 0.3);
+    if (!ST.mind.link) linkM = drop(linkM);
+  }
+
+  /* ---------- labels: plain text over the scene, so they stay sharp and follow the theme ---------- */
+  const labRoot = $('#labels'), labEls = {}, wp = new THREE.Vector3();
+  function lab(k, tag = 'span') { if (!labEls[k]) { const e = document.createElement(tag); if (tag === 'button') e.type = 'button'; labRoot.append(e); labEls[k] = e; } return labEls[k]; }
+  for (const it of ITEMS) { const b = lab('i:' + it.id, 'button'); b.dataset.id = it.id; b.onclick = () => onPick && onPick(it.id); }
+  ['birds', 'sun', 'air'].forEach((k) => { const b = lab('m:' + k, 'button'); b.onclick = () => markHandler && markHandler(k); });
+  function drawLabels(vr) {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [], fp = camMode() === 'fp';
+    const names = { birds: 'Birdsong', sun: 'Sunlight on the path', air: 'The air on your skin' };
+    if (ST.station === 'walk' && ST.marks) {
+      for (const [k, p] of [['birds', BIRD.clone().setY(BIRD.y + 0.55)], ['sun', SUNP.clone().setY(0.5)], ['air', AIRP.clone().setY(2.3)]]) L.push(['m:' + k, p, ST.got[k] ? names[k] : '?', 'mark' + (ST.got[k] ? ' got' : ''), { hideOut: true }]);
+    }
+    if (ST.station === 'table' && ST.tableTop > 0.5) {
+      L.push(['tp1', TOP.clone().add(new THREE.Vector3(0, 0.02, 0)), 'Glass center', 'part']);
+      L.push(['tp2', TOP.clone().add(new THREE.Vector3(0.43, 0.02, 0.0)), 'Wooden rim', 'part']);
+      L.push(['tp3', TOP.clone().add(new THREE.Vector3(-0.2, 0, 0.2)), 'Legs, like spokes', 'part']);
+    }
+    if (ST.station === 'wheel') {
+      const showWalk = ST.walkItems && !(ST.walkItems === 'wide' && phone() && !fp);
+      const showItems = ST.wheel > 0.5 && SM.being < 0.6 && ST.lens < 0.5 || ST.lens > 0.5;
+      for (const it of [...ITEMS, ...ST.extra]) {
+        if (ST.hide[it.id]) continue;
+        if (ST.two > 0.5 && !(it.id === 'sad' && ST.mind.me)) continue;
+        if (!it.x && !showWalk && it.id !== ST.spoke && it.id !== ST.beingId) continue;
+        const isBeing = it.id === ST.beingId && SM.being > 0.02, isCh = it.id === ST.chId && ST.chFloat > 0.02;
+        if (!showItems && !isBeing && !isCh) continue;
+        if (ST.lens > 0.5 && it.seg !== 3 && !ST.open && it.id !== 'replay') continue;
+        const p = new THREE.Vector3(...itemPos(it));
+        let cls = 'item' + (ST.spoke === it.id ? ' on' : '') + (it.mine ? ' mine' : '') + (ST.dimOthers && ST.spoke !== it.id && !isCh ? ' dim' : '') + (ST.hiSeg && ST.hiSeg !== it.seg ? ' dim' : '');
+        if (it.id === 'replay' && ST.lens > 0.5) cls += ST.obj ? ' known big' : ' huge';
+        L.push(['i:' + it.id, p, it.t + (it.id === 'replay' && ST.lens > 0.5 && ST.obj ? ' · a known' : ''), cls, { item: it, hideOut: fp, being: isBeing ? SM.being : 0, float: isCh ? ST.chFloat : 0, colour: ST.colored ? SEG[it.seg].css : null }]);
+      }
+      if (ST.colored && SM.being < 0.5 && ST.lens < 0.5 && ST.two < 0.5 && !(ST.segLabels === 'wide' && phone() && !fp)) for (const n of [1, 2, 3, 4]) { const a = SEG[n].c * D2R; L.push(['s:' + n, new THREE.Vector3(Math.sin(a) * 6.6, 0.05, -Math.cos(a) * 6.6), `${n} · ${SEG[n].name}`, 'seg' + (ST.hiSeg && ST.hiSeg !== n ? ' dim' : ''), { colour: SEG[n].css, hideOut: fp }]); }
+      if (ST.parts && SM.being < 0.5) {
+        L.push(['pp:hub', new THREE.Vector3(0, fp ? 0.4 : 0.2, fp ? -2.2 : 0), 'Hub: the knowing', 'part', { hideOut: fp }]);
+        L.push(['pp:rim', new THREE.Vector3(Math.sin(-50 * D2R) * RIM_R, 1.2, -Math.cos(-50 * D2R) * RIM_R), 'Rim: the known', 'part', { hideOut: fp }]);
+        if (ST.spoke && ST.spoke !== 'hub') { const it = byId(ST.spoke); if (it) { const p = itemPos(it); L.push(['pp:spoke', new THREE.Vector3(p[0] * 0.38, 0.75, p[2] * 0.38), 'Spoke: attention', 'part', { hideOut: fp }]); } }
+      }
+      if (ST.coal) ['C', 'O', 'A', 'L'].forEach((l, i) => { L.push(['c:' + l, new THREE.Vector3(0, 0.1, 0), l, 'coal' + (ST.coalHi === l ? ' hi' : ''), { dx: (i % 2 ? 24 : -24), dy: (i < 2 ? -24 : 24) }]); });
+      ST.lures.forEach((u) => { const a = u.th * D2R; L.push(['l:' + u.id, new THREE.Vector3(Math.sin(a) * 8, u.y, -Math.cos(a) * 8), u.t, 'lure', { hideOut: fp, lure: u }]); });
+      if (ST.two > 0.5) {
+        L.push(['w:me', new THREE.Vector3(0, 0.2, 13.5), 'Your wheel', 'big']);
+        L.push(['w:you', new THREE.Vector3(0, 0.2, -50), 'Your partner’s wheel', 'big']);
+        if (ST.mind.you) L.push(['w:yi', P_ITEM.clone(), 'Disappointment about tonight', 'item', { colour: SEG[3].css }]);
+      }
+    }
+    const on = new Set(L.map((l) => l[0]));
+    for (const k in labEls) if (!on.has(k)) labEls[k].style.display = 'none';
+    const placed = [], cx = vr.x + vr.w / 2, cy = vr.y + vr.h / 2;
+    for (const [k, p, t, cls, o = {}] of L) {
+      const e = lab(k, o.item || o.lure ? 'button' : 'span');
+      if (o.lure && !e.onclick) e.onclick = () => lureTapped();
+      if (e.textContent !== t) e.textContent = t;
+      const c = 'lab ' + cls; if (e.className !== c) e.className = c;
+      if (o.colour) e.style.setProperty('--c', o.colour); else e.style.removeProperty('--c');
+      wp.copy(p).project(cam);
+      const behind = wp.z > 1 || wp.z < -1;
+      let sx = (wp.x + 1) / 2 * W + (o.dx || 0), sy = (1 - wp.y) / 2 * H + (o.dy || 0);
+      if (behind && !o.being && !o.float) { e.style.display = 'none'; continue; }
+      e.style.display = 'block';
+      const w = e.offsetWidth, hgt = e.offsetHeight || 26;
+      if (o.hideOut && !o.being && !o.float && (sx < vr.x - w / 2 || sx > vr.x + vr.w + w / 2 || sy < vr.y || sy > vr.y + vr.h)) { e.style.display = 'none'; continue; }
+      let sc = 1, px, py;
+      const k2 = Math.max(o.being || 0, o.float || 0);
+      if (k2 > 0) { if (behind) { sx = cx; sy = cy; } sx = lerp(sx, cx, k2); sy = lerp(sy, cy - (o.float ? vr.h * 0.12 : 0), k2); sc = 1 + (o.being || 0) * (phone() ? 0.9 : 1.4) + (o.float || 0) * 0.35; }
+      px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, sx - w / 2)));
+      py = Math.round(Math.min(vr.y + vr.h - hgt - 6, Math.max(vr.y + 52, sy - hgt / 2)));
+      if (k2 > 0) { px = Math.round(sx - w / 2); py = Math.round(sy - hgt / 2); }
+      else if (!o.dx) { for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) py = Math.min(r.y + r.h + 4, py + 40); placed.push({ x: px, y: py, w, h: hgt }); }
+      const tf = `translate(${px}px,${py}px)` + (sc !== 1 ? ` scale(${sc.toFixed(3)})` : '');
+      e.style.setProperty('--t', `translate(${px}px,${py}px)`);
+      e.style.transform = tf; e.style.zIndex = k2 > 0 ? 3 : '';
+    }
+  }
+
+  /* ---------- camera: you walk, stand at the table, then stand in the hub or look from above ---------- */
+  function camMode() { if (ST.station === 'walk') return 'fp'; if (ST.station === 'wheel') return ST.two > 0.5 || ST.view === 'above' ? 'orbit' : 'fp'; return 'none'; }
+  let drag = null;
+  cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', (e) => {
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+    const m = camMode(); if (m === 'none' || (!dx && !dy)) return;
+    if (m === 'fp') { ST.yaw -= dx * 0.0055; ST.pitch = clamp(ST.pitch + dy * 0.004, -0.9, 0.6); } else ST.ayaw -= dx * 0.0065;
+    X.turned = true; $('#hint').style.opacity = 0; onTurn && onTurn();
+  });
+  const endDrag = () => { drag = null; }; cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+  cv.addEventListener('keydown', (e) => {
+    const m = camMode(), k = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key];
+    if (k) { if (m === 'fp') ST.yaw += k; else if (m === 'orbit') ST.ayaw += k; X.turned = true; onTurn && onTurn(); e.preventDefault(); }
+    if (m === 'fp' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { ST.pitch = clamp(ST.pitch + (e.key === 'ArrowUp' ? 0.08 : -0.08), -0.9, 0.6); e.preventDefault(); }
+  });
+  let vfov = 60;
+  function wantFov() {
+    const vr = visibleRect(), H = Math.max(1, sceneEl.clientHeight), m = camMode();
+    if (m === 'fp') { const hv = (phone() ? 80 : 72) * D2R, vv = 52 * D2R; return clamp(2 * Math.atan(Math.max(Math.tan(hv / 2) * H / vr.w, Math.tan(vv / 2) * H / vr.h)) / D2R, 30, 150); }
+    return clamp(2 * Math.atan(Math.tan(20 * D2R) * H / vr.h) / D2R, 20, 150);
+  }
+  function orbitDist(hx, hz, el) { const vr = visibleRect(), tv = Math.tan(20 * D2R), th = tv * vr.w / vr.h; return Math.max(hx / th, hz * Math.sin(el) / tv) * 1.14 + hz * Math.cos(el) * 0.35; }
+  const aboveEl = () => (phone() ? 68 : 58) * D2R;
+  function aboveGoal(ayaw) {
+    const el = aboveEl(), d = orbitDist(14.4, 14.4, el), f = new THREE.Vector3(Math.sin(ayaw), 0, -Math.cos(ayaw));
+    return [f.clone().multiplyScalar(-d * Math.cos(el)).setY(d * Math.sin(el)), new THREE.Vector3(0, 0, 0)];
+  }
+  const camPos = new THREE.Vector3(0, 1.6, 4), camLook = new THREE.Vector3(0, 1.5, -4); let smYaw = 0, smPitch = -0.08, smAyaw = 0, shakeT = 0;
+  function goal(dt) {
+    const m = camMode();
+    if (ST.station === 'walk') { const p = new THREE.Vector3(0, 1.6 + (ST.walking ? Math.sin(shakeT * 9) * 0.025 : 0), ST.walkZ), y = smYaw + ST.walkYaw; return [p, p.clone().add(new THREE.Vector3(Math.sin(y) * Math.cos(smPitch), Math.sin(smPitch), -Math.cos(y) * Math.cos(smPitch)).multiplyScalar(5))]; }
+    if (ST.station === 'table') return ST.tableTop ? [TOP.clone().add(new THREE.Vector3(0, 1.85, 0.02)), TOP.clone()] : [new THREE.Vector3(1.1, 1.55, -27.0), TOP.clone().add(new THREE.Vector3(0.1, -0.1, -0.2))];
+    if (ST.two > 0.5) { const el = 66 * D2R, d = orbitDist(16, 34, el), t = new THREE.Vector3(0, 0, -18), f = new THREE.Vector3(Math.sin(smAyaw), 0, -Math.cos(smAyaw)); return [t.clone().add(f.multiplyScalar(-d * Math.cos(el))).setY(d * Math.sin(el)), t]; }
+    if (m === 'orbit') return aboveGoal(smAyaw);
+    /* standing in the hub; in the lens step, without observation you get pulled out toward the replay, and the lens shakes */
+    const pull = ST.lens > 0.5 ? (1 - SM.obs) : 0, shake = ST.lens > 0.5 ? (1 - SM.obs) * (RM ? 0 : 1) : 0;
+    const y = smYaw + shake * 0.035 * Math.sin(shakeT * 11.3) + shake * 0.02 * Math.sin(shakeT * 23.1), pt = smPitch + shake * 0.03 * Math.sin(shakeT * 13.7);
+    const f = new THREE.Vector3(Math.sin(y) * Math.cos(pt), Math.sin(pt), -Math.cos(y) * Math.cos(pt));
+    const p = new THREE.Vector3(Math.sin(smYaw) * pull * 6.5, 1.6, -Math.cos(smYaw) * pull * 6.5);
+    return [p, p.clone().add(f.multiplyScalar(5))];
+  }
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    const vr = visibleRect(); cam.aspect = W / H; cam.fov = vfov;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { vfov = wantFov(); fit(); };
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(sceneEl);
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(panel);
+
+  /* ---------- the frame ---------- */
+  const SM = { being: 0, obs: 0, two: 0, colored: 0, glow: 0, lost: 0 }; X.SM = SM;
+  let lastT = performance.now(), filt = '', morphSeen = 0, wheelOp = -1;
+  function setOpacity(list, o) { for (const m of list) { m.transparent = true; m.opacity = (m.userData.base == null ? (m.userData.base = m.opacity) : m.userData.base) * o; } }
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; shakeT += dt;
+    const k = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+    SM.being += (ST.being - SM.being) * k(3); SM.obs += (ST.obs - SM.obs) * k(3); SM.two += (ST.two - SM.two) * k(3);
+    SM.colored += (ST.colored - SM.colored) * k(3); SM.glow += (ST.glow - SM.glow) * k(6); SM.lost += (ST.lost - SM.lost) * k(2);
+    smYaw += (ST.yaw - smYaw) * k(9); smPitch += (ST.pitch - smPitch) * k(9); smAyaw += (ST.ayaw - smAyaw) * k(6);
+    const fw = wantFov(); if (Math.abs(fw - vfov) > 0.05) { vfov += (fw - vfov) * k(6); fit(); }
+
+    /* park, morph, wheel */
+    const st = ST.station, mo = st === 'morph' ? ST.morph : st === 'wheel' ? 1 : 0;
+    if (mo !== morphSeen) {
+      morphSeen = mo;
+      const s = Math.exp(lerp(Math.log(S0), 0, mo)), u = (s - S0) / (1 - S0);
+      MG.scale.setScalar(s); MG.position.copy(TOP).multiplyScalar(1 - u);
+      const parkO = clamp(1 - mo / 0.55, 0, 1); park.visible = parkO > 0.001; setOpacity(parkMats, parkO);
+      if (parkO >= 0.999) parkMats.forEach((m) => { if (m.userData.base === 1) m.transparent = false; });
+      table.visible = mo === 0; bigT.visible = mo > 0 && mo < 0.95; setOpacity(tableMats, clamp(1 - (mo - 0.3) / 0.5, 0, 1));
+    }
+    const wo = st === 'wheel' ? 1 : st === 'morph' ? clamp((mo - 0.15) / 0.5, 0, 1) : 0;
+    if (wo !== wheelOp) { wheelOp = wo; Wg.visible = wo > 0; setOpacity(wheelMats, wo); }
+    fog.near = st === 'walk' || st === 'table' ? 30 : lerp(220, 2, SM.being); fog.far = st === 'walk' || st === 'table' ? 95 : lerp(420, 10, SM.being);
+    fog.color.copy(fogBase).lerp(fogBeing, SM.being);
+    R.setClearColor(fogBeing, SM.being * 0.9);
+    for (const n of [1, 2, 3, 4]) { arcMats[n].color.copy(neutral).lerp(new THREE.Color(SEG[n].hex), SM.colored); arcMats[n].opacity = wo * (ST.hiSeg && ST.hiSeg !== n ? 0.3 : 1); secMats[n].opacity = wo * SM.colored * (ST.hiSeg ? (ST.hiSeg === n ? 0.32 : 0.06) : 0.16); }
+    hubMat.color.set(isDark() ? 0x24403B : 0xE6F0EB).lerp(fogBeing, SM.being);
+    glowM.opacity = SM.glow * 0.9; glowRing.scale.setScalar(1 + SM.glow * 0.12 * (RM ? 1 : 0.8 + 0.2 * Math.sin(now / 400)));
+    PW.visible = SM.two > 0.02; setOpacity(partMats, SM.two);
+
+    /* walk: birds, wind */
+    if (park.visible) {
+      fliers.forEach((b, i) => { const a = now / 1700 + i * 2.1; b.position.set(-2 + Math.cos(a) * (4 + i), 5.2 + i * 0.4 + Math.sin(a * 2) * 0.3, -31 + Math.sin(a) * (5 + i)); b.rotation.y = -a; });
+      birds.forEach((b, i) => { const f = RM ? 0.3 : Math.sin(now / (i < 2 ? 260 : 90) + i) * (i < 2 ? 0.25 : 0.7); b.userData.pl.rotation.z = f; b.userData.pr.rotation.z = -f; });
+      airs.forEach((m) => { const x = ((now / 1000 * 0.9 + m.userData.o) % 4) - 2; m.position.set(AIRP.x + x, m.userData.y + Math.sin(now / 600 + m.userData.o) * 0.08, AIRP.z); });
+    }
+
+    /* beams */
+    if (spokeKey !== ST.spoke || (spokeM && spokeM.userData.col !== ST.colored)) { spokeTo(ST.spoke); if (spokeM) spokeM.userData.col = ST.colored; }
+    if (!!bentM !== !!ST.bent) bendSpoke(ST.bent);
+    mindBeams();
+    for (const m of [spokeM, bentM, youM, linkM]) if (m && m.userData.k < 1) { m.userData.k = Math.min(1, m.userData.k + dt * 1.8); m.geometry.setDrawRange(0, Math.floor(ease(m.userData.k) * m.userData.n / 3) * 3); }
+    if (spokeM) spokeM.material.opacity = (0.75 + 0.2 * Math.sin(now / 300)) * (1 - SM.being * 0.8);
+
+    /* the canvas filter: grey while lost in the replay; blurred through an unsteady lens */
+    const f2 = `${SM.lost > 0.02 ? `saturate(${(1 - 0.7 * SM.lost).toFixed(2)}) ` : ''}${lensBlur() ? `blur(${lensBlur()}px)` : ''}`.trim();
+    if (f2 !== filt) { filt = f2; cv.style.filter = f2; labRoot.style.filter = ST.lens > 0.5 && lensBlur() ? `blur(${(lensBlur() / 2).toFixed(1)}px)` : ''; }
+    if (ST.lens > 0.5) drawLens();
+
+    /* camera */
+    if (st === 'morph') {
+      const s = Math.exp(lerp(Math.log(S0), 0, ST.morph)), u = (s - S0) / (1 - S0), base = TOP.clone().multiplyScalar(1 - u);
+      const c0 = new THREE.Vector3(0, 1.85 / S0, 0.02 / S0), [c1] = aboveGoal(0), e = ease(clamp(ST.morph / 0.9, 0, 1));
+      const c = c0.clone().lerp(c1, e); camPos.copy(base).add(c.multiplyScalar(s)); camLook.copy(base);
+    } else { const [gp, gl] = goal(dt); camPos.lerp(gp, k(st === 'table' ? 2.4 : 4.5)); camLook.lerp(gl, k(st === 'table' ? 2.4 : 6)); }
+    cam.position.copy(camPos); cam.lookAt(camLook);
+    R.render(scene, cam);
+    drawLabels(visibleRect());
+    requestAnimationFrame(frame);
+  }
+
+  X.ready = true;
+  X.snap = () => { const [p, l] = goal(0); camPos.copy(p); camLook.copy(l); smYaw = ST.yaw; smPitch = ST.pitch; smAyaw = ST.ayaw; };
+  vfov = wantFov(); fit(); X.snap();
+  requestAnimationFrame(frame);
+  return true;
+}
+let onTurn = null;
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const done = {};
+let sceneChoice = -1; /* what the reader chose at 1:30; kept only while the page is open */
+const CHOICES = ['Replay lunch one more time', 'Check your phone', 'Stop, and notice what’s here'];
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; }
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const vI = $('#vIn'), vA = $('#vAbove');
+function setView(v) { ST.view = v; vI.setAttribute('aria-pressed', String(v === 'inside')); vA.setAttribute('aria-pressed', String(v === 'above')); dirty(); }
+vI.onclick = () => setView('inside'); vA.onclick = () => setView('above');
+function tools(on) { $('#vsw').hidden = !on; }
+let resetTo = null;
+$('#reset').onclick = () => { if (resetTo) resetTo(); };
+
+/* setting the scene */
+function wheelState(o) {
+  stopVoice();
+  Object.assign(ST, { station: 'wheel', wheel: 1, two: 0, lost: 0, marks: false, colored: 0, parts: 0, spoke: null, bent: 0, dimOthers: false, hiSeg: 0, mind: { me: 0, you: 0, link: 0 }, lens: 0, open: 0, obs: 0, obj: 0, being: 0, beingId: null, glow: 0, coal: 0, coalHi: null, lures: [], chId: null, chFloat: 0, hide: {}, pitch: -0.08, walkItems: true, segLabels: true }, o || {});
+  setView(ST.view); tools(true); onPick = null; onTurn = null; markHandler = null; clearThoughts(); dirty();
+  resetTo = () => { ST.yaw = o && o.yaw != null ? o.yaw : 0; ST.pitch = o && o.pitch != null ? o.pitch : -0.08; ST.ayaw = 0; };
+}
+function lookAt(deg) { let a = deg * D2R; while (a - ST.yaw > Math.PI) a -= Math.PI * 2; while (a - ST.yaw < -Math.PI) a += Math.PI * 2; ST.yaw = a; }
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); shake(el); }
+  });
+}
+function shake(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+function checks(ul, n, onAll) { const li = [...ul.children], ok = Array(n).fill(0); return (k) => { if (ok[k]) return; ok[k] = 1; li[k].classList.add('ok'); if (ok.every(Boolean)) onAll && onAll(); }; }
+function segButtons(el, on) {
+  el.innerHTML = [1, 2, 3, 4].map((n) => `<button type="button" data-s="${n}" style="--c:${SEG[n].css}"><i></i>${n} · ${SEG[n].name}</button>`).join('');
+  el.querySelectorAll('button').forEach((b) => (b.onclick = () => on(+b.dataset.s, b)));
+}
+/* a row sort: each line gets one of a few labels */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; r[4] && r[4](); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; shake(row); }
+    reveal(fb);
+  })));
+}
+
+/* the hub button you press and hold */
+const HOLD = { need: 0, t: 0, on: false, done: null, rel: null, el: null, fast: false };
+function holdBtn(label) { return `<button type="button" class="hold" id="hold"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="prog" id="holdRing"/></svg><span>${label}</span></button>`; }
+function holdSetup(secs, onDone, onRelease, fast) {
+  const el = $('#hold'); Object.assign(HOLD, { need: secs, t: 0, on: false, done: onDone, rel: onRelease, el, fast: !!fast });
+  const down = (e) => { if (e) e.preventDefault(); if (!HOLD.done) return; HOLD.on = true; el.classList.add('on'); };
+  const up = () => { if (!HOLD.on) return; HOLD.on = false; el.classList.remove('on'); if (HOLD.done && HOLD.rel) HOLD.rel(); };
+  el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up); el.addEventListener('pointerleave', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+  el.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(e); });
+  el.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') up(); });
+}
+function holdTick(dt) {
+  if (!HOLD.done || !HOLD.el || !document.body.contains(HOLD.el)) return;
+  if (HOLD.on) HOLD.t = Math.min(HOLD.need, HOLD.t + dt); else HOLD.t = Math.max(0, HOLD.t - dt * (HOLD.fast ? 100 : 0.8));
+  const r = $('#holdRing'); if (r) r.style.strokeDashoffset = String(327 * (1 - HOLD.t / HOLD.need));
+  ST.glow = HOLD.t / HOLD.need;
+  if (HOLD.t >= HOLD.need) { const d = HOLD.done; HOLD.done = null; HOLD.on = false; HOLD.el.classList.add('full'); d(); }
+}
+let storm = null, lureN = 0;
+function stormTick(dt) {
+  if (!storm || !HOLD.on) return; storm.t -= dt; if (storm.t > 0) return;
+  storm.t = RM ? 1.6 : 1.3; const t = storm.words[storm.i++ % storm.words.length];
+  ST.lures.push({ id: ++lureN, t, th: ST.yaw / D2R + (Math.random() * 100 - 50), y: 1.4 + Math.random() * 2.2 }); if (ST.lures.length > 5) ST.lures.shift(); dirty();
+}
+function lureTapped() { if (storm && storm.onFollow) storm.onFollow(); }
+
+/* the voice: the browser's own, words on screen too */
+let voiceOn = true;
+function say(w) {
+  if (!voiceOn || !('speechSynthesis' in window)) return;
+  try { const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = 0.86; u.pitch = 1; const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)); if (vs.length) u.voice = vs.find((v) => v.localService) || vs[0]; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { /* the words stay on screen */ }
+}
+function stopVoice() { try { speechSynthesis.cancel(); } catch (e) {} }
+/* a short spin around the rim (BS-0567, BS-0570, BS-0572..0580, MT-0453..0456) */
+const SPIN = [
+  ['hub', 'Start in the hub. Let a few breaths come and go.', 7000],
+  ['seg:1', 'Send your spoke to the first part: your five senses. Sounds. Light. Smells. Tastes. Touch, wherever your skin meets your clothes.', 12000],
+  ['seg:2', 'Now your body. Your face and shoulders. Your arms and legs. Your chest, your breath, your belly.', 11000],
+  ['seg:3', 'Now mental activities. Let any feeling, thought or memory come. Bring it on.', 11000],
+  ['seg:4', 'Now connection. The people near you. The people you love. People you’ve never met. The whole planet.', 12000],
+  ['hub', 'Come back to the hub. Take a deeper breath, and close.', 7000]
+];
+function spinCard(id) {
+  return `<div class="try" id="${id}"><b>A one-minute spin around the rim</b>
+   <p class="small">Siegel’s full Wheel practice takes about 20 minutes. This is a short taste: your spoke moves part by part while a voice guides you.</p>
+   <p class="words" id="${id}W" aria-live="polite"></p>
+   <div class="row"><button type="button" class="btn" id="${id}Go">Start</button><button type="button" class="tog" id="${id}V" aria-pressed="${voiceOn}">Voice <span class="sw"></span></button><button type="button" class="btn ghost" id="${id}X" hidden>Stop</button></div>
+   <p class="small">The voice is your browser’s own. The words show here too.</p></div>`;
+}
+let spinT = [];
+function bindSpin(id, onEnd) {
+  const go = $('#' + id + 'Go'), stop = $('#' + id + 'X'), vb = $('#' + id + 'V'), wd = $('#' + id + 'W');
+  vb.onclick = () => { voiceOn = !voiceOn; vb.setAttribute('aria-pressed', String(voiceOn)); if (!voiceOn) stopVoice(); };
+  const end = (finished) => { spinT.forEach(clearTimeout); spinT = []; stopVoice(); ST.hiSeg = 0; ST.spoke = null; go.hidden = false; stop.hidden = true; go.textContent = 'Again'; dirty(); if (finished) { wd.textContent = 'That’s the whole wheel: senses, body, mind, connection, and back to the hub.'; onEnd && onEnd(); } };
+  stop.onclick = () => { end(false); wd.textContent = ''; };
+  go.onclick = () => {
+    end(false); go.hidden = true; stop.hidden = false; setView('above'); ST.colored = 1; let t = 0;
+    SPIN.forEach(([where, words, ms], i) => { const step = () => { ST.spoke = where === 'hub' ? null : where; ST.hiSeg = where === 'hub' ? 0 : +where.slice(4); wd.textContent = words; say(words); dirty(); }; if (i === 0) step(); /* first one inside the tap, so phones allow the voice */ else spinT.push(setTimeout(step, RM ? i * 4000 : t)); t += ms; });
+    spinT.push(setTimeout(() => end(true), RM ? SPIN.length * 4000 : t));
+  };
+}
+
+/* ---------- the screens ---------- */
+const S = [];
+
+/* Quick check on Chapter 5 */
+S.push({ id: 'check', name: 'Quick check', next: '1:30', gate: true,
+  html: () => `<h2>Quick check: Chapter 5</h2>
+  <p class="key">Before the walk, one question about lunch.</p>
+  <div class="try" id="q"></div>
+  <p><a class="link" href="05-left-right.html" data-turn="prev" data-num="5" data-title="Left and Right">Back to Chapter 5</a></p>`,
+  enter() { walkState(); },
+  bind() { quiz($('#q'), 'At 12:30 your partner was flooded, and every good reason bounced. What goes first?', [
+    ['Better reasons, said more slowly', 'Reasons still travel left to left, and a flooded right side can’t take them in. Try again.'],
+    ['Connect first: a hand, a softer voice. Then the plan.', 'Yes. Connect, then redirect. That helps the other person. This chapter is about what helps you step back from your own storm.', true],
+    ['Stay quiet until they calm down', 'Quiet isn’t the same as connecting. Think back to the hug. Try again.']], () => pass()); } });
+
+/* The scene: a walk after lunch */
+function walkState(o) {
+  stopVoice(); stopTweens();
+  Object.assign(ST, { station: 'walk', wheel: 0, two: 0, walkZ: 4, walkYaw: 0, walking: false, lost: 0, marks: false, tableTop: 0, morph: 0, spoke: null, bent: 0, colored: 0, parts: 0, lens: 0, open: 0, obs: 0, obj: 0, being: 0, beingId: null, glow: 0, coal: 0, lures: [], chId: null, chFloat: 0, hide: {}, yaw: 0, pitch: -0.05, ayaw: 0 }, o || {});
+  tools(false); onPick = null; onTurn = null; markHandler = null; clearThoughts(); resetTo = () => { ST.yaw = 0; ST.pitch = -0.05; }; dirty();
+  if (X.snap) X.snap();
+}
+function playWalk(onEnd) {
+  walkState(); showThoughts(0); ST.walking = true; ST.lost = 1;
+  tween(9.5, (e) => { ST.walkZ = lerp(4, -38, e); dirty(); }, () => { ST.walking = false; });
+  REPLAY.forEach((_, i) => later(() => thought(i, 'show'), 900 + i * 1700));
+  later(() => { [0, 1, 2, 3].forEach((i) => thought(i, 'fade')); ST.lost = 0.45; ST.walkYaw = 0.35; caption('You look up. The café is behind you. You walked right past it.', 7000, true); onEnd && onEnd(); }, RM ? 200 : 9900);
+}
+S.push({ id: 'scene', name: '1:30', next: 'You walked right past it', gate: true,
+  html: () => `<h2>1:30</h2>
+  <p>After lunch you go for a walk to clear your head. The park is green and bright, and you meant to stop at the café for a coffee.</p>
+  <p>But you’re not really in the park. You’re back at the table. “It’s ruined. The whole evening is ruined.” Your reasons. Their voice getting louder.</p>
+  <p>Your jaw is tight. There’s a heaviness about tonight.</p>
+  <p id="up" hidden><b>You look up. You walked right past the café.</b></p>
+  <p><button type="button" class="link" id="again">Walk it again</button></p>
+  <div class="try" id="q" hidden></div>`,
+  enter() { playWalk(() => { $('#up').hidden = false; $('#q').hidden = false; reveal($('#q')); }); },
+  bind() {
+    $('#again').onclick = () => playWalk();
+    quiz($('#q'), 'What do you do now?', CHOICES.map((s) => [s, 'Hold on to that. You’ll come back to it at the end of the chapter.', true]), (i) => { sceneChoice = i; pass(); });
+  } });
+
+/* Start from what everyone knows: lost in a thought, you still don't trip (AW-0184..0186, AW-0190) */
+S.push({ id: 'known', name: 'You walked right past it', next: 'It started as a table', gate: true,
+  html: () => `<h2>You walked right past it</h2>
+  <p class="key">Everyone knows this one: lost in a thought, you walk right past your turn. And yet you didn’t trip once.</p>
+  <p>Something kept you on the path while your mind was back at lunch. Siegel calls it non-focal attention: attention that steers you without filling your awareness.</p>
+  <p>The attention that does fill your awareness works like a flashlight along a path. Whatever you shine it on is what you notice.</p>
+  <div class="try"><b>Shine your flashlight</b><p>Tap the three glowing spots: things you walked right past.</p>
+   <ul class="checks" id="ck"><li>Birdsong</li><li>Sunlight on the path</li><li>The air on your skin</li></ul>
+   <div class="row" id="tapAll" hidden><button type="button" class="btn ghost" id="list">Show me them</button></div></div>
+  <div class="try" id="q" hidden></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>After a quarrel, sadness and anger stay primed. They get set off more easily, even when the quarrel isn’t on your mind.</p></div>`,
+  enter() {
+    walkState({ walkZ: -38, walkYaw: Math.PI, pitch: 0.05, marks: true, lost: 0 }); ST.lost = 0;
+    if (X.snap) { ST.walkYaw = 0.35; X.snap(); ST.walkYaw = Math.PI; }
+  },
+  bind() {
+    const ids = ['birds', 'sun', 'air'];
+    const mark = checks($('#ck'), 3, () => {
+      $('#q').hidden = false; reveal($('#q'));
+      quiz($('#q'), 'The birds were singing the whole walk. Why didn’t you hear them?', [
+        ['They only just started', 'They were there the whole time. Try again.'],
+        ['Your flashlight was pointed at lunch', 'Yes. Your attention was on the replay, so the replay filled your awareness. Hold on to that flashlight. In a minute it gets a new name.', true],
+        ['You’re bad at noticing things', 'Everyone does this. It’s how attention works. Try again.']], () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+    });
+    markHandler = (k) => { ST.got[k] = 1; mark(ids.indexOf(k)); dirty(); caption(`<b>${{ birds: 'Birdsong', sun: 'Sunlight on the path', air: 'The air on your skin' }[k]}.</b> There the whole time.`, 3000); };
+    ST.got = {};
+    later(() => { $('#tapAll').hidden = false; }, 9000);
+    $('#list').onclick = () => ids.forEach((k) => markHandler(k));
+  } });
+
+/* The model: a table becomes the wheel (BS-0560, PG-0760..0763, BS-0559) */
+let morphing = false;
+function doMorph(onDone) {
+  if (morphing) return; morphing = true; ST.station = 'morph'; ST.morph = 0; dirty();
+  tween(3.6, (e) => { ST.morph = e; dirty(); }, () => {
+    morphing = false; ST.station = 'wheel'; ST.wheel = 1; setView('above'); ST.ayaw = 0; tools(true); dirty();
+    later(() => { lookAt(0); ST.pitch = -0.08; setView('inside'); later(() => { ST.parts = 1; ST.spoke = 'replay'; dirty(); onDone && onDone(); }, 1200); }, 1400);
+  });
+}
+S.push({ id: 'meet', name: 'It started as a table', next: 'The spoke', gate: true,
+  html: () => `<h2>It started as a table</h2>
+  <p class="key">Dan Siegel had a table in his office: a glass center, a wooden rim, and legs you could see through the glass, like spokes. It became his picture of awareness.</p>
+  <p>Here’s one just like it, at the café you walked past.</p>
+  <div class="try"><b>Try it</b>
+   <ul class="checks" id="ck"><li>Look through the glass</li><li>Turn it into the wheel</li><li>Turn around inside it</li></ul>
+   <div class="row"><button type="button" class="btn" id="look">Look through the glass</button><button type="button" class="btn" id="turn" hidden>Turn it into the wheel</button></div>
+   <p class="small" id="turnNote" hidden>You’re standing in the middle now. Drag to look around.</p></div>
+  <div class="aha" id="got" hidden><b>The Wheel of Awareness</b>
+   <ul class="parts">
+    <li><i style="--c:var(--clay)"></i><b>The hub is the knowing.</b><span>Awareness itself. You’re standing in it.</span></li>
+    <li><i style="--c:var(--clay)"></i><b>The rim is the known.</b><span>Anything you can be aware of. Everything from your walk is out there now.</span></li>
+    <li><i style="--c:var(--clay)"></i><b>A spoke is your attention.</b><span>It reaches from the hub to one point on the rim. Right now it’s on the replay.</span></li>
+   </ul></div>`,
+  enter() { walkState({ walkZ: -38, walkYaw: Math.PI }); ST.station = 'table'; ST.tableTop = 0; dirty(); },
+  bind() {
+    const mark = checks($('#ck'), 3, () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+    $('#look').onclick = () => { ST.tableTop = 1; dirty(); mark(0); $('#look').hidden = true; $('#turn').hidden = false; caption('From above, the legs show through the glass like spokes.', 5000); };
+    $('#turn').onclick = () => {
+      $('#turn').disabled = true; mark(1);
+      doMorph(() => {
+        $('#turnNote').hidden = false; $('#hint').style.opacity = 1; reveal($('#turnNote'));
+        const y0 = ST.yaw; onTurn = () => { if (Math.abs(ST.yaw - y0) > 0.9) { onTurn = null; mark(2); } };
+        if (!X.ready) later(() => mark(2), 800);
+      });
+    };
+  } });
+
+/* The spoke (PG-0763, MT-0374, PG-0770) */
+S.push({ id: 'spoke', name: 'The spoke', next: 'Four parts', gate: true,
+  html: () => `<h2>Your attention is a spoke</h2>
+  <p class="key">The flashlight from your walk has a new name. Siegel calls it the spoke: attention you aim from the hub at one point on the rim. And you get to choose where it goes.</p>
+  <div class="try"><b>Try it</b><p>The birdsong is behind you. Turn around and tap it to aim your spoke there.</p>
+   <div class="row"><button type="button" class="btn ghost" id="turnMe">Can’t find it? Turn me around</button></div><p class="fb" id="fb" role="status"></p></div>
+  <p class="small">You don’t always need a spoke. The hub can also simply open and let anything arrive from the rim.</p>`,
+  enter() { wheelState({ view: 'inside', yaw: 0 }); lookAt(0); ST.spoke = 'replay'; },
+  bind() {
+    const fb = $('#fb');
+    $('#turnMe').onclick = () => { setView('inside'); lookAt(itemAngle(byId('birds'))); ST.pitch = -0.02; };
+    onPick = (id) => {
+      ST.spoke = id; dirty(); const it = byId(id);
+      if (id === 'birds') { fb.textContent = 'Got it. Out of everything on the rim, you picked one point. That’s the spoke.'; pass(); }
+      else if (!done.spoke) fb.textContent = `That’s “${it.t}.” Your spoke went there. Now find the birdsong behind you.`;
+      reveal(fb);
+    };
+  } });
+
+/* Four parts of the rim (BS-0562..0566, PG-0765..0769, MT-0453..0456) */
+const SORT = [
+  { t: 'Light through your closed eyelids', seg: 1, hint: 'It comes in from outside, through your eyes. Try again.' },
+  { t: 'The muscles in your legs and arms', seg: 2, hint: 'You feel these from the inside of your body. Try again.' },
+  { t: 'A memory from long ago', seg: 3, hint: 'Remembering is something the mind does. Try again.' },
+  { t: 'Everyone on the planet', seg: 4, hint: 'This one is about your connection to others. Try again.' }
+];
+S.push({ id: 'rim', name: 'Four parts', next: 'Step 1', gate: true,
+  html: () => `<h2>The rim has four parts</h2>
+  <p class="key">Everything you could be aware of sits in one of four parts of the rim.</p>
+  <ul class="parts">
+   <li><i style="--c:var(--s1)"></i><b>1 · Five senses</b><span>Sight, hearing, smell, taste and touch.</span></li>
+   <li><i style="--c:var(--s2)"></i><b>2 · Body</b><span>What you feel inside: muscles and bones, heart, lungs, belly. Siegel calls it a sixth sense.</span></li>
+   <li><i style="--c:var(--s3)"></i><b>3 · Mental activities</b><span>Feelings, thoughts, memories, intentions, beliefs. A seventh sense.</span></li>
+   <li><i style="--c:var(--s4)"></i><b>4 · Connection</b><span>Your sense of connection to other people and to the planet. An eighth sense.</span></li></ul>
+  <p class="small">Calling them senses helps some people and confuses others. Use whatever helps you.</p>
+  <div class="try" id="sort"><b>Put each one on its part of the rim</b><div class="card1" id="card"></div><div class="segs" id="segs"></div><p class="fb" id="fb" role="status"></p></div>
+  <div id="spinBox" hidden>${spinCard('sp')}</div>`,
+  enter() { wheelState({ view: 'above', colored: 1, walkItems: 'wide' }); },
+  bind() {
+    let i = 0; const fb = $('#fb');
+    const show = () => {
+      if (i >= SORT.length) { $('#card').hidden = true; $('#segs').hidden = true; fb.textContent = 'All four are on the rim. Everything you can notice has a place there.'; $('#spinBox').hidden = false; pass(); bindSpin('sp'); later(() => reveal($('#spinBox')), 100); return; }
+      $('#card').textContent = SORT[i].t;
+      segButtons($('#segs'), (n, b) => {
+        const o = SORT[i];
+        if (n === o.seg) { addExtra({ id: 'sort' + i, seg: n, t: o.t }); fb.textContent = `Yes: part ${n}, ${SEG[n].name.toLowerCase()}.`; i++; show(); }
+        else { b.classList.add('wrong'); fb.textContent = o.hint; shake($('#sort')); }
+      });
+    };
+    show();
+  },
+  leave() { ST.extra = ST.extra.filter((e) => !String(e.id).startsWith('sort')); } });
+
+/* Step 1: mindsight (BS-0165, AW-0112, BS-0149..0152, BS-0146) */
+S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `<h2>Step 1: Mindsight</h2>
+  <p class="key">Mindsight is seeing minds: your own, other people’s, and moving both toward integration.</p>
+  <p>Your partner has a wheel too. Their rim has their own feelings about tonight on it.</p>
+  <div class="try"><b>Try it: three ways of seeing</b>
+   <ul class="checks" id="ck"><li>See your own mind</li><li>See your partner’s mind</li><li>Link up</li></ul>
+   <div class="row"><button type="button" class="btn" id="m1">See mine</button><button type="button" class="btn" id="m2">See theirs</button><button type="button" class="btn" id="m3">Link us</button></div>
+   <p class="fb" id="mfb" role="status"></p></div>
+  <div class="try" id="sortm" hidden></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Siegel made up the word mindsight in medical school. He noticed that many of his professors couldn’t see the minds of their patients and students, and he wanted a word for what was missing.</p></div>`,
+  enter() { wheelState({ view: 'above', two: 1, colored: 1, ayaw: 0 }); ST.ayaw = 0; },
+  bind() {
+    const fb = $('#mfb');
+    const mark = checks($('#ck'), 3, () => {
+      const el = $('#sortm'); el.hidden = false; reveal(el);
+      el.innerHTML = '<b>Which kind of seeing is it?</b><div id="rows"></div>';
+      sortRows($('#rows'), [
+        ['You notice the replay is a memory, and the heaviness is about tonight.', 0, 'Yes: insight. Sensing your own inner life.', 'This one is about your own inner life. Try again.'],
+        ['You picture the ruined evening from your partner’s side.', 1, 'Yes: empathy. Seeing it from their side, walking in their mental shoes.', 'This one is about their mind. Try again.'],
+        ['You let each of you feel it your own way, and still reach out.', 2, 'Yes: integration. You stay different and you link up.', 'Look for the one that links two people who stay themselves. Try again.']
+      ], ['Insight', 'Empathy', 'Integration'], () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+    });
+    $('#m1').onclick = () => { ST.mind.me = 1; ST.spoke = 'sad'; dirty(); mark(0); fb.textContent = 'Insight: seeing your own mind. You sense what’s on your rim: sadness about tonight.'; };
+    $('#m2').onclick = () => { ST.mind.you = 1; dirty(); mark(1); fb.textContent = 'Empathy: seeing another mind, from their side. What’s on their rim? Disappointment about tonight.'; };
+    $('#m3').onclick = () => { ST.mind.link = 1; dirty(); mark(2); fb.textContent = 'Integration: your two wheels stay different, and now they’re linked. Siegel describes mindsight as honoring how different we are while we link with each other.'; };
+  } });
+
+/* Step 2: the lens and its tripod (AW-0113..0116, MT-0405..0408) */
+const LEGI = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="7" r="4"/><path d="M14 11v4M14 15l-8 11M14 15l8 11M14 15v11"/></svg>';
+S.push({ id: 's2', name: 'Step 2', next: 'Step 3', gate: true,
+  html: () => `<h2>Step 2: Steady the lens</h2>
+  <p class="key">Mindsight works like a lens. A shaky lens gives a blurry picture. Siegel steadies it with a tripod of three legs: openness, observation and objectivity.</p>
+  <p>Right now you’re looking at the lunch replay through a shaky lens. Set each leg and watch what changes.</p>
+  <div class="try"><b>Set the three legs</b>
+   <div class="legs">
+    <button type="button" class="leg" data-k="open">${LEGI}<b>Openness</b><span>Let go of what you expect and of judging. Take in what’s actually here. It widens what you see.</span></button>
+    <button type="button" class="leg" data-k="obs">${LEGI}<b>Observation</b><span>Step back a little, so you see the shape of it without being flooded. It keeps you in the hub instead of swept out to the rim.</span></button>
+    <button type="button" class="leg" data-k="obj">${LEGI}<b>Objectivity</b><span>See the replay as something that rises and falls in you, not the whole of who you are.</span></button>
+   </div><p class="fb" id="fb" role="status"></p></div>
+  <div class="try" id="q" hidden></div>
+  <p class="small" id="note" hidden>Observation isn’t always the goal. Sometimes it’s right to let it go and simply feel. Both matter.</p>`,
+  enter() { wheelState({ view: 'inside', yaw: -24 * D2R, lens: 1, colored: 1 }); lookAt(-24); ST.pitch = -0.04; tools(false); lensR = 0; },
+  bind() {
+    const fb = $('#fb'), say1 = { open: 'Openness: the view widens. There’s more here than the replay.', obs: 'Observation: you’re back in the hub, and the shaking stops.', obj: 'Objectivity: the replay shrinks back to one point on the rim, a known.' };
+    document.querySelectorAll('.leg').forEach((b) => (b.onclick = () => {
+      const k = b.dataset.k; if (ST[k]) return; ST[k] = 1; b.classList.add('on'); dirty(); fb.textContent = say1[k];
+      if (ST.open && ST.obs && ST.obj) {
+        fb.textContent = 'Steady. Now you see the rim with more clarity and more detail.';
+        const q = $('#q'); q.hidden = false; $('#note').hidden = false; reveal(q);
+        quiz(q, 'You stop telling yourself “this walk should fix my mood” and just take in what’s here. Which leg is that?', [
+          ['Openness', 'Yes. Letting go of what you expect is openness.', true],
+          ['Observation', 'Observation is stepping back a little. This one is about dropping what you expect. Try again.'],
+          ['Objectivity', 'Objectivity is seeing a thought as something passing, not all of you. Try again.']], () => pass());
+      }
+      reveal(fb);
+    }));
+  },
+  leave() { ST.lens = 0; drawLens(); } });
+
+/* Step 3: I am sad, I have sadness (BS-0156, AW-0116, PG-0830) */
+S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
+  html: () => `<h2>Step 3: “I am sad” or “I have sadness”</h2>
+  <p class="key">A feeling is a point on the rim. It isn’t all of you.</p>
+  <p>Flip between the two sentences and watch the wheel.</p>
+  <div class="seg2" id="flip" role="group" aria-label="Which sentence"><button type="button" aria-pressed="false">I am sad</button><button type="button" aria-pressed="false">I have sadness</button></div>
+  <p id="flipFb" class="small" aria-live="polite">&nbsp;</p>
+  <p>Mindsight lets you go from being sad to having sadness. You see the feeling isn’t all of who you are, you accept it, and you let it change, so it doesn’t harden into depression or rage.</p>
+  <div class="aha"><b>I had no idea</b><p>You can feel heaviness in your chest and tears, think “I am sad,” feel the sadness, and be aware of all of it at once. The body, the thought and the feeling are on the rim. The awareness is the hub.</p></div>
+  <div class="try" id="q"></div>`,
+  enter() { wheelState({ view: 'inside', yaw: 0, colored: 1, beingId: 'sad' }); lookAt(0); },
+  bind() {
+    const seen = [0, 0], bs = [...$('#flip').children], ff = $('#flipFb');
+    const set = (i) => { bs.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); ST.being = i === 0 ? 1 : 0; dirty(); seen[i] = 1; ff.textContent = i === 0 ? 'Being it: the sadness fills the hub, and the rest of the rim is gone.' : 'Having it: the sadness is one point on your rim, and the hub is clear. Everything else is still there.'; check(); };
+    bs.forEach((b, i) => (b.onclick = () => set(i)));
+    let qOk = false; const check = () => { if (qOk && seen[0] && seen[1]) pass(); };
+    quiz($('#q'), 'Your sadness about tonight: which sentence lets it be one point on your rim?', [
+      ['I am sad.', 'That one makes it all of you. Try again.'],
+      ['I have sadness.', 'Yes. You have it. It isn’t all of you.', true],
+      ['I shouldn’t feel sad.', 'That one pushes the feeling away. Having it means accepting it’s here. Try again.']], () => { qOk = true; set(1); if (!seen[0]) $('#flipFb').textContent = 'Now flip to “I am sad” once, to see the difference.'; check(); });
+  } });
+
+/* Step 4: what the hub feels like: COAL (MT-0390, AW-0178..0182, MT-0220, BS-0529..0533, MT-0389, PG-0774) */
+S.push({ id: 's4', name: 'Step 4', next: 'Extra: hold the hub', gate: true,
+  html: () => `<h2>Step 4: What the hub feels like</h2>
+  <p class="key">Resting in the hub is what Siegel calls presence. His word for how it feels is COAL: curiosity, openness, acceptance and love.</p>
+  <div class="try"><b>Rest in the hub</b><p>Press and hold the hub for a moment.</p>${holdBtn('Hold the hub')}</div>
+  <div class="try" id="coal" hidden><b>Sadness about tonight is on your rim. Match each line to its letter.</b><div id="rows"></div></div>
+  <div id="after" hidden>
+   <p>COAL toward yourself is self-compassion. And resting in the hub isn’t doing nothing: you’ll still make a plan for tonight. You’ll just make it from the hub.</p>
+   <div class="aha"><b>I had no idea</b><p>A young student about to get into a fight on the playground asked her teacher for a time out, so she could get back into her hub.</p></div>
+   <div class="try"><b>Extra: bend the spoke back</b><p>Siegel’s advanced step: aim your attention at awareness itself, the hub. He leaves it out for beginners.</p>
+    <div class="row"><button type="button" class="btn ghost" id="bend">Bend the spoke back</button></div>
+    <div id="bendTxt" hidden><p>People around the world describe it as wide as the sky, deep as the ocean, peace, joy, feeling at home. Not everyone: some notice wandering, confusion, or just their breath. Many feel odd at first, and that’s fine.</p><p>Expecting a certain feeling usually gets in the way. Just see what’s there.</p></div></div>
+  </div>`,
+  enter() { wheelState({ view: 'above', colored: 1, walkItems: false, segLabels: 'wide' }); ST.spoke = null; },
+  bind() {
+    holdSetup(RM ? 1.5 : 3.5, () => {
+      ST.coal = 1; dirty(); caption('Resting in the hub. The rim is all still there, and you can see it clearly.', 5000);
+      const el = $('#coal'); el.hidden = false; reveal(el);
+      const hi = (l) => () => { ST.coalHi = l; dirty(); };
+      sortRows($('#rows'), [
+        ['“Hmm. What is this sadness like?”', 0, 'Curiosity: interested in what’s happening.', 'This one is a question, wondering what it’s like. Try again.', hi('C')],
+        ['“Whatever comes up, I’ll let it come.”', 1, 'Openness: open to whatever arises.', 'This one is about letting anything arrive. Try again.', hi('O')],
+        ['“This is what’s here right now.”', 2, 'Acceptance: this is the present moment, no judging it.', 'This one takes the moment as it is. Try again.', hi('A')],
+        ['“Of course this hurts. Be gentle with yourself.”', 3, 'Love: a kind, warm stance toward the feeling and toward yourself.', 'This one is kindness toward yourself. Try again.', hi('L')]
+      ], ['C', 'O', 'A', 'L'], () => { $('#after').hidden = false; pass(); later(() => reveal($('#after')), 200); });
+    });
+    $('#bend').onclick = () => { ST.bent = 0; dirty(); setTimeout(() => { ST.bent = 1; dirty(); }, 30); $('#bendTxt').hidden = false; reveal($('#bendTxt')); };
+  } });
+
+/* Extra: hold the hub in a storm (MT-0380, BS-0528, BS-0543, MT-0382) */
+const LURES = ['Did I ruin lunch?', 'Check your phone', 'What will I say tonight?', 'I should have stayed calm', 'Reply to that email', 'Is it going to rain?'];
+S.push({ id: 'storm', name: 'Extra: hold the hub', next: 'The challenge', gate: false,
+  html: () => `<h2>Extra: Hold the hub in a storm</h2>
+  <p class="key">Thoughts will keep coming. The practice is noticing you’ve followed one, and coming back, kindly.</p>
+  <p>Press and hold the hub until the ring fills, while thoughts from your day pop up on the rim. Let go to chase one, and the ring empties. That’s normal. Just come back.</p>
+  <div class="try">${holdBtn('Hold the hub')}<p class="fb" id="fb" role="status"></p></div>
+  <p class="small">The real practice is longer. This is a few seconds of it.</p>`,
+  enter() { wheelState({ view: 'inside', yaw: 0, colored: 1 }); lookAt(0); ST.dimOthers = true; },
+  bind() {
+    const fb = $('#fb');
+    storm = { t: 0.3, i: 0, words: LURES.slice().sort(() => Math.random() - 0.5), onFollow: () => { fb.textContent = 'You followed a thought. Everyone does. Come back to the hub.'; } };
+    holdSetup(RM ? 3 : 10, () => { storm = null; ST.lures = []; dirty(); fb.textContent = 'You held the hub while thoughts kept coming. Every time you come back is one lift of the weight: drift, notice, return. That’s the workout.'; caption('Thoughts came. You stayed in the hub.', 4000); done.storm = true; gate(); reveal(fb); },
+      () => { fb.textContent = 'You let go. That’s normal. Just come back to the hub.'; ST.lures = []; dirty(); }, true);
+  },
+  leave() { storm = null; ST.lures = []; } });
+
+/* The challenge: six inner experiences from the books. Place it, then have it. */
+const CH = [
+  { id: 'c1', t: 'Anger', s: 'Lunch still stings, and anger flares up.', seg: 3,
+    hint: { 1: 'Anger doesn’t come in through your eyes or ears. Try again.', 2: 'You may feel it in your body too, but anger itself is a feeling. Try again.', 4: 'It’s about someone, but anger itself is a feeling. Where do feelings go?' },
+    be: 'I am angry.', have: 'I have anger.', beFb: 'See how it fills everything? That’s being it. Try the other sentence.',
+    ok: 'Yes. Mindsight takes you from being angry to having anger. It isn’t all of you, and it can change instead of hardening into rage.' },
+  { id: 'c2', t: 'Heaviness in your chest, and tears', short: 'Heavy chest, tears', s: 'Your chest feels heavy, and tears come.', seg: 2,
+    hint: { 3: 'The sadness behind it is a feeling, but heaviness and tears are something you feel in your body. Try again.', 1: 'This comes from inside your body. Try again.', 4: 'This comes from inside your body. Try again.' },
+    be: 'This heaviness is all I am.', have: 'There’s heaviness in my chest, and tears.', beFb: 'That makes it all of you. Try the other sentence.',
+    ok: 'Yes. The body state is the known, and your awareness is the knowing.' },
+  { id: 'c3', t: 'Birdsong', s: 'Back on the walk, birdsong fills your ears.', seg: 1, twist: true,
+    hint: { 2: 'It comes in from outside, through your ears. Try again.', 3: 'It comes in from outside, through your ears. Try again.', 4: 'It comes in from outside, through your ears. Try again.' },
+    be: 'I’m lost in the birdsong.', have: 'I’m hearing birdsong.',
+    beFb: 'Twist: that one is fine here! Losing yourself in something you love is what Siegel calls flow, and in flow we wonderfully lose ourselves. The hub is for when you’d rather not be swept away.',
+    ok: 'That works. And a twist: the other sentence would have been fine too. Getting lost in birdsong is flow, not a problem.' },
+  { id: 'c4', t: 'Nervousness and worries around people', short: 'Nervous, worried', s: 'In a group of people, nervousness and worries show up.', seg: 3,
+    hint: { 1: 'Nervousness and worries don’t come in through your senses. Try again.', 2: 'You might feel them in your body too. But nervousness and worries themselves: where do they go?', 4: 'It’s about people, but nervousness and worries are mental activities. Try again.' },
+    be: 'I’m a nervous person.', have: 'Nervousness and worries are points on my rim.', beFb: 'That makes it who you are. Try the other sentence.',
+    ok: 'Yes. A 21-year-old told Siegel that her anxiety around people eased a lot once her nervousness and worries became points on the rim she could sense from the calmer hub.' },
+  { id: 'c5', t: 'A tight jaw and tense arms', short: 'Tight jaw, tense arms', s: 'In a hard conversation, your jaw is tight and your arms are tense.', seg: 2,
+    hint: { 3: 'The conversation is on your mind, but a tight jaw and tense arms are in your body. Try again.', 4: 'It happens with someone, but where do you feel a tight jaw? Try again.', 1: 'This comes from inside your body. Try again.' },
+    be: 'I’m one big knot.', have: 'My jaw is tight and my arms are tense.', beFb: 'That makes you the knot. Try the other sentence.',
+    ok: 'Yes. Siegel checks his body like this before he answers in a hard conversation: heart, gut, arms, jaw. Noticing the signals lets him take them into account.' },
+  { id: 'c6', t: 'Feeling part of a “we”', short: 'Part of a “we”', s: 'You feel part of something bigger than you: a “we.”', seg: 4,
+    hint: { 3: 'There’s a feeling in it, but this one is your sense of connection to others. Try again.', 1: 'This is your sense of connection to others. Try again.', 2: 'This is your sense of connection to others. Try again.' },
+    be: 'There’s no me anymore, only us.', have: 'I’m part of a “we,” and I’m still me.', beFb: 'Close, but that’s melting into the group. Joining a “we” doesn’t mean losing the “me.” Try the other one.',
+    ok: 'Yes. From just me, to connected to you, to part of a we, without losing me. That’s integration, not melting together.' }
+];
+S.push({ id: 'challenge', name: 'Challenge', next: 'Extra: your rim', gate: true,
+  html: () => `<h2>Challenge: place it, then have it</h2>
+  <p class="key">Six inner experiences from Siegel’s books. Put each one on its part of the rim. Then have it, instead of being it.</p>
+  <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
+  enter() { wheelState({ view: 'above', colored: 1, walkItems: false, segLabels: 'wide' }); },
+  leave() { ST.extra = ST.extra.filter((e) => !String(e.id).startsWith('c')); },
+  bind() {
+    const ch = $('#ch'); let i = 0, firstTry = 0, miss = false, stage = 0;
+    const start = () => {
+      const m = CH[i]; miss = false; stage = 1; ST.being = 0; ST.beingId = null;
+      const it = addExtra({ id: m.id, seg: m.seg, t: m.short || m.t, big: true }); ST.chId = m.id; ST.chFloat = 1; ST.hide[m.id] = false; dirty();
+      ch.innerHTML = `<p class="small">Moment ${i + 1} of 6</p><p class="moment">${m.s}</p>
+       <div class="try" id="c1"><b>1. Which part of the rim?</b><div class="segs" id="cs"></div><p class="fb" role="status"></p></div>
+       <div class="try" id="c2" hidden><b>2. Now have it. Which sentence has it, rather than being it?</b><div class="opts" id="co"></div><p class="fb" role="status"></p></div><div id="c3"></div>`;
+      segButtons($('#cs'), (n, b) => {
+        if (stage !== 1) return; const fb = $('#c1 .fb');
+        if (n !== m.seg) { miss = true; b.classList.add('wrong'); fb.textContent = m.hint[n] || 'Not that part. Try again.'; shake($('#c1')); reveal(fb); return; }
+        stage = 2; b.classList.add('right'); $('#cs').querySelectorAll('button').forEach((x) => (x.disabled = true));
+        fb.textContent = `Yes: part ${n}, ${SEG[n].name.toLowerCase()}.`;
+        tween(1.1, (e) => { ST.chFloat = 1 - e; dirty(); }, () => { ST.chFloat = 0; ST.chId = null; dirty(); });
+        const opts = [[m.be, 0], [m.have, 1]]; if ((i + 1) % 2) opts.reverse();
+        $('#co').innerHTML = opts.map(([t, k]) => `<button type="button" class="opt" data-k="${k}">${t}</button>`).join('');
+        $('#c2').hidden = false; later(() => reveal($('#c2')), 80);
+        $('#co').querySelectorAll('.opt').forEach((b2) => (b2.onclick = () => answer(b2)));
+      });
+      reveal(ch, true);
+    };
+    const answer = (b) => {
+      if (stage !== 2) return; const m = CH[i], fb = $('#c2 .fb'), have = b.dataset.k === '1';
+      $('#co').querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      ST.beingId = m.id;
+      if (!have && !m.twist) { miss = true; b.classList.add('wrong'); ST.being = 1; dirty(); fb.textContent = m.beFb; shake($('#c2')); reveal(fb); return; }
+      stage = 3; b.classList.add('right'); $('#co').querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; });
+      if (!have) { ST.being = 1; dirty(); later(() => { ST.being = 0; dirty(); }, 2600); } else { ST.being = 0; dirty(); }
+      fb.textContent = have ? m.ok : m.beFb; if (!miss) firstTry++;
+      const last = i === CH.length - 1;
+      $('#c3').innerHTML = last ? `<div class="score"><div><b>${firstTry} of 6</b>right the first time</div></div><p>Every one of them was a point on your rim. None of them was all of you.</p>` : `<button type="button" class="btn" id="nm">Next moment</button>`;
+      later(() => reveal($('#c3')), 80);
+      if (last) pass(); else $('#nm').onclick = () => { i++; start(); };
+    };
+    $('#go').onclick = start;
+  } });
+
+/* Extra: your own rim, right now. Nothing is saved. */
+S.push({ id: 'yours', name: 'Extra: your rim', next: 'Wrap up', gate: false,
+  html: () => `<h2>Extra: Your rim, right now</h2>
+  <p class="key">What’s on your rim at this moment? Add up to four things, put each on its part, and have it.</p>
+  <div class="try" id="my"><label for="myT"><b>Something on your rim</b></label>
+   <input class="mine" id="myT" maxlength="32" autocomplete="off" placeholder="For example: tired eyes">
+   <p class="small" style="margin:10px 0 6px">Which part of the rim?</p><div class="segs" id="ms"></div>
+   <p class="fb" id="mfb" role="status"></p><ol class="mylist" id="ml"></ol></div>
+  <p class="small">Nothing you type is saved or sent anywhere. It’s gone when you leave this page.</p>`,
+  enter() { wheelState({ view: 'above', colored: 1, walkItems: 'wide' }); },
+  leave() { ST.extra = ST.extra.filter((e) => !e.mine); },
+  bind() {
+    const inp = $('#myT'), fb = $('#mfb'), ml = $('#ml'); let n = 0;
+    segButtons($('#ms'), (s) => {
+      const t = inp.value.trim(); if (!t) { fb.textContent = 'Type something first.'; inp.focus(); return; }
+      if (n >= 4) { fb.textContent = 'That’s four. Plenty for one rim.'; return; }
+      n++; addExtra({ id: 'mine' + n, seg: s, t, mine: true });
+      ml.insertAdjacentHTML('beforeend', `<li>“${esc(t)}” is on your rim: part ${s}, ${SEG[s].name.toLowerCase()}. You have it. It isn’t all of you.</li>`);
+      fb.textContent = ''; inp.value = ''; done.yours = true; gate(); reveal(ml);
+    });
+  } });
+
+/* The end, and the bridge */
+const BACK = [
+  'You chose to replay lunch one more time. That’s getting lost in one point on the rim, a memory, like a cork bobbing on the surface. The hub was there the whole time.',
+  'You chose your phone. That aims your spoke at something new, but the feelings from lunch are still on your rim, waiting.',
+  'You chose to stop and notice what’s here. That’s the move this chapter is about: the birds, a tight jaw, the replay and the sadness, each a point on the rim, seen from the hub.'
+];
+S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
+  html: () => `<h2>Now you know where to stand</h2>
+  <div class="aha"><b>Back to 1:30</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}The birds were singing the whole walk. And the hub was there the whole time, too.</p></div>
+  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: what’s the difference between the hub and the rim?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  <ul class="take">
+   <li>The hub is the knowing. The rim is everything you can know, in four parts: senses, body, mental activities, connection. Attention is the spoke.</li>
+   <li>Mindsight is seeing your own mind and other people’s, and moving both toward integration.</li>
+   <li>Openness, observation and objectivity steady the lens.</li>
+   <li>A feeling is a point on the rim: you can have sadness without being sad. The hub feels like COAL: curiosity, openness, acceptance and love.</li></ul>
+  <div class="aha"><b>Your challenge this week</b><p>Once a day, take a short spin around the rim: senses, body, mind, connection, and back to the hub. When a big feeling comes, try “I have…” instead of “I am…”. And when you need it, do what that student did: ask for a minute to get back into your hub.</p></div>
+  ${spinCard('sp2')}
+  <p class="bridge">The hub feels open. So why do some moods hang on for hours?</p>
+  <div class="go2"><a class="btn" href="07-plane.html" data-turn="next" data-num="7" data-title="The Plane of Possibility">Next: Chapter 7 ${ARROW}</a></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch6" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { wheelState({ view: 'inside', yaw: 0, colored: 1, walkItems: 'wide' }); lookAt(0); },
+  bind() {
+    bindSpin('sp2');
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: the hub is the knowing, awareness itself. The rim is the known: anything you can be aware of, from your senses and body to your thoughts, feelings and connections. Attention is the spoke that links them. How close was yours?'; };
+    $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); };
+  } });
+
+/* ---------- moving between screens ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap(); stopVoice(); spinT.forEach(clearTimeout); spinT = [];
+  HOLD.done = null; HOLD.on = false; storm = null; morphing = false;
+  cur = i; const s = S[i];
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['meet', 'spoke'].includes(s.id) && !X.turned ? 1 : 0;
+  X.layout();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } }
+  holdTick(dt); stormTick(dt);
+  if (!X.ready && isDirty) { isDirty = false; drawFlat(); }
+  if (!X.ready && ST.glow) dirty();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start ---------- */
+sceneEl.classList.add('no3d');
+go(0); placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(placeOverlays).observe(sceneEl);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.layout(); if (X.snap) X.snap(); }
+  else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); dirty(); }
+});
+</script>
+</body>
+</html>

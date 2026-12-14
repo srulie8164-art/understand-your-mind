@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 13: Case Lab</title>
+<meta name="claude:search" content="Chapter 13 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: the Case Lab, a review of the whole book in six short parts. You are the guide in a small 3D town by a river: pack a satchel of the book's tools with one question per chapter, then visit six people from Siegel's books and diagnose (chaos or rigidity), locate (which of nine domains of integration isn't linking) and choose a tool. Also an evening quick round, look-alikes, a night round with no hints, and your own case. Like a case-study workbook.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 13 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+.full .scene{transition:background-color 1.2s}
+.scene.night{background:#16233A}
+@media (prefers-reduced-motion:reduce){.full .scene{transition:none}}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab.place{border-color:var(--line);color:var(--ink)}
+.lab.here{border-color:var(--clay);color:var(--claytext)}
+.lab.note{font:400 12px/1.2 var(--tf);color:var(--soft);border-color:var(--line)}
+@media(max-width:860px){.lab{font-size:11px;padding:2px 7px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn svg{width:20px;height:20px}
+.wbtn[aria-expanded=true],.wbtn[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(370px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.gloss dd small{color:var(--soft)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(18px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.full .scene canvas{z-index:1}
+
+/* thoughts: the guide's moves, tapped right in the scene */
+#thoughts{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.th{position:absolute;left:0;top:0;pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px 6px 9px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 14px/1.15 var(--tf);cursor:pointer;box-shadow:0 4px 12px rgba(27,36,34,.14);white-space:nowrap}
+.th svg{width:22px;height:22px;flex:none}
+.th[aria-pressed=true]{background:var(--band);color:#F6F1E7;border-color:var(--band)}
+.th.book{border-color:var(--clay);box-shadow:0 0 0 3px rgba(194,96,58,.35)}
+.th.wz{min-width:92px;justify-content:center}
+.th.lk{width:164px}
+@media(max-width:860px){.th.lk{width:150px;font-size:14px;padding:6px 8px 6px 7px;gap:5px}.th.lk svg{width:20px;height:20px}}
+.th.nb{border-style:dashed}
+.bub{position:absolute;left:0;top:0;pointer-events:none;max-width:min(260px,70%);background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px;font:700 15px/1.35 var(--hf);box-shadow:0 4px 12px rgba(27,36,34,.12);white-space:normal}
+.bub.you{border-color:var(--head);border-radius:16px 16px 4px 16px}
+.night .bub{box-shadow:none}
+/* the carousel: one big tool at a time */
+.car{position:absolute;z-index:5;left:0;top:0;pointer-events:none}
+.car>*{pointer-events:auto}
+.carnav{position:absolute;top:38%;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px rgba(27,36,34,.14)}
+.carnav svg{width:24px;height:24px}
+.carnav.l{left:10px}.carnav.r{right:10px}
+.carbar{position:absolute;left:10px;right:10px;bottom:10px;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:10px 14px;box-shadow:0 6px 18px rgba(27,36,34,.14)}
+.carbar .cn{display:flex;align-items:baseline;gap:8px;margin:0}
+.carbar .cn b{font:700 19px/1.2 var(--hf);color:var(--head)}
+.carbar .cn small{font-size:14px;color:var(--soft);white-space:nowrap}
+.carbar .cl{margin:4px 0 8px;font-size:14px;line-height:1.4}
+.carbar .row{margin-top:0;gap:8px}
+.carbar .btn{min-height:44px;padding:8px 18px;font-size:16px}
+.carbar .link{min-height:44px}
+.carbig{position:absolute;inset:0 0 auto 0;display:none;place-items:center;color:var(--head)}
+.carbig svg{width:min(42%,180px);height:auto}
+.no3d .carbig{display:grid;background:var(--paper);border-radius:0 0 18px 18px}
+.no3d .carbig svg{color:var(--head)}
+#thoughts.off .th{display:none!important}
+.cardots{display:flex;gap:4px;margin:0 0 6px}
+.cardots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.cardots i.on{background:var(--clay)}
+.picked{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.picked span{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border-radius:999px;padding:4px 12px 4px 8px;font:700 14px var(--tf);color:var(--head)}
+.picked svg{width:20px;height:20px}
+.cmp{margin:8px 0 12px}
+.cr{border-top:1px solid var(--line);padding:9px 0 8px}
+.cr:last-child{border-bottom:1px solid var(--line)}
+.cr h4{font:700 15px/1.2 var(--tf);color:var(--head);margin:0 0 5px;display:flex;justify-content:space-between;gap:10px}
+.cr p{font-size:15px;line-height:1.45;margin:0 0 3px}
+.cr .who{display:inline-block;min-width:72px;font:700 14px/1.4 var(--tf);color:var(--soft)}
+.cr .ok,.cr .no{font:700 14px/1.2 var(--tf);color:var(--head);white-space:nowrap}
+.cr .no{color:var(--claytext)}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:60px 12px 12px;gap:6px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,640px);height:min(100%,560px);touch-action:manipulation}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d #labels,.no3d #reset{display:none}
+.night .flatnote{color:#C9D3DF}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.round{display:inline-flex;align-items:center;gap:8px;font:700 14px/1.2 var(--tf);color:var(--head);background:var(--panel);border-radius:999px;padding:4px 12px;margin:0 0 10px!important}
+.round.nt{background:#16233A;color:#F6F1E7}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:15px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b,.ours p b,.mv p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.opt.soft{border-color:var(--head);border-style:dashed}
+.opt svg{color:var(--head)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chips .opt{width:auto;min-height:44px;padding:6px 12px 6px 9px;font-weight:700;font-size:15px}
+.chips .opt svg{width:22px;height:22px}
+.chips .opt.right{background:var(--panel)}
+.sure{display:none;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--panel)}
+.sure.on{display:block}
+.sure p{margin:0 0 6px!important;font:700 15px/1.3 var(--tf);color:var(--head)}
+.sure div{display:flex;flex-wrap:wrap;gap:6px}
+.sure button{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.mv{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+.mv.on{border-color:var(--head)}
+.mv>h3{display:flex;align-items:baseline;gap:8px;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 6px}
+.mv>h3 .n{font:700 22px/1 var(--hf);color:var(--clay)}
+.mv>p.q{font-weight:700;margin:4px 0 8px!important}
+.mv .opts{gap:6px}
+.mv .opt{min-height:44px;padding:8px 12px}
+.hintbtn{padding-left:0}
+.moment{font:700 clamp(17px,1.9vw,19px)/1.4 var(--hf);color:var(--ink);margin:6px 0 10px}
+.lines p{transition:opacity .4s}
+.lines p.wait{opacity:0}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.ours{border:1.5px dashed var(--clay);border-radius:12px;padding:10px 12px;margin:10px 0}
+.ours p{margin:0!important;font-size:15px}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pack{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;padding:0;list-style:none}
+.pack li{width:38px;height:38px;border-radius:10px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--line)}
+.pack li.in{border-style:solid;border-color:var(--head);color:var(--head);background:var(--panel)}
+.pack li svg{width:24px;height:24px}
+.qnum{font:700 14px/1.2 var(--tf);color:var(--soft);margin:0 0 6px!important}
+.order{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.order .opt{width:auto}
+.seq{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.seq li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 12px;border-radius:12px;background:var(--panel)}
+.seq li .n{font:700 20px/1 var(--hf);color:var(--clay)}
+.seq li b{color:var(--head)}
+.tally{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 14px;align-items:baseline}
+.tally dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.tally dd{margin:0}
+.mine{border:1.5px solid var(--head);border-radius:14px;padding:12px 14px;margin:12px 0}
+.mine h3{font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.mine p{margin:0 0 6px!important}
+.look{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.look.on{border-color:var(--head)}
+.look h3{font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 6px}
+.look .seen{font-size:15px}
+/* the strap badges (Chapters 0 and 12: no 3D tool) */
+.pack li.badge{border-radius:50%}
+/* Locate: Chapter 12's nine domains, laid out like its sky (3 x 3), with its colours */
+.g9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 4px}
+.g9 .opt{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;width:100%;min-height:58px;padding:7px 7px;text-align:left;font:700 14px/1.2 var(--tf);hyphens:manual}
+.g9 .opt .nm{display:flex;align-items:center;gap:5px;color:var(--head)}
+.g9 .opt small{font:400 14px/1.25 var(--tf);color:var(--soft)}
+.g9 .opt[aria-pressed=true]{background:var(--panel);border-color:var(--head)}
+.g9.static .cell{border:1.5px solid var(--line);border-radius:12px;padding:7px 7px;font:700 14px/1.2 var(--tf);hyphens:manual}
+.g9.static .cell small{display:block;font:400 14px/1.25 var(--tf);color:var(--soft);margin-top:2px}
+.dd{display:inline-block;flex:none;width:11px;height:11px;border-radius:50%}
+.th.lk9{min-width:150px;justify-content:flex-start;padding:6px 12px 6px 10px}
+/* the evening round */
+.eve{display:flex;gap:6px;margin:0 0 8px}
+.eve span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--tf);border:1.5px solid var(--line);color:var(--soft)}
+.eve span.on{border-color:var(--head);color:var(--head)}
+.eve span.done{background:var(--head);border-color:var(--head);color:#F6F1E7}
+.piece{font:700 clamp(17px,1.9vw,19px)/1.4 var(--hf);color:var(--ink);margin:4px 0 10px!important}
+.map1{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.map1 li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:16px;line-height:1.4}
+.map1 svg{width:24px;height:24px;color:var(--head)}
+@media (min-width:861px){.no3d .cap{top:auto!important;bottom:18px!important}}
+/* phone check fixes for this page: every tap target at least 44 x 44 (the grip, Back, and links inside the lesson) */
+#back{min-width:44px}
+.inner a.link{display:inline-flex;align-items:center}
+@media(max-width:860px){
+  .full .grip{height:44px}
+  .full .inner{padding-top:0}
+  .full .panel.min{height:92px}
+  .full .panel.min .strip{top:44px}
+}
+/* a phone turned sideways: the lesson sits down the left side, full height, so the reading area isn't a sliver */
+@media (max-width:860px) and (max-height:500px) and (orientation:landscape){
+  .full .panel{left:10px;right:auto;top:10px;bottom:10px;width:min(400px,48vw);height:auto;border-radius:18px;border-width:1px;box-shadow:0 10px 28px rgba(27,36,34,.14)}
+  .full .panel.min{height:auto}
+  .full .grip,.full .panel.min .strip,.full .strip{display:none}
+  .full .panel.min .inner,.full .panel.min .foot{visibility:visible}
+  .full .inner{padding:14px 16px 18px}
+}
+
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.lines p{transition:none}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 13</small><span>Case Lab</span></p>
+  <a class="pn" href="12-domains.html" data-turn="prev" data-num="12" data-title="The Domains of Integration" aria-label="Previous: Chapter 12, The Domains of Integration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="closing.html" data-turn="next" data-num="" data-title="Me and We" aria-label="Next: Closing, Me and We"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A small 3D town with a river running through it: your house with a shelf of tools and a satchel, a preschool, a counseling room, a couple’s house, Liam’s house, a writer’s study, a café and a town square. When a case is open, the front wall of that building fades so you can see inside, and your moves appear as buttons in the picture. Your satchel opens as a carousel: one big tool at a time; swipe or use the arrows. Drag to turn the view; pinch or scroll to zoom; the arrow keys also turn it."></canvas>
+  <div id="labels"></div>
+  <div id="thoughts"></div>
+  <div class="car" id="car" hidden>
+    <div class="carbig" id="carBig"></div>
+    <button type="button" class="carnav l" id="carL" aria-label="Previous tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="carnav r" id="carR" aria-label="Next tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="carbar" id="carBar" role="group" aria-label="Your satchel">
+      <div class="cardots" id="carDots" aria-hidden="true"></div>
+      <p class="cn"><b id="carName"></b><small id="carCh"></small></p>
+      <p class="cl" id="carLine"></p>
+      <div class="row"><button type="button" class="btn" id="carUse">Use this tool</button><a class="link" id="carOpen" href="#">Open its chapter</a><button type="button" class="link" id="carClose">Close</button></div>
+    </div>
+  </div>
+  <div class="flat" id="flat"></div>
+  <div class="tools"><button type="button" class="wbtn" id="satbtn" aria-expanded="false" aria-controls="car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14l-1 11H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>Satchel</button><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Guide</dt><dd>In this chapter, you: someone who helps another person through a hard moment.</dd>
+      <dt>Integration</dt><dd><small>From Chapter 1.</small> Different parts kept different and linked, so they work together as a whole. Siegel sees it as the heart of a healthy mind.</dd>
+      <dt>Chaos</dt><dd><small>From Chapter 1.</small> One bank of the river: out of control, overwhelming, unpredictable. Feelings and impulses take over.</dd>
+      <dt>Rigidity</dt><dd><small>From Chapter 1.</small> The other bank: stuck, shut down, unchanging.</dd>
+      <dt>Window of tolerance</dt><dd><small>From Chapter 4.</small> The zone where you can feel things and still think clearly. Above it, things get chaotic; below it, you shut down.</dd>
+      <dt>Domain of integration</dt><dd><small>From Chapter 12.</small> An area of life where parts should be different and linked. Siegel names nine. Chapter 12 laid them out like a night sky, three by three, and this chapter uses the same map.</dd>
+      <dt>Consciousness</dt><dd>Telling the knowing (the hub of the wheel) apart from what you know (the rim), so one feeling isn’t all of you.</dd>
+      <dt>Bilateral</dt><dd>Left and right: the brain’s logical, word-loving left linked with its feeling, picture-and-body right.</dd>
+      <dt>Vertical</dt><dd>Body and head: the body and the brain’s lower, faster parts linked with the thinking “upstairs”.</dd>
+      <dt>Temporal</dt><dd>About time: holding what you long for (certainty, things that last) next to what’s real.</dd>
+      <dt>Identity</dt><dd>A “me”, with your own body and story, linked with a larger “we”.</dd>
+      <dt>Memory</dt><dd>Linking old “now-feeling” pieces (implicit memory) into memories you know are from the past.</dd>
+      <dt>Interpersonal</dt><dd>Between people: two people each staying themselves, and linked.</dd>
+      <dt>State</dt><dd>Your many states (a mood, at-work you, parent you), each honored, and taking turns.</dd>
+      <dt>Narrative</dt><dd>Putting what happened into a story that makes sense.</dd>
+      <dt>Upstairs and downstairs</dt><dd><small>From Chapter 3.</small> The thinking front of the brain (upstairs) and the faster, older parts below it (downstairs).</dd>
+      <dt>Flipping your lid</dt><dd><small>From Chapter 3.</small> When strong feelings take over and the upstairs goes offline for a while.</dd>
+      <dt>Plateau, peak, plane</dt><dd><small>From Chapter 7.</small> A mood (plateau) makes some thoughts (peaks) more likely; the plane is open possibility.</dd>
+      <dt>Repair</dt><dd><small>From Chapter 10.</small> Coming back to reconnect after a break between two people.</dd>
+      <dt>Hunch</dt><dd>How sure you feel before you see the answer. Nothing is saved.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn it.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 13: Case Lab =================
+   One file plus the shared tools module. The 3D scene uses the book's own three.js (lib/). Nothing is saved
+   or sent anywhere. Built to the spec agreed with Yisroel on 2026-12-13: you are the guide in a small town;
+   each case is a conversation, your three moves are thoughts you tap in the scene, one hunch per case, then
+   the book's guide's moves beside yours, then what you say back. Every fact comes from the Siegel database;
+   the codes sit in these comments and on the Sources page only. The café case is written for the book
+   (it says so on the page); its answers come only from the database's general points. */
+import { TOOLS, TOOL, ICON, FLAT, buildTool, animTool } from './tools.js';
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the bottom-sheet layout: a phone held upright. A phone turned sideways (short and wide) gets the side panel instead. */
+const phone = () => matchMedia('(max-width:860px) and (min-height:501px), (max-width:860px) and (orientation:portrait)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const SV = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+
+/* ---------- Locate: Chapter 12's nine domains of integration, in its order on the sky (3 x 3) and its colours
+   (DM-2185, IPCP-0078, HT-0003, DM-2184; each domain's line comes from Chapter 12's own step for it) ---------- */
+const LINKS = [
+  { id: 'aware', name: 'Conscious\u00ADness', short: 'the knowing, and what you know', col: 0xE59A78, line: 'One feeling has filled the whole view: the knowing (the hub) isn’t told apart from what’s known (the rim).' },
+  { id: 'bi', name: 'Bilateral', short: 'left and right', col: 0x93C5B8, line: 'Logic and words (the left) aren’t linking with feelings, face and body (the right).' },
+  { id: 'vert', name: 'Vertical', short: 'body and head', col: 0xE2B07E, line: 'The body and the fast “downstairs” brain aren’t linking with the thinking “upstairs”.' },
+  { id: 'time', name: 'Temporal', short: 'what you long for, and what’s real', col: 0xB7A8E0, line: 'A longing (for certainty, for things to last) isn’t being held next to what’s real.' },
+  { id: 'ident', name: 'Identity', short: 'me, and a larger we', col: 0xE8C97A, line: 'A “me” isn’t linking with a larger “we”.' },
+  { id: 'mem', name: 'Memory', short: 'loose pieces, and memories of then', col: 0xC9A27C, line: 'Old pieces from the past feel like now.' },
+  { id: 'between', name: 'Inter\u00ADpersonal', short: 'me and you, and us', col: 0xE58E7C, line: 'Two people aren’t linking while each stays themselves.' },
+  { id: 'state', name: 'State', short: 'your many states', col: 0xA6C0DB, line: 'Your different states (a mood, at-work you, parent you) aren’t each honored, or aren’t taking turns.' },
+  { id: 'story', name: 'Narrative', short: 'the one telling, and what happened', col: 0xC4B5E0, line: 'What happened isn’t yet a story that makes sense.' }
+];
+const LINK = Object.fromEntries(LINKS.map((l) => [l.id, l]));
+const hexc = (n) => '#' + n.toString(16).padStart(6, '0');
+const dot = (l) => `<span class="dd" style="background:${hexc(l.col)}" aria-hidden="true"></span>`;
+const linkLabel = (l) => `${l.name.replace(/\u00AD/g, '')}: ${l.short}`;   /* without the soft hyphens, for copying and reading aloud */
+/* the nine as buttons, in the sky's 3 x 3 */
+const g9 = (id) => `<div class="g9" id="${id}" role="group" aria-label="The nine domains of integration, laid out like Chapter 12’s sky">${LINKS.map((l) => `<button type="button" class="opt" data-k="${l.id}"><span class="nm">${dot(l)}${l.name}</span><small>${l.short}</small></button>`).join('')}</div>`;
+const g9static = () => `<div class="g9 static" role="list" aria-label="The nine domains of integration">${LINKS.map((l) => `<div class="cell" role="listitem"><span class="nm" style="display:flex;align-items:center;gap:5px;color:var(--head)">${dot(l)}${l.name}</span><small>${l.short}</small></div>`).join('')}</div>`;
+const WINPOS = [['above', 'Above'], ['inside', 'Inside'], ['below', 'Below']];
+const WINWORD = { above: 'above the window (chaos)', inside: 'inside the window', below: 'below the window (rigidity)' };
+
+/* ---------- the quick check: one question per chapter of Part 1 (0 to 12), in mixed order (sources: each chapter's own lines).
+   Chapters 0 and 12 have no 3D tool: their right answers pin a flat badge to the satchel's strap instead. ---------- */
+const BADGE = Object.fromEntries(FLAT.map((f) => [f.id, f]));
+const ABOUT = (id) => TOOL[id] || BADGE[id];
+const QUICK = [
+  { t: 'window', q: 'Above the window of tolerance, things turn…', o: [['Chaotic', 1], ['Rigid'], ['Calm']], fb: 'Above the window things turn chaotic; below it, rigid.' },
+  { t: 'puzzle', q: 'When an implicit memory comes back, it feels like…', o: [['The past'], ['Right now', 1], ['A dream']], fb: 'It comes with no sense of remembering. It just feels like now.' },
+  { t: 'map', q: 'Chapter 12 found the same move in nine areas of life. What is it?', o: [['Blend the parts into one'], ['Let the parts be different, then link them', 1], ['Keep each part on its own']], fb: 'Different, then linked: a fruit salad, not a smoothie.' },
+  { t: 'river', q: 'A healthy mind flows like a river. What are its two banks?', o: [['Happy and sad'], ['Chaos and rigidity', 1], ['Thinking and feeling']], fb: 'Chaos on one side, rigidity on the other. Health flows between them.' },
+  { t: 'plane', q: 'On the plane of possibility, a mood is a…', o: [['Peak'], ['Plateau', 1], ['Plane']], fb: 'A mood is a plateau: it makes some thoughts (peaks) come easier.' },
+  { t: 'hand', q: 'When you “flip your lid”…', o: [['You think extra clearly'], ['The upstairs stops calming the downstairs', 1], ['You fall asleep']], fb: 'The thinking front lifts off, and the faster parts below run the show for a while.' },
+  { t: 'lens', q: 'Put the sciences together, as IPNB does, and where is your mind?', o: [['Only in your head'], ['In your whole body, and between you and other people', 1], ['Nowhere: it’s just a word']], fb: 'Siegel puts it as inside and between: within your body and in your relationships.' },
+  { t: 'plate', q: 'How many kinds of daily time does the Healthy Mind Platter name?', o: [['Three'], ['Seven', 1], ['Twelve']], fb: 'Seven: focus, play, connecting, physical, time-in, down time and sleep.' },
+  { t: 'halves', q: 'Someone is flooded with feelings. What comes first?', o: [['Explain the logic'], ['Set the consequence'], ['Connect: touch, tone, a warm face', 1]], fb: 'Connect with the right first; redirect with words and plans after.' },
+  { t: 'sifter', q: 'SIFT stands for…', o: [['Sensations, images, feelings, thoughts', 1], ['Sleep, ideas, food, talk'], ['Senses, impulses, fears, tears']], fb: 'Sensations, images, feelings and thoughts: four kinds of things you can check for inside.' },
+  { t: 'triangle', q: 'Where attention goes…', o: [['Memories fade'], ['Neural firing flows and connection grows', 1], ['The mind goes quiet']], fb: 'Where attention goes, neural firing flows, and neural connection grows.' },
+  { t: 'threads', q: 'Before you go back to repair, what comes first?', o: [['Waiting for them to say sorry'], ['Proving you were right'], ['Calming down', 1]], fb: 'Calm down first. Going back too soon can snap the threads again.' },
+  { t: 'wheel', q: 'Which sentence comes from the hub of the wheel?', o: [['“I am a sad person.”'], ['“I have sadness right now.”', 1], ['“Sadness is all there is.”']], fb: '“I have sadness”: the feeling is one point on the rim, not all of you.' }
+];
+
+/* ---------- the six cases ----------
+   win: the book's place for each person's ball; link: the book's stuck link; tools: the book's tools, in order.
+   Each person's spoken line is written for the book from how the book describes them; every reaction comes
+   only from what the book reports (sources in the comment above each case). */
+const CASES = [
+  /* Max: PSU-0473, PSU-0474, PSU-0521, PSU-0523, YB-0145, WBC-0139, WBC-0140, PSU-0476..0479; you first: WBC-0345, WBC-0262 */
+  { id: 'max', place: 'pre', round: 1, title: 'The preschool: Max', who: 'Max', fig: 'max',
+    youLine: 'Kids often get stressed when the adults around them are, and even young children pick up on an adult’s distress. Your own state is part of what you bring in.',
+    intro: ['The preschool calls you to the office.', 'Four-year-old Max was coloring a picture for his mom when his teacher called recess. He said, “Just wait!”', 'She grabbed his crayon, then reached for the picture. It ripped. He slapped her leg.', 'Now he’s in the office, crying and fuming.'],
+    says: [['max', 'It was for my MOM!']],
+    wins: [{ fig: 'max', ans: 'above', name: 'Max' }],
+    link: { ans: 'vert', soft: ['between'], hint: 'Is he thinking clearly right now, or is his body in charge?' },
+    tools: { ans: ['halves', 'sifter'], soft: ['hand'], hint: 'What reaches a flooded child before words do?' },
+    winHint: 'Above means flooded and out of control; below means shut down and stuck.',
+    book: {
+      win: 'Above. He has escalated into the “red zone”: feeling has burst past the top of his window and the downstairs is running his body and feelings.',
+      link: 'Vertical: body and head. The insight he has is out of reach while he’s this angry. It comes back once he’s calm.',
+      tools: 'Two halves, then the sifter: connect through touch and a calm voice, and name the feeling simply.',
+      soft: { between: 'Fair: that’s where it started, between Max and his teacher. Inside Max right now, though, it’s vertical: body and head.', hand: 'Close: the hand explains it (his lid has flipped). The first thing you do, though, is reach him: the two halves.' }
+    },
+    say: { q: 'What do you do?', o: [
+      ['“That’s not how we talk to teachers.”', 'That’s what his teacher did: she answered his behavior and never his feelings. In the book, Max was left alone with his big feelings and escalated.'],
+      ['Sit beside him, a hand on his shoulder: “You’re so angry.”', 'Max pours out a revenge plan: turn her into a seed, grow a tree, chip it into asphalt and steamroll it. You don’t cheer it on; you stay with him while he calms. A few minutes later he talks about what happened with real insight, insight he couldn’t reach while he was so angry.', 1],
+      ['“Hitting means no recess tomorrow.”', 'Not yet. While his downstairs is in charge he can’t take in consequences. Calm him first; talk about the hitting once he can listen.']] },
+    news: [
+      ['I had no idea', 'The insight was there all along. Max wasn’t missing understanding; he couldn’t reach it while he was flooded. Once he felt soothed, it came back within minutes.'],
+      ['Two tools, in order', 'Connect, then name it: the hand on his shoulder (two halves), then “You’re so angry” (the sifter’s name it to tame it).'],
+      ['Where it started', 'When Max said “Just wait!”, his teacher could have gone over to him, said the picture mattered, asked who it was for, found a safe spot for it during recess and promised him time to finish it afterwards. Soothing early can keep a moment like this from escalating.']] },
+
+  /* Amanda: WBC-0068, WBC-0069, WBC-0070, WBC-0074, WBC-0065; you first: WBC-0070, DM3S-0281 */
+  { id: 'amanda', place: 'office', round: 1, title: 'The counseling room: Amanda', who: 'Amanda', fig: 'amanda',
+    youLine: 'In the book, the guide let himself feel what she felt. A steady guide can feel with someone without being swept away by it.',
+    intro: ['Upstairs in the counseling room, twelve-year-old Amanda sits down across from you.', 'She tells you about a painful fight with her best friend.', 'Then she shrugs.'],
+    says: [['amanda', 'Whatever. I don’t even care.'], ['', 'Her lip quivers. Her eyelids flutter.']],
+    wins: [{ fig: 'amanda', ans: 'below', name: 'Amanda' }],
+    link: { ans: 'bi', soft: ['between'], hint: 'Her words say one thing. Her face says another.' },
+    tools: { ans: ['halves', 'sifter'], soft2: ['puzzle'], hint: 'Which tool is about face, tone and touch?' },
+    winHint: 'Calm on the outside can still be one of the banks.',
+    book: {
+      win: 'Below. Denying the feeling and retreating into controlled logic hugs the rigidity bank.',
+      link: 'Bilateral: left and right. To escape how vulnerable rejection feels, she retreated to the left side’s predictable logic and shut out what her right side held.',
+      tools: 'Two halves first: right to right, through face and posture, so she feels felt and not alone. Then the sifter: she tells the fight slowly and pauses on the feelings, linking words with what she feels.',
+      soft: { between: 'The fight was between two friends, yes. But the link that’s stuck right now is inside Amanda: bilateral, left and right.' }
+    },
+    say: { q: 'What do you do?', o: [
+      ['“I can tell you’re hiding how much this hurts.”', 'In the book, Siegel didn’t abruptly point out her hiding. He connected first, without words.'],
+      ['Let your face soften to match hers, and wait. Then: “Tell me what happened. Go slowly.”', 'She starts talking. Once she feels felt, the words come more easily. As she tells it, she pauses on the moments that hurt and finds her real feelings again.', 1],
+      ['“Look at it logically: you have other friends.”', 'That keeps her on the left, in the emotional “desert”. The book’s answer is the other way: bring in more of the right side, her feelings and her own story.']] },
+    news: [
+      ['I had no idea', 'Feeling felt came before any words. Siegel reached her right side with his face and posture first; only then did the story start to flow.'],
+      ['Two tools, in order', 'Two halves (connect without words), then the sifter (tell it slowly and name the feelings). Telling it as a story counts too: that’s the puzzle’s frame.']] },
+
+  /* The couple: PG-0967, PG-0968, PG-0969, PG-0970, DM-2221; you first: PG-0968 */
+  { id: 'couple', place: 'kitchen', round: 2, title: 'The kitchen: a couple', who: 'the couple', fig: 'pa', fig2: 'pb',
+    youLine: 'Whoever bursts through their window loses the ability to stay open and caring. That includes the guide sitting in on a fight.',
+    intro: ['Across the river, a couple asks you to sit in on a talk that keeps going wrong.', 'One of them grew up where anger meant destructive rage. Their window for anger is narrow.', 'The other can sit with anger, but feeling shut out is hard for them.', 'A small disagreement. Within moments:'],
+    says: [['pa', 'Forget it! I’m done talking!'], ['pb', '…'], ['', 'One storms to the window. The other goes silent and stares at the table.']],
+    wins: [{ fig: 'pa', ans: 'above', name: 'The one who exploded' }, { fig: 'pb', ans: 'below', name: 'The one who went silent' }],
+    link: { ans: 'between', hint: 'Is the trouble inside one person, or between two?' },
+    tools: { ans: ['window', 'threads'], hint: 'Which tool is about space to settle, before any repair?' },
+    winHint: 'Look at each of them separately.',
+    book: {
+      win: 'One above, one below. One partner burst through a narrow anger window; the other, left feeling rejected, withdrew rigidly. Within moments both were outside their windows.',
+      link: 'Interpersonal: between people. Chaos or rigidity in a relationship means the link between them is blocked, and the blocks are usually found in both people.',
+      tools: 'The window first: give each other space to get back inside your windows. Then the threads: repair.',
+      soft: {}
+    },
+    say: { q: 'What do you say to them?', o: [
+      ['“Keep talking until you sort this out.”', 'Outside the window, the middle of the brain stops balancing things. Neither of them can stay open or caring right now.'],
+      ['“Let’s each take some space to get back into our windows. Then come back and repair.”', 'They step apart. As each one settles, the chaos and the rigidity ease. Then they come back to repair, and the connection returns.', 1],
+      ['“Let’s work out who started it.”', 'In the book, the blocks are usually in both people, so blame misses half of the picture.']] },
+    news: [
+      ['I had no idea', 'Windows can cascade. One person’s narrow window tips the other out of theirs, and within moments both are out.'],
+      ['Two tools, in order', 'The window (space to settle), then the threads (repair).'],
+      ['Where it started', 'Before the next argument: knowing about windows, partners can agree ahead of time to give each other space when one of them bursts out, then come back and repair.']] },
+
+  /* Liam: WBC-0178, WBC-0179, WBC-0177, WBC-0138, WBC-0143, WBC-0235; you first: WBC-0262 */
+  { id: 'liam', place: 'liam', round: 2, title: 'Liam’s house', who: 'Liam', fig: 'liam',
+    youLine: 'It’s hard for a child to stay calm when the adult beside them is upset. Check yourself before you step in.',
+    intro: ['Liam’s mom asks you over. It’s two days into fifth grade.', 'Ten-year-old Liam is so overwhelmed by homework that she finds him curled up under a bean bag chair.', 'He won’t take any help.'],
+    says: [['mom', 'He won’t even let me help him.'], ['liam', 'No! Leave me alone!'], ['', 'Suddenly he bolts out the door and runs.']],
+    wins: [{ fig: 'liam', ans: 'above', name: 'Liam' }],
+    link: { ans: 'vert', hint: 'What is his body doing?' },
+    tools: { ans: ['hand'], soft: ['plate'], hint: 'Which tool is about the lid flipping?' },
+    winHint: 'Curled up, then running. Look at the whole thing.',
+    book: {
+      win: 'Above. It looks frozen, but the book reads it as the downstairs overpowering the upstairs, pushing him toward the chaos bank.',
+      link: 'Vertical: body and head. His mom’s tries to reach his thinking upstairs didn’t work. Bringing in his body did.',
+      tools: 'The hand: his lid had flipped, so the body leads the way back. Moving calmed his alarm and handed control back upstairs.',
+      soft: { plate: 'Physical time helps on any day. Right now, though, the tool is the hand: his lid has flipped, and the body leads the way back.' }
+    },
+    say: { q: 'What do you tell his mom?', o: [
+      ['“Go and explain the homework to him, step by step.”', 'She had tried to reach his thinking upstairs. It didn’t work while his downstairs was in charge.'],
+      ['“Let him run. When he’s back, calm and fed, then help.”', 'He runs several blocks and comes home calm. Once he’s eaten, he says running as fast and as long as he could seemed like it would help, and it did. Now he’s ready for help with the homework.', 1],
+      ['“Tell him he can’t leave the table until it’s done.”', 'With his lid flipped he can’t steer his body and feelings or solve problems, and a command like that tends to make the downstairs fight back.']] },
+    news: [
+      ['I had no idea', 'Frozen can be chaos. Curled up under a bean bag looks shut down, but the book reads it as a flipped lid, and a few minutes of running is what calmed his alarm.'],
+      ['Check the basics', 'Before looking deeper, check whether a child is hungry, angry, lonely or tired. Liam came back calm and fed.']] },
+
+  /* The writer: PG-0871, PG-0872..0876, MT-0698, DM-2194, WBC-0279, YB-0435; you first: YB-0435, BS-0747;
+     State counts as close: a mood is a state (Chapter 12), and a passing mood can settle into a self-state (CC-0549, HPE-0967) */
+  { id: 'writer', place: 'study', round: 3, night: true, title: 'The study, at night', who: 'the writer', fig: 'writer',
+    youLine: 'A calm hub gives you room to notice what’s going on before you choose what to say.',
+    intro: ['Night. A lamp is on in the tall study by the old bridge.', 'A man who writes books asks you up. He’s been writing.'],
+    says: [['writer', 'I feel despairing, and I can’t shake it.']],
+    wins: [{ fig: 'writer', ans: 'below', name: 'The writer' }],
+    link: { ans: 'aware', soft: ['state'] },
+    tools: { ans: ['plane', 'sifter'], first2: ['sifter'] },
+    book: {
+      win: 'Below. A shut-down mood and feeling stuck are signs of the rigidity bank.',
+      link: 'Consciousness: the knowing, and what you know. The mood has filled the whole view: when the knowing isn’t told apart from what it knows, one strong feeling can seem like all of who we are.',
+      tools: 'The plane first: notice the mood and get curious about it. Then the sifter: look for the specific thoughts and pictures under it, and name them.',
+      soft: { state: 'Close: a heavy mood is a state, and in Chapter 12 the 3:30 mood lit up state. Siegel says a passing mood can even settle into a state that feels like who you are. The book’s guide starts from the hub, though, telling the knowing apart from the mood. That’s consciousness.' }
+    },
+    say: { q: 'What do you say?', o: [
+      ['“Some people are just sad people.”', 'That turns a passing state into who he is. The book’s move goes the other way: a feeling he has, seen from the hub.'],
+      ['“Let’s get curious about the mood. What thoughts and pictures are under it? Can you name them?”', 'He finds a friend whose father has just died, his own father, who is ill, and a disaster in the news. He names them: “I am sad. I feel helpless.” The peaks soften, the plateau lowers, and within moments he drops toward the plane, into something vast and free.', 1],
+      ['“Keep busy so you don’t notice it.”', 'Feelings we don’t notice still drive what we do, often in ways we wouldn’t choose.']] },
+    news: [
+      ['I had no idea', 'The writer is Dan Siegel himself. This is his own story, from a night when he was writing.'],
+      ['Two tools, in order', 'The plane (notice the mood, look for the peaks), then the sifter (name them).']] },
+
+  /* The friend (written for the book): MT-0698, CC-0110, BS-0832..0836, PG-0704, PG-0705, CC-0136, CC-0137 */
+  { id: 'friend', place: 'cafe', round: 3, night: true, ours: true, title: 'The café, at night', who: 'your neighbor', fig: 'nb',
+    youLine: 'Before helping with someone else’s rupture, start from your own receptive hub.',
+    intro: ['Last stop: the café. Your neighbor’s tea has gone cold.', 'Her close friend cancelled on her birthday dinner at the last minute, then acted as if it was nothing.', 'A week later, still no sorry.'],
+    says: [['nb', 'I keep replaying it. I’ve gone quiet with her. I’m not even angry anymore. I’m just stuck.']],
+    wins: [{ fig: 'nb', ans: 'below', name: 'Your neighbor' }],
+    link: { ans: 'between' },
+    tools: { ans: ['wheel', 'threads'] },
+    book: {
+      win: 'Below. Feeling stuck is a sign of the rigidity bank.',
+      link: 'Interpersonal: between people. The link between two friends is what broke.',
+      tools: 'The wheel first: when connection is blocked, start by looking at what’s going on inside you, from the receptive hub. Then the threads: reach out to reconnect.',
+      soft: {}
+    },
+    say: { q: 'What do you say to her?', o: [
+      ['“Wait for her to apologize first.”', 'Repair means someone moving toward the other. And owning our part and apologizing can be very hard because of shame. Her friend may be stuck too.'],
+      ['“When you’re ready, ask if it’s a good time and say you’d like to reconnect. Ask about her side first, then share yours with ‘I felt…’.”', 'She takes a breath. “I felt left out. I could start there.” Repair is hard and can hurt again, Siegel says, but it’s worth trying.', 1],
+      ['“Drop her. She’s shown who she is.”', 'Siegel retells a story about two former prisoners of war: holding on to resentment keeps you in prison.']] },
+    news: [
+      ['I had no idea', 'No apology? Shame may be in the way. Owning our part and apologizing can be very hard because of shame, and contributing to disconnection is simply part of being human.'],
+      ['If it never comes', 'Forgiveness, Siegel says, isn’t saying it was okay or giving the other person a gift. It’s for your own sake: accepting that something wrong happened, and letting go.'],
+      ['Two tools, in order', 'The wheel (look inside first, from the hub), then the threads (reach out).']] }
+];
+
+/* ---------- look-alikes: CC-0365, CC-0366, CC-0367, CC-0371; CC-0339; WBC-0142, WBC-0135, WBC-0138; CC-0526, CC-0524 ---------- */
+const LOOKS = [
+  { looks: 'Depressed', who: 'Stuart, 92, a lawyer. Since his wife went into hospital he has stopped seeing his family and buried himself in law books. His son is sure he’s depressed.',
+    seen: 'Disconnected. Siegel sensed disconnection, not depression: a life lived mostly from the left side, with little room for feeling. Through face games, poetry and, for the first time in 65 years of marriage, letting his wife rub his shoulders, Stuart came alive and asked to work on joy.' },
+  { looks: 'Caring help', who: 'A medical student gets a call: his former girlfriend’s mother, whom he’s close to, is dying. He asks careful questions about the cell type and the pathology reports.',
+    seen: 'A retreat into the left. This was Siegel himself, overwhelmed by feelings and helplessness, switching into “medical student mode”. She hung up: she needed his heart, not an encyclopedia.' },
+  { looks: 'The same tantrum', who: 'Two children scream and cry. From the outside, the two look exactly the same.',
+    seen: 'Two different tantrums. One is chosen: the child could stop in a second, so you hold a firm, calm limit. The other is a flipped lid: the child can’t stop, so you comfort first and talk later.' },
+  { looks: 'Stress', who: 'Before a big lecture, someone tells the speaker he must be so scared. His heart is racing.',
+    seen: 'Excitement. It was Siegel again: he said he felt excited to communicate, and if he messed up, he’d get to try again. The same body, read as excitement, energizes; read as dread, it brings dread.' }
+];
+const HUNCH = ['Guessing', 'Think so', 'Sure'];
+const FIRST = ['Give advice', 'Calm them down', 'Ask what happened', 'Fix it fast'];
+
+/* ---------- the town: places (x, z = centre of each building; fronts face +z) ---------- */
+const RIVER = (x) => 1.7 + 0.9 * Math.sin(x * 0.35);
+const PL = {
+  home: { x: -7, z: 5.2, w: 3.0, d: 2.4, h: 1.9, wall: 0xF3ECDD, roof: 0x1E4D47, name: 'Your house' },
+  pre: { x: -3.6, z: -4.8, w: 3.4, d: 2.4, h: 1.7, wall: 0xF0DDAE, roof: 0xC2603A, name: 'Preschool' },
+  office: { x: 3.6, z: -5.4, w: 2.6, d: 2.3, h: 2.5, wall: 0xCBD9DF, roof: 0x34425E, name: 'Counseling room' },
+  kitchen: { x: 8.6, z: -1.3, w: 3.0, d: 2.4, h: 1.9, wall: 0xE9E2D3, roof: 0x6E9C8E, name: 'The couple’s house' },
+  liam: { x: 1.2, z: 5.6, w: 3.0, d: 2.4, h: 1.9, wall: 0xF1E2CC, roof: 0xA8794F, name: 'Liam’s house' },
+  study: { x: -8.7, z: -3.0, w: 2.4, d: 2.2, h: 2.9, wall: 0xD9D0C1, roof: 0x1E4D47, name: 'The study' },
+  cafe: { x: 7.6, z: 5.8, w: 3.0, d: 2.3, h: 1.8, wall: 0xE9D3C4, roof: 0xC2603A, name: 'Café' }
+};
+const SQ = { x: -0.6, z: -1.6, name: 'Town square' };
+/* people: place, local x/z inside the room, size, colour */
+const FIGS = {
+  you_home: { p: 'home', x: 0.75, z: 0.25, s: 1, c: 0x1E4D47 },
+  max: { p: 'pre', x: 0.75, z: 0.05, s: 0.58, c: 0xD9A441 }, teacher: { p: 'pre', x: -0.95, z: -0.25, s: 1, c: 0x8F9C95 }, you_pre: { p: 'pre', x: 1.3, z: 0.35, s: 1, c: 0x1E4D47 },
+  amanda: { p: 'office', x: -0.45, z: 0.05, s: 0.8, c: 0x7C93A6 }, you_office: { p: 'office', x: 0.55, z: 0.15, s: 1, c: 0x1E4D47 },
+  pa: { p: 'kitchen', x: -0.75, z: 0.1, s: 1, c: 0xC39A72 }, pb: { p: 'kitchen', x: 0.3, z: -0.25, s: 1, c: 0x8E9C7A }, you_kitchen: { p: 'kitchen', x: 1.05, z: 0.4, s: 1, c: 0x1E4D47 },
+  liam: { p: 'liam', x: -0.7, z: 0.05, s: 0.7, c: 0x6F9AB4 }, mom: { p: 'liam', x: 0.35, z: -0.15, s: 1, c: 0xC48E6B }, you_liam: { p: 'liam', x: 1.05, z: 0.35, s: 1, c: 0x1E4D47 },
+  writer: { p: 'study', x: -0.35, z: -0.1, s: 1, c: 0x8C8F99 }, you_study: { p: 'study', x: 0.55, z: 0.3, s: 1, c: 0x1E4D47 },
+  nb: { p: 'cafe', x: -0.45, z: 0.05, s: 1, c: 0xB7836B }, you_cafe: { p: 'cafe', x: 0.55, z: 0.1, s: 1, c: 0x1E4D47 }
+};
+const figTop = (id) => 0.78 * FIGS[id].s;            /* head-top height */
+const youOf = (place) => 'you_' + place;
+
+/* ---------- what the scene draws, with or without 3D ---------- */
+const ST = {
+  cam: 'town', ayaw: 0, el: 0.95, zoom: 1,
+  night: 0, open: null, glow: null, labels: true,
+  packed: {}, hop: {},
+  mood: {}, hide: {}, at: {},
+  wins: [],             /* [{fig, pos, book}] a small window above a person's head */
+  link: null,           /* {fig, fig2, type, mend} */
+  stage: [], play: {},  /* tools shown in front of the open room, and their "show me" motion */
+  board: -1, flip: [0, 0, 0, 0],
+  car: null             /* {mode:'pick'|'recall', i, onUse} */
+};
+const X = { ready: false, layout() {}, turned: false, anchors: {} };
+let isDirty = true; const dirty = () => { isDirty = true; };
+
+/* ---------- small animations that run with or without 3D ---------- */
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+function playTool(id, dur = 1.6) { ST.play[id] = 0.001; tween(dur, (e) => { ST.play[id] = e >= 1 ? 0 : Math.max(0.001, e); dirty(); }); }
+let timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; } /* pauses stay with reduced motion: they're for reading */
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); $('#hint').style.opacity = 0; clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+
+/* ---------- the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss'), carEl = $('#car'), thEl = $('#thoughts');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+/* the carousel's tool sits above its info bar */
+function carRect() { const v = visibleRect(), bh = $('#carBar').offsetHeight || 150; return { x: v.x, y: v.y + 56, w: v.w, h: Math.max(90, v.h - bh - 70) }; }
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  Object.assign(carEl.style, { left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  const cr = carRect(); $('#carBig').style.height = (cr.y - v.y + cr.h) + 'px'; $('#carBig').style.paddingTop = '56px';
+  $('#carL').style.top = $('#carR').style.top = Math.max(60, (cr.y - v.y) + cr.h / 2 - 26) + 'px';
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------- the Words card ---------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } else if (ST.car) closeCar(); } });
+
+/* ---------- the carousel: your satchel, one big tool at a time ---------- */
+const carDots = $('#carDots'); carDots.innerHTML = TOOLS.map(() => '<i></i>').join('');
+function packedList() { return TOOLS.filter((t) => ST.packed[t.id]); }
+function carShow() {
+  const c = ST.car; if (!c) return; const t = TOOLS[c.i];
+  $('#carName').textContent = t.name; $('#carCh').textContent = `Chapter ${t.ch}: ${t.title}`;
+  $('#carLine').textContent = t.line; $('#carBig').innerHTML = ICON[t.id];
+  [...carDots.children].forEach((d, j) => d.classList.toggle('on', j === c.i));
+  const use = $('#carUse'), open = $('#carOpen');
+  use.hidden = c.mode !== 'pick'; use.textContent = c.useLabel || 'Use this tool';
+  open.hidden = c.mode === 'pick'; open.href = t.file; open.textContent = `Open Chapter ${t.ch}`;
+  playTool(t.id, 1.8); dirty();
+}
+function openCar(mode, opts = {}) {
+  ST.car = { mode, i: opts.i !== undefined ? opts.i : (ST.car ? ST.car.i : 0), onUse: opts.onUse || null, useLabel: opts.useLabel };
+  if (phone() && !panel.classList.contains('min')) { ST.car.shrunk = true; setMin(true); }
+  carEl.hidden = false; thEl.style.visibility = 'hidden'; $('#satbtn').setAttribute('aria-expanded', 'true');
+  placeOverlays(); carShow(); X.layout(); later(() => $('#carUse').hidden ? $('#carR').focus() : $('#carUse').focus(), 60);
+}
+function closeCar() { if (!ST.car) return; if (ST.car.shrunk) setMin(false); ST.car = null; carEl.hidden = true; thEl.style.visibility = ''; $('#satbtn').setAttribute('aria-expanded', 'false'); X.layout(); dirty(); }
+function carStep(d) { if (!ST.car) return; ST.car.i = (ST.car.i + d + TOOLS.length) % TOOLS.length; carShow(); }
+$('#carL').onclick = () => carStep(-1); $('#carR').onclick = () => carStep(1);
+$('#carClose').onclick = () => closeCar();
+$('#carUse').onclick = () => { const c = ST.car; if (!c) return; const id = TOOLS[c.i].id, fn = c.onUse; closeCar(); fn && fn(id); };
+$('#satbtn').onclick = () => { if (ST.car) closeCar(); else openCar('recall'); };
+carEl.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { carStep(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { carStep(1); e.preventDefault(); } });
+/* swipe works on the flat stand-in too */
+{ let sx = null; carEl.addEventListener('pointerdown', (e) => { if (e.target.closest('button,a')) return; sx = e.clientX; });
+  carEl.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) carStep(dx < 0 ? 1 : -1); }); }
+
+/* ---------- thoughts: buttons placed right over the scene ---------- */
+let TH = [];   /* [{el, at:'name of anchor', dx, dy}] */
+function clearThoughts() { thEl.innerHTML = ''; TH = []; }
+function thought(html, at, dx, dy, onclick, cls = '') {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'th ' + cls; b.innerHTML = html; b.onclick = onclick;
+  thEl.append(b); TH.push({ el: b, at, dx, dy, side: /\bwz\b/.test(cls), grp: /\blk\b/.test(cls) ? 'lk' : /\bwz\b/.test(cls) ? 'wz:' + at : null }); placeThoughts(); return b;
+}
+function bubble(text, at, you) { const b = document.createElement('div'); b.className = 'bub' + (you ? ' you' : ''); b.textContent = text; thEl.append(b); TH.push({ el: b, at, dx: you ? -20 : 18, dy: -62, bub: 1 }); placeThoughts(); return b; }
+function placeThoughts() {
+  const v = visibleRect();
+  /* on a phone without 3D the flat picture is small: the same choices sit in the lesson instead */
+  thEl.classList.toggle('off', !X.ready && phone());
+  const P = [];
+  for (const t of TH) {
+    const a = X.anchors[t.at] || flatAnchor(t.at);
+    if (!a) { t.el.style.display = 'none'; continue; }
+    t.el.style.display = '';
+    const w = t.el.offsetWidth, h = t.el.offsetHeight;
+    let x = a.x + t.dx, y = a.y + t.dy;
+    if (t.bub) { x = t.dx < 0 ? a.x - w - 6 : a.x + 10; y = a.y - h - 14; }
+    else x -= w / 2;
+    /* a thought beside a window flips to the other side rather than cover it */
+    if (t.side && (x + w > v.x + v.w - 6 || x < v.x + 6)) x = a.x - t.dx - w / 2;
+    P.push({ t, x, y, w, h });
+  }
+  /* thoughts that belong together move together, so keeping them on screen never stacks one on another */
+  const L = v.x + 6, Rr = v.x + v.w - 6, Tp = v.y + 60, Bt = v.y + v.h - 8, G = {};
+  P.forEach((p) => { if (p.t.grp) (G[p.t.grp] = G[p.t.grp] || []).push(p); });
+  for (const ps of Object.values(G)) {
+    const x0 = Math.min(...ps.map((p) => p.x)), x1 = Math.max(...ps.map((p) => p.x + p.w)), y0 = Math.min(...ps.map((p) => p.y)), y1 = Math.max(...ps.map((p) => p.y + p.h));
+    const sx = x0 < L ? L - x0 : x1 > Rr ? Rr - x1 : 0, sy = y0 < Tp ? Tp - y0 : y1 > Bt ? Bt - y1 : 0;
+    ps.forEach((p) => { p.x += sx; p.y += sy; });
+  }
+  P.forEach((p) => { const x = clamp(p.x, L, Rr - p.w), y = clamp(p.y, Tp, Bt - p.h); p.t.el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; });
+}
+/* without 3D, the anchors sit on the flat picture */
+function flatAnchor(name) {
+  const v = visibleRect(), cx = v.x + v.w / 2, cy = v.y + v.h * 0.62;
+  const m = /^(fig|win|head):(.+)$/.exec(name); if (!m) return { x: cx, y: cy };
+  const list = flatPeople(), i = Math.max(0, list.indexOf(m[2])), n = Math.max(1, list.length);
+  const x = v.x + v.w * (n === 1 ? 0.5 : 0.3 + 0.4 * i / (n - 1));
+  if (m[1] === 'win') return { x, y: v.y + v.h * 0.36 };
+  if (m[1] === 'head') return { x, y: v.y + v.h * 0.5 };
+  return { x, y: cy };
+}
+
+/* ---------- flat stand-in: the town from above, or the open room, shown while 3D loads or for good if it can't run ---------- */
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D town here, so this is a flat picture of it. Every step still works: tap the buttons in the picture or in the lesson.</p><svg id="fsvg" viewBox="0 0 400 300" role="img" aria-label="A flat picture of the town, or of the room you're in"></svg>`;
+const fsvg = $('#fsvg');
+const hex = (n) => '#' + n.toString(16).padStart(6, '0');
+let curPeople = [];
+function flatPeople() { return curPeople; }
+function drawFlat() {
+  const night = ST.night > 0.5, ink = night ? '#E9EEF2' : '#1B2422', soft = night ? '#AEB9C6' : '#47524F';
+  sceneEl.classList.toggle('night', night);
+  let h = '';
+  if (!ST.open) {
+    /* the town from above: x -13..13, z -8..8 mapped onto 400 x 300 */
+    const mx = (x) => 200 + x * 14.5, mz = (z) => 150 + z * 16;
+    let d = ''; for (let x = -13; x <= 13; x += 0.5) d += (x === -13 ? 'M' : 'L') + mx(x).toFixed(1) + ' ' + mz(RIVER(x)).toFixed(1);
+    h += `<rect x="4" y="12" width="392" height="276" rx="18" fill="${night ? '#1F2E45' : '#DCE6E0'}"/>`;
+    h += `<path d="${d}" fill="none" stroke="${night ? '#33507A' : '#86AFBD'}" stroke-width="16" stroke-linecap="round"/>`;
+    for (const [k, p] of Object.entries(PL)) {
+      const g = ST.glow === k;
+      h += `<rect x="${mx(p.x - p.w / 2)}" y="${mz(p.z - p.d / 2)}" width="${p.w * 14.5}" height="${p.d * 16}" rx="4" fill="${hex(p.wall)}" stroke="${g ? '#C2603A' : hex(p.roof)}" stroke-width="${g ? 4 : 2}"/>`;
+      if (ST.labels) h += `<text x="${mx(p.x)}" y="${mz(p.z + p.d / 2) + 13}" text-anchor="middle" font-size="11" font-weight="700" fill="${g ? '#C2603A' : ink}" font-family="Atkinson Hyperlegible, sans-serif">${esc(p.name)}</text>`;
+    }
+    h += `<circle cx="${mx(SQ.x)}" cy="${mz(SQ.z)}" r="16" fill="${night ? '#2A3B55' : '#F1EBDF'}" stroke="${soft}"/>`;
+    if (ST.labels) h += `<text x="${mx(SQ.x)}" y="${mz(SQ.z) + 30}" text-anchor="middle" font-size="11" fill="${soft}" font-family="Atkinson Hyperlegible, sans-serif">Town square</text>`;
+  } else {
+    const P = PL[ST.open];
+    h += `<rect x="6" y="16" width="388" height="272" rx="16" fill="${night ? '#1F2E45' : hex(P.wall)}" stroke="${hex(P.roof)}" stroke-width="3"/>`;
+    h += `<text x="200" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="${night ? '#F6F1E7' : '#1E4D47'}" font-family="Alegreya, Georgia, serif">${esc(P.name)}</text>`;
+    const ppl = curPeople, n = ppl.length;
+    ppl.forEach((id, i) => {
+      const x = n === 1 ? 200 : 120 + 160 * i / (n - 1), f = FIGS[id], r = 16 + 10 * f.s;
+      const mood = ST.mood[id] || 'calm', col = mood === 'hot' ? '#C2603A' : mood === 'cold' ? '#9AA3A0' : hex(f.c);
+      if (ST.hide[id]) return;
+      h += `<circle cx="${x}" cy="${200 - r}" r="${r}" fill="${col}"/><circle cx="${x}" cy="${200 - 2 * r - 12}" r="${r * 0.55}" fill="${col}"/>`;
+      h += `<text x="${x}" y="226" text-anchor="middle" font-size="12" fill="${night ? '#E9EEF2' : '#1B2422'}" font-family="Atkinson Hyperlegible, sans-serif">${esc(figName(id))}</text>`;
+      const w = ST.wins.find((q) => q.fig === id);
+      if (w) {
+        const wx = x - 16, wy = 58, by = { above: wy - 8, inside: wy + 24, below: wy + 58, null: null };
+        h += `<rect x="${wx}" y="${wy}" width="32" height="46" rx="2" fill="${night ? '#2A3B55' : '#F6F1E7'}" stroke="#1E4D47" stroke-width="3"/>`;
+        if (w.pos) h += `<circle cx="${x}" cy="${by[w.pos]}" r="6" fill="#C2603A"/>`;
+        if (w.book && w.book !== w.pos) h += `<circle cx="${x}" cy="${by[w.book]}" r="7" fill="none" stroke="#C2603A" stroke-width="2" stroke-dasharray="3 2"/>`;
+      }
+    });
+    if (ST.link) h += `<text x="200" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#C2603A" font-family="Atkinson Hyperlegible, sans-serif">Link not working: ${esc(LINK[ST.link.type].name)}${ST.link.mend > 0.5 ? ' (linking again)' : ''}</text>`;
+    if (ST.stage.length) h += `<text x="200" y="272" text-anchor="middle" font-size="13" fill="${night ? '#E9EEF2' : '#1E4D47'}" font-family="Atkinson Hyperlegible, sans-serif">Tools: ${esc(ST.stage.map((t) => TOOL[t].name).join(', then '))}</text>`;
+  }
+  fsvg.innerHTML = h;
+}
+function figName(id) { return id.startsWith('you_') ? 'You' : ({ max: 'Max', teacher: 'Teacher', amanda: 'Amanda', pa: 'Partner', pb: 'Partner', liam: 'Liam', mom: 'Mom', writer: 'Writer', nb: 'Neighbor' })[id] || ''; }
+
+/* ================= the 3D town ================= */
+const CAMS = { town: { t: [0, 0, 0.8], yaw: 0, el: 0.95, r: 10.6 }, square: { t: [SQ.x, 0.95, SQ.z + 0.2], yaw: 0, el: 0.22, r: 1.55 } };
+for (const [k, p] of Object.entries(PL)) CAMS[k] = { t: [p.x, k === 'study' ? 1.0 : 0.78, p.z + p.d / 2 - 0.35], yaw: 0, el: 0.3, r: k === 'home' ? 1.95 : 1.75 };
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const T = THREE, cv = $('#gl'); let R;
+  try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+  R.autoClear = false;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, 0.05, 200);
+  const hemi = new T.HemisphereLight(0xffffff, 0xcfc6b2, 1.7); scene.add(hemi);
+  const sun = new T.DirectionalLight(0xffffff, 1.3); sun.position.set(-6, 14, 9); scene.add(sun);
+  const gm = new T.DataTexture(new Uint8Array([160, 160, 160, 255, 212, 212, 212, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = T.NearestFilter; gm.needsUpdate = true;
+  const toon = (c, o = {}) => new T.MeshToonMaterial(Object.assign({ color: c, gradientMap: gm }, o));
+  const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return b; };
+  const cyl = (rt, rb, h, m, x = 0, y = 0, z = 0, seg = 20) => { const c = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg), m); c.position.set(x, y, z); return c; };
+
+  /* ---------- ground, river, bridges, paths ---------- */
+  const groundM = toon(0xDCE6E0), pathM = toon(0xF1EBDF), waterM = toon(0x86AFBD), bridgeM = toon(0xA8794F), stoneM = toon(0xE3DCCB);
+  const ground = cyl(14, 14.2, 0.3, groundM, 0, -0.15, 0.6, 72); scene.add(ground);
+  {
+    const sh = new T.Shape(), top = [], bot = [];
+    for (let x = -13.6; x <= 13.6; x += 0.4) { top.push([x, RIVER(x) + 0.72]); bot.push([x, RIVER(x) - 0.72]); }
+    sh.moveTo(...top[0]); top.forEach((p) => sh.lineTo(...p)); bot.reverse().forEach((p) => sh.lineTo(...p));
+    const g = new T.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: false }); g.rotateX(Math.PI / 2);
+    const water = new T.Mesh(g, waterM); water.position.y = 0.035; scene.add(water);
+  }
+  [-3.2, 4.6].forEach((bx) => { const z = RIVER(bx); const b = new T.Group(); b.position.set(bx, 0, z); b.add(box(0.9, 0.08, 2.0, bridgeM, 0, 0.12, 0)); b.add(box(0.06, 0.22, 2.0, bridgeM, -0.43, 0.24, 0)); b.add(box(0.06, 0.22, 2.0, bridgeM, 0.43, 0.24, 0)); scene.add(b); });
+  const path = (x1, z1, x2, z2) => { const dx = x2 - x1, dz = z2 - z1, L = Math.hypot(dx, dz); const p = box(0.55, 0.02, L, pathM, (x1 + x2) / 2, 0.012, (z1 + z2) / 2); p.rotation.y = Math.atan2(dx, dz); scene.add(p); };
+  path(SQ.x, SQ.z, -3.2, RIVER(-3.2) - 1); path(-3.2, RIVER(-3.2) + 1, -7, 3.9); path(-3.2, RIVER(-3.2) + 1, 1.2, 4.3);
+  path(SQ.x, SQ.z, 4.6, RIVER(4.6) - 1); path(4.6, RIVER(4.6) + 1, 7.6, 4.6); path(SQ.x, SQ.z, -3.6, -3.55); path(SQ.x, SQ.z, 3.6, -4.2); path(SQ.x, SQ.z, -8.7, -1.85); path(4.6, RIVER(4.6) - 1, 8.6, -0.05);
+  const sq = cyl(1.45, 1.45, 0.03, stoneM, SQ.x, 0.016, SQ.z, 48); scene.add(sq);
+
+  /* trees and street lamps */
+  const leafM = toon(0x6E9C8E), trunkM = toon(0x8A6A4F), postM = toon(0x34425E);
+  [[-11, 2.5], [-10.5, -6], [-5.8, 1.2], [-1.8, -6.8], [6.2, -6.5], [11.2, 3.2], [10.8, -5], [-4.6, 7.3], [4.4, 7.6], [-11.6, 6.6], [3.4, 2.8]].forEach(([x, z], i) => {
+    const t = new T.Group(); t.position.set(x, 0, z); t.add(cyl(0.07, 0.09, 0.5, trunkM, 0, 0.25, 0, 8));
+    const c = new T.Mesh(new T.ConeGeometry(0.45 + (i % 3) * 0.08, 1.0, 10), leafM); c.position.y = 0.95; t.add(c); scene.add(t);
+  });
+  const bulbM = toon(0xF3E6C4, { emissive: 0x000000 }), lamps = [];
+  [[-2.2, -0.2], [1.6, -2.9], [-5.2, 3.2], [3.0, 4.1], [6.4, 1.0], [-6.4, -2.4]].forEach(([x, z]) => { const l = new T.Group(); l.position.set(x, 0, z); l.add(cyl(0.03, 0.04, 1.1, postM, 0, 0.55, 0, 8)); const b = new T.Mesh(new T.SphereGeometry(0.09, 12, 8), bulbM); b.position.y = 1.14; l.add(b); scene.add(l); lamps.push(b); });
+
+  /* ---------- buildings: walls, a front wall that fades, a gabled roof, lit windows ---------- */
+  const B = {}, glassM = toon(0xF6F1E7, { emissive: 0x000000 }), doorM = toon(0x6B4A33);
+  for (const [k, p] of Object.entries(PL)) {
+    const g = new T.Group(); g.position.set(p.x, 0, p.z); scene.add(g);
+    const wallM = toon(p.wall), frontM = toon(p.wall, { transparent: true }), roofM = toon(p.roof), floorM = toon(0xEDE5D6);
+    const th = 0.08, W = p.w, D = p.d, H = p.h;
+    g.add(box(W, 0.04, D, floorM, 0, 0.02, 0));
+    g.add(box(W, H, th, wallM, 0, H / 2, -D / 2 + th / 2));
+    g.add(box(th, H, D, wallM, -W / 2 + th / 2, H / 2, 0)); g.add(box(th, H, D, wallM, W / 2 - th / 2, H / 2, 0));
+    const front = new T.Group(); g.add(front);
+    front.add(box(W, H, th, frontM, 0, H / 2, D / 2 - th / 2));
+    const door = box(0.42, 0.85, 0.03, toon(0x6B4A33, { transparent: true }), W * 0.28, 0.43, D / 2 + 0.005); front.add(door);
+    const wins = [];
+    [-0.25, 0.25].forEach((fx) => { const w = box(0.36, 0.34, 0.03, toon(0xF6F1E7, { transparent: true, emissive: 0x000000 }), -W * 0.22 + fx * 0.9, H * 0.62, D / 2 + 0.005); front.add(w); wins.push(w); });
+    [-1, 1].forEach((sd) => { const w = box(0.03, 0.34, 0.4, glassM.clone(), sd * (W / 2 + 0.005), H * 0.6, 0); g.add(w); wins.push(w); });
+    const rs = new T.Shape(); rs.moveTo(-W / 2 - 0.15, 0); rs.lineTo(W / 2 + 0.15, 0); rs.lineTo(0, 0.75); rs.lineTo(-W / 2 - 0.15, 0);
+    const rg = new T.ExtrudeGeometry(rs, { depth: D + 0.25, bevelEnabled: false }); rg.translate(0, 0, -(D + 0.25) / 2);
+    const roof = new T.Mesh(rg, roofM); roof.position.y = H; g.add(roof);
+    const inside = new T.Group(); g.add(inside);
+    g.traverse((o) => { if (o.isMesh) o.userData.place = k; });
+    B[k] = { g, front, frontM, door, wins, roof, roofM, inside, op: 1, glow: 0 };
+  }
+  /* interiors: a few props from each story */
+  const wood = toon(0xB98E66), cream = toon(0xFBF8F1), clayM = toon(0xC2603A), sageM = toon(0x6E9C8E), navyM = toon(0x34425E);
+  const table = (grp, x, z, w, d, h) => { grp.add(box(w, 0.05, d, wood, x, h, z)); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => grp.add(box(0.04, h, 0.04, wood, x + a * (w / 2 - 0.05), h / 2, z + b * (d / 2 - 0.05)))); };
+  const chair = (grp, x, z, s = 1) => { grp.add(box(0.3 * s, 0.04, 0.3 * s, wood, x, 0.28 * s, z)); grp.add(box(0.3 * s, 0.32 * s, 0.04, wood, x, 0.44 * s, z - 0.14 * s)); };
+  { /* your house: the shelf and the satchel */
+    const I = B.home.inside; I.add(box(1.7, 1.55, 0.06, wood, -0.45, 0.8, -1.05));
+    [0.42, 0.86, 1.3].forEach((y) => I.add(box(1.7, 0.04, 0.32, wood, -0.45, y, -0.9)));
+  }
+  { const I = B.pre.inside; table(I, -0.85, -0.1, 0.8, 0.5, 0.32); chair(I, -0.85, 0.35, 0.8);
+    const p1 = box(0.16, 0.006, 0.2, cream, -0.95, 0.35, -0.12); p1.rotation.y = 0.3; I.add(p1); const p2 = box(0.15, 0.006, 0.2, cream, -0.74, 0.35, -0.05); p2.rotation.y = -0.4; I.add(p2);
+    const cr = cyl(0.012, 0.012, 0.12, clayM, -0.6, 0.36, -0.2, 6); cr.rotation.z = Math.PI / 2; I.add(cr);
+    table(I, 0.95, -0.7, 0.7, 0.4, 0.55); chair(I, 0.55, -0.25, 0.8); chair(I, 1.25, -0.25, 0.8); }
+  { const I = B.office.inside; I.add(cyl(0.7, 0.7, 0.01, toon(0xC9B28E), 0, 0.03, 0, 32));
+    [[-0.8, 0.2], [0.85, 0.25]].forEach(([x, z]) => { I.add(box(0.48, 0.3, 0.45, sageM, x, 0.17, z - 0.05)); I.add(box(0.48, 0.35, 0.1, sageM, x, 0.45, z - 0.25)); });
+    I.add(cyl(0.12, 0.09, 0.22, clayM, 0.95, 0.11, -0.8)); const pl = new T.Mesh(new T.SphereGeometry(0.2, 12, 10), sageM); pl.position.set(0.95, 0.38, -0.8); I.add(pl); }
+  { const I = B.kitchen.inside; table(I, -0.15, -0.55, 0.95, 0.55, 0.45); chair(I, -0.45, -0.1, 0.9); chair(I, 0.2, -0.1, 0.9);
+    I.add(box(0.9, 0.5, 0.45, toon(0xE3DCCB), 1.0, 0.25, -0.85)); I.add(box(0.5, 0.45, 0.02, toon(0xF6F1E7), -0.9, 1.15, -1.15)); }
+  { const I = B.liam.inside; table(I, 0.55, -0.75, 0.9, 0.45, 0.5); [[0.4, -0.75], [0.62, -0.7]].forEach(([x, z], i) => { const p = box(0.18, 0.006, 0.24, cream, x, 0.53 + i * 0.006, z); p.rotation.y = i * 0.4; I.add(p); });
+    const bag = new T.Mesh(new T.SphereGeometry(0.42, 20, 14), toon(0xB4543A)); bag.scale.set(1, 0.55, 1); bag.position.set(-0.85, 0.2, -0.35); I.add(bag); }
+  { const I = B.study.inside; table(I, -0.25, -0.65, 0.95, 0.5, 0.55); I.add(box(0.35, 1.6, 0.3, wood, 0.9, 0.8, -0.85));
+    [0, 1, 2].forEach((i) => I.add(box(0.2, 0.006, 0.26, cream, -0.4 + i * 0.05, 0.58 + i * 0.008, -0.62)));
+    I.add(cyl(0.015, 0.015, 0.35, navyM, 0.05, 0.75, -0.75, 6)); const shade = new T.Mesh(new T.ConeGeometry(0.12, 0.12, 16, 1, true), toon(0xC89B45, { side: T.DoubleSide })); shade.position.set(0.05, 0.94, -0.75); I.add(shade);
+    const bulb = new T.Mesh(new T.SphereGeometry(0.04, 10, 8), bulbM); bulb.position.set(0.05, 0.9, -0.75); I.add(bulb); lamps.push(bulb); }
+  { const I = B.cafe.inside; [[-0.1, -0.2], [0.95, -0.55]].forEach(([x, z]) => { I.add(cyl(0.28, 0.28, 0.04, wood, x, 0.5, z)); I.add(cyl(0.03, 0.03, 0.5, navyM, x, 0.25, z, 8)); });
+    I.add(cyl(0.04, 0.035, 0.07, cream, -0.2, 0.56, -0.2, 12)); I.add(cyl(0.04, 0.035, 0.07, cream, 0.02, 0.56, -0.25, 12));
+    I.add(box(1.2, 0.6, 0.35, toon(0xA8794F), -0.6, 0.3, -0.85)); chair(I, 0.35, -0.75, 0.9); }
+
+  /* ---------- people: faceless wooden figures ---------- */
+  const F = {};
+  for (const [id, f] of Object.entries(FIGS)) {
+    const P = PL[f.p], g = new T.Group(); B[f.p].inside.add(g); g.position.set(f.x, 0.04, f.z);
+    const m = toon(f.c), s = f.s;
+    const body = new T.Mesh(new T.CapsuleGeometry(0.13 * s, 0.34 * s, 6, 14), m); body.position.y = 0.3 * s; g.add(body);
+    const head = new T.Mesh(new T.SphereGeometry(0.12 * s, 18, 14), m); head.position.y = 0.68 * s; g.add(head);
+    F[id] = { g, m, body, head, base: new T.Color(f.c), s, x: f.x, z: f.z, place: f.p };
+  }
+  const satchel = new T.Group(); satchel.position.set(0.2, 0.04, 0.45); B.home.inside.add(satchel);
+  { const m = toon(0x8A5A3B); const bg = box(0.42, 0.3, 0.2, m, 0, 0.15, 0); satchel.add(bg); const strap = new T.Mesh(new T.TorusGeometry(0.16, 0.018, 6, 20, Math.PI), m); strap.position.y = 0.3; satchel.add(strap); satchel.add(box(0.42, 0.04, 0.22, toon(0x6B4A33), 0, 0.31, 0.0)); }
+
+  /* ---------- the eleven tools: on the shelf at home, and on the case stage ---------- */
+  const shelfT = {}, stageT = {};
+  TOOLS.forEach((t, i) => {
+    const g = buildTool(T, t.id); g.scale.setScalar(0.3); const row = i < 4 ? 0 : i < 8 ? 1 : 2, col = i < 4 ? i : i < 8 ? i - 4 : i - 8;
+    g.position.set(-1.05 + col * 0.4 + (row === 2 ? 0.2 : 0), [0.44, 0.88, 1.32][row], -0.9); B.home.inside.add(g);
+    g.userData.home = g.position.clone(); shelfT[t.id] = g;
+  });
+  function stageTool(id) { if (!stageT[id]) { const g = buildTool(T, id); g.scale.setScalar(0.001); scene.add(g); stageT[id] = g; } return stageT[id]; }
+  /* small windows above people's heads */
+  const winT = {};
+  function winFor(id) { if (!winT[id]) { const g = buildTool(T, 'window'); g.scale.setScalar(0.001); scene.add(g); const ring = new T.Mesh(new T.TorusGeometry(0.1, 0.018, 8, 24), toon(0xC2603A)); ring.visible = false; g.add(ring); g.userData.ring = ring; winT[id] = g; } return winT[id]; }
+  /* the link that isn't working, shown on a person */
+  const linkG = new T.Group(); scene.add(linkG); let linkKey = '';
+  function buildLink() {
+    while (linkG.children.length) linkG.remove(linkG.children[0]);
+    const L = ST.link; if (!L) return; const s = FIGS[L.fig].s;
+    if (L.type === 'vert') { for (let i = 0; i < 5; i++) { const b = new T.Mesh(new T.SphereGeometry(0.028 * s + 0.01, 10, 8), toon(i === 2 ? 0xC2603A : 0x1E4D47)); b.userData.i = i; linkG.add(b); } }
+    else if (L.type === 'bi') { [-1, 1].forEach((sd) => { const h = new T.Mesh(new T.SphereGeometry(0.15 * s, 18, 12, sd < 0 ? -Math.PI / 2 : Math.PI / 2, Math.PI), toon(sd < 0 ? 0xB9CFC5 : 0xE3C79C, { side: T.DoubleSide, transparent: true, opacity: 0.9 })); h.userData.sd = sd; linkG.add(h); }); }
+    else if (L.type === 'aware') { const r = new T.Mesh(new T.TorusGeometry(0.24 * s, 0.012, 6, 40), toon(0xC2603A)); r.rotation.x = Math.PI / 2; r.userData.ring = 1; linkG.add(r); const pt = new T.Mesh(new T.SphereGeometry(0.06, 12, 10), toon(0xC2603A, { emissive: 0x5a2410 })); pt.userData.pt = 1; linkG.add(pt); }
+    else if (L.type === 'mem' || L.type === 'story') { for (let i = 0; i < 4; i++) { const t = box(0.08, 0.08, 0.02, toon([0xC89B45, 0xC2603A, 0x6E9C8E, 0x4E7894][i]), 0, 0, 0); t.userData.i = i; linkG.add(t); } if (L.type === 'story') { const fr = new T.Mesh(new T.TorusGeometry(0.14, 0.012, 4, 4), toon(0xA8794F)); fr.rotation.z = Math.PI / 4; fr.userData.fr = 1; linkG.add(fr); } }
+    else if (L.type === 'between') { [0x1E4D47, 0xC2603A, 0x6E9C8E].forEach((c, i) => { const t = new T.Mesh(new T.CylinderGeometry(0.012, 0.012, 1, 6), toon(c)); t.userData.i = i; t.userData.th = 1; linkG.add(t); const t2 = t.clone(); t2.userData = { i, th: 2 }; linkG.add(t2); }); }
+  }
+  /* the look-alikes board in the square */
+  const board = new T.Group(); board.position.set(SQ.x, 0, SQ.z - 0.3); scene.add(board);
+  board.add(box(0.06, 1.5, 0.06, postM, -1.1, 0.75, 0)); board.add(box(0.06, 1.5, 0.06, postM, 1.1, 0.75, 0)); board.add(box(2.3, 0.95, 0.05, wood, 0, 1.0, -0.02));
+  function cardTex(top, word, back) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 320; const g = c.getContext('2d');
+    g.fillStyle = back ? '#1E4D47' : '#FBF8F1'; g.fillRect(0, 0, 256, 320); g.strokeStyle = '#C2603A'; g.lineWidth = 8; g.strokeRect(6, 6, 244, 308);
+    g.fillStyle = back ? '#DCE6E0' : '#47524F'; g.font = '700 26px "Atkinson Hyperlegible", Arial, sans-serif'; g.textAlign = 'center'; g.fillText(top, 128, 70);
+    g.fillStyle = back ? '#F6F1E7' : '#1E4D47'; g.font = '700 40px Alegreya, Georgia, serif';
+    const words = word.split(' '); let y = 160 - (words.length - 1) * 24; words.forEach((w) => { g.fillText(w, 128, y); y += 50; });
+    const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; return tx;
+  }
+  const BACKW = ['Disconnected', 'A retreat', 'Two kinds', 'Excitement'];
+  const cards = LOOKS.map((L, i) => {
+    const g = new T.Group(); g.position.set(-0.78 + i * 0.52, 1.0, 0.04); board.add(g);
+    const f = new T.Mesh(new T.PlaneGeometry(0.44, 0.55), new T.MeshBasicMaterial({ map: cardTex('Looks like', L.looks) })); g.add(f);
+    const b = new T.Mesh(new T.PlaneGeometry(0.44, 0.55), new T.MeshBasicMaterial({ map: cardTex('The book saw', BACKW[i], 1) })); b.rotation.y = Math.PI; g.add(b);
+    return g;
+  });
+  document.fonts && document.fonts.ready.then(() => cards.forEach((g, i) => { g.children[0].material.map = cardTex('Looks like', LOOKS[i].looks); g.children[1].material.map = cardTex('The book saw', BACKW[i], 1); }));
+
+  /* ---------- the carousel: its own little scene ---------- */
+  const carScene = new T.Scene(); carScene.add(new T.HemisphereLight(0xffffff, 0xcfc6b2, 1.8)); const cs = new T.DirectionalLight(0xffffff, 1.2); cs.position.set(-3, 6, 6); carScene.add(cs);
+  const carCam = new T.PerspectiveCamera(34, 1, 0.05, 50); carCam.position.set(0, 1.25, 5.6); carCam.lookAt(0, 0.55, 2.4);
+  const ringG = new T.Group(); carScene.add(ringG); const RAD = 2.4, carT = [];
+  TOOLS.forEach((t, i) => { const a = i / TOOLS.length * Math.PI * 2, w = new T.Group(); w.position.set(Math.sin(a) * RAD, 0, Math.cos(a) * RAD); const g = buildTool(T, t.id); w.add(g); ringG.add(w); carT.push({ w, g }); });
+  let ringA = 0;
+
+  function theme() {
+    const d = isDark();
+    groundM.color.set(d ? 0x1A302C : 0xDCE6E0); pathM.color.set(d ? 0x2A3D3A : 0xF1EBDF); stoneM.color.set(d ? 0x2A3D3A : 0xE3DCCB);
+  }
+  theme();
+
+  /* ---------- labels: place names, and the next place ---------- */
+  const labRoot = $('#labels'), labEls = {}, wp = new T.Vector3();
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function drawLabels(vr) {
+    for (const k in labEls) labEls[k].style.display = 'none';
+    if (ST.car) return;
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [];
+    if (!ST.open) {
+      for (const [k, p] of Object.entries(PL)) { const g = ST.glow === k; if (ST.labels || g) L.push([k, g ? (ST.labels ? 'Next: ' + p.name : 'Next') : p.name, g ? 'here' : 'place', wp.set(p.x, p.h + 0.95, p.z).clone()]); }
+      if (ST.labels) L.push(['sq', SQ.name, 'note', wp.set(SQ.x, 1.75, SQ.z - 0.3).clone()]);
+    }
+    const placed = [];
+    for (const [key, txt, cls, pos] of L) {
+      const p = pos.project(cam); if (p.z > 1) continue;
+      const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H; if (x < vr.x - 30 || x > vr.x + vr.w + 30) continue;
+      const e = lab(key); e.className = 'lab ' + cls; e.textContent = txt; e.style.display = 'block';
+      const w = e.offsetWidth, h = e.offsetHeight; let px = clamp(x - w / 2, vr.x + 4, vr.x + vr.w - w - 4), py = clamp(y - h / 2, vr.y + 58, vr.y + vr.h - h - 6);
+      for (let k = 0; k < 6; k++) { let hit = false; for (const r of placed) if (px < r.x + r.w + 3 && px + w + 3 > r.x && py < r.y + r.h + 2 && py + h + 2 > r.y) { py = r.y + r.h + 3; hit = true; } if (!hit) break; }
+      placed.push({ x: px, y: py, w, h }); e.style.transform = `translate(${px}px,${py}px)`;
+    }
+  }
+
+  /* ---------- picking: tap the lit building to walk there; drag to turn; pinch or scroll to zoom ---------- */
+  const ray = new T.Raycaster(), ndc = new T.Vector2();
+  function placeAt(e) {
+    const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam);
+    const h = ray.intersectObjects(Object.values(B).map((b) => b.g), true)[0]; return h ? h.object.userData.place : null;
+  }
+  let drag = null, pend = null; const ptrs = new Map(); let pinch = null;
+  cv.addEventListener('pointerdown', (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; pend = null; return; }
+    pend = { x: e.clientX, y: e.clientY, moved: false }; if (!ST.car) drag = { x: e.clientX, y: e.clientY };
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2 && !ST.car) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) ST.zoom = clamp(pinch.z * pinch.d / d, 0.5, 2.2); turned(); return; }
+    if (pend && Math.hypot(e.clientX - pend.x, e.clientY - pend.y) > 6) pend.moved = true;
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    ST.ayaw -= dx * 0.0065; ST.el = clamp(ST.el + dy * 0.004, 0.06, 1.4); turned();
+  });
+  const endPtr = (e) => {
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null;
+    if (pend && !ptrs.size && e.type === 'pointerup') {
+      const dx = e.clientX - pend.x;
+      if (ST.car) { if (Math.abs(dx) > 40) carStep(dx < 0 ? 1 : -1); else if (!pend.moved) playTool(TOOLS[ST.car.i].id, 1.8); }
+      else if (!pend.moved) { const k = placeAt(e); if (k && k === ST.glow && !nextBtn.disabled) nextBtn.click(); else if (k && !ST.open) caption(`<b>${esc(PL[k].name)}</b>`, 2200); }
+    }
+    if (!ptrs.size) { drag = null; pend = null; }
+  };
+  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+  cv.addEventListener('wheel', (e) => { if (ST.car) return; e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 1.08 : 0.92), 0.5, 2.2); turned(); }, { passive: false });
+  cv.addEventListener('keydown', (e) => {
+    if (ST.car) { if (e.key === 'ArrowLeft') { carStep(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { carStep(1); e.preventDefault(); } return; }
+    const k = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key]; if (k) { ST.ayaw += k; turned(); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { ST.el = clamp(ST.el + (e.key === 'ArrowUp' ? 0.06 : -0.06), 0.06, 1.4); turned(); e.preventDefault(); }
+    if (e.key === '+' || e.key === '=') { ST.zoom = clamp(ST.zoom * 0.9, 0.5, 2.2); e.preventDefault(); }
+    if (e.key === '-') { ST.zoom = clamp(ST.zoom * 1.1, 0.5, 2.2); e.preventDefault(); }
+  });
+
+  /* ---------- camera: keep things inside the part of the screen the panel leaves free ---------- */
+  let vfov = 40;
+  function wantFov(vr) { const H = Math.max(1, sceneEl.clientHeight); return clamp(2 * Math.atan(Math.tan(20 * D2R) * H / vr.h) / D2R, 20, 150); }
+  function fitDist(r, vr) { const tv = Math.tan(20 * D2R), half = Math.min(20 * D2R, Math.atan(tv * vr.w / vr.h)); return r / Math.sin(half); }
+  function offsetCam(c, vr, fov) { const W = sceneEl.clientWidth, H = sceneEl.clientHeight; c.aspect = W / H; c.fov = fov; c.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H); c.updateProjectionMatrix(); }
+  function fit() { const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return; R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false); offsetCam(cam, visibleRect(), vfov); placeOverlays(); }
+  X.layout = () => { vfov = wantFov(visibleRect()); fit(); };
+  new ResizeObserver(() => X.layout()).observe(sceneEl); new ResizeObserver(() => X.layout()).observe(panel);
+  const camT = new T.Vector3(...CAMS.town.t), camPos = new T.Vector3(0, 8, 9), tmp = new T.Vector3(), tmp2 = new T.Vector3();
+  let smAy = ST.ayaw, smEl = ST.el, smZ = 1, smR = CAMS.town.r;
+
+  /* ---------- the frame ---------- */
+  let lastT = performance.now(), darkSeen = isDark(), nightS = 0;
+  const GREY = new T.Color(0x9AA3A0), CLAY = new T.Color(0xC2603A), col = new T.Color();
+  function figWorld(id, out) { const f = F[id]; f.g.getWorldPosition(out); return out; }
+  function frameFn(now, manual, quiet) {
+    if (X.paused && !manual) return;
+    const dt = clamp((now - lastT) / 1000, 0, 0.05); lastT = now; const q = now / 1000;
+    const kk = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+    if (isDark() !== darkSeen) { darkSeen = isDark(); theme(); }
+    /* night */
+    nightS += (ST.night - nightS) * kk(1.6);
+    hemi.intensity = lerp(1.7, 0.6, nightS); sun.intensity = lerp(1.3, 0.25, nightS); hemi.color.setHex(0xffffff).lerp(col.setHex(0x9FB4D6), nightS);
+    sceneEl.classList.toggle('night', ST.night > 0.5);
+    bulbM.emissive.setRGB(0.95 * nightS, 0.75 * nightS, 0.4 * nightS);
+    /* buildings: the open one's front wall fades; the next one glows */
+    for (const [k, b] of Object.entries(B)) {
+      const wantOp = ST.open === k && !ST.car ? 0.06 : 1; b.op += (wantOp - b.op) * kk(5);
+      b.front.children.forEach((m) => { m.material.opacity = b.op; m.material.depthWrite = b.op > 0.5; });
+      b.glow += ((ST.glow === k ? 1 : 0) - b.glow) * kk(4); const pulse = b.glow * (RM ? 0.6 : 0.45 + 0.35 * Math.sin(q * 3));
+      b.roofM.emissive.setRGB(0.55 * pulse, 0.2 * pulse, 0.08 * pulse);
+      b.wins.forEach((w) => w.material.emissive.setRGB(0.85 * nightS, 0.62 * nightS, 0.28 * nightS));
+      b.inside.visible = ST.open === k || k === 'home';
+    }
+    /* people */
+    for (const [id, f] of Object.entries(F)) {
+      const mood = ST.mood[id] || 'calm', hide = !!ST.hide[id];
+      f.g.visible = !hide;
+      col.copy(f.base); if (mood === 'hot') col.lerp(CLAY, 0.55); if (mood === 'cold') col.lerp(GREY, 0.6); f.m.color.lerp(col, kk(4));
+      const at = ST.at[id], s = f.s; let tx = at ? at[0] : f.x, tz = at ? at[1] : f.z;
+      if (mood === 'hot' && !RM) tx += Math.sin(q * 32 + s) * 0.012;
+      f.g.position.x += (tx - f.g.position.x) * kk(at && at[2] ? 12 : 6); f.g.position.z += (tz - f.g.position.z) * kk(at && at[2] ? 12 : 6);
+      const curl = mood === 'curl' ? 1 : 0; f.g.rotation.x += (curl * 1.35 - f.g.rotation.x) * kk(5); f.g.position.y = 0.04 + curl * 0.12 * s;
+      const slump = mood === 'cold' ? 1 : 0; f.head.position.y += ((0.68 - slump * 0.07) * s - f.head.position.y) * kk(4); f.body.scale.y += ((1 - slump * 0.07) - f.body.scale.y) * kk(4);
+      f.g.rotation.y += ((at && at[3] !== undefined ? at[3] : 0) - f.g.rotation.y) * kk(6);
+    }
+    /* windows above heads */
+    const wantW = new Set(ST.wins.map((w) => w.fig));
+    for (const id in winT) if (!wantW.has(id)) { const g = winT[id]; g.scale.setScalar(Math.max(0.001, g.scale.x - kk(6) * g.scale.x)); g.visible = g.scale.x > 0.01; }
+    ST.wins.forEach((w) => {
+      const g = winFor(w.fig); g.visible = !ST.hide[w.fig] && !ST.car; figWorld(w.fig, tmp); tmp.y += figTop(w.fig) + 0.12; g.position.copy(tmp);
+      g.scale.setScalar(g.scale.x + (0.42 - g.scale.x) * kk(6));
+      const by = { above: 1.02, inside: 0.455, below: -0.1 }, u = g.userData;
+      const ty = w.pos ? by[w.pos] : 0.455; u.ball.position.y += (ty - u.ball.position.y) * kk(7); u.ball.visible = !!w.pos;
+      u.ball.position.x = (w.pos === 'above' && !RM ? Math.sin(q * 38) * 0.03 : 0);
+      u.ring.visible = !!w.book; if (w.book) u.ring.position.set(0, by[w.book], 0.07);
+    });
+    /* the link on a person */
+    const L = ST.link, lk = L ? L.type + L.fig + (L.fig2 || '') : '';
+    if (lk !== linkKey) { linkKey = lk; buildLink(); }
+    linkG.visible = !!L && !ST.car;
+    if (L) {
+      const s = FIGS[L.fig].s, m = L.mend; figWorld(L.fig, tmp);
+      linkG.children.forEach((o) => {
+        const u = o.userData;
+        if (L.type === 'vert') { o.position.set(tmp.x + 0.2 * s, tmp.y + (0.22 + u.i * 0.12) * s, tmp.z + 0.05); if (u.i === 2) { o.position.x += (1 - m) * 0.09; o.material.color.setHex(m > 0.5 ? 0x1E4D47 : 0xC2603A); } }
+        else if (L.type === 'bi') { o.position.set(tmp.x + u.sd * (0.02 + (1 - m) * 0.07), tmp.y + 0.68 * s, tmp.z); }
+        else if (L.type === 'aware') { if (u.ring) o.position.set(tmp.x, tmp.y + 0.68 * s, tmp.z); if (u.pt) { const a = q * 0.8; o.position.set(tmp.x + Math.cos(a) * 0.24 * s, tmp.y + 0.68 * s, tmp.z + Math.sin(a) * 0.24 * s); o.scale.setScalar(lerp(2.2, 0.8, m)); } }
+        else if (L.type === 'mem' || L.type === 'story') { const i = u.i ?? 0; if (u.fr) o.position.set(tmp.x, tmp.y + 1.0 * s, tmp.z); else { const loose = [[-0.3, 0.95, 0.1], [0.32, 1.1, -0.05], [-0.18, 1.25, 0.05], [0.25, 0.85, 0.1]][i], home = [[-0.045, 1.045], [0.045, 1.045], [-0.045, 0.955], [0.045, 0.955]][i]; o.position.set(tmp.x + lerp(loose[0], home[0], m), tmp.y + lerp(loose[1], home[1], m) * s, tmp.z + lerp(loose[2], 0, m)); o.rotation.z = (1 - m) * (i - 1.5) * 0.6; } }
+        else if (L.type === 'between') {
+          const A = tmp.clone(); A.y += 0.42 * s; let Bp;
+          if (L.fig2) { figWorld(L.fig2, tmp2); Bp = tmp2.clone(); Bp.y += 0.42 * FIGS[L.fig2].s; } else { const P = PL[FIGS[L.fig].p]; Bp = new T.Vector3(P.x + L.to[0], 0.45, P.z + L.to[1]); }
+          const dir = Bp.clone().sub(A), len = dir.length(), sag = -0.04 - u.i * 0.03, half = u.th === 1;
+          const segLen = m > 0.5 ? len : len * 0.32, from = half ? A : Bp, d2 = half ? dir.clone() : dir.clone().negate();
+          const mid = from.clone().add(d2.clone().normalize().multiplyScalar(segLen / 2)); mid.y += sag + (m > 0.5 ? 0 : -0.06);
+          o.visible = m > 0.5 ? half : true;
+          o.position.copy(mid); o.scale.y = segLen; o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d2.clone().normalize().add(new T.Vector3(0, m > 0.5 ? 0 : -0.5, 0)).normalize());
+        }
+      });
+    }
+    /* the case stage: tools in front of the open room, in order */
+    const P = ST.open ? PL[ST.open] : null, n = ST.stage.length;
+    for (const id in stageT) if (!ST.stage.includes(id)) { const g = stageT[id]; g.scale.setScalar(Math.max(0.001, g.scale.x - kk(6) * g.scale.x)); g.visible = g.scale.x > 0.01; }
+    ST.stage.forEach((id, i) => {
+      const g = stageTool(id); g.visible = !!P && !ST.car; if (!P) return;
+      g.position.set(P.x + (i - (n - 1) / 2) * 0.7, 0.05, P.z + P.d / 2 + 0.45); g.scale.setScalar(g.scale.x + (0.5 - g.scale.x) * kk(5)); g.rotation.y = Math.sin(q * 0.5 + i) * 0.25;
+      animTool(g, q, ST.play[id] || 0, RM);
+    });
+    /* tools on the shelf, and the ones hopping into the satchel */
+    for (const t of TOOLS) {
+      const g = shelfT[t.id], h = ST.hop[t.id];
+      if (ST.packed[t.id] && (h === undefined || h >= 1)) { g.visible = false; continue; }
+      g.visible = true;
+      if (h !== undefined) { const a = g.userData.home, b = satchel.position; g.position.set(lerp(a.x, b.x, h), lerp(a.y, b.y + 0.3, h) + Math.sin(h * Math.PI) * 0.5, lerp(a.z, b.z, h)); g.scale.setScalar(lerp(0.3, 0.08, h)); }
+      else { g.position.copy(g.userData.home); g.scale.setScalar(0.3); }
+      animTool(g, q, ST.play[t.id] || 0, RM);
+    }
+    /* look-alike cards flip */
+    cards.forEach((c, i) => { c.rotation.y += (ST.flip[i] * Math.PI - c.rotation.y) * kk(5); c.position.z = 0.04 + (ST.board === i ? 0.06 : 0); });
+
+    /* camera */
+    const c = CAMS[ST.cam] || CAMS.town, vr = visibleRect();
+    smAy += (ST.ayaw - smAy) * kk(4); smEl += (ST.el - smEl) * kk(4); smZ += (ST.zoom - smZ) * kk(6); smR += (c.r - smR) * kk(2.4);
+    camT.lerp(tmp.set(...c.t), kk(2.4));
+    const fw = wantFov(vr); if (Math.abs(fw - vfov) > 0.05) { vfov += (fw - vfov) * kk(6); fit(); }
+    const dd = fitDist(smR, vr) * smZ;
+    camPos.set(camT.x + Math.sin(smAy) * Math.cos(smEl) * dd, camT.y + Math.sin(smEl) * dd, camT.z + Math.cos(smAy) * Math.cos(smEl) * dd);
+    cam.position.copy(camPos); cam.lookAt(camT);
+
+    if (quiet) return;
+    R.setScissorTest(false); R.setViewport(0, 0, sceneEl.clientWidth, sceneEl.clientHeight); R.clear();
+    if (ST.car) {
+      /* the carousel replaces the town while it's open */
+      const cr = carRect(), want = -ST.car.i / TOOLS.length * Math.PI * 2; let d = want - ringA; d = Math.atan2(Math.sin(d), Math.cos(d)); ringA += d * kk(7); ringG.rotation.y = ringA;
+      carT.forEach(({ w, g }, i) => { const on = i === ST.car.i; const s = on ? 1.35 : 0.75; w.scale.setScalar(w.scale.x + (s - w.scale.x) * kk(7)); w.rotation.y = -ringA + (on ? Math.sin(q * 0.6) * 0.35 : 0); animTool(g, q, on ? (ST.play[TOOLS[i].id] || 0) : 0, RM); });
+      const cf = clamp(2 * Math.atan(Math.tan(17 * D2R) * sceneEl.clientHeight / cr.h) / D2R, 20, 150);
+      offsetCam(carCam, cr, cf);
+      /* frame the front tool big; its neighbours peek in at the sides */
+      const vf = 34 * D2R, hf = 2 * Math.atan(Math.tan(vf / 2) * cr.w / cr.h), cd = Math.max(1.25 / Math.tan(hf / 2), 0.95 / Math.tan(vf / 2));
+      carCam.position.set(0, 0.55 + cd * 0.3, 2.4 + cd); carCam.lookAt(0, 0.5, 2.4);
+      R.render(carScene, carCam);
+    } else R.render(scene, cam);
+
+    /* anchors for the thoughts and bubbles */
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, A = {};
+    const proj = (v) => { const p = v.clone().project(cam); return p.z > 1 ? null : { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H }; };
+    if (ST.open) for (const [id, f] of Object.entries(F)) { if (f.place !== ST.open || ST.hide[id]) continue; figWorld(id, tmp); const s = FIGS[id].s; A['fig:' + id] = proj(tmp.clone().setY(tmp.y + 0.35 * s)); A['head:' + id] = proj(tmp.clone().setY(tmp.y + 0.8 * s)); A['win:' + id] = proj(tmp.clone().setY(tmp.y + figTop(id) + 0.12 + 0.19)); }
+    if (P) A.stage = proj(new T.Vector3(P.x, 0.5, P.z + P.d / 2 + 0.45));
+    X.anchors = A;
+    drawLabels(vr); placeThoughts();
+    if (!manual) requestAnimationFrame(frameFn);
+  }
+  /* for testing: step the scene by n frames of 50 ms, drawing only the last */
+  X.step = (n = 1) => { X.paused = true; for (let i = 0; i < n; i++) { X.pre && X.pre(0.05); frameFn(lastT + 50, true, i < n - 1); } };
+  X.resume = () => { if (!X.paused) return; X.paused = false; lastT = performance.now(); requestAnimationFrame(frameFn); };
+  X.ready = true; X.cam = cam; X.B = B; X.layout(); requestAnimationFrame(frameFn);
+  return true;
+}
+function turned() { X.turned = true; $('#hint').style.opacity = 0; }
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), dotsEl = $('#dots'), nextBtn = $('#next'), backBtn = $('#back'), inner = $('#inner');
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14l-1 11H6z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>';
+/* after a case: rise back over the town so the next place can be seen glowing */
+function townView() { clearThoughts(); ST.open = null; setCam('town'); dirty(); }
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+function show(id) { const e = $('#' + id); if (!e || !e.hidden) return e; e.hidden = false; later(() => reveal(e), 120); return e; }
+/* thoughts sit beside a window, on the outer side, so the window itself stays in view */
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const side = (f) => (/^you_/.test(f) ? 1 : -1) * (phone() ? 70 : 84);
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a checkpoint try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i]; el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  });
+}
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}" style="padding:8px 0;border-bottom:1px solid var(--line)"><p style="margin:0 0 6px">${r[0]}</p><div class="chips" style="margin:0">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.dataset.done) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.dataset.done = 1; row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+
+/* ---------- setting the scene ---------- */
+let resetTo = null;
+$('#reset').onclick = () => { if (resetTo) resetTo(); };
+function setCam(name) { ST.cam = name; const c = CAMS[name]; ST.ayaw = c.yaw; ST.el = c.el; ST.zoom = 1; dirty(); }
+function stage(o = {}) {
+  stopTweens(); closeCar(); clearThoughts();
+  Object.assign(ST, { open: o.open || null, night: o.night ? 1 : 0, glow: o.glow || null, labels: o.labels !== undefined ? o.labels : !o.night,
+    mood: Object.assign({}, o.mood || {}), hide: Object.assign({}, o.hide || {}), at: {}, wins: [], link: null, stage: [], play: {}, board: -1 });
+  ST.hide.teacher = o.teacher ? 0 : 1;
+  curPeople = o.people || [];
+  setCam(o.cam || 'town'); dirty();
+  resetTo = () => setCam(ST.cam);
+}
+/* hunches and matches, kept only while this page is open */
+const RES = {};
+let firstPick = -1;
+
+/* ---------- the screens ---------- */
+const S = [];
+/* parts of about 15 minutes, and the reader's place (book.js keeps it on this device only) */
+const BK = (window.Book && window.Book.place) || null;
+const NPART = 6;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${Array.from({ length: NPART }, (_, k) => k + 1).map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${NPART}${fin ? ', finished' : ''}</p>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>';
+/* the next case after the current screen, so the town can show where you're heading */
+function nextCase() { for (let j = cur + 1; j < S.length; j++) { const C = CASES.find((c) => c.id === S[j].id); if (C) return C; } return null; }
+function stopScreen(n, recap) {
+  return { id: 'stop' + n, part: n, stop: n, name: 'Stop here?', next: null, gate: false,
+    html: () => `<h2 class="sr">Part ${n} finished</h2><div class="stop">${MARK}${ptag(n, true)}
+     <p class="recap">${recap}</p>
+     <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+     <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+      <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+    enter() { const C = nextCase(); stage({ cam: 'town', glow: C ? C.place : null, night: C ? !!C.night : n >= 5 }); BK && BK.finish(n, cur + 1); },
+    bind() { $('#keep').onclick = () => advance(); } };
+}
+
+/* Quick check on the whole book (each chapter's own sources), and what a new reader needs (MT-0011, WBC-0023, WBC-0045) */
+const PACK = [BADGE.lens, ...TOOLS, BADGE.map];
+S.push({ id: 'check', part: 1, name: 'Quick check', next: 'New people', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check: the whole book</h2>
+  <p class="key">Before you head out, pack your satchel: one quick question from each chapter, 0 to 12. Each right answer packs that chapter’s tool.</p>
+  <ul class="pack" id="pack" aria-label="Packed so far">${PACK.map((t) => `<li data-t="${t.id}"${BADGE[t.id] ? ' class="badge"' : ''} title="${esc(t.name)}, Chapter ${t.ch}">${ICON[t.id]}</li>`).join('')}</ul>
+  <div class="try" id="q"></div>
+  <p><button type="button" class="link" id="skipq" style="padding-left:0">Skip the check and pack everything</button></p>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>The book so far.</b> Chapters 0 to 12 followed one ordinary day of yours, from the 6:30 alarm to lying awake at 10:00, with one big idea in each chapter. Chapters 1 to 11 each gave you a tool to hold it. This chapter is new days, with new people, and now you’re the guide.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>The one idea underneath.</b> A healthy mind keeps its parts different and linked, so they work together. When that breaks down, things drift toward one of two banks: chaos (flooded, out of control) or rigidity (stuck, shut down). Chapter 12 found that same linking in nine areas of life.</p>
+   <p class="small" style="margin:0">New words? Tap <b>Words</b> at the top right of the picture, any time. Any tool you don’t remember? Tap <b>Satchel</b>.</p></div>
+  <p><a class="link" href="12-domains.html" data-turn="prev" data-num="12" data-title="The Domains of Integration">Back to Chapter 12</a></p>`,
+  enter() { stage({ open: 'home', cam: 'home', people: ['you_home'] }); },
+  bind() {
+    let qi = QUICK.findIndex((x) => !ST.packed[x.t]);
+    const paint = () => $('#pack').querySelectorAll('li').forEach((li) => li.classList.toggle('in', !!ST.packed[li.dataset.t]));
+    const pack = (id) => { if (ST.packed[id]) return; ST.packed[id] = true; ST.hop[id] = 0; tween(1.1, (e) => { ST.hop[id] = e; dirty(); }); paint(); };
+    const ask = () => {
+      if (qi < 0 || qi >= QUICK.length) { $('#q').innerHTML = `<b>All ${QUICK.length} answered.</b><p>Eleven tools are in your satchel, and the lens and the star map are pinned to its strap. Tap <b>Satchel</b> any time to flip through the tools.</p>`; $('#skipq').hidden = true; pass(); return; }
+      const Q = QUICK[qi], t = ABOUT(Q.t), packs = BADGE[Q.t] ? `Chapter ${t.ch}’s ${t.name.toLowerCase()} goes on your satchel’s strap.` : `The ${t.name.toLowerCase()} goes in your satchel.`;
+      $('#q').innerHTML = `<p class="qnum">Question ${QUICK.filter((x) => ST.packed[x.t]).length + 1} of ${QUICK.length} · Chapter ${t.ch}</p><div id="qq"></div>`;
+      quiz($('#qq'), Q.q, Q.o.map(([l, r]) => [l, r ? `Yes. ${Q.fb} ${packs}` : 'Not quite. Try another.', !!r]), () => { pack(Q.t); later(() => { qi = QUICK.findIndex((x) => !ST.packed[x.t]); ask(); }, 1500); });
+    };
+    paint(); ask();
+    $('#skipq').onclick = () => { QUICK.forEach((x, i) => later(() => pack(x.t), i * 120)); later(() => { qi = -1; ask(); }, QUICK.length * 120 + 300); };
+  } });
+
+/* The scene: new days, new people (written for the book). You can be the guide: the tools work on other people too. */
+S.push({ id: 'scene', part: 1, name: 'New people', next: 'What everyone knows', gate: true,
+  html: () => `${ptag(1)}<h2>New days, new people</h2>
+  <p class="key">The tools in this book don’t only work on you. Now you’re the guide.</p>
+  <div class="try" id="pl"><b>Step outside</b><div class="row" style="margin-top:6px"><button type="button" class="btn" id="play">Play</button></div></div>
+  <div class="lines" id="ln" hidden>
+   <p class="wait">A new morning. You put the satchel on your shoulder and step outside.</p>
+   <p class="wait">A small town, with the river running through it.</p>
+   <p class="wait">A preschool. A counseling room. A couple’s house. Liam’s house. A tall study. A café.</p>
+   <p class="wait">Today, people come to you.</p>
+   <p class="wait"><button type="button" class="link" id="again" style="padding-left:0">Play it again</button></p></div>
+  <div class="try" id="q" hidden></div>`,
+  enter() { stage({ open: 'home', cam: 'home', people: ['you_home'] }); },
+  bind() {
+    const lines = [...$('#ln').children];
+    const run = () => {
+      clearTimers(); $('#pl').hidden = true; $('#ln').hidden = false; lines.forEach((l) => l.classList.add('wait'));
+      later(() => lines[0].classList.remove('wait'), 200);
+      later(() => { lines[1].classList.remove('wait'); ST.open = null; setCam('town'); }, 2000);
+      later(() => { lines[2].classList.remove('wait'); caption('Your town. Drag to look around.', 3600); }, 4200);
+      later(() => { lines[3].classList.remove('wait'); }, 6800);
+      later(() => { lines[4].classList.remove('wait'); const q = $('#q'); if (q.hidden) { q.hidden = false; reveal(q); } }, 8200);
+    };
+    $('#play').onclick = run; $('#again').onclick = run;
+    quiz($('#q'), 'Someone you care about comes to you upset. What’s your first instinct?', FIRST.map((s) => [s, 'Hold on to that. You’ll come back to it at the end.', true]), (i) => { firstPick = i; pass(); });
+  } });
+
+/* Start from what everyone knows: a doctor checks, then finds, then treats (WBC-0052, MT-0698) */
+S.push({ id: 'known', part: 1, name: 'What everyone knows', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}<h2>Start from what everyone knows</h2>
+  <p class="key">A good doctor doesn’t start with the cure.</p>
+  <p>When you’re unwell, they check you first: your temperature, your pulse. Then they find where it hurts. Only then do they choose a treatment.</p>
+  <div class="try" id="ord"><b>Put the doctor’s three moves in order</b><div class="order" id="ob"></div><ol class="seq" id="os"></ol><p class="fb" id="ofb" role="status"></p></div>
+  <div id="got" hidden>
+   <div class="aha"><b>I had no idea</b><p>Siegel uses the same picture. Spotting chaos or rigidity is like taking someone’s temperature, or feeling their pulse: a quick check that tells you integration is blocked, and where to look next.</p></div>
+  </div>`,
+  enter() { stage({ cam: 'town' }); },
+  bind() {
+    const M = ['Check: temperature and pulse', 'Find where it hurts', 'Choose the treatment'], mix = [1, 2, 0]; let k = 0;
+    $('#ob').innerHTML = mix.map((i) => `<button type="button" class="opt" data-i="${i}">${M[i]}</button>`).join('');
+    $('#ob').querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+      const i = +b.dataset.i;
+      if (i === k) { b.disabled = true; b.classList.add('right'); $('#os').insertAdjacentHTML('beforeend', `<li><span class="n">${k + 1}</span><span>${M[i]}</span></li>`); k++; $('#ofb').textContent = k < 3 ? 'Yes. What comes next?' : 'That’s it: check, find, treat.'; if (k === 3) { show('got'); pass(); } }
+      else { b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 700); $('#ofb').textContent = 'Not yet. What does a doctor do first?'; wobble($('#ord')); }
+      reveal($('#ofb'));
+    });
+  } });
+
+S.push(stopScreen(1, 'Your satchel is packed, and you know the doctor’s order: check, then find, then treat.'));
+
+/* Layer 1, the gist (DM-2183, DM-2184, PG-0507) */
+S.push({ id: 'gist', part: 2, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(2)}${layer(1)}<h2>The whole chapter in one sentence</h2>
+  <p class="gist">To guide someone through a hard moment: see which bank they’re on, find the link that isn’t working, and choose the tool that helps first.</p>
+  <p>That’s it. Diagnose, locate, choose: the same three moves as the doctor, with the tools from your satchel.</p>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ cam: 'town' }); },
+  bind() { quiz($('#q'), 'Checkpoint. Someone storms into the room, shouting. What does a guide do first?', [
+    ['Give the best advice they can', 'Advice can come later. First, notice where they are.'],
+    ['Notice where they are: flooded, out of control, so the chaos bank', 'Yes. Diagnose first: which bank are they on? Everything else follows from that.', true],
+    ['Tell them they’re overreacting', 'That skips the check. First, notice where they are.']], () => pass()); } });
+
+/* Layer 2, the shape (DM-2184, DM-2185, PG-0507, HT-0003; the map and its layout are Chapter 12's; the domains overlap: CC-0267) */
+S.push({ id: 'shape', part: 2, name: 'The shape', next: 'Case 1: Max', gate: true,
+  html: () => `${ptag(2)}${layer(2)}<h2>Three moves</h2>
+  <div class="shape">
+   <p><b>1. Diagnose.</b> Chaos or rigidity is the sign that a mind isn’t integrated right now. The window shows it in this moment: above the window is chaos, below it is rigidity, inside it they can feel and still think.</p>
+   <p><b>2. Locate.</b> Chapter 12 gave you the map: nine domains of integration, nine areas where parts should be different and linked. Find the one where they aren’t.</p>
+   <p><b>3. Choose.</b> Pick the tool that helps those parts link again, and what to say or do. Sometimes the book uses two tools, in order.</p>
+  </div>
+  <p class="small" style="margin:0">The map, laid out like Chapter 12’s night sky:</p>
+  ${g9static()}
+  ${deeper(`<p>Siegel calls the domains a map: a practical way to look for which parts aren’t yet different or linked, so your effort goes there.</p><p>Real moments often touch more than one domain; he says they overlap. In each case here, the book’s guide works on one first, and that’s the one to find.</p>`)}
+  <div class="try" id="m"><b>Checkpoint: match each question to its move</b><div id="ms"></div></div>
+  <p class="small">Only need the gist today? <button type="button" class="link" id="jump" style="padding-left:0">Jump to the wrap-up</button></p>`,
+  enter() { stage({ cam: 'town' }); },
+  bind() {
+    sortRows($('#ms'), [
+      ['“Are they flooded or shut down?”', 0, 'Yes: that’s diagnosing.', 'That question is the check. Which move checks?'],
+      ['“Which link isn’t working?”', 1, 'Yes: that’s locating.', 'That question looks for where. Which move finds where?'],
+      ['“Which tool first, and what do I say?”', 2, 'Yes: that’s choosing.', 'That question picks what to do. Which move is that?']], ['Diagnose', 'Locate', 'Choose'], () => pass());
+    $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'end'));
+  } });
+
+/* ---------- a case: a conversation, your three moves, one hunch, the book's guide, then what you say ---------- */
+function caseScreen(C, n) {
+  const night = !!C.night, you = youOf(C.place), people = [...C.wins.map((w) => w.fig), you];
+  if (C.id === 'liam') people.splice(1, 0, 'mom');
+  const roundName = C.round === 1 ? 'Round 1 · Morning' : C.round === 2 ? 'Round 2 · Afternoon' : 'Round 3 · Night · No hints';
+  const hint = (txt) => (night || !txt ? '' : `<button type="button" class="link hintbtn" data-h="${esc(txt)}">Need a hint?</button><p class="small hintp" hidden></p>`);
+  const linkObj = () => C.wins.length > 1 ? { fig: C.wins[0].fig, fig2: C.wins[1].fig } : C.id === 'friend' ? { fig: 'nb', to: [0.35, -0.75] } : { fig: C.fig };
+  const moodOf = (pos) => (pos === 'above' ? 'hot' : pos === 'below' ? 'cold' : 'calm');
+  const startMood = () => { const m = {}; C.wins.forEach((w) => (m[w.fig] = moodOf(w.ans))); if (C.id === 'liam') m.liam = 'curl'; return m; };
+  const PART = { max: 2, amanda: 3, couple: 3, liam: 4, writer: 5, friend: 5 }[C.id];
+  const NEXT = { max: 'Stop here?', amanda: 'Case 3', couple: 'Stop here?', liam: 'Evening round', writer: 'Case 6', friend: 'Your hunches' }[C.id];
+  return {
+    id: C.id, part: PART, name: `Case ${n}: ${cap(C.who)}`, next: NEXT, gate: true, night,
+    html: () => `${ptag(PART)}<p class="round${night ? ' nt' : ''}">${roundName}</p>${layer(3, `case ${n} of 6`)}<h2>${C.title}</h2>
+    ${C.ours ? '<div class="ours"><p><b>This scene is ours,</b> written for the book, not a story from Siegel’s books. Every answer in it comes from his general points.</p></div>' : ''}
+    ${night && C.id === 'writer' ? '<p class="small">Night has fallen. The last two cases have no hints and no labels: just you and your satchel.</p>' : ''}
+    <div class="mv on" id="m0"><h3>You first</h3><p class="q">Before you help: where are you right now? Tap your own window, above your head in the picture, or here.</p>
+     <div class="chips" id="y0">${WINPOS.map(([k, l]) => `<button type="button" class="opt" data-k="${k}">${l}</button>`).join('')}</div><p class="fb" id="y0fb" role="status"></p></div>
+    <div id="m1" hidden><div class="try" id="pl"><b>${C.id === 'friend' ? 'She' : C.wins.length > 1 ? 'They' : C.who === 'Liam' ? 'His mom' : 'They'} come${C.wins.length > 1 ? '' : 's'} to you</b><div class="row" style="margin-top:6px"><button type="button" class="btn" id="play">Play</button></div></div>
+     <div class="lines" id="ln" hidden>${C.intro.map((l) => `<p class="wait">${l}</p>`).join('')}${C.says.map(([f, t]) => `<p class="wait moment">${f ? '“' + esc(t) + '”' : `<i>${esc(t)}</i>`}</p>`).join('')}<p class="wait"><button type="button" class="link" id="again" style="padding-left:0">Play it again</button></p></div></div>
+    <div class="mv" id="mA" hidden><h3><span class="n">1</span>Diagnose</h3><p class="q" id="aq"></p><div class="chips" id="ac"></div>${hint(C.winHint)}</div>
+    <div class="mv" id="mB" hidden><h3><span class="n">2</span>Locate</h3><p class="q" id="bq">Which domain isn’t linking?</p>${g9('bc')}${hint(C.link.hint)}</div>
+    <div class="mv" id="mC" hidden><h3><span class="n">3</span>Choose</h3><p class="q">Which tool comes first?</p><div class="row" style="margin-top:0"><button type="button" class="btn" id="sat1">Open your satchel</button></div><div class="picked" id="pk"></div><div id="sec" hidden><p class="q" style="margin-top:10px">Does a second tool come after it?</p><div class="row" style="margin-top:0"><button type="button" class="btn ghost" id="sat2">Pick a second tool</button><button type="button" class="link" id="one">Just the one</button></div></div>${hint(C.tools.hint)}</div>
+    <div class="mv" id="mH" hidden><h3>How sure are you?</h3><p class="small" style="margin:0 0 8px">One hunch for this whole case. Then you’ll see how the book’s guide did it.</p><div class="chips" id="hc">${HUNCH.map((h, i) => `<button type="button" class="opt" data-i="${i}">${h}</button>`).join('')}</div></div>
+    <div id="mR" hidden><h3 style="font:700 19px/1.25 var(--hf);color:var(--head);margin:16px 0 4px">How the book’s guide did it</h3><table class="cmp" id="cmp"></table><div id="softs"></div></div>
+    <div class="mv" id="mS" hidden><h3>Now say it</h3><p class="q">${C.say.q}</p><div class="opts" id="sc"></div><p class="fb" id="sfb" role="status"></p></div>
+    <div id="mN" hidden>${C.news.map(([h, p]) => `<div class="aha"><b>${h}</b><p>${p}</p></div>`).join('')}</div>`,
+    enter() {
+      stage({ open: C.place, cam: C.place, night, people, glow: null, mood: startMood(), teacher: C.id === 'max' });
+      ST.hide[C.fig] = 1; if (C.fig2) ST.hide[C.fig2] = 1; if (C.id === 'liam') ST.hide.mom = 0;
+      ST.wins = [{ fig: you, pos: null }];
+    },
+    bind() {
+      const R = RES[C.id] = { picks: {}, wins: C.wins.map(() => null), link: null, tools: [], hunch: -1 };
+      screenEl.querySelectorAll('.hintbtn').forEach((b) => (b.onclick = () => { const p = b.nextElementSibling; p.textContent = b.dataset.h; p.hidden = false; b.hidden = true; }));
+      /* you first */
+      const youPick = (k) => {
+        ST.wins[0].pos = k; dirty();
+        $('#y0').querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === k)));
+        $('#y0fb').textContent = (k === 'inside' ? 'Good: a steady place to help from. ' : 'Noticing it is the first move. Take a slow breath, or step back for a moment, until you’re back inside. ') + C.youLine;
+        clearThoughts(); if (!$('#m1').hidden) return; show('m1'); reveal($('#m1'));
+      };
+      $('#y0').querySelectorAll('.opt').forEach((b) => (b.onclick = () => youPick(b.dataset.k)));
+      WINPOS.forEach(([k, l], i) => thought(l, 'win:' + you, side(you), (i - 1) * 50, () => youPick(k), 'wz'));
+      /* they come in */
+      const lines = [...$('#ln').children];
+      const run = () => {
+        clearTimers(); clearThoughts(); $('#pl').hidden = true; $('#ln').hidden = false; lines.forEach((l) => l.classList.add('wait'));
+        ST.hide[C.fig] = 0; if (C.fig2) ST.hide[C.fig2] = 0; ST.mood = Object.assign(ST.mood, startMood()); dirty();
+        let t = 300; C.intro.forEach((_, i) => { later(() => lines[i].classList.remove('wait'), t); t += 2300; });
+        C.says.forEach(([f, txt], j) => {
+          later(() => {
+            lines[C.intro.length + j].classList.remove('wait');
+            if (f) bubble(txt, 'head:' + f);
+            if (C.id === 'couple' && j === 2) { ST.at.pa = [-1.05, -0.85, 0, Math.PI]; ST.at.pb = [0.3, -0.25, 0, -0.6]; dirty(); }
+            if (C.id === 'liam' && j === 2) liamRun(false);
+          }, t); t += 2600;
+        });
+        later(() => { lines[lines.length - 1].classList.remove('wait'); if ($('#mA').hidden) startA(); }, t);
+      };
+      $('#play').onclick = run; $('#again').onclick = run;
+      /* move 1: diagnose, one person at a time */
+      let wi = 0;
+      const startA = () => {
+        show('mA'); $('#mA').classList.add('on');
+        ST.wins = [{ fig: you, pos: ST.wins[0].pos }, ...C.wins.map((w, i) => ({ fig: w.fig, pos: R.wins[i] }))]; dirty();
+        askWin();
+      };
+      const askWin = () => {
+        const w = C.wins[wi]; clearThoughts();
+        $('#aq').textContent = C.wins.length > 1 ? `${w.name}: where are they? Tap the window above their head, or here.` : `Where is ${w.name.replace(/^The /, 'the ')}? Tap the window above ${C.fig === 'nb' ? 'her' : C.fig === 'amanda' ? 'her' : 'his'} head, or here.`;
+        $('#ac').innerHTML = WINPOS.map(([k, l]) => `<button type="button" class="opt" data-k="${k}">${l}</button>`).join('');
+        const pick = (k) => {
+          R.wins[wi] = k; ST.wins[wi + 1].pos = k; dirty();
+          $('#ac').querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === k)));
+          clearThoughts();
+          later(() => { if (wi < C.wins.length - 1) { wi++; askWin(); } else if ($('#mB').hidden) startB(); }, 500);
+        };
+        $('#ac').querySelectorAll('.opt').forEach((b) => (b.onclick = () => pick(b.dataset.k)));
+        WINPOS.forEach(([k, l], i) => thought(l, 'win:' + w.fig, side(w.fig), (i - 1) * 50, () => pick(k), 'wz'));
+      };
+      /* move 2: locate */
+      const startB = () => {
+        show('mB'); $('#mB').classList.add('on'); clearThoughts();
+        const pick = (k) => {
+          R.link = k; $('#bc').querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === k)));
+          TH.forEach((t) => t.el.setAttribute('aria-pressed', String(t.el.dataset.k === k)));
+          later(() => { clearThoughts(); if ($('#mC').hidden) startC(); }, 450);
+        };
+        $('#bc').querySelectorAll('.opt').forEach((b) => (b.onclick = () => pick(b.dataset.k)));
+        /* on a wide screen the nine also float over the person, in the sky's 3 x 3; a phone's small picture keeps them in the lesson */
+        const inScene = !phone() && visibleRect().w >= 520;
+        $('#bq').textContent = inScene ? 'Which domain isn’t linking? Tap one in the picture, or here.' : 'Which domain isn’t linking? Tap one.';
+        if (inScene) LINKS.forEach((l, i) => { const b = thought(`${dot(l)}${l.name}`, 'head:' + C.fig, ((i % 3) - 1) * 160, -250 + Math.floor(i / 3) * 52, () => pick(l.id), 'lk lk9'); b.dataset.k = l.id; b.setAttribute('aria-label', linkLabel(l)); });
+      };
+      /* move 3: choose, from the carousel */
+      const paintTools = () => { $('#pk').innerHTML = R.tools.map((id, i) => `<span>${i ? 'then ' : ''}${ICON[id]}${TOOL[id].name}</span>`).join(''); ST.stage = R.tools.slice(); dirty(); };
+      const startC = () => {
+        show('mC'); $('#mC').classList.add('on'); clearThoughts();
+        const open1 = () => openCar('pick', { onUse: (id) => { R.tools = [id]; paintTools(); playTool(id); clearThoughts(); $('#sat1').textContent = 'Change the first tool'; show('sec'); secondThoughts(); }, useLabel: 'Use this first' });
+        $('#sat1').onclick = open1; thought(`${BAG}Open your satchel`, 'fig:' + C.fig, 0, 30, open1);
+        const finish = () => { clearThoughts(); if ($('#mH').hidden) { show('mH'); $('#mH').classList.add('on'); } };
+        const open2 = () => openCar('pick', { onUse: (id) => { R.tools = [R.tools[0], id]; paintTools(); playTool(id); finish(); }, useLabel: 'Use this second' });
+        const secondThoughts = () => { thought('Pick a second tool', 'stage', -80, -10, open2, 'nb'); thought('Just the one', 'stage', 80, -10, () => { R.tools = [R.tools[0]]; paintTools(); finish(); }, 'nb'); };
+        $('#sat2').onclick = open2; $('#one').onclick = () => { R.tools = [R.tools[0]]; paintTools(); finish(); };
+      };
+      /* one hunch, then the book's guide */
+      $('#hc').querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+        if (R.hunch >= 0) return; R.hunch = +b.dataset.i; b.setAttribute('aria-pressed', 'true'); $('#hc').querySelectorAll('.opt').forEach((x) => (x.disabled = x !== b));
+        bookReveal();
+      }));
+      const bookReveal = () => {
+        const winOk = C.wins.every((w, i) => R.wins[i] === w.ans), linkOk = R.link === C.link.ans, linkSoft = (C.link.soft || []).includes(R.link);
+        const first = R.tools[0], toolOk = first === C.tools.ans[0] || (C.tools.first2 || []).includes(first), toolSoft = (C.tools.soft || []).includes(first);
+        R.match = (winOk ? 1 : 0) + (linkOk ? 1 : 0) + (toolOk ? 1 : 0);
+        const mark = (ok, soft) => (ok ? '<span class="ok">Same as the book</span>' : soft ? '<span class="ok">Close</span>' : '<span class="no">Different</span>');
+        const yourWin = C.wins.map((w, i) => (C.wins.length > 1 ? w.name.replace(/^The one who /, '') + ': ' : '') + (R.wins[i] || '?')).join('; ');
+        const yourTools = R.tools.map((t) => TOOL[t].name).join(', then ');
+        const row = (h, mine, m, book) => `<div class="cr"><h4>${h}${m}</h4><p><span class="who">You</span>${mine}</p><p><span class="who">The book</span>${book}</p></div>`;
+        $('#cmp').innerHTML = row('Diagnose', esc(yourWin), mark(winOk), C.book.win) + row('Locate', esc(linkLabel(LINK[R.link])), mark(linkOk, linkSoft), C.book.link) + row('Choose', esc(yourTools), mark(toolOk, toolSoft), C.book.tools);
+        const notes = []; if (!linkOk && C.book.soft[R.link]) notes.push(C.book.soft[R.link]); if (!toolOk && C.book.soft[first]) notes.push(C.book.soft[first]);
+        if (R.tools[1] && C.tools.soft2 && C.tools.soft2.includes(R.tools[1])) notes.push('Your second tool fits too: telling it as a story that makes sense is the puzzle’s frame.');
+        $('#softs').innerHTML = notes.map((t) => `<div class="soft"><p>${t}</p></div>`).join('');
+        show('mR'); later(() => reveal($('#mR'), true), 150);
+        /* the picture shows the book's moves */
+        C.wins.forEach((w, i) => (ST.wins[i + 1].book = w.ans));
+        ST.link = Object.assign({ type: C.link.ans, mend: 0 }, linkObj());
+        ST.stage = C.tools.ans.slice(); C.tools.ans.forEach((id, i) => later(() => playTool(id, 2), 600 + i * 1600)); dirty();
+        caption(`The book: ${C.wins.map((w) => WINWORD[w.ans]).join(' and ')}; ${LINK[C.link.ans].name.toLowerCase()} (${LINK[C.link.ans].short}); ${C.tools.ans.map((t) => TOOL[t].name.toLowerCase()).join(', then ')}.`, 6500);
+        later(() => { show('mS'); $('#mS').classList.add('on'); }, 900);
+      };
+      /* say it back: the person reacts only as the book reports */
+      $('#sc').innerHTML = C.say.o.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('');
+      $('#sc').querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+        const o = C.say.o[+b.dataset.i]; $('#sc').querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        clearThoughts(); bubble((o[0].match(/“([^”]+)”/) || [])[1] || o[0], 'head:' + you, true);
+        $('#sfb').textContent = o[1]; reveal($('#sfb'));
+        if (o[2]) { b.classList.add('right'); $('#sc').querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); after(); }
+        else { b.classList.add('wrong'); }
+      }));
+      const after = () => {
+        if (C.id === 'max') { ST.at.you_pre = [0.98, 0.32, 0, -0.5]; later(() => { ST.mood.max = 'calm'; mend(); }, 2200); }
+        else if (C.id === 'amanda') later(() => { ST.mood.amanda = 'calm'; mend(); }, 1500);
+        else if (C.id === 'couple') { ST.at.pa = [-1.15, 0.15, 0, 0.5]; ST.at.pb = [0.75, -0.3, 0, -0.5]; later(() => { ST.mood.pa = 'calm'; ST.mood.pb = 'calm'; }, 1800); later(() => { ST.at.pa = [-0.55, 0.05, 0, 0.6]; ST.at.pb = [0.2, -0.1, 0, -0.6]; mend(); }, 3600); }
+        else if (C.id === 'liam') liamRun(true);
+        else if (C.id === 'writer') { C.tools.ans.forEach((id, i) => later(() => playTool(id, 2.4), i * 1500)); later(() => { ST.mood.writer = 'calm'; mend(); }, 2600); }
+        else if (C.id === 'friend') later(() => { ST.mood.nb = 'calm'; dirty(); }, 1500);
+        later(() => { show('mN'); pass(); }, 1800);
+        later(() => { if (S[cur] && S[cur].id === C.id) townView(); }, C.id === 'liam' ? 7000 : 5600);
+      };
+      const mend = () => { if (!ST.link) return; const L = ST.link; tween(1.4, (e) => { L.mend = e; dirty(); }); };
+      /* Liam runs out the door, and later comes home calm */
+      function liamRun(back) {
+        const P = PL.liam, dx = P.w * 0.28, yard = [dx + 0.35, P.d / 2 + 0.75];
+        if (!back) { ST.mood.liam = 'hot'; ST.at.liam = [dx, P.d / 2 - 0.2, 1, 0]; later(() => { ST.at.liam = [dx, P.d / 2 + 0.5, 1, 0]; }, 450); later(() => { ST.at.liam = [yard[0], yard[1], 1, 0.6]; }, 1000); }
+        else {
+          ST.at.liam = [P.w / 2 + 1.4, yard[1] + 0.4, 1, 1.4]; later(() => { ST.hide.liam = 1; dirty(); }, 700);
+          later(() => { ST.hide.liam = 0; ST.mood.liam = 'calm'; ST.at.liam = [dx, P.d / 2 + 0.5, 1, Math.PI]; dirty(); }, 2400);
+          later(() => { ST.at.liam = [0.15, -0.35, 0, Math.PI]; mend(); }, 3200);
+        }
+        dirty();
+      }
+    },
+    leave() { clearThoughts(); }
+  };
+}
+const CS = Object.fromEntries(CASES.map((C, i) => [C.id, caseScreen(C, i + 1)]));
+S.push(CS.max, stopScreen(2, 'Diagnose, locate, choose. Max’s insight was there all along; it came back once he was soothed.'));
+S.push(CS.amanda, CS.couple, stopScreen(3, 'Calm can be a bank too. And one person’s narrow window can tip another out of theirs.'));
+S.push(CS.liam, eveScreen(), looksScreen(), stopScreen(4, 'Frozen can be chaos, people aren’t always what they look like, and every tool has its moments.'));
+S.push(CS.writer, CS.friend);
+
+/* The evening round: three quick moments from the books, each explained by a tool no case has needed first:
+   the triangle (WBC-0345, WBC-0346), the puzzle (Mary: PIO-0046, PIO-0047) and the plate (YB-0263, YB-0267, YB-0260, YB-0261).
+   The people's lines are the books' own moments, told to you on the way home. */
+const EVE = [
+  { t: 'triangle', who: 'At the bus stop, a friend laughs:', m: '“I walked toward a group of people laughing, and I was smiling before I’d even heard the joke.”',
+    o: ['hand', 'triangle', 'wheel'],
+    ok: 'Yes: the triangle. Mind, brain and relationships are one flow, so other people’s inner states directly affect our own. It works the hard way too: kids often get stressed when their parents are. Every conversation, joke or hug changes both people’s brains.',
+    no: { hand: 'No lid flipped here: no one lost control. Which tool shows a feeling travelling between people?', wheel: 'The wheel is for stepping back to the hub. Which tool shows a feeling travelling from one person to another?' } },
+  { t: 'puzzle', who: 'Outside the shoe store, a mom of two sighs:', m: '“Buying shoes with my boys fills me with dread. I cheer their choices, then pick at the colour, the price, the size, until their excitement fades. Then my six-year-old asked: ‘Did you like getting new shoes when you were a kid?’”',
+    o: ['plate', 'halves', 'puzzle'],
+    ok: 'Yes: the puzzle. His question opened an old story: crowded sale days as one of nine children, rarely getting what she wanted, and a mother anxious about money. In the book, Mary saw that the past, not the present, was steering her.',
+    no: { plate: 'Her week isn’t the trouble here: one shop trip is. Which tool is about the past feeling like now?', halves: 'Connection helps, but something else is steering her. Which tool is about the past feeling like now?' } },
+  { t: 'plate', who: 'On his porch, a dad shakes his head:', m: '“My son’s afternoons are lessons, sports and clubs, every single day. I hear myself say ‘hurry up’ all day long.”',
+    o: ['plate', 'threads', 'window'],
+    ok: 'Yes: the plate. Two of the books’ warning signs: no free time to play, and “hurry up” as a constant refrain. Keep the activities he loves, and protect free time to play and do nothing much.',
+    no: { threads: 'Nothing has broken between them yet. Which tool looks at how a day is spent?', window: 'No one has left their window here. Which tool looks at how the hours of a day are spent?' } }
+];
+function eveScreen() {
+  return { id: 'eve', part: 4, name: 'Evening round', next: 'Look-alikes', gate: true,
+    html: () => `${ptag(4)}<p class="round">Between rounds · Evening</p><p class="layer">Challenge: a quick round</p><h2>Evening round: which tool explains it?</h2>
+    <p class="key">On your way home, three people tell you about a moment, each from Siegel’s books. Which tool explains it?</p>
+    <div class="try" id="ev"><div class="eve" id="evd" aria-hidden="true">${EVE.map((_, i) => `<span>${i + 1}</span>`).join('')}</div>
+     <p class="small" id="evw" style="margin:0"></p><p class="piece" id="evm" aria-live="polite"></p>
+     <div class="chips" id="evo"></div><p class="fb" id="evf" role="status"></p>
+     <div class="row"><button type="button" class="btn" id="evn" hidden>Next moment</button></div></div>
+    <div id="got" hidden><div class="aha"><b>Three tools, three moments</b><p>No case today needed the triangle, the puzzle or the plate first. Each still has its moments: a feeling that travels between people, an old memory that feels like now, a day with no room to play.</p></div></div>`,
+    enter() { stage({ open: 'home', cam: 'home', people: ['you_home'] }); ST.night = 0.45; dirty(); },
+    bind() {
+      let k = 0;
+      const round = () => {
+        const M = EVE[k];
+        [...$('#evd').children].forEach((d, j) => { d.classList.toggle('done', j < k); d.classList.toggle('on', j === k); });
+        $('#evw').textContent = M.who; $('#evm').textContent = M.m; $('#evf').textContent = ''; $('#evn').hidden = true;
+        $('#evo').innerHTML = M.o.map((id) => `<button type="button" class="opt" data-t="${id}">${ICON[id]}${TOOL[id].name}</button>`).join('');
+        ST.stage = []; dirty();
+        $('#evo').querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+          const id = b.dataset.t;
+          if (id !== M.t) { b.classList.add('wrong'); wobble(b); $('#evf').textContent = M.no[id]; reveal($('#evf')); return; }
+          b.classList.add('right'); $('#evo').querySelectorAll('.opt').forEach((x) => (x.disabled = x !== b));
+          ST.stage = [id]; playTool(id, 2); dirty(); $('#evf').textContent = M.ok;
+          if (k < EVE.length - 1) { $('#evn').hidden = false; reveal($('#evn')); }
+          else { [...$('#evd').children].forEach((d) => { d.classList.add('done'); d.classList.remove('on'); }); show('got'); pass(); reveal($('#evf')); }
+        }));
+      };
+      $('#evn').onclick = () => { k++; round(); reveal($('#ev'), true); };
+      round();
+    } };
+}
+
+/* Extra: look-alikes, in the town square (CC-0365..0371, CC-0339, WBC-0142, CC-0526) */
+function looksScreen() {
+  return { id: 'looks', part: 4, name: 'Look-alikes', next: 'Stop here?', gate: false,
+    html: () => `${ptag(4)}<p class="round">Between rounds · Evening</p><h2>Look-alikes</h2>${extraNote}
+    <p class="key">People aren’t always what they look like. Here are four the books read differently.</p>
+    <p>Tap a card to see what it looks like, guess for a moment, then flip it.</p>
+    ${LOOKS.map((L, i) => `<div class="look" id="lk${i}"><h3>Looks like: ${L.looks}</h3><p class="seen">${L.who}</p><button type="button" class="btn ghost" data-i="${i}">Flip it: what the book saw</button><p class="seen" hidden id="ls${i}"><b>${L.seen.split('.')[0]}.</b>${L.seen.slice(L.seen.indexOf('.') + 1)}</p></div>`).join('')}`,
+    enter() { stage({ cam: 'square', labels: true }); ST.flip = [0, 0, 0, 0]; },
+    bind() {
+      screenEl.querySelectorAll('.look .btn').forEach((b) => (b.onclick = () => {
+        const i = +b.dataset.i; ST.flip[i] = 1; ST.board = i; dirty(); b.hidden = true; $('#ls' + i).hidden = false; screenEl.querySelectorAll('.look').forEach((x, j) => x.classList.toggle('on', j === i)); reveal($('#ls' + i));
+      }));
+      screenEl.querySelectorAll('.look').forEach((x, i) => x.addEventListener('pointerenter', () => { ST.board = i; dirty(); }));
+    } };
+}
+
+/* Your hunches, at home (no facts: just your own tally) */
+S.push({ id: 'tally', part: 5, name: 'Your hunches', next: 'Stop here?', gate: false,
+  html: () => {
+    const rows = CASES.map((C) => { const r = RES[C.id]; return r && r.hunch >= 0 ? `<dt>${esc(cap(C.who))}</dt><dd>You said <b>${HUNCH[r.hunch]}</b>; ${r.match} of 3 moves matched the book.</dd>` : `<dt>${esc(cap(C.who))}</dt><dd>No hunch from this visit.</dd>`; }).join('');
+    const by = [0, 1, 2].map((h) => { const rs = CASES.map((C) => RES[C.id]).filter((r) => r && r.hunch === h); return rs.length ? `<li>When you said <b>${HUNCH[h]}</b>: ${rs.reduce((a, r) => a + r.match, 0)} of ${rs.length * 3} moves matched.</li>` : ''; }).join('');
+    return `${ptag(5)}<p class="round nt">Night · Home again</p><h2>Your hunches</h2>
+    <p class="key">How well did your hunches match what you knew?</p>
+    <dl class="tally">${rows}</dl>${by ? `<ul class="take">${by}</ul>` : ''}
+    <p>Where you said <b>Sure</b> and matched the book, that’s knowledge you can lean on. Where you were guessing and matched anyway, you know more than you think. Where you were sure and it differed, that’s the tool to revisit: tap <b>Satchel</b> and open its chapter.</p>
+    <p class="small">Nothing here is saved or sent anywhere. Hunches from an earlier visit aren’t kept.</p>`;
+  },
+  enter() { stage({ open: 'home', cam: 'home', night: true, people: ['you_home'] }); } });
+S.push(stopScreen(5, 'Six people, six cases, the last two with no hints. You were the guide.'));
+
+/* Extra: bring your own case (DM-2184: notice chaos or rigidity, find what isn't linked, use the domains as a map) */
+S.push({ id: 'own', part: 6, name: 'Your own case', next: 'One idea', gate: false,
+  html: () => `${ptag(6)}<p class="round nt">Night · Home</p><h2>Bring your own case</h2>${extraNote}
+  <p class="key">Now a moment from your own life, with no answer key: just you and your satchel.</p>
+  <p>Think of someone in a hard moment: a child, a partner, a friend, or you. Write a line or two about it. Nothing is saved.</p>
+  <textarea class="say" id="ot" aria-label="Your moment" placeholder="What happened?"></textarea>
+  <div class="mv"><h3><span class="n">1</span>Diagnose</h3><p class="q">Where were they?</p><div class="chips" id="oA">${WINPOS.map(([k, l]) => `<button type="button" class="opt" data-k="${k}">${l}</button>`).join('')}</div></div>
+  <div class="mv"><h3><span class="n">2</span>Locate</h3><p class="q">Which domain wasn’t linking?</p>${g9('oB')}</div>
+  <div class="mv"><h3><span class="n">3</span>Choose</h3><p class="q">Which tool would come first?</p><div class="row" style="margin-top:0"><button type="button" class="btn" id="oC">Open your satchel</button></div><div class="picked" id="opk"></div></div>
+  <div class="mine" id="osum" hidden><h3>Your case</h3><div id="osumb"></div><div class="row"><button type="button" class="btn ghost" id="ocopy">Copy as text</button><span class="small" id="ocok" role="status"></span></div></div>`,
+  enter() { stage({ open: 'home', cam: 'home', night: true, people: ['you_home'] }); ST.wins = [{ fig: 'you_home', pos: null }]; },
+  bind() {
+    const O = { a: null, b: null, t: null };
+    const sum = () => {
+      if (!O.a || !O.b || !O.t) return; const T0 = TOOL[O.t];
+      const txt = [$('#ot').value.trim() ? `My moment: ${$('#ot').value.trim()}` : '', `Diagnose: ${WINWORD[O.a]}.`, `Locate: ${linkLabel(LINK[O.b])}. ${LINK[O.b].line}`, `Choose: ${T0.name} (Chapter ${T0.ch}, ${T0.title}). ${T0.line}`].filter(Boolean);
+      $('#osumb').innerHTML = txt.map((t) => `<p>${esc(t)}</p>`).join('') + `<p><a href="${T0.file}">Open Chapter ${T0.ch}</a></p>`; $('#osum').hidden = false; reveal($('#osum'));
+      $('#ocopy').onclick = async () => { try { await navigator.clipboard.writeText(txt.join('\n')); $('#ocok').textContent = 'Copied.'; } catch (e) { $('#ocok').textContent = 'Copying isn’t allowed here; you can select the text and copy it.'; } };
+    };
+    $('#oA').querySelectorAll('.opt').forEach((b) => (b.onclick = () => { O.a = b.dataset.k; ST.wins[0].pos = O.a; dirty(); $('#oA').querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); sum(); }));
+    $('#oB').querySelectorAll('.opt').forEach((b) => (b.onclick = () => { O.b = b.dataset.k; $('#oB').querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); sum(); }));
+    $('#oC').onclick = () => openCar('pick', { onUse: (id) => { O.t = id; $('#opk').innerHTML = `<span>${ICON[id]}${TOOL[id].name}</span>`; ST.open = 'home'; ST.stage = [id]; playTool(id); sum(); }, useLabel: 'Use this one' });
+    $('#ot').addEventListener('input', () => { if (!$('#osum').hidden) sum(); });
+  } });
+
+/* Say it: how every tool serves integration. The book's answer is Chapter 12's map (DM-2185, HT-0003 and its per-domain lines),
+   plus the river and window (PG-0098, WBC-0049, TTP-0029), the triangle (PG-0095, PG-0096) and the platter (PG-1080, YB-0283). */
+S.push({ id: 'sayall', part: 6, name: 'One idea', next: 'Wrap-up', gate: false,
+  html: () => `${ptag(6)}<h2>One idea under every tool</h2>
+  <p class="key">Eleven tools in your satchel, and they all serve one idea.</p>
+  <div class="try"><b>Say it in your own words</b><p>How does every tool in this book serve integration? Two or three lines.</p>
+   <textarea class="say" id="sa" aria-label="Your words"></textarea>
+   <div class="row"><button type="button" class="btn ghost" id="sab">Compare with the book</button></div>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  <div id="sabk" hidden>
+   <p><b>The book:</b> each tool helps parts stay different and then link, in its own area of life. Chapter 12 matched most of them to a domain:</p>
+   <ul class="map1">
+    <li>${ICON.hand}<span><b>Hand:</b> vertical, body and head.</span></li>
+    <li>${ICON.halves}<span><b>Two halves:</b> bilateral, left and right.</span></li>
+    <li>${ICON.wheel}<span><b>Wheel:</b> consciousness, the knowing and what you know.</span></li>
+    <li>${ICON.puzzle}<span><b>Puzzle:</b> memory, and the story you tell (narrative).</span></li>
+    <li>${ICON.plane}<span><b>Plane and sifter:</b> state, your many states.</span></li>
+    <li>${ICON.threads}<span><b>Threads:</b> interpersonal, you and someone else.</span></li>
+   </ul>
+   <p>The rest show the whole picture. The <b>river</b> and the <b>window</b> show whether it’s flowing: chaos or rigidity means it’s blocked. The <b>triangle</b> shows where it happens: your mind, your brain and your relationships. The <b>plate</b> feeds it: daily activities that help it along. How close was yours?</p>
+  </div>`,
+  enter() { stage({ open: 'home', cam: 'home', night: true, people: ['you_home'] }); },
+  bind() { $('#sab').onclick = () => { $('#sabk').hidden = false; ST.stage = ['hand', 'halves', 'wheel']; ['hand', 'halves', 'wheel'].forEach((id, i) => later(() => playTool(id, 1.6), i * 700)); dirty(); reveal($('#sabk'), true); }; } });
+
+/* The wrap-up: back to your first instinct, your own words, all three layers, a weekly challenge, the bridge */
+S.push({ id: 'end', part: 6, name: 'Wrap-up', next: null, gate: false,
+  html: () => `${ptag(6)}<h2>You can be the guide</h2>
+  ${firstPick >= 0 ? `<p class="moment">This morning your first instinct was: ${esc(FIRST[firstPick])}.</p><p>Now you have three moves to make before any of that: notice where they are, find what isn’t linking, then choose a tool. Sometimes the first tool is simply your own calm presence.</p>` : ''}
+  <div class="try"><b>Say it in your own words</b><p>Someone you care about is in a hard moment. What do you do first, and why?</p><textarea class="say" id="mw" aria-label="Your words"></textarea><div class="row"><button type="button" class="btn ghost" id="cmpb">Compare with the book</button></div><p class="fb" id="cmpf" role="status"></p></div>
+  <h3 style="font:700 20px/1.25 var(--hf);color:var(--head);margin:18px 0 8px">The whole chapter, in three layers</h3>
+  <p><b>The gist.</b> To guide someone through a hard moment: see which bank they’re on, find the link that isn’t working, and choose the tool that helps first.</p>
+  <p><b>The shape.</b> Diagnose (chaos above the window, rigidity below), locate (Chapter 12’s nine domains: which one isn’t different, or isn’t linked?), choose (one tool, sometimes two in order). And check your own window first.</p>
+  <p><b>The real thing.</b> Max’s insight came back once he was soothed. Amanda’s calm was the rigidity bank. One partner’s narrow window tipped the other out. Liam looked frozen and was in chaos. The writer was Siegel, naming his peaks. And when no apology comes, shame may be in the way; forgiveness is for your own sake.</p>
+  <div class="aha"><b>Your challenge this week</b><p>Once a day, when a moment goes wrong (yours or someone else’s), take its temperature: which bank? Then ask which domain isn’t linking, and pick one tool from your satchel.</p></div>
+  <p class="bridge">Eleven tools, each its own shape and colour. What happens when they link?</p>
+  <div class="stop">${MARK}${ptag(6, true)}
+   <p class="recap">Notice the bank, find the domain, choose the tool. You can be the guide.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="closing.html" data-turn="next" data-num="" data-title="Me and We">Next: Me and We ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
+  <div class="go2"><button type="button" class="link" id="restart">Start the chapter again</button><a class="link" href="sources.html#ch13" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { stage({ cam: 'town', night: true, labels: false }); BK && BK.finish(6); },
+  bind() {
+    $('#cmpb').onclick = () => { $('#cmpf').textContent = 'The book: notice chaos or rigidity first, because it tells you integration is blocked. Then find which parts aren’t different or linked, using the domains as a map, and focus your help there. And start from your own receptive hub.'; reveal($('#cmpf')); };
+    $('#restart').onclick = () => { for (const k in done) delete done[k]; for (const k in RES) delete RES[k]; firstPick = -1; ST.packed = {}; ST.hop = {}; go(0); };
+  } });
+
+/* ---------- moving between screens ---------- */
+const done = {};
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); glowNext(); }
+let cur = 0, partNow = 0;
+/* the next place lights up once a screen is done (a stop screen in between doesn't count) */
+function glowNext() {
+  if (S[cur].gate && !done[S[cur].id]) return;
+  const nx = S.slice(cur + 1).find((x) => !x.stop); if (!nx) return;
+  const C = CASES.find((c) => c.id === nx.id); if (C) { ST.glow = C.place; dirty(); }
+}
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap(); closeCar();
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, NPART); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); glowNext(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name; inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['scene', 'known', 'gist'].includes(s.id) && !X.turned ? 1 : 0;
+  X.layout();
+}
+/* on to the next screen; walking to the next place flies the camera over the town, then down to the door */
+function advance() {
+  if (cur >= S.length - 1) return;
+  const nx = S[cur + 1], C = CASES.find((c) => c.id === nx.id);
+  if (C && ST.cam !== C.place) { ST.open = null; ST.glow = C.place; clearThoughts(); setCam('town'); nextBtn.disabled = true; setTimeout(() => go(cur + 1), RM ? 0 : 900); return; }
+  go(cur + 1);
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled) advance(); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(92, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now();
+function runTweens(dt) { for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } } }
+X.pre = runTweens;
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  if (!X.paused) runTweens(dt);
+  if (!X.ready) { if (isDirty) { isDirty = false; drawFlat(); } placeThoughts(); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start ---------- */
+sceneEl.classList.add('no3d');
+/* open where the reader left off, if they chose Continue; past part 1, the satchel is already packed */
+{
+  const PART_START = {}; for (let n = 1; n <= NPART; n++) PART_START[n] = S.findIndex((x) => x.part === n);
+  let startAt = 0; const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = Array.from({ length: NPART }, (_, k) => k + 1).every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  if (startAt > 0 && S[startAt].part > 1) QUICK.forEach((x) => (ST.packed[x.t] = true));
+  go(startAt);
+}
+placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(placeOverlays).observe(sceneEl);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.layout(); }
+  else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); dirty(); }
+});
+</script>
+</body>
+</html>

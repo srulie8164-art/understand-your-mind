@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 4: The Window of Tolerance</title>
+<meta name="claude:search" content="Chapter 4 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Window of Tolerance. At 9:05 your mind goes blank at an easy question; by 11:00 you feel nothing. A 3D window on a house wall holds a glowing ball you can drag: above the window is chaos, below it rigidity, and when your ball leaves the window the lesson's own words scatter or freeze until you bring it back. Five steps: the window is the river of integration in one moment; above is chaos and below is rigid, and behavior out there is a message; every feeling has its own window (the camera pulls back to a house with windows for anger, fear and sadness, and the same push tips only the narrow one); the No/Yes exercise in the browser's voice with words on screen, always ending on yes; and windows can widen. Then a challenge with six moments from Siegel's books: above, inside or below, and which feeling's window.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 4 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+.scene .lab{position:absolute;left:0;top:0;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:4px 10px;white-space:nowrap;pointer-events:none;display:none}
+.scene .lab.clay{border-color:var(--clay);color:var(--claytext)}
+.scene .lab.grey{border-color:#7E918A;color:var(--soft)}
+.scene .lab.big{font:700 15px/1.2 var(--hf)}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.ico[hidden]{display:none}
+.cap{position:absolute;z-index:3;margin:0;max-width:min(420px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none}
+.out{position:absolute;z-index:4;display:none;gap:10px;align-items:center;flex-wrap:wrap;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:2px solid var(--clay);border-radius:14px;padding:10px 12px 10px 14px;font-size:15px;line-height:1.4;box-shadow:0 8px 22px rgba(27,36,34,.14)}
+.out.show{display:flex}
+.out.below{border-color:#7E918A}
+.out p{margin:0;flex:1 1 220px}
+.out .btn{min-height:42px;padding:8px 16px;font-size:15px}
+@media(max-width:860px){.out{font-size:14px;padding:8px 10px 8px 12px;gap:8px}.out p{flex-basis:150px}.out .btn{min-height:40px;padding:6px 14px;font-size:14px}}
+.word{position:absolute;z-index:3;margin:0;display:grid;justify-items:center;gap:6px;pointer-events:none;text-align:center;opacity:0;transition:opacity .25s;background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:18px 40px 16px;transform:translate(-50%,-50%);box-shadow:0 10px 28px rgba(27,36,34,.12)}
+.word.show{opacity:1}
+.word b{font:700 clamp(64px,11vw,132px)/1 var(--hf);color:var(--head)}
+.word.yes b{color:var(--claytext);font-size:clamp(56px,10vw,120px)}
+.word small{font:400 15px/1.3 var(--tf);color:var(--soft)}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:56px 16px 16px;gap:8px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,560px);height:min(100%,440px);touch-action:none}
+.flat .fball{cursor:grab}
+.flat .fwin{cursor:pointer}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d #reset{display:none}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.checks{list-style:none;padding:0;margin:6px 0 4px;display:grid;gap:6px}
+.checks li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--soft)}
+.checks li::before{content:"";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1 var(--tf);color:#F6F1E7}
+.checks li.ok{color:var(--ink)}
+.checks li.ok::before{content:"✓";background:var(--band);box-shadow:none}
+.seg2{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:3px;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:40px;font:700 15px var(--tf);color:var(--head);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.segrow{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.segrow .seg2{margin:2px 0 6px}
+.segrow span.l{font:700 16px var(--tf);color:var(--head);min-width:5.2em}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow .pair{display:flex;gap:6px}
+.srow .opt{min-height:44px;width:auto;padding:6px 14px;font-weight:700}
+.srow.done span.s{color:var(--head);font-weight:700}
+@media(max-width:420px){.srow{grid-template-columns:minmax(0,1fr)}}
+.plan{padding-left:22px;margin:6px 0 12px}.plan li{margin:0 0 6px}
+.moment{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.score div{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
+.score b{display:block;font:700 34px/1.1 var(--hf);color:var(--clay)}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.tog{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 16px var(--tf);cursor:pointer}
+.tog span.sw{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.tog span.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.tog[aria-pressed=true]{border-color:var(--head)}
+.tog[aria-pressed=true] span.sw{background:var(--clay)}
+.tog[aria-pressed=true] span.sw::after{transform:translateX(18px)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.later{margin-top:4px}
+/* The page loses its mind too: when your ball leaves the window, the lesson's words scatter (above) or freeze grey (below). */
+.panel .w{display:inline-block;transition:transform .45s cubic-bezier(.3,1.5,.5,1),translate .2s}
+.panel{transition:border-color .3s}
+.panel.chaos{border-color:var(--clay)}
+.panel.chaos .inner .w{transform:translate(var(--dx),var(--dy)) rotate(var(--r));animation:jit .16s infinite alternate}
+@keyframes jit{to{translate:var(--jx) var(--jy)}}
+.panel.chaos .inner{color:var(--claytext)}
+.panel.rigid{border-color:#7E918A}
+.panel.rigid .inner{filter:grayscale(1) blur(1.4px);opacity:.4;transition:filter .5s,opacity .5s}
+@media (prefers-reduced-motion:reduce){.panel.chaos .inner .w{animation:none}.panel .w{transition:none}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 4</small><span>The Window of Tolerance</span></p>
+  <a class="pn" href="03-hand.html" data-turn="prev" data-num="3" data-title="The Hand Model" aria-label="Previous: Chapter 3, The Hand Model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="05-left-right.html" data-turn="next" data-num="5" data-title="Left and Right" aria-label="Next: Chapter 5, Left and Right"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" aria-label="A 3D window on the front of a house, with a ball you can drag up and down. Use the up and down arrow keys to move the ball." role="img"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="flat" id="flat"></div>
+  <div class="tools"><button type="button" class="ico" id="up" aria-label="Move the ball up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="ico" id="down" aria-label="Move the ball down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <div class="out" id="out" role="status"><p id="outText"></p><button type="button" class="btn" id="outBack">Bring it back in</button></div>
+  <p class="word" id="word" aria-live="assertive"><b id="wordB"></b><small id="wordS"></small></p>
+  <p class="hint" id="hint">Drag the ball. Drag the empty space to turn the house.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 4: The Window of Tolerance =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   The books give window sizes only as comparisons (narrow, wide, nearly closed, wider), never a measurement,
+   so the model uses those few fixed sizes and no scale. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+
+const WIDE = 1.05, NARROW = 0.34, NEAR = 0.12, WIDER = 0.7, TOP = 2.45, PUSH = 0.78, GAP = 3.5;
+const FEEL = ['Anger', 'Fear', 'Sadness'];
+const mkWin = (i) => ({ i, name: FEEL[i], t: { half: WIDE, y: 0, show: i === 1 ? 1 : 0 }, s: { half: WIDE, y: 0, show: i === 1 ? 1 : 0 }, own: false, label: '', ghost: null });
+const WIN = [0, 1, 2].map(mkWin);
+const G = { t: { river: 0, air: 0 }, s: { river: 0, air: 0 }, view: 'one', zoneLabels: false, tap: false, drag: false, sel: 1 };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const zoneOf = (y, h) => (y > h + 0.001 ? 'above' : y < -h - 0.001 ? 'below' : 'in');
+const zone = (w) => zoneOf(w.t.y, w.t.half);
+
+/* What the lesson can ask of the scene. Replaced by the real thing once 3D is ready. */
+const X = { ready: false, view(n) { G.view = n; drawFlat(); }, layout() {}, reset() {}, onTapWin: null };
+
+/* ---------- setting the model ---------- */
+function ball(i, y, own = false) { WIN[i].t.y = clamp(y, -TOP, TOP); WIN[i].own = own; checkPage(); drawFlat(); }
+function win(i, o) { Object.assign(WIN[i].t, o); checkPage(); drawFlat(); }
+function calm() {
+  WIN.forEach((w, i) => { Object.assign(w.t, { half: WIDE, y: 0, show: i === 1 ? 1 : 0 }); w.own = false; w.label = ''; w.ghost = null; });
+  Object.assign(G.t, { river: 0, air: 0 }); G.zoneLabels = false; G.tap = false; G.drag = false; G.sel = 1;
+  scatterOK = false; onZone = null; X.onTapWin = null; checkPage(); drawFlat(); setTools();
+}
+
+/* ---------- the page loses its mind too ----------
+   Only when the reader's own ball is out. When the lesson places a ball (a demo, an answer), the page stays readable. */
+let scatterOK = false, pageState = 'in', onZone = null;
+const outEl = $('#out'), outText = $('#outText');
+function checkPage() {
+  let st = 'in', who = -1;
+  if (scatterOK) for (const w of WIN) if (w.own && w.t.show > 0.5) { const z = zone(w); if (z !== 'in') { st = z; who = w.i; break; } }
+  if (st !== pageState) { const prev = pageState; pageState = st; applyPage(st, who); onZone && onZone(st, prev); }
+}
+function wrapWords(root) {
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (!n.nodeValue.trim() || n.parentElement.closest('.w,textarea,script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+  const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  const r = (m) => ((Math.random() * 2 - 1) * m).toFixed(1);
+  for (const n of nodes) {
+    const f = document.createDocumentFragment();
+    n.nodeValue.split(/(\s+)/).forEach((p) => {
+      if (!p) return; if (/^\s+$/.test(p)) { f.append(p); return; }
+      const s = document.createElement('span'); s.className = 'w'; s.textContent = p;
+      s.style.cssText = `--dx:${r(16)}px;--dy:${r(11)}px;--r:${r(16)}deg;--jx:${r(3)}px;--jy:${r(3)}px`;
+      f.append(s);
+    });
+    n.replaceWith(f);
+  }
+}
+function applyPage(st, who) {
+  panel.classList.toggle('chaos', st === 'above'); panel.classList.toggle('rigid', st === 'below');
+  clearTimeout(applyPage.t);
+  if (st === 'above') wrapWords($('#screen'));
+  else applyPage.t = setTimeout(() => { if (pageState === 'above') return; const sc = $('#screen'); sc.querySelectorAll('.w').forEach((w) => w.replaceWith(w.textContent)); sc.normalize(); }, RM ? 0 : 520);
+  outEl.classList.toggle('show', st !== 'in'); outEl.classList.toggle('below', st === 'below');
+  outEl.dataset.who = who;
+  outText.innerHTML = st === 'above' ? '<b>Your ball is above the window.</b> Even this page can’t think straight now. Bring the ball back inside to read on.'
+    : st === 'below' ? '<b>Your ball is below the window.</b> Everything has gone grey and stiff. Bring the ball back inside to read on.' : '';
+  placeOverlays();
+}
+$('#outBack').onclick = () => { const i = +outEl.dataset.who; if (i >= 0) ball(i, 0, true); };
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5200) { capEl.innerHTML = html; capEl.classList.add('show'); clearTimeout(caption.t); caption.t = setTimeout(() => capEl.classList.remove('show'), ms); }
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(120, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(160, W - left), h: H };
+}
+const flat = $('#flat'), wordEl = $('#word');
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.top = (v.y + 64) + 'px'; capEl.style.maxWidth = Math.min(420, v.w - 24) + 'px';
+  outEl.style.left = (v.x + 12) + 'px'; outEl.style.top = 'auto'; outEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 12) + 'px'; outEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 30) + 'px';
+  wordEl.style.left = (v.x + v.w / 2) + 'px'; wordEl.style.top = (v.y + v.h / 2) + 'px';
+  flat.style.inset = 'auto'; Object.assign(flat.style, { left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+}
+
+/* ---------- flat stand-in: shown while 3D loads, or for good if it can't run ---------- */
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D house here, so this is a flat picture. You can still drag the ball, and every step works.</p><svg id="fsvg" viewBox="60 0 240 300" role="img" aria-label="A window with a ball you can drag up and down"></svg>`;
+const fsvg = $('#fsvg');
+const zig = (x, y) => { let d = `M${x - 34} ${y}`; for (let k = 1; k <= 8; k++) d += ` L${x - 34 + k * 8.5} ${y + (k % 2 ? -5 : 5)}`; return `<path d="${d}" fill="none" stroke="#C2603A" stroke-width="2.6" stroke-linejoin="round"/>`; };
+const bars = (x, y) => [0, 11, 22].map((d) => `<rect x="${x - 34}" y="${y + d}" width="68" height="3" fill="#8A9C95"/>`).join('');
+function drawFlat() {
+  if (!fsvg) return;
+  if (G.t.river > 0.5) {
+    fsvg.setAttribute('viewBox', '0 0 360 300');
+    fsvg.innerHTML = `<text x="16" y="98" font-size="13" fill="#A54A2A" font-weight="700">Chaos bank</text><text x="16" y="222" font-size="13" fill="#47524F" font-weight="700">Rigidity bank</text>
+     <path d="M16 110 H300" stroke="#C2603A" stroke-width="4"/><path d="M16 190 H300" stroke="#C2603A" stroke-width="4"/>
+     <path d="M16 150 C60 126 90 174 130 150 S200 128 240 152 S280 160 300 150" fill="none" stroke="#1E4D47" stroke-width="3"/>
+     <rect x="298" y="104" width="12" height="92" fill="#1E4D47"/><circle cx="304" cy="150" r="9" fill="#FFF8EA" stroke="#1E4D47" stroke-width="2.5"/>
+     <text x="16" y="266" font-size="13" fill="#47524F">Earlier</text><text x="344" y="266" font-size="13" fill="#47524F" text-anchor="end">Now: the window</text>`;
+    return;
+  }
+  const shown = WIN.filter((w) => w.t.show > 0.5), house = shown.length > 1, cx = (i) => (house ? 60 + i * 120 : 180);
+  let s = house ? `<path d="M8 40 L180 6 L352 40 Z" fill="#1E4D47"/><rect x="8" y="40" width="344" height="256" fill="#DCE6E0" stroke="#1E4D47" stroke-width="2"/>`
+    : `<rect x="70" y="4" width="220" height="292" rx="6" fill="#DCE6E0" stroke="#1E4D47" stroke-width="2"/>`;
+  for (const w of shown) {
+    const x = cx(w.i), h = w.t.half * 40, y = 160, z = zone(w), by = y - w.t.y * 40;
+    s += zig(x, y - h - 18) + zig(x, y - h - 32) + bars(x, y + h + 26);
+    s += `<g class="fwin" data-i="${w.i}"><rect x="${x - 36}" y="${y - h}" width="72" height="${2 * h}" fill="#163B36"/></g>`;
+    s += `<rect x="${x - 42}" y="${y - h - 6}" width="84" height="6" fill="#1E4D47"/><rect x="${x - 46}" y="${y + h}" width="92" height="7" fill="#1E4D47"/><rect x="${x - 42}" y="${y - h}" width="6" height="${2 * h}" fill="#1E4D47"/><rect x="${x + 36}" y="${y - h}" width="6" height="${2 * h}" fill="#1E4D47"/>`;
+    if (w.ghost != null) s += `<circle cx="${x}" cy="${y - w.ghost * 40}" r="13" fill="none" stroke="#C2603A" stroke-width="2" stroke-dasharray="4 3"/>`;
+    const col = z === 'above' ? '#C2603A' : z === 'below' ? '#98A39E' : '#FFF8EA';
+    s += `<circle class="fball" data-i="${w.i}" cx="${x}" cy="${by}" r="11" fill="${col}" stroke="#1E4D47" stroke-width="2.5"/>`;
+    if (w.label) s += `<text x="${x}" y="${y + h + 20}" font-size="${house ? 12 : 13}" font-weight="700" fill="#1E4D47" text-anchor="middle">${w.label}</text>`;
+  }
+  if (!house && G.zoneLabels) s += `<text x="180" y="18" font-size="13" font-weight="700" fill="#A54A2A" text-anchor="middle">Chaos</text><text x="180" y="290" font-size="13" font-weight="700" fill="#47524F" text-anchor="middle">Rigidity</text>`;
+  fsvg.innerHTML = s; fsvg.setAttribute('viewBox', house ? '0 0 360 300' : '60 0 240 300');
+}
+{ /* dragging the flat ball */
+  let fd = null;
+  const toY = (e) => { const p = fsvg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(fsvg.getScreenCTM().inverse()); return (160 - q.y) / 40; };
+  fsvg.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.fball'); if (b && G.drag) { fd = { i: +b.dataset.i, id: e.pointerId }; fsvg.setPointerCapture(e.pointerId); e.preventDefault(); return; }
+    const wv = e.target.closest('.fwin'); if (wv && G.tap && X.onTapWin) X.onTapWin(+wv.dataset.i);
+  });
+  fsvg.addEventListener('pointermove', (e) => { if (fd && e.pointerId === fd.id) { G.sel = fd.i; ball(fd.i, toY(e), true); } });
+  const end = (e) => { if (fd && e.pointerId === fd.id) fd = null; };
+  fsvg.addEventListener('pointerup', end); fsvg.addEventListener('pointercancel', end);
+}
+
+/* ---------- moving the ball without dragging: buttons and arrow keys ---------- */
+function nudge(d) { if (!G.drag) return; const w = WIN[G.sel] && WIN[G.sel].t.show > 0.5 ? WIN[G.sel] : WIN[1]; ball(w.i, Math.round((w.t.y + d) * 10) / 10, true); }
+$('#up').onclick = () => nudge(0.35); $('#down').onclick = () => nudge(-0.35);
+$('#gl').addEventListener('keydown', (e) => { if (e.key === 'ArrowUp') { nudge(0.25); e.preventDefault(); } if (e.key === 'ArrowDown') { nudge(-0.25); e.preventDefault(); } });
+function setTools() { $('#up').hidden = $('#down').hidden = !G.drag; }
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE, OrbitControls;
+  try { THREE = await import('../lib/three.module.min.js'); ({ OrbitControls } = await import('../lib/OrbitControls.js')); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 300);
+  const ctl = new OrbitControls(cam, cv);
+  ctl.enablePan = false; ctl.enableDamping = !RM; ctl.dampingFactor = 0.08;
+  ctl.minAzimuthAngle = -1.25; ctl.maxAzimuthAngle = 1.25; ctl.minPolarAngle = 0.55; ctl.maxPolarAngle = 2.2;
+  let camGoal = null, tgtGoal = null;
+  ctl.addEventListener('start', () => { camGoal = tgtGoal = null; $('#hint').style.opacity = 0; });
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9ccb4, 1.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.45); sun.position.set(-3, 5, 6); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.4); fill.position.set(4, -1, 3); scene.add(fill);
+
+  const gm = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 206, 206, 206, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  const M = (c, o) => new THREE.MeshToonMaterial(Object.assign({ color: c, gradientMap: gm }, o || {}));
+  const olMat = (t = 0.016) => new THREE.ShaderMaterial({
+    uniforms: { c: { value: new THREE.Color(0x1E4D47) }, o: { value: 1 }, t: { value: t } },
+    vertexShader: 'uniform float t;void main(){vec3 p=position+normal*t;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
+    fragmentShader: 'uniform vec3 c;uniform float o;void main(){gl_FragColor=vec4(c,o);\n#include <colorspace_fragment>\n}',
+    side: THREE.BackSide, transparent: true
+  });
+  const COL = { wall: 0xDCE6E0, green: 0x1E4D47, deep: 0x163B36, clay: 0xC2603A, cream: 0xFFF8EA, grey: 0x98A39E, bar: 0x8A9C95, mist: 0xDCE6E0 };
+  function merge(g) {
+    g = g.index ? g.toNonIndexed() : g;
+    const p = g.attributes.position, map = new Map(), idx = [], pos = [];
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const k = Math.round(x * 1e4) + ',' + Math.round(y * 1e4) + ',' + Math.round(z * 1e4);
+      let j = map.get(k); if (j === undefined) { j = pos.length / 3; map.set(k, j); pos.push(x, y, z); } idx.push(j);
+    }
+    const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.setIndex(idx); o.computeVertexNormals(); return o;
+  }
+  function rbox(w, h, d, r) {
+    const g = new THREE.BoxGeometry(w, h, d, 6, 6, 6), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3(), a = w / 2 - r, b = h / 2 - r, e = d / 2 - r;
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); c.set(Math.max(-a, Math.min(a, v.x)), Math.max(-b, Math.min(b, v.y)), Math.max(-e, Math.min(e, v.z))); v.sub(c).normalize().multiplyScalar(r).add(c); p.setXYZ(i, v.x, v.y, v.z); }
+    return merge(g);
+  }
+  /* a flat stroke along a polyline, for the brand's line drawings */
+  function strip(pts, w) {
+    const pos = [], idx = [];
+    pts.forEach((p, k) => {
+      const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L * w / 2, ny = dx / L * w / 2;
+      pos.push(p[0] + nx, p[1] + ny, 0, p[0] - nx, p[1] - ny, 0); if (k) { const o = (k - 1) * 2; idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); }
+    });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return g;
+  }
+
+  /* ---------- the house ---------- */
+  const house = new THREE.Group(); scene.add(house);
+  const houseMats = [], houseOL = [];
+  const hm = (c) => { const m = M(c); houseMats.push(m); return m; };
+  const hol = () => { const o = olMat(); houseOL.push(o); return o; };
+  const solid = (g, m) => { const me = new THREE.Mesh(g, m); me.add(new THREE.Mesh(g, hol())); return me; };
+  const wallG = rbox(GAP * 3 + 1.0, 7.3, 0.3, 0.05);
+  const wall = solid(wallG, hm(COL.wall)); wall.position.set(0, 0.1, -0.16); house.add(wall);
+  const roofShape = new THREE.Shape(); const RW = (GAP * 3 + 2.2) / 2; roofShape.moveTo(-RW, 0); roofShape.lineTo(RW, 0); roofShape.lineTo(0, 2.1); roofShape.closePath();
+  const roofG = new THREE.ExtrudeGeometry(roofShape, { depth: 0.9, bevelEnabled: false }); roofG.translate(0, 0, -0.75);
+  const roof = solid(roofG, hm(COL.green)); roof.position.y = 3.75; house.add(roof);
+  const chim = solid(rbox(0.7, 1.4, 0.7, 0.05), hm(COL.wall)); chim.position.set(GAP * 1.05, 5.0, -0.3); house.add(chim);
+  const ground = solid(rbox(GAP * 3 + 2.2, 0.14, 0.5, 0.04), hm(COL.green)); ground.position.set(0, -3.48, 0.05); house.add(ground);
+
+  /* ---------- the windows ---------- */
+  const frameMat = M(COL.green), OL = olMat();
+  const P = WIN.map((w, i) => {
+    const g = new THREE.Group(); g.position.x = (i - 1) * GAP; scene.add(g);
+    const recess = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1), new THREE.MeshBasicMaterial({ color: COL.deep })); recess.position.z = 0.005; recess.userData.win = i; g.add(recess);
+    const mk = (geo) => { const me = new THREE.Mesh(geo, frameMat); me.add(new THREE.Mesh(geo, OL)); g.add(me); return me; };
+    const top = mk(rbox(2.14, 0.17, 0.24, 0.04)); top.position.z = 0.1;
+    const sill = mk(rbox(2.44, 0.17, 0.36, 0.04)); sill.position.z = 0.13;
+    const stG = new THREE.BoxGeometry(0.17, 1, 0.24); const stL = mk(stG), stR = mk(stG); stL.position.set(-0.985, 0, 0.1); stR.position.set(0.985, 0, 0.1);
+    /* chaos above: clay zigzags; rigidity below: straight still bars (the brand's line drawings) */
+    const chaos = new THREE.Group(); g.add(chaos); const chaosMat = new THREE.MeshBasicMaterial({ color: COL.clay, side: THREE.DoubleSide });
+    for (const yy of [0, 0.42]) { const pts = []; for (let k = 0; k <= 10; k++) pts.push([-0.92 + k * 0.184, yy + (k % 2 ? 0.11 : -0.11)]); const m = new THREE.Mesh(strip(pts, 0.05), chaosMat); m.position.z = 0.02; chaos.add(m); }
+    const rigid = new THREE.Group(); g.add(rigid); const rigidMat = new THREE.MeshBasicMaterial({ color: COL.bar });
+    for (const yy of [0, -0.28, -0.56]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.84, 0.06), rigidMat); m.position.set(0, yy, 0.02); rigid.add(m); }
+    /* the ball: lit cream inside, clay and shaking above, grey and still below */
+    const bG = merge(new THREE.IcosahedronGeometry(0.27, 4)); const bm = M(COL.cream, { emissive: 0x3a2c14 });
+    const ballM = new THREE.Mesh(bG, bm); const bOL = olMat(0.022); ballM.add(new THREE.Mesh(bG, bOL)); g.add(ballM);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(0.62, 12, 8), new THREE.MeshBasicMaterial({ visible: false })); hit.userData.i = i; g.add(hit);
+    const shardG = new THREE.TetrahedronGeometry(0.075), shardM = new THREE.MeshBasicMaterial({ color: COL.clay });
+    const shards = Array.from({ length: 7 }, () => { const s = new THREE.Mesh(shardG, shardM); s.visible = false; g.add(s); return s; });
+    const ghost = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.028, 8, 40), new THREE.MeshBasicMaterial({ color: COL.clay })); ghost.visible = false; g.add(ghost);
+    /* fresh air drifting in through the opening: a narrow window lets in a little, a wide one lots */
+    const N = 40, mp = new Float32Array(N * 3), seeds = Array.from({ length: N }, () => [Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random(), 0.6 + Math.random() * 0.8]);
+    const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(mp, 3));
+    const motes = new THREE.Points(mg, new THREE.PointsMaterial({ color: 0xF6F1E7, size: 0.07, transparent: true, opacity: 0.9, depthWrite: false })); motes.visible = false; g.add(motes);
+    return { g, recess, top, sill, stL, stR, chaos, rigid, ballM, bm, bOL, hit, shards, ghost, motes, mp, seeds, N };
+  });
+  const hitBalls = P.map((p) => p.hit), recesses = P.map((p) => p.recess);
+
+  /* ---------- the river: the same flow over time, with the window as one slice of it ---------- */
+  const river = new THREE.Group(); scene.add(river); river.visible = false;
+  const RL = 13, bankG = new THREE.CylinderGeometry(0.055, 0.055, RL, 10); bankG.rotateX(Math.PI / 2); bankG.translate(0, 0, -RL / 2);
+  const bankM = new THREE.MeshBasicMaterial({ color: COL.clay, transparent: true });
+  const bankT = new THREE.Mesh(bankG, bankM), bankB = new THREE.Mesh(bankG, bankM); river.add(bankT, bankB);
+  const waterM = new THREE.MeshBasicMaterial({ color: COL.mist, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false });
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(RL, 1), waterM); water.rotation.y = Math.PI / 2; water.position.z = -RL / 2; river.add(water);
+  const tp = []; for (let k = 0; k <= 40; k++) { const z = -k / 40 * RL; tp.push(new THREE.Vector3(0, 0.62 * Math.sin(k * 0.55) * Math.min(1, k / 3), z)); }
+  const trailM = new THREE.MeshBasicMaterial({ color: COL.green, transparent: true });
+  const trail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tp), 200, 0.045, 8), trailM); river.add(trail);
+
+  /* ---------- labels drawn over the scene ---------- */
+  const labRoot = $('#labels'), labEls = {}, wp = new THREE.Vector3();
+  function lab(k) { if (!labEls[k]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[k] = e; } return labEls[k]; }
+  function drawLabels(vr) {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [], rv = G.s.river;
+    WIN.forEach((w, i) => { if (w.s.show > 0.6 && w.label && rv < 0.3) L.push(['p' + i, (i - 1) * GAP, -w.s.half - 0.36, 0.3, w.label, 'big']); });
+    if (G.zoneLabels && G.view === 'one' && rv < 0.3) { L.push(['ch', 0, TOP + 0.32, 0.3, 'Chaos', 'clay big']); L.push(['rg', 0, -TOP - 0.3, 0.3, 'Rigidity', 'grey big']); }
+    if (rv > 0.5) { const h = WIN[1].s.half; L.push(['rc', 0, h + 0.3, -8.5, 'Chaos bank', 'clay']); L.push(['rr', 0, -h - 0.3, -8.5, 'Rigidity bank', 'grey']); L.push(['re', 0, 0, -RL, 'Earlier', '']); L.push(['rn', 0, h + 0.45, 0.2, 'Now: the window', 'big']); }
+    const on = new Set(L.map((l) => l[0])), placed = [];
+    for (const k in labEls) if (!on.has(k)) labEls[k].style.display = 'none';
+    for (const [k, x, y, z, t, cls] of L) {
+      const e = lab(k); if (e.textContent !== t) e.textContent = t; e.className = 'lab ' + cls;
+      wp.set(x, y, z).project(cam); if (wp.z > 1) { e.style.display = 'none'; continue; }
+      e.style.display = 'block';
+      const sx = (wp.x + 1) / 2 * W, sy = (1 - wp.y) / 2 * H, w = e.offsetWidth, hgt = e.offsetHeight || 26;
+      const px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, sx - w / 2))); let py = Math.round(Math.min(vr.y + vr.h - 34, Math.max(vr.y + 56, sy - hgt / 2)));
+      for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) py = r.y + r.h + 4;
+      placed.push({ x: px, y: py, w, h: hgt }); e.style.transform = `translate(${px}px,${py}px)`;
+    }
+  }
+
+  /* ---------- camera views and the part of the screen the panel leaves free ---------- */
+  const VIEWS = {
+    one: { t: [0, 0, 0], d: [0.16, 0.1, 1], sx: 2.3, sy: 3.0 },
+    house: { t: [0, 0.95, 0], d: [0.12, 0.08, 1], sx: 6.4, sy: 4.85 },
+    river: { t: [0, 0, -5.4], d: [0.95, 0.38, 0.62], sx: 6.6, sy: 3.2 }
+  };
+  const frameRect = () => { const v = visibleRect(); const top = phone() ? 52 : 60, bot = phone() ? 28 : 40; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top - bot) }; };
+  const dist = (V) => { const vr = frameRect(), H = Math.max(1, sceneEl.clientHeight), tf = Math.tan(cam.fov * Math.PI / 360); return Math.max(V.sy * H / (vr.h * tf), V.sx * H / (vr.w * tf)); };
+  function goal(name) { const V = VIEWS[name], tv = new THREE.Vector3(...V.t), d = dist(V); ctl.minDistance = d * 0.55; ctl.maxDistance = d * 1.7; return [new THREE.Vector3(...V.d).normalize().multiplyScalar(d).add(tv), tv]; }
+  let lastView = 'one';
+  X.view = (name, now) => { lastView = name; G.view = name; drawFlat(); const [p, t] = goal(name); if (now || RM) { cam.position.copy(p); ctl.target.copy(t); camGoal = tgtGoal = null; ctl.update(); } else { camGoal = p; tgtGoal = t; } };
+  X.reset = () => X.view(lastView);
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    const vr = frameRect(); cam.aspect = W / H;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { fit(); X.view(lastView); };
+  new ResizeObserver(() => fit()).observe(sceneEl);
+  new ResizeObserver(() => fit()).observe(panel);
+  panel.addEventListener('transitionend', (e) => { if (e.target === panel) X.layout(); });
+
+  /* ---------- dragging a ball; tapping a window ---------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -0.42), hp = new THREE.Vector3();
+  const setRay = (e) => { const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam); };
+  let drag = null, down = null;
+  sceneEl.addEventListener('pointerdown', (e) => {
+    if (e.target !== cv) return;
+    down = { x: e.clientX, y: e.clientY, t: performance.now() };
+    if (!G.drag) return;
+    setRay(e);
+    const hits = ray.intersectObjects(hitBalls.filter((h) => WIN[h.userData.i].t.show > 0.5 && P[h.userData.i].g.visible), false);
+    if (!hits.length) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    drag = { i: hits[0].object.userData.i, id: e.pointerId }; G.sel = drag.i; down = null;
+    cv.setPointerCapture(e.pointerId); $('#hint').style.opacity = 0; cv.style.cursor = 'grabbing';
+  }, true);
+  cv.addEventListener('pointermove', (e) => {
+    if (drag && e.pointerId === drag.id) { setRay(e); if (ray.ray.intersectPlane(plane, hp)) ball(drag.i, hp.y, true); return; }
+    if (!drag && e.pointerType === 'mouse' && G.drag) { setRay(e); cv.style.cursor = ray.intersectObjects(hitBalls, false).length ? 'grab' : ''; }
+  });
+  const endDrag = (e) => { if (drag && e.pointerId === drag.id) { drag = null; cv.style.cursor = ''; } };
+  cv.addEventListener('pointerup', (e) => {
+    endDrag(e);
+    if (!down) return; const d = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+    if (d > 8 || dt > 650 || !G.tap || !X.onTapWin) return;
+    setRay(e); const hits = ray.intersectObjects(recesses.filter((r) => WIN[r.userData.win].t.show > 0.5), false);
+    if (hits.length) X.onTapWin(hits[0].object.userData.win);
+  });
+  cv.addEventListener('pointercancel', endDrag);
+
+  /* ---------- one frame ---------- */
+  const cCream = new THREE.Color(COL.cream), cClay = new THREE.Color(COL.clay), cGrey = new THREE.Color(COL.grey), eOn = new THREE.Color(0x3a2c14), eOff = new THREE.Color(0x000000);
+  const easeOut = (t) => 1 - (1 - t) ** 3;
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const k = RM ? 1 : Math.min(1, dt * 6), t = now / 1000;
+    for (const w of WIN) for (const key in w.t) w.s[key] += (w.t[key] - w.s[key]) * k;
+    for (const key in G.t) G.s[key] += (G.t[key] - G.s[key]) * k;
+    const rv = G.s.river;
+    house.visible = rv < 0.35; ground.visible = G.view === 'house';
+    WIN.forEach((w, i) => {
+      const p = P[i], S = w.s, show = S.show * (i === 1 ? 1 : 1 - rv);
+      p.g.visible = show > 0.01; if (!p.g.visible) return;
+      p.g.scale.setScalar(Math.max(0.001, easeOut(Math.min(1, show))));
+      const h = Math.max(0.02, S.half);
+      p.recess.scale.y = 2 * h; p.top.position.y = h + 0.085; p.sill.position.y = -h - 0.085; p.stL.scale.y = p.stR.scale.y = 2 * h + 0.34;
+      p.chaos.position.y = h + 0.42; p.rigid.position.y = -h - 0.62;
+      const z = zoneOf(S.y, h);
+      let bx = 0, by = S.y;
+      if (z === 'in' && !RM) by += Math.sin(t * 1.7 + i * 1.3) * 0.035;
+      if (z === 'above') { const a = 0.06; bx += RM ? 0.03 : (Math.sin(t * 41 + i) + Math.sin(t * 67)) * a / 2; by += RM ? 0 : (Math.sin(t * 53 + 2 * i) + Math.sin(t * 29)) * a / 2; }
+      p.ballM.position.set(bx, by, 0.42); p.hit.position.set(0, S.y, 0.42);
+      if (z === 'below') p.ballM.scale.set(1.08, 0.86, 1.08); else p.ballM.scale.setScalar(1);
+      p.bm.color.lerp(z === 'above' ? cClay : z === 'below' ? cGrey : cCream, RM ? 1 : 0.18);
+      p.bm.emissive.lerp(z === 'in' ? eOn : eOff, RM ? 1 : 0.18);
+      p.shards.forEach((s, j) => { s.visible = z === 'above'; if (!s.visible) return; const ph = j * 0.9 + (RM ? 0 : t * (2.6 + j * 0.41)), r = 0.44 + 0.12 * Math.sin(ph * 1.7); s.position.set(bx + Math.cos(ph) * r, by + Math.sin(ph * 1.3) * r * 0.9, 0.42 + Math.sin(ph) * 0.14); s.rotation.set(ph * 2, ph * 1.3, 0); });
+      p.chaos.position.x = z === 'above' && !RM ? Math.sin(t * 47 + i) * 0.03 : 0;
+      p.ghost.visible = w.ghost != null; if (p.ghost.visible) p.ghost.position.set(0, w.ghost, 0.42);
+      p.motes.visible = G.s.air > 0.3 && rv < 0.5;
+      if (p.motes.visible) {
+        const n = Math.max(2, Math.round(p.N * Math.min(1, h / WIDE)));
+        for (let m = 0; m < n; m++) { const [sx, sy, ph0, sp] = p.seeds[m]; const ph = RM ? ph0 : (ph0 + t * 0.18 * sp) % 1; p.mp[m * 3] = sx * 0.84; p.mp[m * 3 + 1] = sy * h * 0.94; p.mp[m * 3 + 2] = 1.1 - ph * 1.08; }
+        p.motes.geometry.setDrawRange(0, n); p.motes.geometry.attributes.position.needsUpdate = true;
+      }
+    });
+    river.visible = rv > 0.02;
+    if (river.visible) { const h = WIN[1].s.half; bankT.position.y = h; bankB.position.y = -h; water.scale.y = 2 * h; trail.scale.y = h / WIDE; bankM.opacity = rv; waterM.opacity = 0.45 * rv; trailM.opacity = rv; }
+    if (camGoal) { cam.position.lerp(camGoal, 0.08); ctl.target.lerp(tgtGoal, 0.08); if (cam.position.distanceTo(camGoal) < 0.01) camGoal = tgtGoal = null; }
+    ctl.update(); R.render(scene, cam);
+    drawLabels(visibleRect());
+    requestAnimationFrame(frame);
+  }
+
+  X.ready = true;
+  fit(); X.view(G.view || 'one', true);
+  for (const w of WIN) for (const key in w.t) w.s[key] = w.t[key];
+  requestAnimationFrame(frame);
+  return true;
+}
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const done = {};
+let sceneChoice = -1; /* what the reader said at 9:05; kept only while the page is open */
+const SAID = ['“Sorry. Give me a minute.”', '“Whatever. Either.”', '“Can I get back to you?”'];
+let cur = 0, timers = [];
+const later = (fn, ms) => { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; };
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+$('#reset').onclick = () => X.reset();
+
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+  });
+}
+/* a two-way toggle */
+function seg(el, labels, i0, on) {
+  el.innerHTML = labels.map((l, i) => `<button type="button" aria-pressed="${i === i0}">${l}</button>`).join('');
+  const bs = [...el.children]; bs.forEach((b, i) => (b.onclick = () => { bs.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i))); on(i); }));
+}
+
+/* ---------- the screens ---------- */
+const S = [];
+
+/* Quick check on Chapter 3 */
+S.push({ id: 'check', name: 'Quick check', next: 'Start the morning', gate: true,
+  html: () => `<h2>Quick check: Chapter 3</h2>
+  <p class="key">Before 9:05, one question on the hand.</p>
+  <div class="try" id="q"></div>
+  <p><a class="link" href="03-hand.html" data-turn="prev" data-num="3" data-title="The Hand Model">Back to Chapter 3</a></p>`,
+  enter() { calm(); X.view('one'); },
+  bind() { quiz($('#q'), 'When you flip your lid, what happens to the hand model?', [
+    ['The thumb folds in tighter', 'Not quite. The thumb stays where it is. Picture the fingers: what do they do?'],
+    ['The fingertips let go of the thumb and palm', 'Yes. The thinking part lets go of the parts below it, and the downstairs runs the show. Today you’ll see that same moment from a new angle.', true],
+    ['The wrist goes stiff', 'The wrist is the spinal cord, and it stays put. Look at the fingertips.']], () => pass()); } });
+
+/* The scene */
+S.push({ id: 'scene', name: '9:05', next: 'Too wound up, too flat', gate: true,
+  html: () => `<h2>9:05, then 11:00</h2>
+  <p>9:05. You get to work still buzzing from the school run. Your heart hasn’t caught up with you yet.</p>
+  <p>Someone leans over with an easy question: “Tuesday or Thursday?”</p>
+  <p>And there’s nothing there. Your mind won’t hold still long enough to answer.</p>
+  <div class="try" id="q"></div>
+  <div id="eleven" hidden>
+   <p>11:00. The buzz is gone. So is everything else.</p>
+   <p>A message comes in that you’d usually care about. You read it twice and feel… nothing.</p>
+   <p class="key">Too wound up to think. Then too flat to care. Same you, same morning.</p>
+  </div>`,
+  enter() { calm(); X.view('one'); later(() => ball(1, 1.95), 700); },
+  bind() {
+    const say = 'Hold on to that. You’ll come back to it at the end of the chapter.';
+    quiz($('#q'), 'What do you say?', SAID.map((s) => [s, say, true]), (i) => {
+      sceneChoice = i; const e = $('#eleven'); e.hidden = false; later(() => reveal(e), 80);
+      later(() => ball(1, -1.95), 900); pass();
+    });
+  } });
+
+/* Start from what everyone knows */
+S.push({ id: 'known', name: 'Wound up, flat', next: 'Meet the window', gate: true,
+  html: () => `<h2>Too wound up, too flat</h2>
+  <p class="key">Everyone has been both. Too wound up to think. Too flat to care.</p>
+  <p>In between is a place where you can think clearly and still care. You’ve been there a lot today, without noticing it.</p>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); X.view('one'); later(() => ball(1, 0), 300); },
+  bind() { quiz($('#q'), 'Which one makes it hard to think straight?', [
+    ['Too wound up', 'That one, yes. And the other end too. Try again.'],
+    ['Too flat', 'That one, yes. And the other end too. Try again.'],
+    ['Both, in different ways', 'Yes. Out at either end, the clear-thinking part of you goes quiet. Here’s a way to see why.', true]], () => pass()); } });
+
+/* Meet the model: feel it before naming it */
+S.push({ id: 'meet', name: 'Meet the window', next: 'Step 1: name it', gate: true,
+  html: () => `<h2>Meet the window</h2>
+  <p class="key">This is a window. The glowing ball is your energy right now: how revved up or slowed down your body and brain are.</p>
+  <p>Drag the ball out of the window. Watch this page while you do.</p>
+  <div class="try"><b>Try it</b>
+   <ul class="checks" id="ck"><li>Drag the ball above the window</li><li>Bring it back in</li><li>Drag it below the window</li><li>Bring it back in</li></ul>
+   <p class="small">No mouse? Use the arrow buttons at the top of the picture, or the up and down arrow keys.</p></div>
+  <div class="aha" id="got" hidden><b>That’s the whole idea in one move</b><p>Outside the window, the part of you that thinks clearly goes offline. Inside, it comes back. Now let’s give it its name.</p></div>`,
+  enter() { calm(); X.view('one'); G.drag = true; setTools(); scatterOK = true; $('#hint').style.opacity = 1; },
+  bind() {
+    const li = [...$('#ck').children], ok = [0, 0, 0, 0];
+    const mark = (k) => { if (ok[k]) return; ok[k] = 1; li[k].classList.add('ok'); if (ok.every(Boolean)) { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 400); } };
+    onZone = (st, prev) => { if (st === 'above') mark(0); if (st === 'below') mark(2); if (st === 'in' && prev === 'above' && ok[0]) mark(1); if (st === 'in' && prev === 'below' && ok[2]) mark(3); };
+  } });
+
+/* Step 1 */
+S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `<h2>Step 1: The river in one moment</h2>
+  <p class="key">Dan Siegel coined the name: the window of tolerance.</p>
+  <p>Remember the river from Chapter 1? It flows through time, between the chaos bank and the rigidity bank. The window is that same river in one single moment.</p>
+  <div class="try"><b>See it both ways</b><div class="seg2" id="vw" role="group" aria-label="Window or river"></div>
+   <p class="small" id="vwNote">Tap River: the window turns out to be one slice of it.</p></div>
+  <p>Why a window? Open one just a crack and only a little fresh air comes in. Throw it wide open and lots comes in.</p>
+  <div class="try"><b>Open and close it</b><div class="seg2" id="wd" role="group" aria-label="Narrow or wide"></div></div>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); X.view('one'); G.drag = true; setTools(); scatterOK = true; G.t.air = 1; WIN[1].label = 'Window of tolerance'; drawFlat(); },
+  bind() {
+    seg($('#vw'), ['Window', 'River'], 0, (i) => { G.t.river = i; ball(1, 0); X.view(i ? 'river' : 'one'); G.drag = !i; setTools(); $('#vwNote').textContent = i ? 'The river runs back through time. Right now, at the front, is the window.' : 'This is the river right now: one moment.'; });
+    seg($('#wd'), ['Narrow', 'Wide'], 1, (i) => win(1, { half: i ? WIDE : NARROW }));
+    quiz($('#q'), 'Which one shows a single moment?', [
+      ['The river', 'The river runs through time. Which one is a single slice of it?'],
+      ['The window', 'Yes. The river is your whole flow over time. The window is one slice of it: right now.', true]], () => pass());
+  },
+  leave() { G.t.river = 0; } });
+
+/* Step 2 */
+const SIGNS = [
+  ['Heart racing, fists clenched', 'above', 'Right: above. The gas pedal is floored.'],
+  ['Goes quiet and leaves the room', 'below', 'Right: below. Shutting down and pulling away.'],
+  ['Yelling and crying', 'above', 'Right: above. Chaos spills out.'],
+  ['Floppy body, hardly any eye contact', 'below', 'Right: below. The brakes are slammed on.']
+];
+S.push({ id: 's2', name: 'Step 2', next: 'Step 3', gate: true,
+  html: () => `<h2>Step 2: Above is chaos, below is rigid</h2>
+  <p class="key">Above the window, the mind turns chaotic. Below it, the mind turns rigid.</p>
+  <p><b>Above:</b> your heart and breath speed up, you clench your fists and teeth, your skin heats up. Yelling, crying, lashing out.</p>
+  <p><b>Below:</b> you go quiet and pull away. Your body goes limp, like a noodle, and you hardly make eye contact. Some people feel numb.</p>
+  <div class="aha"><b>Remember what happened to this page?</b><p>Outside the window, at either end, clear thinking and looking inward shut down, and so does the pause before you act. In Chapter 3 you called it flipping your lid. It’s the same moment, seen two ways.</p></div>
+  <p class="key">Behavior out there is a message: “I don’t have the skills, right now, to stay balanced.” Most of the time it’s can’t, not won’t.</p>
+  <div class="try" id="sort"><b>Above or below?</b>
+   ${SIGNS.map((s, k) => `<div class="srow" data-k="${k}"><span class="s">${s[0]}</span><span class="pair"><button type="button" class="opt" data-a="above">Above</button><button type="button" class="opt" data-a="below">Below</button></span></div>`).join('')}
+   <p class="fb" role="status"></p></div>`,
+  enter() { calm(); X.view('one'); G.drag = true; setTools(); scatterOK = true; G.zoneLabels = true; drawFlat(); },
+  bind() {
+    const fb = $('#sort .fb'), got = new Set();
+    $('#sort').querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+      const k = +row.dataset.k, s = SIGNS[k];
+      if (b.dataset.a === s[1]) {
+        b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); got.add(k);
+        ball(1, s[1] === 'above' ? 1.95 : -1.95); fb.textContent = s[2];
+        if (got.size === SIGNS.length) { fb.textContent = s[2] + ' All four sorted.'; pass(); later(() => ball(1, 0), 1600); }
+      } else { b.classList.add('wrong'); fb.textContent = s[1] === 'above' ? 'Look again: that’s the body revving up, not slowing down.' : 'Look again: that’s the body shutting down, not revving up.'; }
+      reveal(fb);
+    })));
+  } });
+
+/* Step 3 */
+S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
+  html: () => `<h2>Step 3: Every feeling has its own window</h2>
+  <p class="key">You don’t have one window. You have one for each feeling.</p>
+  <p>Someone can handle a lot of fear and tip over at a little anger.</p>
+  <div class="try" id="pushBox"><b>Send the same push to all three</b>
+   <div class="row" style="margin-top:4px"><button type="button" class="btn" id="push">Push</button><button type="button" class="link" id="settle">Bring them back</button></div>
+   <div id="pq"></div></div>
+  <div class="try" id="flip" hidden><b>Your turn: change the widths, then push again</b>
+   ${FEEL.map((f, i) => `<div class="segrow"><span class="l">${f}</span><div class="seg2" id="fw${i}" role="group" aria-label="${f} window"></div></div>`).join('')}
+   <p class="small">You can also tap a window in the picture.</p></div>
+  <div class="aha"><b>Even Siegel says it about himself</b><p>His window for anger may be narrow, while he can stay with a wide range of sadness, his own and other people’s.</p></div>
+  <p class="small">Widths aren’t fixed. Hunger, exhaustion or a surprise can narrow a window. People who make you feel safe and understood can help you hold more.</p>`,
+  enter() {
+    calm(); WIN.forEach((w) => { w.t.show = 1; w.label = w.name; }); WIN[0].t.half = NARROW; drawFlat();
+    X.view('house'); G.drag = true; setTools(); scatterOK = true;
+  },
+  bind() {
+    const settle = () => WIN.forEach((w) => ball(w.i, 0));
+    const segs = () => FEEL.forEach((f, i) => seg($('#fw' + i), ['Narrow', 'Wide'], WIN[i].t.half < 0.5 ? 0 : 1, (k) => win(i, { half: k ? WIDE : NARROW })));
+    let asked = false;
+    $('#push').onclick = () => {
+      settle(); later(() => WIN.forEach((w) => ball(w.i, PUSH)), 420);
+      if (asked) return; asked = true;
+      later(() => {
+        quiz($('#pq'), 'Same push. Which window tipped over?', [
+          ['Fear', 'Look again: the fear window is wide. The push stayed inside it.'],
+          ['Anger', 'Yes. Only the narrow window tipped. Same push, different windows. Now try your own widths.', true],
+          ['Sadness', 'Look again: the sadness window is wide. The push stayed inside it.'],
+          ['All three', 'Look again: two of the balls are still inside their windows.']], () => {
+          pass(); $('#flip').hidden = false; segs(); G.tap = true;
+          X.onTapWin = (i) => { win(i, { half: WIN[i].t.half < 0.5 ? WIDE : NARROW }); segs(); };
+          later(() => reveal($('#flip')), 120);
+        });
+        reveal($('#pq'));
+      }, 1300);
+    };
+    $('#settle').onclick = settle;
+  } });
+
+/* Step 4: the No/Yes exercise. Always ends on yes. */
+let speechOn = true;
+function say(w, kind) {
+  if (!speechOn || !('speechSynthesis' in window)) return;
+  try {
+    const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US';
+    if (kind === 'no') { u.rate = 1; u.pitch = 0.6; u.volume = 1; } else { u.rate = 0.82; u.pitch = 1.1; u.volume = 0.8; }
+    const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)); if (vs.length) u.voice = vs.find((v) => v.localService) || vs[0];
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) { /* words stay on screen */ }
+}
+let exT = [];
+const exClear = () => { exT.forEach(clearTimeout); exT = []; try { speechSynthesis.cancel(); } catch (e) {} };
+function showWord(w, sub, yes) { $('#wordB').textContent = w; $('#wordS').textContent = sub; wordEl.classList.toggle('yes', !!yes); wordEl.classList.add('show'); }
+const hideWord = () => wordEl.classList.remove('show');
+S.push({ id: 's4', name: 'Step 4', next: 'Step 5', gate: true,
+  html: () => `<h2>Step 4: Feel it in your body</h2>
+  <p class="key">Siegel’s No/Yes exercise. It’s short, and it always ends on yes.</p>
+  <p>Sit comfortably. Close your eyes if you like. You’ll hear “no” seven times, said firmly. Then a pause. Then “yes” seven times, said gently. Just notice what happens in your body.</p>
+  <div class="try" id="ny"><b>The No/Yes exercise</b>
+   <div class="row" style="margin-top:4px"><button type="button" class="btn" id="nyGo">Start</button><button type="button" class="tog" id="nySound" aria-pressed="true">Sound <span class="sw"></span></button><button type="button" class="btn ghost" id="nyStop" hidden>Stop</button></div>
+   <p class="small" id="nyState">The voice is your browser’s own. The words also show on the picture.</p></div>
+  <p><button type="button" class="link" id="nySkip">I’d rather read about it</button></p>
+  <div class="try" id="place" hidden><b id="plQ">During the “no”, where did your ball go?</b><p class="small" id="plHelp">Drag it there, then tap Done.</p>
+   <div class="row"><button type="button" class="btn" id="plDone">Done</button><button type="button" class="link" id="plSkip">Skip this</button></div><p class="fb" id="plFb" role="status"></p></div>
+  <div id="after" hidden>
+   <div class="aha"><b>What people usually say</b><p>During the no: tight, shut down, tense, defensive, even angry at the speaker. During the yes: open, calm, relaxed, lighter. Face and voice muscles loosen; breathing and heart rate settle. There’s no right or wrong answer.</p></div>
+   <p class="key">“No” tends to make you reactive: fight or flight above the window, freeze or faint below it. “Yes” makes you receptive: inside the window, open and able to take things in.</p>
+   <p>Noticing that difference in your body is called interoception. It’s how the staircase from Chapter 3 gets built: body and brain linking up.</p>
+   <div class="try" id="q"></div>
+  </div>`,
+  enter() { calm(); X.view('one'); G.zoneLabels = true; drawFlat(); },
+  bind() {
+    const go = $('#nyGo'), stop = $('#nyStop'), st = $('#nyState'), snd = $('#nySound');
+    snd.onclick = () => { speechOn = !speechOn; snd.setAttribute('aria-pressed', String(speechOn)); if (!speechOn) try { speechSynthesis.cancel(); } catch (e) {} };
+    const after = () => { const a = $('#after'); if (!a.hidden) return; a.hidden = false; quiz($('#q'), 'When you’re reactive, a perfectly kind sentence can sound like…', [
+      ['A compliment', 'Not in that state. Out of the window, we hear what we fear.'],
+      ['An attack', 'Yes. Out of the window, even neutral words can sound like an attack. We bend what we hear to fit what we fear.', true],
+      ['Nothing at all', 'You still hear it. The trouble is how it lands. Try again.']], () => pass()); later(() => reveal(a), 120); };
+    const place = () => {
+      const pl = $('#place'); pl.hidden = false; G.drag = true; setTools(); ball(1, 0); let phase = 0, noY = null;
+      later(() => reveal(pl), 80);
+      const zname = (y) => ({ above: 'above the window', below: 'below the window', in: 'inside the window' })[zoneOf(y, WIN[1].t.half)];
+      $('#plDone').onclick = () => {
+        if (phase === 0) { noY = WIN[1].t.y; WIN[1].ghost = noY; ball(1, 0); phase = 1; $('#plQ').textContent = 'And during the “yes”?'; $('#plHelp').textContent = 'The dashed ring is where you put the no. Drag the ball to where the yes took you, then tap Done.'; }
+        else { const yesY = WIN[1].t.y; $('#plFb').textContent = `You put the no ${zname(noY)}, and the yes ${zname(yesY)}.`; $('#plDone').disabled = true; $('#plSkip').hidden = true; G.drag = false; setTools(); after(); }
+      };
+      $('#plSkip').onclick = () => { $('#plSkip').hidden = true; $('#plDone').disabled = true; G.drag = false; setTools(); WIN[1].ghost = null; ball(1, 0); after(); };
+    };
+    const finish = (stopped) => {
+      exClear(); go.hidden = false; go.textContent = 'Do it again'; stop.hidden = true;
+      if (stopped) { showWord('Yes.', 'We always end on yes.', true); exT.push(setTimeout(hideWord, 2400)); }
+      else exT.push(setTimeout(hideWord, 1600));
+      st.textContent = stopped ? 'Stopped, and ended on yes.' : 'Done. Take a breath.';
+      if ($('#place').hidden && $('#after').hidden) place();
+    };
+    go.onclick = () => {
+      exClear(); go.hidden = true; stop.hidden = false; WIN[1].ghost = null; ball(1, 0);
+      const seq = []; for (let k = 0; k < 7; k++) seq.push(['No.', 'no', k]); seq.push(null); for (let k = 0; k < 7; k++) seq.push(['Yes.', 'yes', k]);
+      let tt = 0;
+      /* the first word is spoken inside the tap itself, so phones that need a tap before speaking allow the rest */
+      showWord('No.', 'No, 1 of 7', false); say('No.', 'no'); st.textContent = 'Notice what happens in your body.'; seq.shift(); tt = 2000;
+      seq.forEach((s) => {
+        if (!s) { exT.push(setTimeout(() => { hideWord(); st.textContent = 'Pause. Notice your body.'; }, tt)); tt += 4000; return; }
+        const [w, kind, k] = s;
+        exT.push(setTimeout(() => { showWord(w, `${kind === 'no' ? 'No' : 'Yes'}, ${k + 1} of 7`, kind === 'yes'); say(kind === 'no' ? 'No.' : 'Yes.', kind); st.textContent = kind === 'no' ? 'Notice what happens in your body.' : 'Keep noticing.'; }, tt));
+        tt += 2000;
+      });
+      exT.push(setTimeout(() => finish(false), tt + 400));
+    };
+    stop.onclick = () => finish(true);
+    $('#nySkip').onclick = () => { exClear(); hideWord(); after(); };
+  },
+  leave() { exClear(); hideWord(); } });
+
+/* Step 5 */
+S.push({ id: 's5', name: 'Step 5', next: 'The challenge', gate: true,
+  html: () => `<h2>Step 5: Windows can widen</h2>
+  <p class="key">A narrow window isn’t a life sentence. Windows can widen.</p>
+  <p>A kindergartner fell apart at every goodbye. Each morning at the carpool circle he yelled, bit, even ripped his clothes. His window for being apart from his mom was nearly closed.</p>
+  <div class="try"><b>His window for being apart from Mom</b><div class="seg2" id="ba" role="group" aria-label="Before or after"></div>
+   <p class="small">What they did, together with Siegel:</p>
+   <ol class="plan"><li>They made a book about how hard goodbyes are, and how fun school is once he’s there.</li><li>They practiced very short goodbyes in places where he felt safe, a little longer each time.</li><li>His teacher met them at drop-off, and Mom stayed at first.</li><li>Then Mom moved farther away and stayed gone longer, as fast as he could handle.</li></ol></div>
+  <p>Adults too. With practice, people learn to feel sadness without falling apart. Practice makes trips out of the window rarer and milder, and you come back faster. Sometimes a professional’s help is needed, and it can help a lot.</p>
+  <p>Windows widen at their edges: going close to the edge, not over it, with someone steady beside you.</p>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); X.view('one'); WIN[1].label = 'Being apart from Mom'; WIN[1].t.half = NEAR; G.drag = true; setTools(); scatterOK = true; G.t.air = 1; drawFlat(); },
+  bind() {
+    seg($('#ba'), ['Before', 'After practice'], 0, (i) => { win(1, { half: i ? WIDER : NEAR }); ball(1, 0); });
+    quiz($('#q'), 'What helped widen his window?', [
+      ['Telling him big boys don’t need to be sad', 'That brushes his feelings aside. The book calls it a No Brain response. Try again.'],
+      ['Comparing him to the other kids', 'That uses shame. The book calls it a No Brain response. Try again.'],
+      ['Small goodbyes that grew as fast as he could handle', 'Yes. Small, safe doses at the edge of his window, with his feelings taken seriously.', true]], () => pass());
+  } });
+
+/* The challenge: six moments from Siegel's books */
+const PL = { above: 'Above', in: 'Inside', below: 'Below' };
+const MOM = [
+  { s: 'You’re on the sideline. Your eight-year-old misses a shot. He pouts, cries, stomps off the field and won’t play.', z: 'above', f: [['Frustration', 1, ''], ['Fear', 0, 'Look at what set him off: a missed shot.'], ['Sadness', 0, 'There are tears, but the book names his narrow window: frustration, when the game doesn’t go his way.']], fl: 'Frustration',
+    say: 'Above. The book calls it a red-zone meltdown. His narrow window was for frustration, so his parents set out to widen it with games where things didn’t always go his way.' },
+  { s: 'You grew up in a loud family. Now you’re sitting with a family who are screaming at each other, and you feel right at home.', z: 'in', f: [['Sadness', 0, 'Listen to the room: it’s screaming.'], ['Anger', 1, ''], ['Fear', 0, 'You feel at home, not scared. What fills the room?']], fl: 'Anger',
+    say: 'Inside. This was Dan Siegel himself. Growing up loud gave him a wide window for other people’s anger. His narrow one? Being ignored: when his kids kept playing after he’d asked twice, by the third ask he’d explode, and then go back and repair.' },
+  { s: 'You’re twelve. You tell someone about a painful fight with your best friend, and you shrug: “I don’t care.” Your lip quivers.', z: 'below', f: [['Anger', 0, 'Look at the shrug and the quivering lip. What is she shutting away?'], ['Fear', 0, 'Look at what happened: her best friend turned on her.'], ['Hurt from being rejected', 1, '']], fl: 'Hurt',
+    say: 'Below. To get away from the hurt of being rejected, she went to the rigid side: “I don’t care.” Her lip told the truth.' },
+  { s: 'You grew up where anger meant destructive rage. Tonight your partner gets angry about something, and you shut down.', z: 'below', f: [['Anger', 1, ''], ['Sadness', 0, 'What came into the room tonight?'], ['Hurt', 0, 'What came into the room tonight?']], fl: 'Anger',
+    say: 'Below. Your window for anger is narrow. Your partner, who grew up where anger was a way to protect and could be worked out, can sit with it comfortably. Same conversation, two windows.' },
+  { s: 'You’re four. You got sick at preschool one day. Now every morning you cry, lean your whole weight on your dad, and shout that you’ll die if he leaves.', z: 'above', f: [['Anger', 0, 'It’s loud, but look at what she’s shouting about.'], ['Fear of Dad leaving', 1, ''], ['Frustration', 0, 'Look at what she’s shouting about.']], fl: 'Fear',
+    say: 'Above: a flood of feeling. Her window was for being apart from Dad, after the day she got sick at school. Her dad helped her tell the story of that day, and she found her love of school again.' },
+  { s: 'A loss used to knock you flat. After working on it with a therapist, you feel the sadness, and you don’t fall apart.', z: 'in', f: [['Fear', 0, 'Read it again: what do you feel now, without falling apart?'], ['Anger', 0, 'Read it again: what do you feel now, without falling apart?'], ['Sadness', 1, '']], fl: 'Sadness',
+    say: 'Inside. That’s a window that widened. It’s Siegel’s own example: learning to feel sadness without falling apart.' }
+];
+S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
+  html: () => `<h2>Challenge: read six windows</h2>
+  <p class="key">Six moments from Siegel’s books. For each one: where’s the ball, and which feeling’s window is it?</p>
+  <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
+  enter() { calm(); X.view('one'); G.zoneLabels = true; WIN[1].label = '?'; drawFlat(); },
+  bind() {
+    const ch = $('#ch'); let i = 0, firstTry = 0, miss = false, stage = 0;
+    const start = () => {
+      const m = MOM[i]; miss = false; stage = 1; WIN[1].label = '?'; ball(1, 0);
+      ch.innerHTML = `<p class="small">Moment ${i + 1} of 6</p><p class="moment">${m.s}</p>
+       <div class="try" id="c1"><b>1. Where’s the ball?</b><div class="opts">${['above', 'in', 'below'].map((z) => `<button type="button" class="opt" data-z="${z}">${PL[z]}${z === 'in' ? ' the window' : ''}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+       <div class="try" id="c2" hidden><b>2. Which feeling’s window?</b><div class="opts">${m.f.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+       <div id="c3"></div>`;
+      ch.querySelectorAll('#c1 .opt').forEach((b) => (b.onclick = () => a1(b)));
+      ch.querySelectorAll('#c2 .opt').forEach((b) => (b.onclick = () => a2(b)));
+      reveal(ch, true);
+    };
+    const a1 = (b) => {
+      if (stage !== 1) return; const m = MOM[i], fb = $('#c1 .fb');
+      $('#c1').querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (b.dataset.z === m.z) {
+        b.classList.add('right'); $('#c1').querySelectorAll('.opt').forEach((x) => (x.disabled = true));
+        fb.textContent = 'Right: ' + PL[m.z].toLowerCase() + (m.z === 'in' ? ' the window.' : '.');
+        ball(1, m.z === 'above' ? 1.95 : m.z === 'below' ? -1.95 : 0); stage = 2; $('#c2').hidden = false; later(() => reveal($('#c2')), 60);
+      } else {
+        miss = true; b.classList.add('wrong'); const c1 = $('#c1'); c1.classList.remove('shake'); void c1.offsetWidth; if (!RM) c1.classList.add('shake');
+        fb.textContent = m.z === 'above' ? 'Look again: is the body revving up, or shutting down?' : m.z === 'below' ? 'Look again: is the body revving up, or shutting down?' : 'Look again: is anything spilling out, or shutting down? Or can this person still think and feel?';
+      }
+    };
+    const a2 = (b) => {
+      if (stage !== 2) return; const m = MOM[i], c2 = $('#c2'), fb = $('#c2 .fb'), o = m.f[+b.dataset.k];
+      c2.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (!o[1]) { miss = true; b.classList.add('wrong'); fb.textContent = o[2]; c2.classList.remove('shake'); void c2.offsetWidth; if (!RM) c2.classList.add('shake'); reveal(fb); return; }
+      stage = 3; b.classList.add('right'); c2.querySelectorAll('.opt').forEach((x) => (x.disabled = true));
+      if (!miss) firstTry++;
+      WIN[1].label = m.fl; drawFlat(); fb.textContent = m.say;
+      const lastOne = i === MOM.length - 1;
+      $('#c3').innerHTML = lastOne ? `<div class="score"><div><b>${firstTry} of 6</b>read right the first time</div></div>` : `<button type="button" class="btn" id="nm">Next moment</button>`;
+      later(() => reveal($('#c3')), 60);
+      if (lastOne) pass(); else $('#nm').onclick = () => { i++; start(); };
+    };
+    $('#go').onclick = start;
+  } });
+
+/* The end, and the bridge */
+S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
+  html: () => `<h2>Now you know why you couldn’t think straight</h2>
+  <div class="aha"><b>Back to 9:05</b><p>${sceneChoice >= 0 ? `You said ${SAID[sceneChoice]} ` : ''}At 9:05 your ball was above your window: too wound up for the thinking part of you to answer an easy question. At 11:00 it was below: too flat to care. Both times, you were outside your window.</p></div>
+  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines, what’s a window of tolerance?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  <ul class="take">
+   <li>The window is the river in one moment: the span where you can think clearly and still care.</li>
+   <li>Above it, chaos. Below it, rigidity. Out there, clear thinking goes offline, and behavior is a message about missing skills, not a verdict on who someone is.</li>
+   <li>Every feeling has its own window. Hunger, exhaustion and surprises can narrow one; people who make you feel safe and understood help you hold more.</li>
+   <li>“No” pulls you toward reactive. “Yes” brings you back to receptive. You can feel the difference in your body.</li>
+   <li>Windows widen with practice at the edges, with someone steady beside you.</li></ul>
+  <div class="aha"><b>Your challenge this week</b><p>Notice which feeling tips you out of your window fastest, and whether you tend to go above (a flood) or below (shutting down). When you catch yourself in a “no” state, pause. That pause is the start of coming back in.</p></div>
+  <p class="bridge">When someone is outside their window, why do our good explanations bounce off?</p>
+  <div class="go2"><a class="btn" href="05-left-right.html" data-turn="next" data-num="5" data-title="Left and Right">Next: Chapter 5 ${ARROW}</a></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch4" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { calm(); X.view('one'); G.drag = true; setTools(); scatterOK = true; G.zoneLabels = true; drawFlat(); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: the span of activation in which you work well. Above its upper edge the mind turns chaotic; below its lower edge, rigid. Each feeling has its own window, and windows can widen. How close was yours?'; };
+    $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); };
+  } });
+
+/* ---------- moving between screens ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers();
+  capEl.classList.remove('show');
+  cur = i; const s = S[i];
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); drawFlat(); checkPage();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  if (i > 3) $('#hint').style.opacity = 0;
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+addEventListener('pagehide', exClear);
+
+/* ---------- start ---------- */
+go(0); placeOverlays();
+
+sceneEl.classList.add('no3d');
+start3D().then((ok) => { if (ok) { sceneEl.classList.remove('no3d'); X.layout(); } else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); new ResizeObserver(placeOverlays).observe(sceneEl); } });
+</script>
+</body>
+</html>

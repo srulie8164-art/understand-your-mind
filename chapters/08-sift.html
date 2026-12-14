@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 8: SIFT: Name It to Tame It</title>
+<meta name="claude:search" content="Chapter 8 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: SIFT (sensations, images, feelings, thoughts) and name it to tame it, taught in three layers (the gist, the shape, the real thing). At 6:15 your partner comes home late and asks how you are, and you say Fine. The grey lump of Fine drops into a 3D shape-sorter sieve over four bowls; shaken, it cracks into smooth stones (sensations), picture tiles (images), coloured glass beads (feelings) and word strips (thoughts), and each falls through its own slot. Steps: sensations in the body, images that can be sounds or a time of life, feelings as a full palette, thoughts you don't have to believe, the four shaping each other, and naming a feeling to tame it so you can frame it in a story. Extra: argue with a thought. Challenge: three of the books' own moments with tangled pieces, then a two-sentence name-it story.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 8 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:4px 10px;white-space:nowrap;pointer-events:none}
+.lab.bowl{display:none;align-items:center;gap:7px;font:700 15px/1.1 var(--hf);background:var(--panel);padding:4px 12px 4px 6px;pointer-events:auto;cursor:pointer;min-height:32px}
+.lab.bowl:hover{box-shadow:0 0 0 2px var(--clay)}
+.lab.bowl.on{background:var(--band);color:#F6F1E7}
+.lab.bowl i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);font:700 15px/1 var(--hf);font-style:normal;color:var(--claytext)}
+.lab.bowl svg{width:18px;height:18px;flex:none}
+.lab.pc{pointer-events:auto;cursor:pointer;font:700 14px/1.2 var(--tf);color:var(--ink);min-height:30px;border-color:var(--soft)}
+.lab.pc:hover{box-shadow:0 0 0 2px var(--clay)}
+.lab.pc.kT{background:var(--band);color:#F6F1E7;border-color:var(--band)}
+.lab.pc.kF{border-width:2.5px}
+.lab.pc.unk{border-style:dashed;color:var(--soft);font-weight:400}
+.lab.pc.lit{box-shadow:0 0 0 3px var(--clay)}
+.lab.pc.big{font:700 16px/1.2 var(--hf)}
+.lab.lump{font:700 17px/1.1 var(--hf);border-color:var(--soft);color:var(--soft);background:var(--paper)}
+.lab.frm{font:700 15px/1.2 var(--hf);border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab.pc{font-size:13px;padding:3px 8px;min-height:28px}.lab.bowl{font-size:14px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.ico[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.gloss dd small{color:var(--soft)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(18px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:60px 12px 12px;gap:6px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,560px);height:min(100%,500px)}
+.flat .fi{cursor:pointer}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d #labels,.no3d #reset,.no3d #liftBtn{display:none}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:15px}
+.newhere p b,.shape p b,.aha p b,.deep p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.checks{list-style:none;padding:0;margin:6px 0 4px;display:grid;gap:6px}
+.checks li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--soft)}
+.checks li::before{content:"";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1 var(--tf);color:#F6F1E7}
+.checks li.ok{color:var(--ink)}
+.checks li.ok::before{content:"✓";background:var(--band);box-shadow:none}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow .pair.k4 .opt{padding:6px 10px}
+.srow.done p{color:var(--head);font-weight:700}
+.srow .tag{display:inline-block;margin-left:6px;font:700 13px/1 var(--tf);color:var(--claytext);border:1.5px solid var(--clay);border-radius:999px;padding:3px 8px;vertical-align:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chips .opt.right{background:var(--panel)}
+.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:42px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.said{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.said span{display:block;font:400 15px/1.4 var(--tf);color:var(--soft);margin-bottom:2px}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.letter{font:700 1.15em/1 var(--hf);color:var(--claytext)}
+.para{font-size:17px;line-height:1.7;margin:6px 0 12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px}
+.para mark{background:transparent;color:inherit;box-shadow:inset 0 -2px 0 var(--line);padding:0 1px}
+.para mark.sorted{box-shadow:inset 0 -3px 0 var(--clay)}
+.para mark sup{font:700 11px/1 var(--tf);color:var(--claytext);margin-left:2px}
+.story{display:grid;gap:10px;margin:8px 0}
+.story label{display:grid;gap:4px;font-size:15px;color:var(--soft)}
+.story select{font:400 16px/1.3 var(--tf);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+.story select:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:var(--head)}
+.framed{font:700 clamp(18px,2vw,20px)/1.4 var(--hf);color:var(--ink);border:3px double var(--head);border-radius:6px;padding:12px 16px;margin:10px 0}
+input.mine{width:100%;font:400 16px/1.3 var(--tf);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:var(--head)}
+.own{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.own input{flex:1 1 180px}
+.selfck{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
+.selfck li{font-size:15px;color:var(--soft);display:flex;gap:8px;align-items:baseline}
+.selfck li::before{content:"○";color:var(--soft)}
+.selfck li.ok{color:var(--ink)}
+.selfck li.ok::before{content:"✓";color:var(--head);font-weight:700}
+.moment{font:700 clamp(18px,2vw,20px)/1.35 var(--hf);color:var(--ink);margin:6px 0 10px}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.score div{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
+.score b{display:block;font:700 34px/1.1 var(--hf);color:var(--clay)}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 8</small><span>SIFT: Name It to Tame It</span></p>
+  <a class="pn" href="07-plane.html" data-turn="prev" data-num="7" data-title="The Plane of Possibility" aria-label="Previous: Chapter 7, The Plane of Possibility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="09-memory.html" data-turn="next" data-num="9" data-title="Memory and Your Story" aria-label="Next: Chapter 9, Memory and Your Story"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D sieve over four bowls. The sieve's floor has four slot shapes: an oval for sensations, a square for images, a hexagon for feelings and a long slot for thoughts. Drag to turn it; pinch or scroll to zoom; the arrow keys also turn it. Tap a piece to read it."></canvas>
+  <div id="labels"></div>
+  <div class="flat" id="flat"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="liftBtn" aria-pressed="false" aria-label="Lift the sieve off the bowls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6"/><path d="M6 11l6-6 6 6"/><path d="M5 21h14"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>SIFT</dt><dd>Sensations, Images, Feelings, Thoughts: four kinds of things you can check for inside you, at any moment.</dd>
+      <dt>Sensation</dt><dd>Something you feel in your body: tight muscles, your heartbeat, your breathing, hunger, heaviness.</dd>
+      <dt>Image</dt><dd>Something in your mind’s eye. It can be a picture, and also a sound, a touch, a time of your life or a hope.</dd>
+      <dt>Feeling</dt><dd>Your awareness of an emotion, like hurt, sad or relieved. Feelings often come as a mix.</dd>
+      <dt>Thought</dt><dd>What you tell yourself, often in words. Some people hear an inner voice; others think without words.</dd>
+      <dt>Name it to tame it</dt><dd>Putting a feeling into words helps it calm down.</dd>
+      <dt>Frame it</dt><dd>Putting the pieces of a moment into a story that makes sense.</dd>
+      <dt>State of mind</dt><dd>How all four, together, have you working at one moment.</dd>
+      <dt>Prefrontal cortex</dt><dd>The part of the brain just behind your forehead: the upstairs brain from Chapter 3.</dd>
+      <dt>Amygdala</dt><dd>A small, almond-shaped part of the brain’s emotional area. It helps set off strong emotion.</dd>
+      <dt>Mindfulness traits</dt><dd>Ways of being some people have more of: noticing the present moment, an open attitude, staying steady, and being able to describe what’s inside you.</dd>
+      <dt>Rim</dt><dd><small>From Chapter 6.</small> On the Wheel of Awareness, the rim holds everything you can be aware of. Sensations, images, feelings and thoughts are all points on it.</dd>
+      <dt>Left and right sides</dt><dd><small>From Chapter 5.</small> The brain’s two halves. In Siegel’s account, the left puts things into words and in order; the right brings feelings, body sensations and memories.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to turn the sieve. Tap a piece to read it.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 8: SIFT: Name It to Tame It =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   Taught in three layers: the gist (one sentence), the shape (one paragraph), the real thing (six steps).
+   The model is a shape-sorter sieve over four bowls. Each kind of inner experience has its own shape,
+   so it falls through its own slot: smooth stones are sensations, picture tiles are images, glass beads
+   are feelings, word strips are thoughts. Unnamed feeling beads rattle; a named bead goes still
+   (naming calms, BS-0277). Sizes and movements show comparisons only, never amounts. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const D2R = Math.PI / 180;
+
+/* ---------- the sieve: four slots over four bowls ----------
+   Read the bowls like a page: S and I at the back, F and T at the front. */
+const SY = 3.6;
+const K4 = ['S', 'I', 'F', 'T'];
+const KW = { S: 'Sensations', I: 'Images', F: 'Feelings', T: 'Thoughts' };
+const KW1 = { S: 'Sensation', I: 'Image', F: 'Feeling', T: 'Thought' };
+const BOWL = { S: [-1.8, -1.65], I: [1.8, -1.65], F: [-1.8, 1.65], T: [1.8, 1.65] };
+const SHAPE_SVG = { S: '<ellipse cx="12" cy="12" rx="9" ry="6"/>', I: '<rect x="5" y="5" width="14" height="14"/>', F: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/>', T: '<rect x="2" y="9" width="20" height="6"/>' };
+const shapeIcon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">${SHAPE_SVG[k]}</svg>`;
+const SHAPE_NAME = { S: 'smooth stones', I: 'picture tiles', F: 'glass beads', T: 'word strips' };
+
+/* ---------- 6:15: what was inside "Fine" (the scene is written for the book; the four kinds are Siegel's) ---------- */
+const PILE = [
+  { id: 's1', k: 'S', t: 'A tight jaw' },
+  { id: 's2', k: 'S', t: 'Heavy shoulders' },
+  { id: 's3', k: 'S', t: 'An empty stomach' },
+  { id: 'i1', k: 'I', t: 'The ping of the text', ic: 'sound' },
+  { id: 'i2', k: 'I', t: 'The empty table you booked', ic: 'table' },
+  { id: 'i3', k: 'I', t: 'Their face at lunch', ic: 'face' },
+  { id: 'f1', k: 'F', t: 'Hurt', c: 0xC0605A, big: 1 },
+  { id: 'f2', k: 'F', t: 'Sad', c: 0x56789A },
+  { id: 'f3', k: 'F', t: 'Disappointed', c: 0x8C7BAA },
+  { id: 'f4', k: 'F', t: 'Angry', c: 0x9A2E22 },
+  { id: 'f5', k: 'F', t: 'Relieved', c: 0x5E9C86 },
+  { id: 't1', k: 'T', t: '“They don’t care about tonight.”' },
+  { id: 't2', k: 'T', t: '“I always come last.”' },
+  { id: 't3', k: 'T', t: '“Dinner won’t make itself.”' }
+];
+
+/* ---------- what the scene shows ----------
+   where: 'lump' (still inside "Fine"), 'sieve', 'bowl', 'frame' (in the story frame), 'gone' */
+const ST = { pieces: [], lump: 0, lumpLabel: 'Fine', lumpDrop: 0, focus: null, bowlLab: 1, labAll: 0, frame: null, threads: [], shake: 0, ayaw: 0, el: 0.62, zoom: 1 };
+const X = { ready: false, layout() {}, turned: false };
+let onPiece = null, onLump = null, onTurn = null;
+let isDirty = true; const dirty = () => { isDirty = true; };
+const P = (o) => Object.assign({ where: 'lump', known: 1, named: 0, lab: 0, glow: 0, tense: 0, grow: 0, flip: 0, back: '', anim: null }, o);
+const pc = (id) => ST.pieces.find((p) => p.id === id);
+function setPieces(list, o = {}) { ST.pieces = list.map((q) => P(Object.assign({}, q, o))); dirty(); }
+function move(p, where, delay) { if (!p) return; const go = () => { p.where = where; p.anim = { t0: null }; dirty(); }; delay ? later(go, delay) : go(); }
+function crack() { ST.lump = 0; ST.pieces.forEach((p, i) => { if (p.where === 'lump') move(p, 'sieve', i * 40); }); dirty(); }
+function sift(gap = 150) { ST.pieces.filter((p) => p.where === 'sieve').forEach((p, i) => move(p, 'bowl', 200 + i * gap)); ST.shake = RM ? 0 : 0.9; dirty(); }
+function shake(t = 1.2) { ST.shake = RM ? 0 : t; dirty(); }
+
+/* ---------- small animations that run with or without 3D ---------- */
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------- the Words card ---------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { const open = gloss.hidden; gloss.hidden = !open; wbtn.setAttribute('aria-expanded', String(open)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------- labels for a piece ---------- */
+const hexCss = (n) => '#' + n.toString(16).padStart(6, '0');
+function pieceText(p) { if (p.k === 'F' && !p.known) return '?'; if (p.named) return 'Named: ' + p.t.toLowerCase(); return p.t; }
+
+/* ---------- flat stand-in: a picture from above, shown while 3D loads, or for good if it can't run ---------- */
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D sieve here, so this is a flat picture of it. Every step still works.</p><svg id="fsvg" viewBox="0 0 360 330" role="img" aria-label="The sieve from above, with four slot shapes, and the four bowls under it: Sensations, Images, Feelings and Thoughts"></svg>`;
+const fsvg = $('#fsvg');
+const HX = { green: '#1E4D47', mist: '#DCE6E0', sage: '#9FBDB2', clay: '#C2603A', ink: '#1B2422', soft: '#47524F', cream: '#F6F1E7', stone: '#9C9184', grey: '#9A9F9C' };
+function drawFlat() {
+  if (!fsvg || X.ready) return;
+  const CX = 180, CY = 82, SL = { S: [-34, -28], I: [34, -28], F: [-34, 28], T: [34, 28] };
+  let s = `<circle cx="${CX}" cy="${CY}" r="74" fill="${HX.mist}" stroke="${HX.green}" stroke-width="5"/>`;
+  const slot = (k) => { const [dx, dy] = SL[k], x = CX + dx, y = CY + dy;
+    const d = k === 'S' ? `<ellipse cx="${x}" cy="${y}" rx="14" ry="9"/>` : k === 'I' ? `<rect x="${x - 10}" y="${y - 10}" width="20" height="20"/>` : k === 'F' ? `<path d="M${x} ${y - 13}l11 6.5v13l-11 6.5l-11-6.5v-13z"/>` : `<rect x="${x - 24}" y="${y - 6}" width="48" height="12"/>`;
+    return `<g fill="${HX.cream}" stroke="${HX.clay}" stroke-width="2">${d}</g><text x="${x}" y="${y + (k === 'T' ? 22 : 26)}" font-size="11" font-weight="700" fill="${HX.green}" text-anchor="middle">${k}</text>`; };
+  K4.forEach((k) => (s += slot(k)));
+  const inSieve = ST.pieces.filter((p) => p.where === 'sieve');
+  inSieve.forEach((p, i) => { const a = i * 2.4 + 0.4, r = 18 + 44 * Math.sqrt((i + 0.5) / Math.max(1, inSieve.length)), x = CX + Math.cos(a) * r, y = CY + Math.sin(a) * r * 0.9;
+    s += `<circle class="fi" data-pc="${p.id}" cx="${x}" cy="${y}" r="${p.big ? 8 : 5}" fill="${p.k === 'F' ? hexCss(p.c || 0x888888) : p.k === 'T' ? HX.green : p.k === 'I' ? HX.cream : HX.stone}" stroke="${HX.ink}" stroke-width=".8"/>`; });
+  if (ST.lump) s += `<path d="M${CX - 26} ${CY + 4}c-4-18 12-30 28-27c16-4 30 10 24 26c4 14-12 24-28 20c-14 4-26-6-24-19z" fill="${HX.grey}"/><text x="${CX}" y="${CY + 5}" font-size="14" font-weight="700" fill="${HX.cream}" text-anchor="middle">${esc(ST.lumpLabel)}</text>`;
+  const pos = {};
+  K4.forEach((k, j) => {
+    const x = 4 + j * 89, y = 180, w = 84;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="146" rx="14" fill="${ST.focus === k ? HX.mist : 'none'}" stroke="${HX.green}" stroke-width="${ST.focus === k ? 2.5 : 1.5}"/><text x="${x + 7}" y="${y + 18}" font-size="10.5" font-weight="700" fill="${HX.green}"><tspan fill="${HX.clay}" font-size="13">${k}</tspan> ${KW[k]}</text>`;
+    ST.pieces.filter((p) => p.k === k && p.where === 'bowl').forEach((p, i) => {
+      const ty = y + 38 + i * 21, txt = pieceText(p).replace(/[“”]/g, ''), short = txt.length > 15 ? txt.slice(0, 14) + '…' : txt;
+      pos[p.id] = [x + w / 2, ty - 4];
+      s += `<g class="fi" data-pc="${p.id}">${p.k === 'F' ? `<circle cx="${x + 10}" cy="${ty - 4}" r="${p.big ? 6 : 4.5}" fill="${hexCss(p.c || 0x888888)}"/>` : ''}<text x="${x + (p.k === 'F' ? 19 : 8)}" y="${ty}" font-size="${p.big ? 11 : 10}" font-weight="${p.glow || p.big ? 700 : 400}" fill="${p.glow ? HX.clay : HX.ink}" ${p.tense ? 'text-decoration="underline"' : ''}>${esc(short)}</text></g>`;
+    });
+  });
+  ST.threads.forEach(([a, b]) => { if (pos[a] && pos[b]) s += `<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="${HX.clay}" stroke-width="2" stroke-dasharray="4 3"/>`; });
+  if (ST.frame && ST.frame.length) {
+    const items = ST.frame.map((id) => { const t = pieceText(pc(id)).replace(/[“”]/g, ''); return t.length > 17 ? t.slice(0, 16) + '…' : t; });
+    s += `<rect x="12" y="4" width="336" height="${items.length > 3 ? 52 : 36}" rx="4" fill="${HX.cream}" stroke="${HX.green}" stroke-width="3"/>`;
+    items.forEach((t, j) => (s += `<text x="${66 + (j % 3) * 114}" y="${21 + Math.floor(j / 3) * 17}" font-size="10" font-weight="700" fill="${HX.ink}" text-anchor="middle">${esc(t)}</text>`));
+  }
+  fsvg.innerHTML = s;
+}
+fsvg.addEventListener('click', (e) => { const m = e.target.closest('[data-pc]'); if (m && onPiece) onPiece(m.dataset.pc); });
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+  try { await Promise.all([document.fonts.load('700 40px "Atkinson Hyperlegible"'), document.fonts.load('400 40px "Atkinson Hyperlegible"')]); } catch (e) { /* canvas text falls back to a system font */ }
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 400);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b2, 1.7));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-8, 16, 10); scene.add(sun);
+  const gm = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 206, 206, 206, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  const toon = (o) => new THREE.MeshToonMaterial(Object.assign({ gradientMap: gm }, o));
+  function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  const C = { clay: new THREE.Color(0xC2603A), stone: new THREE.Color(), head: new THREE.Color() };
+
+  /* the table the bowls stand on */
+  const trayM = toon({});
+  const tray = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 0.16, 72), trayM); tray.position.y = -0.08; scene.add(tray);
+
+  /* four bowls */
+  const bowlG = new THREE.LatheGeometry([[0, 0.02], [0.75, 0.04], [1.1, 0.14], [1.32, 0.36], [1.45, 0.62], [1.5, 0.8]].map(([x, y]) => new THREE.Vector2(x, y)), 48);
+  const bowlM = toon({ side: THREE.DoubleSide }), rimM = toon({});
+  const rimG = new THREE.TorusGeometry(1.5, 0.06, 8, 48);
+  const bowls = {};
+  K4.forEach((k) => { const g = new THREE.Group(); const rim = new THREE.Mesh(rimG, rimM); rim.rotation.x = Math.PI / 2; rim.position.y = 0.8; g.add(new THREE.Mesh(bowlG, bowlM), rim); g.position.set(BOWL[k][0], 0, BOWL[k][1]); scene.add(g); bowls[k] = g; });
+
+  /* the sieve: a deep green rim, a floor with four slot shapes, three legs */
+  const sieve = new THREE.Group(); scene.add(sieve);
+  const holePath = (k) => {
+    const [x, z] = BOWL[k], y = -z, h = new THREE.Path();
+    if (k === 'S') h.absellipse(x, y, 0.68, 0.46, 0, Math.PI * 2, true);
+    else if (k === 'I') { h.moveTo(x - 0.52, y - 0.52); h.lineTo(x + 0.52, y - 0.52); h.lineTo(x + 0.52, y + 0.52); h.lineTo(x - 0.52, y + 0.52); h.closePath(); }
+    else if (k === 'F') { for (let i = 0; i <= 6; i++) { const a = Math.PI / 2 + i * Math.PI / 3, px = x + Math.cos(a) * 0.9, py = y + Math.sin(a) * 0.9; i ? h.lineTo(px, py) : h.moveTo(px, py); } }
+    else { h.moveTo(x - 1.22, y - 0.34); h.lineTo(x + 1.22, y - 0.34); h.lineTo(x + 1.22, y + 0.34); h.lineTo(x - 1.22, y + 0.34); h.closePath(); }
+    return h;
+  };
+  const fs = new THREE.Shape(); fs.absarc(0, 0, 4, 0, Math.PI * 2, false);
+  K4.forEach((k) => fs.holes.push(holePath(k)));
+  const floorG = new THREE.ExtrudeGeometry(fs, { depth: 0.14, bevelEnabled: false, curveSegments: 40 }); floorG.rotateX(-Math.PI / 2);
+  /* the floor is a mesh: you can see the bowls through it */
+  const meshTex = canvasTex(64, 64, (x) => { x.fillStyle = 'rgba(255,255,255,.3)'; x.fillRect(0, 0, 64, 64); x.strokeStyle = '#fff'; x.lineWidth = 7; x.strokeRect(0, 0, 64, 64); });
+  meshTex.wrapS = meshTex.wrapT = THREE.RepeatWrapping; meshTex.repeat.set(2.2, 2.2);
+  const floorM = toon({ map: meshTex, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false });
+  const floor = new THREE.Mesh(floorG, floorM); floor.position.y = SY - 0.14; sieve.add(floor);
+  const slotM = new THREE.LineBasicMaterial({ color: 0xC2603A });
+  K4.forEach((k) => { const pts = holePath(k).getPoints(40).map((v) => new THREE.Vector3(v.x, SY + 0.012, -v.y)); sieve.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), slotM)); });
+  const greenM = toon({ side: THREE.DoubleSide });
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 0.9, 72, 1, true), greenM); wall.position.y = SY + 0.31; sieve.add(wall);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(4, 0.09, 8, 72), greenM); lip.rotation.x = Math.PI / 2; lip.position.y = SY + 0.76; sieve.add(lip);
+  const lip2 = lip.clone(); lip2.position.y = SY - 0.14; sieve.add(lip2);
+  const legG = new THREE.CylinderGeometry(0.09, 0.09, SY - 0.14, 10);
+  [90, 210, 330].forEach((d) => { const l = new THREE.Mesh(legG, greenM); l.position.set(Math.cos(d * D2R) * 4.05, (SY - 0.14) / 2, Math.sin(d * D2R) * 4.05); sieve.add(l); });
+  let liftY = 0; /* lifting the sieve off the bowls */
+
+  /* the lump called "Fine" */
+  const lumpG = new THREE.IcosahedronGeometry(1, 2); { const p = lumpG.attributes.position; for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(p, i); const n = 1 + 0.16 * Math.sin(v.x * 5.1 + 1) * Math.cos(v.y * 4.3) + 0.1 * Math.sin(v.z * 6.7 + v.x * 2); v.multiplyScalar(n); p.setXYZ(i, v.x, v.y * 0.82, v.z); } lumpG.computeVertexNormals(); }
+  const lumpM = toon({ color: 0x9A9F9C });
+  const lump = new THREE.Mesh(lumpG, lumpM); lump.userData.lump = 1; scene.add(lump);
+  let lumpY = SY + 1, lumpS = 0;
+
+  /* pieces: smooth stones, picture tiles, glass beads, word strips */
+  const stoneG = new THREE.SphereGeometry(0.42, 20, 14); stoneG.scale(1.25, 0.62, 0.95);
+  const tileG = new THREE.BoxGeometry(0.92, 0.12, 0.92);
+  const beadG = new THREE.IcosahedronGeometry(0.4, 0);
+  const stripG = new THREE.BoxGeometry(2.1, 0.12, 0.52);
+  const sideM = toon({ color: 0xEDE6D6 }), stripSideM = toon({ color: 0x1E4D47 });
+  function iconTex(ic) {
+    return canvasTex(256, 256, (x) => {
+      x.fillStyle = '#F6F1E7'; x.fillRect(0, 0, 256, 256); x.strokeStyle = '#1E4D47'; x.lineWidth = 12; x.strokeRect(6, 6, 244, 244);
+      x.strokeStyle = '#C2603A'; x.lineWidth = 12; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath();
+      if (ic === 'sound') { x.arc(70, 128, 18, 0, 7); x.moveTo(110, 88); x.quadraticCurveTo(140, 128, 110, 168); x.moveTo(140, 62); x.quadraticCurveTo(188, 128, 140, 194); x.moveTo(172, 40); x.quadraticCurveTo(238, 128, 172, 216); }
+      else if (ic === 'table') { x.moveTo(40, 110); x.lineTo(216, 110); x.moveTo(70, 110); x.lineTo(60, 200); x.moveTo(186, 110); x.lineTo(196, 200); x.moveTo(100, 110); x.lineTo(100, 70); x.moveTo(156, 110); x.lineTo(156, 70); }
+      else if (ic === 'face') { x.arc(128, 128, 70, 0, 7); x.moveTo(108, 112); x.arc(102, 112, 6, 0, 7); x.moveTo(160, 112); x.arc(154, 112, 6, 0, 7); x.moveTo(100, 170); x.lineTo(156, 168); }
+      else if (ic === 'stage') { x.moveTo(40, 50); x.lineTo(216, 50); x.moveTo(40, 50); x.quadraticCurveTo(90, 130, 60, 210); x.moveTo(216, 50); x.quadraticCurveTo(166, 130, 196, 210); x.moveTo(128, 150); x.arc(128, 150, 20, 0, 7); }
+      else if (ic === 'film') { x.rect(48, 70, 160, 116); x.moveTo(48, 100); x.lineTo(208, 100); x.moveTo(48, 156); x.lineTo(208, 156); x.moveTo(110, 110); x.lineTo(150, 128); x.lineTo(110, 146); x.closePath(); }
+      else if (ic === 'alone') { x.arc(128, 92, 26, 0, 7); x.moveTo(84, 200); x.quadraticCurveTo(128, 120, 172, 200); }
+      else if (ic === 'far') { x.arc(176, 80, 20, 0, 7); x.moveTo(40, 170); x.quadraticCurveTo(128, 120, 216, 170); x.moveTo(60, 210); x.lineTo(196, 210); }
+      else { x.rect(50, 60, 156, 136); x.moveTo(60, 180); x.lineTo(110, 120); x.lineTo(140, 160); x.lineTo(160, 140); x.lineTo(196, 180); }
+      x.stroke();
+    });
+  }
+  function textTex(text, dark) {
+    return canvasTex(1024, 256, (x) => {
+      x.fillStyle = dark ? '#1E4D47' : '#F6F1E7'; x.fillRect(0, 0, 1024, 256);
+      x.fillStyle = dark ? '#F6F1E7' : '#1B2422'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      let size = 86; x.font = `700 ${size}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+      while (x.measureText(text).width > 960 && size > 34) { size -= 4; x.font = `700 ${size}px "Atkinson Hyperlegible", system-ui, sans-serif`; }
+      if (x.measureText(text).width > 960) { const w = text.split(' '), m = Math.ceil(w.length / 2); x.fillText(w.slice(0, m).join(' '), 512, 92); x.fillText(w.slice(m).join(' '), 512, 170); } else x.fillText(text, 512, 132);
+    });
+  }
+  const meshes = {}, M = {};
+  function pieceMesh(p) {
+    if (meshes[p.id]) return meshes[p.id];
+    let m;
+    if (p.k === 'S') m = new THREE.Mesh(stoneG, toon({ color: 0x9C9184 }));
+    else if (p.k === 'I') m = new THREE.Mesh(tileG, [sideM, sideM, new THREE.MeshToonMaterial({ gradientMap: gm, map: iconTex(p.ic) }), sideM, sideM, sideM]);
+    else if (p.k === 'F') m = new THREE.Mesh(beadG, toon({ color: p.c || 0x888888, transparent: true, opacity: 0.93 }));
+    else { const front = new THREE.MeshToonMaterial({ gradientMap: gm, map: textTex(p.t.replace(/[“”]/g, ''), true) }); const back = new THREE.MeshToonMaterial({ gradientMap: gm, color: 0xF6F1E7 }); m = new THREE.Mesh(stripG, [stripSideM, stripSideM, front, back, stripSideM, stripSideM]); m.userData.backText = ''; }
+    m.rotation.order = 'YXZ'; m.userData.id = p.id; scene.add(m); meshes[p.id] = m; M[p.id] = { pos: new THREE.Vector3(0, SY + 1, 0), s: 0.01, rx: 0, ry: 0, tint: 0, grow: 1, snapped: false };
+    return m;
+  }
+  function dropMesh(id) { const m = meshes[id]; if (!m) return; scene.remove(m); [].concat(m.material).forEach((mt) => { if (mt.map) mt.map.dispose(); if (mt !== sideM && mt !== stripSideM) mt.dispose(); }); delete meshes[id]; delete M[id]; }
+
+  /* the story frame: a picture frame that rises above the sieve */
+  const FR = new THREE.Vector3(0, SY + 4.4, -0.6);
+  const frame = new THREE.Group(); frame.position.copy(FR); scene.add(frame);
+  const frameM = toon({}), backM = new THREE.MeshBasicMaterial({ color: 0xF6F1E7, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+  const fBars = [new THREE.Mesh(new THREE.BoxGeometry(1, 0.22, 0.22), frameM), new THREE.Mesh(new THREE.BoxGeometry(1, 0.22, 0.22), frameM), new THREE.Mesh(new THREE.BoxGeometry(0.22, 1, 0.22), frameM), new THREE.Mesh(new THREE.BoxGeometry(0.22, 1, 0.22), frameM)];
+  const fBack = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), backM); fBack.position.z = -0.25;
+  frame.add(...fBars, fBack);
+  let frameS = 0, frameW = 6;
+
+  /* threads between pieces (step 5): a clay arc with a dot running along it */
+  const threadM = toon({ color: 0xC2603A }), dotG = new THREE.SphereGeometry(0.14, 12, 8);
+  const threads = [];
+  function threadObj(i) { if (!threads[i]) { const tube = new THREE.Mesh(new THREE.BufferGeometry(), threadM), dot = new THREE.Mesh(dotG, threadM); scene.add(tube, dot); threads[i] = { tube, dot }; } return threads[i]; }
+
+  function theme() {
+    const d = isDark();
+    trayM.color.set(d ? 0x1A302C : 0xDCE6E0); bowlM.color.set(d ? 0xCFC6B4 : 0xEDE6D6); rimM.color.set(d ? 0x7FB5A8 : 0x1E4D47);
+    floorM.color.set(d ? 0x3A6B61 : 0x9FBDB2); greenM.color.set(d ? 0x2E6B60 : 0x1E4D47); frameM.color.set(d ? 0x7FB5A8 : 0x1E4D47);
+    backM.color.set(d ? 0x11201E : 0xF6F1E7); C.stone.set(d ? 0xB8AE9F : 0x9C9184); C.head.set(d ? 0xA9D6CB : 0x1E4D47);
+  }
+  theme();
+
+  /* where each piece should be */
+  const OFF = [[0, 0], [0.64, 0.3], [-0.62, 0.32], [0.05, -0.64], [-0.6, -0.44], [0.64, -0.44], [0, 0.66]];
+  const HALF = { S: 0.26, I: 0.06, F: 0.38, T: 0.06 };
+  const WIDE = { S: 1.15, I: 1.0, F: 0.9, T: 2.2 };
+  function targetsFor(now) {
+    const out = {}, sieveList = ST.pieces.filter((p) => p.where === 'sieve'), byK = { S: [], I: [], F: [], T: [] };
+    ST.pieces.forEach((p) => { if (p.where === 'bowl') byK[p.k].push(p); });
+    K4.forEach((k) => byK[k].sort((a, b) => (b.big || 0) - (a.big || 0)));
+    sieveList.forEach((p, i) => { const a = i * 2.39996 + 0.5, r = 0.9 + 2.3 * Math.sqrt((i + 0.5) / sieveList.length); out[p.id] = { x: Math.cos(a) * r, y: SY + liftY + HALF[p.k] * (p.big ? 1.7 : 1) + 0.02, z: Math.sin(a) * r, ry: a, s: 1 }; });
+    const cy = smAy, rX = Math.cos(cy), rZ = -Math.sin(cy), fX = Math.sin(cy), fZ = Math.cos(cy);
+    K4.forEach((k) => {
+      const [bx, bz] = BOWL[k], list = byK[k], n = list.length, up = ST.focus === k || ST.tip === k;
+      list.forEach((p, j) => {
+        if (up) { /* tipped out: the pieces float up in a row that faces you */
+          let ox = 0, oz = 0, y;
+          if (k === 'T') { oz = 0.4 - j * 0.2; y = 1.0 + j * 0.62; }
+          else { const ws = list.map((q) => (q.big ? 1.5 : 1.05)), tot = ws.reduce((a, b) => a + b, 0); let x0 = -tot / 2; for (let q = 0; q < j; q++) x0 += ws[q]; ox = x0 + ws[j] / 2; oz = (j % 2) * 0.3; y = 1.05 + HALF[k] * (p.big ? 1.7 : 1); }
+          out[p.id] = { x: bx + rX * ox + fX * oz, y, z: bz + rZ * ox + fZ * oz, ry: k === 'I' || k === 'T' ? cy : j * 1.3, rx: k === 'I' || k === 'T' ? 0.6 : 0, s: 1 };
+          return;
+        }
+        if (k === 'T') { out[p.id] = { x: bx + (j - 1) * 0.1, y: 0.24 + j * 0.13, z: bz + (j - (n - 1) / 2) * 0.6, ry: (j - 1) * 0.1, s: 1 }; return; }
+        const o = OFF[j % OFF.length], hy = HALF[k] * (p.big ? 1.7 : 1);
+        out[p.id] = { x: bx + o[0], y: 0.22 + hy, z: bz + o[1], ry: j * 1.3, s: 1 };
+      });
+    });
+    if (ST.frame && ST.frame.length) {
+      const ids = ST.frame.filter((id) => pc(id)), ws = ids.map((id) => { const p = pc(id); return WIDE[p.k] * (p.big ? 1.6 : 1); }), gap = 0.4;
+      const tot = ws.reduce((a, b) => a + b, 0) + gap * (ids.length - 1); let x = -tot / 2; frameW = tot + 1.2;
+      ids.forEach((id, i) => { const p = pc(id); out[id] = { x: FR.x + x + ws[i] / 2, y: FR.y, z: FR.z + 0.1, ry: 0, rx: p.k === 'S' || p.k === 'F' ? 0 : Math.PI / 2 - 0.05, s: 1 }; x += ws[i] + gap; });
+    }
+    ST.pieces.forEach((p) => { if (!out[p.id]) out[p.id] = p.where === 'lump' ? { x: 0, y: lumpY + liftY, z: 0, ry: 0, s: 0.01 } : { x: 0, y: -2, z: 0, ry: 0, s: 0.01 }; });
+    return out;
+  }
+
+  /* labels: HTML chips placed over the 3D */
+  const labRoot = $('#labels'), labEls = {}, wp = new THREE.Vector3();
+  function lab(key, tag = 'span') { if (!labEls[key]) { const e = document.createElement(tag); if (tag === 'button') e.type = 'button'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  function drawLabels(vr) {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [];
+    const lfx = Math.sin(smAy) * 1.65, lfz = Math.cos(smAy) * 1.65; /* each bowl's name sits on the rim nearest you */
+    if (ST.bowlLab) K4.forEach((k) => L.push(['b:' + k, new THREE.Vector3(BOWL[k][0] + lfx, 0.05, BOWL[k][1] + lfz), `<i>${k}</i>${shapeIcon(k)}${KW[k]}`, 'bowl', { html: 1, hideOut: 1, bowl: k }]));
+    if (lumpS > 0.5) L.push(['lump', new THREE.Vector3(0, lumpY + liftY + 1.35, 0), ST.lumpLabel, 'lump', {}]);
+    if (frameS > 0.5) L.push(['frm', new THREE.Vector3(FR.x, FR.y + 1.55, FR.z), 'Your story', 'frm', {}]);
+    for (const p of ST.pieces) {
+      const st = M[p.id]; if (!st || st.s < 0.5) continue;
+      const upHere = (ST.focus === p.k || ST.tip === p.k) && p.where === 'bowl';
+      if (!(p.lab || p.glow || ST.labAll || upHere || p.where === 'frame')) continue;
+      if (upHere && p.k === 'T' && !p.glow && !p.lab) continue; /* a tipped-out strip shows its words on itself */
+      const cls = 'pc k' + p.k + (p.k === 'F' && !p.known ? ' unk' : '') + (p.glow ? ' lit' : '') + (p.big ? ' big' : '');
+      const fi = p.where === 'frame' && ST.frame ? ST.frame.indexOf(p.id) : -1;
+      L.push(['p:' + p.id, st.pos.clone().add(new THREE.Vector3(0, fi >= 0 ? (fi % 2 ? -0.95 : 0.95) : 0.62 + (p.big ? 0.3 : 0), 0)), pieceText(p), cls, { pc: p.id, color: p.k === 'F' && p.known ? hexCss(p.c) : '' }]);
+    }
+    const on = new Set(L.map((l) => l[0]));
+    for (const key in labEls) if (!on.has(key)) labEls[key].style.display = 'none';
+    const placed = [];
+    for (const [key, pos, t, cls, o] of L) {
+      const e = lab(key, o.pc || o.bowl ? 'button' : 'span');
+      if (o.pc && !e.onclick) e.onclick = () => onPiece && onPiece(o.pc);
+      if (o.bowl && !e.onclick) { e.onclick = () => tipBowl(o.bowl); e.setAttribute('aria-label', `Tip out the ${KW[o.bowl]} bowl`); }
+      if (o.html) { if (e.dataset.h !== t) { e.innerHTML = t; e.dataset.h = t; } } else if (e.textContent !== t) e.textContent = t;
+      const c = 'lab ' + cls + (o.bowl && ST.tip === o.bowl ? ' on' : ''); if (e.className !== c) e.className = c;
+      if (o.color !== undefined && e.style.borderColor !== o.color) e.style.borderColor = o.color;
+      wp.copy(pos).project(cam);
+      if (wp.z > 1 || wp.z < -1) { e.style.display = 'none'; continue; }
+      const sx = (wp.x + 1) / 2 * W, sy = (1 - wp.y) / 2 * H;
+      e.style.display = o.html ? 'inline-flex' : 'block';
+      const w = e.offsetWidth, hgt = e.offsetHeight || 26;
+      if (o.hideOut && (sx < vr.x - w / 2 || sx > vr.x + vr.w + w / 2 || sy < vr.y || sy > vr.y + vr.h)) { e.style.display = 'none'; continue; }
+      let px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, sx - w / 2)));
+      let py = Math.round(Math.min(vr.y + vr.h - hgt - 6, Math.max(vr.y + 56, sy - hgt / 2)));
+      for (let guard = 0; guard < 6; guard++) { let hit = false; for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) { py = r.y + r.h + 4; hit = true; } if (!hit) break; }
+      py = Math.min(vr.y + vr.h - hgt - 6, py);
+      placed.push({ x: px, y: py, w, h: hgt });
+      e.style.transform = `translate(${px}px,${py}px)`;
+    }
+  }
+
+  /* ---------- turning it: drag, pinch, wheel, keys; a tap picks a piece ---------- */
+  let drag = null, downAt = null; const ptrs = new Map(); let pinch = null;
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  cv.addEventListener('pointerdown', (e) => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); downAt = { x: e.clientX, y: e.clientY }; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; } else drag = { x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) ST.zoom = clamp(pinch.z * pinch.d / d, 0.55, 1.8); turned(); return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    ST.ayaw -= dx * 0.0065; ST.el = clamp(ST.el + dy * 0.004, 0.1, 1.35); turned();
+  });
+  const endPtr = (e) => {
+    const was = ptrs.size; ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null;
+    if (e.type === 'pointerup' && was === 1 && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 7) {
+      const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, cam);
+      const hit = ray.intersectObjects([lump, ...Object.values(meshes)], false).find((h) => h.object.visible);
+      if (hit) { if (hit.object.userData.lump) { onLump && onLump(); } else if (onPiece) onPiece(hit.object.userData.id); }
+    }
+  };
+  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 1.08 : 0.92), 0.55, 1.8); turned(); }, { passive: false });
+  cv.addEventListener('keydown', (e) => {
+    const k = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key];
+    if (k) { ST.ayaw += k; turned(); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { ST.el = clamp(ST.el + (e.key === 'ArrowUp' ? 0.06 : -0.06), 0.1, 1.35); turned(); e.preventDefault(); }
+    if (e.key === '+' || e.key === '=') { ST.zoom = clamp(ST.zoom * 0.9, 0.55, 1.8); e.preventDefault(); }
+    if (e.key === '-') { ST.zoom = clamp(ST.zoom * 1.1, 0.55, 1.8); e.preventDefault(); }
+  });
+
+  /* ---------- camera: keep the model inside the part of the screen the panel leaves free ---------- */
+  let vfov = 40;
+  function wantFov() { const vr = visibleRect(), H = Math.max(1, sceneEl.clientHeight); return clamp(2 * Math.atan(Math.tan(20 * D2R) * H / vr.h) / D2R, 20, 150); }
+  function fitDist(r) { const vr = visibleRect(), tv = Math.tan(20 * D2R), half = Math.min(20 * D2R, Math.atan(tv * vr.w / vr.h)); return r / Math.sin(half); }
+  const camPos = new THREE.Vector3(0, 12, 18), camLook = new THREE.Vector3(0, 2.3, 0);
+  let smAy = ST.ayaw, smEl = ST.el, smZ = 1;
+  function goal() {
+    let t, r;
+    if (ST.focus === 'frame') { t = FR.clone(); t.y -= 0.3; r = Math.max(3.4, frameW / 2 + 0.4); }
+    else if (ST.focus) { t = new THREE.Vector3(BOWL[ST.focus][0], 1.15, BOWL[ST.focus][1]); r = 3.0; }
+    else { t = new THREE.Vector3(0, 2.4, 0); r = 6.2; }
+    const d = fitDist(r) * smZ;
+    return [t.clone().add(new THREE.Vector3(Math.sin(smAy) * Math.cos(smEl) * d, Math.sin(smEl) * d, Math.cos(smAy) * Math.cos(smEl) * d)), t];
+  }
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    const vr = visibleRect(); cam.aspect = W / H; cam.fov = vfov;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { vfov = wantFov(); fit(); };
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(sceneEl);
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(panel);
+
+  /* ---------- the frame ---------- */
+  let lastT = performance.now(), darkSeen = isDark();
+  const tmp = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), Wp = new THREE.Vector3();
+  function frameFn(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    const k = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+    if (isDark() !== darkSeen) { darkSeen = isDark(); theme(); }
+    smAy += (ST.ayaw - smAy) * k(6); smEl += (ST.el - smEl) * k(6); smZ += (ST.zoom - smZ) * k(6);
+    const fw = wantFov(); if (Math.abs(fw - vfov) > 0.05) { vfov += (fw - vfov) * k(6); fit(); }
+
+    /* shaking the sieve */
+    ST.shake = Math.max(0, ST.shake - dt); const sh = ST.shake > 0 ? Math.sin(now * 0.05) * 0.16 * Math.min(1, ST.shake * 2) : 0;
+    const wantLift = K4.includes(ST.focus) || ST.tip ? 7.5 : ST.lift ? 2.4 : 0; liftY += (wantLift - liftY) * k(4);
+    sieve.position.set(sh, liftY, 0);
+
+    /* the lump: drops in, sits in the sieve, then cracks open */
+    const lumpOn = ST.lump ? 1 : 0;
+    if (ST.lumpDrop) { lumpY = SY + 8; ST.lumpDrop = 0; lumpS = 1; }
+    lumpY += ((SY + 1.0) - lumpY) * k(lumpOn ? 3.2 : 8); lumpS += (lumpOn - lumpS) * k(lumpOn ? 6 : 9);
+    lump.visible = lumpS > 0.02; lump.scale.setScalar(Math.max(0.01, lumpS) * 1.25); lump.position.set(sh, lumpY + liftY, 0); lump.rotation.y = now / 4000;
+
+    /* pieces */
+    const T = targetsFor(now), want = new Set(ST.pieces.map((p) => p.id));
+    ST.pieces.forEach((p, i) => {
+      const m = pieceMesh(p), st = M[p.id], tg = T[p.id];
+      B.set(tg.x, tg.y, tg.z);
+      if (p.where === 'sieve') B.x += sh;
+      if (p.anim) {
+        if (p.anim.t0 === null) { p.anim.t0 = now; p.anim.A = st.pos.clone(); p.anim.from = p.anim.from || (st.pos.y > SY + liftY - 0.2 ? 'up' : 'down'); }
+        const dur = RM ? 1 : 950, u = clamp((now - p.anim.t0) / dur, 0, 1);
+        if (p.where === 'bowl' && p.anim.from === 'up') {
+          Wp.set(BOWL[p.k][0] + sh, SY + liftY + 0.15, BOWL[p.k][1]);
+          if (u < 0.35) st.pos.lerpVectors(p.anim.A, Wp, ease(u / 0.35));
+          else { const v = (u - 0.35) / 0.65; st.pos.set(lerp(Wp.x, B.x, v), lerp(Wp.y, B.y, v * v), lerp(Wp.z, B.z, v)); }
+        } else { st.pos.lerpVectors(p.anim.A, B, ease(u)); st.pos.y += Math.sin(Math.PI * u) * 1.1; }
+        if (u >= 1) p.anim = null;
+      } else st.pos.lerp(B, k(7));
+      st.s += (tg.s - st.s) * k(p.where === 'lump' ? 12 : 7);
+      st.ry += (tg.ry - st.ry) * k(5); st.rx += ((p.flip ? Math.PI : 0) + (tg.rx || 0) - st.rx) * k(5);
+      st.tint += ((p.tense ? 1 : 0) - st.tint) * k(3); st.grow += ((p.grow ? 1.35 : 1) - st.grow) * k(3);
+      let jx = 0, jy = 0, jz = 0, jr = 0;
+      if (p.k === 'F' && !p.named && !RM && (p.where === 'sieve' || p.where === 'bowl') && !p.anim) { const q = now / 1000; jx = Math.sin(q * 31 + i * 1.7) * 0.045; jy = Math.abs(Math.sin(q * 23 + i)) * 0.07; jz = Math.cos(q * 27 + i * 2.3) * 0.045; jr = Math.sin(q * 19 + i) * 0.25; }
+      m.position.set(st.pos.x + jx, st.pos.y + jy, st.pos.z + jz);
+      const sc = Math.max(0.01, st.s) * (p.big ? 1.7 : 1) * st.grow;
+      m.scale.set(sc, sc * (p.k === 'S' ? 1 - 0.25 * st.tint : 1), sc);
+      m.rotation.set(st.rx, st.ry + jr, 0);
+      m.visible = st.s > 0.03;
+      if (p.k === 'S') m.material.color.copy(C.stone).lerp(C.clay, 0.75 * st.tint);
+      if (p.k === 'F') m.material.emissive && m.material.emissive.setRGB(p.glow ? 0.18 : 0, p.glow ? 0.1 : 0, p.glow ? 0.05 : 0);
+      if (p.k === 'T' && m.userData.backText !== p.back) { m.userData.backText = p.back; const bm = m.material[3]; if (bm.map) bm.map.dispose(); bm.map = p.back ? textTex(p.back, false) : null; bm.color.set(p.back ? 0xffffff : 0xF6F1E7); bm.needsUpdate = true; }
+    });
+    for (const id in meshes) if (!want.has(id)) dropMesh(id);
+
+    /* threads */
+    ST.threads.forEach(([a, b], i) => {
+      const o = threadObj(i), ma = meshes[a], mb = meshes[b]; if (!ma || !mb) { o.tube.visible = o.dot.visible = false; return; }
+      A.copy(ma.position); B.copy(mb.position); tmp.addVectors(A, B).multiplyScalar(0.5); tmp.y += 1.8;
+      const curve = new THREE.QuadraticBezierCurve3(A.clone(), tmp.clone(), B.clone());
+      o.tube.geometry.dispose(); o.tube.geometry = new THREE.TubeGeometry(curve, 24, 0.05, 6, false);
+      o.tube.visible = true; o.dot.visible = !RM; o.dot.position.copy(curve.getPoint(((now / 1300) + i * 0.37) % 1));
+    });
+    for (let i = ST.threads.length; i < threads.length; i++) { threads[i].tube.visible = false; threads[i].dot.visible = false; }
+
+    /* the story frame */
+    const fOn = ST.frame && ST.frame.length ? 1 : 0; frameS += (fOn - frameS) * k(4);
+    frame.visible = frameS > 0.02; frame.scale.setScalar(Math.max(0.01, frameS));
+    const fh = 2.6; fBars[0].scale.x = fBars[1].scale.x = frameW + 0.22; fBars[0].position.y = fh / 2; fBars[1].position.y = -fh / 2;
+    fBars[2].scale.y = fBars[3].scale.y = fh; fBars[2].position.x = -frameW / 2; fBars[3].position.x = frameW / 2; fBack.scale.set(frameW, fh, 1);
+
+    /* camera */
+    const [gp, gl] = goal(); camPos.lerp(gp, k(4)); camLook.lerp(gl, k(5));
+    cam.position.copy(camPos); cam.lookAt(camLook);
+    R.render(scene, cam);
+    drawLabels(visibleRect());
+    requestAnimationFrame(frameFn);
+  }
+
+  X.ready = true;
+  X.snap = () => {
+    smAy = ST.ayaw; smEl = ST.el; smZ = ST.zoom; const [p, l] = goal(); camPos.copy(p); camLook.copy(l);
+    const T = targetsFor(performance.now());
+    ST.pieces.forEach((q) => { pieceMesh(q); const st = M[q.id], tg = T[q.id]; q.anim = null; st.pos.set(tg.x, tg.y, tg.z); st.s = tg.s; st.ry = tg.ry; st.rx = (q.flip ? Math.PI : 0) + (tg.rx || 0); st.tint = q.tense ? 1 : 0; st.grow = q.grow ? 1.35 : 1; });
+    for (const id in meshes) if (!ST.pieces.find((q) => q.id === id)) dropMesh(id);
+    lumpS = ST.lump ? 1 : 0; lumpY = SY + 1; frameS = ST.frame && ST.frame.length ? 1 : 0;
+    liftY = K4.includes(ST.focus) || ST.tip ? 7.5 : ST.lift ? 2.4 : 0; sieve.position.y = liftY;
+  };
+  X.pieceSnap = () => { const T = targetsFor(performance.now()); ST.pieces.forEach((q) => { pieceMesh(q); const st = M[q.id], tg = T[q.id]; q.anim = null; st.pos.set(tg.x, tg.y, tg.z); st.s = tg.s; st.ry = tg.ry; st.rx = (q.flip ? Math.PI : 0) + (tg.rx || 0); st.tint = q.tense ? 1 : 0; st.grow = q.grow ? 1.35 : 1; }); for (const id in meshes) if (!ST.pieces.find((q) => q.id === id)) dropMesh(id); lumpS = ST.lump ? 1 : 0; lumpY = SY + 1; frameS = ST.frame && ST.frame.length ? 1 : 0; };
+  vfov = wantFov(); fit(); X.snap();
+  requestAnimationFrame(frameFn);
+  return true;
+}
+function turned() { X.turned = true; $('#hint').style.opacity = 0; onTurn && onTurn(); }
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const done = {};
+let sceneChoice = -1; /* what the reader chose at 6:15; kept only while the page is open */
+const CHOICES = ['Leave it at “Fine” and start dinner', 'Snap: “Fine. Some of us were on time.”', 'Say: “Give me a minute. I’m sorting something out.”'];
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; }
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+let resetTo = null;
+$('#reset').onclick = () => { if (resetTo) resetTo(); };
+const liftBtn = $('#liftBtn');
+liftBtn.onclick = () => { ST.lift = ST.lift ? 0 : 1; liftBtn.setAttribute('aria-pressed', String(!!ST.lift)); dirty(); caption(ST.lift ? 'Sieve lifted. Now you can see into the bowls.' : 'Sieve back down.', 2400); };
+function tipBowl(k) { ST.tip = ST.tip === k ? null : k; dirty(); if (ST.tip) caption(`<b>${KW[k]}</b> tipped out. Tap a piece to read it, or tap the bowl’s name again to put them back.`, 4200); }
+const FOCUSYAW = { S: -2.2, I: 2.2, F: -0.75, T: 0.75 }; /* look at a bowl from its own side */
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const deeper = (html) => `<button type="button" class="link deepbtn" aria-expanded="false">Go deeper</button><div class="deep" hidden>${html}</div>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? 'Go deeper' : 'Show less'; if (!d.hidden) reveal(d); })); }
+
+/* setting the scene */
+const defaultPiece = (id) => { const p = pc(id); if (!p) return; p.lab = !p.lab; dirty(); caption(p.k === 'F' && !p.known ? `<b>A feeling</b>, with no word for it yet.` : `<b>${KW1[p.k]}:</b> ${esc(pieceText(p))}`, 3200); };
+function pileState(o = {}) {
+  stopTweens();
+  Object.assign(ST, { lump: 0, lumpLabel: 'Fine', lumpDrop: 0, focus: null, tip: null, lift: 0, bowlLab: 1, labAll: 0, frame: null, threads: [], shake: 0, ayaw: 0.3, el: 0.6, zoom: 1 }, o.st || {});
+  liftBtn.setAttribute('aria-pressed', 'false');
+  setPieces(o.pieces || PILE, { where: o.where || 'bowl' });
+  ST.pieces.forEach((p) => { if (p.k === 'F') { p.known = o.known === 0 ? 0 : 1; p.named = o.named ? 1 : 0; } });
+  onPiece = defaultPiece; onLump = null; onTurn = null; dirty();
+  const v = { ayaw: ST.ayaw, el: ST.el };
+  resetTo = () => { Object.assign(ST, v); ST.zoom = 1; dirty(); };
+}
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
+  });
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+function checks(ul, n, onAll) { const li = [...ul.children], ok = Array(n).fill(0); return (k) => { if (ok[k]) return; ok[k] = 1; li[k].classList.add('ok'); if (ok.every(Boolean)) onAll && onAll(); }; }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback, onRight] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; r[4] && r[4](); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+/* sort into the four bowls; rows: { text, ok: ['S'] or two letters when tangled, fb (text or fn of letter), onOk(letter) } */
+const BOWLBTN = (k) => `<span class="letter">${k}</span> ${KW1[k]}`;
+function sortBowls(el, rows, onAll, onMiss) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r.text}</p><div class="pair k4">${K4.map((k) => `<button type="button" class="opt" data-k="${k}">${BOWLBTN(k)}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i], k = b.dataset.k; if (row.classList.contains('done')) return;
+    if (r.ok.includes(k)) {
+      b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true));
+      row.querySelector('p').insertAdjacentHTML('beforeend', `<span class="tag">${r.ok.length > 1 ? 'Tangled: ' : ''}${KW1[k]}</span>`);
+      fb.textContent = typeof r.fb === 'function' ? r.fb(k) : r.fb; r.onOk && r.onOk(k); if (--left === 0) onAll && onAll();
+    } else { b.classList.add('wrong'); fb.textContent = r.no || `Not ${KW[k].toLowerCase()}. Try another bowl.`; wobble(row); onMiss && onMiss(r); }
+    reveal(fb);
+  })));
+}
+/* chips you pick from: each is [label, right?, feedback, onRight] */
+function chips(el, list, onAllRight) {
+  el.innerHTML = `<div class="chips">${list.map((c, i) => `<button type="button" class="opt" data-i="${i}">${c[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el); let need = list.filter((c) => c[1]).length;
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const c = list[+b.dataset.i]; if (b.disabled) return;
+    fb.textContent = c[2]; reveal(fb);
+    if (c[1]) { b.classList.add('right'); b.disabled = true; c[3] && c[3](); if (--need === 0) onAllRight && onAllRight(); }
+    else { b.classList.add('wrong'); wobble(el); }
+  }));
+}
+
+/* ---------- the screens ---------- */
+const S = [];
+
+/* Quick check on Chapter 7, and the three things a new reader needs (PG-0866, PG-0871..0876, MT-0011, PG-0760..0763) */
+S.push({ id: 'check', name: 'Quick check', next: '6:15', gate: true,
+  html: () => `<h2>Quick check: Chapter 7</h2>
+  <p class="key">Before the evening, one question about the landscape.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>The day so far.</b> You’re the main character. At lunch, your evening plans with your partner fell through, and you argued. A heavy mood hung on all afternoon. At 3:40 your partner texted: “Running late.”</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>Two ideas from earlier.</b> In Chapter 6, everything you can be aware of sits on the rim of a wheel, with awareness itself at the hub. In Chapter 7, a mood is raised ground that makes certain thoughts pop up more easily, and naming those thoughts helps the mood come down.</p>
+   <p class="small" style="margin:0">New words? Tap <b>Words</b> at the top right of the picture, any time.</p></div>
+  <p><a class="link" href="07-plane.html" data-turn="prev" data-num="7" data-title="The Plane of Possibility">Back to Chapter 7</a></p>`,
+  enter() { pileState({ pieces: [], st: { ayaw: 0.55, el: 0.62 } }); },
+  bind() { quiz($('#q'), 'At 3:30, a heavy mood hung on all afternoon. In Chapter 7’s landscape, what was that mood?', [
+    ['A peak: one thought, here for certain', 'A peak is one specific thought, like “I must have messed up.” The heaviness sat under the thoughts. Try again.'],
+    ['A plateau: raised ground that made certain thoughts more likely', 'Yes. And naming its peaks helped it come down. But how do you know what’s in there to name? That’s this chapter.', true],
+    ['The open plane', 'The plane is open possibility, where anything could come. A heavy mood isn’t open. Try again.']], () => pass()); } });
+
+/* The scene: 6:15 (written for the book) */
+S.push({ id: 'scene', name: '6:15', next: 'The gist', gate: true,
+  html: () => `<h2>6:15</h2>
+  <p>Dinner isn’t started. The front door opens: your partner is home, late, after that “Running late” text at 3:40.</p>
+  <p class="said"><span>Your partner</span>“Hi. How are you?”</p>
+  <p class="said"><span>You</span>“Fine.”</p>
+  <p>It comes out easily. It always does.</p>
+  <p><button type="button" class="link" id="again">Drop it in again</button></p>
+  <div class="try" id="q" hidden></div>`,
+  enter() { pileState({ where: 'lump', st: { lump: 0, ayaw: 0.35, el: 0.6 } }); },
+  bind() {
+    const show = () => { const q = $('#q'); if (!q.hidden) return; q.hidden = false; reveal(q); };
+    const drop = () => { ST.lump = 1; ST.lumpDrop = 1; dirty(); later(() => caption('One word, dropped into the sieve.', 3800, true), 700); later(show, RM ? 100 : 1500); };
+    later(drop, 350);
+    $('#again').onclick = drop;
+    onLump = () => caption('“Fine.” Heavy for one word.', 3000);
+    quiz($('#q'), '“Fine” is out. What do you do next?', CHOICES.map((s) => [s, 'Hold on to that. You’ll come back to it at the end of the chapter.', true]), (i) => { sceneChoice = i; pass(); });
+  } });
+
+/* Layer 1, the gist: start from what everyone knows (BS-0184, WBC-0296, WBC-0093, DM-1209, DM-1743, DM-1741) */
+S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${layer(1)}<h2>Everyone knows this one</h2>
+  <p class="key">“Fine” is the easiest answer there is. It’s one word for a whole pile.</p>
+  <p>Everyone says it: to a neighbor, to a coworker, to the people they love. It keeps things moving. But inside, a moment is rarely just one thing.</p>
+  <div class="try"><b>Try it</b><p>Shake the sieve and see what’s inside “Fine.”</p>
+   <div class="row" style="margin-top:6px"><button type="button" class="btn" id="shk">Shake the sieve</button></div>
+   <p class="fb" id="sfb" role="status"></p></div>
+  <div id="g2" hidden>
+   <p>Siegel’s idea, in one sentence:</p>
+   <p class="gist">Inside any moment are four kinds of things: what you sense in your body, the images in your mind, your feelings and your thoughts. Sort them out and put them into words, and they settle down.</p>
+   <div class="try" id="q"></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>By their second year, children learn to show a face that doesn’t match what they feel inside. Siegel doesn’t call that fake: a public face helps us get along. But hide what you feel often enough, and it can get harder to know what you feel, partly because your brain reads your own face to tell how you feel.</p></div>`,
+  enter() { pileState({ where: 'lump', st: { lump: 1, ayaw: 0.35, el: 0.62 } }); },
+  bind() {
+    const open = () => {
+      if ($('#shk').disabled) return; $('#shk').disabled = true; shake(1.3);
+      later(() => { crack(); caption('It cracks open: stones, tiles, beads and strips.', 4200); }, RM ? 0 : 700);
+      later(() => { $('#sfb').textContent = 'There’s the pile. Stones, picture tiles, glass beads, word strips. And some of the beads won’t sit still.'; $('#g2').hidden = false; reveal($('#g2')); }, RM ? 60 : 1500);
+    };
+    $('#shk').onclick = open; onLump = open;
+    quiz($('#q'), 'Checkpoint: what was inside “Fine” at 6:15?', [
+      ['Nothing much: “Fine” means fine', 'Look at the sieve: there’s a whole pile in there. Try again.'],
+      ['A whole pile: body sensations, images, feelings and thoughts', 'Yes. That’s the gist: four kinds of things, all at once, inside one easy word.', true],
+      ['One hidden feeling', 'There’s more than one feeling in there, and more than feelings. Try again.']], () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+  } });
+
+/* Layer 2, the shape: the four kinds in one paragraph (BS-0184, BS-0185..0188, WBC-0296, WBC-0295, BS-0277, BS-0922, BS-0186, WBC-0300, BS-0188) */
+S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
+  html: () => `${layer(2)}<h2>Four kinds, four shapes</h2>
+  <p class="key">Siegel calls it SIFT: Sensations, Images, Feelings, Thoughts. Here, each kind has its own shape, so each one falls through its own slot.</p>
+  <div class="shape">
+   <p><b>S, Sensations:</b> what you feel in your body. Smooth stones, through the oval slot.</p>
+   <p><b>I, Images:</b> what your mind’s eye sees, or hears. Picture tiles, through the square.</p>
+   <p><b>F, Feelings:</b> your emotions, often a mix. Glass beads, through the hexagon.</p>
+   <p><b>T, Thoughts:</b> what you tell yourself, often in words. Word strips, through the long slot.</p>
+   <p>The four are tangled together and flow into each other, which is why Siegel calls checking them “sifting.” Sort them, put words to them, and they settle: name it to tame it.</p></div>
+  <div class="try"><b>Try it</b>
+   <ul class="checks" id="ck"><li>Sift the pile</li><li>Turn the sieve and look under it</li><li>Checkpoint: which bowl?</li></ul>
+   <div class="row"><button type="button" class="btn" id="sft">Sift it</button><button type="button" class="btn ghost" id="trn" hidden>Turn it for me</button></div>
+   <div id="m" hidden></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>You don’t have to be a therapist to do this for someone. Siegel says anyone willing to stay present with another person can help them sift.</p></div>
+  <p class="small" id="rim" hidden>From Chapter 6: all four are points on the rim of your Wheel of Awareness. SIFT is a way of checking the rim.</p>
+  <p class="small" id="stop" hidden>Only need the gist today? <button type="button" class="link" id="skip" style="padding:0;min-height:0">Jump to the wrap-up</button>. The six steps ahead are Layer 3: they go deeper, one idea at a time.</p>`,
+  enter() { pileState({ where: 'sieve', known: 0, st: { ayaw: 0.3, el: 0.62 } }); },
+  bind() {
+    const mark = checks($('#ck'), 3, () => { ['#got', '#rim', '#stop'].forEach((s) => ($(s).hidden = false)); pass(); later(() => reveal($('#got')), 200); });
+    let sifted = false;
+    const turnedDone = () => {
+      onTurn = null; mark(1); $('#trn').hidden = true; caption('Under the mesh: four bowls, one for each kind.', 4200);
+      const m = $('#m'); m.hidden = false; m.innerHTML = '<p style="margin-top:12px"><b>Checkpoint: which bowl does each one go in?</b></p><div id="rows"></div>';
+      sortBowls($('#rows'), [
+        { text: 'Your heart beating fast', ok: ['S'], fb: 'Yes: a sensation in your body.', no: 'Where do you feel it? Try another bowl.' },
+        { text: 'A song playing in your head', ok: ['I'], fb: 'Yes: an image can be a sound.', no: 'It’s in your mind’s ear. Try another bowl.' },
+        { text: 'Disappointed', ok: ['F'], fb: 'Yes: a feeling.', no: 'It’s an emotion. Try another bowl.' },
+        { text: 'A voice inside saying “Hurry up”', ok: ['T'], fb: 'Yes: a thought, in words.', no: 'It’s words you tell yourself. Try another bowl.' }
+      ], () => mark(2));
+      reveal(m);
+    };
+    $('#sft').onclick = () => {
+      if (sifted) return; sifted = true; $('#sft').disabled = true; sift(); mark(0);
+      caption('Shake, and each piece finds its own slot.', 4200);
+      later(() => {
+        $('#trn').hidden = false; ST.lift = 1; dirty(); caption('Drag to turn it, or tap Turn it for me.', 4200);
+        const y0 = ST.ayaw; onTurn = () => { if (Math.abs(ST.ayaw - y0) > 1.2) turnedDone(); };
+      }, RM ? 80 : 2600);
+    };
+    $('#trn').onclick = () => { $('#trn').disabled = true; const y0 = ST.ayaw; tween(3, (e) => { ST.ayaw = y0 + e * Math.PI * 1.35; ST.el = 0.62 - 0.32 * Math.sin(e * Math.PI); dirty(); }, () => { if (onTurn) turnedDone(); }); };
+    $('#skip').onclick = () => go(S.length - 1);
+  } });
+
+/* Layer 3, step 1: sensations (BS-0185, BS-0189, WBC-0298, WBC-0305) */
+S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${layer(3, 'Step 1 of 6')}<h2>S is for sensations</h2>
+  <p class="key">Sensations are what you feel in your body.</p>
+  <p>Tight muscles, your heartbeat, your breathing, or a general wash of feeling through your whole body. At 6:15 there are three stones in the bowl.</p>
+  <div class="try"><b>Find the sensations</b><p>Which of these are sensations?</p><div id="rows"></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Just noticing a plain body signal, like being hungry or tired, gives you some say over how you feel. At 6:15, the empty stomach is part of the pile too.</p></div>
+  ${deeper(`<p>Siegel and Bryson list some body signals and what they often mean: butterflies can mean anxiety; an urge to hit, anger or frustration; heavy shoulders, sadness; a tense body, nervousness.</p><p>To check, close your eyes and ask: what am I sensing in my body right now? Their simple picture: your nervous system reaches through your whole body like antennae, picking up what’s going on.</p>`)}`,
+  enter() { pileState({ known: 0, st: { focus: 'S', ayaw: FOCUSYAW.S, el: 0.36 } }); },
+  bind() {
+    sortRows($('#rows'), [
+      ['A tight jaw', 0, 'Yes: tension in a muscle.', 'Is it something your body feels? Try again.', () => { pc('s1').glow = 1; dirty(); }],
+      ['The ping of the text, still in your ears', 1, 'Right: that’s in your mind’s ear, not your body. It’s an image. That’s Step 2.', 'Is it in your body, or in your mind? Try again.'],
+      ['Heavy shoulders', 0, 'Yes: you feel it in your body.', 'Where do you feel it? Try again.', () => { pc('s2').glow = 1; dirty(); }],
+      ['“They don’t care about tonight.”', 1, 'Right: that’s a thought, in words. That’s Step 4.', 'Is it something your body feels? Try again.'],
+      ['An empty stomach', 0, 'Yes: hunger is a body signal.', 'Is it in your body? Try again.', () => { pc('s3').glow = 1; dirty(); }]
+    ], ['A sensation', 'Something else'], () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+  } });
+
+/* Layer 3, step 2: images (BS-0186, BS-0190, WBC-0299, WBC-0305) */
+S.push({ id: 's2', name: 'Step 2', next: 'Step 3', gate: true,
+  html: () => `${layer(3, 'Step 2 of 6')}<h2>I is for images</h2>
+  <p class="key">Images are what’s in your mind’s eye. And they aren’t only pictures.</p>
+  <p>An image can be a picture, and also a sound, a touch, a whole time of your life, or a hope for the future. Images are often hard to put into words. At 6:15: the ping of the text (a sound), the table you booked (a picture) and their face at lunch.</p>
+  <div class="try"><b>Which of these can be an image?</b><p>Pick every one that can.</p><div id="ch"></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>An image can steer how you see things without your noticing. Once you notice it, you can start to take away some of its power. And if it’s hard to describe, don’t worry: noticing is what matters.</p></div>
+  ${deeper(`<p>In Siegel and Bryson’s simple picture, images come mostly from the right side of the brain. An image can be a memory (an embarrassing moment at school), something imagined (sitting alone on a swing at recess), or a picture left over from a bad dream.</p>`)}`,
+  enter() { pileState({ known: 0, st: { focus: 'I', ayaw: FOCUSYAW.I, el: 0.36 } }); },
+  bind() {
+    chips($('#ch'), [
+      ['A picture of a beach', true, 'Yes: the usual kind.'],
+      ['A song stuck in your head', true, 'Yes: an image can be a sound.', () => { pc('i1').glow = 1; dirty(); }],
+      ['Your heart pounding', false, 'That one’s happening in your body right now: a sensation. Try another.'],
+      ['The feel of a hug, remembered', true, 'Yes: an image can be a touch.'],
+      ['Your first year at a new school', true, 'Yes: a whole time of your life can be an image.'],
+      ['Next summer, the way you hope it’ll be', true, 'Yes: a hope for the future is an image too.']
+    ], () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+  } });
+
+/* Layer 3, step 3: feelings (BS-0187, BS-0191, WBC-0300, WBC-0301, WBC-0302, PG-0914, DM-1190, PG-1065, BS-0913) */
+S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
+  html: () => `${layer(3, 'Step 3 of 6')}<h2>F is for feelings</h2>
+  <p class="key">Feelings often come as a mix: a full palette, not black and white.</p>
+  <p>“Fine” and “bad” are vague words. Precise words sound like disappointed, anxious, jealous or excited. Siegel and Bryson’s goal for children is a whole rainbow of feelings: a full palette.</p>
+  <div class="try"><b>Swap “Fine” for precise words</b><p>Five beads, five feelings. Which words fit 6:15? Each right one puts a name on a bead.</p><div id="ch"></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Feeling rejected uses the same brain circuits that register pain in your body. Rejection really does hurt.</p></div>
+  ${deeper(`<p>A feeling is your awareness of an emotion. Emotions link your body to your thoughts, your memories and what you notice, and sometimes one arrives as a wash of energy that’s hard to name. If you can’t find the word yet, just noticing your emotional state is a fine start.</p><p>Answering “How are you feeling?” is a big translation job. A lot of a feeling happens in the body, and that part doesn’t turn into words easily; words like “sad” or “angry” only go so far. No wonder “Fine” comes so easily.</p>`)}`,
+  enter() { pileState({ known: 0, st: { focus: 'F', ayaw: FOCUSYAW.F, el: 0.36 } }); },
+  bind() {
+    const know = (id, cap) => () => { const p = pc(id); p.known = 1; p.glow = 1; dirty(); caption(cap, 3000); later(() => { p.glow = 0; dirty(); }, 2200); };
+    chips($('#ch'), [
+      ['Hurt', true, 'Yes. And look how big that bead is.', know('f1', '<b>Hurt.</b> The biggest bead in the bowl.')],
+      ['Fine', false, '“Fine” is the vague word you started with. Try a precise one.'],
+      ['Sad', true, 'Yes: sad, about tonight.', know('f2', '<b>Sad.</b>')],
+      ['Disappointed', true, 'Yes: the plans you were looking forward to.', know('f3', '<b>Disappointed.</b>')],
+      ['Bad', false, 'Vague again. What kind of bad? Try another.'],
+      ['Angry', true, 'Yes. Angry and sad, at the same time.', know('f4', '<b>Angry.</b>')],
+      ['Excited', false, 'A precise word, but not one in this pile. Try another.'],
+      ['Relieved', true, 'Yes: relieved they’re home. Feelings come mixed.', know('f5', '<b>Relieved.</b> Mixed in with the rest.')]
+    ], () => {
+      later(() => { const fb = $('#ch .fb'); fb.textContent = 'A full palette, not black and white. Notice two things: the beads are still rattling (hold that thought until Step 6), and one of them is much bigger than the rest.'; reveal(fb); caption('Still rattling.', 2600); }, 900);
+      $('#got').hidden = false; pass(); later(() => reveal($('#got')), 1300);
+    });
+  } });
+
+/* Layer 3, step 4: thoughts (BS-0188, BS-0192, WBC-0303, BS-0748) */
+S.push({ id: 's4', name: 'Step 4', next: 'Extra: argue with a thought', gate: true,
+  html: () => `${layer(3, 'Step 4 of 6')}<h2>T is for thoughts</h2>
+  <p class="key">Thoughts are what you tell yourself, often in words. You don’t have to believe every one.</p>
+  <p>They’re the wordiest part of the pile: the story you tell about what’s going on. At 6:15, three strips are on repeat.</p>
+  <div class="try" id="q"></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>No one knows exactly what a thought is. Some people hear an inner voice. Others think without words at all.</p></div>
+  ${deeper(`<p>Thoughts are the more left-side part of SIFT: words, and the way you tell the story of your life. Feelings aren’t facts either. Siegel suggests remembering that when emotions come fast.</p><p>To check, ask: what thoughts are streaming through right now? An inner voice, or a wordless sense: just let yourself notice whatever comes.</p>`)}`,
+  enter() { pileState({ st: { focus: 'T', ayaw: FOCUSYAW.T, el: 0.36 } }); },
+  bind() {
+    quiz($('#q'), 'One strip says “They don’t care about tonight.” What can you do with it?', [
+      ['Believe it: you thought it, so it’s true', 'A thought isn’t a fact just because it showed up. Try again.'],
+      ['Notice it, and remember you don’t have to believe it', 'Yes. You can notice a thought, question it, and argue with one that’s unhelpful or untrue.', true],
+      ['Make sure you never think it again', 'The book doesn’t ask you to stop thoughts. It asks you to notice them. Try again.']], () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+    onPiece = (id) => { const p = pc(id); if (p && p.k === 'T') { p.glow = !p.glow; dirty(); caption(`<b>Thought:</b> ${esc(p.t)}`, 3000); } else defaultPiece(id); };
+  } });
+
+/* Extra: argue with a thought (WBC-0303, WBC-0304) */
+S.push({ id: 'argue', name: 'Extra: argue with a thought', next: 'Step 5', gate: false,
+  html: () => `${layer(3, 'Extra')}<h2>Extra: Argue with a thought</h2>
+  <p class="key">You can talk back to a thought.</p>
+  <div class="aha"><b>From the book</b><p>At camp, an eleven-year-old got sunburned, looked in the mirror and called herself stupid. Then she argued back: forgetting is normal, and nearly everyone got too much sun.</p></div>
+  <div class="try"><b>Now you</b><p>Pick one of your 6:15 strips. Write what you’d say back, and the strip flips over with your words on the back.</p>
+   <div class="chips" id="pickT">${PILE.filter((p) => p.k === 'T').map((p) => `<button type="button" class="opt" data-t="${p.id}">${p.t}</button>`).join('')}</div>
+   <div class="own" id="own" hidden><input class="mine" id="bk" maxlength="60" autocomplete="off" placeholder="Your answer back" aria-label="Your answer back to the thought"><button type="button" class="btn ghost" id="flip">Flip it</button></div>
+   <p class="fb" id="afb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  <p class="small">The book’s advice: argue with thoughts that are unhelpful, unhealthy or untrue, and turn toward the ones that help you grow.</p>`,
+  enter() { pileState({ st: { focus: 'T', ayaw: FOCUSYAW.T, el: 0.36 } }); },
+  bind() {
+    let pick = null;
+    const choose = (id) => { pick = id; ST.pieces.forEach((p) => (p.glow = p.id === id ? 1 : 0)); dirty(); $('#pickT').querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === id))); $('#own').hidden = false; $('#bk').focus({ preventScroll: true }); reveal($('#own')); };
+    $('#pickT').querySelectorAll('.opt').forEach((b) => (b.onclick = () => choose(b.dataset.t)));
+    onPiece = (id) => { if (pc(id) && pc(id).k === 'T') choose(id); else defaultPiece(id); };
+    const flipIt = () => {
+      const t = $('#bk').value.trim(); if (!pick) return; if (!t) { $('#bk').focus(); return; }
+      const p = pc(pick); p.back = t; p.flip = 1; p.glow = 0; dirty();
+      $('#afb').textContent = `Flipped. On the back: “${t}.” The thought didn’t vanish. You just don’t have to take it as a fact. Pick another strip if you like.`; reveal($('#afb'));
+      caption('Your answer is on the back of the strip now.', 3600); done.argue = true; gate();
+    };
+    $('#flip').onclick = flipIt; $('#bk').onkeydown = (e) => { if (e.key === 'Enter') flipIt(); };
+  } });
+
+/* Layer 3, step 5: the four shape each other (WBC-0306, WBC-0296, WBC-0298, HPE-1171, PG-0866) */
+S.push({ id: 's5', name: 'Step 5', next: 'Step 6', gate: true,
+  html: () => `${layer(3, 'Step 5 of 6')}<h2>The four shape each other</h2>
+  <p class="key">The four aren’t separate. Each one shapes the others.</p>
+  <p>Your body shapes your feelings. Your feelings shape your thoughts and images. And it runs the other way too. All four together make your state of mind.</p>
+  <div class="try"><b>Pull a thread</b>
+   <ul class="checks" id="ck"><li>Start from a thought</li><li>Start from the body</li><li>Checkpoint</li></ul>
+   <div class="row"><button type="button" class="btn ghost" id="th1">Start from a thought</button><button type="button" class="btn ghost" id="th2">Start from the body</button></div>
+   <p class="fb" id="tfb" role="status"></p><div id="q" hidden></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>A tight jaw doesn’t only come from anger. It helps keep the anger going. Butterflies work the same way: they come from nervousness, and they add to it.</p></div>
+  <p class="small" id="cn" hidden>From Chapter 7: a state of mind is one of the landscape’s plateaus, the raised ground that makes certain thoughts come more easily.</p>`,
+  enter() { pileState({ st: { lift: 1, ayaw: 0.2, el: 0.42 } }); },
+  bind() {
+    const fb = $('#tfb'), pulled = new Set(), mark = checks($('#ck'), 3, () => { ['#got', '#cn'].forEach((s) => ($(s).hidden = false)); pass(); later(() => reveal($('#got')), 200); });
+    const pulledOne = (k) => {
+      pulled.add(k); mark(k); if (pulled.size < 2 || !$('#q').hidden) return;
+      later(() => {
+        $('#q').hidden = false; reveal($('#q'));
+        quiz($('#q'), 'Checkpoint: your jaw is tight and an angry thought keeps coming back. What’s going on?', [
+          ['The jaw and the thought have nothing to do with each other', 'Pull the first thread again: they’re linked. Try again.'],
+          ['They feed each other: the thought heightens the anger, and the anger tightens the jaw', 'Yes. And it works in both directions.', true],
+          ['Only the thought matters; the body just follows along', 'Influence runs both ways: body to feeling to thought, and back again. Try again.']], () => mark(2));
+      }, RM ? 60 : 2800);
+    };
+    const reset = () => { ST.pieces.forEach((p) => { p.glow = 0; p.grow = 0; p.tense = 0; p.lab = 0; }); ST.threads = []; };
+    $('#th1').onclick = () => {
+      reset(); const t = pc('t1'), a = pc('f4'), j = pc('s1');
+      t.glow = 1; t.lab = 1; ST.threads = [['t1', 'f4']]; dirty(); caption('A hostile thought…', 2600);
+      later(() => { a.grow = 1; a.lab = 1; a.glow = 1; caption('…heightens the anger…', 2600); dirty(); }, 1300);
+      later(() => { ST.threads = [['t1', 'f4'], ['f4', 's1']]; j.tense = 1; j.lab = 1; caption('…and the anger tenses your muscles. There goes your jaw.', 4000); dirty(); }, 2600);
+      fb.textContent = 'A hostile thought heightens anger, and anger tenses muscles. “They don’t care about tonight” makes you angrier, and your jaw tightens.'; reveal(fb); pulledOne(0);
+    };
+    $('#th2').onclick = () => {
+      reset(); const s = pc('s2'), f = pc('f2');
+      s.glow = 1; s.lab = 1; ST.threads = [['s2', 'f2']]; dirty(); caption('Heavy shoulders…', 2600);
+      later(() => { f.grow = 1; f.lab = 1; f.glow = 1; caption('…go with sadness…', 2600); dirty(); }, 1300);
+      later(() => { ST.threads = [['s2', 'f2'], ['f2', 't2'], ['f2', 'i2']]; pc('t2').lab = 1; pc('i2').lab = 1; pc('t2').glow = 1; pc('i2').glow = 1; caption('…and the sadness shapes your thoughts and images.', 4000); dirty(); }, 2600);
+      fb.textContent = 'Your body shapes your feelings, and your feelings shape your thoughts and images. Heavy shoulders go with sadness, and the sadness brings “I always come last” and the picture of the empty table.'; reveal(fb); pulledOne(1);
+    };
+  } });
+
+/* Layer 3, step 6: name it to tame it, so you can frame it
+   (BS-0277, BS-0274, WBC-0093, WBC-0092, WBC-0100, WBC-0098, WBC-0447, WB2-0003, BS-0490, BS-0491, MT-0640, DM-1214, DM-1213, BS-0745, CC-0353) */
+const W1 = [['my partner walked in late', ['i3']], ['the “Running late” text pinged', ['i1']], ['I said “Fine”', []]];
+const W2 = [['hurt and disappointed', ['f1', 'f3']], ['sad, angry and relieved, all at once', ['f2', 'f4', 'f5']], ['hurt, sad and angry', ['f1', 'f2', 'f4']]];
+const W3 = [['my jaw was tight', ['s1']], ['my shoulders were heavy', ['s2']], ['my stomach was empty', ['s3']]];
+const W4 = [['“They don’t care about tonight”', ['t1']], ['“I always come last”', ['t2']], ['“Dinner won’t make itself”', ['t3']]];
+const sel = (id, list, lbl) => `<label>${lbl}<select id="${id}">${list.map((o, i) => `<option value="${i}">${o[0]}</option>`).join('')}</select></label>`;
+let myStory = '';
+S.push({ id: 's6', name: 'Step 6', next: 'The challenge', gate: true,
+  html: () => `${layer(3, 'Step 6 of 6')}<h2>Name it to tame it, so you can frame it</h2>
+  <p class="key">Put a feeling into words and it calms down. Put the pieces into a story and the moment starts to make sense.</p>
+  <p>You’ve seen this with small children. A child falls, and a parent tells the story with them: “You were running, and you slipped…” The child fills in the rest. Told in words and in order, a scary moment gets smaller. Fred Rogers said it this way: what’s mentionable is manageable.</p>
+  <div class="try"><b>Try it at 6:15</b>
+   <ul class="checks" id="ck"><li>Name each feeling</li><li>Frame it: build your story</li></ul>
+   <div id="nm"></div>
+   <div id="fr" hidden>
+    <p style="margin:12px 0 6px"><b>Now frame it.</b> Build two sentences from the pile.</p>
+    <div class="story">${sel('w1', W1, 'When…')}${sel('w2', W2, 'I felt…')}${sel('w3', W3, 'And…')}${sel('w4', W4, 'I told myself…')}</div>
+    <div class="row"><button type="button" class="btn" id="fit">Frame it</button></div>
+    <p class="framed" id="story" hidden></p></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Naming doesn’t get rid of a feeling. It tames it, so it doesn’t take over. Look at the Hurt bead: calmer now, and still big.</p></div>
+  ${deeper(`<p><b>How it works, in Siegel and Bryson’s account:</b> the left side of the brain puts events in order and finds the words. The right side brings the feelings, the body sensations and the memories. Together they make a story that makes sense.</p><p><b>What brain studies show:</b> naming a feeling can switch on the prefrontal cortex, just behind your forehead, and calm the amygdala, which helps set off strong emotion. The calming showed up most clearly in people with more mindfulness traits, such as being able to describe what’s inside them.</p><p>You can name it silently, too. And you don’t have to explain why you feel it: describing it is enough.</p>`)}`,
+  enter() { pileState({ st: { focus: 'F', ayaw: FOCUSYAW.F, el: 0.36 } }); },
+  bind() {
+    const mark = checks($('#ck'), 2, () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 300); });
+    const F = ST.pieces.filter((p) => p.k === 'F');
+    const nm = $('#nm');
+    nm.innerHTML = `<p style="margin:6px 0"><b>Tap a bead, or say it here.</b> Each one you name settles.</p><div class="chips">${F.map((p) => `<button type="button" class="opt" data-n="${p.id}">I feel ${p.t.toLowerCase()}.</button>`).join('')}</div><p class="fb" role="status"></p>`;
+    let left = F.length;
+    const name = (id) => {
+      const p = pc(id), b = nm.querySelector(`[data-n="${id}"]`); if (!p || p.k !== 'F' || p.named) return;
+      p.named = 1; p.lab = 1; dirty(); b.classList.add('right'); b.disabled = true;
+      caption(`<b>“I feel ${esc(p.t.toLowerCase())}.”</b> ${RM ? 'Named.' : 'The bead settles.'}`, 2600);
+      const fb = $('.fb', nm); fb.textContent = --left ? `${left} still to name.` : 'All five named. The beads are calm. Notice the Hurt bead: calmer, and still the biggest.'; reveal(fb);
+      if (!left) { mark(0); later(() => { $('#fr').hidden = false; reveal($('#fr')); }, 600); }
+    };
+    nm.querySelectorAll('[data-n]').forEach((b) => (b.onclick = () => name(b.dataset.n)));
+    onPiece = (id) => { const p = pc(id); if (p && p.k === 'F') name(id); else defaultPiece(id); };
+    $('#fit').onclick = () => {
+      const a = W1[+$('#w1').value], b = W2[+$('#w2').value], c = W3[+$('#w3').value], d = W4[+$('#w4').value];
+      myStory = `When ${a[0]}, I felt ${b[0]}, and ${c[0]}. I told myself ${d[0]}, but that’s a thought, not a fact.`;
+      $('#story').hidden = false; $('#story').textContent = myStory; reveal($('#story'));
+      ST.pieces.forEach((p) => { if (p.where === 'frame') move(p, 'bowl'); p.lab = 0; });
+      ST.focus = 'frame'; ST.ayaw = 0; ST.el = 0.2; ST.frame = [...a[1], ...b[1], ...c[1], ...d[1]];
+      ST.frame.forEach((id, i) => move(pc(id), 'frame', 150 + i * 160));
+      caption('Framed: the pieces, in order, in words.', 4200); mark(1); dirty();
+    };
+  } });
+
+/* The challenge: three of the books' own moments, told as if they were yours; some pieces are tangled.
+   Round 1: the SIFT car game (WBC-0307). Round 2: the windshield of awareness (WBC-0297; tangled pieces: BS-0184).
+   Round 3: Sara's SIFT (BS-0924, BS-0904; tangled heavy chest: BS-0187, WBC-0298; the thought: WBC-0303; naming: BS-0910, BS-0925, BS-0936). */
+const tangleFb = (k) => `Tangled: it fits ${k === 'F' ? 'Feelings' : 'Thoughts'}, and it would fit ${k === 'F' ? 'Thoughts' : 'Feelings'} too. The four flow into each other: that’s why it’s called sifting.`;
+const ROUNDS = [
+  { title: 'A car ride', text: 'You’re in the car with your family, taking turns saying what’s going on inside. [[hungry|Your stomach says you’re hungry]], and [[belt|the seat belt is scratchy]]. [[play|A funny scene from the school play]] keeps playing in your head, and so does [[preview|a movie preview]]. [[excited|You’re excited that your grandparents are coming to visit]]. And you’re thinking that [[milk|you need to buy milk]], and that [[chores|your big sister should do more chores]].',
+    P: { hungry: { ok: ['S'], s: 'Hungry', fb: 'Yes: a body signal.' }, belt: { ok: ['S'], s: 'Scratchy seat belt', fb: 'Yes: a sensation, right on your skin.' }, play: { ok: ['I'], s: 'The school play', ic: 'stage', fb: 'Yes: a picture in your mind’s eye.' }, preview: { ok: ['I'], s: 'A movie preview', ic: 'film', fb: 'Yes: an image, sound and all.' }, excited: { ok: ['F'], s: 'Excited', c: 0xD9A441, fb: 'Yes: a feeling.' }, milk: { ok: ['T'], s: '“I need to buy milk.”', fb: 'Yes: a thought.' }, chores: { ok: ['T'], s: '“My sister should do more chores.”', fb: 'Yes: a thought, in words.' } },
+    book: 'Siegel and Bryson’s SIFT game for car rides. Each person takes a turn naming what their body is telling them, an image, a feeling and a thought. Even when it gets silly, it builds the habit of looking inside.' },
+  { title: 'A ballgame put off', text: 'Your dad has to put off the ballgame you were going to this weekend. In the car to school, [[angry|you’re angry at him]]. [[disap|You’re disappointed]]. But [[trust|you trust his promise: next weekend]]. And [[lunch|you know you’ll still have fun at lunch, playing kickball with a friend]].',
+    P: { angry: { ok: ['F'], s: 'Angry at Dad', c: 0x9A2E22, fb: 'Yes: a feeling.' }, disap: { ok: ['F'], s: 'Disappointed', c: 0x8C7BAA, fb: 'Yes: a feeling, right next to the anger.' }, trust: { ok: ['F', 'T'], s: 'Trusting his promise', c: 0x5E9C86, fb: tangleFb }, lunch: { ok: ['F', 'T'], s: 'Fun at lunch', c: 0x6FA2C7, fb: tangleFb } },
+    book: 'Tina Payne Bryson, Siegel’s co-author, drove her disappointed son to school after his ballgame was put off. She pointed to spots on the windshield: a smudge for his anger at his dad, a bug splat for the disappointment, a spot for trusting his dad’s promise, and one for knowing he could still enjoy lunch and kickball. All of them were him, at the same time.' },
+  { title: 'Someone leaving', text: 'The person you love is leaving to study abroad for a year. [[chest|There’s a heaviness in your chest]], and [[pit|an empty pit in your stomach]]. [[alone|You picture next year at school, alone]]. [[far|You picture them far away, with someone new]]. [[afraid|You feel afraid]], and [[reject|rejected]]. And one thought keeps coming back: [[never|“I’ll never find another love like this.”]]',
+    P: { chest: { ok: ['S', 'F'], s: 'Heavy chest', c: 0x8E8A84, fb: (k) => k === 'S' ? 'Yes: the book lists it as a sensation. And it’s tangled: a heavy chest can be part of a feeling too, because emotions live partly in the body.' : 'True: a heavy chest can be part of a feeling, because emotions live partly in the body. The book lists it as a sensation, so it’s tangled: it fits both.' },
+      pit: { ok: ['S'], s: 'Empty pit', fb: 'Yes: a sensation in your body.' }, alone: { ok: ['I'], s: 'Next year, alone', ic: 'alone', fb: 'Yes: an image of the future.' }, far: { ok: ['I'], s: 'Far away, someone new', ic: 'far', fb: 'Yes: an image, and a painful one.' },
+      afraid: { ok: ['F'], s: 'Afraid', c: 0x6C6A8F, fb: 'Yes: a feeling.' }, reject: { ok: ['F'], s: 'Rejected', c: 0xB4533A, fb: 'Yes: a feeling. And rejection uses the brain’s pain circuits.' }, never: { ok: ['T'], s: '“I’ll never find another love like this.”', fb: 'Yes: a thought, and a strong one.' } },
+    book: 'This was Sara, a college student Siegel worked with, when the person she loved was leaving for a year abroad. Once she had sifted all of it with him, she felt truly felt. Later, she could miss him without fretting.' }
+];
+const paraHTML = (t) => t.replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (_, k, x) => `<mark data-m="${k}">${x}</mark>`);
+const marksOf = (t) => [...t.matchAll(/\[\[(\w+)\|([^\]]+)\]\]/g)].map((m) => [m[1], m[2].replace(/^[“"]|[.,”"]+$/g, '').replace(/^./, (c) => c.toUpperCase())]);
+const FEELW = /\b(hurt|sad|afraid|scared|fear|frightened|reject|lonely|alone|loss|lost|angry|mad|upset|disappoint|anxious|worried|nervous|heartbroken|jealous|miss|grief|griev|sorrow|pain|terrified)/i;
+const ORDERW = /\b(when|after|since|because|then|now that|as soon as|first|leaving|left|is going|goes)\b/i;
+const BODYW = /\b(chest|stomach|heavy|heaviness|pit|throat|tight|tense|body|heart|breath|shoulder|tears|cry|picture|imagine|see them|far away|next year)/i;
+S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
+  html: () => `${layer(3, 'Challenge')}<h2>Challenge: sift it, then name it</h2>
+  <p class="key">Three moments from Siegel’s books, told as if they were yours. Sift each one into the bowls. Some pieces are tangled.</p>
+  <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
+  enter() { pileState({ pieces: [], st: { ayaw: 0.3, el: 0.6 } }); },
+  bind() {
+    const ch = $('#ch'); let i = 0, first = 0, total = 0;
+    const start = () => {
+      const R = ROUNDS[i], rows = marksOf(R.text); total += rows.length;
+      ST.pieces = []; ST.lump = 1; ST.lumpLabel = `Moment ${i + 1}`; ST.lumpDrop = 1; ST.tip = null; ST.lift = 0; dirty();
+      ch.innerHTML = `<p class="small">Moment ${i + 1} of ${ROUNDS.length}</p><p class="moment">${R.title}</p><div class="para" id="para">${paraHTML(R.text)}</div>
+       <div class="try"><b>Sift it: which bowl does each piece go in?</b><div id="rows"></div></div><div id="after"></div>`;
+      const missed = new Set();
+      sortBowls($('#rows'), rows.map(([key, text]) => {
+        const d = R.P[key];
+        return { text, ok: d.ok, fb: d.fb, onOk: (k) => {
+          if (!missed.has(key)) first++;
+          const mk = $(`#para mark[data-m="${key}"]`); if (mk) { mk.classList.add('sorted'); mk.insertAdjacentHTML('beforeend', `<sup>${k}</sup>`); }
+          const p = P({ id: `c${i}${key}`, k, t: d.s, ic: d.ic || 'pic', c: d.c || 0x8C7BAA, where: 'lump', known: 1, named: 1 });
+          ST.pieces.push(p); dirty(); later(() => move(p, 'sieve'), 30); later(() => move(p, 'bowl'), RM ? 60 : 1100);
+        } };
+      }), () => later(afterRound, 400), (r) => { const key = rows.find(([, t]) => t === r.text)[0]; missed.add(key); });
+      reveal(ch, true);
+    };
+    const afterRound = () => {
+      ST.lump = 0; ST.lift = 1; dirty();
+      const R = ROUNDS[i], af = $('#after');
+      if (i < ROUNDS.length - 1) { af.innerHTML = `<div class="aha"><b>From the book</b><p>${R.book}</p></div><div id="nx"></div>`; next(); reveal(af); return; }
+      af.innerHTML = `<div class="try" id="tw"></div><div id="bk3"></div><div id="nx"></div>`;
+      quiz($('#tw'), 'Twist: is “I’ll never find another love like this” a fact?', [
+        ['Yes: it feels true', 'It feels true, which is what makes it such a strong thought. But it’s a thought, not a fact. Try again.'],
+        ['No: it’s a thought, and you don’t have to believe it', 'Yes. You can notice it, and you don’t have to believe it.', true]],
+      () => { $('#bk3').innerHTML = `<div class="aha"><b>From the book</b><p>${R.book}</p></div>`; story(); });
+      reveal(af);
+    };
+    const next = () => { $('#nx').innerHTML = `<button type="button" class="btn" id="nm">Next moment</button>`; $('#nm').onclick = () => { i++; start(); }; later(() => reveal($('#nx')), 80); };
+    const story = () => {
+      const nx = $('#nx');
+      nx.innerHTML = `<div class="try"><b>Now name it to tame it</b><p>Write two sentences about the third moment, as if it were yours: what happened, what you feel, and something from your body or your mind’s eye.</p>
+        <textarea class="say" id="st" aria-label="Your two-sentence story"></textarea>
+        <div class="row" style="margin-top:10px"><button type="button" class="btn" id="ck2">Check my story</button></div>
+        <ul class="selfck" id="sc" hidden><li>Names a feeling in words</li><li>Says what happened, in order</li><li>Includes your body or an image</li></ul>
+        <p class="small" id="scn" hidden>This check only looks for certain words, so you’re the real judge. And you don’t have to explain why you feel it: describing it is enough.</p>
+        <p class="small">Nothing you type is saved or sent anywhere.</p></div><div id="cmp"></div>`;
+      $('#ck2').onclick = () => {
+        const t = $('#st').value.trim(); if (t.length < 8) { $('#st').focus(); return; }
+        const li = [...$('#sc').children]; li[0].classList.toggle('ok', FEELW.test(t)); li[1].classList.toggle('ok', ORDERW.test(t)); li[2].classList.toggle('ok', BODYW.test(t));
+        $('#sc').hidden = false; $('#scn').hidden = false;
+        $('#cmp').innerHTML = `<div class="aha"><b>How Siegel named it</b><p>He told Sara he imagined she felt intense loss, and that her deep attachment was beautiful. He reflected how painful it was, and how it seemed there was no way out but loss. Mostly, his words showed he understood.</p></div>
+          <div class="score"><div><b>${first} of ${total}</b>pieces sifted on the first try</div></div><p>Tangled pieces counted either way. You can sift a moment, and you can name it.</p>`;
+        pass(); later(() => reveal($('#cmp')), 100);
+      };
+      reveal(nx);
+    };
+    $('#go').onclick = start;
+  } });
+
+/* The end, the three layers once more, and the bridge (YB-0435, YB-0441, BS-0747, BS-0183, BS-0189..0192, WBC-0307) */
+const BACK = [
+  'You left it at “Fine” and started dinner. The pile was still there under the word: the jaw, the thoughts, the hurt.',
+  'You snapped. That came from the pile: feelings you haven’t noticed can drive things you wouldn’t choose if you had.',
+  'You asked for a minute. That’s SIFT: a little space to sort what’s inside before you choose what to say.'
+];
+S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
+  html: () => `<h2>Now you can sift a moment</h2>
+  <div class="aha"><b>Back to 6:15</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}“Fine” was one word. Under it: three sensations, three images, five feelings and three thoughts.</p>${myStory ? `<p class="framed" style="margin:8px 0 0">${esc(myStory)}</p>` : ''}</div>
+  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: what does SIFT stand for, and what does naming do?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  ${layer(1)}<p class="gist">Inside any moment are four kinds of things: what you sense in your body, the images in your mind, your feelings and your thoughts. Sort them out and put them into words, and they settle down.</p>
+  ${layer(2)}<div class="shape"><p>SIFT means checking for Sensations (in your body), Images (in your mind’s eye, including sounds, touches, times of your life and hopes), Feelings (often a mix) and Thoughts (what you tell yourself). They flow into each other. Naming them tames them, and a story frames them.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>Sensations: tension, heartbeat, breathing, hunger. Noticing them gives you some say over how you feel.</li>
+   <li>Images can be pictures, sounds, touches, times of your life or hopes.</li>
+   <li>Feelings come as a mix. Swap vague words like “fine” and “bad” for precise ones.</li>
+   <li>Thoughts are what you tell yourself. You don’t have to believe every one, and you can argue with the untrue ones.</li>
+   <li>The four shape each other, and together they make your state of mind.</li>
+   <li>Name it to tame it, so you can frame it: words calm a feeling, and a story helps it make sense.</li></ul>
+  <div class="aha"><b>Your challenge this week</b><p>Once a day, close your eyes and SIFT. What am I sensing in my body? What images are here? What feelings? What thoughts? You don’t need words for all of it: noticing is what counts. Later, writing it down can take it deeper. And on a car ride with family, take turns: one sensation, one image, one feeling and one thought each.</p></div>
+  <p class="bridge">One feeling in the pile was way bigger than the moment. Where did it come from?</p>
+  <div class="go2"><a class="btn" href="09-memory.html" data-turn="next" data-num="9" data-title="Memory and Your Story">Next: Chapter 9 ${ARROW}</a></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch8" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { pileState({ named: 1, st: { lift: 1, ayaw: 0.3, el: 0.5 } }); const h = pc('f1'); h.glow = 1; h.lab = 1; later(() => caption('Calm now. And still the biggest bead in the bowl.', 4200), 600); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: SIFT is checking your Sensations, Images, Feelings and Thoughts. Naming a feeling helps calm it, and putting the pieces into a story helps the moment make sense. How close was yours?'; reveal($('#cFb')); };
+    $('#again').onclick = () => { for (const key in done) delete done[key]; sceneChoice = -1; myStory = ''; go(0); };
+  } });
+
+/* ---------- moving between screens ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
+  cur = i; const s = S[i];
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); if (X.ready && X.pieceSnap) X.pieceSnap(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['check', 'shape'].includes(s.id) && !X.turned ? 1 : 0;
+  X.layout();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } }
+  if (!X.ready && isDirty) { isDirty = false; drawFlat(); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start ---------- */
+sceneEl.classList.add('no3d');
+go(0); placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(placeOverlays).observe(sceneEl);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.layout(); if (X.snap) X.snap(); }
+  else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); dirty(); }
+});
+</script>
+</body>
+</html>

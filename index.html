@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding Your Mind</title>
+<meta name="claude:search" content="An interactive book that teaches Dan Siegel's ideas about the mind, the brain and relationships through one ordinary day, with the reader as the main character. It opens on a 3D hardback you drag open, then a contents page in three parts: the core path (Chapters 0 to 13 and a closing, read in order through one day), go deeper (Chapters 14 to 26, any order) and for therapists and professionals (Chapters 27 to 33), then Sources. Each chapter is built around a 3D model to turn and try; chapters not written yet say Coming soon. A Continue button picks up where the reader left off, kept only in their own browser. Deep green, cream and clay, like a printed book. Also called an interactive textbook or digital book.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Your Mind">
+<meta name="theme-color" content="#1E4D47">
+<link rel="stylesheet" href="style.css">
+<script src="book.js" defer></script>
+<script>if(/^#(contents|part[23])$/.test(location.hash))document.documentElement.classList.add('at-toc')</script>
+</head>
+<body>
+
+<section class="cover" id="cover" aria-label="Book cover">
+  <h1 class="sr">Understanding Your Mind: a guided tour of Dan Siegel's big ideas, created by Yisroel Hirsh, LSW, Integrate Therapy</h1>
+  <div class="flat" id="flat" aria-hidden="true">
+    <p class="ft">Understanding Your Mind</p>
+    <p class="fs">A guided tour of Dan Siegel's big ideas</p>
+    <svg viewBox="0 0 1200 300" fill="none" stroke-linecap="round"><path d="M-40 110C180 40 360 190 600 120S1000 40 1240 120" stroke="#C2603A" stroke-width="16"/><path d="M-40 220C180 150 360 300 600 230S1000 150 1240 230" stroke="#C2603A" stroke-width="16"/><path d="M-40 165C180 95 360 245 600 175S1000 95 1240 175" stroke="#DCE6E0" stroke-width="10" stroke-dasharray="70 200 30 240 100 180"/></svg>
+    <div class="fmk"><p class="fa">Yisroel Hirsh, LSW</p><img src="lib/integrate-logo-white.png" alt="" width="900" height="298"></div>
+  </div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="foot">
+    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M10 6l-6 6 6 6"/></svg>Drag the cover to the left to open it</p>
+    <button class="btn" id="open" type="button">Open the book</button>
+  </div>
+</section>
+
+<main class="leaf" id="contents" hidden>
+  <div class="toc">
+    <div class="intro">
+      <h1>Understanding Your Mind</h1>
+      <p class="sub">A guided tour of Dan Siegel's big ideas</p>
+      <div class="mk">
+        <p class="by">Created by Yisroel Hirsh, LSW</p>
+        <img class="lo-l" src="lib/integrate-logo.png" alt="Integrate Therapy" width="900" height="298">
+        <img class="lo-d" src="lib/integrate-logo-white.png" alt="Integrate Therapy" width="900" height="298">
+      </div>
+    </div>
+    <div class="howto">
+      <ul class="how">
+        <li><b>You're the main character.</b><span>In Part 1, each chapter is the next moment of one ordinary day. Yours.</span></li>
+        <li><b>Turn it, open it, play with it.</b><span>Every chapter is built around a 3D model you can handle.</span></li>
+        <li><b>Try before you move on.</b><span>Each step ends with a short try-it, and each chapter ends with a challenge.</span></li>
+        <li class="if-saved"><b>Stop when you like.</b><span>Continue, at the top of the contents, takes you back to where you were. It's kept on this device only.</span></li>
+      </ul>
+      <button class="btn ghost back" id="close" type="button">Back to the cover</button>
+    </div>
+
+    <nav aria-labelledby="toc-h">
+      <h2 id="toc-h">Contents</h2>
+      <div class="cont" id="cont" hidden>
+        <a class="btn" href="#contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18l-5-4-5 4z"/></svg><span>Continue</span></a>
+        <p class="ct"></p>
+      </div>
+      <div class="pt first"><h3><span>Part 1</span>The core path</h3><p>Read these in order</p></div>
+      <ol class="chs">
+        <li data-file="00-ipnb.html" data-parts="15,15"><span class="n">0</span><h4><a href="chapters/00-ipnb.html" data-turn="next" data-num="0" data-title="What IPNB Is">What IPNB Is</a></h4><p>6:30, the alarm. Why do some mornings feel so different?</p><a class="st go" href="chapters/00-ipnb.html" data-turn="next" data-num="0" data-title="What IPNB Is" aria-label="Open Chapter 0, What IPNB Is">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="01-river.html"><span class="n">1</span><h4><a href="chapters/01-river.html" data-turn="next" data-num="1" data-title="The River of Integration">The River of Integration</a></h4><p>Your morning swings between rushing and stuck.</p><a class="st go" href="chapters/01-river.html" data-turn="next" data-num="1" data-title="The River of Integration" aria-label="Open Chapter 1, The River of Integration">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="02-triangle.html"><span class="n">2</span><h4><a href="chapters/02-triangle.html" data-turn="next" data-num="2" data-title="The Triangle of Well-Being">The Triangle of Well-Being</a></h4><p>One person's mood fills the whole breakfast table.</p><a class="st go" href="chapters/02-triangle.html" data-turn="next" data-num="2" data-title="The Triangle of Well-Being" aria-label="Open Chapter 2, The Triangle of Well-Being">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="03-hand.html"><span class="n">3</span><h4><a href="chapters/03-hand.html" data-turn="next" data-num="3" data-title="The Hand Model">The Hand Model</a></h4><p>You flip your lid.</p><a class="st go" href="chapters/03-hand.html" data-turn="next" data-num="3" data-title="The Hand Model" aria-label="Open Chapter 3, The Hand Model">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="04-window.html"><span class="n">4</span><h4><a href="chapters/04-window.html" data-turn="next" data-num="4" data-title="The Window of Tolerance">The Window of Tolerance</a></h4><p>Why you couldn't think straight.</p><a class="st go" href="chapters/04-window.html" data-turn="next" data-num="4" data-title="The Window of Tolerance" aria-label="Open Chapter 4, The Window of Tolerance">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="05-left-right.html"><span class="n">5</span><h4><a href="chapters/05-left-right.html" data-turn="next" data-num="5" data-title="Left and Right">Left and Right</a></h4><p>You explained. They only got louder.</p><a class="st go" href="chapters/05-left-right.html" data-turn="next" data-num="5" data-title="Left and Right" aria-label="Open Chapter 5, Left and Right">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="06-wheel.html"><span class="n">6</span><h4><a href="chapters/06-wheel.html" data-turn="next" data-num="6" data-title="The Wheel of Awareness">The Wheel of Awareness</a></h4><p>You step back to the hub.</p><a class="st go" href="chapters/06-wheel.html" data-turn="next" data-num="6" data-title="The Wheel of Awareness" aria-label="Open Chapter 6, The Wheel of Awareness">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="07-plane.html"><span class="n">7</span><h4><a href="chapters/07-plane.html" data-turn="next" data-num="7" data-title="The Plane of Possibility">The Plane of Possibility</a></h4><p>A heavy mood hangs on all afternoon.</p><a class="st go" href="chapters/07-plane.html" data-turn="next" data-num="7" data-title="The Plane of Possibility" aria-label="Open Chapter 7, The Plane of Possibility">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="08-sift.html"><span class="n">8</span><h4><a href="chapters/08-sift.html" data-turn="next" data-num="8" data-title="SIFT: Name It to Tame It">SIFT: Name It to Tame It</a></h4><p>You sort out what was going on inside.</p><a class="st go" href="chapters/08-sift.html" data-turn="next" data-num="8" data-title="SIFT: Name It to Tame It" aria-label="Open Chapter 8, SIFT: Name It to Tame It">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="09-memory.html"><span class="n">9</span><h4><a href="chapters/09-memory.html" data-turn="next" data-num="9" data-title="Memory and Your Story">Memory and Your Story</a></h4><p>Why it felt so much bigger than it was.</p><a class="st go" href="chapters/09-memory.html" data-turn="next" data-num="9" data-title="Memory and Your Story" aria-label="Open Chapter 9, Memory and Your Story">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="10-repair.html"><span class="n">10</span><h4><a href="chapters/10-repair.html" data-turn="next" data-num="10" data-title="Rupture and Repair">Rupture and Repair</a></h4><p>You go back to the person you snapped at.</p><a class="st go" href="chapters/10-repair.html" data-turn="next" data-num="10" data-title="Rupture and Repair" aria-label="Open Chapter 10, Rupture and Repair">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="11-platter.html"><span class="n">11</span><h4><a href="chapters/11-platter.html" data-turn="next" data-num="11" data-title="The Healthy Mind Platter">The Healthy Mind Platter</a></h4><p>Evening. What was today missing?</p><a class="st go" href="chapters/11-platter.html" data-turn="next" data-num="11" data-title="The Healthy Mind Platter" aria-label="Open Chapter 11, The Healthy Mind Platter">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="12-domains.html" data-parts="11,13,13,12,12"><span class="n">12</span><h4><a href="chapters/12-domains.html" data-turn="next" data-num="12" data-title="The Domains of Integration">The Domains of Integration</a></h4><p>10:00. You can't sleep, and the whole day replays.</p><a class="st go" href="chapters/12-domains.html" data-turn="next" data-num="12" data-title="The Domains of Integration" aria-label="Open Chapter 12, The Domains of Integration">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="13-case-lab.html" data-parts="14,10,13,15,13,7"><span class="n">13</span><h4><a href="chapters/13-case-lab.html" data-turn="next" data-num="13" data-title="Case Lab">Case Lab</a></h4><p>New days, new people. Now you're the guide.</p><a class="st go" href="chapters/13-case-lab.html" data-turn="next" data-num="13" data-title="Case Lab" aria-label="Open Chapter 13, Case Lab">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="closing.html"><span class="n"></span><h4><a href="chapters/closing.html" data-turn="next" data-title="Me and We">Me and We</a></h4><p>What you take with you.</p><a class="st go" href="chapters/closing.html" data-turn="next" data-title="Me and We" aria-label="Open the closing page, Me and We">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+      </ol>
+      <div class="pt" id="part2"><h3><span>Part 2</span>Go deeper</h3><p>Read these in any order</p></div>
+      <ol class="chs">
+        <li data-file="14-attachment.html" data-parts="10,5,10,11,14,4"><span class="n">14</span><h4><a href="chapters/14-attachment.html" data-turn="next" data-num="14" data-title="Attachment: How We Learn to Feel Safe">Attachment: How We Learn to Feel Safe</a></h4><p>The ways we attach, and making sense of your own story.</p><a class="st go" href="chapters/14-attachment.html" data-turn="next" data-num="14" data-title="Attachment: How We Learn to Feel Safe" aria-label="Open Chapter 14, Attachment: How We Learn to Feel Safe">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li class="later" data-file="15-growing.html"><span class="n">15</span><h4>How a Mind Grows</h4><p>How experience shapes the brain as we grow up.</p><span class="st">Coming soon</span></li>
+        <li data-file="16-teen.html" data-parts="11,12,12,9,14"><span class="n">16</span><h4><a href="chapters/16-teen.html" data-turn="next" data-num="16" data-title="The Teenage Brain">The Teenage Brain</a></h4><p>Spark, connection, newness and creativity, with the upside and downside of each.</p><a class="st go" href="chapters/16-teen.html" data-turn="next" data-num="16" data-title="The Teenage Brain" aria-label="Open Chapter 16, The Teenage Brain">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li class="later" data-file="17-parenting.html"><span class="n">17</span><h4>Whole-Brain Parenting and Discipline</h4><p>Discipline as teaching, and whole-brain strategies for real moments.</p><span class="st">Coming soon</span></li>
+        <li data-file="18-yes-brain.html" data-parts="12,9,12,14,15"><span class="n">18</span><h4><a href="chapters/18-yes-brain.html" data-turn="next" data-num="18" data-title="The Yes Brain">The Yes Brain</a></h4><p>Balance, resilience, insight and empathy, and how to build each.</p><a class="st go" href="chapters/18-yes-brain.html" data-turn="next" data-num="18" data-title="The Yes Brain" aria-label="Open Chapter 18, The Yes Brain">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="19-feelings.html" data-parts="11,11,10,11,12"><span class="n">19</span><h4><a href="chapters/19-feelings.html" data-turn="next" data-num="19" data-title="Feelings: What Emotion Is">Feelings: What Emotion Is</a></h4><p>What a feeling is before it has a name.</p><a class="st go" href="chapters/19-feelings.html" data-turn="next" data-num="19" data-title="Feelings: What Emotion Is" aria-label="Open Chapter 19, Feelings: What Emotion Is">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="20-body.html" data-parts="9,11,9,10,13"><span class="n">20</span><h4><a href="chapters/20-body.html" data-turn="next" data-num="20" data-title="Your Body Knows">Your Body Knows</a></h4><p>Your body's signals, its accelerator and its brakes.</p><a class="st go" href="chapters/20-body.html" data-turn="next" data-num="20" data-title="Your Body Knows" aria-label="Open Chapter 20, Your Body Knows">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="21-temperament.html" data-parts="13,12,7,10,13"><span class="n">21</span><h4><a href="chapters/21-temperament.html" data-turn="next" data-num="21" data-title="Temperament, Attachment and Personality">Temperament, Attachment and Personality</a></h4><p>What you were born with, what you learned, and the patterns they make.</p><a class="st go" href="chapters/21-temperament.html" data-turn="next" data-num="21" data-title="Temperament, Attachment and Personality" aria-label="Open Chapter 21, Temperament, Attachment and Personality">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-file="22-nine-patterns.html" data-parts="10,12,10,13,12,14"><span class="n">22</span><h4><a href="chapters/22-nine-patterns.html" data-turn="next" data-num="22" data-title="The Nine Patterns">The Nine Patterns</a></h4><p>What drives each pattern, and the growth edge for each.</p><a class="st go" href="chapters/22-nine-patterns.html" data-turn="next" data-num="22" data-title="The Nine Patterns" aria-label="Open Chapter 22, The Nine Patterns">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li class="later" data-file="23-love.html"><span class="n">23</span><h4>Love and Communication</h4><p>Perceive, make sense, respond.</p><span class="st">Coming soon</span></li>
+        <li data-file="24-hard-things.html" data-parts="10,9,10,14,15"><span class="n">24</span><h4><a href="chapters/24-hard-things.html" data-turn="next" data-num="24" data-title="When Hard Things Happen">When Hard Things Happen</a></h4><p>What trauma is, how we protect ourselves, and why healing is possible.</p><a class="st go" href="chapters/24-hard-things.html" data-turn="next" data-num="24" data-title="When Hard Things Happen" aria-label="Open Chapter 24, When Hard Things Happen">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li class="later" data-file="25-presence.html"><span class="n">25</span><h4>Presence: The Science of Awareness</h4><p>Focused attention, open awareness and kind intention.</p><span class="st">Coming soon</span></li>
+        <li class="later" data-file="26-me-we.html"><span class="n">26</span><h4>Me, We and Belonging</h4><p>A self that is both a me and a we.</p><span class="st">Coming soon</span></li>
+      </ol>
+      <div class="pt" id="part3"><h3><span>Part 3</span>For therapists and professionals</h3></div>
+      <ol class="chs">
+        <li class="later" data-file="27-part.html"><span class="n">27</span><h4>PART: Your Presence Is the Intervention</h4><p>Presence, attunement, resonance and trust in the session.</p><span class="st">Coming soon</span></li>
+        <li class="later" data-file="28-toolkit.html"><span class="n">28</span><h4>The IPNB Toolkit in Session</h4><p>Assessment, the Adult Attachment Interview and Siegel's ten tools.</p><span class="st">Coming soon</span></li>
+        <li class="later" data-file="29-trauma.html"><span class="n">29</span><h4>Healing Trauma Through the Nine Domains</h4><p>How trauma affects each domain, and where to work.</p><span class="st">Coming soon</span></li>
+        <li class="later" data-file="30-personality.html"><span class="n">30</span><h4>Personality in the Therapy Room</h4><p>The nine patterns with clients, and finding the growth edge.</p><span class="st">Coming soon</span></li>
+        <li class="later" data-file="31-emotion.html"><span class="n">31</span><h4>Emotion and the Right Brain in Therapy</h4><p>Right brain to right brain, with Schore, Fosha, Tronick, Hughes and others.</p><span class="st">Coming soon</span></li>
+        <li class="later" data-file="32-body-safety.html"><span class="n">32</span><h4>Body, Safety and Dissociation in Therapy</h4><p>Neuroception, the body's states, and pacing the work safely.</p><span class="st">Coming soon</span></li>
+        <li class="later" data-file="33-couples.html"><span class="n">33</span><h4>Couples Therapy Through IPNB</h4><p>A couple's cycle, seen through attachment.</p><span class="st">Coming soon</span></li>
+      </ol>
+      <ol class="chs back">
+        <li data-file="sources.html"><span class="n"></span><h4><a href="chapters/sources.html" data-turn="next" data-title="Sources">Sources</a></h4><p>Where every fact in this book comes from.</p><a class="st go" href="chapters/sources.html" data-turn="next" data-title="Sources" aria-label="Open Sources">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+      </ol>
+    </nav>
+  </div>
+</main>
+
+<script type="module">
+{
+const cover = document.getElementById('cover');
+const contents = document.getElementById('contents');
+const flat = document.getElementById('flat');
+const canvas = document.getElementById('gl');
+const openBtn = document.getElementById('open');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const PI = Math.PI, OPEN = PI * 0.985;
+
+/* ---------- Views: the cover, or the contents (#contents; #part2 and #part3 open the contents at that part) ---------- */
+let book = null, loading = null, peeked = false, quiet = false;
+const atToc = () => /^#(contents|part[23])$/.test(location.hash);
+
+function showContents(fromCover) {
+  document.documentElement.classList.remove('at-toc');
+  contents.hidden = false;
+  if (!fromCover) { cover.hidden = true; if (book) book.sleep(); }
+  document.title = 'Contents: Understanding Your Mind';
+  const part = /^#part[23]$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  if (part) requestAnimationFrame(() => part.scrollIntoView({ block: 'start' }));
+}
+function showCover() {
+  document.documentElement.classList.remove('at-toc');
+  peeked = true;
+  cover.hidden = false;
+  cover.classList.remove('opening');
+  cover.style.opacity = '';
+  flat.classList.remove('open');
+  contents.hidden = true;
+  document.title = 'Understanding Your Mind';
+  start().then((b) => { if (b) b.closeFromOpen(); });
+}
+function route() {
+  if (quiet) { quiet = false; return; }
+  if (atToc()) showContents(false);
+  else showCover();
+}
+addEventListener('hashchange', route);
+
+/* The book opens: fade the cover away to the contents underneath. */
+function finishOpen() {
+  showContents(true);
+  scrollTo(0, 0);
+  cover.style.transition = 'opacity .45s';
+  cover.style.opacity = '0';
+  setTimeout(() => {
+    cover.hidden = true;
+    cover.style.transition = '';
+    if (book) book.sleep();
+    quiet = true;
+    location.hash = 'contents';
+    document.getElementById('toc-h').focus({ preventScroll: true });
+  }, still.matches ? 0 : 460);
+}
+document.getElementById('toc-h').tabIndex = -1;
+
+function openBook() {
+  cover.classList.add('opening');
+  if (book && book.ok) { book.open(finishOpen); return; }
+  if (still.matches) { finishOpen(); return; }
+  flat.classList.add('open');
+  setTimeout(finishOpen, 380);
+}
+openBtn.addEventListener('click', openBook);
+flat.addEventListener('click', openBook);
+document.getElementById('close').addEventListener('click', () => { location.hash = ''; });
+
+/* ---------- The 3D hardback ---------- */
+function start() {
+  if (!loading) loading = (atToc() ? new Promise((r) => addEventListener('hashchange', r, { once: true })) : Promise.resolve())
+    .then(() => import('./lib/three.module.min.js')).then(make).catch(() => null);
+  return loading;
+}
+
+async function fontsReady() {
+  const want = ['700 100px Alegreya', '400 40px "Atkinson Hyperlegible"', '700 40px "Atkinson Hyperlegible"'];
+  try { await Promise.race([Promise.all(want.map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]); } catch (e) {}
+}
+
+function river(g, w, top, scale, bank, current, lw) {
+  const s = scale;
+  const path = (y) => { g.beginPath(); g.moveTo(-40 * s, (y) * s + top); g.bezierCurveTo(180 * s, (y - 70) * s + top, 360 * s, (y + 80) * s + top, 600 * s, (y + 10) * s + top); g.bezierCurveTo(840 * s, (y - 60) * s + top, 1000 * s, (y - 70) * s + top, 1240 * s, (y + 10) * s + top); };
+  g.lineCap = 'round';
+  g.strokeStyle = bank; g.lineWidth = lw;
+  path(110); g.stroke(); path(220); g.stroke();
+  g.strokeStyle = current; g.lineWidth = lw * 0.62; g.setLineDash([70 * s, 200 * s, 30 * s, 240 * s, 100 * s, 180 * s]);
+  path(165); g.stroke(); g.setLineDash([]);
+}
+
+function fitText(g, text, font, size, maxW) {
+  g.font = font.replace('#', size);
+  let w = g.measureText(text).width;
+  if (w > maxW) { size = Math.floor(size * maxW / w); g.font = font.replace('#', size); }
+  return size;
+}
+
+function loadImg(src) {
+  return new Promise((done) => {
+    const im = new Image(); let over = false;
+    const end = (v) => { if (!over) { over = true; done(v); } };
+    im.onload = () => end(im); im.onerror = () => end(null); setTimeout(() => end(null), 4000);
+    im.src = src;
+  });
+}
+
+function coverArt(T, logo) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 1388;
+  const g = c.getContext('2d');
+  g.fillStyle = '#1E4D47'; g.fillRect(0, 0, c.width, c.height);
+  g.strokeStyle = '#2A5E57'; g.lineWidth = 4; g.strokeRect(44, 44, c.width - 88, c.height - 88);
+  g.fillStyle = '#F6F1E7'; g.textBaseline = 'alphabetic';
+  const size = Math.min(fitText(g, 'Understanding', '700 #px Alegreya', 168, 832), 168);
+  g.font = '700 ' + size + 'px Alegreya';
+  g.fillText('Understanding', 96, 300); g.fillText('Your Mind', 96, 300 + size * 1.02);
+  g.font = '400 50px "Atkinson Hyperlegible"'; g.globalAlpha = 0.92;
+  g.fillText('A guided tour of', 98, 300 + size * 1.02 + 120);
+  g.fillText("Dan Siegel's big ideas", 98, 300 + size * 1.02 + 186);
+  g.globalAlpha = 1;
+  river(g, c.width, 820, 0.9, '#C2603A', '#DCE6E0', 15);
+  g.font = '700 46px "Atkinson Hyperlegible"'; g.fillStyle = '#F6F1E7';
+  g.fillText('Yisroel Hirsh, LSW', 98, 1268);
+  if (logo) { const w = 330, h = w * logo.naturalHeight / logo.naturalWidth; g.drawImage(logo, c.width - 86 - w, 1252 - h / 2, w, h); }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+function pageArt(T) {
+  /* The first page inside the cover: the contents, drawn from the real list in index.html
+     (part dividers, every chapter, the closing page and Sources), small enough to fit on one page. */
+  const S = 1.25, PW = 1024, PH = 1406;
+  const c = document.createElement('canvas'); c.width = PW * S; c.height = PH * S;
+  const g = c.getContext('2d'); g.scale(S, S);
+  g.fillStyle = '#F6F1E7'; g.fillRect(0, 0, PW, PH);
+  g.textBaseline = 'alphabetic';
+  g.fillStyle = '#1E4D47'; g.font = '700 70px Alegreya'; g.fillText('Contents', 90, 134);
+  const nav = document.querySelector('#contents nav');
+  const items = [...nav.querySelectorAll('.pt, .chs > li')].map((el) => el.classList.contains('pt')
+    ? { head: true, k: (el.querySelector('h3 span') || {}).textContent || '', name: [...el.querySelector('h3').childNodes].filter((x) => x.nodeType === 3).map((x) => x.textContent).join('').trim(), line: (el.querySelector('p') || {}).textContent || '' }
+    : { n: el.querySelector('.n').textContent, t: el.querySelector('h4, h3').textContent, built: !el.classList.contains('later'), back: el.parentElement.classList.contains('back') });
+  const rows = items.filter((x) => !x.head).length, heads = items.filter((x) => x.head).length, backs = items.filter((x) => x.back).length ? 1 : 0;
+  const top = 168, bottom = PH - 40;
+  const R = (bottom - top) / (rows + heads * 1.9 + backs * 0.6);
+  const fs = Math.min(30, R * 0.74);
+  let y = top, lastBack = false;
+  for (const it of items) {
+    if (it.head) {
+      y += R * 0.55;
+      g.fillStyle = '#1E4D47'; g.fillRect(90, y, 844, 2.5);
+      const base = y + R * 1.05;
+      g.fillStyle = '#A54A2A'; g.font = '700 ' + Math.round(fs * 0.78) + 'px "Atkinson Hyperlegible"'; g.fillText(it.k, 90, base);
+      const kw = g.measureText(it.k).width;
+      g.fillStyle = '#1E4D47'; g.font = '700 ' + Math.round(fs * 1.08) + 'px Alegreya'; g.fillText(it.name, 90 + kw + 16, base);
+      if (it.line) { g.fillStyle = '#47524F'; g.font = '400 ' + Math.round(fs * 0.72) + 'px "Atkinson Hyperlegible"'; g.textAlign = 'right'; g.fillText(it.line, 934, base); g.textAlign = 'left'; }
+      y += R * 1.35;
+      continue;
+    }
+    if (it.back && !lastBack) { y += R * 0.6; g.fillStyle = '#1E4D47'; g.fillRect(90, y - R * 0.15, 844, 2.5); }
+    lastBack = it.back;
+    const base = y + R * 0.72;
+    g.fillStyle = '#BFCBC4'; g.fillRect(90, y + R - 1, 844, 1.5);
+    g.fillStyle = '#C2603A'; g.font = '700 ' + Math.round(fs * 0.86) + 'px "Atkinson Hyperlegible"'; g.fillText(it.n, 90, base);
+    const tsz = fitText(g, it.t, '700 #px Alegreya', Math.round(fs * 0.92), 600);
+    g.fillStyle = it.built ? '#1E4D47' : '#47524F'; g.font = '700 ' + tsz + 'px Alegreya'; g.fillText(it.t, 148, base);
+    if (it.built) {
+      const h = R * 0.68, w = 96;
+      const cy = base - fs * 0.3;
+      g.fillStyle = '#1E4D47'; g.beginPath(); if (g.roundRect) g.roundRect(934 - w, cy - h / 2, w, h, h / 2); else g.rect(934 - w, cy - h / 2, w, h); g.fill();
+      g.fillStyle = '#F6F1E7'; g.font = '700 ' + Math.round(fs * 0.62) + 'px "Atkinson Hyperlegible"'; g.textAlign = 'center'; g.fillText('Open', 934 - w / 2, cy + fs * 0.21); g.textAlign = 'left';
+    } else {
+      g.fillStyle = '#47524F'; g.font = '400 ' + Math.round(fs * 0.62) + 'px "Atkinson Hyperlegible"'; g.textAlign = 'right'; g.fillText('Coming soon', 934, base - 2); g.textAlign = 'left';
+    }
+    y += R;
+  }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+function endpaperArt(T) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 694;
+  const g = c.getContext('2d');
+  g.fillStyle = '#DCE6E0'; g.fillRect(0, 0, c.width, c.height);
+  river(g, c.width, 260, 0.44, '#C2603A', '#F6F1E7', 7);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+}
+
+function edgeArt(T) {
+  const c = document.createElement('canvas'); c.width = 16; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#EFE8D8'; g.fillRect(0, 0, 16, 128);
+  g.fillStyle = '#DED3BE'; for (let y = 0; y < 128; y += 4) g.fillRect(0, y, 16, 1);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(1, 2.5); return t;
+}
+
+async function make(T) {
+  let renderer;
+  try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+  catch (e) { return null; }
+  const [logo] = await Promise.all([loadImg('lib/integrate-logo-white.png'), fontsReady()]);
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.VSMShadowMap;
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(30, 1, 0.1, 100);
+  camera.up.set(0, 0, -1);
+
+  scene.add(new T.HemisphereLight(0xffffff, 0xd9cfbd, 2.1));
+  const sun = new T.DirectionalLight(0xffffff, 1.5);
+  sun.position.set(-2.2, 10, 3.2);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 25 });
+  sun.shadow.radius = 14; sun.shadow.blurSamples = 20;
+  scene.add(sun);
+
+  const desk = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ opacity: 0.13 }));
+  desk.rotation.x = -PI / 2; desk.position.y = -0.002; desk.receiveShadow = true; scene.add(desk);
+
+  const std = (o) => new T.MeshStandardMaterial(Object.assign({ roughness: 0.85, metalness: 0 }, o));
+  const board = std({ color: 0x1A4540 });
+  const edges = std({ map: edgeArt(T) });
+  const top = std({ map: pageArt(T), roughness: 0.95 });
+  const front = std({ map: coverArt(T, logo), roughness: 0.8 });
+  const inside = std({ map: endpaperArt(T), roughness: 0.95 });
+
+  const group = new T.Group(); group.rotation.y = 0.06; scene.add(group);
+  const add = (geo, mat, x, y, z) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; group.add(m); return m; };
+  add(new T.BoxGeometry(3.1, 0.07, 4.2), board, 0, 0.035, 0);                       // back board
+  add(new T.BoxGeometry(3.0, 0.42, 4.08), [edges, board, top, edges, edges, edges], -0.03, 0.28, 0); // pages
+  add(new T.BoxGeometry(0.07, 0.62, 4.2), board, -1.585, 0.28, 0);                   // spine
+  const hinge = new T.Group(); hinge.position.set(-1.585, 0.525, 0); group.add(hinge);
+  const lid = new T.Mesh(new T.BoxGeometry(3.1, 0.07, 4.2), [board, board, front, inside, board, board]);
+  lid.position.set(1.585, 0, 0); lid.castShadow = true; lid.receiveShadow = true; hinge.add(lid);
+
+  /* camera views */
+  const corners = [];
+  for (const x of [-1.62, 1.56]) for (const y of [0, 0.56]) for (const z of [-2.1, 2.1]) corners.push(new T.Vector3(x, y, z));
+  const v = new T.Vector3();
+  const views = { closed: { pos: new T.Vector3(), tgt: new T.Vector3(), off: 0 }, page: { pos: new T.Vector3(), tgt: new T.Vector3(), off: 0 } };
+  let W = 1, H = 1, foot = 0;
+
+  function fit() {
+    const r = canvas.getBoundingClientRect();
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    foot = cover.querySelector('.foot').getBoundingClientRect().height;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H; camera.clearViewOffset(); camera.updateProjectionMatrix();
+    group.updateMatrixWorld(true);
+    const world = corners.map((c) => c.clone().applyMatrix4(group.matrixWorld));
+    const center = new T.Vector3(0, 0.28, 0).applyMatrix4(group.matrixWorld);
+    const dir = (W < H ? new T.Vector3(0.1, 1, 0.42) : new T.Vector3(0.16, 1, 0.58)).normalize();
+    const availH = Math.max(120, H - foot - 28), limX = (W < H ? 0.97 : 0.88) * (W - 32) / W, limY = 0.86 * availH / H;
+    let lo = 2, hi = 80;
+    for (let i = 0; i < 40; i++) {
+      const d = (lo + hi) / 2;
+      camera.position.copy(center).addScaledVector(dir, d); camera.lookAt(center); camera.updateMatrixWorld();
+      let mx = 0, my = 0;
+      for (const p of world) { v.copy(p).project(camera); mx = Math.max(mx, Math.abs(v.x)); my = Math.max(my, Math.abs(v.y)); }
+      if (mx <= limX && my <= limY) hi = d; else lo = d;
+    }
+    views.closed.pos.copy(center).addScaledVector(dir, hi); views.closed.tgt.copy(center);
+    views.closed.off = H / 2 - (14 + availH / 2);
+    // page view: straight down, the first page fills the screen, top-left corner of the page in view
+    const t15 = Math.tan(PI / 12);
+    const halfH = Math.min(2.04, 1.5 / camera.aspect);
+    const d = halfH / t15, halfW = halfH * camera.aspect;
+    const pt = new T.Vector3(-1.53 + halfW, 0.49, -2.04 + halfH).applyMatrix4(group.matrixWorld);
+    views.page.tgt.copy(pt); views.page.pos.copy(pt).add(new T.Vector3(0, d, 0.001)); views.page.off = 0;
+    place(cam.k);
+  }
+
+  const cam = { k: 0 };
+  function place(k) {
+    cam.k = k;
+    const a = views.closed, b = views.page;
+    camera.position.lerpVectors(a.pos, b.pos, k);
+    const tg = new T.Vector3().lerpVectors(a.tgt, b.tgt, k);
+    camera.lookAt(tg);
+    const off = a.off * (1 - k);
+    camera.setViewOffset(W, H, 0, off, W, H);
+    camera.updateProjectionMatrix();
+  }
+
+  /* render on demand */
+  let raf = 0, awake = true;
+  const tweens = [];
+  const ease = (k) => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  function frame(now) {
+    raf = 0;
+    for (const tw of tweens.slice()) {
+      const k = Math.min(1, (now - tw.t0) / tw.ms);
+      tw.fn(tw.lin ? k : ease(k));
+      if (k >= 1) { tweens.splice(tweens.indexOf(tw), 1); if (tw.done) tw.done(); }
+    }
+    renderer.render(scene, camera);
+    if (tweens.length) kick();
+  }
+  function kick() { if (!raf && awake) raf = requestAnimationFrame(frame); }
+  function tween(ms, fn, done, lin) { tweens.push({ t0: performance.now(), ms, fn, done, lin }); kick(); }
+  function stopTweens() { tweens.length = 0; }
+  const setAngle = (a) => { hinge.rotation.z = a; };
+
+  new ResizeObserver(() => { fit(); kick(); }).observe(cover);
+
+  /* drag the cover open */
+  let drag = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (cover.classList.contains('opening')) return;
+    stopTweens();
+    drag = { x: e.clientX, a: hinge.rotation.z, moved: false, lx: e.clientX, lt: performance.now(), vx: 0 };
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 5) drag.moved = true;
+    const now = performance.now();
+    drag.vx = (e.clientX - drag.lx) / Math.max(1, now - drag.lt); drag.lx = e.clientX; drag.lt = now;
+    setAngle(Math.min(OPEN, Math.max(0, drag.a - dx / (Math.min(W, 900) * 0.5) * PI)));
+    kick();
+  });
+  const release = () => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    const a = hinge.rotation.z;
+    if (!d.moved || a > 0.3 * PI || (d.vx < -0.5 && a > 0.05 * PI)) openBook();
+    else { const a0 = a; tween(380, (k) => setAngle(a0 * (1 - k))); }
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+
+  const api = {
+    ok: true,
+    open(done) {
+      stopTweens();
+      if (still.matches) { done(); return; }
+      const a0 = hinge.rotation.z;
+      const ms = 900 * (1 - a0 / OPEN) + 250;
+      tween(ms, (k) => setAngle(a0 + (OPEN - a0) * k));
+      setTimeout(() => tween(1100, (k) => place(k), done), ms * 0.45);
+    },
+    closeFromOpen() {
+      awake = true; stopTweens(); fit();
+      if (still.matches) { setAngle(0); place(0); kick(); return; }
+      setAngle(OPEN); place(0);
+      tween(850, (k) => setAngle(OPEN * (1 - k)));
+    },
+    sleep() { awake = false; if (raf) cancelAnimationFrame(raf); raf = 0; stopTweens(); },
+  };
+  book = api;
+
+  fit(); setAngle(0); place(0);
+  renderer.render(scene, camera);
+  cover.classList.add('ready');
+  /* one hint: the cover lifts a little, then settles */
+  if (!peeked && !still.matches && !cover.hidden) {
+    peeked = true;
+    setTimeout(() => { if (!drag && hinge.rotation.z === 0 && !cover.classList.contains('opening')) tween(1300, (k) => setAngle(Math.sin(k * PI) * 0.17 * PI), null, true); }, 900);
+  }
+  return api;
+}
+
+/* first view; without 3D the flat cover opens with a tap */
+start().then((b) => {
+  if (b) return;
+  const hint = cover.querySelector('.hint');
+  hint.lastChild.textContent = 'Tap the cover to open it';
+});
+if (atToc()) showContents(false);
+}
+</script>
+<div id="offl" role="status" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#1E4D47;color:#F6F1E7;font:15px/1.3 system-ui,sans-serif;padding:9px 16px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none"></div>
+<script>
+if('serviceWorker' in navigator){
+  var offl=document.getElementById('offl');
+  function say(t,ms){offl.textContent=t;offl.style.display='block';if(ms)setTimeout(function(){offl.style.display='none'},ms)}
+  navigator.serviceWorker.addEventListener('message',function(e){
+    if(e.data&&e.data.type==='progress')say('Saving for offline: '+e.data.done+' of '+e.data.total);
+    if(e.data&&e.data.type==='saved')say('Saved. The whole book now works without internet.',6000);
+  });
+  navigator.serviceWorker.register('sw.js').then(function(r){
+    if(navigator.serviceWorker.controller&&!r.installing)return;
+  });
+}
+</script>
+</body>
+</html>

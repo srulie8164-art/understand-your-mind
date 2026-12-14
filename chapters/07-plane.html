@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 7: The Plane of Possibility</title>
+<meta name="claude:search" content="Chapter 7 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: the Plane of Possibility, taught in three layers (the gist, the shape, the real thing). At 3:30 the same email, text and joke land on two afternoons, one under a heavy mood from lunch and one without it. You fly over a 3D landscape of the mind: a wide open plane (open possibility, the Wheel's hub), raised plateaus (moods and states of mind) and sharp peaks (single thoughts, here for certain), with the mood hidden in fog. Raise a plateau and peaks sprout; name the peaks and they soften; drop to the plane. Extras: a word-guessing game, ballroom or freeform dancing, and what people find on the plane. Challenge: build a mood's plateau and peaks, then bring it down step by step.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* Chapter 7 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:4px 10px;white-space:nowrap;pointer-events:none}
+.lab.pk{pointer-events:auto;cursor:pointer;font:700 14px/1.2 var(--tf);border-color:var(--clay);color:var(--ink);min-height:30px}
+.lab.pk:hover{box-shadow:0 0 0 2px var(--clay)}
+.lab.pk.lit{background:var(--clay);color:#F6F1E7}
+.lab.pk.soft{border-style:dashed;color:var(--soft);font-weight:400}
+.lab.pk.calm{border-color:var(--head);color:var(--head)}
+.lab.plat{font:700 15px/1.2 var(--hf);border-color:var(--head);background:var(--panel)}
+.lab.plat.hi{background:var(--head);color:var(--paper)}
+.lab.rule{font:700 12px/1.2 var(--tf);border-width:0;background:transparent;color:var(--head);padding:0 4px;text-shadow:0 0 4px var(--paper),0 0 4px var(--paper)}
+.lab.title{font:700 16px/1.2 var(--hf);border-width:2px}
+.lab.word{font:400 15px/1.2 var(--tf);border-color:var(--line);color:var(--ink)}
+.lab.word.hot{border-color:var(--clay);font-weight:700}
+.lab.word.big{font:700 18px/1.2 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.hub{font:700 15px/1.2 var(--hf);border-color:var(--clay);color:var(--claytext)}
+@media(max-width:860px){.lab.pk{font-size:13px;padding:3px 8px;min-height:28px}.lab.word{font-size:13px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.gloss dd small{color:var(--soft)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.cap.big{font:700 clamp(18px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
+.hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
+.flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:60px 12px 12px;gap:6px}
+.flatnote{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:30em}
+.flat svg{width:min(100%,580px);height:min(100%,460px)}
+.flat .fi{cursor:pointer}
+.no3d .flat{display:grid}
+.no3d canvas,.no3d #labels,.no3d #reset{display:none}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:15px}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.checks{list-style:none;padding:0;margin:6px 0 4px;display:grid;gap:6px}
+.checks li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--soft)}
+.checks li::before{content:"";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1 var(--tf);color:#F6F1E7}
+.checks li.ok{color:var(--ink)}
+.checks li.ok::before{content:"✓";background:var(--band);box-shadow:none}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt,.chips .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chips .opt.right{background:var(--panel)}
+.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:42px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.evs{list-style:none;padding:0;margin:4px 0 12px;display:grid;gap:6px}
+.evs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;font-size:16px;opacity:.3;transition:opacity .4s}
+.evs li.on{opacity:1}
+.evs li b{font:700 15px/1 var(--hf);color:var(--claytext)}
+.evs li span{display:block}
+.evs li em{display:block;font-style:normal;font-size:14px;color:var(--soft)}
+.steps4{padding-left:22px;margin:4px 0 12px}.steps4 li{margin:0 0 6px}
+.namebox{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.namebox .q{font:700 18px/1.3 var(--hf);color:var(--ink);margin:4px 0 6px!important}
+.own{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.own input{flex:1 1 160px}
+input.mine{width:100%;font:400 16px/1.3 var(--tf);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:var(--head)}
+.moment{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.score div{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
+.score b{display:block;font:700 34px/1.1 var(--hf);color:var(--clay)}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.cap,.evs li{transition:none}}
+</style>
+</head>
+<body class="lesson full">
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>Chapter 7</small><span>The Plane of Possibility</span></p>
+  <a class="pn" href="06-wheel.html" data-turn="prev" data-num="6" data-title="The Wheel of Awareness" aria-label="Previous: Chapter 6, The Wheel of Awareness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="08-sift.html" data-turn="next" data-num="8" data-title="SIFT: Name It to Tame It" aria-label="Next: Chapter 8, SIFT: Name It to Tame It"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A 3D landscape of the mind: a wide flat plane, a raised plateau and sharp peaks. Drag to fly around it; pinch or scroll to zoom; the arrow keys also turn the view."></canvas>
+  <div id="labels"></div>
+  <div class="flat" id="flat"></div>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Probability</dt><dd>How likely something is. In Siegel’s landscape, height shows it.</dd>
+      <dt>Peak</dt><dd>One specific thought, image, feeling or memory. At the top, it’s here for certain.</dd>
+      <dt>Plateau</dt><dd>Raised ground: a mood, state of mind, intention or attitude. It makes some peaks more likely.</dd>
+      <dt>Plane</dt><dd>The flat ground at the bottom: open possibility, where anything could come.</dd>
+      <dt>Mood</dt><dd>The general tone of your feelings over a stretch of time.</dd>
+      <dt>Priming</dt><dd>The brain getting ready to respond in a certain way. It’s what a plateau looks like on the brain’s side.</dd>
+      <dt>Hub and rim</dt><dd><small>From Chapter 6.</small> On the Wheel of Awareness, the hub is the knowing: awareness itself. The rim is everything you can know.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint">Drag to fly around. Pinch or scroll to zoom.</p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
+</div>
+</div>
+<script type="module">
+/* ================= Chapter 7: The Plane of Possibility =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   Taught in three layers: the gist (one sentence), the shape (one paragraph), the real thing (five steps).
+   Height in the landscape means one thing only, as in Siegel's drawing: how likely something is.
+   The plane is open possibility, a plateau is raised probability, a peak is certain. The scene shows
+   positions and comparisons (flat or raised, high and narrow or low and broad), never amounts. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => matchMedia('(max-width:860px)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const D2R = Math.PI / 180;
+
+/* ---------- the land ----------
+   Y_TOP is "here for certain" (Siegel's 100 percent). The plane is height 0 (open possibility).
+   The main land sits at the origin; on the two-afternoons screen a second, plain land sits at RX. */
+const Y_TOP = 9, RX = 21, HIGH = 3.4, WIDE = 6, GZ = 19;
+/* the 3:30 afternoon: the same three things happen twice (scene written for the book) */
+const EVENTS = [
+  { at: '3:31', t: 'An email from a coworker: “Can we talk tomorrow?”' },
+  { at: '3:40', t: 'A text from your partner: “Running late.”' },
+  { at: '3:52', t: 'A coworker tells a joke.' }
+];
+const HEAVY = [
+  { id: 'h1', t: '“I must have messed up.”', full: '“I must have messed something up.”', x: -2.4, z: -1.3 },
+  { id: 'h2', t: '“Tonight’s ruined.”', full: '“Of course. Tonight’s ruined anyway.”', x: 2.4, z: 0.4 },
+  { id: 'h3', t: '“Last time, too.”', full: '“Last time our plans fell through, too.”', x: -0.4, z: 2.5 }
+];
+const CALM = [
+  { id: 'c1', t: '“Sure, what about?”', x: -2.2, z: -1.2 },
+  { id: 'c2', t: '“I’ll start dinner.”', x: 2.4, z: 0.6 },
+  { id: 'c3', t: '“Ha! Good one.”', x: 0, z: 2.6 }
+];
+
+/* ---------- what the scene shows ----------
+   mode: 'one' (the main land) or 'two' (two afternoons). cam: 'orbit' (fly over), 'ground' (stand on the plane), 'spot' (a set place). */
+const ST = {
+  mode: 'one', cam: 'orbit', ph: HIGH, pr: WIDE, fog: 1, ruler: 1, platLabel: '', platHi: 0, peaks: [], words: [], hub: 0, titles: false,
+  ayaw: 0.5, el: 0.55, zoom: 1, gyaw: 0, gpitch: -0.04, spot: null
+};
+const X = { ready: false, layout() {}, turned: false };
+let onPeak = null; /* what a tap on a peak does on this screen */
+let isDirty = true; const dirty = () => { isDirty = true; };
+const P = (o) => Object.assign({ K: 1, S: 0, side: 'L', glow: 0, named: '' }, o);
+function setPeaks(list) { ST.peaks = list.map(P); dirty(); }
+const peakBy = (id) => ST.peaks.find((p) => p.id === id);
+/* height of the land at a point (the same shape the 3D draws) */
+function landH(x, z, ph, pr) {
+  const r = Math.hypot(x, z), th = Math.atan2(z, x), rr = pr * (1 + 0.07 * Math.sin(3 * th + 0.6) + 0.04 * Math.cos(5 * th)), e = 1.7;
+  const t = clamp((r - (rr - e / 2)) / e, 0, 1); return ph * (1 - t * t * (3 - 2 * t));
+}
+
+/* ---------- small animations that run with or without 3D ---------- */
+const tw = [];
+function tween(dur, fn, done) { tw.push({ t: 0, dur: RM ? 0.01 : dur, fn, done }); }
+function stopTweens() { tw.length = 0; }
+
+/* ---------- scene caption ---------- */
+const capEl = $('#cap');
+function caption(html, ms = 5600, big) { capEl.innerHTML = html; capEl.classList.toggle('big', !!big); capEl.classList.add('show'); clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+
+/* ---------- panel geometry: the part of the scene the reader can actually see ---------- */
+const sceneEl = $('#scene'), panel = $('#panel'), flat = $('#flat'), gloss = $('#gloss');
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), hint = $('#hint');
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
+  Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+}
+
+/* ---------- the Words card ---------- */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { const open = gloss.hidden; gloss.hidden = !open; wbtn.setAttribute('aria-expanded', String(open)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ---------- flat stand-in: a side view, shown while 3D loads, or for good if it can't run ---------- */
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D landscape here, so this is a flat side view. Every step still works.</p><svg id="fsvg" viewBox="0 0 360 300" role="img" aria-label="A side view of the landscape: the flat plane, a raised plateau and peaks"></svg>`;
+const fsvg = $('#fsvg');
+const HX = { green: '#1E4D47', mist: '#DCE6E0', sage: '#9FBDB2', clay: '#C2603A', sand: '#E7C3AE', ink: '#1B2422', soft: '#47524F', fog: '#B9C4C0', calm: '#3E7D70' };
+function drawFlat() {
+  if (!fsvg || X.ready) return;
+  const GY = 250, U = 21, TOPY = GY - Y_TOP * U;
+  let s = `<rect x="0" y="${GY}" width="360" height="50" fill="${HX.mist}"/>`;
+  if (ST.ruler) s += `<line x1="26" y1="${TOPY}" x2="350" y2="${TOPY}" stroke="${HX.green}" stroke-width="1.5" stroke-dasharray="5 5" opacity=".6"/><line x1="26" y1="${GY}" x2="26" y2="${TOPY}" stroke="${HX.green}" stroke-width="3"/><text x="32" y="${TOPY - 6}" font-size="10" font-weight="700" fill="${HX.green}">Here for certain</text><text x="32" y="${GY + 16}" font-size="10" font-weight="700" fill="${HX.green}">Open possibility</text>`;
+  const land = (cx, sc, side) => {
+    let o = '';
+    if (side === 'L' && ST.ph > 0.05) {
+      const w = ST.pr * sc, top = GY - ST.ph * U;
+      o += `<path d="M${cx - w - 14} ${GY} L${cx - w + 6} ${top} L${cx + w - 6} ${top} L${cx + w + 14} ${GY} Z" fill="${HX.sage}" stroke="${ST.platHi ? HX.green : 'none'}" stroke-width="2"/>`;
+      if (ST.platLabel && ST.fog < 0.5) o += `<text x="${cx}" y="${top + 16}" font-size="11" font-weight="700" fill="${HX.green}" text-anchor="middle">${esc(ST.platLabel)}</text>`;
+      if (ST.fog > 0.05) o += `<rect x="${cx - w - 24}" y="${top - 26}" width="${2 * w + 48}" height="${GY - top + 26}" rx="10" fill="${HX.fog}" opacity="${0.85 * ST.fog}"/>`;
+    }
+    let row = 0;
+    ST.peaks.filter((p) => (p.side === 'R') === (side === 'R') && p.side !== 'A' && p.K > 0.5).forEach((p) => {
+      const base = side === 'R' ? 0 : landH(p.x, p.z, ST.ph, ST.pr), h = (Y_TOP - base) * (1 - 0.74 * p.S) * U, x = cx + p.x * sc, by = GY - base * U, r = 9 + 6 * p.S;
+      o += `<path class="fi" data-pk="${p.id}" d="M${x - r} ${by} L${x} ${by - h} L${x + r} ${by} Z" fill="${side === 'R' ? HX.calm : p.S > 0.5 ? HX.sand : HX.clay}"/>`;
+      if (p.t) { const ly = 12 + (row++) * 12; o += `<line x1="${x}" y1="${ly + 3}" x2="${x}" y2="${by - h}" stroke="${HX.soft}" stroke-width=".7" stroke-dasharray="2 2"/><text class="fi" data-pk="${p.id}" x="${x}" y="${ly}" font-size="9.5" font-weight="700" fill="${HX.ink}" text-anchor="middle">${esc(p.named ? 'Named: ' + p.named : p.t)}</text>`; }
+    });
+    return o;
+  };
+  if (ST.mode === 'two') { s += land(110, 6, 'L') + land(270, 5, 'R'); if (ST.titles) s += `<text x="110" y="${GY + 34}" font-size="12" font-weight="700" fill="${HX.green}" text-anchor="middle">Your afternoon</text><text x="270" y="${GY + 34}" font-size="12" font-weight="700" fill="${HX.green}" text-anchor="middle">If lunch had gone fine</text>`; }
+  else s += land(200, 9, 'L');
+  ST.peaks.filter((p) => p.side === 'A' && p.K > 0.5).forEach((p, i) => { const x = 250 + i * 32; s += `<path d="M${x - 9} ${GY} L${x} ${TOPY} L${x + 9} ${GY} Z" fill="${HX.calm}"/><text x="${x}" y="${TOPY - 4 - (i % 2) * 12}" font-size="9" font-weight="700" fill="${HX.ink}" text-anchor="middle">${esc(p.t)}</text>`; });
+  if (ST.cam === 'ground') s += `<circle cx="330" cy="${GY - 8}" r="8" fill="${HX.clay}"/><text x="330" y="${GY + 30}" font-size="11" font-weight="700" fill="${HX.green}" text-anchor="middle">You, on the plane</text>`;
+  if (ST.hub) s += `<ellipse cx="330" cy="${GY}" rx="26" ry="6" fill="none" stroke="${HX.clay}" stroke-width="2.5"/><text x="300" y="${GY - 24}" font-size="10" font-weight="700" fill="${HX.clay}" text-anchor="end">Hub: the plane</text>`;
+  const ws = ST.words.filter((w) => w.show !== false);
+  if (ws.length) s += ws.slice(0, 14).map((w, i) => `<text x="${50 + (i % 4) * 78}" y="${22 + Math.floor(i / 4) * 16}" font-size="${w.big ? 13 : 10}" font-weight="${w.hot || w.big ? 700 : 400}" fill="${w.big ? HX.clay : HX.ink}">${esc(w.t)}</text>`).join('');
+  fsvg.innerHTML = s;
+}
+fsvg.addEventListener('click', (e) => { const m = e.target.closest('[data-pk]'); if (m && onPeak) onPeak(m.dataset.pk); });
+
+/* ================= the 3D scene ================= */
+async function start3D() {
+  let THREE;
+  try { THREE = await import('../lib/three.module.min.js'); } catch (e) { return false; }
+  const cv = $('#gl'); let R;
+  try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); if (!R.getContext()) return false; } catch (e) { return false; }
+  try { await document.fonts.load('700 16px "Atkinson Hyperlegible"'); } catch (e) { /* labels fall back to a system font */ }
+
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 700);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b2, 1.8));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-10, 18, 12); scene.add(sun);
+  const fogS = new THREE.Fog(0xF6F1E7, 70, 190); scene.fog = fogS;
+  const gm = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 206, 206, 206, 255, 255, 255, 255, 255]), 3, 1);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  const C = { ground: new THREE.Color(), plat: new THREE.Color(), clay: new THREE.Color(0xC2603A), sand: new THREE.Color(), calm: new THREE.Color(), head: new THREE.Color(), fog: new THREE.Color(), paper: new THREE.Color() };
+
+  /* the open plane: a big flat ground with a faint grid, fading into the horizon */
+  const groundM = new THREE.MeshToonMaterial({ gradientMap: gm });
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(400, 72), groundM); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; scene.add(ground);
+  const grid = new THREE.GridHelper(400, 100); grid.material.transparent = true; grid.material.opacity = 0.16; grid.position.y = -0.005; scene.add(grid);
+
+  /* the land: one height field around the origin; the plateau is its raised part */
+  const N = 120, SZ = 40, lg = new THREE.PlaneGeometry(SZ, SZ, N, N); lg.rotateX(-Math.PI / 2);
+  const lpos = lg.attributes.position, lcol = new THREE.BufferAttribute(new Float32Array(lpos.count * 3), 3); lg.setAttribute('color', lcol);
+  const landM = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: gm });
+  const land = new THREE.Mesh(lg, landM); scene.add(land);
+  let builtPh = -1, builtPr = -1, builtHi = -1, builtDark = null;
+  const tmpC = new THREE.Color(), hiC = new THREE.Color();
+  function buildLand(ph, pr, hi) {
+    builtPh = ph; builtPr = pr; builtHi = hi; builtDark = isDark();
+    hiC.copy(C.plat).lerp(C.head, 0.35 * hi);
+    for (let i = 0; i < lpos.count; i++) {
+      const x = lpos.getX(i), z = lpos.getZ(i), y = landH(x, z, ph, pr); lpos.setY(i, y);
+      const f = ph > 0.02 ? clamp((y / ph - 0.12) / 0.5, 0, 1) : 0; tmpC.copy(C.ground).lerp(hiC, f * clamp(ph / 0.8, 0, 1)); lcol.setXYZ(i, tmpC.r, tmpC.g, tmpC.b);
+    }
+    lpos.needsUpdate = true; lcol.needsUpdate = true; lg.computeVertexNormals();
+  }
+
+  /* fog over the plateau: soft discs that hide the mood while the peaks poke through */
+  const fc = document.createElement('canvas'); fc.width = fc.height = 128; const fx = fc.getContext('2d');
+  const gr = fx.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.62, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  fx.fillStyle = gr; fx.fillRect(0, 0, 128, 128); const fogTex = new THREE.CanvasTexture(fc);
+  const fogMats = [], fogDiscs = [];
+  for (let i = 0; i < 4; i++) { const m = new THREE.MeshBasicMaterial({ map: fogTex, transparent: true, depthWrite: false, opacity: 0 }); fogMats.push(m); const d = new THREE.Mesh(new THREE.CircleGeometry(1, 40), m); d.rotation.x = -Math.PI / 2; d.renderOrder = 4; scene.add(d); fogDiscs.push(d); }
+
+  /* peaks: sharp spikes, one shared shape scaled per peak */
+  const pts = []; for (let i = 0; i <= 16; i++) { const t = i / 16; pts.push(new THREE.Vector2(Math.pow(1 - t, 1.6), t)); }
+  const peakG = new THREE.LatheGeometry(pts, 30);
+  const meshes = {}, SMP = {};
+  function peakMesh(id) { if (!meshes[id]) { const m = new THREE.Mesh(peakG, new THREE.MeshToonMaterial({ color: 0xC2603A, gradientMap: gm })); scene.add(m); meshes[id] = m; } return meshes[id]; }
+
+  /* Siegel's height line: a pole from open possibility up to here-for-certain, and a dashed ring at the top */
+  const ruler = new THREE.Group(); scene.add(ruler); const RUL = new THREE.Vector3(-10.5, 0, -6);
+  const headM = new THREE.MeshBasicMaterial({ color: 0x1E4D47, transparent: true });
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, Y_TOP, 10), headM); pole.position.set(RUL.x, Y_TOP / 2, RUL.z); ruler.add(pole);
+  const tickG = new THREE.CylinderGeometry(0.42, 0.42, 0.08, 20);
+  const tTop = new THREE.Mesh(tickG, headM), tMid = new THREE.Mesh(tickG, headM), tBot = new THREE.Mesh(tickG, headM);
+  tTop.position.set(RUL.x, Y_TOP, RUL.z); tBot.position.set(RUL.x, 0.04, RUL.z); ruler.add(tTop, tMid, tBot);
+  const ringPts = []; for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2; ringPts.push(new THREE.Vector3(Math.cos(a) * 8.5, Y_TOP, Math.sin(a) * 8.5)); }
+  const ringM = new THREE.LineDashedMaterial({ color: 0x1E4D47, dashSize: 0.6, gapSize: 0.45, transparent: true, opacity: 0.55 });
+  const topRing = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), ringM); topRing.computeLineDistances(); ruler.add(topRing);
+
+  /* the hub: a ring around you when you stand on the plane */
+  const G = new THREE.Vector3(0, 1.7, GZ);
+  const hubM = new THREE.MeshBasicMaterial({ color: 0xC2603A, transparent: true, opacity: 0, depthWrite: false });
+  const hubRing = new THREE.Mesh(new THREE.RingGeometry(2.1, 2.45, 64), hubM); hubRing.rotation.x = -Math.PI / 2; hubRing.position.set(G.x, 0.03, G.z); scene.add(hubRing);
+
+  function theme() {
+    const d = isDark();
+    C.ground.set(d ? 0x1A302C : 0xDCE6E0); C.plat.set(d ? 0x3A6B61 : 0x9FBDB2); C.sand.set(d ? 0x8C5A45 : 0xE7C3AE);
+    C.calm.set(d ? 0x5FA392 : 0x3E7D70); C.head.set(d ? 0xA9D6CB : 0x1E4D47); C.fog.set(d ? 0x3A4A47 : 0xC9D2CE); C.paper.set(d ? 0x11201E : 0xF6F1E7);
+    groundM.color.copy(C.ground); fogS.color.copy(C.paper); headM.color.copy(C.head); ringM.color.copy(C.head);
+    grid.material.color = new THREE.Color(d ? 0x5E7F78 : 0x1E4D47); fogMats.forEach((m) => m.color.copy(C.fog));
+    builtPh = -1;
+  }
+  theme();
+
+  /* labels: HTML chips placed over the 3D */
+  const labRoot = $('#labels'), labEls = {}, wp = new THREE.Vector3();
+  function lab(k, tag = 'span') { if (!labEls[k]) { const e = document.createElement(tag); if (tag === 'button') e.type = 'button'; labRoot.append(e); labEls[k] = e; } return labEls[k]; }
+  function drawLabels(vr) {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [], gr = ST.cam === 'ground';
+    for (const p of ST.peaks) {
+      const sm = SMP[p.id]; if (!sm || sm.k < 0.6 || !p.t) continue;
+      const base = p.side === 'L' ? landH(p.x, p.z, SM.ph, SM.pr) : 0, h = (Y_TOP - base) * sm.k * (1 - 0.74 * sm.soft);
+      const x = p.side === 'R' ? RX + p.x : p.x;
+      L.push(['p:' + p.id, new THREE.Vector3(x, base + h + 0.5, p.z), p.named ? `Named: ${p.named}` : p.t, 'pk' + (p.side !== 'L' ? ' calm' : '') + (p.glow ? ' lit' : '') + (p.named ? ' soft' : ''), { pk: p.id, hideOut: gr }]);
+    }
+    if (ST.platLabel && SM.fog < 0.45 && SM.ph > 0.5) L.push(['plat', new THREE.Vector3(0, SM.ph + 0.15, SM.pr * 0.62), ST.platLabel, 'plat' + (ST.platHi ? ' hi' : ''), { hideOut: gr }]);
+    if (SM.ruler > 0.5 && !gr) {
+      L.push(['r:top', new THREE.Vector3(RUL.x, Y_TOP, RUL.z), 'Here for certain', 'rule', { left: true, hideOut: true }]);
+      if (SM.ph > 0.6 && !phone()) L.push(['r:mid', new THREE.Vector3(RUL.x, SM.ph, RUL.z), 'More likely', 'rule', { left: true, hideOut: true }]);
+      L.push(['r:bot', new THREE.Vector3(RUL.x, 0.1, RUL.z), 'Open possibility', 'rule', { left: true, hideOut: true }]);
+    }
+    if (ST.titles && ST.mode === 'two') { L.push(['t:L', new THREE.Vector3(0, 0.2, 9.5), 'Your afternoon', 'title']); L.push(['t:R', new THREE.Vector3(RX, 0.2, 9.5), 'If lunch had gone fine', 'title']); }
+    for (const w of ST.words) { if (w.show === false) continue; const y = (w.on ? SM.ph : 0) + (w.y || 0.8); L.push(['w:' + w.id, new THREE.Vector3(w.x, y, w.z), w.t, 'word' + (w.hot ? ' hot' : '') + (w.big ? ' big' : ''), { hideOut: true }]); }
+    if (SM.hub > 0.5) L.push(['hub', new THREE.Vector3(G.x, 0.4, G.z - 3.2), 'Hub: you’re on the plane', 'hub', { hideOut: true }]);
+    const on = new Set(L.map((l) => l[0]));
+    for (const k in labEls) if (!on.has(k)) labEls[k].style.display = 'none';
+    const placed = [];
+    for (const [k, p, t, cls, o = {}] of L) {
+      const e = lab(k, o.pk ? 'button' : 'span');
+      if (o.pk && !e.onclick) e.onclick = () => onPeak && onPeak(o.pk);
+      if (e.textContent !== t) e.textContent = t;
+      const c = 'lab ' + cls; if (e.className !== c) e.className = c;
+      wp.copy(p).project(cam);
+      if (wp.z > 1 || wp.z < -1) { e.style.display = 'none'; continue; }
+      const sx = (wp.x + 1) / 2 * W, sy = (1 - wp.y) / 2 * H;
+      e.style.display = 'block';
+      const w = e.offsetWidth, hgt = e.offsetHeight || 26;
+      if (o.hideOut && (sx < vr.x - w / 2 || sx > vr.x + vr.w + w / 2 || sy < vr.y || sy > vr.y + vr.h)) { e.style.display = 'none'; continue; }
+      let px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, o.left ? sx - w - 6 : sx - w / 2)));
+      let py = Math.round(Math.min(vr.y + vr.h - hgt - 6, Math.max(vr.y + 56, sy - hgt / 2)));
+      for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) py = Math.min(vr.y + vr.h - hgt - 6, r.y + r.h + 4);
+      placed.push({ x: px, y: py, w, h: hgt });
+      e.style.transform = `translate(${px}px,${py}px)`;
+    }
+  }
+
+  /* ---------- camera: fly over (orbit), stand on the plane (ground), or a set spot ---------- */
+  let drag = null; const ptrs = new Map(); let pinch = null;
+  cv.addEventListener('pointerdown', (e) => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ST.zoom }; drag = null; } else drag = { x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', (e) => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 10) ST.zoom = clamp(pinch.z * pinch.d / d, 0.55, 1.8); turned(); return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; if (!dx && !dy) return;
+    if (ST.cam === 'ground') { ST.gyaw -= dx * 0.0055; ST.gpitch = clamp(ST.gpitch + dy * 0.004, -0.6, 0.7); }
+    else if (ST.cam === 'orbit') { ST.ayaw -= dx * 0.0065; ST.el = clamp(ST.el + dy * 0.004, 0.12, 1.25); }
+    turned();
+  });
+  const endPtr = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+  cv.addEventListener('wheel', (e) => { if (ST.cam !== 'orbit') return; e.preventDefault(); ST.zoom = clamp(ST.zoom * (e.deltaY > 0 ? 1.08 : 0.92), 0.55, 1.8); turned(); }, { passive: false });
+  cv.addEventListener('keydown', (e) => {
+    const k = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key];
+    if (k) { if (ST.cam === 'ground') ST.gyaw += k; else ST.ayaw += k; turned(); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { const s = e.key === 'ArrowUp' ? 1 : -1; if (ST.cam === 'ground') ST.gpitch = clamp(ST.gpitch + s * 0.08, -0.6, 0.7); else ST.el = clamp(ST.el + s * 0.06, 0.12, 1.25); turned(); e.preventDefault(); }
+    if (e.key === '+' || e.key === '=') { ST.zoom = clamp(ST.zoom * 0.9, 0.55, 1.8); e.preventDefault(); }
+    if (e.key === '-') { ST.zoom = clamp(ST.zoom * 1.1, 0.55, 1.8); e.preventDefault(); }
+  });
+  let vfov = 40;
+  function wantFov() {
+    const vr = visibleRect(), H = Math.max(1, sceneEl.clientHeight);
+    if (ST.cam !== 'orbit') { const hv = (phone() ? 78 : 70) * D2R, vv = 50 * D2R; return clamp(2 * Math.atan(Math.max(Math.tan(hv / 2) * H / vr.w, Math.tan(vv / 2) * H / vr.h)) / D2R, 30, 150); }
+    return clamp(2 * Math.atan(Math.tan(20 * D2R) * H / vr.h) / D2R, 20, 150);
+  }
+  function orbitDist(hx, hz, el) { const vr = visibleRect(), tv = Math.tan(20 * D2R), th = tv * vr.w / vr.h; return Math.max(hx / th, (hz * Math.sin(el) + Y_TOP * 0.55 * Math.cos(el)) / tv) * 1.1 + hz * Math.cos(el) * 0.3; }
+  const camPos = new THREE.Vector3(14, 12, 22), camLook = new THREE.Vector3(0, 2.5, 0);
+  let smAy = ST.ayaw, smEl = ST.el, smZ = 1, smGy = 0, smGp = 0, smTx = 0;
+  function goal() {
+    if (ST.cam === 'ground') { const f = new THREE.Vector3(Math.sin(smGy) * Math.cos(smGp), Math.sin(smGp), -Math.cos(smGy) * Math.cos(smGp)); return [G.clone(), G.clone().add(f.multiplyScalar(6))]; }
+    if (ST.cam === 'spot' && ST.spot) return [new THREE.Vector3(...ST.spot.p), new THREE.Vector3(...ST.spot.l)];
+    const two = ST.mode === 'two', d = orbitDist(two ? 20 : 9, two ? 10 : 9, smEl) * smZ, t = new THREE.Vector3(smTx, Y_TOP * 0.32, 0);
+    return [t.clone().add(new THREE.Vector3(Math.sin(smAy) * Math.cos(smEl) * d, Math.sin(smEl) * d, Math.cos(smAy) * Math.cos(smEl) * d)), t];
+  }
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
+    const vr = visibleRect(); cam.aspect = W / H; cam.fov = vfov;
+    cam.setViewOffset(W, H, -((vr.x + vr.w / 2) - W / 2), -((vr.y + vr.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix(); placeOverlays();
+  }
+  X.layout = () => { vfov = wantFov(); fit(); };
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(sceneEl);
+  new ResizeObserver(() => { vfov = wantFov(); fit(); }).observe(panel);
+
+  /* ---------- the frame ---------- */
+  const SM = { ph: ST.ph, pr: ST.pr, fog: ST.fog, ruler: ST.ruler, hub: 0, hi: 0 }; X.SM = SM;
+  let lastT = performance.now(), darkSeen = isDark();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    const k = (r) => (RM ? 1 : 1 - Math.exp(-dt * r));
+    if (isDark() !== darkSeen) { darkSeen = isDark(); theme(); }
+    SM.ph += (ST.ph - SM.ph) * k(2.2); SM.pr += (ST.pr - SM.pr) * k(2.2); SM.fog += (ST.fog - SM.fog) * k(1.8);
+    SM.ruler += (ST.ruler - SM.ruler) * k(4); SM.hub += (ST.hub - SM.hub) * k(3); SM.hi += (ST.platHi - SM.hi) * k(4);
+    smAy += (ST.ayaw - smAy) * k(6); smEl += (ST.el - smEl) * k(6); smZ += (ST.zoom - smZ) * k(6); smGy += (ST.gyaw - smGy) * k(8); smGp += (ST.gpitch - smGp) * k(8);
+    smTx += ((ST.mode === 'two' ? RX / 2 : 0) - smTx) * k(3);
+    const fw = wantFov(); if (Math.abs(fw - vfov) > 0.05) { vfov += (fw - vfov) * k(6); fit(); }
+
+    /* the land */
+    if (Math.abs(SM.ph - builtPh) > 0.004 || Math.abs(SM.pr - builtPr) > 0.004 || Math.abs(SM.hi - builtHi) > 0.01 || builtDark !== isDark()) buildLand(SM.ph, SM.pr, SM.hi);
+
+    /* fog over the plateau */
+    fogDiscs.forEach((d, i) => { const r = SM.pr * (1.3 + i * 0.1) + 2; d.scale.setScalar(r); d.position.set(0, SM.ph * (0.45 + i * 0.32) + 0.3 + i * 0.35, 0); d.rotation.z = now / (9000 + i * 2500) * (i % 2 ? -1 : 1); fogMats[i].opacity = SM.fog * [0.9, 0.8, 0.62, 0.42][i]; d.visible = SM.fog > 0.01 && SM.ph > 0.05; });
+
+    /* peaks: rise, soften, or fade away */
+    const want = new Set(ST.peaks.map((p) => p.id));
+    for (const p of ST.peaks) {
+      const sm = SMP[p.id] || (SMP[p.id] = { k: 0, soft: p.S }); sm.k += (p.K - sm.k) * k(2.6); sm.soft += (p.S - sm.soft) * k(2);
+      const m = peakMesh(p.id), base = p.side === 'L' ? landH(p.x, p.z, SM.ph, SM.pr) : 0, x = p.side === 'R' ? RX + p.x : p.x;
+      const h = (Y_TOP - base) * sm.k * (1 - 0.74 * sm.soft), r = (p.r || 0.95) * (0.35 + 0.65 * Math.min(1, sm.k * 1.4)) * (1 + 0.85 * sm.soft);
+      m.visible = sm.k > 0.01; m.position.set(x, base - 0.04, p.z); m.scale.set(r, Math.max(0.01, h), r);
+      m.material.color.copy(p.side === 'L' ? C.clay : C.calm).lerp(C.sand, p.side === 'L' ? sm.soft : 0);
+      if (p.glow) m.material.color.lerp(C.head, 0.25 + 0.15 * Math.sin(now / 260));
+    }
+    for (const id in meshes) if (!want.has(id)) { const sm = SMP[id]; if (sm) { sm.k += (0 - sm.k) * k(3.5); meshes[id].scale.y = Math.max(0.01, meshes[id].scale.y * (1 - k(3.5))); if (sm.k < 0.02) { meshes[id].visible = false; delete SMP[id]; } } }
+
+    /* ruler and hub */
+    ruler.visible = SM.ruler > 0.02; headM.opacity = SM.ruler; ringM.opacity = 0.55 * SM.ruler; tMid.visible = SM.ph > 0.3; tMid.position.set(RUL.x, SM.ph, RUL.z);
+    hubM.opacity = 0.85 * SM.hub; hubRing.visible = SM.hub > 0.02;
+
+    /* camera */
+    const [gp, gl] = goal(); camPos.lerp(gp, k(ST.cam === 'orbit' ? 5 : 2.6)); camLook.lerp(gl, k(ST.cam === 'orbit' ? 6 : 3));
+    cam.position.copy(camPos); cam.lookAt(camLook);
+    R.render(scene, cam);
+    drawLabels(visibleRect());
+    requestAnimationFrame(frame);
+  }
+
+  X.ready = true;
+  X.snap = () => { smAy = ST.ayaw; smEl = ST.el; smZ = ST.zoom; smGy = ST.gyaw; smGp = ST.gpitch; smTx = ST.mode === 'two' ? RX / 2 : 0; Object.assign(SM, { ph: ST.ph, pr: ST.pr, fog: ST.fog, ruler: ST.ruler, hub: ST.hub }); const [p, l] = goal(); camPos.copy(p); camLook.copy(l); };
+  vfov = wantFov(); fit(); X.snap();
+  requestAnimationFrame(frame);
+  return true;
+}
+function turned() { X.turned = true; $('#hint').style.opacity = 0; onTurn && onTurn(); }
+let onTurn = null;
+
+/* ================= the lesson ================= */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const done = {};
+let sceneChoice = -1; /* what the reader chose at 3:30; kept only while the page is open */
+const CHOICES = ['Write back: “What did I do?”', 'Push through and work faster', 'Stop and ask: what is this heaviness about?'];
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; }
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+let resetTo = null;
+$('#reset').onclick = () => { if (resetTo) resetTo(); };
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3 · ${LAYER[n - 1]}${extra ? ' · ' + extra : ''}</p>`;
+
+/* setting the scene */
+function landState(o) {
+  stopTweens();
+  Object.assign(ST, { mode: 'one', cam: 'orbit', ph: HIGH, pr: WIDE, fog: 0, ruler: 1, platLabel: '', platHi: 0, words: [], hub: 0, titles: false, ayaw: 0.5, el: 0.55, zoom: 1, gyaw: 0, gpitch: -0.04, spot: null }, o || {});
+  if (!o || !o.keepPeaks) setPeaks(o && o.peaks ? o.peaks : []);
+  onPeak = null; onTurn = null; dirty();
+  const v = { ayaw: ST.ayaw, el: ST.el, gyaw: ST.gyaw, gpitch: ST.gpitch };
+  resetTo = () => { Object.assign(ST, v); ST.zoom = 1; dirty(); };
+}
+const heavyPeaks = (o) => HEAVY.map((h) => Object.assign({ id: h.id, t: h.t, x: h.x, z: h.z }, o || {}));
+
+/* scroll the lesson panel (only the panel) so an element is in view */
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
+}
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); shake(el); }
+  });
+}
+function shake(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+function checks(ul, n, onAll) { const li = [...ul.children], ok = Array(n).fill(0); return (k) => { if (ok[k]) return; ok[k] = 1; li[k].classList.add('ok'); if (ok.every(Boolean)) onAll && onAll(); }; }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback, onRight] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; r[4] && r[4](); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; shake(row); }
+    reveal(fb);
+  })));
+}
+/* chips you pick from: each is [label, right?, feedback, onRight] */
+function chips(el, list, onAllRight) {
+  el.innerHTML = `<div class="chips">${list.map((c, i) => `<button type="button" class="opt" data-i="${i}">${c[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el); let need = list.filter((c) => c[1]).length;
+  el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const c = list[+b.dataset.i]; if (b.disabled) return;
+    fb.textContent = c[2]; reveal(fb);
+    if (c[1]) { b.classList.add('right'); b.disabled = true; c[3] && c[3](); if (--need === 0) onAllRight && onAllRight(); }
+    else { b.classList.add('wrong'); shake(el); }
+  }));
+}
+
+/* ---------- the screens ---------- */
+const S = [];
+
+/* Quick check on Chapter 6, and the two things a new reader needs (PG-0760..0763, MT-0011) */
+S.push({ id: 'check', name: 'Quick check', next: '3:30', gate: true,
+  html: () => `<h2>Quick check: Chapter 6</h2>
+  <p class="key">Before the afternoon, one question about the wheel.</p>
+  <div class="try" id="q"></div>
+  <div class="newhere"><b>Starting here? Two things you need</b>
+   <p><b style="display:inline;font:inherit;font-weight:700">The day so far.</b> You’re the main character. At lunch, your evening plans with your partner fell through, and you argued. A walk at 1:30 helped a little.</p>
+   <p><b style="display:inline;font:inherit;font-weight:700">The Wheel of Awareness.</b> Dan Siegel, a psychiatrist, pictures awareness as a wheel. The hub in the middle is the knowing: awareness itself. The rim holds everything you can know: what you sense, what you feel in your body, your thoughts and feelings, your connections. Attention is a spoke between them.</p>
+   <p class="small" style="margin:0">New words? Tap <b style="display:inline;font:inherit;font-weight:700">Words</b> at the top right of the picture, any time.</p></div>
+  <p><a class="link" href="06-wheel.html" data-turn="prev" data-num="6" data-title="The Wheel of Awareness">Back to Chapter 6</a></p>`,
+  enter() { landState({ ph: HIGH, fog: 1, ruler: 0, ayaw: 0.9, el: 0.5, peaks: heavyPeaks() }); },
+  bind() { quiz($('#q'), 'At 1:30 the lunch replay filled your whole view. On the Wheel of Awareness, where was the replay?', [
+    ['In the hub', 'The hub is the knowing, awareness itself. The replay was something you knew. Try again.'],
+    ['On the rim: one known among many', 'Yes. The replay was one point on the rim, and the hub, the knowing, was there the whole time. Keep the hub in mind. Today you’ll find it again, from a new side.', true],
+    ['It was the spoke', 'The spoke is your attention, aimed at something. What was it aimed at? Try again.']], () => pass()); } });
+
+/* The scene: two afternoons (written for the book; what it teaches: AW-0190, DM-1105, DM-1106, MT-0695) */
+function playScene(onEnd) {
+  landState({ mode: 'two', ph: HIGH, fog: 1, ruler: 0, titles: true, ayaw: -0.1, el: 0.56 });
+  if (X.snap) X.snap();
+  document.querySelectorAll('#evs li').forEach((li) => li.classList.remove('on'));
+  EVENTS.forEach((ev, i) => later(() => {
+    caption(`<b>${ev.at}</b> · ${ev.t}`, 3000); $('#evs').children[i].classList.add('on');
+    ST.peaks.push(P(Object.assign({}, HEAVY[i], { t: HEAVY[i].t }))); dirty();
+    later(() => { ST.peaks.push(P(Object.assign({}, CALM[i], { side: 'R' }))); dirty(); }, 800);
+  }, 700 + i * 3300));
+  later(() => { caption('Same email. Same text. Same joke. Different thoughts.', 6000, true); onEnd && onEnd(); }, RM ? 300 : 700 + 3 * 3300);
+}
+S.push({ id: 'scene', name: '3:30', next: 'The gist', gate: true,
+  html: () => `<h2>3:30</h2>
+  <p>Back at your desk. Lunch still stings: tonight’s plans fell through, and the argument didn’t help. A heaviness hangs on.</p>
+  <p>Here is the same afternoon twice. On the left, the one you’re having. On the right, the one you’d have had if lunch had gone fine. The same three things happen in both.</p>
+  <ol class="evs" id="evs">${EVENTS.map((e, i) => `<li><b>${e.at}</b><span>${e.t}<em>Left: ${HEAVY[i].full} · Right: ${CALM[i].t}</em></span></li>`).join('')}</ol>
+  <p><button type="button" class="link" id="again">Play it again</button></p>
+  <div class="try" id="q" hidden></div>`,
+  enter() {},
+  bind() {
+    const show = () => { const q = $('#q'); if (!q.hidden) return; q.hidden = false; reveal(q); };
+    playScene(show);
+    $('#again').onclick = () => playScene();
+    quiz($('#q'), 'The heaviness is still here. What do you do now?', CHOICES.map((s) => [s, 'Hold on to that. You’ll come back to it at the end of the chapter.', true]), (i) => { sceneChoice = i; pass(); });
+  } });
+
+/* Layer 1, the gist: start from what everyone knows (DM-1105, DM-1106, MT-0695, AW-0190, PG-0866) */
+S.push({ id: 'gist', name: 'The gist', next: 'Extra: guess my word', gate: true,
+  html: () => `${layer(1)}<h2>Everyone knows this one</h2>
+  <p class="key">A bad mood makes bad thoughts come easier.</p>
+  <p>Nothing about the email changed between your two afternoons. What changed was you: the heavy mood was there before the email arrived.</p>
+  <p>Siegel’s whole idea fits in one sentence:</p>
+  <p class="gist">Your mind is like a landscape. A mood is raised ground that makes certain thoughts pop up more easily, and under every mood is open ground, where anything could come.</p>
+  <div class="try" id="q"></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>A mood reaches into your memory too. When you’re sad, memories of other down times come up more easily. In a down mood, people even recall more of their past mistakes.</p></div>`,
+  enter() { landState({ ph: HIGH, fog: 1, ruler: 0, ayaw: 0.7, el: 0.5, peaks: heavyPeaks() }); },
+  bind() {
+    quiz($('#q'), 'Checkpoint: why did the same text land so differently?', [
+      ['It was written differently', 'It was the same two words. Try again.'],
+      ['The mood made some thoughts more likely, before the text even came', 'Yes. That’s the gist. Siegel calls a mood the general tone of your feelings over a stretch of time. It slants what you notice, what you think and what you remember.', true],
+      ['You’re just a negative person', 'A mood slants anyone’s thinking. It’s how moods work, not who you are. Try again.']], () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+  } });
+
+/* Extra: guess my word (DM3S-0033, DM3S-0034, AW-0662, AW-0673, AW-0686, AW-0663) */
+const ANYWORDS = ['chair', 'river', 'music', 'seven', 'window', 'bread', 'laugh', 'green', 'ocean', 'tomorrow', 'sea', 'paper', 'dog', 'waves', 'moon', 'pencil', 'beach', 'Sunday', 'water', 'garden', 'idea', 'shoe', 'cloud', 'train'];
+const WATER = ['ocean', 'sea', 'water', 'waves', 'beach'];
+function scatterWords() {
+  let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  return ANYWORDS.map((t, i) => { const a = rnd() * Math.PI * 2, r = 4 + rnd() * 11; return { id: 'g' + i, t, x: Math.cos(a) * r, z: Math.sin(a) * r * 0.8, y: 0.7 + rnd() * 1.4 }; });
+}
+S.push({ id: 'word', name: 'Extra: guess my word', next: 'The shape', gate: false,
+  html: () => `${layer(1, 'Extra')}<h2>Extra: Guess my word</h2>
+  <p class="key">Probability means how likely something is. Siegel uses a word game to make it easy to feel.</p>
+  <div class="try"><b>1. Any word could come</b><p>Before Siegel says his next word, almost any word could be next: about a million of them. Each one has about a one-in-a-million chance.</p>
+   <div class="row" style="margin-top:6px"><button type="button" class="btn" id="hint1">Now give me a hint</button></div></div>
+  <div class="try" id="w2" hidden><b>2. A hint</b><p>Siegel is in a watery mood. His daughter works on the health of the oceans, and his family just had a birthday by the ocean.</p><p>Now only a handful of words are likely. Guess his word:</p><div id="g"></div><p class="small">Siegel’s numbers are rough ones: about a million words at first, about five once the hint narrows things down. Four of the five words here are our examples.</p></div>
+  <div class="aha" id="got" hidden><b>You just felt all three</b><p>Any word could come: that’s the <b style="display:inline;font:inherit;font-weight:700">plane</b>. A handful are likely: that’s a <b style="display:inline;font:inherit;font-weight:700">plateau</b>. The one word he actually said: that’s a <b style="display:inline;font:inherit;font-weight:700">peak</b>.</p></div>`,
+  enter() { landState({ ph: 0, pr: 4.2, fog: 0, ruler: 1, ayaw: 0.4, el: 0.62 }); ST.words = scatterWords(); dirty(); },
+  bind() {
+    $('#hint1').onclick = () => {
+      $('#hint1').disabled = true; ST.ph = 3; ST.platLabel = 'A watery mood';
+      let j = 0; ST.words.forEach((w) => { if (WATER.includes(w.t)) { const a = j++ / WATER.length * Math.PI * 2; Object.assign(w, { on: true, hot: true, x: Math.cos(a) * 2.6, z: Math.sin(a) * 2.2, y: 0.8 }); } else w.show = false; });
+      dirty(); caption('The plateau rises under the likely words. The rest fade.', 4200);
+      $('#w2').hidden = false; reveal($('#w2'));
+      const pick = (t) => {
+        $('#g').querySelectorAll('.opt').forEach((b) => (b.disabled = true));
+        ST.words.forEach((w) => { if (w.on) w.show = false; });
+        setPeaks([{ id: 'ocean', t: 'Ocean', x: 0, z: 0 }]); ST.platLabel = 'A watery mood';
+        const fb = $('#g .fb'); fb.textContent = (t === 'ocean' ? 'Yes: “ocean.” You read his plateau.' : `He said “ocean.” Your word, “${t},” was on the plateau too: one of the few likely ones.`) + ' Once he says it, it isn’t a maybe any more. It’s here for certain.';
+        reveal(fb); $('#got').hidden = false; later(() => reveal($('#got')), 300); done.word = true; gate();
+      };
+      $('#g').innerHTML = `<div class="chips">${WATER.map((w) => `<button type="button" class="opt" data-w="${w}">${w}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+      $('#g').querySelectorAll('.opt').forEach((b) => (b.onclick = () => pick(b.dataset.w)));
+    };
+  } });
+
+/* Layer 2, the shape: the whole landscape in one paragraph (PG-0866..0869, PG-0855, PG-0877, PG-0871, PG-0878, CC-0305, AW-0703, AW-0687, PG-0857, PG-0880) */
+S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
+  html: () => `${layer(2)}<h2>A landscape of your mind</h2>
+  <p class="key">Siegel draws the mind as a landscape. Height means one thing: how likely something is to show up in your mind.</p>
+  <div class="shape">
+   <p><b style="display:inline;font:inherit;font-weight:700">Peaks</b> are single thoughts, images, feelings or memories. At the top, they’re actually here.</p>
+   <p><b style="display:inline;font:inherit;font-weight:700">Plateaus</b> are moods and states of mind: raised ground that makes some peaks more likely.</p>
+   <p><b style="display:inline;font:inherit;font-weight:700">The plane</b>, at the bottom, is open possibility. Siegel proposes it’s the same thing as the Wheel’s hub.</p>
+   <p>Notice a mood and name its peaks, and the peaks soften and the plateau comes down. Health is moving easily between all three.</p></div>
+  <p>This is your 3:30. Fly over it.</p>
+  <div class="try"><b>Try it</b>
+   <ul class="checks" id="ck"><li>Fly over the landscape</li><li>Look for what holds the peaks up</li><li>Checkpoint: match the three parts</li></ul>
+   <div class="row"><button type="button" class="btn" id="fly">Fly over it</button><button type="button" class="btn ghost" id="under" hidden>What holds the peaks up?</button></div>
+   <div id="m" hidden></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Moods are harder to notice than thoughts. A thought stands out like a peak. The mood under it is low and spread out, and it can shape which thoughts come without your noticing it at all.</p></div>
+  <p class="small" id="why" hidden>Why a landscape? Siegel borrowed the idea from physics, where the tiniest bits of energy are described by how likely they are. He offers it as a working idea, a starting point, not a final answer.</p>
+  <p class="small" id="stop" hidden>Only need the gist today? <button type="button" class="link" id="skip" style="padding:0;min-height:0">Jump to the wrap-up</button>. The five steps ahead are Layer 3: they go deeper, one idea at a time.</p>`,
+  enter() { landState({ ph: HIGH, fog: 1, ruler: 1, ayaw: 0.5, el: 0.5, peaks: heavyPeaks() }); },
+  bind() {
+    const mark = checks($('#ck'), 3, () => { ['#got', '#why', '#stop'].forEach((s) => ($(s).hidden = false)); pass(); later(() => reveal($('#got')), 200); });
+    const flown = () => { mark(0); $('#under').hidden = false; };
+    onTurn = () => { if (!flown.d) { flown.d = 1; flown(); } };
+    $('#fly').onclick = () => {
+      $('#fly').disabled = true; const a0 = ST.ayaw;
+      tween(7, (e) => { ST.ayaw = a0 + e * Math.PI * 1.6; ST.el = 0.5 - 0.26 * Math.sin(e * Math.PI); ST.zoom = 1 - 0.3 * Math.sin(e * Math.PI); }, () => { ST.zoom = 1; $('#fly').disabled = false; if (!flown.d) { flown.d = 1; flown(); } });
+    };
+    $('#under').onclick = () => {
+      $('#under').disabled = true; caption('Under the fog, something holds the peaks up. From up here you can see the thoughts, but not the mood.', 6500); mark(1);
+      const m = $('#m'); m.hidden = false; m.innerHTML = '<p style="margin-top:12px"><b>Checkpoint: which part is it?</b></p><div id="rows"></div>';
+      sortRows($('#rows'), [
+        ['One thought, here for certain', 0, 'Yes: a peak.', 'Look for the single, sharp thing. Try again.'],
+        ['Raised ground that makes some thoughts more likely', 1, 'Yes: a plateau. Your heavy mood is one, hidden in the fog.', 'This one is ground, not a single thought, and it isn’t open. Try again.'],
+        ['Open ground, where anything could come', 2, 'Yes: the plane.', 'Which part has nothing picked yet? Try again.']
+      ], ['Peak', 'Plateau', 'Plane'], () => mark(2));
+      reveal(m);
+    };
+    $('#skip').onclick = () => go(S.length - 1);
+  } });
+
+/* Layer 3, step 1: a peak (PG-0869, AW-0664, AW-0681, DM3S-0037, PG-0855) */
+S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${layer(3, 'Step 1 of 5')}<h2>A peak is one thought, here for certain</h2>
+  <p class="key">A peak is one specific thing in your mind right now: a thought, an image, a feeling or a memory.</p>
+  <p>It reaches the very top of the landscape. For that moment it’s certain: 100 percent. It isn’t a maybe any more. It’s actually here.</p>
+  <div class="try"><b>Watch one become certain</b><p>Tap a peak, in the picture or here.</p>
+   <div class="row" style="margin-top:4px">${HEAVY.map((h) => `<button type="button" class="btn ghost" data-p="${h.id}">${h.t}</button>`).join('')}</div>
+   <p class="fb" id="pfb" role="status"></p></div>
+  <div class="try" id="sort" hidden><b>Peak or not?</b><div id="rows"></div></div>`,
+  enter() { landState({ ph: HIGH, fog: 1, ruler: 1, ayaw: 0.25, el: 0.32, zoom: 0.9, peaks: heavyPeaks() }); },
+  bind() {
+    const fb = $('#pfb');
+    const rise = (id) => {
+      const p = peakBy(id); if (!p) return; p.K = 0; dirty();
+      later(() => { p.K = 1; p.glow = 1; dirty(); caption('From a maybe, all the way up to “here for certain.”', 3800); later(() => { p.glow = 0; dirty(); }, 2600); }, 700);
+      fb.textContent = 'That thought didn’t exist a moment before the email. Then it did, completely. That’s a peak.'; reveal(fb);
+      if ($('#sort').hidden) {
+        $('#sort').hidden = false; later(() => reveal($('#sort')), 300);
+        sortRows($('#rows'), [
+          ['The words “Can we talk tomorrow?” going round in your head', 0, 'Yes: one specific thought is a peak.', 'It’s one specific thought. Try again.'],
+          ['A picture of the restaurant you were going to tonight', 0, 'Yes: an image is a peak too.', 'One specific image counts. Try again.'],
+          ['Remembering the last time plans fell through', 0, 'Yes: a specific memory is a peak.', 'One specific memory counts. Try again.'],
+          ['A heaviness that colors the whole afternoon', 1, 'Right: that’s not one thing. It’s the ground the peaks stand on. That’s Step 2.', 'Is it one specific thing, or something spread out under everything? Try again.']
+        ], ['A peak', 'Not a peak'], () => pass());
+      }
+    };
+    document.querySelectorAll('[data-p]').forEach((b) => (b.onclick = () => rise(b.dataset.p)));
+    onPeak = rise;
+  } });
+
+/* Layer 3, step 2: a plateau (PG-0868, PG-0866, AW-0683, AW-0686, MT-0688, PG-0882, DM-1106, MT-0695, CC-0305) */
+S.push({ id: 's2', name: 'Step 2', next: 'Extra: ballroom or freeform', gate: true,
+  html: () => `${layer(3, 'Step 2 of 5')}<h2>A plateau is a mood</h2>
+  <p class="key">A plateau is a mood or state of mind. It makes certain peaks more likely.</p>
+  <p>Siegel’s plateaus also include intentions, attitudes and motivations. Each one raises the odds of a related set of thoughts and feelings.</p>
+  <div class="try"><b>Try it</b>
+   <ul class="checks" id="ck"><li>Lift the fog</li><li>Lower the plateau, then raise it</li><li>Pick what sprouts from it</li></ul>
+   <div class="row"><button type="button" class="btn" id="lift">Lift the fog</button></div>
+   <div id="raise" hidden><div class="seg2" role="group" aria-label="The plateau"><button type="button" id="pFlat" aria-pressed="false">Flat</button><button type="button" id="pUp" aria-pressed="true">Raised</button></div></div>
+   <div id="pick" hidden><p style="margin-top:8px"><b>Which peaks does this heavy plateau make more likely? Pick them all.</b></p><div id="ch"></div></div></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>The brain has its own name for a plateau: priming. In the mind, moving up from the plane to a plateau feels like a mood. In the brain, it’s priming: the brain getting ready to fire in certain ways, so related thoughts, feelings and memories come more easily.</p></div>`,
+  enter() { landState({ ph: HIGH, fog: 1, ruler: 1, ayaw: 0.55, el: 0.55, peaks: heavyPeaks() }); },
+  bind() {
+    const mark = checks($('#ck'), 3, () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+    let lowered = false;
+    $('#lift').onclick = () => { $('#lift').disabled = true; ST.fog = 0; ST.platLabel = 'The heavy mood'; dirty(); caption('There it is: the heaviness from lunch, holding your peaks up. It was there all along.', 5500); mark(0); $('#raise').hidden = false; reveal($('#raise')); };
+    const setP = (up) => {
+      $('#pFlat').setAttribute('aria-pressed', String(!up)); $('#pUp').setAttribute('aria-pressed', String(up));
+      ST.ph = up ? HIGH : 0; ST.peaks.forEach((p) => (p.K = up ? 1 : 0)); dirty();
+      if (!up) { lowered = true; caption('Flat: no mood holding anything up, and those peaks sink away.', 4200); }
+      else if (lowered) {
+        caption('Raise it again, and the same kind of peaks sprout right back.', 4200); mark(1);
+        if ($('#pick').hidden) {
+          $('#pick').hidden = false; reveal($('#pick'));
+          const add = (id, t, x, z) => () => { ST.peaks.push(P({ id, t, x, z })); dirty(); };
+          chips($('#ch'), [
+            ['Memories of other letdowns', true, 'Yes. When you’re sad, memories of other down times come up more easily.', add('s1', 'Other letdowns', 1.2, -2.8)],
+            ['Signs you did something wrong', true, 'Yes. In a down mood, people read events as signs they failed.', add('s2', 'I did something wrong', -3.2, 1.2)],
+            ['How lovely the light is today', false, 'That can still come. But this plateau doesn’t make it more likely. Try another.'],
+            ['Tonight will be awful', true, 'Yes. A down mood makes the future look gloomy too.', add('s3', 'Tonight will be awful', 3.0, 2.6)]
+          ], () => mark(2));
+        }
+      }
+    };
+    $('#pFlat').onclick = () => setP(false); $('#pUp').onclick = () => setP(true);
+  } });
+
+/* Extra: ballroom or freeform (CC-0303, AW-0690, AW-0691, MT-0689, PG-0856) */
+const DANCE = {
+  ballroom: { ph: 4.6, pr: 2.6, label: 'Ballroom dancing', say: 'Ballroom: a high, narrow plateau. Only a small set of moves is likely.', peaks: [{ id: 'b1', t: 'A set move', x: -0.9, z: -0.3 }, { id: 'b2', t: '', x: 0.8, z: 0.5 }, { id: 'b3', t: '', x: 0.1, z: -1.3 }] },
+  free: { ph: 1.4, pr: 8.6, label: 'Freeform dancing', say: 'Freeform: a lower, broader plateau. Ballet, jazz, hip hop, anything might come.', peaks: [{ id: 'f1', t: 'Ballet', x: -5, z: -2.4 }, { id: 'f2', t: 'Jazz', x: 4.4, z: -3.4 }, { id: 'f3', t: 'Hip hop', x: -2.6, z: 4.4 }, { id: 'f4', t: 'Anything', x: 5.2, z: 3.2 }] },
+  tennis: { ph: 2.8, pr: 4.6, label: 'Getting ready for tennis', say: 'Getting ready for tennis: you’re in a tennis state. You know what to wear and how to act.', peaks: [{ id: 't1', t: 'What to wear', x: -1.6, z: -1 }, { id: 't2', t: 'How to act on the court', x: 1.8, z: 1.4 }] }
+};
+S.push({ id: 'dance', name: 'Extra: ballroom or freeform', next: 'Step 3', gate: false,
+  html: () => `${layer(3, 'Extra')}<h2>Extra: Ballroom or freeform</h2>
+  <p class="key">Plateaus aren’t bad. They come in different heights and widths.</p>
+  <p>Siegel ballroom dances, and he uses dancing to show this.</p>
+  <div class="try"><b>Pick a plateau</b>
+   <div class="seg2" role="group" aria-label="Which plateau"><button type="button" data-d="ballroom" aria-pressed="false">Ballroom</button><button type="button" data-d="free" aria-pressed="false">Freeform</button><button type="button" data-d="tennis" aria-pressed="false">Tennis</button></div>
+   <p class="fb" id="dfb" role="status"></p></div>
+  <div class="try" id="q" hidden></div>
+  <p class="small" id="note" hidden>Plateaus like these help us learn from the past, act efficiently now and get ready for what’s next, as long as they stay flexible.</p>`,
+  enter() { landState({ ph: 0, pr: WIDE, fog: 0, ruler: 1, ayaw: 0.45, el: 0.5 }); },
+  bind() {
+    const seen = new Set();
+    document.querySelectorAll('[data-d]').forEach((b) => (b.onclick = () => {
+      const d = DANCE[b.dataset.d]; document.querySelectorAll('[data-d]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      ST.ph = d.ph; ST.pr = d.pr; ST.platLabel = d.label; setPeaks(d.peaks); $('#dfb').textContent = d.say; reveal($('#dfb'));
+      seen.add(b.dataset.d);
+      if (seen.has('ballroom') && seen.has('free') && $('#q').hidden) {
+        $('#q').hidden = false; reveal($('#q'));
+        quiz($('#q'), 'Which plateau lets more kinds of peaks come?', [
+          ['Ballroom: high and narrow', 'Ballroom allows only a small set of moves. Try again.'],
+          ['Freeform: low and broad', 'Yes. Width is variety. Siegel’s drawing has a direction for how many different things could come, and a narrow plateau lets only a few kinds through.', true]],
+        () => { $('#note').hidden = false; done.dance = true; gate(); later(() => reveal($('#note')), 200); });
+      }
+    }));
+  } });
+
+/* Layer 3, step 3: the plane, and the hub (PG-0867, PG-0851, PG-0877, AW-0712, AW-0713, DM3S-0050, PG-0869, AW-0693, PG-0880) */
+S.push({ id: 's3', name: 'Step 3', next: 'Extra: what people find', gate: true,
+  html: () => `${layer(3, 'Step 3 of 5')}<h2>The plane is open possibility</h2>
+  <p class="key">Under every plateau lies the plane: open possibility, where anything could come.</p>
+  <p>Nothing has been picked yet down here. That’s why it’s so wide.</p>
+  <div class="try"><b>Try it</b>
+   <ul class="checks" id="ck"><li>Drop to the plane</li><li>Turn around</li><li>Show the wheel</li></ul>
+   <div class="row"><button type="button" class="btn" id="drop">Drop to the plane</button><button type="button" class="btn ghost" id="turn" hidden>Turn me around</button><button type="button" class="btn" id="wheel" hidden>Show the wheel</button></div>
+   <p class="small" id="dragNote" hidden>You’re standing on the plane now. Drag to look around.</p></div>
+  <div class="try" id="q" hidden></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>People who rest in the hub often say it feels empty and full at once. Siegel’s explanation: the plane is empty of anything actual, and full of everything that could be.</p>
+   <div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="come">Let something come</button></div><p class="fb" id="cfb" role="status"></p></div>
+  <p class="small" id="hyp" hidden>This is Siegel’s proposal: his working idea of how the mind might work. He offers it as a starting point, not a final answer.</p>`,
+  enter() { landState({ ph: HIGH, fog: 0, ruler: 1, platLabel: 'The heavy mood', ayaw: 0.4, el: 0.45, peaks: heavyPeaks() }); },
+  bind() {
+    const mark = checks($('#ck'), 3, () => {
+      $('#q').hidden = false; reveal($('#q'));
+      quiz($('#q'), 'In Chapter 6 you stood in the hub. Where is the hub on this landscape?', [
+        ['On top of a peak', 'A peak is one known on the rim, like the lunch replay. Try again.'],
+        ['On the plateau', 'A plateau is on the rim too: a mood you can know. Try again.'],
+        ['Down on the open plane', 'Yes. Siegel proposes that the hub and the plane are one and the same: the knowing of awareness may come from open possibility. Peaks and plateaus are points on the rim.', true]],
+      () => { ['#got', '#hyp'].forEach((s) => ($(s).hidden = false)); pass(); later(() => reveal($('#got')), 200); });
+    });
+    $('#drop').onclick = () => { $('#drop').disabled = true; ST.cam = 'ground'; ST.gyaw = Math.PI; ST.gpitch = -0.02; dirty(); X.layout(); caption('Wide open. Nothing has to come next.', 5000, true); mark(0); $('#turn').hidden = false; $('#dragNote').hidden = false; const y0 = ST.gyaw; onTurn = () => { if (Math.abs(ST.gyaw - y0) > 1.6) { onTurn = null; turnedAround(); } }; };
+    const turnedAround = () => { mark(1); $('#turn').hidden = true; $('#wheel').hidden = false; caption('Behind you, the plateau and its peaks. From the plane, they’re just things in view.', 5000); };
+    $('#turn').onclick = () => { ST.gyaw = 0; ST.gpitch = -0.04; onTurn = null; turnedAround(); };
+    $('#wheel').onclick = () => { $('#wheel').disabled = true; ST.hub = 1; ST.gyaw = 0; ST.gpitch = -0.13; dirty(); caption('The hub is all around you. The plateau and its peaks sit out on the rim.', 5500); mark(2); };
+    $('#come').onclick = () => {
+      $('#come').disabled = true; ST.gyaw = Math.PI; ST.gpitch = 0.12;
+      [['a1', 'Birdsong', -6, 35], ['a2', 'Dinner ideas', 5.5, 37], ['a3', 'A song you like', 0, 42]].forEach(([id, t, x, z], i) => later(() => { ST.peaks.push(P({ id, t, x, z, side: 'A' })); dirty(); }, 400 + i * 700));
+      $('#cfb').textContent = 'Peaks can rise straight from the plane, too, with no mood under them. Siegel says they may be more flexible there, like a beginner’s mind.'; reveal($('#cfb'));
+    };
+  } });
+
+/* Extra: what people find on the plane (AW-0711, MT-0705, TTP-0033, CC-0300, ATP-0010, CC-0314) */
+const FOUND = ['open', 'vast', 'peaceful', 'clear', 'spacious', 'at ease', 'time disappearing', 'love', 'joy', 'God', 'infinite', 'empty and full at once', 'wide-open sky', 'deep ocean'];
+S.push({ id: 'wall', name: 'Extra: what people find', next: 'Step 4', gate: false,
+  html: () => `${layer(3, 'Extra')}<h2>Extra: What people find on the plane</h2>
+  <p class="key">Siegel has asked a great many people what the hub feels like. Their answers sound alike.</p>
+  <p>By his count, around 65,000 people have done the Wheel practice with him, across many languages and cultures. And people described these things before he ever wrote about them.</p>
+  <div class="try"><b>Set their words on the plane around you</b><div class="chips" id="fw">${FOUND.map((w, i) => `<button type="button" class="opt" data-i="${i}">${w}</button>`).join('')}</div><p class="fb" id="ffb" role="status"></p></div>
+  <p class="small">Not everyone feels peace right away. For some people, open awareness feels uneasy, even frightening, at first. Siegel starts them with just a few seconds at a time.</p>`,
+  enter() { landState({ ph: 0.6, pr: WIDE, fog: 0, ruler: 0, cam: 'ground', gyaw: Math.PI, gpitch: 0.06 }); },
+  bind() {
+    let n = 0;
+    $('#fw').querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+      if (b.disabled) return; b.disabled = true; b.classList.add('right');
+      const i = +b.dataset.i, a = Math.PI + (((n * 0.37) % 1) - 0.5) * 1.5, r = 9 + (n % 3) * 2.5;
+      ST.words.push({ id: 'f' + i, t: FOUND[i], x: Math.sin(a) * r, z: GZ - Math.cos(a) * r, y: 1.6 + (n % 4) * 0.9, hot: true }); n++; dirty();
+      if (n === 3) { $('#ffb').textContent = 'Open, vast, at ease. Siegel first thought it was a fluke, until people from very different backgrounds kept saying nearly the same things.'; done.wall = true; gate(); reveal($('#ffb')); }
+    }));
+  } });
+
+/* Layer 3, step 4: name the peaks (PG-0871..0876, MT-0690, MT-0691) */
+const FEEL = ['Sad', 'Disappointed', 'Worried', 'Hurt', 'Helpless'];
+S.push({ id: 's4', name: 'Step 4', next: 'Step 5', gate: true,
+  html: () => `${layer(3, 'Step 4 of 5')}<h2>Name the peaks</h2>
+  <p class="key">Naming the peaks softens them, and the plateau comes down.</p>
+  <div class="aha"><b>Siegel tried it himself</b><p>While writing, Siegel noticed a heavy, despairing mood. He went looking for the peaks and found images: a friend whose father had just died, his own father, who was ill, and distress about a disaster in the news. He put them into words: “I am sad. I feel helpless.” The peaks softened, the plateau lowered, and within moments he dropped toward the open plane and felt vastness and freedom.</p></div>
+  <p>His steps:</p>
+  <ol class="steps4"><li>Notice the plateau, and get curious: what’s it about?</li><li>Look for the specific peaks.</li><li>Name them.</li><li>Let them soften, and drop to the plane.</li></ol>
+  <div class="try"><b>Now you, at 3:30</b>
+   <ul class="checks" id="ck"><li>Notice the heaviness</li><li>Look for the peaks</li><li>Name all three</li><li>Drop to the plane</li></ul>
+   <div class="row"><button type="button" class="btn" id="n1">Notice the heaviness</button><button type="button" class="btn" id="n2" hidden>Look for the peaks</button><button type="button" class="btn" id="n4" hidden>Drop to the plane</button></div>
+   <p class="fb" id="nfb" role="status"></p>
+   <div class="namebox" id="nb" hidden></div></div>
+  <p class="small">Siegel’s steps don’t ask you to argue with a thought or fix it, only to put words to what’s there. Nothing you type is saved or sent anywhere. Chapter 8 looks closer at naming.</p>`,
+  enter() { landState({ ph: HIGH, fog: 1, ruler: 1, ayaw: 0.5, el: 0.5, peaks: heavyPeaks() }); },
+  bind() {
+    const fb = $('#nfb'), nb = $('#nb');
+    const mark = checks($('#ck'), 4, () => pass());
+    let i = 0;
+    $('#n1').onclick = () => { $('#n1').disabled = true; ST.fog = 0; ST.platLabel = 'Heaviness'; ST.platHi = 1; dirty(); fb.textContent = 'What’s it about? Lunch, and tonight’s plans. That’s step 1: noticing the mood, and getting curious about it.'; mark(0); $('#n2').hidden = false; reveal(fb); };
+    const ask = () => {
+      const h = HEAVY[i], p = peakBy(h.id); ST.peaks.forEach((x) => (x.glow = x.id === h.id && !x.named ? 1 : 0)); dirty();
+      nb.hidden = false;
+      nb.innerHTML = `<p class="small" style="margin:0">Peak ${i + 1} of 3</p><p class="q">${h.full}</p><p style="margin:0 0 4px">What would you call what’s there?</p>
+       <div class="chips">${FEEL.map((f) => `<button type="button" class="opt" data-f="${f}">${f}</button>`).join('')}</div>
+       <div class="own"><input class="mine" id="ownT" maxlength="28" autocomplete="off" placeholder="Or your own words" aria-label="Your own words for this peak"><button type="button" class="btn ghost" id="ownGo">Name it</button></div>`;
+      const name = (w) => {
+        w = String(w).trim(); if (!w) { $('#ownT').focus(); return; }
+        p.named = FEEL.includes(w) ? w.toLowerCase() : w; p.S = 1; p.glow = 0; dirty();
+        caption(`<b>Named: “${esc(p.named)}.”</b> The peak softens.`, 3600);
+        i++;
+        if (i < HEAVY.length) { ask(); return; }
+        nb.hidden = true; mark(2); ST.ph = 1.2; ST.platHi = 0; dirty();
+        fb.textContent = 'All three named. The peaks have softened, and the plateau has come down.'; $('#n4').hidden = false; reveal(fb);
+      };
+      nb.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => name(b.dataset.f)));
+      $('#ownGo').onclick = () => name($('#ownT').value);
+      $('#ownT').onkeydown = (e) => { if (e.key === 'Enter') name($('#ownT').value); };
+      reveal(nb);
+    };
+    $('#n2').onclick = () => { $('#n2').disabled = true; mark(1); fb.textContent = 'There they are. Name them one at a time. Tap a word, or type your own.'; ask(); };
+    onPeak = (id) => { if (!$('#n2').disabled) return; const k = HEAVY.findIndex((h) => h.id === id); if (k === i) reveal(nb); };
+    $('#n4').onclick = () => { $('#n4').disabled = true; ST.ph = 0; ST.cam = 'ground'; ST.gyaw = Math.PI; ST.gpitch = 0.02; dirty(); X.layout(); caption('Open again. Anything could come next.', 5000, true); fb.textContent = 'That’s the whole move: notice, look, name, soften, drop.'; mark(3); };
+  } });
+
+/* Layer 3, step 5: health is moving easily (PG-0878, MT-0689, CC-0511, AW-0708, AW-0744, AW-0691, PG-0877) */
+S.push({ id: 's5', name: 'Step 5', next: 'The challenge', gate: true,
+  html: () => `${layer(3, 'Step 5 of 5')}<h2>Health is moving easily</h2>
+  <p class="key">Peaks and plateaus aren’t the problem. Getting stuck is. Health is moving easily between plane, plateau and peak.</p>
+  <p>Siegel suggests this easy movement may be how mental health works. It’s integration again, from Chapter 1: three different things, kept different and linked.</p>
+  <div class="try"><b>Move freely</b>
+   <ul class="checks" id="ck"><li>Up to a peak</li><li>Onto the plateau</li><li>Down to the plane</li></ul>
+   <div class="row"><button type="button" class="btn ghost" data-m="0">Up to a peak</button><button type="button" class="btn ghost" data-m="1">Onto the plateau</button><button type="button" class="btn ghost" data-m="2">Down to the plane</button></div>
+   <p class="fb" id="mfb" role="status"></p></div>
+  <div class="try" id="q" hidden></div>
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Some people are born able to shift out of a bad mood easily. Siegel credits his own ease to practicing the Wheel of Awareness. And practice adds up: done again and again, coming back to the plane becomes a habit, part of who you are.</p></div>`,
+  enter() { landState({ ph: 2.6, fog: 0, ruler: 1, platLabel: 'A mood', ayaw: 0.5, el: 0.5, peaks: heavyPeaks() }); },
+  bind() {
+    const fb = $('#mfb');
+    const mark = checks($('#ck'), 3, () => {
+      $('#q').hidden = false; reveal($('#q'));
+      quiz($('#q'), 'Which sounds healthiest?', [
+        ['Living on the plane all the time', 'We need plateaus too. Living as if you’d just arrived, everywhere, would make everything fresh but very slow: you’d never get to work. Try again.'],
+        ['Staying on one high plateau all afternoon', 'That’s getting stuck. A plateau that never moves becomes a prison. Try again.'],
+        ['Moving easily from plane to plateau to peak, and back', 'Yes. Then plateaus aren’t prisons. They’re launching pads.', true]],
+      () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+    });
+    const MOVES = [
+      () => { const h = HEAVY[1]; ST.cam = 'spot'; ST.spot = { p: [h.x + 4.2, Y_TOP + 2.4, h.z + 6.5], l: [h.x - 0.6, Y_TOP - 2.2, h.z - 0.6] }; return 'Up on a peak: one thought, sharp and certain.'; },
+      () => { ST.cam = 'spot'; ST.spot = { p: [4.2, ST.ph + 4.6, 8.2], l: [0, ST.ph + 1.4, 0] }; return 'On the plateau: a mood, with its kind of thoughts close at hand.'; },
+      () => { ST.cam = 'ground'; ST.gyaw = 0; ST.gpitch = 0.12; return 'Down on the plane: open, with room for anything.'; }
+    ];
+    document.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => { const k = +b.dataset.m; fb.textContent = MOVES[k](); dirty(); X.layout(); mark(k); reveal(fb); }));
+  } });
+
+/* The challenge: build a mood's plateau and peaks, then bring it down step by step.
+   Every mood, peak and answer is one the books give (MT-0695, DM-1106, CC-0303, AW-0691, TTP-0051, TTP-0052, AW-0694, CC-0299, PG-0871..0876). */
+const STEPS = ['Notice the mood, and ask what it’s about', 'Look for the specific peaks', 'Name them', 'Let them soften, and drop to the plane'];
+const STEPHINT = ['Start with the mood itself: notice it, and get curious.', 'Before you can name anything, find the peaks.', 'Now put words to them.', 'Last, let them soften.'];
+const CH = [
+  { id: 'k1', mood: 'Sadness', s: 'Plans you were looking forward to fall through, and sadness settles in.',
+    peaks: [['Memories of other down times', true, 'Yes. Sadness makes memories of other down times come more easily.'], ['A burst of excitement about a trip', false, 'That doesn’t belong to this plateau. Try another.'], ['The past looks gloomier too', true, 'Yes. A sad mood that lingers colors the past as well as the present.'], ['What to wear for tennis', false, 'That belongs to a different plateau. Try another.']],
+    names: 'I feel sad.', tag: 'sad', ok: 'The peaks soften, the plateau comes down, and you rest on the open plane, where anything is possible.' },
+  { id: 'k2', mood: 'Getting ready for tennis', s: 'You’re getting ready to play tennis.', twist: true,
+    peaks: [['What to wear', true, 'Yes. In a tennis state, you know what to wear.'], ['Memories of other down times', false, 'That belongs to a sad plateau. Try another.'], ['How to act on the court', true, 'Yes. You know how to act, too.'], ['Where are the exits?', false, 'That belongs to a worried plateau. Try another.']],
+    twistQ: 'Do you bring this one down?', yes: 'Twist: you don’t need to. Plateaus aren’t the problem. This one helps you play. Pick the other answer.', no: 'Right. Plateaus aren’t bad. Siegel’s tennis state just gets you ready to play. Filters like this help, as long as they stay flexible.' },
+  { id: 'k3', mood: 'Anxiety and worry', s: 'You walk into a party where you don’t know anyone, and worry rises.',
+    peaks: [['Where are the fire exits?', true, 'Yes. Siegel jokes that at a party like this, his worry has him looking for the fire exits. It’s a joke, but it’s just the kind of thought a worried mood makes more likely.'], ['Who here could cause trouble, and who could help?', true, 'Yes. That one belongs to worry too.'], ['A watery mood: ocean words', false, 'That’s Siegel’s word game, a different plateau. Try another.'], ['How to act on the court', false, 'That belongs to tennis. Try another.']],
+    names: 'I feel anxious.', tag: 'anxious', ok: 'The worry peaks soften and the plateau comes down. On the open plane, anything is possible.' },
+  { id: 'k4', mood: 'Driving', s: 'You’re driving home in traffic.', twist: true,
+    peaks: [['Brake, fast!', true, 'Yes. Driving primes you to brake fast, narrowing your options to a few.'], ['Let any thought come', false, 'That’s the plane, not this plateau. Try another.'], ['Memories of other down times', false, 'That belongs to a sad plateau. Try another.']],
+    twistQ: 'Do you drop to the plane while you drive?', yes: 'Twist: no! Some quick peaks have to happen without stopping to reflect. Siegel even says never to do the Wheel practice while driving. Pick the other answer.', no: 'Right. Sometimes we need filters. Driving, you must be primed to brake fast, without stopping to reflect. Siegel says never to do the Wheel practice while driving.' },
+  { id: 'k5', mood: 'A heavy, despairing mood', s: 'Siegel is writing a book, and a heavy, despairing mood comes over him.',
+    peaks: [['A friend whose father had just died', true, 'Yes. That image was one of his peaks.'], ['His own father, who was ill', true, 'Yes. Another of his peaks.'], ['Distress about a disaster in the news', true, 'Yes. That one too.'], ['Getting ready for tennis', false, 'That belongs to a different plateau. Try another.']],
+    names: 'I am sad. I feel helpless.', tag: 'sad, helpless', ok: 'The peaks softened, the plateau lowered, and within moments he dropped toward the open plane and felt vastness and freedom.' }
+];
+const SLOTS = [[-2.4, -1.3], [2.4, 0.4], [-0.4, 2.5], [1.4, -2.8]];
+S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
+  html: () => `${layer(3, 'Challenge')}<h2>Challenge: build it, then bring it down</h2>
+  <p class="key">Five moods from Siegel’s books. Build each one’s plateau and peaks. Then bring it down to the plane, step by step, if it needs it.</p>
+  <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
+  enter() { landState({ ph: 0, fog: 0, ruler: 1, ayaw: 0.45, el: 0.5 }); },
+  bind() {
+    const ch = $('#ch'); let i = 0, firstTry = 0, miss = false;
+    const start = () => {
+      const m = CH[i]; miss = false;
+      landState({ ph: 0, fog: 0, ruler: 1, ayaw: 0.45 + i * 0.35, el: 0.5 });
+      ch.innerHTML = `<p class="small">Mood ${i + 1} of ${CH.length}</p><p class="moment">${m.s}</p>
+       <div class="try" id="c1"><b>1. Build its plateau</b><div class="row" style="margin-top:4px"><button type="button" class="btn" id="raise">Raise the plateau: ${m.mood}</button></div></div>
+       <div class="try" id="c2" hidden><b>2. Which peaks sprout from it? Pick them all.</b><div id="pk"></div></div>
+       <div class="try" id="c3" hidden></div><div id="c4"></div>`;
+      $('#raise').onclick = () => {
+        $('#raise').disabled = true; ST.ph = HIGH; ST.platLabel = m.mood; dirty(); caption(`A plateau: ${esc(m.mood.toLowerCase())}.`, 3000);
+        $('#c2').hidden = false; reveal($('#c2'));
+        let slot = 0;
+        chips($('#pk'), m.peaks.map(([t, ok, f]) => [t, ok, f, () => { const [x, z] = SLOTS[slot++]; ST.peaks.push(P({ id: m.id + slot, t, x, z })); dirty(); }]), () => later(() => down(), 500));
+        $('#pk').querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => { if (b.classList.contains('wrong')) miss = true; }));
+      };
+      reveal(ch, true);
+    };
+    const finish = (text) => {
+      const last = i === CH.length - 1; if (!miss) firstTry++;
+      $('#c4').innerHTML = (text ? `<p class="fb">${text}</p>` : '') + (last ? `<div class="score"><div><b>${firstTry} of ${CH.length}</b>without a miss</div></div><p>Peaks, plateaus, the plane: you can build them, and you know when to bring them down.</p>` : `<button type="button" class="btn" id="nm">Next mood</button>`);
+      later(() => reveal($('#c4')), 80);
+      if (last) pass(); else $('#nm').onclick = () => { i++; start(); };
+    };
+    const down = () => {
+      const m = CH[i], c3 = $('#c3'); c3.hidden = false;
+      if (m.twist) {
+        quiz(c3, `3. ${m.twistQ}`, [['Yes, step by step', m.yes], ['No, this one helps right now', m.no, true]], () => finish(), (k) => { if (k === 0) miss = true; });
+        reveal(c3); return;
+      }
+      let step = 0; const order = [2, 0, 3, 1];
+      c3.innerHTML = `<b>3. Bring it down. Tap Siegel’s four steps in order.</b><div class="opts">${order.map((k) => `<button type="button" class="opt" data-k="${k}">${STEPS[k]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+      const fb = $('.fb', c3);
+      c3.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+        const k = +b.dataset.k; if (b.disabled) return;
+        if (k !== step) { miss = true; b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 900); fb.textContent = STEPHINT[step]; shake(c3); reveal(fb); return; }
+        b.classList.add('right'); b.disabled = true; b.insertAdjacentHTML('afterbegin', `<b style="color:var(--claytext)">${step + 1}.</b>`);
+        if (k === 0) { ST.platHi = 1; caption(`What’s it about? ${esc(m.mood)}.`, 2600); }
+        if (k === 1) ST.peaks.forEach((p) => (p.glow = 1));
+        if (k === 2) { ST.peaks.forEach((p) => { p.glow = 0; p.named = m.tag; }); caption(`<b>“${esc(m.names)}”</b>`, 3200); }
+        if (k === 3) { ST.peaks.forEach((p) => (p.S = 1)); ST.ph = 0; ST.platHi = 0; }
+        dirty(); fb.textContent = ['Step 1: you notice the mood.', 'Step 2: there are the peaks.', `Step 3: you name them. “${m.names}”`, m.ok][step];
+        step++; if (step === 4) finish(); else reveal(fb);
+      }));
+      reveal(c3);
+    };
+    $('#go').onclick = start;
+  } });
+
+/* The end, the three layers once more, and the bridge */
+const BACK = [
+  'You chose to write back fast: “What did I do?” That reply came from a peak, and the peak came from the plateau, not from the email.',
+  'You chose to push through. The plateau came along with you, quietly shaping which thoughts could show up.',
+  'You chose to stop and ask what the heaviness was about. That’s Siegel’s first step: notice the plateau, and get curious.'
+];
+S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
+  html: () => `<h2>Now you know the landscape</h2>
+  <div class="aha"><b>Back to 3:30</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}The email didn’t change between your two afternoons. The ground under it did.</p></div>
+  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: what’s the difference between a plateau and a peak?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
+  ${layer(1)}<p class="gist">Your mind is like a landscape. A mood is raised ground that makes certain thoughts pop up more easily, and under every mood is open ground, where anything could come.</p>
+  ${layer(2)}<div class="shape"><p>Height means how likely something is to show up in your mind. Peaks are single thoughts, images, feelings or memories, here for certain. Plateaus are moods and states of mind that make some peaks more likely, and they’re harder to notice than their peaks. The plane is open possibility, which Siegel proposes is the Wheel’s hub.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>A peak is certain: at that moment, it’s actually here.</li>
+   <li>A plateau raises the odds of a related set of peaks. In the brain, that’s priming. Plateaus can be high and narrow or low and broad, and they aren’t bad.</li>
+   <li>The plane is empty of anything actual and full of everything that could be. Peaks can rise straight from it.</li>
+   <li>Notice the mood, look for the peaks, name them, let them soften. The plateau comes down.</li>
+   <li>Health is moving easily between plane, plateau and peak. Getting stuck is the problem.</li></ul>
+  <div class="aha"><b>Your challenge this week</b><p>When a mood hangs on, try Siegel’s four steps: notice it and ask what it’s about, look for the peaks, name them, and let them soften. And once a day, simply ask: what plateau am I on right now?</p></div>
+  <p class="bridge">Naming helps. But how do you know what’s in there to name?</p>
+  <div class="go2"><a class="btn" href="08-sift.html" data-turn="next" data-num="8" data-title="SIFT: Name It to Tame It">Next: Chapter 8 ${ARROW}</a></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch7" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { landState({ ph: 1.2, fog: 0, ruler: 1, platLabel: '', ayaw: 0.5, el: 0.42, peaks: heavyPeaks({ S: 1 }) }); HEAVY.forEach((h) => { const p = peakBy(h.id); if (p) p.t = h.t; }); },
+  bind() {
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: a peak is one specific thought, image, feeling or memory, here for certain. A plateau is a mood or state of mind: raised ground that makes certain peaks more likely. How close was yours?'; reveal($('#cFb')); };
+    $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); };
+  } });
+
+/* ---------- moving between screens ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
+  cur = i; const s = S[i];
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); dirty();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  if (phone() && panel.classList.contains('min')) setMin(false);
+  $('#hint').style.opacity = ['shape', 'scene'].includes(s.id) && !X.turned ? 1 : 0;
+  X.layout();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: pull it down to a strip, pull it back up ---------- */
+const grip = $('#grip');
+function setMin(m) { panel.classList.toggle('min', m); grip.setAttribute('aria-expanded', String(!m)); setTimeout(() => X.layout(), RM ? 0 : 320); }
+grip.onclick = () => { if (!grip.dragged) setMin(!panel.classList.contains('min')); grip.dragged = false; };
+$('#strip').onclick = () => setMin(false);
+{
+  let y0 = null, h0 = 0;
+  grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; h0 = panel.getBoundingClientRect().height; grip.dragged = false; grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; const dy = e.clientY - y0; if (Math.abs(dy) > 6) { grip.dragged = true; panel.classList.add('drag'); panel.style.height = Math.max(74, Math.min(sceneEl.clientHeight * 0.88, h0 - dy)) + 'px'; } });
+  const end = () => { if (y0 === null) return; y0 = null; if (!grip.dragged) return; panel.classList.remove('drag'); const h = panel.getBoundingClientRect().height; panel.style.height = ''; setMin(h < sceneEl.clientHeight * 0.3); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+}
+
+/* ---------- the loop that runs with or without 3D ---------- */
+let lastL = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastL) / 1000); lastL = now;
+  for (let i = tw.length - 1; i >= 0; i--) { const a = tw[i]; if (!a) continue; a.t += dt; const k = clamp(a.t / a.dur, 0, 1); a.fn(ease(k)); if (k >= 1) { tw.splice(i, 1); a.done && a.done(); } }
+  if (!X.ready && isDirty) { isDirty = false; drawFlat(); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- start ---------- */
+sceneEl.classList.add('no3d');
+go(0); placeOverlays(); requestAnimationFrame(loop);
+new ResizeObserver(placeOverlays).observe(sceneEl);
+start3D().then((ok) => {
+  if (ok) { sceneEl.classList.remove('no3d'); X.layout(); if (X.snap) X.snap(); }
+  else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); dirty(); }
+});
+</script>
+</body>
+</html>
