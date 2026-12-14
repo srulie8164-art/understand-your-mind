@@ -220,7 +220,7 @@ textarea.say{width:100%;min-height:120px}
       <dt>Neuroception</dt><dd>Stephen Porges’s word for your nervous system’s constant, mostly unnoticed checking: am I safe?</dd>
       <dt>Social engagement system</dt><dd>What switches on when you feel safe: a relaxed face, ears tuned to voices, open to people.</dd>
       <dt>Dorsal dive</dt><dd>Hard brakes from the oldest branch of the vagus nerve: heart rate and blood pressure drop, and you may faint.</dd>
-      <dt>Fight, flight, freeze, faint</dt><dd>The body’s four ways of meeting a threat: lash out, run, go still, or collapse.</dd>
+      <dt>Fight, flight, freeze, faint</dt><dd>The body’s four ways of meeting a threat: lash out, run, go still, or collapse.<br>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</dd>
       <dt>Green, red and blue zones</dt><dd>From <i>The Yes Brain</i>: green is balanced and in control; red is revved up and chaotic; blue is shut down, frozen or collapsed.</dd>
       <dt>Stress</dt><dd>Anything inside or outside you that pushes you away from balance.</dd>
       <dt>Eustress</dt><dd>Helpful stress, like a little nervousness that gets you studying.</dd>
@@ -228,8 +228,9 @@ textarea.say{width:100%;min-height:120px}
       <dt>Noradrenaline and adrenaline</dt><dd>Fast messengers that rev up your brain and body.</dd>
       <dt>Cortisol</dt><dd>Often called the stress hormone. It works slower and lasts longer.</dd>
       <dt>Top-down and bottom-up</dt><dd>Calming from your thoughts (“calm down”) or from your body (a slow breath, moving, a hand on your heart).</dd>
-      <dt>Window of tolerance</dt><dd>From Chapter 4: the range where you can think and feel clearly. Above it is chaos, below it is shutting down.</dd>
+      <dt>Window of tolerance</dt><dd>From Chapter 4: the range where you can think and feel clearly. Above it is chaos; below it is rigidity, where you shut down.</dd>
       <dt>Psychiatrist</dt><dd>A medical doctor for the mind. Dan Siegel is one.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: different parts kept different and linked, so they work together as a whole. Siegel sees it as the heart of a healthy mind.</dd>
     </dl>
   </div>
   <p class="cap" id="cap" aria-live="polite"></p>
@@ -246,6 +247,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 20: Your Body Knows =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -1034,7 +1036,7 @@ S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Go to the celebration
   <div class="newhere"><b>Starting here? Three things you need</b>
    <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws on his books, mostly <i>Aware</i>, <i>The Developing Mind</i>, <i>The Yes Brain</i> and his <i>Pocket Guide to Interpersonal Neurobiology</i>, and on his course.</p>
    <p><b>Chapter 3, the hand model.</b> Your wrist is the spinal cord, carrying signals between body and brain. Your palm is the brainstem, which can set off fight, flight, freeze or faint.</p>
-   <p><b>Chapter 4, the window of tolerance.</b> The range where you can think and feel clearly. Above it is chaos, below it is shutting down. <i>The Yes Brain</i> calls these the green, red and blue zones.</p>
+   <p><b>Chapter 4, the window of tolerance.</b> The range where you can think and feel clearly. Above it is chaos; below it is rigidity, where you shut down. <i>The Yes Brain</i> calls these the green, red and blue zones.</p>
    <p><b>Chapter 8, SIFT.</b> What goes on inside you comes in four kinds: sensations, images, feelings and thoughts.</p></div>`,
   enter() { stage({ mode: 'hall' }); },
   bind() { quiz($('#q'), 'In Chapter 8’s SIFT, what does the S stand for?', [
@@ -1353,6 +1355,7 @@ S.push({ id: 'zones', part: 3, name: 'Step 7: red and blue', next: 'Next', gate:
   <p class="what" id="wt" aria-live="polite"></p>
   <div class="try"><b>Which zone?</b><div id="srt"></div></div>
   <p>Red and blue aren’t bad. In real danger, you need them. The goal is to spend most of life in green, and to know when leaving it fits.</p>
+  <p>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</p>
   ${softLine('If reading about freezing or shutting down brings up something heavy for you, you don’t have to sort it out alone. Talk it over with someone you trust, or a therapist.')}
   ${deeper('<p><b>Red behaviours</b> in children include tantrums, lashing out, throwing things, yelling, biting, hitting or kicking, shaking, crying hard and laughing at the wrong moment.</p><p><b>Blue comes in degrees:</b> going quiet and shutting others out, physically leaving, and, at the far end, dissociation, a disconnection of feelings from thoughts and even body sensations, more likely after trauma.</p><p><b>Two kinds of freeze.</b> <i>The Yes Brain</i> puts freezing in blue. Siegel’s course calls one freeze sympathetic, driven by the accelerator. <i>The Mindful Therapist</i> describes a limp freeze from the dorsal dive.</p>')}`,
   enter() { stage({ mode: 'body', F: ZONE.green[0] }); },
@@ -1605,7 +1608,7 @@ S.push({ id: 'wrap', part: 5, name: 'Wrap-up', next: 'Your week', gate: false,
   html: () => `${ptag(5)}<h2>What you now know</h2>
   ${layer(1)}<p>Your body is always sending news up to your brain, often before you know what you feel. Noticing it gives you a moment to choose.</p>
   ${layer(2)}<p>The news climbs the vagus nerve and the spinal cord to the insula, which maps your body and then maps that map. Your body has an accelerator and brakes. Stress can be positive, tolerable or toxic, depending mostly on support and on how long it lasts.</p>
-  ${layer(3)}<ul class="take"><li><b>Interoception,</b> the sixth sense, goes with empathy and compassion.</li><li><b>Safe</b> opens you to people; <b>danger</b> floors the accelerator for fight, flight or freeze; <b>no way out</b> brakes hard, in the dorsal dive.</li><li><b>Red:</b> fast heart and breath, eyes narrow or wide, clenched teeth and fists, red skin. <b>Blue freeze:</b> tight and still. <b>Blue faint:</b> slow, floppy, little eye contact.</li><li><b>Noradrenaline</b> is fast, <b>cortisol</b> slow: useful in a burst, harmful if kept high.</li><li><b>Same heartbeat, two stories:</b> dread or excitement.</li><li><b>Bottom-up tools:</b> slow breath, hand on heart, movement.</li></ul>`,
+  ${layer(3)}<ul class="take"><li><b>Interoception,</b> the sixth sense, goes with empathy and compassion.</li><li><b>Safe</b> opens you to people; <b>danger</b> floors the accelerator for fight, flight or freeze; <b>no way out</b> brakes hard, in the dorsal dive.</li><li><b>Red:</b> fast heart and breath, eyes narrow or wide, clenched teeth and fists, red skin. <b>Blue freeze:</b> tight and still. <b>Blue faint:</b> slow, floppy, little eye contact.</li><li><b>Noradrenaline</b> is fast, <b>cortisol</b> slow: useful in a burst, harmful if kept high.</li><li><b>Same heartbeat, two stories:</b> dread or excitement.</li><li><b>Bottom-up tools:</b> slow breath, hand on heart, movement.</li><li>It’s integration again: your body’s news, linked up into awareness. Siegel calls it <b>vertical integration</b>, and it isn’t thinking about your body, it’s opening to its signals.</li></ul>`,
   enter() { stage({ mode: 'body', F: Object.assign({ lamp: 1 }, GREEN) }); } });
 
 /* the week: a body tour in the order Siegel uses in the Wheel of Awareness (AW-0248 to AW-0257) */
@@ -1740,7 +1743,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);

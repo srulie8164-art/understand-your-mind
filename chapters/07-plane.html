@@ -106,6 +106,10 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.cap,.evs li{transition:none}}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
 </style>
 </head>
 <body class="lesson full">
@@ -130,6 +134,9 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
       <dt>Plane</dt><dd>The flat ground at the bottom: open possibility, where anything could come.</dd>
       <dt>Mood</dt><dd>The general tone of your feelings over a stretch of time.</dd>
       <dt>Priming</dt><dd>The brain getting ready to respond in a certain way. It’s what a plateau looks like on the brain’s side.</dd>
+      <dt>Attractor state</dt><dd>A well-worn state of mind, likelier to come back. Its opposite, a repellor state, is less likely. A transition state is the jumble between two states.</dd>
+      <dt>Module, mode and system</dt><dd>Brain science’s words for building up: a module is a set of circuits carrying one kind of information, like shapes you see. Related modules make a mode, like seeing. Modes working together make a system, like perceiving.</dd>
+      <dt>Sweep</dt><dd>Siegel’s picture of attention: a loop sweeping up from the plane to what you’re aware of, and back down.</dd>
       <dt>Hub and rim</dt><dd><small>From Chapter 6.</small> On the Wheel of Awareness, the hub is the knowing: awareness itself. The rim is everything you can know.</dd>
     </dl>
   </div>
@@ -155,6 +162,9 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
    The plane is open possibility, a plateau is raised probability, a peak is certain. The scene shows
    positions and comparisons (flat or raised, high and narrow or low and broad), never amounts. */
 const $ = (s, r = document) => r.querySelector(s);
+/* Go deeper boxes (review Fix 9), as in Chapter 11: an optional label names what's inside */
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone = () => Sheet.phone();   /* an upright phone: the sheet (sheet.js); a phone turned sideways gets the side panel */
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -501,7 +511,7 @@ const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 let resetTo = null;
 $('#reset').onclick = () => { if (resetTo) resetTo(); };
 const LAYER = ['The gist', 'The shape', 'The real thing'];
-const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3 · ${LAYER[n - 1]}${extra ? ' · ' + extra : ''}</p>`;
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
 
 /* setting the scene */
 function landState(o) {
@@ -732,7 +742,8 @@ S.push({ id: 's2', name: 'Step 2', next: 'Extra: ballroom or freeform', gate: tr
    <div class="row"><button type="button" class="btn" id="lift">Lift the fog</button></div>
    <div id="raise" hidden><div class="seg2" role="group" aria-label="The plateau"><button type="button" id="pFlat" aria-pressed="false">Flat</button><button type="button" id="pUp" aria-pressed="true">Raised</button></div></div>
    <div id="pick" hidden><p style="margin-top:8px"><b>Which peaks does this heavy plateau make more likely? Pick them all.</b></p><div id="ch"></div></div></div>
-  <div class="aha" id="got" hidden><b>I had no idea</b><p>The brain has its own name for a plateau: priming. In the mind, moving up from the plane to a plateau feels like a mood. In the brain, it’s priming: the brain getting ready to fire in certain ways, so related thoughts, feelings and memories come more easily.</p></div>`,
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>The brain has its own name for a plateau: priming. In the mind, moving up from the plane to a plateau feels like a mood. In the brain, it’s priming: the brain getting ready to fire in certain ways, so related thoughts, feelings and memories come more easily.</p></div>
+  ${deeper(`<p><b>Four kinds of states.</b> Siegel borrows these from complex-systems science. An <b>attractor</b> state is well worn: likelier to come back. A <b>repellor</b> state is less likely. A <b>transition</b> state is the jumble as one state comes apart and the next forms. A <b>strange attractor</b> is an unlikely, shaky state that gets reinforced until it’s likely, like an infant’s rage.</p><p><b>What raises a plateau?</b> Siegel names drives that evolution built in. They organize what we do and shape our state of mind: seeking comfort and connection; exploring and playing; gathering resources and mastering challenges; and sexuality and having children.</p>`, 'Go deeper: kinds of states')}`,
   enter() { landState({ ph: HIGH, fog: 1, ruler: 1, ayaw: 0.55, el: 0.55, peaks: heavyPeaks() }); },
   bind() {
     const mark = checks($('#ck'), 3, () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
@@ -803,7 +814,8 @@ S.push({ id: 's3', name: 'Step 3', next: 'Extra: what people find', gate: true,
   <div class="try" id="q" hidden></div>
   <div class="aha" id="got" hidden><b>I had no idea</b><p>People who rest in the hub often say it feels empty and full at once. Siegel’s explanation: the plane is empty of anything actual, and full of everything that could be.</p>
    <div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="come">Let something come</button></div><p class="fb" id="cfb" role="status"></p></div>
-  <p class="small" id="hyp" hidden>This is Siegel’s proposal: his working idea of how the mind might work. He offers it as a starting point, not a final answer.</p>`,
+  <p class="small" id="hyp" hidden>This is Siegel’s proposal: his working idea of how the mind might work. He offers it as a starting point, not a final answer.</p>
+  ${deeper(`<p><b>Three directions.</b> Up is probability: near zero on the plane, 100 percent at a peak. Along is time: how things unfold as the clock moves on. Across is diversity: how many different things could come, from none to endless. So a place on the landscape can be a broad stretch, not just a point.</p><p><b>Finer zones.</b> Between the plane and the top of a plateau is the subplateau. Processes you aren’t aware of arise there, and they’re the hardest to notice because they’re closest to zero. Between a plateau and a peak is the subpeak, where mental activities take shape. The peak, at 100 percent, is the thing itself.</p><p><b>Why physics?</b> Siegel borrows four ideas from the science of energy. At the tiniest scale, energy moves as changing probabilities, spreading like ripples from a stone dropped in a pond. Watching it changes what is found: that isn’t in dispute, though what it means is.</p><p>Reality may be better explained by relations than by fixed things: tiny entangled bits affect each other at any distance. And time’s one-way arrow may hold only for big things. Siegel asks whether attention and awareness might shape how possibility becomes something actual. It’s a question he explores, not a settled fact.</p>`, 'Go deeper: Siegel’s drawing')}`,
   enter() { landState({ ph: HIGH, fog: 0, ruler: 1, platLabel: 'The heavy mood', ayaw: 0.4, el: 0.45, peaks: heavyPeaks() }); },
   bind() {
     const mark = checks($('#ck'), 3, () => {
@@ -899,7 +911,9 @@ S.push({ id: 's5', name: 'Step 5', next: 'The challenge', gate: true,
    <div class="row"><button type="button" class="btn ghost" data-m="0">Up to a peak</button><button type="button" class="btn ghost" data-m="1">Onto the plateau</button><button type="button" class="btn ghost" data-m="2">Down to the plane</button></div>
    <p class="fb" id="mfb" role="status"></p></div>
   <div class="try" id="q" hidden></div>
-  <div class="aha" id="got" hidden><b>I had no idea</b><p>Some people are born able to shift out of a bad mood easily. Siegel credits his own ease to practicing the Wheel of Awareness. And practice adds up: done again and again, coming back to the plane becomes a habit, part of who you are.</p></div>`,
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Some people are born able to shift out of a bad mood easily. Siegel credits his own ease to practicing the Wheel of Awareness. And practice adds up: done again and again, coming back to the plane becomes a habit, part of who you are.</p></div>
+  ${deeper(`<p>Siegel tells how the founders of Blue Man Group found their shows held six mind-sets, in pairs that pull against each other. The <b>Hero</b> chases a goal; the <b>Innocent</b> takes the world in fresh, with a beginner’s mind.</p><p>The <b>Group Member</b> goes with the group; the <b>Trickster</b> bends the rules. The <b>Scientist</b> follows careful logic; the <b>Shaman</b> follows gut feeling and a sense of spiritual connection. Shows with all six felt more complete. Siegel sees moving among states like these as integration.</p>`, 'Go deeper: six mind-sets')}
+  ${deeper(`<p>Siegel pictures attention as a loop, sweeping from the plane up to what you’re aware of and back down. As a proposal, he links it to a rhythm of about 40 sweeps a second between two brain areas, the thalamus and the cortex.</p><p>He writes the balance as two numbers: how much of the loop is in the plane, and how much above it. 50/50 is balanced: knowing and known together. 1/99 is lost in what you know. 99/1 is resting mostly in the knowing. 100/0 is pure open awareness, the hub of the hub. 0/100 is no awareness.</p><p>That balanced state may have four names, one for each way of looking at it: a balanced sweep (the brain), mindful awareness of the breath (how it feels), the spoke linking hub and rim (the Wheel), and the loop linking plane and peak (this landscape).</p>`, 'Go deeper: a loop of attention')}`,
   enter() { landState({ ph: 2.6, fog: 0, ruler: 1, platLabel: 'A mood', ayaw: 0.5, el: 0.5, peaks: heavyPeaks() }); },
   bind() {
     const fb = $('#mfb');
@@ -1038,7 +1052,7 @@ function gate() {
 function go(i) {
   const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
   cur = i; const s = S[i];
-  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); dirty();
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
   [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
   $('#stripName').textContent = s.name;
   inner.scrollTop = 0;

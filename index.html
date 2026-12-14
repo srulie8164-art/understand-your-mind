@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Understanding Your Mind</title>
-<meta name="claude:search" content="An interactive book that teaches Dan Siegel's ideas about the mind, the brain and relationships through one ordinary day, with the reader as the main character. It opens on a 3D hardback you drag open, then contents in three parts: the core path (Chapters 0 to 13), go deeper (14 to 26) and for therapists (27 to 33 and the CAT tool), then a map of the book as a night sky, a glossary and Sources. Each chapter is built around a 3D model; Continue picks up where you left off. Deep green and cream, like a hardback.">
+<meta name="claude:search" content="An interactive book teaching Dan Siegel's ideas about the mind, the brain and relationships through one ordinary day, with the reader as the main character. It opens on a 3D hardback you drag open, then contents with jump chips and a where-to-start note for readers and for professionals, in three parts: the core path (Chapters 0 to 13), go deeper (14 to 26) and for therapists (27 to 33 and the CAT tool), then a map of the book as a night sky, a glossary, Resources and Sources. Each chapter is built around a 3D model; Continue picks up where you left off. Deep green and cream.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#1E4D47">
 <link rel="stylesheet" href="style.css">
 <script src="book.js" defer></script>
-<script>if(/^#(contents|part[23])$/.test(location.hash))document.documentElement.classList.add('at-toc')</script>
+<script>if(/^#(contents|part[123]|back)$/.test(location.hash))document.documentElement.classList.add('at-toc')</script>
 </head>
 <body>
 
@@ -59,8 +59,14 @@
         <a class="btn" href="#contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18l-5-4-5 4z"/></svg><span>Continue</span></a>
         <p class="ct"></p>
       </div>
+      <ul class="jto" aria-label="Jump to a part"><li><a href="#part1">Part 1</a></li><li><a href="#part2">Part 2</a></li><li><a href="#part3">Part 3</a></li><li><a href="#back">Back pages</a></li></ul>
+      <div class="start" role="group" aria-labelledby="start-h">
+        <h3 id="start-h">Where to start</h3>
+        <p><b>Reading for yourself?</b> Start at <a href="chapters/00-ipnb.html" data-turn="next" data-num="0" data-title="What IPNB Is">Chapter 0</a> and read Part 1 in order: it follows one ordinary day, yours. Then go deeper in <a href="#part2">Part 2</a>, in any order.</p>
+        <p><b>A therapist or other professional?</b> Start with Chapters 0 and 12 for the big picture, then go to <a href="#part3">Part 3</a>. Each chapter’s “Starting here?” box points back to the ideas it builds on.</p>
+      </div>
       <p class="ways" aria-label="Find your way"><a class="btn ghost" href="chapters/map.html" data-turn="next" data-title="The Map of the Book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14M5 5l7 7M12 12l7 7" opacity=".55"/><circle cx="5" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><circle cx="19" cy="19" r="1.7"/></svg><span>The map</span></a><a class="btn ghost" href="chapters/glossary.html" data-turn="next" data-title="Glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span>Glossary</span></a><a class="btn ghost" href="chapters/resources.html" data-turn="next" data-title="Resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4"/><path d="M13.7 10.3l3.6-3.6"/></svg><span>Resources</span></a></p>
-      <div class="pt first"><h3><span>Part 1</span>The core path</h3><p>Read these in order</p></div>
+      <div class="pt first" id="part1"><h3><span>Part 1</span>The core path</h3><p>Read these in order</p></div>
       <ol class="chs">
         <li data-file="00-ipnb.html" data-parts="15,15"><span class="n">0</span><h4><a href="chapters/00-ipnb.html" data-turn="next" data-num="0" data-title="What IPNB Is">What IPNB Is</a></h4><p>6:30, the alarm. Why do some mornings feel so different?</p><a class="st go" href="chapters/00-ipnb.html" data-turn="next" data-num="0" data-title="What IPNB Is" aria-label="Open Chapter 0, What IPNB Is">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
         <li data-file="01-river.html"><span class="n">1</span><h4><a href="chapters/01-river.html" data-turn="next" data-num="1" data-title="The River of Integration">The River of Integration</a></h4><p>Your morning swings between rushing and stuck.</p><a class="st go" href="chapters/01-river.html" data-turn="next" data-num="1" data-title="The River of Integration" aria-label="Open Chapter 1, The River of Integration">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
@@ -105,7 +111,7 @@
         <li data-file="33-couples.html" data-parts="9,7,8,10,11,9,12,6"><span class="n">33</span><h4><a href="chapters/33-couples.html" data-turn="next" data-num="33" data-title="Couples Therapy Through IPNB">Couples Therapy Through IPNB</a></h4><p>A couple's cycle, seen through attachment.</p><a class="st go" href="chapters/33-couples.html" data-turn="next" data-num="33" data-title="Couples Therapy Through IPNB" aria-label="Open Chapter 33, Couples Therapy Through IPNB">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
         <li data-file="cat-tool.html"><span class="n"></span><h4><a href="chapters/cat-tool.html" data-turn="next" data-title="The CAT Assessment Tool">The CAT Assessment Tool</a></h4><p>For therapists: rate chaos, rigidity and the nine domains, and get a plan.</p><a class="st go" href="chapters/cat-tool.html" data-turn="next" data-title="The CAT Assessment Tool" aria-label="Open the CAT Assessment Tool">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
       </ol>
-      <ol class="chs back">
+      <ol class="chs back" id="back" aria-label="Back pages">
         <li data-file="map.html"><span class="n"></span><h4><a href="chapters/map.html" data-turn="next" data-title="The Map of the Book">The Map of the Book</a></h4><p>Every chapter as a star in Chapter 12’s sky, and how each one links back to the river.</p><a class="st go" href="chapters/map.html" data-turn="next" data-title="The Map of the Book" aria-label="Open The Map of the Book">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
         <li data-file="glossary.html"><span class="n"></span><h4><a href="chapters/glossary.html" data-turn="next" data-title="Glossary">Glossary</a></h4><p>Every word from the chapters’ Words lists, in plain words.</p><a class="st go" href="chapters/glossary.html" data-turn="next" data-title="Glossary" aria-label="Open the Glossary">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
         <li data-file="resources.html"><span class="n"></span><h4><a href="chapters/resources.html" data-turn="next" data-title="Resources">Resources</a></h4><p>Siegel’s practices, worksheets and questions, ready to use: the full Wheel, a body scan, your attachment story and more.</p><a class="st go" href="chapters/resources.html" data-turn="next" data-title="Resources" aria-label="Open Resources">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
@@ -125,16 +131,17 @@ const openBtn = document.getElementById('open');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const PI = Math.PI, OPEN = PI * 0.985;
 
-/* ---------- Views: the cover, or the contents (#contents; #part2 and #part3 open the contents at that part) ---------- */
+/* ---------- Views: the cover, or the contents (#contents; #part1, #part2, #part3 and #back open the contents at that
+   part or at the back pages: the jump chips under Continue use them, and the closing page links to #part2 and #part3) ---------- */
 let book = null, loading = null, peeked = false, quiet = false;
-const atToc = () => /^#(contents|part[23])$/.test(location.hash);
+const atToc = () => /^#(contents|part[123]|back)$/.test(location.hash);
 
 function showContents(fromCover) {
   document.documentElement.classList.remove('at-toc');
   contents.hidden = false;
   if (!fromCover) { cover.hidden = true; if (book) book.sleep(); }
   document.title = 'Contents: Understanding Your Mind';
-  const part = /^#part[23]$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  const part = /^#(part[123]|back)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
   if (part) requestAnimationFrame(() => part.scrollIntoView({ block: 'start' }));
 }
 function showCover() {

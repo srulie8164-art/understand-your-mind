@@ -268,6 +268,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 30: Personality in the Therapy Room =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -1179,7 +1180,7 @@ S.push({ id: 'poll', part: 3, name: 'Extra: guess the poll', next: 'Next', gate:
   <p class="key">How many patterns does a person lead with? Guess first.</p>
   <p class="small">From Siegel’s workshop numbers so far. The lit rooms are just an example.</p>
   ${POLL.map((p, i) => `<div class="try" id="p${i}"><b>${p.q}</b><div class="guess">${p.opts.map((o, j) => `<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" role="status"></div></div>`).join('')}
-  <div class="aha" id="got" hidden><b>So don’t force a fit</b><p>Siegel says we shouldn’t go on a crusade to fit every client, or ourselves, into one of the nine. In a later poll after a day of learning, most people resonated with more than one pattern. Hold the model humbly.</p></div>
+  <div class="aha" id="got" hidden><b>So don’t force a fit</b><p>Siegel says we shouldn’t go on a crusade to fit every client, or ourselves, into one of the nine. In a later poll after a day of learning, most people resonated with more than one pattern. Hold the model humbly.</p><p>Chapter 21 says about 85% find a main pattern. These numbers come from different informal surveys that asked different questions: whether people find a main pattern at all, or whether they lead with just one. So they don’t contradict each other.</p></div>
   ${deeper('<p><b>Why some find no pattern.</b> Siegel lists ideas to research: they may find it 6 to 12 months in; their lens inward may still be foggy; the questions may be poorly asked; long-time meditators may have loosened their patterns; or their pattern shifts feeling out of awareness.</p><p>Attachment work can go on either way.</p>')}`,
   enter() { stage({ mode: 'house', F: { who: 'out' } }); },
   bind() {
@@ -1582,7 +1583,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);

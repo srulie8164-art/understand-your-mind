@@ -209,14 +209,14 @@ textarea.say{width:100%;min-height:120px}
       <dt>Resilience</dt><dd>Bouncing back, and getting through hard things.</dd>
       <dt>Insight</dt><dd>Looking inward, understanding yourself, and using that to choose well.</dd>
       <dt>Empathy</dt><dd>Understanding how someone else sees and feels things, and caring enough to help.</dd>
-      <dt>Window of tolerance</dt><dd>From Chapter 4: the range in which you can feel things and still think clearly. Above it is chaos; below it, shutting down.</dd>
+      <dt>Window of tolerance</dt><dd>From Chapter 4: the range in which you can feel things and still think clearly. Above it is chaos; below it is rigidity, where you shut down.</dd>
       <dt>Green, red and blue zones</dt><dd>The window in colours: green inside it, red above it (revved up), blue below it (shut down).</dd>
-      <dt>Fight, flight, freeze, faint</dt><dd>The four threat reactions: lash out, escape, go still, or collapse.</dd>
+      <dt>Fight, flight, freeze, faint</dt><dd>The four threat reactions: lash out, escape, go still, or collapse.<br>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</dd>
       <dt>Social engagement system</dt><dd>The brain’s circuits for connecting openly with other people and with your own inner life.</dd>
       <dt>Co-regulation</dt><dd>A calm grown-up helping an upset child find their balance again.</dd>
       <dt>Connect and redirect</dt><dd>Comfort first; teach and problem-solve once the child is calm.</dd>
       <dt>Pushin’ and cushion</dt><dd>Two kinds of help: a push to stretch past what’s comfortable, or a cushion of support when something is too big to face alone.</dd>
-      <dt>The four S’s</dt><dd>Feeling safe, seen, soothed and, from those three, secure.</dd>
+      <dt>The four S’s</dt><dd>Feeling seen, safe, soothed and, from those three, secure.</dd>
       <dt>Mindsight</dt><dd>Siegel’s word for seeing and understanding your own mind and other people’s.</dd>
       <dt>Player and spectator</dt><dd>The you in the middle of the game, and a calm you in the stands watching.</dd>
       <dt>The pause</dt><dd>A short gap between what happens and what you do, so you can choose. Siegel calls it response flexibility.</dd>
@@ -246,6 +246,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 18: The Yes Brain =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -667,7 +668,7 @@ async function start3D() {
         put('stairs', 'room', 'The stairs', [0.05, 1.0, 1.45], used); put('alarm', 'room' + (ST.zone === 'red' ? ' on' : ''), 'The alarm', [-1.0, 1.42, -1.4], used);
       }
       if ((sm.roof > 0.6 && ST.view === 'top') || ST.view === 'room') ROOMS.forEach((r) => { if (ST.view === 'room' && ST.focus !== r) return; put('r' + r, 'room' + (sm.built[r] > 0.5 ? (ST.focus === r ? ' on' : '') : ' bare'), RNAME[r], [ROOMC[r][0], 2.55, ROOMC[r][2]], used); });
-      if (ST.view === 'room' && ST.focus === 'res' && sm.built.res > 0.5) ['Safe', 'Seen', 'Soothed', 'Secure'].forEach((t, i) => { if (sm.s4[i] > 0.5) put('s4' + i, 's4', t, wp(resKid.lamps[i], 0.18), used); });
+      if (ST.view === 'room' && ST.focus === 'res' && sm.built.res > 0.5) ['Seen', 'Safe', 'Soothed', 'Secure'].forEach((t, i) => { if (sm.s4[i] > 0.5) put('s4' + i, 's4', t, wp(resKid.lamps[i], 0.18), used); });
       if (ST.view === 'spect' || ST.view === 'player') { put('pl', 'room', 'Player', wp(insP.play.head, 0.32), used); if (ST.view === 'spect') put('sp', 'room on', 'Spectator', wp(insP.spec.head, 0.3), used); }
       if (ST.rlabs) RLABS.forEach((t, i) => { if (i < ST.rlabs) { const a = -1.15 + (i % 2 ? 0.3 : -0.3), r = RLABR[i]; put('rl' + i, 'ring', t, [Math.cos(a) * r, 0.4, -Math.sin(a) * r], used); } });
     } else if (m === 'park') {
@@ -953,7 +954,7 @@ S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Go to the park', gate
   <div class="newhere"><b>Starting here? Three things you need</b>
    <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. He wrote <i>The Yes Brain</i> with <b>Tina Payne Bryson</b>, a psychotherapist who works with children and teens.</p>
    <p><b>Chapter 3, upstairs and downstairs.</b> Picture the brain as a house. Downstairs is fast and old: strong feelings, instincts, breathing. Upstairs does the thinking: planning, thinking ahead, seeing other people’s views. When you “flip your lid”, upstairs stops steering and downstairs takes over.</p>
-   <p><b>Chapter 4, the window.</b> Each feeling has a range in which you can feel it and still think clearly: your window of tolerance. Above it, things turn chaotic. Below it, you shut down.</p></div>`,
+   <p><b>Chapter 4, the window.</b> Each feeling has a range in which you can feel it and still think clearly: your window of tolerance. Above it is chaos; below it is rigidity, where you shut down.</p></div>`,
   enter() { stage({ mode: 'house', view: 'front' }); },
   bind() { quiz($('#q'), 'In Chapter 4, what happens when a feeling pushes you above your window of tolerance?', [
     ['Things turn chaotic, and clear thinking goes offline for a while.', 'Yes. Hold on to that window: this chapter gives it colours.', true],
@@ -1082,7 +1083,7 @@ S.push({ id: 'nobrain', part: 2, name: 'What a No Brain does', next: 'Next', gat
   <p>When the brain senses a threat, survival and self-protection take over. Listening, deciding well and caring about others get very hard. The threat reaction takes one of four forms.</p>
   <div class="try" id="q"><b>Which reaction is it?</b><div id="qs"></div></div>
   ${lens('<p>A No Brain is normal in young children. A three-year-old can rage because her harmonica got wet, even though she’s the one who threw it in the sink. With time and help, more and more of the no’s turn into yes’s.</p>', '<p>Grown-ups go there too. A No Brain can also go on the attack: stubborn, pushing back on anything new, treating everyone as a rival. The aim isn’t never to visit. It’s to notice, and come back sooner. The books call that skill <b>equanimity</b>.</p>')}
-  <div id="got" hidden><div class="aha"><b>I had no idea</b><div class="fact"><span class="num">1,200</span><p>A huge brain-imaging study, the Human Connectome Project, looked at more than 1,200 healthy brains. The top predictor of good outcomes (happiness, health, success at school and work, good relationships) was how well linked, how integrated, the brain was.</p></div></div></div>`,
+  <div id="got" hidden><p>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</p><div class="aha"><b>I had no idea</b><div class="fact"><span class="num">1,200</span><p>A huge brain-imaging study, the Human Connectome Project, looked at more than 1,200 healthy brains. The top predictor of good outcomes (happiness, health, success at school and work, good relationships) was how well linked, how integrated, the brain was.</p></div></div></div>`,
   enter() { stage({ mode: 'house', view: 'front', zone: 'red' }); },
   bind() { bindWho(); sortRows($('#qs'), [
     ['Lashing out at the threat', 0, 'Fight.', 'Lashing out is which one?'],
@@ -1221,8 +1222,8 @@ S.push({ id: 'five', part: 3, name: 'Five questions', next: 'Next', gate: true,
 S.push({ id: 'res2', part: 3, name: 'Build: resilience', next: 'Next', gate: true,
   html: () => `${ptag(3)}${layer(3, 'resilience')}<h2>Build the resilience room</h2>${whoBox()}
   <p class="key">Strategy 1: shower them with the four S’s. Tap each lamp.</p>
-  <p>Relationship is the key to resilience. Predictable, sensitive care (not perfect care) helps a child feel safe, seen, soothed and, from those three, secure.</p>
-  <div class="ideas" id="s4">${[['Safe', 'You’ll keep them safe, especially when they’re upset.'], ['Seen', 'You see and love them deep down, even when you don’t like what they did.'], ['Soothed', 'You calm and comfort them when they’re hurting.'], ['Secure', 'Felt again and again, the first three grow into security.']].map((x, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false"><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div>
+  <p>Relationship is the key to resilience. Predictable, sensitive care (not perfect care) helps a child feel seen, safe, soothed and, from those three, secure.</p>
+  <div class="ideas" id="s4">${[['Seen', 'You see and love them deep down, even when you don’t like what they did.'], ['Safe', 'You’ll keep them safe, especially when they’re upset.'], ['Soothed', 'You calm and comfort them when they’re hurting.'], ['Secure', 'Felt again and again, the first three grow into security.']].map((x, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false"><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div>
   <div id="m2" hidden><div class="aha"><b>One is enough to matter</b><p>A strong predictor of resilience, and of how a child does socially, at school and emotionally, is a secure attachment with at least one person: a parent, a grandparent, another caregiver.</p></div>
   <p class="key">Strategy 2: teach mindsight skills.</p>
   <p><b>Mindsight</b>, Siegel’s word, is seeing your own mind and other people’s. Its tools let a child change how they see things and calm their body, so they aren’t victims of their feelings.</p>
@@ -1404,7 +1405,7 @@ S.push({ id: 'check', part: 4, name: 'Checkpoint', next: 'Next', gate: true,
   bind() { sortRows($('#qs'), [
     ['Maximize the ZZZ’s', 0, 'Balance: sleep widens the green zone.', 'Sleep keeps you steady: which room?'],
     ['Serve a Healthy Mind Platter', 0, 'Balance: a balanced week.', 'A balanced day is which room?'],
-    ['Shower them with the four S’s', 1, 'Resilience: relationship is the key.', 'Safe, seen, soothed, secure: which room?'],
+    ['Shower them with the four S’s', 1, 'Resilience: relationship is the key.', 'Seen, safe, soothed, secure: which room?'],
     ['Teach mindsight skills', 1, 'Resilience: tools so feelings don’t run you.', 'Alanah’s tools built which room?'],
     ['Reframe pain: which struggle do you prefer?', 2, 'Insight: seeing your options from the stands.', 'Seeing your choice clearly is which room?'],
     ['Avoid the Red Volcano eruption', 2, 'Insight: the pause before the top.', 'The pause belongs to which room?'],
@@ -1505,7 +1506,7 @@ S.push({ id: 'wrap', part: 5, name: 'Wrap-up', next: 'Your week', gate: false,
 const WEEK = [
   { r: 'bal', n: 'Maximize the ZZZ’s', kid: 'Make bedtime calmer and more connected this week, with time to wind down.', you: 'Protect your own sleep one more night this week.' },
   { r: 'bal', n: 'Serve a Healthy Mind Platter', kid: 'Look at the week and add the missing slice, often free play or down time.', you: 'Draw your own day as a platter and add the slice you keep skipping.' },
-  { r: 'res', n: 'Shower them with the four S’s', kid: 'In one hard moment, help them feel safe, seen and soothed before anything else.', you: 'When you need it, ask someone you trust for help.' },
+  { r: 'res', n: 'Shower them with the four S’s', kid: 'In one hard moment, help them feel seen, safe and soothed before anything else.', you: 'When you need it, ask someone you trust for help.' },
   { r: 'res', n: 'Teach mindsight skills', kid: 'Teach hands on chest and belly, and practise it together at bedtime every night.', you: 'Practise hands on chest and belly at bedtime every night.' },
   { r: 'ins', n: 'Reframe pain', kid: 'Next time they face two hard options, ask: which struggle do you prefer?', you: 'Next time you face two hard options, ask yourself: which struggle do I prefer?' },
   { r: 'ins', n: 'Avoid the Red Volcano eruption', kid: 'On a calm day, talk about the Red Volcano together and agree on a pause.', you: 'Notice your own climb, and pause before the top.' },
@@ -1630,7 +1631,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);

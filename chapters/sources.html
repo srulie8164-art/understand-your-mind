@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sources: Understanding Your Mind</title>
-<meta name="claude:search" content="Sources page of Understanding Your Mind, an interactive book on Dan Siegel's ideas. One section per chapter, in book order, listing each fact in a few plain words with the Siegel book and database entry code it comes from, plus a key to the books, and a separate list of outside research for the CAT tool page’s Beyond the book boxes.">
+<meta name="claude:search" content="Sources page of Understanding Your Mind, an interactive book on Dan Siegel's ideas. One section per chapter, in book order, each opening on a tap (chips by part jump to it), listing each fact in a few plain words with the Siegel book and database entry code it comes from, plus a key to the books, and a separate list of outside research for the CAT tool page’s Beyond the book boxes.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
 <style>
@@ -12,11 +12,35 @@
 .srcs h1{font-size:clamp(40px,8vw,60px)}
 .srcs .lead{font-size:clamp(18px,2.4vw,21px);margin-top:16px;max-width:34em}
 .srcs .note{color:var(--soft);margin-top:10px;max-width:36em}
-.jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 8px;padding:0;list-style:none}
-.jump a{font-weight:700}
-.srcs section{margin-top:clamp(36px,6vw,52px);scroll-margin-top:72px}
-.srcs h2{font-size:clamp(26px,4vw,34px);display:flex;align-items:baseline;gap:14px}
-.srcs h2 .n{font:700 clamp(40px,6vw,52px)/1 var(--hf);color:var(--clay)}
+/* Jump chips by part, 44px each (review Fix 5) */
+.jump{display:grid;gap:14px;margin:26px 0 0}
+.jump .jg p{font:700 15px/1.3 var(--tf);color:var(--claytext);margin:0 0 6px}
+.jump ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--panel);color:var(--head);font:700 16px/1 var(--tf);text-decoration:none}
+.jump a.num{padding:0 4px;font:700 21px/1 var(--hf);font-variant-numeric:lining-nums}
+.jump a:hover{background:var(--line)}
+/* Sections that open on a tap (review Fix 5). The script at the end wraps each section's lines in .sb and its title in a
+   button; without the script every section stays open. sources.html#ch14 (or any id inside a section) opens that one. */
+.srcs .tap{color:var(--soft);margin-top:26px}
+.srcs .all{margin:12px 0 0}
+.srcs .all .btn{min-height:44px;padding:10px 18px}
+.srcs section{border-top:1px solid var(--line);scroll-margin-top:64px}
+.srcs section:first-of-type{margin-top:22px}
+.srcs section:last-of-type{border-bottom:1px solid var(--line)}
+.srcs h2{font-size:clamp(21px,3.2vw,27px);line-height:1.15}
+.srcs h2 .n{font:700 clamp(28px,4.4vw,38px)/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums}
+.srcs .sx{display:grid;grid-template-columns:2.7rem minmax(0,1fr) 26px;align-items:center;gap:0 12px;width:100%;min-height:62px;padding:10px 0;margin:0;border:0;background:none;color:var(--head);font:inherit;text-align:left;cursor:pointer}
+.srcs .sx:hover .t{text-decoration:underline;text-underline-offset:4px}
+.srcs .sx svg{width:24px;height:24px;color:var(--soft);transition:transform .2s}
+.srcs .open .sx svg{transform:rotate(180deg)}
+.srcs .sb > :first-child{margin-top:2px}
+.srcs .sb > :last-child{margin-bottom:24px}
+.srcs .sb .facts{margin-top:0}
+.back2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.back2 a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.back2 .sc{min-height:44px;padding:8px 16px;font-size:16px}
+.back2 .sc svg{width:18px;height:18px}
+@media print{.srcs .sb[hidden]{display:block!important;content-visibility:visible!important}.srcs .sx svg,.srcs .all,.srcs .tap,.back2 .sc{display:none}}
 .facts{list-style:none;padding:0;margin:14px 0 0}
 .facts li{padding:10px 0;border-bottom:1px solid var(--line);max-width:44em}
 .facts .w{color:var(--soft)}
@@ -42,46 +66,12 @@
   <h1>Sources</h1>
   <p class="lead">Every fact in this book comes from Dan Siegel’s own books and courses, apart from the dashed “Beyond the book” boxes on the CAT tool page, which have their own list. Here’s where each one is from, chapter by chapter.</p>
   <p class="note">Each line gives the fact in a few words, then the book and its entry code in the Siegel database built for this book. The scenes, choices and everyday examples in the chapters were written for this book; the ideas they show come from these lines.</p>
-  <ul class="jump" aria-label="Chapters on this page">
-    <li><a href="#ch0">Chapter 0</a></li>
-    <li><a href="#ch1">Chapter 1</a></li>
-    <li><a href="#ch2">Chapter 2</a></li>
-    <li><a href="#ch3">Chapter 3</a></li>
-    <li><a href="#ch4">Chapter 4</a></li>
-    <li><a href="#ch5">Chapter 5</a></li>
-    <li><a href="#ch6">Chapter 6</a></li>
-    <li><a href="#ch7">Chapter 7</a></li>
-    <li><a href="#ch8">Chapter 8</a></li>
-    <li><a href="#ch9">Chapter 9</a></li>
-    <li><a href="#ch10">Chapter 10</a></li>
-    <li><a href="#ch11">Chapter 11</a></li>
-    <li><a href="#ch12">Chapter 12</a></li>
-    <li><a href="#ch13">Chapter 13</a></li>
-    <li><a href="#closing">Me and We</a></li>
-    <li><a href="#ch14">Chapter 14</a></li>
-    <li><a href="#ch15">Chapter 15</a></li>
-    <li><a href="#ch16">Chapter 16</a></li>
-    <li><a href="#ch17">Chapter 17</a></li>
-    <li><a href="#ch18">Chapter 18</a></li>
-    <li><a href="#ch19">Chapter 19</a></li>
-    <li><a href="#ch20">Chapter 20</a></li>
-    <li><a href="#ch21">Chapter 21</a></li>
-    <li><a href="#ch22">Chapter 22</a></li>
-    <li><a href="#ch23">Chapter 23</a></li>
-    <li><a href="#ch24">Chapter 24</a></li>
-    <li><a href="#ch25">Chapter 25</a></li>
-    <li><a href="#ch26">Chapter 26</a></li>
-    <li><a href="#ch27">Chapter 27</a></li>
-    <li><a href="#ch28">Chapter 28</a></li>
-    <li><a href="#ch29">Chapter 29</a></li>
-    <li><a href="#ch30">Chapter 30</a></li>
-    <li><a href="#ch31">Chapter 31</a></li>
-    <li><a href="#ch32">Chapter 32</a></li>
-    <li><a href="#ch33">Chapter 33</a></li>
-    <li><a href="#cat">CAT tool</a></li>
-    <li><a href="#resources">Resources</a></li>
-    <li><a href="#books">The books</a></li>
-  </ul>
+  <nav class="jump" aria-label="Chapters on this page">
+    <div class="jg"><p id="jg1">Part 1</p><ul aria-labelledby="jg1"><li><a class="num" href="#ch0" aria-label="Chapter 0">0</a></li><li><a class="num" href="#ch1" aria-label="Chapter 1">1</a></li><li><a class="num" href="#ch2" aria-label="Chapter 2">2</a></li><li><a class="num" href="#ch3" aria-label="Chapter 3">3</a></li><li><a class="num" href="#ch4" aria-label="Chapter 4">4</a></li><li><a class="num" href="#ch5" aria-label="Chapter 5">5</a></li><li><a class="num" href="#ch6" aria-label="Chapter 6">6</a></li><li><a class="num" href="#ch7" aria-label="Chapter 7">7</a></li><li><a class="num" href="#ch8" aria-label="Chapter 8">8</a></li><li><a class="num" href="#ch9" aria-label="Chapter 9">9</a></li><li><a class="num" href="#ch10" aria-label="Chapter 10">10</a></li><li><a class="num" href="#ch11" aria-label="Chapter 11">11</a></li><li><a class="num" href="#ch12" aria-label="Chapter 12">12</a></li><li><a class="num" href="#ch13" aria-label="Chapter 13">13</a></li><li><a href="#closing">Me and We</a></li></ul></div>
+    <div class="jg"><p id="jg2">Part 2</p><ul aria-labelledby="jg2"><li><a class="num" href="#ch14" aria-label="Chapter 14">14</a></li><li><a class="num" href="#ch15" aria-label="Chapter 15">15</a></li><li><a class="num" href="#ch16" aria-label="Chapter 16">16</a></li><li><a class="num" href="#ch17" aria-label="Chapter 17">17</a></li><li><a class="num" href="#ch18" aria-label="Chapter 18">18</a></li><li><a class="num" href="#ch19" aria-label="Chapter 19">19</a></li><li><a class="num" href="#ch20" aria-label="Chapter 20">20</a></li><li><a class="num" href="#ch21" aria-label="Chapter 21">21</a></li><li><a class="num" href="#ch22" aria-label="Chapter 22">22</a></li><li><a class="num" href="#ch23" aria-label="Chapter 23">23</a></li><li><a class="num" href="#ch24" aria-label="Chapter 24">24</a></li><li><a class="num" href="#ch25" aria-label="Chapter 25">25</a></li><li><a class="num" href="#ch26" aria-label="Chapter 26">26</a></li></ul></div>
+    <div class="jg"><p id="jg3">Part 3</p><ul aria-labelledby="jg3"><li><a class="num" href="#ch27" aria-label="Chapter 27">27</a></li><li><a class="num" href="#ch28" aria-label="Chapter 28">28</a></li><li><a class="num" href="#ch29" aria-label="Chapter 29">29</a></li><li><a class="num" href="#ch30" aria-label="Chapter 30">30</a></li><li><a class="num" href="#ch31" aria-label="Chapter 31">31</a></li><li><a class="num" href="#ch32" aria-label="Chapter 32">32</a></li><li><a class="num" href="#ch33" aria-label="Chapter 33">33</a></li><li><a href="#cat">CAT tool</a></li></ul></div>
+    <div class="jg"><p id="jg4">At the back</p><ul aria-labelledby="jg4"><li><a href="#resources">Resources</a></li><li><a href="#books">The books</a></li></ul></div>
+  </nav>
 
   <section id="ch0" aria-labelledby="ch0-h">
     <h2 id="ch0-h"><span class="n">0</span>What IPNB Is</h2>
@@ -259,6 +249,7 @@
       <li>When the lid flips, the brainstem keeps breathing and heart rate going, and the limbic area and brainstem run the show: <span class="w">Pocket Guide · <span class="c">PG-0365</span>, <span class="c">PG-0381</span></span></li>
       <li>“Lost his mind” is an apt description of a flipped lid: <span class="w">The Whole-Brain Child · <span class="c">WBC-0138</span></span></li>
       <li>Your challenge this week: do no harm (mouth closed, hands behind your back), step away and collect yourself, then repair quickly: <span class="w">The Whole-Brain Child · <span class="c">WBC-0192</span>, <span class="c">WBC-0193</span>, <span class="c">WBC-0194</span></span></li>
+      <li>Back to integration: the prefrontal area links the cortex, limbic area, brainstem, body and other people’s signals; flipping your lid is that integration lost for a while: <span class="w">Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0362</span>, <span class="c">PG-0381</span>; Brainstorm · <span class="c">BS-0466</span>, <span class="c">BS-0468</span></span></li>
     </ul>
     <p class="back2"><a href="03-hand.html" data-turn="prev" data-num="3" data-title="The Hand Model">Back to Chapter 3</a></p>
   </section>
@@ -301,6 +292,7 @@
       <li>Challenge: the four-year-old afraid her dad would leave, a flood toward chaos; her dad helped her tell the story: <span class="w">The Whole-Brain Child · <span class="c">WBC-0053</span>, <span class="c">WBC-0074</span>, <span class="c">WBC-0096</span></span></li>
       <li>Your challenge this week: which feeling tips you out, do you tend to flood or shut down, and pause when you’re in a “no” state: <span class="w">The Yes Brain · <span class="c">YB-0184</span>; The Power of Showing Up · <span class="c">PSU-0587</span>; Pocket Guide · <span class="c">PG-0545</span></span></li>
       <li>Bridge: in a reactive state, lots of words don’t land: <span class="w">The Whole-Brain Child · <span class="c">WBC-0363</span></span></li>
+      <li>A note on freeze: still on the outside, revved up inside; <i>The Yes Brain</i> puts it below the window, Siegel’s course and Ogden with fight and flight; a “limp freeze” is the faint: <span class="w">The Yes Brain · <span class="c">YB-0146</span>, <span class="c">YB-0174</span>, <span class="c">YB-0175</span>; Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0383</span>; The Healing Power of Emotion · <span class="c">HPE-1133</span>; The Developing Mind, 2nd edition · <span class="c">DM-1859</span>, <span class="c">DM-1860</span>; Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-1348</span>; The Mindful Therapist · <span class="c">MT-0078</span></span></li>
     </ul>
     <p class="back2"><a href="04-window.html" data-turn="prev" data-num="4" data-title="The Window of Tolerance">Back to Chapter 4</a></p>
   </section>
@@ -401,12 +393,19 @@
       <li>Moods are harder to notice than thoughts; plateaus often work outside awareness, as filters on which peaks come: <span class="w">Comprehensive Course · <span class="c">CC-0305</span>; Aware · <span class="c">AW-0703</span>, <span class="c">AW-0687</span></span></li>
       <li>Siegel borrowed the probability view from physics, where the smallest bits of energy come in degrees of probability, and offers the plane as a working idea, not a final answer: <span class="w">Pocket Guide · <span class="c">PG-0857</span>, <span class="c">PG-0880</span>; Aware · <span class="c">AW-0667</span></span></li>
       <li>In the brain, a plateau is priming: firing that raises the odds that related patterns fire again, so related thoughts, feelings and memories come more easily: <span class="w">The Mindful Therapist · <span class="c">MT-0688</span>; Pocket Guide · <span class="c">PG-0882</span>; The Developing Mind, 3rd ed. supplement · <span class="c">DM3S-0335</span></span></li>
+      <li>Go deeper: four kinds of states from complex systems: attractor, repellor, transition and strange attractor (an infant’s rage): <span class="w">Parenting from the Inside Out · <span class="c">PIO-0793</span>, <span class="c">PIO-0794</span>, <span class="c">PIO-0795</span>, <span class="c">PIO-0796</span>, <span class="c">PIO-0797</span></span></li>
+      <li>Go deeper: drives built in by evolution organize behavior and shape state of mind: comfort and connection, exploring and playing, resources and mastery, sexuality and reproduction: <span class="w">The Mindful Therapist · <span class="c">MT-0715</span>, <span class="c">MT-0716</span>, <span class="c">MT-0717</span>, <span class="c">MT-0718</span>, <span class="c">MT-0719</span></span></li>
+      <li>Words: module, mode and system, the layers that build information into a whole: <span class="w">The Developing Mind · <span class="c">DM-1251</span>, <span class="c">DM-1252</span>, <span class="c">DM-1253</span>, <span class="c">DM-1254</span></span></li>
       <li>Ballroom dancing (which Siegel does) is a high, narrow plateau with a small set of moves; freeform is lower and broader (ballet, jazz, hip hop, anything); getting ready for tennis is a state in which you know what to wear and how to act; plateaus aren’t inherently bad: <span class="w">Comprehensive Course · <span class="c">CC-0303</span></span></li>
       <li>Width is variety: a narrower plateau lets fewer kinds of peaks come: <span class="w">The Mindful Therapist · <span class="c">MT-0689</span>; Aware · <span class="c">AW-0690</span>; Pocket Guide · <span class="c">PG-0856</span></span></li>
       <li>Plateaus help us learn from the past, act efficiently now and prepare for what’s next, as long as they stay flexible: <span class="w">Aware · <span class="c">AW-0691</span></span></li>
       <li>Siegel proposes the plane is the Wheel’s hub, the knowing; peaks and plateaus are points on the rim: <span class="w">Pocket Guide · <span class="c">PG-0877</span>; Aware · <span class="c">AW-0712</span>, <span class="c">AW-0714</span>; The Developing Mind, 3rd ed. supplement · <span class="c">DM3S-0050</span></span></li>
       <li>The hub is often described as empty and full at once; the plane is empty of anything actual and full of possibility: <span class="w">Aware · <span class="c">AW-0711</span>, <span class="c">AW-0713</span></span></li>
       <li>Peaks can rise straight from the plane, where they may be more flexible, perhaps like a beginner’s mind: <span class="w">Pocket Guide · <span class="c">PG-0869</span>; Aware · <span class="c">AW-0693</span></span></li>
+      <li>Go deeper: the drawing’s three directions: probability up, clock-time along, diversity across; a place can be a broad stretch, not a point: <span class="w">Aware · <span class="c">AW-0668</span>, <span class="c">AW-0669</span>, <span class="c">AW-0670</span>, <span class="c">AW-0671</span></span></li>
+      <li>Go deeper: the subplateau, where implicit processes arise and are hardest to notice; the subpeak, where mental activities form; the peak at 100 percent: <span class="w">Pocket Guide · <span class="c">PG-1053</span></span></li>
+      <li>Go deeper: energy moves as changing probabilities, spreads like ripples from a stone in a pond, and observing it changes what is found: <span class="w">Pocket Guide · <span class="c">PG-0833</span>, <span class="c">PG-0834</span>, <span class="c">PG-0835</span>, <span class="c">PG-0836</span></span></li>
+      <li>Go deeper: four ideas from physics: probability, observation (not in dispute; its meaning is), relations and entanglement, and time’s arrow perhaps only for big things; whether attention shapes possibility is a question Siegel explores: <span class="w">Aware · <span class="c">AW-0628</span>, <span class="c">AW-0629</span>, <span class="c">AW-0630</span>, <span class="c">AW-0631</span>, <span class="c">AW-0632</span></span></li>
       <li>What people find in the hub: open, vast, peaceful, clear, spacious, at ease, time disappearing, love, joy, God, infinite, empty and full at once; Siegel first thought it a fluke: <span class="w">Aware · <span class="c">AW-0711</span></span></li>
       <li>Some describe the open plane as wide-open sky or deep ocean: <span class="w">The Mindful Therapist · <span class="c">MT-0705</span></span></li>
       <li>Around 65,000 people have done the Wheel practice with Siegel, across many languages and cultures; people reported these things before he wrote about them: <span class="w">Personality training · <span class="c">TTP-0033</span>; Comprehensive Course · <span class="c">CC-0300</span></span></li>
@@ -417,6 +416,11 @@
       <li>Living as if you’d always just arrived makes everything fresh but very inefficient: <span class="w">Aware · <span class="c">AW-0744</span></span></li>
       <li>A stuck plateau is a prison; loosened by the plane, plateaus become launching pads: <span class="w">Comprehensive Course · <span class="c">CC-0511</span>; Aware · <span class="c">AW-0708</span></span></li>
       <li>Some people are born able to shift out of bad moods easily; Siegel credits his Wheel practice; repeated practice becomes a trait: <span class="w">Pocket Guide · <span class="c">PG-0877</span>; The Mindful Therapist · <span class="c">MT-0689</span></span></li>
+      <li>Go deeper: Blue Man Group’s six mind-sets in pairs (Hero and Innocent, Group Member and Trickster, Scientist and Shaman); shows with all six felt more complete; moving among them is integration: <span class="w">The Mindful Therapist · <span class="c">MT-0727</span>, <span class="c">MT-0728</span>, <span class="c">MT-0729</span>, <span class="c">MT-0730</span>, <span class="c">MT-0731</span>, <span class="c">MT-0732</span>, <span class="c">MT-0733</span></span></li>
+      <li>Go deeper: attention as a loop sweeping from the plane up and back down; proposed link to a sweep of about 40 a second between thalamus and cortex: <span class="w">Aware · <span class="c">AW-0793</span>; The Developing Mind, 3rd ed. supplement · <span class="c">DM3S-0051</span>, <span class="c">DM3S-0054</span></span></li>
+      <li>Go deeper: sweep ratios: 50/50 balanced, 1/99 absorbed in the known, 99/1 mostly knowing, 100/0 pure awareness, 0/100 nonconscious: <span class="w">Aware · <span class="c">AW-0834</span>, <span class="c">AW-0835</span>, <span class="c">AW-0836</span>, <span class="c">AW-0837</span>, <span class="c">AW-0838</span>, <span class="c">AW-0839</span></span></li>
+      <li>Go deeper: four perhaps-equivalent names for the balanced state: a balanced sweep, mindful awareness of the breath, the spoke from hub to rim, the loop linking plane and peak: <span class="w">Aware · <span class="c">AW-0814</span>, <span class="c">AW-0815</span>, <span class="c">AW-0816</span>, <span class="c">AW-0817</span>, <span class="c">AW-0818</span></span></li>
+      <li>Words: sweep, Siegel’s picture of attention as a loop: <span class="w">Aware · <span class="c">AW-0793</span>; The Developing Mind, 3rd ed. supplement · <span class="c">DM3S-0051</span></span></li>
       <li>Challenge: at a party where he knows no one, Siegel’s go-to feeling is worry; he jokes that he scans for fire exits and for people who could harm or protect him: <span class="w">Personality training · <span class="c">TTP-0051</span>, <span class="c">TTP-0052</span></span></li>
       <li>Challenge: driving, we must be primed to brake fast, and some quick peaks must happen without reflection; never do the Wheel while driving: <span class="w">Aware · <span class="c">AW-0694</span>; Comprehensive Course · <span class="c">CC-0299</span></span></li>
       <li>Your challenge this week: the four steps, and asking what a mood or plateau feels like: <span class="w">Pocket Guide · <span class="c">PG-0872</span>; Aware · <span class="c">AW-0698</span></span></li>
@@ -471,6 +475,7 @@
       <li>Challenge, moment 3: Sara, whose love was leaving for a year abroad: a heavy chest and an empty pit, images of being alone and of him with someone new, fear and rejection, the thought she’d never find such a love; after sifting she felt truly felt, and later missed him without fretting: <span class="w">Brainstorm · <span class="c">BS-0904</span>, <span class="c">BS-0924</span>, <span class="c">BS-0936</span></span></li>
       <li>Challenge: how Siegel named it with Sara: intense loss, how painful it was, words that showed he understood: <span class="w">Brainstorm · <span class="c">BS-0910</span>, <span class="c">BS-0925</span></span></li>
       <li>Your challenge this week: the eyes-closed SIFT check-in, which writing can deepen, and the car game: <span class="w">Brainstorm · <span class="c">BS-0183</span>, <span class="c">BS-0189</span>, <span class="c">BS-0190</span>, <span class="c">BS-0191</span>, <span class="c">BS-0192</span>; The Whole-Brain Child · <span class="c">WBC-0307</span></span></li>
+      <li>Back to integration: naming links left-hemisphere words with right-hemisphere feeling and places the feeling in a story: <span class="w">10 Clinical Tools (training manual) · <span class="c">CT-0004</span></span></li>
     </ul>
     <p class="back2"><a href="08-sift.html" data-turn="prev" data-num="8" data-title="SIFT: Name It to Tame It">Back to Chapter 8</a></p>
   </section>
@@ -505,6 +510,9 @@
       <li>Implicit memory keeps us safe by letting us react fast: <span class="w">The Whole-Brain Child · <span class="c">WBC-0218</span></span></li>
       <li>Neurons that fire together wire together; associations: <span class="w">The Whole-Brain Child · <span class="c">WBC-0201</span></span></li>
       <li>Unassembled implicit memory and flashbacks: <span class="w">Pocket Guide · <span class="c">PG-0318</span></span></li>
+      <li>Go deeper: what makes retrieval likelier: associations, the theme or gist, the phase of life, and the setting and state of mind at storing and at recall; Siegel’s memory surfaced when he became a new father: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0054</span>, <span class="c">PIO-0055</span>, <span class="c">PIO-0056</span>, <span class="c">PIO-0057</span>, <span class="c">PIO-0058</span></span></li>
+      <li>Go deeper: brain parts of implicit memory, intact at birth and maturing: amygdala and limbic areas (emotion), basal ganglia and motor cortex (behavior), perceptual cortices (perception), body-mapping areas mostly on the right (body): <span class="w">The Developing Mind · <span class="c">DM-0464</span>, <span class="c">DM-0465</span>, <span class="c">DM-0466</span>, <span class="c">DM-0467</span>, <span class="c">DM-0468</span></span></li>
+      <li>Go deeper: explicit memory can fail while implicit memory works: childhood amnesia, divided attention, hypnosis, tranquilizers and anesthesia, brain injury: <span class="w">The Developing Mind · <span class="c">DM-0559</span>, <span class="c">DM-0560</span>, <span class="c">DM-0561</span>, <span class="c">DM-0562</span>, <span class="c">DM-0563</span>, <span class="c">DM-0564</span></span></li>
       <li>The hippocampus gathers images, emotions and sensations into an assembled picture of explicit memory: <span class="w">The Whole-Brain Child · <span class="c">WBC-0230</span>; The Healing Power of Emotion · <span class="c">HPE-0963</span></span></li>
       <li>The hippocampus comes online in the second year of life, when explicit memory begins: <span class="w">Pocket Guide · <span class="c">PG-0896</span></span></li>
       <li>In the first eighteen months, infants encode only implicitly: sounds of home, hunger, the bliss of warm milk: <span class="w">The Whole-Brain Child · <span class="c">WBC-0212</span></span></li>
@@ -514,12 +522,19 @@
       <li>Without attention, or with too much stress hormone, experience is stored only implicitly: <span class="w">The Developing Mind, 3rd ed. · <span class="c">DM3S-0370</span>, <span class="c">DM3S-0181</span></span></li>
       <li>Cortical consolidation lets memories be recalled without the hippocampus; it may be an outcome of sleep and dreaming: <span class="w">The Developing Mind, 3rd ed. · <span class="c">DM3S-0077</span>, <span class="c">DM3S-0369</span>, <span class="c">DM3S-0160</span></span></li>
       <li>Every recall rebuilds a memory a little, so people remember the same events differently: <span class="w">The Whole-Brain Child · <span class="c">WBC-0204</span>, <span class="c">WBC-0205</span></span></li>
+      <li>Go deeper: sensory memory for a quarter to half a second, working memory for about half a minute unless rehearsed, then long-term memory, then cortical consolidation: <span class="w">The Developing Mind · <span class="c">DM-0541</span>, <span class="c">DM-0542</span>, <span class="c">DM-0543</span>, <span class="c">DM-0547</span>, <span class="c">DM-0552</span></span></li>
+      <li>Go deeper: two myths: memory is not a file cabinet (it works by association) and not a photocopier (recall alters it): <span class="w">The Whole-Brain Child · <span class="c">WBC-0198</span>, <span class="c">WBC-0199</span>, <span class="c">WBC-0201</span>, <span class="c">WBC-0204</span></span></li>
+      <li>Go deeper: encoding, storage and retrieval; there is no storage closet in the brain; retrieval is similar to, never identical with, the original: <span class="w">The Developing Mind · <span class="c">DM-0425</span>, <span class="c">DM-0426</span>, <span class="c">DM-0427</span>, <span class="c">DM-0428</span>; Pocket Guide · <span class="c">PG-0883</span>, <span class="c">PG-0884</span>, <span class="c">PG-0885</span>, <span class="c">PG-0886</span></span></li>
+      <li>Go deeper: one Eiffel Tower memory links semantic, autobiographical, somatic, perceptual, emotional and behavioral layers: <span class="w">The Developing Mind · <span class="c">DM-0444</span>, <span class="c">DM-0445</span>, <span class="c">DM-0446</span>, <span class="c">DM-0447</span>, <span class="c">DM-0448</span>, <span class="c">DM-0449</span>, <span class="c">DM-0450</span></span></li>
+      <li>Go deeper: forms of recall: a perceptual image, the words and their meaning, or a feeling such as hunger: <span class="w">The Developing Mind · <span class="c">DM-0435</span>, <span class="c">DM-0436</span>, <span class="c">DM-0437</span>, <span class="c">DM-0438</span></span></li>
+      <li>Go deeper: autonoetic (self-knowing) awareness and mental time travel, built by prefrontal layers: integrating, executive functions (attention, flexibility, goals, impulses, complex information, planning) and self-reflection and social understanding: <span class="w">The Developing Mind · <span class="c">DM-0572</span>, <span class="c">DM-0573</span>, <span class="c">DM-0574</span>, <span class="c">DM-0575</span>, <span class="c">DM-0361</span>, <span class="c">DM-0362</span>, <span class="c">DM-0363</span>, <span class="c">DM-0364</span>, <span class="c">DM-0365</span>, <span class="c">DM-0366</span>, <span class="c">DM-0367</span>; The Developing Mind, 3rd ed. · <span class="c">DM3S-0134</span></span></li>
       <li>Extra: the remote of the mind (play, pause, fast-forward, rewind), and Eli’s Pinewood Derby story, from the knife accident to the car called Fear Factor: <span class="w">The Whole-Brain Child · <span class="c">WBC-0241</span>, <span class="c">WBC-0242</span>, <span class="c">WBC-0245</span>, <span class="c">WBC-0246</span>, <span class="c">WBC-0247</span>, <span class="c">WBC-0248</span>, <span class="c">WBC-0249</span>, <span class="c">WBC-0250</span></span></li>
       <li>Mental models come from repeated experiences and are part of implicit memory: <span class="w">The Developing Mind, 3rd ed. · <span class="c">DM3S-0068</span>; The Whole-Brain Child · <span class="c">WBC-0214</span>; Parenting from the Inside Out · <span class="c">PIO-0192</span></span></li>
       <li>Mental models reinforce themselves by biasing what we perceive: <span class="w">Pocket Guide · <span class="c">PG-0895</span></span></li>
       <li>Gum after ballet once, and a four-year-old expects gum after every class: <span class="w">The Whole-Brain Child · <span class="c">WBC-0202</span></span></li>
       <li>The brain readies itself for what comes next from what came before: <span class="w">The Whole-Brain Child · <span class="c">WBC-0203</span></span></li>
       <li>What we perceive is built from current input plus past memory and mental models (top-down): <span class="w">The Developing Mind, 3rd ed. · <span class="c">DM3S-0228</span>, <span class="c">DM3S-0356</span></span></li>
+      <li>Go deeper: three tides in memory: emotion, state of mind and anticipation: <span class="w">Comprehensive Course · <span class="c">CC-0458</span></span></li>
       <li>Extra: talk to your brain (thank it, remind it what’s different now, breathe the butterflies out, think about the good parts) and the code phrase “Kill the butterflies”: <span class="w">The Whole-Brain Child · <span class="c">WBC-0220</span>, <span class="c">WBC-0221</span>, <span class="c">WBC-0222</span>, <span class="c">WBC-0223</span>, <span class="c">WBC-0224</span></span></li>
       <li>The research moment: a one-year-old, a short separation, and what happens at reunion: <span class="w">The Developing Mind · <span class="c">DM-0772</span>, <span class="c">DM-0774</span>; Brainstorm · <span class="c">BS-0634</span></span></li>
       <li>Studying attachment can stir feelings without memories; be kind and spacious with yourself: <span class="w">Comprehensive Course · <span class="c">CC-0182</span></span></li>
@@ -541,12 +556,25 @@
       <li>A long, tangled, still-angry story drifting from the question (preoccupied): <span class="w">The Developing Mind, 3rd ed. · <span class="c">DM3S-0091</span></span></li>
       <li>A coherent story: the always-angry mother; clear about hard times, compassion for the parent, details, moving between memory and meaning: <span class="w">The Power of Showing Up · <span class="c">PSU-0219</span>, <span class="c">PSU-0221</span>, <span class="c">PSU-0222</span>, <span class="c">PSU-0223</span>, <span class="c">PSU-0224</span>, <span class="c">PSU-0225</span></span></li>
       <li>The parent’s interview predicts the baby’s attachment better than observed parenting behavior (the transmission gap): <span class="w">The Developing Mind · <span class="c">DM-0812</span></span></li>
+      <li>Go deeper: the COHERENCE qualities of a story that makes sense: connected, open, harmonious, engaged, receptive, emergent, noetic, compassionate, empathic: <span class="w">Pocket Guide · <span class="c">PG-0238</span>, <span class="c">PG-0491</span>, <span class="c">PG-1170</span></span></li>
+      <li>Go deeper: coherence lies at the heart of the FACES flow; its qualities are also how the hub feels: <span class="w">The Healing Power of Emotion · <span class="c">HPE-0024</span>, <span class="c">HPE-0882</span>; The Mindful Therapist · <span class="c">MT-0392</span></span></li>
+      <li>Go deeper: the order differs: most lists put engaged before emergent; one has emergent before engaged: <span class="w">Pocket Guide · <span class="c">PG-0491</span>, <span class="c">PG-1170</span></span></li>
+      <li>Go deeper: general periods, general knowledge and specific events; dismissing adults seem to lack the specific relationship events: <span class="w">The Developing Mind · <span class="c">DM-0940</span>, <span class="c">DM-0941</span>, <span class="c">DM-0942</span>, <span class="c">DM-0943</span></span></li>
+      <li>Go deeper: two sources of continuity in a story: mental models shape its themes, and the way of narrating is consistent and tied to early attachment: <span class="w">The Developing Mind · <span class="c">DM-0720</span>, <span class="c">DM-0721</span>, <span class="c">DM-0722</span></span></li>
       <li>Earned security, which could also be called learned security: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0474</span>; Brainstorm · <span class="c">BS-0661</span></span></li>
       <li>Many secure adults had imperfect parents who met their needs most of the time; others earned security by making sense of their past: <span class="w">The Power of Showing Up · <span class="c">PSU-0226</span></span></li>
       <li>People move from insecure childhood attachment to secure adult status as their life story grows more coherent: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0475</span></span></li>
       <li>Making sense happens through reflection or through relationships: <span class="w">The Power of Showing Up · <span class="c">PSU-0227</span>; Parenting from the Inside Out · <span class="c">PIO-0477</span></span></li>
       <li>Adults with hard childhoods can raise children who feel just as loved and secure: <span class="w">The Whole-Brain Child · <span class="c">WBC-0400</span>; Brainstorm · <span class="c">BS-0663</span></span></li>
       <li>Gail: her father’s drinking, her mother’s death at fifteen, therapy in her twenties, and being a safe harbor for Steven: <span class="w">Brainstorm · <span class="c">BS-0652</span>, <span class="c">BS-0653</span>, <span class="c">BS-0655</span>, <span class="c">BS-0660</span>, <span class="c">BS-0662</span></span></li>
+      <li>Go deeper: OWN: observe, witness, narrate, even a line about the breath: <span class="w">Aware · <span class="c">AW-0104</span>, <span class="c">AW-0105</span>, <span class="c">AW-0106</span>, <span class="c">AW-0107</span></span></li>
+      <li>Go deeper: what memory talk teaches a child: accessing memory, sharing recollections, “your experience matters to me”; sharing what you remember of a book helps too: <span class="w">Comprehensive Course · <span class="c">CC-0443</span>, <span class="c">CC-0444</span>, <span class="c">CC-0445</span>, <span class="c">CC-0446</span></span></li>
+      <li>Go deeper: levels of story: the culture’s master narrative, family and friends, and the story inside the body: <span class="w">Personality training · <span class="c">TTP-0049</span></span></li>
+      <li>Go deeper: seven findings about stories: universal, lifelong, perhaps uniquely human, sequencing and calming, social and personal, perhaps aiding consolidation, left and right sides each contributing: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0184</span>, <span class="c">PIO-0185</span>, <span class="c">PIO-0186</span>, <span class="c">PIO-0187</span>, <span class="c">PIO-0188</span>, <span class="c">PIO-0189</span>, <span class="c">PIO-0190</span>, <span class="c">PIO-0191</span></span></li>
+      <li>Go deeper: Bruner’s paradigmatic and narrative modes of thought: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0201</span>, <span class="c">PIO-0202</span>, <span class="c">PIO-0203</span></span></li>
+      <li>Go deeper: a story’s elements: the teller’s perspective, characters’ actions and minds, conflict and resolution; fictional, schematic and factual stories from early on, often blended: <span class="w">The Developing Mind · <span class="c">DM-0701</span>, <span class="c">DM-0702</span>, <span class="c">DM-0703</span>, <span class="c">DM-0704</span>, <span class="c">DM-0705</span></span></li>
+      <li>Go deeper: story shows up as told stories, lived patterns and inner life: <span class="w">The Developing Mind · <span class="c">DM-0707</span>, <span class="c">DM-0708</span>, <span class="c">DM-0709</span>, <span class="c">DM-0710</span></span></li>
+      <li>Go deeper: why Siegel takes people’s own accounts seriously: an inside view, wide resonance, evidence of lasting change: <span class="w">Personality and Wholeness in Therapy · <span class="c">PWT-0222</span>, <span class="c">PWT-0223</span>, <span class="c">PWT-0224</span>, <span class="c">PWT-0225</span></span></li>
       <li>Extra: the song Siegel sang to his children before birth, and how they responded in their first week: <span class="w">The Whole-Brain Child · <span class="c">WBC-0211</span>; Comprehensive Course · <span class="c">CC-0434</span></span></li>
       <li>Challenge, moment 1: Katie’s preschool mornings, and her dad retelling the sick day, then a book of it: <span class="w">The Whole-Brain Child · <span class="c">WBC-0053</span>, <span class="c">WBC-0095</span>, <span class="c">WBC-0096</span>, <span class="c">WBC-0097</span></span></li>
       <li>Challenge: cheering up and moving on, or hoping a child forgets, leaves the feelings unprocessed: <span class="w">The Whole-Brain Child · <span class="c">WBC-0021</span>, <span class="c">WBC-0229</span></span></li>
@@ -554,7 +582,13 @@
       <li>Challenge, moment 3: the missing Lego piece; check hungry, angry, lonely, tired first, and don’t force a link to the past: <span class="w">The Whole-Brain Child · <span class="c">WBC-0235</span>, <span class="c">WBC-0240</span></span></li>
       <li>Challenge, moment 4: Mary and the shoe shopping, opened up by her son’s question: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0046</span>, <span class="c">PIO-0047</span>, <span class="c">PIO-0096</span></span></li>
       <li>Back to 8:00: ask whether the reaction makes sense, and if not, what it reminds you of: <span class="w">The Whole-Brain Child · <span class="c">WBC-0263</span>, <span class="c">WBC-0264</span></span></li>
+      <li>Go deeper: entering the low road step by step: an irritated face shifts the state, links to old faces, stirs unresolved issues, implicit memory floods in as now, a sudden shift into fog or rage, flexible thinking shuts off: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0603</span>, <span class="c">PIO-0604</span>, <span class="c">PIO-0605</span>, <span class="c">PIO-0606</span>, <span class="c">PIO-0607</span>, <span class="c">PIO-0608</span>, <span class="c">PIO-0609</span></span></li>
       <li>Your challenge this week: journal the moments your feelings heat up, just noticing; and the high point, low point and kind act at dinner: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0099</span>; The Whole-Brain Child · <span class="c">WBC-0256</span></span></li>
+      <li>Nonsecure: Siegel’s made-up word for what a less-than-optimal relationship leaves, so no one hears “I am an insecure person”: <span class="w">Attachment, Trauma and Temperament training · <span class="c">TTP-0025</span></span></li>
+      <li>Words: encoding, storage and retrieval; working memory: <span class="w">The Developing Mind · <span class="c">DM-0425</span>, <span class="c">DM-0543</span></span></li>
+      <li>Words: engram, the initial imprint of an experience; mental time travel and autonoetic awareness: <span class="w">The Developing Mind, 3rd ed. · <span class="c">DM3S-0175</span>, <span class="c">DM3S-0134</span></span></li>
+      <li>Words: the COHERENCE qualities; OWN; memory talk: <span class="w">Pocket Guide · <span class="c">PG-0491</span>; Aware · <span class="c">AW-0104</span>; Comprehensive Course · <span class="c">CC-0443</span></span></li>
+      <li>Back to integration: the hippocampus assembles implicit pieces into explicit memory; narrative integration links past, present and future: <span class="w">Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0316</span>, <span class="c">PG-0320</span>; The Healing Power of Emotion · <span class="c">HPE-0963</span>, <span class="c">HPE-0964</span></span></li>
     </ul>
     <p class="back2"><a href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Back to Chapter 9</a></p>
   </section>
@@ -588,10 +622,13 @@
       <li>Go deeper: secure attachment grows from consistent, attuned, contingent communication, especially when a child is upset: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0389</span></span></li>
       <li>Go deeper: contingent communication: a signal noticed, understood and answered in time: <span class="w">The Developing Mind, 3rd ed. · <span class="c">DM3S-0157</span></span></li>
       <li>Go deeper: safe harbor and launching pad: <span class="w">Brainstorm · <span class="c">BS-0612</span>; Parenting from the Inside Out · <span class="c">PIO-0396</span></span></li>
+      <li>Go deeper: elements of secure attachment and of any growth-promoting relationship: emotional attunement, reflective dialogue, co-constructing the story, memory talk, repair of disruptions: <span class="w">The Developing Mind, 2nd ed. · <span class="c">DM-2176</span>, <span class="c">DM-2177</span>, <span class="c">DM-2178</span>, <span class="c">DM-2179</span>, <span class="c">DM-2180</span>, <span class="c">DM-2181</span></span></li>
+      <li>Go deeper: P-E-A-C-E for a child in distress: presence (including space), engagement, affection, calm, empathy: <span class="w">The Power of Showing Up · <span class="c">PSU-0559</span>, <span class="c">PSU-0560</span>, <span class="c">PSU-0561</span>, <span class="c">PSU-0570</span>, <span class="c">PSU-0571</span>, <span class="c">PSU-0574</span></span></li>
       <li>Feeling felt: you can tell someone has taken you into their mind, and two become a “we”: <span class="w">The Mindful Therapist · <span class="c">MT-0217</span></span></li>
       <li>PART: present, attune, resonate, trust: <span class="w">Brainstorm · <span class="c">BS-0821</span>, <span class="c">BS-0822</span>, <span class="c">BS-0823</span>, <span class="c">BS-0824</span>, <span class="c">BS-0825</span></span></li>
       <li>Go deeper: resonance links two people into one whole, like two strings, and goes past understanding: <span class="w">The Mindful Therapist · <span class="c">MT-0216</span>, <span class="c">MT-0218</span></span></li>
       <li>Go deeper: PART runs both ways across generations: <span class="w">Brainstorm · <span class="c">BS-0826</span></span></li>
+      <li>Go deeper: why sensing other minds matters: anticipating others, detecting deception, shared danger signals, parents sensing needs, the bond, and a child borrowing the parent’s mature states to organize its own: <span class="w">The Developing Mind, 2nd ed. · <span class="c">DM-1181</span>, <span class="c">DM-1182</span>, <span class="c">DM-1183</span>, <span class="c">DM-1184</span>, <span class="c">DM-1185</span>, <span class="c">DM-1186</span>, <span class="c">DM-1187</span></span></li>
       <li>A rupture is a break in any part of PART: <span class="w">Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0129</span></span></li>
       <li>Missing each other through distraction or misunderstanding is common, perhaps the norm: <span class="w">The Developing Mind, 2nd ed. · <span class="c">DM-1834</span></span></li>
       <li>Disconnection feels bad and reconnection feels good: <span class="w">Brainstorm · <span class="c">BS-0261</span></span></li>
@@ -600,6 +637,7 @@
       <li>Signs of a rupture on the child’s side: looking away, a change in voice, pulling back; withdrawal or aggression: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0735</span>, <span class="c">PIO-0736</span>, <span class="c">PIO-0737</span>, <span class="c">PIO-0738</span></span></li>
       <li>Go deeper: a rupture can feel like a threat to survival; leaning on others to stay steady continues into adulthood: <span class="w">Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0150</span>; Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0719</span></span></li>
       <li>Go deeper: the natural back and forth between closeness and time alone: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0706</span></span></li>
+      <li>Go deeper: connection and repair in each nonsecure pattern: avoidant, no repair; ambivalent, overstimulating repair; disorganized, terror without repair: <span class="w">The Developing Mind, 2nd ed. · <span class="c">DM-1029</span>, <span class="c">DM-1030</span>, <span class="c">DM-1031</span>, <span class="c">DM-1032</span></span></li>
       <li>Extra, the half-second face: a mother’s angry face for under half a second, the baby’s hands up and turning away, her coaxing, and his smile within 30 to 40 seconds; researchers needed several viewings: <span class="w">The Healing Power of Emotion · <span class="c">HPE-0540</span></span></li>
       <li>Extra, the half-second face: he feels threatened without knowing why, and safe again when she smiles: <span class="w">The Healing Power of Emotion · <span class="c">HPE-0541</span></span></li>
       <li>Extra, the half-second face: his whole body shifted together; she repaired without necessarily knowing her face had changed: <span class="w">The Healing Power of Emotion · <span class="c">HPE-0542</span>, <span class="c">HPE-0543</span></span></li>
@@ -613,6 +651,7 @@
       <li>Repeated unrepaired ruptures wear trust down: <span class="w">Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0692</span></span></li>
       <li>Go deeper: repair inside yourself first; after a rupture we go on automatic pilot: <span class="w">The Power of Showing Up · <span class="c">PSU-0351</span>; Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0717</span></span></li>
       <li>Go deeper: if repair keeps failing, build the hub of the Wheel of Awareness first: <span class="w">Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0723</span></span></li>
+      <li>Go deeper: reflecting on your own felt safety through your attachment history: avoidant, ambivalent, disorganized: <span class="w">The Power of Showing Up · <span class="c">PSU-0366</span>, <span class="c">PSU-0367</span>, <span class="c">PSU-0368</span>, <span class="c">PSU-0369</span></span></li>
       <li>Repair takes acknowledging what happened and reconnecting: <span class="w">Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0705</span></span></li>
       <li>Not your fault, but your responsibility: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0696</span>; Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0386</span>, <span class="c">PG-0716</span></span></li>
       <li>What gets in the way: shame, stubbornness and pride, defensive blaming, self-blame: <span class="w">Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0704</span>, <span class="c">PG-0707</span>, <span class="c">PG-0708</span>, <span class="c">PG-0711</span>, <span class="c">PG-0690</span></span></li>
@@ -643,6 +682,9 @@
       <li>Challenge, moment 4: Siegel tells his son to get his own apartment, reflects, apologizes, and they stay closely connected: <span class="w">Brainstorm · <span class="c">BS-1009</span>, <span class="c">BS-1012</span>, <span class="c">BS-1018</span></span></li>
       <li>Back to 8:20: Siegel named his son’s part only after apologizing and listening: <span class="w">Parenting from the Inside Out · <span class="c">PIO-0777</span>, <span class="c">PIO-0757</span></span></li>
       <li>Your challenge this week: identify a rupture, check timing, say you’d like to reconnect, explore their side first, use I-statements; you can’t control their response: <span class="w">Brainstorm · <span class="c">BS-0830</span>, <span class="c">BS-0831</span>, <span class="c">BS-0832</span>, <span class="c">BS-0833</span>, <span class="c">BS-0834</span>, <span class="c">BS-0835</span>; Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0147</span>, <span class="c">CC-0148</span></span></li>
+      <li>Words: P-E-A-C-E; reflective dialogue; memory talk: <span class="w">The Power of Showing Up · <span class="c">PSU-0559</span>; The Developing Mind, 2nd ed. · <span class="c">DM-2178</span>, <span class="c">DM-2180</span></span></li>
+      <li>Words: nonsecure, Siegel’s made-up word: <span class="w">Personality training · <span class="c">TTP-0025</span></span></li>
+      <li>Back to integration: each person is honored as different and linked; repair re-establishes attuned connection and can leave two people closer: <span class="w">Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0583</span>, <span class="c">PG-0689</span>; Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0144</span></span></li>
     </ul>
     <p class="back2"><a href="10-repair.html" data-turn="prev" data-num="10" data-title="Rupture and Repair">Back to Chapter 10</a></p>
   </section>
@@ -1204,6 +1246,7 @@
       <li>The Refrigerator Sheet for the fridge: <span class="w">The Yes Brain · <span class="c">YB-0103</span></span></li>
       <li>Professional help can widen a child’s window: <span class="w">The Yes Brain · <span class="c">YB-0129</span></span></li>
       <li>Bedtime with more connection and time to wind down: <span class="w">The Yes Brain · <span class="c">YB-0278</span>, <span class="c">YB-0279</span></span></li>
+      <li>A note on freeze: still on the outside, revved up inside; <i>The Yes Brain</i> puts it below the window, Siegel’s course and Ogden with fight and flight; a “limp freeze” is the faint: <span class="w">The Yes Brain · <span class="c">YB-0146</span>, <span class="c">YB-0174</span>, <span class="c">YB-0175</span>; Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0383</span>; The Healing Power of Emotion · <span class="c">HPE-1133</span>; The Developing Mind, 2nd edition · <span class="c">DM-1859</span>, <span class="c">DM-1860</span>; Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-1348</span>; The Mindful Therapist · <span class="c">MT-0078</span></span></li>
     </ul>
     <p class="back2"><a href="18-yes-brain.html" data-turn="prev" data-num="18" data-title="The Yes Brain">Back to Chapter 18</a></p>
   </section>
@@ -1335,6 +1378,8 @@
       <li>Challenge: limp like a noodle: <span class="w">The Yes Brain · <span class="c">YB-0298</span>, <span class="c">YB-0170</span></span></li>
       <li>Challenge: the No/Yes exercise: <span class="w">The Yes Brain · <span class="c">YB-0010</span>, <span class="c">YB-0012</span>, <span class="c">YB-0013</span>, <span class="c">YB-0015</span></span></li>
       <li>Your week: the body scan of the Wheel of Awareness, in order, a few to about fifteen seconds per area: <span class="w">Aware · <span class="c">AW-0240</span>, <span class="c">AW-0241</span>, <span class="c">AW-0247</span>, <span class="c">AW-0248</span>, <span class="c">AW-0249</span>, <span class="c">AW-0250</span>, <span class="c">AW-0251</span>, <span class="c">AW-0252</span>, <span class="c">AW-0253</span>, <span class="c">AW-0254</span>, <span class="c">AW-0255</span>, <span class="c">AW-0256</span>, <span class="c">AW-0257</span></span></li>
+      <li>A note on freeze: still on the outside, revved up inside; <i>The Yes Brain</i> puts it below the window, Siegel’s course and Ogden with fight and flight; a “limp freeze” is the faint: <span class="w">The Yes Brain · <span class="c">YB-0146</span>, <span class="c">YB-0174</span>, <span class="c">YB-0175</span>; Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0383</span>; The Healing Power of Emotion · <span class="c">HPE-1133</span>; The Developing Mind, 2nd edition · <span class="c">DM-1859</span>, <span class="c">DM-1860</span>; Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-1348</span>; The Mindful Therapist · <span class="c">MT-0078</span></span></li>
+      <li>Back to integration: linking body signals up into awareness is vertical integration, an opening to the body’s signals rather than thinking about them: <span class="w">Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-0312</span>, <span class="c">PG-0402</span>; Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0393</span></span></li>
     </ul>
   </section>
   <section id="ch21" aria-labelledby="ch21-h">
@@ -1417,6 +1462,7 @@
       <li>The three big ideas and the three qualities of wholeness: <span class="w">Personality and Wholeness in Therapy · <span class="c">PWT-0061</span>, <span class="c">PWT-0076</span>, <span class="c">PWT-0136</span></span></li>
       <li>Your week: be curious about where you and others lead from: <span class="w">Personality and Wholeness in Therapy · <span class="c">PWT-1373</span></span></li>
       <li>PDP took about 20 years to develop: <span class="w">Attachment, Trauma and Temperament training · <span class="c">TTP-0180</span></span></li>
+      <li>The pattern figures come from different informal surveys asking different questions (a main pattern at all, or just one): <span class="w">Personality and Wholeness in Therapy · <span class="c">PWT-0485</span>; Attachment, Trauma and Temperament training · <span class="c">TTP-0056</span>, <span class="c">TTP-0079</span>, <span class="c">TTP-0081</span></span></li>
     </ul>
     <p class="back2"><a href="21-temperament.html" data-turn="prev" data-num="21" data-title="Temperament, Attachment and Personality">Back to Chapter 21</a></p>
   </section>
@@ -1610,6 +1656,7 @@
       <li>Challenge: Anne, grief held in the heart: <span class="w">Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0404</span>, <span class="c">CC-0407</span>, <span class="c">CC-0409</span></span></li>
       <li>Challenge: Teresa, trust before the Wheel: <span class="w">Aware · <span class="c">AW-0060</span>, <span class="c">AW-0061</span>, <span class="c">AW-0954</span></span></li>
       <li>Back to the bench: in reactive moments, nonverbal presence over many words; don't force talk: <span class="w">Whole-Brain Child · <span class="c">WBC-0363</span>, <span class="c">WBC-0077</span>, <span class="c">WBC-0089</span>, <span class="c">WBC-0471</span></span></li>
+      <li>A note on freeze: still on the outside, revved up inside; <i>The Yes Brain</i> puts it below the window, Siegel’s course and Ogden with fight and flight; a “limp freeze” is the faint: <span class="w">The Yes Brain · <span class="c">YB-0146</span>, <span class="c">YB-0174</span>, <span class="c">YB-0175</span>; Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0383</span>; The Healing Power of Emotion · <span class="c">HPE-1133</span>; The Developing Mind, 2nd edition · <span class="c">DM-1859</span>, <span class="c">DM-1860</span>; Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-1348</span>; The Mindful Therapist · <span class="c">MT-0078</span></span></li>
     </ul>
     <p class="back2"><a href="24-hard-things.html" data-turn="prev" data-num="24" data-title="When Hard Things Happen">Back to Chapter 24</a></p>
   </section>
@@ -2103,6 +2150,8 @@
       <li>Challenge, the caregiver, again: <span class="w">Personality training · <span class="c">TTP-0147</span>, <span class="c">TTP-0148</span>, <span class="c">TTP-0150</span></span></li>
       <li>Back to your client and your next session: hold the map silently or openly; own room or borrowed; one growth edge and one “yes, and”: <span class="w">Personality training · <span class="c">TTP-0111</span>, <span class="c">TTP-0101</span>, <span class="c">TTP-0117</span>; Personality and Wholeness in Therapy · <span class="c">PWT-1381</span></span></li>
       <li>Words: temperament as sensitivity and intensity; “stance,” not “style”; “nonsecure”; the baseline pattern; the Big Five: <span class="w">Personality training · <span class="c">TTP-0019</span>, <span class="c">TTP-0024</span>, <span class="c">TTP-0025</span>; Personality and Wholeness in Therapy · <span class="c">PWT-0126</span>, <span class="c">PWT-0039</span>, <span class="c">PWT-0046</span></span></li>
+      <li>Chapter 21’s figure: about 85% of over 2,000 people found a main pattern: <span class="w">Personality and Wholeness in Therapy · <span class="c">PWT-0485</span></span></li>
+      <li>The pattern figures come from different informal surveys asking different questions (a main pattern at all, or just one): <span class="w">Personality and Wholeness in Therapy · <span class="c">PWT-0485</span>; Attachment, Trauma and Temperament training · <span class="c">TTP-0056</span>, <span class="c">TTP-0079</span>, <span class="c">TTP-0081</span></span></li>
     </ul>
   </section>
 
@@ -2212,6 +2261,7 @@
       <li>Back to Ellen: What Hill resisted with Ellen: calming advice, smiling along, being swept in; regulate first; up-regulated clients can deceive; self-right: <span class="w">Interpersonal Neurobiology and Clinical Practice · <span class="c">IPCP-0823</span>, <span class="c">IPCP-0813</span>, <span class="c">IPCP-0824</span>, <span class="c">IPCP-0818</span></span></li>
       <li>Your next session: Open each session present-centered; your heart and attention as information; self-right and regulate first; repair when you miss: <span class="w">Interpersonal Neurobiology and Clinical Practice · <span class="c">IPCP-1048</span>, <span class="c">IPCP-0818</span>, <span class="c">IPCP-0813</span>, <span class="c">IPCP-1183</span>, <span class="c">IPCP-0212</span>; The Healing Power of Emotion · <span class="c">HPE-0749</span>, <span class="c">HPE-0755</span>, <span class="c">HPE-0768</span></span></li>
       <li>Written for the book: the session moment with Ellen as your opening and its four replies, the three hellos, the two floors with their glass figures, the place of each time scale on the timeline, the duet’s sounds and timing, the PACE lines, the lenses on John’s moment beyond Hughes’s own, and the session framing of the challenge moments; what they teach comes from the books above: <span class="w">Interpersonal Neurobiology and Clinical Practice · <span class="c">IPCP-0822</span>, <span class="c">IPCP-0165</span>, <span class="c">IPCP-1181</span>; The Healing Power of Emotion · <span class="c">HPE-0390</span>, <span class="c">HPE-0555</span></span></li>
+      <li>Nonsecure: Siegel’s made-up word for what a less-than-optimal relationship leaves, so no one hears “I am an insecure person”: <span class="w">Attachment, Trauma and Temperament training · <span class="c">TTP-0025</span></span></li>
     </ul>
   </section>
   <section id="ch32" aria-labelledby="ch32-h">
@@ -2340,6 +2390,7 @@
       <li>Back to Marcia: Notes on the four first replies: <span class="w">The Healing Power of Emotion · <span class="c">HPE-1114</span>, <span class="c">HPE-0310</span>, <span class="c">HPE-1243</span>, <span class="c">HPE-1244</span></span></li>
       <li>Your next session: Notice your own arousal, breathe and wait; the five building blocks; sensation until it settles; safe but not too safe: <span class="w">Interpersonal Neurobiology and Clinical Practice · <span class="c">IPCP-0596</span>, <span class="c">IPCP-0951</span>; The Healing Power of Emotion · <span class="c">HPE-1246</span>, <span class="c">HPE-1240</span></span></li>
       <li>Written for the book: the three floors of deep time, the lift, the stairs and the lookout are this book’s picture of Porges’s theory; the session framing of the cases and Marcia’s four first replies are written for the book, while what they teach comes from the database.</li>
+      <li>A note on freeze: still on the outside, revved up inside; <i>The Yes Brain</i> puts it below the window, Siegel’s course and Ogden with fight and flight; a “limp freeze” is the faint: <span class="w">The Yes Brain · <span class="c">YB-0146</span>, <span class="c">YB-0174</span>, <span class="c">YB-0175</span>; Comprehensive Course in Interpersonal Neurobiology · <span class="c">CC-0383</span>; The Healing Power of Emotion · <span class="c">HPE-1133</span>; The Developing Mind, 2nd edition · <span class="c">DM-1859</span>, <span class="c">DM-1860</span>; Pocket Guide to Interpersonal Neurobiology · <span class="c">PG-1348</span>; The Mindful Therapist · <span class="c">MT-0078</span></span></li>
     </ul>
   </section>
 
@@ -2430,6 +2481,7 @@
       <li>Your next session: track the cycle, the second before the anger, turn and tell; Solomon’s between-session notebook: <span class="w">The Healing Power of Emotion · <span class="c">HPE-1448</span>, <span class="c">HPE-1463</span>, <span class="c">HPE-1460</span>, <span class="c">HPE-1374</span></span></li>
       <li>The bridge: interdependence with differentiation: <span class="w">The Healing Power of Emotion · <span class="c">HPE-1376</span></span></li>
       <li>Written for the book: the session moment with James and Sarah as your opening and its four replies; the office, the dance floor, the glass floor, the music and its sounds, the footprints, the old faces, the gauge and the scanner; the replay; the couple who “know their windows”; which stage each challenge case outside Johnson’s own fits; what they teach comes from the books above: <span class="w">The Healing Power of Emotion · <span class="c">HPE-1398</span>, <span class="c">HPE-1399</span>, <span class="c">HPE-1447</span></span></li>
+      <li>Nonsecure: Siegel’s made-up word for what a less-than-optimal relationship leaves, so no one hears “I am an insecure person”: <span class="w">Attachment, Trauma and Temperament training · <span class="c">TTP-0025</span></span></li>
     </ul>
   </section>
 
@@ -2570,5 +2622,115 @@
   </div>
 </main>
 </div>
+<script>
+/* Sources sections that open on a tap (review Fix 5, 2026-12-14). Each <section id> in .srcs gets its title as a button and
+   its lines in a .sb box that opens and closes; opening one closes the others, and the tapped title stays where it was.
+   A link to sources.html#ch14, or to any id inside a section (#cat-beyond), opens that section and goes to it.
+   "Open every section" opens them all (for searching or printing). Nothing is kept. A new chapter section needs nothing
+   extra: any <section id> with an <h2> folds the same way. */
+(() => {
+  const main = document.querySelector('.srcs');
+  if (!main) return;
+  const secs = [...main.querySelectorAll(':scope > section[id]')];
+  if (!secs.length) return;
+  const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+  const parts = new Map();
+
+  for (const s of secs) {
+    const h = s.querySelector(':scope > h2');
+    if (!h) continue;
+    const body = document.createElement('div');
+    body.className = 'sb';
+    body.id = s.id + '-b';
+    while (h.nextSibling) body.append(h.nextSibling);
+    s.append(body);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sx';
+    b.setAttribute('aria-controls', body.id);
+    let n = h.querySelector('.n');
+    if (!n) { n = document.createElement('span'); n.className = 'n'; }
+    const t = document.createElement('span');
+    t.className = 't';
+    for (const x of [...h.childNodes]) if (x !== n) t.append(x);
+    b.append(n, t);
+    b.insertAdjacentHTML('beforeend', CHEV);
+    h.append(b);
+    let foot = body.querySelector(':scope > .back2');
+    if (!foot) { foot = document.createElement('p'); foot.className = 'back2'; body.append(foot); }
+    const c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'btn ghost sc';
+    c.innerHTML = UP + '<span>Close</span>';
+    c.setAttribute('aria-label', 'Close ' + t.textContent.trim());
+    foot.append(c);
+    parts.set(s, { b, body });
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      const y = b.getBoundingClientRect().top;
+      if (open && !every()) for (const o of secs) if (o !== s) set(o, false);
+      set(s, open);
+      const dy = b.getBoundingClientRect().top - y;
+      if (dy) scrollBy(0, dy);
+      label();
+    });
+    c.addEventListener('click', () => {
+      set(s, false);
+      label();
+      b.focus({ preventScroll: true });
+      s.scrollIntoView({ block: 'start' });
+    });
+    body.addEventListener('beforematch', () => { set(s, true); label(); });
+    set(s, false);
+  }
+
+  function set(s, open) {
+    const p = parts.get(s);
+    if (!p) return;
+    p.b.setAttribute('aria-expanded', String(open));
+    if (open) p.body.removeAttribute('hidden'); else p.body.setAttribute('hidden', 'until-found');
+    s.classList.toggle('open', open);
+  }
+  const every = () => secs.every((s) => s.classList.contains('open'));
+
+  /* "Tap a chapter" line and the Open every section button, after the jump chips. */
+  const jump = main.querySelector('.jump');
+  const tap = document.createElement('p');
+  tap.className = 'tap';
+  tap.textContent = 'Tap a chapter to see its sources.';
+  const all = document.createElement('p');
+  all.className = 'all';
+  all.innerHTML = '<button class="btn ghost" type="button"></button>';
+  const allBtn = all.firstChild;
+  if (jump) jump.after(tap, all); else secs[0].before(tap, all);
+  function label() { allBtn.textContent = every() ? 'Close every section' : 'Open every section'; }
+  allBtn.addEventListener('click', () => { const open = !every(); for (const s of secs) set(s, open); label(); });
+  label();
+
+  /* Links to a section, or to anything inside one: open it and go there. */
+  function reveal(id, go) {
+    let el = null;
+    try { el = id && document.getElementById(decodeURIComponent(id)); } catch (e) { el = null; }
+    const s = el && el.closest('section[id]');
+    if (!s || !parts.has(s)) return false;
+    if (!s.classList.contains('open')) {
+      if (!every()) for (const o of secs) if (o !== s) set(o, false);
+      set(s, true);
+      label();
+    }
+    if (go) el.scrollIntoView({ block: 'start' });
+    return true;
+  }
+  main.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) reveal(a.getAttribute('href').slice(1), false);  /* the link itself then scrolls there */
+  });
+  addEventListener('hashchange', () => reveal(location.hash.slice(1), true));
+  if (location.hash && reveal(location.hash.slice(1), true)) {
+    addEventListener('load', () => reveal(location.hash.slice(1), true), { once: true });
+  }
+})();
+</script>
 </body>
 </html>

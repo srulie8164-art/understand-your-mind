@@ -265,7 +265,7 @@ textarea.say{width:100%;min-height:120px}
       <dt>Hyperarousal and hypoarousal</dt><dd>Too revved up (racing, flooded, panicky), or too shut down (numb, slowed, far away).</dd>
       <dt>Procedural learning</dt><dd>Learning the “how” rather than the “what”: habits of action, like riding a bike. A procedural tendency is one such habit of the body.</dd>
       <dt>Animal defenses</dt><dd>The body’s inborn ways to survive threat: fight, flight, freeze, feigned death and submission.</dd>
-      <dt>Freeze (alert immobility)</dt><dd>Still and watchful, muscles tense, heart fast: revved up underneath.</dd>
+      <dt>Freeze (alert immobility)</dt><dd>Still and watchful, muscles tense, heart fast: revved up underneath.<br>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</dd>
       <dt>Feigned death (floppy immobility)</dt><dd>Limp shutdown, a slower heart, sometimes fainting; numb and far away.</dd>
       <dt>Submission</dt><dd>Lowering the eyes, crouching, going along mechanically with whoever threatens, with no protest.</dd>
       <dt>Fawn</dt><dd>Caring for or appeasing the one who threatens.</dd>
@@ -304,6 +304,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 32: Body, Safety and Dissociation in Therapy =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -1236,6 +1237,7 @@ S.push({ id: 's4', part: 2, name: 'Step 4: five states', next: 'Next', gate: tru
   <div class="pick" id="pk">${Object.keys(STATES5).map((k) => `<button type="button" data-k="${k}">${STATES5[k][0]}</button>`).join('')}</div>
   <div class="lensbox" id="lb"><p>Tap a state.</p></div>
   <p>Freeze is not shutdown. A tense, watchful stillness belongs to mobilization. True immobilization brings floppy muscles, a slower heart, maybe fainting, and may link to dissociation.</p>
+  <p>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</p>
   <div class="try" id="s"><b>Porges finds three kinds of fear. Sort them.</b><div id="rows"></div></div>
   ${deeper('<p><b>What makes play play.</b> Turn taking in expressive movement, and reciprocal holding back so each can receive the other: talking and listening, throwing and catching, hide-and-seek. Jogging has similar physiology but none of the back-and-forth, so it isn’t play in Porges’s sense.</p><p><b>When play hurts.</b> Someone often gets hurt in play. Face-to-face concern turns a near-fight back into play; walking away invites a fight. Team sports join engagement with mobilization.</p><p><b>How engagement calms aggression:</b> the temporal cortex damps the defensive alarm, and moving the face feeds back to calm the body, as when babies suck to settle and adults talk, listen, smile and eat.</p>')}`,
   enter() { stage(TOWER(Object.assign({ view: 'tower', lvl: 0, xray: 0.6, look: 1 }, MARCIA))); },
@@ -1948,7 +1950,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);

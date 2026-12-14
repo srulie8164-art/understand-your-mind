@@ -265,6 +265,7 @@ textarea.say{width:100%;min-height:120px}
       <dt>EFT</dt><dd>Emotionally Focused Therapy: Sue Johnson’s couple therapy. It treats emotion as the main information about needs, and the main way partners connect, guided by attachment theory.</dd>
       <dt>Attachment bond</dt><dd>The tie to someone you depend on. Attachment theory says seeking it is a primary need all through life, not something we outgrow.</dd>
       <dt>Safe haven and secure base</dt><dd>What a secure bond gives: somewhere to turn when upset, and somewhere to set out from, to explore and take risks.</dd>
+      <dt>Nonsecure</dt><dd>From <a href="14-attachment.html">Chapter 14</a>: a word Siegel made up for the three that aren’t secure, because “insecure” can sound like “I am an insecure person”.</dd>
       <dt>Accessibility and responsiveness</dt><dd>Being emotionally reachable, and answering. Johnson calls them the building blocks of a secure bond.</dd>
       <dt>Primal panic</dt><dd>Jaak Panksepp’s name for the particular fear set off by losing connection with someone you depend on.</dd>
       <dt>Protest, despair, detachment</dt><dd>What tends to follow when reaching gets no comforting answer: angry protest and clinging, then despair, then grief and pulling away.</dd>
@@ -279,7 +280,7 @@ textarea.say{width:100%;min-height:120px}
       <dt>Hurt</dt><dd>A blend of anger, sadness, loss and fear, with a sense of being devalued as a person and a partner (Feeney).</dd>
       <dt>Interlocking states</dt><dd>Siegel’s term: each partner’s activated state sets off the other’s, so small misattunements escalate and old lessons seem proved right.</dd>
       <dt>Transference</dt><dd>Putting old faces on new people: feeling a partner (or a therapist) as someone from long ago.</dd>
-      <dt>Window of tolerance</dt><dd>From <a href="04-window.html">Chapter 4</a>: the range in which you can feel a feeling and still think. Above it is chaos; below it, shutdown.</dd>
+      <dt>Window of tolerance</dt><dd>From <a href="04-window.html">Chapter 4</a>: the range in which you can feel a feeling and still think. Above it is chaos; below it is rigidity, where you shut down.</dd>
       <dt>De-escalation</dt><dd>EFT’s first stage: a safe alliance with both, the cycle made clear, and the problem reframed as the cycle.</dd>
       <dt>Restructuring</dt><dd>EFT’s second stage, with its two change events: withdrawer re-engagement and blamer softening.</dd>
       <dt>Withdrawer re-engagement</dt><dd>The withdrawn partner reaches their own primary feelings and says what they need, in a way that connects.</dd>
@@ -315,6 +316,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 33: Couples Therapy Through IPNB =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -1250,7 +1252,7 @@ S.push({ id: 'bond', part: 2, name: 'Step 1: love is a bond', next: 'Next', gate
   <div class="row"><button type="button" class="btn ghost" id="duet">Show the duet</button></div>
   <div class="try" id="q"></div>
   ${deeper(`<p><b>What partners need for a secure bond.</b> Solomon lists six things many distressed partners fail to give and receive: empathy, listening, touch, being in tune together, seeing and being seen, and the chance to touch core emotions while staying present with each other.</p>
-   <p><b>History helps, but doesn’t decide.</b> A secure start doesn’t guarantee a happy marriage, and an insecure one doesn’t doom an adult; security makes the stresses of a long relationship easier to cope with. The care a person received as a child correlates highly with the care they give a partner.</p>
+   <p><b>History helps, but doesn’t decide.</b> A secure start doesn’t guarantee a happy marriage, and a nonsecure one doesn’t doom an adult; security makes the stresses of a long relationship easier to cope with. The care a person received as a child correlates highly with the care they give a partner.</p>
    <p><b>What partners expect.</b> Feeling loved and loving is the central expectation of long-term partnership; research shows conflict containment isn’t the heart of it.</p>`)}`,
   enter() { stage({ F: {} }); },
   bind() {
@@ -1258,7 +1260,7 @@ S.push({ id: 'bond', part: 2, name: 'Step 1: love is a bond', next: 'Next', gate
     quiz($('#q'), 'Sarah wants James to need her. In attachment terms, is that a weakness?', [
       ['No. Needing a partner is part of being human.', 'Yes. Johnson: dependency is human, and a partner who seems out of reach causes real distress.', true],
       ['Yes. Healthy adults should be self-sufficient.', 'Johnson argues the opposite: health is a felt sense of interdependency, not self-sufficiency. Try again.', false],
-      ['Only if she grew up insecure.', 'The need is everyone’s; a history shapes how it shows. Try again.', false]], () => pass());
+      ['Only if she grew up nonsecure.', 'The need is everyone’s; a history shapes how it shows. Try again.', false]], () => pass());
   } });
 
 S.push({ id: 'question', part: 2, name: 'Step 2: are you there for me?', next: 'Next', gate: true,
@@ -1666,7 +1668,7 @@ S.push({ id: 'stick', part: 6, name: 'Step 14: what makes it stick', next: 'Next
   <p>The therapist is a guide for attention, a stand-in processor of the experience, and a source of safety, so it isn’t overwhelming. A trusted person nearby changes how the brain perceives threat; Coan suggests that regulating together is more bottom-up and efficient than regulating alone.</p>
   ${deeper(`<p><b>How a story is told.</b> Main found that security depends not on what happened but on how it was processed. Johnson’s client Doug, early on, swings between “she’s everything to me” and “I’d be better off leaving”; that incoherence keeps the distress going.</p>
    <p><b>A new whole.</b> Johnson describes the therapist linking new emotions, meanings and moves into a coherent mosaic, with more reflection, repetition and summary.</p>
-   <p><b>Brains change.</b> London taxi drivers show growth in the back of the hippocampus, tied to years of storing detailed maps. In Solomon’s chapter, five years in a secure adult relationship was associated with an insecure attachment shifting to earned security.</p>`)}`,
+   <p><b>Brains change.</b> London taxi drivers show growth in the back of the hippocampus, tied to years of storing detailed maps. In Solomon’s chapter, five years in a secure adult relationship was associated with a nonsecure attachment shifting to earned security.</p>`)}`,
   enter() { stage({ F: { sit: 0, dance: 'hold', music: 'shared', under: 1, cam: 'floor', wear: 3, core: CORES } }); },
   bind() {
     ordered($('#ord'), 'Put them in order.', [
@@ -1996,7 +1998,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);

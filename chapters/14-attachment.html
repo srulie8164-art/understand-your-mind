@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 14: Attachment: How We Learn to Feel Safe</title>
-<meta name="claude:search" content="Chapter 14 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: attachment, how a child learns to feel safe. A 3D row of four identical nurseries holds the same four-month-old baby; four fathers answer her cry the four ways the books describe, and you can open each room, look inside her, age her to one for the reunion and to grown-up as she tells her story. Covers safe, seen, soothed and secure; secure, avoidant, ambivalent and disorganized as patterns of a relationship and adaptations, never labels; how the story is told; why making sense matters more than what happened; and earned security, with Siegel's own story.">
+<meta name="claude:search" content="Chapter 14 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: attachment, how a child learns to feel safe. A 3D row of four identical nurseries holds the same four-month-old baby; four fathers answer her cry the four ways the books describe, and you can open each room, look inside her, age her to one for the reunion and to grown-up as she tells her story. Covers seen, safe, soothed and secure; secure, avoidant, ambivalent and disorganized as patterns of a relationship and adaptations, never labels; how the story is told; why making sense matters more than what happened; and earned security, with Siegel's own story.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
 <style>
@@ -178,7 +178,7 @@ textarea.say{width:100%;min-height:120px}
       <dt>Attachment figure</dt><dd>One of those few people: someone the child turns to for closeness and comfort. Usually a parent, but not only.</dd>
       <dt>Safe haven</dt><dd>The person a child runs back to for comfort when she’s upset.</dd>
       <dt>Secure base</dt><dd>The sense of that person, carried inside, that lets a child go off and explore.</dd>
-      <dt>Safe, seen, soothed, secure</dt><dd>The four S’s. When a child is kept safe, seen for what’s going on inside her and soothed when upset, again and again, she comes to feel secure.</dd>
+      <dt>Seen, safe, soothed, secure</dt><dd>The four S’s. When a child is seen for what’s going on inside her, kept safe and soothed when upset, again and again, she comes to feel secure.</dd>
       <dt>Sensitive responsiveness</dt><dd>Noticing a child’s signal, making sense of what it means inside her, and answering in a timely, caring way.</dd>
       <dt>Secure</dt><dd>A relationship where the child can count on being cared for. Not perfect: consistent, and repaired when it goes wrong.</dd>
       <dt>Avoidant</dt><dd>A relationship where the child’s feelings mostly go unanswered, so she learns to turn her call for connection down.</dd>
@@ -218,6 +218,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 14: Attachment: How We Learn to Feel Safe =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -1144,7 +1145,7 @@ S.push({ id: 'lights', part: 2, name: 'Three lights inside', next: 'Next', gate:
   } });
 
 S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
-  html: () => stopScreen(2, 'Nearly every baby attaches, to a few people. Noticed, understood and answered, again and again, she feels safe, seen and soothed, and comes to feel secure.'),
+  html: () => stopScreen(2, 'Nearly every baby attaches, to a few people. Noticed, understood and answered, again and again, she feels seen, safe and soothed, and comes to feel secure.'),
   enter() { stage({ view: 'room', room: 0, stage: 'baby', names: 1, endState: 1 }); BK && BK.finish(2, cur + 1); }, ...keepBind });
 
 /* ---------------- Part 3: the other three rooms ---------------- */
@@ -1342,7 +1343,7 @@ S.push({ id: 'earned', part: 4, name: 'Earned security', next: 'Next', gate: tru
   <p class="key">You can’t change what happened. You can change how you make sense of it.</p>
   <p>How you were parented shapes you. What matters even more is how you’ve made sense of it. Grown-ups who had a hard childhood and made sense of it are called <b>earned secure</b>, and research shows they parent as well as people who were secure all along.</p>
   <p><b>How it’s earned:</b> look at your story, especially your parents, and understand why they acted as they did. See how it shaped you, and still shapes your relationships.</p>
-  <p>It can happen in quiet reflection, or with others: a secure partner, close friends, or a therapist, where you can feel safe, seen, soothed and secure while you weave your parents’ stories together.</p>
+  <p>It can happen in quiet reflection, or with others: a secure partner, close friends, or a therapist, where you can feel seen, safe, soothed and secure while you weave your parents’ stories together.</p>
   <p>Pick a room and press <b>Make sense of it</b>.</p>
   ${roomChips(['A', 'B', 'D'])}
   <div class="ctl"><button type="button" class="btn" id="ms">Make sense of it</button></div>
@@ -1449,7 +1450,7 @@ S.push({ id: 'back', part: 5, name: 'Back to the baby', next: 'Next', gate: fals
   ${firstMove === null ? '<p class="key">At the gathering, you didn’t pick a first move. Here’s what each would mean.</p>' + BACK.map((b, i) => `<div class="lesson4"><span class="lh">${MOVES[i]}</span><p>${b}</p></div>`).join('') :
     `<p class="key">At the gathering, your first move was:</p><p class="choice">${MOVES[firstMove]}</p><div class="lesson4"><span class="lh">What the books say</span><p>${BACK[firstMove]}</p></div>`}
   <p>Whatever you did, she won’t carry this one afternoon as a pattern. Patterns grow from the same answer, again and again, from the few people she’s attached to.</p>
-  <div class="aha"><b>Not only for babies</b><p>The books describe therapy in the same terms: a relationship where a grown-up can feel safe, seen, soothed and secure, at any age.</p></div>`,
+  <div class="aha"><b>Not only for babies</b><p>The books describe therapy in the same terms: a relationship where a grown-up can feel seen, safe, soothed and secure, at any age.</p></div>`,
   enter() { stage({ view: 'scene', cry: 0 }); } });
 
 S.push({ id: 'stop5', part: 5, name: 'Stop here?', next: null, gate: false,
@@ -1471,16 +1472,16 @@ S.push({ id: 'wrap', part: 6, name: 'Wrap-up', next: 'Your week', gate: false,
   html: () => `${ptag(6)}<h2>What you now know</h2>
   ${layer(1)}<p>From how the people caring for her answer, a baby learns whether she can count on others. That learning shapes how she copes, and grown up, it can still change.</p>
   ${layer(2)}<p>The cry, the answer, the lesson, the way of coping. ${pt('S', 'Secure')} needs no strategy; ${pt('A', 'avoidant')} turns the call down, ${pt('B', 'ambivalent')} turns it up, ${pt('D', 'disorganized')} breaks apart. Each is a relationship and an adaptation, never a label.</p>
-  ${layer(3)}<ul class="take"><li>Nearly every baby attaches, to a few people. Safe, seen, soothed adds up to secure; notice, make sense, respond.</li><li>Attachment weaves together reward, body and mindsight.</li><li>Patterns belong to each relationship: one child can be avoidant with one parent and secure with another.</li><li>Grown up: free, dismissing, preoccupied, unresolved. How a parent tells their story predicts their child’s attachment.</li><li>Making sense matters more than what happened. Security can be earned, inside or with others, at any age.</li></ul>`,
+  ${layer(3)}<ul class="take"><li>Nearly every baby attaches, to a few people. Seen, safe, soothed adds up to secure; notice, make sense, respond.</li><li>Attachment weaves together reward, body and mindsight.</li><li>Patterns belong to each relationship: one child can be avoidant with one parent and secure with another.</li><li>Grown up: free, dismissing, preoccupied, unresolved. How a parent tells their story predicts their child’s attachment.</li><li>Making sense matters more than what happened. Security can be earned, inside or with others, at any age.</li></ul>`,
   enter() { stage({ view: 'row', names: 1, endState: 1 }); } });
 
 /* your week: the books' gentle questions about your own story (PSU-0663, PSU-0375, PSU-0584, PIO-0517, PSU-0666, PSU-0669) */
 const QS = [
-  'Of safe, seen and soothed, which did the people who raised you give best?',
+  'Of seen, safe and soothed, which did the people who raised you give best?',
   'Was there someone, inside or outside your family, you could turn to as a safe refuge?',
   'When you were upset as a child, who showed up for you? What do you remember them doing?',
   'If childhood was hard, were there dependable people who helped? How might people like that help now?',
-  'What could you do now to show up for yourself, so you feel more safe, seen, soothed and secure?',
+  'What could you do now to show up for yourself, so you feel more seen, safe, soothed and secure?',
   'If you have children, what one thing could you do today to help them feel more secure?'
 ];
 let picks = new Set();
@@ -1515,7 +1516,7 @@ async function picture(qs) {
   const TF = "'Atkinson Hyperlegible', Arial, sans-serif", HF = 'Alegreya, Georgia, serif';
   g.fillStyle = '#1E4D47'; g.fillRect(0, 0, W, H);
   g.fillStyle = '#A9D6CB'; g.font = `400 34px ${TF}`; g.fillText('My questions this week', 80, 120);
-  g.fillStyle = '#F6F1E7'; g.font = `700 62px ${HF}`; g.fillText('Safe, seen, soothed, secure', 80, 205);
+  g.fillStyle = '#F6F1E7'; g.font = `700 62px ${HF}`; g.fillText('Seen, safe, soothed, secure', 80, 205);
   g.strokeStyle = '#C2603A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 260); g.bezierCurveTo(330, 210, 600, 320, 1000, 255); g.stroke();
   let y = 350;
   qs.slice(0, 4).forEach((q, i) => { g.fillStyle = '#E8A07F'; g.font = `700 44px ${HF}`; g.fillText(String(i + 1), 80, y); g.fillStyle = '#F6F1E7'; g.font = `400 36px ${TF}`; y = wrapT(g, q, 140, y, W - 220, 50) + 34; });
@@ -1577,7 +1578,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);

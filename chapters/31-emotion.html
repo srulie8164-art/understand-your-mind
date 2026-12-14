@@ -247,7 +247,7 @@ textarea.say{width:100%;min-height:120px}
       <dt>Affect regulation</dt><dd>Keeping feeling and arousal in a range you can live in. Much of it happens without awareness.</dd>
       <dt>Interactive regulation</dt><dd>Steadying feelings together with someone else. Autoregulation is doing it alone.</dd>
       <dt>Arousal</dt><dd>How revved up or slowed down the body is: the intensity of a feeling, apart from whether it’s pleasant.</dd>
-      <dt>Window of tolerance</dt><dd>From <a href="04-window.html">Chapter 4</a>: the range of arousal in which you can stay integrated. Above it, chaos; below it, rigidity.</dd>
+      <dt>Window of tolerance</dt><dd>From <a href="04-window.html">Chapter 4</a>: the range of arousal in which you can stay integrated. Above it is chaos; below it is rigidity, where you shut down.</dd>
       <dt>Hyperarousal and hypoarousal</dt><dd>Too revved up (racing, flooded) and too shut down (slowed, far away).</dd>
       <dt>Sympathetic and parasympathetic</dt><dd>The two branches of the body’s automatic nervous system: one revs up, the other slows down and conserves.</dd>
       <dt>Dorsal vagal</dt><dd>One branch of the vagus nerve, the body’s great calming nerve. Pushed to the extreme, it brings collapse, stillness and numbing.</dd>
@@ -264,6 +264,7 @@ textarea.say{width:100%;min-height:120px}
       <dt>Protoconversation</dt><dd>The turn-taking “conversation” of sounds and faces between a parent and a young baby.</dd>
       <dt>Communicative musicality</dt><dd>Malloch and Trevarthen’s idea that human exchange has a pulse, a quality and a narrative, like music.</dd>
       <dt>Intersubjectivity</dt><dd>Two people sharing feeling, attention and purpose, each staying themselves. Primary in the first months; secondary from about 9 months, around objects.</dd>
+      <dt>Nonsecure</dt><dd>From <a href="14-attachment.html">Chapter 14</a>: a word Siegel made up for the three that aren’t secure, because “insecure” can sound like “I am an insecure person”.</dd>
       <dt>Synchrony</dt><dd>From the Greek for “same time”: two people falling into step, in body, voice and even brain activity.</dd>
       <dt>Hyperscanning</dt><dd>Recording two brains at once while people interact.</dd>
       <dt>Therapeutic alliance</dt><dd>The working bond between therapist and client.</dd>
@@ -295,6 +296,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 31: Emotion and the Right Brain in Therapy =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -1624,7 +1626,7 @@ S.push({ id: 's15', part: 6, name: 'Step 15: when it heats up', next: 'Next', ga
   <p>An enactment is an emotion-driven repeat of scenes buried in both people’s pasts. It is high-risk and high-gain, and a sign that the therapist’s right brain is ready to attune. Interpreting in the middle of one doesn’t help, and can make it worse. What matters is how you are with the client, not what you do or say.</p>
   <p>Schore describes both people shifting together from words into the right brain’s mode: a mutual regression. The shift between hemispheres takes 50 to 100 milliseconds, below awareness. Boundaries come first; then they can loosen.</p>
   <div class="row"><button type="button" class="btn ghost" id="heat">Let it heat up, then repair</button></div>
-  <div class="aha"><b>I had no idea</b><p>Repeated, this kind of regulation raises the threshold for alarm. As synchrony grows, both people use the word “we” more, and Schore writes that insecure attachment can become earned-secure.</p></div>
+  <div class="aha"><b>I had no idea</b><p>Repeated, this kind of regulation raises the threshold for alarm. As synchrony grows, both people use the word “we” more, and Schore writes that nonsecure attachment can become earned-secure.</p></div>
   <div class="try" id="q"></div>
   ${deeper(`<p><b>Three directions</b> of the shift: from conscious, verbal thinking to body-based feeling; from the later-forming cortex to the early-maturing systems beneath it; from the central nervous system to the autonomic, which Hughlings Jackson called the physiological bottom of the mind.</p><p><b>Recognition, not only understanding.</b> When the therapist stops trying to “understand” and lets himself know the client through the shared field of the moment, words come to stand for experience instead of replacing it.</p><p><b>The integrated self</b>, as Kuhl and colleagues describe it: emotional connectedness, broad vigilance, using felt feedback, unconscious processing, taking in negative experiences, lasting resilience and lasting trust.</p><p>Balint’s benign regression: build trust, offer acceptance and recognition, and stay unobtrusive and ordinary.</p><p><b>When early relational trauma comes back</b> in an enactment, Schore says it takes one of two forms: hyperarousal, run by the sympathetic system, or hypoarousal, run by the parasympathetic.</p>`)}`,
   enter() { stage(BENEATH({ cname: 'Your client', cwin: 'Their window', cA: 0.3, yA: 0.2 })); },
@@ -1917,7 +1919,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);

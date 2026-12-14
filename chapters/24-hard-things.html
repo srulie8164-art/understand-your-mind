@@ -222,7 +222,7 @@ textarea.say{width:100%;min-height:120px}
       <dt>Linking fibers</dt><dd>Long brain cells that connect far-apart areas so they can work together.</dd>
       <dt>The trapped mind</dt><dd>Siegel’s picture of unresolved trauma: a loop kept going in the brain and between people.</dd>
       <dt>Epigenetic changes</dt><dd>Experience changing how genes are switched on or off, without changing the genes themselves.</dd>
-      <dt>Fight, flee, freeze, faint, fawn</dt><dd>Five ways a body protects itself from threat: push back, get away, go still while deciding, collapse, or calm the one who threatens.</dd>
+      <dt>Fight, flee, freeze, faint, fawn</dt><dd>Five ways a body protects itself from threat: push back, get away, go still while deciding, collapse, or calm the one who threatens.<br>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</dd>
       <dt>Brainstem</dt><dd>The deep, oldest part of the brain (the palm in the hand model). It sets off fight, flight, freeze or faint.</dd>
       <dt>Dissociation</dt><dd>A break in the usual flow of awareness, like part of you going away. One common way the mind adapts to something overwhelming.</dd>
       <dt>Shame</dt><dd>A feeling with a belief inside it: that something is wrong with you. A response, not a verdict.</dd>
@@ -256,6 +256,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 24: When Hard Things Happen =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -934,7 +935,7 @@ S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Go to the park', gate
   <div class="newhere"><b>Starting here? Four things you need</b>
    <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws on his books, mostly his <i>Pocket Guide to Interpersonal Neurobiology</i>, <i>Aware</i>, <i>The Mindful Therapist</i> and <i>The Power of Showing Up</i>, and on his course on healing trauma.</p>
    <p><b>Chapter 3, the hand model.</b> Your palm is the brainstem, the oldest part of the brain, which can set off fight, flight, freeze or faint. When you “flip your lid”, the thinking front of your brain goes offline for a while.</p>
-   <p><b>Chapter 4, the window of tolerance.</b> The range where you can think and feel clearly. Above it is chaos; below it, shutting down. Hard times can narrow it for certain things.</p>
+   <p><b>Chapter 4, the window of tolerance.</b> The range where you can think and feel clearly. Above it is chaos; below it is rigidity, where you shut down. Hard times can narrow it for certain things.</p>
    <p><b>Chapter 9, memory and your story.</b> Implicit memory comes back as feelings and body sensations that feel like now. A story that makes sense of the past helps.</p></div>
   <div class="soft"><p><b>Before you start.</b> This chapter is about hard things, told gently. Nothing here can tell you what has or hasn’t happened to you. Go at your own pace, skip any extra, and stop at any part. The heavier examples stay hidden unless you turn them on.</p></div>`,
   enter() { stage({ mode: 'park', F: { who: 0 } }); },
@@ -1125,7 +1126,7 @@ S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false,
 const F5TXT = {
   fight: '<b>Fight</b><p>Push back. Fight meets a threat that’s coming at you.</p><p class="small">Muscles tense, heart and breathing speed up, and attention narrows to the attack.</p>',
   flee: '<b>Flee</b><p>Get away. Flight is for a threat you want to avoid.</p><p class="small">An urge to run: bolting, avoiding a topic, looking away. Attention narrows to the way out.</p>',
-  freeze: '<b>Freeze</b><p>Go still. A pause while your body decides whether to fight or flee.</p>',
+  freeze: '<b>Freeze</b><p>Go still. A pause while your body decides whether to fight or flee.</p><p>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</p>',
   faint: '<b>Faint</b><p>Collapse, with a feeling of helplessness, when there seems to be no way out.</p><p class="small">Heart rate and blood pressure drop, and you may pass out. Siegel calls it the dorsal dive.</p>',
   fawn: '<b>Fawn</b><p>Calm the one who threatens, by caring for them or giving in to them.</p>'
 };
@@ -1577,7 +1578,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);

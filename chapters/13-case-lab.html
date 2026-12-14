@@ -229,7 +229,7 @@
       <dt>Integration</dt><dd><small>From Chapter 1.</small> Different parts kept different and linked, so they work together as a whole. Siegel sees it as the heart of a healthy mind.</dd>
       <dt>Chaos</dt><dd><small>From Chapter 1.</small> One bank of the river: out of control, overwhelming, unpredictable. Feelings and impulses take over.</dd>
       <dt>Rigidity</dt><dd><small>From Chapter 1.</small> The other bank: stuck, shut down, unchanging.</dd>
-      <dt>Window of tolerance</dt><dd><small>From Chapter 4.</small> The zone where you can feel things and still think clearly. Above it, things get chaotic; below it, you shut down.</dd>
+      <dt>Window of tolerance</dt><dd><small>From Chapter 4.</small> The zone where you can feel things and still think clearly. Above it is chaos; below it is rigidity, where you shut down.</dd>
       <dt>Domain of integration</dt><dd><small>From Chapter 12.</small> An area of life where parts should be different and linked. Siegel names nine. Chapter 12 laid them out like a night sky, three by three, and this chapter uses the same map.</dd>
       <dt>Consciousness</dt><dd>Telling the knowing (the hub of the wheel) apart from what you know (the rim), so one feeling isn’t all of you.</dd>
       <dt>Bilateral</dt><dd>Left and right: the brain’s logical, word-loving left linked with its feeling, picture-and-body right.</dd>
@@ -261,6 +261,7 @@
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 13: Case Lab =================
    One file plus the shared tools module. The 3D scene uses the book's own three.js (lib/). Nothing is saved
@@ -1630,7 +1631,7 @@ sceneEl.classList.add('no3d');
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
   if (startAt > 0 && S[startAt].part > 1) QUICK.forEach((x) => (ST.packed[x.t] = true));
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(placeOverlays).observe(sceneEl);

@@ -253,7 +253,7 @@ textarea.say{width:100%;min-height:120px}
       <dt>State of mind with respect to attachment</dt><dd>What the AAI classifies: free (also called secure or autonomous), dismissing, preoccupied, or unresolved.</dd>
       <dt>Strange Situation</dt><dd>The research setup that watches how a one-year-old greets a parent after a short separation.</dd>
       <dt>Dissociation</dt><dd>A coming-apart of what is usually joined: thoughts, feelings, memories, the sense of self.</dd>
-      <dt>Window of tolerance</dt><dd>From Chapter 4: inside it you can feel and still think. Above it, chaos; below it, rigidity.</dd>
+      <dt>Window of tolerance</dt><dd>From Chapter 4: inside it you can feel and still think. Above it is chaos; below it is rigidity, where you shut down.</dd>
       <dt>Hyperarousal, hypoarousal</dt><dd>Too much energy, or too little. Both are arousal that isn’t being modulated well.</dd>
       <dt>Left mode, right mode</dt><dd>From Chapter 5: the logical, word-loving left and the feeling, picture-and-body right.</dd>
       <dt>SNAG</dt><dd>Siegel’s word: Stimulate Neuronal Activation and Growth. Shared attention in therapy fires and wires the brain.</dd>
@@ -280,6 +280,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 28: The IPNB Toolkit in Session =================
    One file. The 3D uses the book's own three.js (lib/) and the shared tool models (tools.js). Nothing is sent
@@ -831,7 +832,7 @@ S.push({ id: 'quick', part: 1, name: 'Quick check', next: 'Meet your client', ga
   <div class="newhere"><b>Starting here? Six things you need</b>
    <p><b>Dan Siegel</b> is a psychiatrist, a medical doctor for the mind. This chapter draws on his books and courses, mostly his Comprehensive IPNB Course, <i>The Developing Mind</i>, <i>The Mindful Therapist</i> and his course on ten clinical tools.</p>
    <p><b>Chapter 1, the river.</b> A healthy mind keeps its parts different and linked. Drift toward one bank and you get chaos; toward the other, rigidity.</p>
-   <p><b>Chapter 4, the window.</b> Inside it you can feel and still think. Above it things turn chaotic; below it, rigid.</p>
+   <p><b>Chapter 4, the window.</b> Inside it you can feel and still think. Above it is chaos; below it is rigidity, where you shut down.</p>
    <p><b>Chapter 6, the wheel.</b> The hub is your awareness; the rim is everything you can be aware of.</p>
    <p><b>Chapter 9, your story.</b> Old memories can feel like now. How you tell your story, more than what happened, shapes what you pass on.</p>
    <p><b>Chapter 12, the nine domains.</b> Nine areas of life, and one move in each: let the parts be different, then link them.</p></div>
@@ -1546,7 +1547,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);

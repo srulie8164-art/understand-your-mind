@@ -62,7 +62,7 @@
 
     /* tapping the model while the sheet is tall lowers it (that tap doesn't also turn or pick the model);
        buttons drawn over the scene, like Words, keep working */
-    function control(el) { return !!(el && el.closest && el.closest('button,a,input,select,textarea,label,summary,[role=button],[role=slider],[contenteditable],.panel,.gloss')); }
+    function control(el) { return !!(el && el.closest && el.closest('button,a,input,select,textarea,label,summary,[role=button],[role=slider],[contenteditable],.panel,.gloss,.jsteps')); }
     var eat = null, eatClick = 0;
     scene.addEventListener('pointerdown', function (e) {
       if (state !== 'tall' || !phone() || control(e.target)) return;

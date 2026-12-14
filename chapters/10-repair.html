@@ -150,8 +150,13 @@
       <dt>Repair</dt><dd>Coming back after a rupture to say what happened and reconnect.</dd>
       <dt>Toxic rupture</dt><dd>A rupture with intense distress and shame, often when a parent screams, calls names or threatens. It most needs repair, quickly and kindly.</dd>
       <dt>Shame</dt><dd>A painful feeling of being bad inside. It makes it hard to admit our part.</dd>
+      <dt>P-E-A-C-E</dt><dd>Presence, engagement, affection, calm and empathy: what helps a child who is upset feel soothed.</dd>
+      <dt>Reflective dialogue</dt><dd>Talking about what goes on inside: feelings, thoughts, intentions, beliefs and wishes, and how they shape what we do.</dd>
+      <dt>Memory talk</dt><dd><small>From Chapter 9.</small> Talking together about things you remember. It teaches a child how to reach into memory and share it, and that what they went through matters to you.</dd>
+      <dt>Nonsecure</dt><dd><small>From Chapter 14.</small> A word Siegel made up for the three ways of attaching that aren’t secure, because “insecure” can sound like “I am an insecure person”.</dd>
       <dt>Flipping your lid</dt><dd><small>From Chapter 3.</small> When strong feelings take over and the thinking front of the brain goes offline for a while.</dd>
       <dt>Middle prefrontal functions</dt><dd><small>From Chapter 3.</small> Nine jobs of the brain’s middle front part, drawn as lamps on your fingertips: body regulation, attuned communication, emotional balance, response flexibility, fear modulation, insight, empathy, morality and intuition.</dd>
+      <dt>Integration</dt><dd><small>From Chapter 1.</small> Different parts kept different and linked, so they work together as a whole. Siegel sees it as the heart of a healthy mind.</dd>
     </dl>
   </div>
   <p class="key3" id="key" hidden aria-hidden="true"><span><i style="background:#1E4D47"></i>Seen</span><span><i style="background:#C2603A"></i>Safe</span><span><i style="background:#7FA89C"></i>Soothed</span></p>
@@ -653,9 +658,9 @@ let resetTo = null;
 $('#reset').onclick = () => { if (resetTo) resetTo(); };
 const LAYER = ['The gist', 'The shape', 'The real thing'];
 const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
-const deeper = (html) => `<button type="button" class="link deepbtn" aria-expanded="false">Go deeper</button><div class="deep" hidden>${html}</div>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
 const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
-function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? 'Go deeper' : 'Show less'; if (!d.hidden) reveal(d); })); }
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
 
 /* ---------- setting the scene ---------- */
 const T = (grow, snap, knot) => ({ grow, snap, knot: knot || 0 });
@@ -850,7 +855,9 @@ S.push({ id: 's1', name: 'Seen, safe, soothed', next: 'Step 2', gate: true,
   <div class="try" id="q2" hidden></div>
   ${deeper(`<p>Secure attachment is thought to grow when a child gets care that is consistent, tuned in and responsive, especially when they’re upset. Again and again, they feel connected, understood and protected.</p>
    <p>“Responsive” has a precise meaning here: the child’s signal is noticed, understood, and answered in time.</p>
-   <p>A secure bond works like a safe harbor and a launching pad: a home base to explore from, and to come back to when tired or upset.</p>`)}`,
+   <p>A secure bond works like a safe harbor and a launching pad: a home base to explore from, and to come back to when tired or upset.</p>
+   <p>Siegel names what grows security in any relationship that helps a person grow: tuning in to feelings; <b>reflective dialogue</b>, talking about feelings, thoughts and intentions and how they shape what we do; building the story of what happened together; <b>memory talk</b>, talking over what you’ve shared; and repairing breaks.</p>`)}
+  ${deeper(`<p>When a child is upset, Siegel and Bryson sum up showing up as P-E-A-C-E. <b>Presence</b>: being there, open and not judging, so they know they’re not alone. Sometimes that means giving space: “I’ll be in the kitchen if you need me.” <b>Engagement</b>: listening, and showing it without words, without talking them out of it or lecturing.</p><p><b>Affection</b>, in words and actions: helping someone feel fully loved is one of the strongest ways to soothe. <b>Calm</b>, often the hardest part, especially when the upset is aimed at you: stay steady and be the adult. <b>Empathy</b>: feeling with them, even if you haven’t lived it yourself.</p>`, 'Go deeper: P-E-A-C-E')}`,
   enter() { stage({ cam: 'room', you: 'bed', th: 'none', labs: ['you', 'child', 'secure', 'lamps', 'l9'], their: 'From your child’s side: seen, safe and soothed, predictably, is what lets a child trust you to help them feel at home in the world, and later learn to do it for themselves.' }); },
   bind() {
     const MEAN = [
@@ -887,7 +894,9 @@ S.push({ id: 's2', name: 'Feeling felt', next: 'Step 3', gate: true,
   <div class="try" id="q" hidden></div>
   ${deeper(`<p>Resonance is two separate people linking into one whole, like two instrument strings ringing together. Each takes in the other’s state, and both are changed.</p>
    <p>It goes past understanding someone: they’re changed by who you are.</p>
-   <p>PART runs both ways. When teenagers offer the adults in their lives presence and tuning in, trust grows across generations too.</p>`)}`,
+   <p>PART runs both ways. When teenagers offer the adults in their lives presence and tuning in, trust grows across generations too.</p>
+   <p>Why does sensing someone’s mind matter so much? It lets us understand people and guess what they’ll do, notice when we’re being misled, and read danger fast in a face or a voice, which helped our ancestors survive. For a parent, it means sensing what a child needs.</p>
+   <p>Being tuned in also builds the bond. A baby’s brain is so young that it borrows a parent’s steadier states to organize its own, and over many tuned-in moments it learns to steady itself.</p>`)}`,
   enter() { stage({ cam: 'room', you: 'bed', th: 'tied', braid: 1, their: 'This is what feeling felt is like from the other side: you can tell someone has taken you into their mind. Two become a “we.”' }); },
   bind() {
     const P = [
@@ -921,7 +930,9 @@ S.push({ id: 's3', name: 'Ruptures happen', next: 'Extra: the half-second face',
   <div class="try" id="q"></div>
   ${deeper(`<p>Why a small rupture can hit so hard: we come from a long history in which missing connection was dangerous. So even a rupture with no danger in sight can push the body toward fight, flight or freeze.</p>
    <p>The circuits that lean on others to stay steady don’t disappear as we grow up. That’s why a rupture with someone close can feel so threatening, even for adults.</p>
-   <p>The books add one more kind of disconnection that isn’t a problem at all: the natural back and forth between wanting closeness and wanting time alone.</p>`)}`,
+   <p>The books add one more kind of disconnection that isn’t a problem at all: the natural back and forth between wanting closeness and wanting time alone.</p>
+   <p>Siegel describes how connection and repair go in each nonsecure pattern (Chapter 9). Avoidant: connection is rare and doesn’t soothe, and there’s no repair. Ambivalent: connection is unpredictable, sometimes too much, and repair can overwhelm, like a parent who won’t let a baby look away to settle. Disorganized: the parent is a source of terror, and no repair comes.</p>
+   <p>If this touches your own story, talk it over with someone you trust, or a therapist.</p>`)}`,
   enter() { stage({ cam: 'room', you: 'bed', th: 'tied', braid: 1, their: 'The books list the signs of a rupture on this side: looking away, a change in the voice, pulling back. Bigger ones: withdrawing, or getting aggressive.' }); },
   bind() {
     let watched = false, sorted = false;
@@ -1032,7 +1043,8 @@ S.push({ id: 's4', name: 'Calm down first', next: 'Step 5', gate: true,
   <div class="try" id="calm" hidden><b>Calming moves from the book</b><p>Try each one.</p><div id="cm"></div></div>
   <div class="try" id="q" hidden></div>
   ${deeper(`<p>Repair happens inside you first, then with the other person. Without the thinking part of your brain back online, you can carry on on autopilot without even noticing a repair is needed.</p>
-   <p>If ruptures keep happening and repair keeps not working, Siegel suggests first building the hub of your Wheel of Awareness (Chapter 6), so that feelings and memories don’t feel like the whole of you.</p>`)}`,
+   <p>If ruptures keep happening and repair keeps not working, Siegel suggests first building the hub of your Wheel of Awareness (Chapter 6), so that feelings and memories don’t feel like the whole of you.</p>
+   <p>It can help to look back, gently, at how safe you felt growing up. Closer to avoidant, you may not have been encouraged to ask for help or share feelings, and learned to hide them, even from yourself. Closer to ambivalent, comfort was unreliable, so you stayed on edge. Disorganized: even ordinary moments could be frightening.</p>`)}`,
   enter() { stage({ cam: 'hall', you: 'hall', th: 'snapped', cloud: 1, child: { turn: 0.7 }, labs: ['you', 'child', 'cloud'], their: 'From the pillow: it’s very hard for a child to start rejoining a parent who just frightened them. That first step is yours, once you’re calm.' }); },
   bind() {
     $('#now').onclick = () => {
@@ -1232,7 +1244,8 @@ S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
    <li>Ruptures happen in every close relationship. That’s being human.</li>
    <li>Calm down first. Don’t go back before the clouds lift.</li>
    <li>Repair: own your part and reach out. Shame, pride and blaming get in the way.</li>
-   <li>After a repair, people often end up closer than before.</li></ul>
+   <li>After a repair, people often end up closer than before.</li>
+   <li>This is integration between two people: each is honored as different, and still linked. A rupture breaks the link; repair restores it, and often leaves you closer.</li></ul>
   <div class="aha"><b>Your challenge this week</b><p>Pick one relationship with a recent rupture, small or big. When you’re calm, check it’s a good time, and say you’d like to reconnect. Ask about their side before you share yours, and use “I” words, not “you” words. You can’t control how they answer. Reaching out still counts.</p></div>
   <p class="bridge">The day is almost over. What did it have too much of, and what was missing?</p>
   <div class="go2"><a class="btn" href="11-platter.html" data-turn="next" data-num="11" data-title="The Healthy Mind Platter">Next: Chapter 11 ${ARROW}</a></div>

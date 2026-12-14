@@ -236,7 +236,7 @@ textarea.say{width:100%;min-height:120px}
       <dt>Integration</dt><dd>From Chapter 1: parts kept different and linked. Two people stay two different minds, and link.</dd>
       <dt>Integrative communication</dt><dd>Respecting each person’s inner world as different, then linking with compassion.</dd>
       <dt>Dopamine</dt><dd>A brain chemical tied to reward and wanting.</dd>
-      <dt>Attachment love</dt><dd>The love that helps us feel safe, seen, soothed and secure. Being near the person feels like home.</dd>
+      <dt>Attachment love</dt><dd>The love that helps us feel seen, safe, soothed and secure. Being near the person feels like home.</dd>
       <dt>Seen, safe, soothed, secure</dt><dd>From Chapter 10: the four S’s. Feeling seen, safe and soothed adds up to feeling secure.</dd>
       <dt>John Gottman</dt><dd>A researcher who studies couples. He named the four horsemen.</dd>
       <dt>The four horsemen</dt><dd>Four habits that reliably signal trouble in a couple: criticism, contempt, defensiveness and stonewalling.</dd>
@@ -263,6 +263,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 23: Love and Communication =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -1394,7 +1395,7 @@ S.push({ id: 'stop3', part: 3, name: 'Stop here?', next: null, gate: false,
 const LOVETXT = [
   'Longing to be with someone and thinking of them when you’re apart. Scientists think dopamine, a reward chemical, may drive it. Siegel calls it a healthy addiction that brings happiness, and real pain when the relationship is uncertain or ending.',
   'Being drawn to someone physically. It doesn’t always come with romance.',
-  'The love of close friends and family: helping each other feel safe, seen, soothed and secure. Being near the person feels like home.'
+  'The love of close friends and family: helping each other feel seen, safe, soothed and secure. Being near the person feels like home.'
 ];
 S.push({ id: 'loves', part: 4, name: 'Step 8: three kinds of love', next: 'Next', gate: true,
   html: () => `${ptag(4)}${stepTag(8)}<h2>Three kinds of love</h2>
@@ -1738,7 +1739,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);

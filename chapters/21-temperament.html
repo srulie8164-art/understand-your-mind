@@ -233,6 +233,7 @@ textarea.say{width:100%;min-height:120px}
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 21: Temperament, Attachment and Personality =================
    One file. The 3D uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept is the
@@ -1227,7 +1228,7 @@ S.push({ id: 'groove', part: 4, name: 'How a path deepens', next: 'Next', gate: 
   <p>Siegel’s group suggests one alarm starts out a little more sensitive than the others. It fires more often, and, as Chapter 2 put it, where attention goes, neural firing flows and connection grows. Their picture: hikers following a path down a snowy hill, and deepening it.</p>
   <div class="row"><button type="button" class="btn ghost" id="walk">Walk the path again</button></div>
   <p class="fb" id="wfb" role="status"></p>
-  <div id="got" hidden><div class="aha"><b>Everyone gets a path</b><p>However good or hard your childhood, life after the womb is hard enough that everyone develops a pattern. In Siegel’s informal surveys of over 2,000 people, about 85% found one they lead with. A pattern isn’t a problem in itself: it becomes one when it’s intense and inflexible.</p></div>
+  <div id="got" hidden><div class="aha"><b>Everyone gets a path</b><p>However good or hard your childhood, life after the womb is hard enough that everyone develops a pattern. In Siegel’s informal surveys of over 2,000 people, about 85% found a main pattern. A pattern isn’t a problem in itself: it becomes one when it’s intense and inflexible.</p><p>Chapter 30 gives other figures. These numbers come from different informal surveys that asked different questions: whether people find a main pattern at all, or whether they lead with just one. So they don’t contradict each other.</p></div>
    ${propLine('A hypothesis: which alarm starts out more sensitive comes from temperament, not experience. Siegel’s group says this could be wrong.')}
    ${deeper('<p>Siegel’s book lays out the whole path in 24 steps. In short: needs met without effort in the womb; birth, and working for a living; three alarms, one usually loudest; where attention goes first; the way of coping you build; and attachment, shaping how flexible it becomes. The womb part is a proposal; the group says you can skip it and still use the rest.</p><p>What makes one path stand out? Inborn leanings, hard experiences at key times, very harsh or very loose parenting, the way people talked with you, praise for your good qualities, or a mix. The group lists six possible reasons why one path wins; they include one alarm starting out more sensitive, and where attention went first.</p>', 'Go deeper: the whole path, in order')}</div>`,
   enter() { stage({ mode: 'layers', view: 'sphere', lay: { core: 'n', focus: 'out', labels: 1 } }); },
@@ -1570,7 +1571,7 @@ sceneEl.classList.add('no3d');
     if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
     else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
   }
-  go(startAt);
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
 }
 placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(() => { placeOverlays(); dirty(); }).observe(sceneEl);
