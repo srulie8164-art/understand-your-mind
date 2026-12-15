@@ -4,6 +4,13 @@
    A link with data-turn="next" turns the current page over to the left, showing the next page underneath.
    A link with data-turn="prev" brings the earlier page back over from the left.
    data-num and data-title say what is printed on that page.
+   Where the browser can carry a page across a page load (a cross-document view transition with types: Safari 18.2
+   and later, Chrome), the turn uses the real pages, like a book's page (Yisroel's iPhone, review Fix 3, 2026-12-15: the
+   old turn ended on a sheet with the number and title, then jumped to the new page). The link opens at once; the page
+   you were on folds over from its right edge toward the spine, showing the back of the paper, over the real next page
+   (type "turn-on"); going back, the earlier page unfolds over it ("turn-back"). pageswap adds the back of the sheet
+   (.pgflap) just for the snapshot and leaves the direction in sessionStorage "uym.turn"; a one-line script at the top
+   of every page hands it to the transition when the page opens (pagereveal); style.css folds it. Other browsers keep the turn below.
 
    PLACE-KEEPING (Continue where you left off)
    The reader's place is kept in their own browser (localStorage, always inside try/catch), never sent anywhere:
@@ -43,6 +50,20 @@
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let busy = false;
+  const real = (() => { try { return 'PageSwapEvent' in window && CSS.supports('selector(:active-view-transition-type(turn-on))'); } catch (err) { return false; } })();
+  let going = '';
+  addEventListener('pageswap', (e) => {
+    if (going && e.viewTransition) {
+      try {
+        const t = going === 'prev' ? 'turn-back' : 'turn-on';
+        e.viewTransition.types.add(t);
+        try { sessionStorage.setItem('uym.turn', t); } catch (err) {} /* the page that opens reads it (a line at the top of each page) */
+        /* the back of the turning sheet: drawn only for the snapshot, then folded by style.css */
+        const f = document.createElement('div'); f.className = 'pgflap'; f.setAttribute('aria-hidden', 'true'); document.body.append(f);
+      } catch (err) {}
+    }
+    going = '';
+  });
 
   function sheet(kind, num, title) {
     const d = document.createElement('div');
@@ -64,6 +85,7 @@
     e.preventDefault();
     busy = true;
     const href = a.href;
+    if (real) { going = dir; location.href = href; return; }   /* the real pages turn (style.css) */
     document.body.style.perspective = '1800px';
     document.body.style.perspectiveOrigin = '50% ' + (scrollY + innerHeight / 2) + 'px';
     leaf.style.transformOrigin = '0 ' + (scrollY + innerHeight / 2) + 'px';
@@ -85,7 +107,8 @@
   /* Coming back with the browser's Back button: put the page flat again. */
   addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
-    busy = false;
+    busy = false; going = '';
+    document.querySelectorAll('.pgflap').forEach((n) => n.remove());
     document.querySelectorAll('.sheet').forEach((n) => n.remove());
     const leaf = document.querySelector('.leaf');
     if (leaf) leaf.classList.remove('out');

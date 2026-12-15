@@ -33,6 +33,26 @@ a{color:var(--head)}
 .sheet.under{z-index:0}
 .sheet.over{z-index:9;transform-origin:0 50%;transform:rotateY(-89deg);filter:brightness(.78);animation:sheetin .56s cubic-bezier(.3,.6,.45,1) forwards}
 @keyframes sheetin{to{transform:none;filter:none}}
+/* The real pages turn, like paper (review Fix 3, 2026-12-15; book.js says when). Where the browser can carry a page
+   across a page load, the page you were on folds over from its right edge toward the spine, like a book's page: the
+   part still lying flat shrinks (pgpeel), the turned part shows the back of the paper with its shadow (.pgflap, which
+   book.js adds just as the page is captured), and the real next page lies underneath. Going back plays it in reverse:
+   the earlier page unfolds over the one you were on. Any other page load keeps the soft fade it always had
+   (@view-transition near the top). */
+html:active-view-transition-type(turn-on,turn-back)::view-transition-old(root),html:active-view-transition-type(turn-on,turn-back)::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-group(pgflap){z-index:3;animation:none}
+::view-transition-old(pgflap){animation:none;opacity:0}
+.pgflap{position:fixed;inset:0;z-index:2147483000;pointer-events:none;view-transition-name:pgflap;background:linear-gradient(90deg,#E4DBC7 0%,#EEE7D8 55%,#F6F1E7 84%,#E7DDC9 94%,#CDBFA6 100%);box-shadow:18px 0 30px rgba(27,36,34,.30),4px 0 6px rgba(27,36,34,.18)}
+:root[data-theme=dark] .pgflap{background:linear-gradient(90deg,#14231F 0%,#1A2B27 55%,#22352F 84%,#1A2925 94%,#0E1816 100%);box-shadow:18px 0 30px rgba(0,0,0,.5),4px 0 6px rgba(0,0,0,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pgflap{background:linear-gradient(90deg,#14231F 0%,#1A2B27 55%,#22352F 84%,#1A2925 94%,#0E1816 100%);box-shadow:18px 0 30px rgba(0,0,0,.5),4px 0 6px rgba(0,0,0,.35)}}
+html:active-view-transition-type(turn-on)::view-transition-old(root){z-index:2;animation:pgpeel .72s cubic-bezier(.45,.05,.35,1) both}
+html:active-view-transition-type(turn-on)::view-transition-new(root){z-index:1}
+html:active-view-transition-type(turn-on)::view-transition-old(pgflap){opacity:1;animation:pgfold .72s cubic-bezier(.45,.05,.35,1) both}
+html:active-view-transition-type(turn-back)::view-transition-new(root){z-index:2;animation:pgpeel .72s cubic-bezier(.65,0,.55,.95) reverse both}
+html:active-view-transition-type(turn-back)::view-transition-old(root){z-index:1}
+html:active-view-transition-type(turn-back)::view-transition-old(pgflap){opacity:1;animation:pgfold .72s cubic-bezier(.65,0,.55,.95) reverse both}
+@keyframes pgpeel{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 100% 0 0)}}
+@keyframes pgfold{from{transform:translateX(0);clip-path:inset(-20px -90px -20px 100%)}to{transform:translateX(-100%);clip-path:inset(-20px -90px -20px 0)}}
 .sheet div{display:grid;justify-items:center;gap:8px;text-align:center}
 .sheet b{font:700 clamp(72px,14vw,140px)/1 var(--hf);color:var(--clay);font-variant-numeric:lining-nums}
 .sheet span{font:700 clamp(28px,4.6vw,46px)/1.1 var(--hf);color:var(--head);max-width:14em;text-wrap:balance}
