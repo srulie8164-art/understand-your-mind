@@ -2,48 +2,132 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 1: The River of Integration</title>
-<meta name="claude:search" content="Chapter 1 of Understanding Your Mind, an interactive book on Dan Siegel's ideas. You sit low in a canoe and steer down a 3D river between a chaos bank of rapids and spray and a rigidity bank of still grey water, after a morning scene and a choir you can hear. Three short steps on integration and the FACES flow, each with a try-it, then a six-moment challenge where you place moments on the river and explain why. Also called the river of integration or river of well-being.">
+<meta name="claude:search" content="Chapter 1 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The River of Integration. At 7:42 the morning swings between rushing and shutting down. You sit low in a canoe on a 3D river that fills the screen, between a chaos bank of rapids and spray and a rigidity bank of still grey water. A choir shows integration: voices kept different and linked. Taught in three layers: the gist, the shape (the flow, the chaos bank, the rigidity bank) and three steps (different and linked, drifting to a bank, the FACES flow), with a picnic on the bank, a 1,200-brain study, a six-moment challenge, say it in your own words, the path your canoe took, and a weekly challenge. Also called the river of integration or river of well-being.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
 <style>
-/* Chapter 1 only: the river view's overlays */
-.zone{position:absolute;left:12px;top:12px;z-index:3;display:flex;align-items:center;gap:8px;margin:0;padding:8px 12px 8px 10px;border-radius:999px;background:rgba(246,241,231,.92);color:#1B2422;font:700 15px/1 var(--tf);box-shadow:0 1px 0 rgba(27,36,34,.08)}
+/* Chapter 1 only. The full-screen layout itself lives in style.css (body.lesson.full); the sheet is sheet.js. */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+#labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+.lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
+.lab.on{background:var(--band);color:#F6F1E7;border-color:var(--band)}
+@media(max-width:860px){.lab{font-size:12px;padding:2px 7px}.lab.ttl{font-size:13px}}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.ico[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true],.wbtn[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+.hint{position:absolute;z-index:3;margin:0;padding:8px 14px;border-radius:999px;background:var(--band);color:#F6F1E7;font:700 14px/1.2 var(--tf);white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
+/* the river's own overlays: where you are, what you hear, the wake, the paddles */
+.zone{position:absolute;z-index:3;margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 8px;padding:8px 12px 8px 10px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);font:700 15px/1.2 var(--tf);max-width:min(300px,calc(100% - 140px))}
 .zone svg{width:22px;height:22px;flex:none}
-.wake{position:absolute!important;right:12px;top:12px;left:auto!important;bottom:auto!important;width:56px!important;height:112px!important;z-index:3;border-radius:10px;background:rgba(246,241,231,.92)}
-.snd{position:absolute;right:76px;top:12px;z-index:3;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(246,241,231,.92);color:#1B2422;font:700 14px/1 var(--tf);cursor:pointer;display:flex;align-items:center;gap:6px}
-.snd svg{width:18px;height:18px}
-.steer{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none}
-.steer button{pointer-events:auto;width:56px;height:56px;border-radius:50%;border:0;background:rgba(246,241,231,.92);color:#1E4D47;display:grid;place-items:center;cursor:pointer;touch-action:none}
+.zone small{grid-column:2;font:400 14px/1.3 var(--tf);color:var(--soft)}
+.full .scene canvas.wake{position:absolute;inset:auto;z-index:3;width:56px;height:112px;border-radius:10px;background:var(--paper);border:1.5px solid var(--line)}
+.steer{position:absolute;z-index:3;display:flex;justify-content:space-between;pointer-events:none}
+.steer button{pointer-events:auto;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);display:grid;place-items:center;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.steer button.held{background:var(--band);color:#F6F1E7}
 .steer button svg{width:26px;height:26px}
-.steer[hidden]{display:none}
-.toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);z-index:4;width:min(92%,420px);background:#F6F1E7;color:#1B2422;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(27,36,34,.18);font-size:15px;line-height:1.45}
-.toast b{font:700 16px/1.2 var(--hf);color:#1E4D47;display:block;margin-bottom:2px}
-.hint{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:3;margin:0;padding:8px 14px;border-radius:999px;background:#1E4D47;color:#F6F1E7;font:700 14px/1.2 var(--tf);white-space:nowrap;pointer-events:none}
-.hint[hidden],.toast[hidden]{display:none}
-.choir{width:100%;height:120px;display:block;margin:6px 0 10px;border-radius:12px;background:var(--panel)}
+.full .scene #flat{position:absolute;inset:auto;display:none}
+.full .no3d #flat{display:block}
+.inner,.zone,.lab{font-variant-numeric:lining-nums}
+.no3d #gl{visibility:hidden}
+/* lesson pieces shared with Chapters 0 and 7 to 11 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ul{margin:0 0 10px;padding-left:20px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.f{color:var(--head)}.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.aha .stamp{margin:0 0 6px}
+/* Chapter 1's own pieces */
+.full .scene .inner canvas{position:static;inset:auto}   /* canvases in the lesson aren't the 3D's */
+.full .scene .inner canvas.choir{width:100%;height:110px;display:block;margin:6px 0 10px;border-radius:12px;background:var(--panel)}
+.parts{display:grid;gap:8px;margin:8px 0}
+.part{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.part b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.part svg{width:24px;height:24px}
+.part span.seen{font:700 14px var(--tf);color:var(--soft)}
+.part[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
 .letters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
-.letters span{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;border:1.5px dashed var(--line);font:700 26px/1 var(--hf);color:var(--line)}
-.letters span.got{border:1.5px solid var(--clay);color:var(--clay);background:var(--panel)}
+.letters span{display:grid;place-items:center;aspect-ratio:1;max-height:56px;border-radius:12px;border:1.5px dashed var(--line);font:700 24px/1 var(--hf);color:var(--soft)}
+.letters span.got{border:1.5px solid var(--clay);color:var(--claytext);background:var(--panel)}
 .faces{list-style:none;padding:0;margin:0 0 8px}
 .faces li{padding:6px 0;border-bottom:1px solid var(--line)}
-.faces li b{font:700 18px var(--hf);color:var(--clay);margin-right:6px}
+.faces li b{font:700 18px var(--hf);color:var(--claytext);margin-right:6px}
 .check{list-style:none;padding:0;margin:8px 0}
 .check li{display:flex;align-items:center;gap:8px;padding:4px 0}
 .check li::before{content:"";width:18px;height:18px;border:2px solid var(--head);border-radius:5px;flex:none}
 .check li.done::before{background:var(--head);box-shadow:inset 0 0 0 3px var(--paper)}
-.bank{margin-top:12px}
-.moment{font:700 clamp(18px,2vw,20px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.moment{font:700 clamp(18px,2vw,20px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px!important}
 .place{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.place .opt{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:10px 6px;font-size:14px;font-weight:700}
-.answer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.map{width:100%;max-width:300px;height:auto;aspect-ratio:3/4;display:block;margin:8px 0 12px;border-radius:12px;background:var(--panel)}
-.bridge{font:700 clamp(22px,2.6vw,26px)/1.25 var(--hf);color:var(--head);margin:22px 0 4px}
-.back{margin-top:22px}
+.place .opt{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:10px 6px;font-size:15px;font-weight:700}
+.place .opt svg{width:22px;height:22px}
+.opts.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opts.five .opt{justify-content:center;padding:6px 0;font:700 22px/1 var(--hf)}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tally i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.tally i.on{background:var(--clay)}
+.mine{display:grid;grid-template-columns:minmax(96px,120px) minmax(0,1fr);gap:14px;align-items:start;margin:4px 0 14px}
+.mine figure{margin:0}
+.mine p{margin:0 0 8px!important}
+.full .scene .inner canvas.map{width:100%;height:auto;aspect-ratio:3/4;display:block;border-radius:12px;background:var(--panel)}
+.mine figcaption{display:flex;justify-content:space-between;font:700 14px/1.2 var(--tf);color:var(--soft);margin-top:4px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.toggles button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.toggles button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.toggles button[disabled]{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.stamp{transform:none}}
 </style>
 </head>
-<body class="lesson">
+<body class="lesson full">
 <div class="leaf">
 <nav class="bar" aria-label="Book">
   <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
@@ -51,30 +135,71 @@
   <a class="pn" href="00-ipnb.html" data-turn="prev" data-num="0" data-title="What IPNB Is" aria-label="Previous: Chapter 0, What IPNB Is"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
   <a class="pn" href="02-triangle.html" data-turn="next" data-num="2" data-title="The Triangle of Well-Being" aria-label="Next: Chapter 2, The Triangle of Well-Being"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
-<div class="stage">
-  <div class="view" id="view" aria-label="A river seen from inside a canoe. Drag left or right, or use the arrow keys, to steer.">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <canvas id="flat" aria-hidden="true" hidden></canvas>
-    <p class="zone" id="zone" aria-live="polite"></p>
-    <button class="snd" id="snd" type="button" aria-pressed="false"></button>
-    <canvas class="wake" id="wake" width="112" height="224" aria-hidden="true"></canvas>
-    <p class="hint" id="hint" hidden></p>
-    <div class="toast" id="toast" role="status" hidden></div>
-    <div class="steer" id="steer" hidden>
-      <button type="button" id="sl" aria-label="Steer left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button type="button" id="sr" aria-label="Steer right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A river seen from your seat in a canoe, looking downstream. On the left, the chaos bank: rapids, spray and jagged rocks. On the right, the rigidity bank: still grey water and straight walls. Down the middle, the flow. Drag left or right, or use the arrow keys or the arrow buttons, to steer."></canvas>
+  <canvas id="flat" aria-hidden="true"></canvas>
+  <div id="labels"></div>
+  <p class="zone" id="zone" aria-live="polite"></p>
+  <canvas class="wake" id="wake" width="112" height="224" aria-hidden="true"></canvas>
+  <div class="steer" id="steer" hidden>
+    <button type="button" id="padL" aria-label="Steer left, toward chaos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" id="padR" aria-label="Steer right, toward rigidity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
-  <section class="card" id="card" aria-label="Lesson">
-    <div class="dots" id="dots" aria-hidden="true"></div>
-    <div id="screen"></div>
-  </section>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button><button type="button" class="ico" id="snd" aria-pressed="false" aria-label="Sound"></button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Integration</dt><dd>Different parts kept different and linked, so they work together as a whole. Siegel sees it as the heart of a healthy mind.</dd>
+      <dt>Differentiate</dt><dd>Let parts be different, each with its own job.</dd>
+      <dt>Link</dt><dd>Connect the parts so they work together, without blending them away.</dd>
+      <dt>Harmony</dt><dd>What comes out when different parts link, like voices in a choir.</dd>
+      <dt>River of integration</dt><dd>Siegel’s picture of a mind over time: a flowing middle between two banks, chaos and rigidity. <i>The Whole-Brain Child</i> calls it the river of well-being.</dd>
+      <dt>Chaos</dt><dd>One bank of the river: out of control, overwhelming, unpredictable. Feelings and impulses take over.</dd>
+      <dt>Rigidity</dt><dd>The other bank: stuck, shut down, unchanging.</dd>
+      <dt>Chaos and rigidity</dt><dd>The two banks of the river. Chaos is out of control; rigidity is stuck.</dd>
+      <dt>FACES</dt><dd>The five qualities of the flow in the middle: flexible (able to change), adaptive (changing well as things change), coherent (holding together), energized (full of life) and stable (reliable, without being rigid).</dd>
+      <dt>Mental health</dt><dd>In Siegel’s simple words: being able to stay in the river of well-being.</dd>
+      <dt>Picnic on the bank</dt><dd>A short visit to chaos or rigidity. That’s normal; the trouble is getting stuck there for days or weeks.</dd>
+      <dt>Corpus callosum</dt><dd>The bridge of fibers between the brain’s left and right halves.</dd>
+      <dt>Diagnostic manual</dt><dd>The big book that lists mental health conditions and their symptoms.</dd>
+      <dt>Wholeness</dt><dd>What people describe when integration flows: feeling coherent, complete, content and connected.</dd>
+      <dt>COHERENCE qualities</dt><dd>From Chapter 9: Siegel’s acronym for how integration feels, and what a story that makes sense has: connected, open, harmonious, engaged, receptive, emergent, noetic (a deep sense of knowing), compassionate and empathic.</dd>
+      <dt>Complex system</dt><dd>From Chapter 0: a system that’s open to outside influence, where a small push can make a big, hard-to-predict change, and that can become chaotic.</dd>
+      <dt>Finding</dt><dd>From Chapter 0: something research has shown.</dd>
+      <dt>Proposal</dt><dd>From Chapter 0: an idea Siegel puts forward from the research, his clinical work and reasoning across fields, for others to test.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="hint" id="hint" hidden></p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
 </div>
 </div>
-
+<script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
-{
-/* Every fact on this page is listed, with its book and entry code, on the book's Sources page (sources.html#ch1). */
+/* ================= Chapter 1: The River of Integration =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept
+   is the reader's place in the book (book.js, on this device). Every fact on this page is listed, with its book
+   and entry code, on the book's Sources page (sources.html#ch1); the codes in these comments are only for that.
+   Full redo, 2026-12-14 (review Fix 6): the full-screen layout, three layers, two parts.
+   The model: your seat in a canoe on Siegel's river of integration (BS-0235, WBC-0045, PG-0513, MT-0039): the chaos
+   bank on the left, the rigidity bank on the right, the flow down the middle with its FACES markers. The rapids,
+   the grey water and the canoe are this book's drawing of Siegel's picture; the morning and the moments are
+   written for the book; what they teach comes from the Siegel database. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = () => Sheet.phone();   /* an upright phone: the sheet (sheet.js); a phone turned sideways gets the side panel */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
 
 /* ===================== Icons ===================== */
 const ICON = {
@@ -84,39 +209,49 @@ const ICON = {
   on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
   off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
 };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const ZONES = {
   chaosBank: ['Chaos bank', 'chaos', '#A54A2A'], toChaos: ['Toward chaos', 'chaos', '#A54A2A'],
-  flow: ['In the flow', 'flow', '#1E4D47'],
+  flow: ['In the flow', 'flow', '#2E6B62'],
   toRig: ['Toward rigidity', 'rig', '#5E6A66'], rigBank: ['Rigidity bank', 'rig', '#5E6A66'],
+};
+/* what the sound is doing, in words, so nothing is only heard */
+const HEAR = {
+  chaosBank: 'You hear: rapids roaring, the voices wobbling off key.', toChaos: 'You hear: rushing water, the voices starting to wobble.',
+  flow: 'You hear: five voices in harmony, and the river.',
+  toRig: 'You hear: the voices sliding toward one note.', rigBank: 'You hear: one low, flat note. Almost no river.',
+};
+const HEAR_CHOIR = {
+  same: 'You hear: five voices on one flat note.',
+  own: 'You hear: five voices jumping about, a jumble.',
+  linked: 'You hear: five different notes, together: a chord.',
 };
 
 /* ===================== The boat (shared by the 3D and flat views) ===================== */
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sim = {
-  t: 0, bx: 0, target: 0, keyDir: 0, drift: false, steer: true, auto: null,
-  speed: 6, chaosP: 0, rigP: 0, zone: 'flow', path: [], pathT: 0,
-  bankSide: 0, bankFor: 0, bankFired: 0, onBank: null,
-  buoys: [], onBuoy: null,
+  t: 0, bx: 0, target: 0, keyDir: 0, drag: 0, drift: false, steer: false, auto: null,
+  speed: 6, chaosP: 0, rigP: 0, zone: 'flow', path: [], pathT: 0, moor: 0, moorTo: 0, picnic: 0,
+  bankSide: 0, bankFor: 0, bankFired: 0, onBank: null, buoys: [], onBuoy: null,
 };
 function zoneOf(x) { return x < -0.85 ? 'chaosBank' : x < -0.4 ? 'toChaos' : x > 0.85 ? 'rigBank' : x > 0.4 ? 'toRig' : 'flow'; }
 function step(dt) {
   sim.t += dt;
-  if (sim.auto) { sim.target = sim.auto.x; }
+  if (sim.auto) sim.target = sim.auto.x;
   else {
     if (sim.drift) sim.target += (0.2 * Math.sin(sim.t * 0.53) + 0.13 * Math.sin(sim.t * 1.37 + 2)) * dt;
-    if (sim.steer) sim.target += sim.keyDir * 1.4 * dt;
+    if (sim.steer) sim.target += (sim.keyDir + sim.drag) * 1.4 * dt;
   }
   sim.target = clamp(sim.target, -1, 1);
   const ease = sim.auto ? 2.2 : (sim.rigP > 0.35 ? 1.3 : 3.4);
   sim.bx += (sim.target - sim.bx) * Math.min(1, ease * dt);
   sim.chaosP = clamp((-sim.bx - 0.3) / 0.6, 0, 1);
   sim.rigP = clamp((sim.bx - 0.3) / 0.6, 0, 1);
-  sim.speed = 6 + 4 * sim.chaosP - 4.4 * sim.rigP;
+  sim.moor += (sim.moorTo - sim.moor) * Math.min(1, 2 * dt);
+  sim.speed = (6 + 4 * sim.chaosP - 4.4 * sim.rigP) * (1 - sim.moor);
   const z = zoneOf(sim.bx);
   if (z !== sim.zone) { sim.zone = z; showZone(); }
   sim.pathT += dt;
-  if (sim.pathT > 0.12) { sim.pathT = 0; sim.path.push(sim.bx); if (sim.path.length > 5000) sim.path.shift(); }
+  if (sim.pathT > 0.12 && sim.moor < 0.5) { sim.pathT = 0; sim.path.push(sim.bx); if (sim.path.length > 5000) sim.path.shift(); }
   const side = sim.bx < -0.85 ? -1 : sim.bx > 0.85 ? 1 : 0;
   if (side !== sim.bankSide) { sim.bankSide = side; sim.bankFor = 0; sim.bankFired = 0; }
   else if (side) { sim.bankFor += dt; if (sim.bankFor > 0.5 && !sim.bankFired) { sim.bankFired = 1; if (sim.onBank && !sim.auto) sim.onBank(side); } }
@@ -130,45 +265,82 @@ function step(dt) {
   }
   audio.mix();
 }
-function autopilot(x, ms) { sim.auto = { x }; return new Promise((r) => setTimeout(() => { r(); }, ms)); }
-function release() { sim.auto = null; }
+let autoT = 0;
+function autopilot(x, ms) { sim.auto = { x }; clearTimeout(autoT); return new Promise((r) => { autoT = setTimeout(r, ms); }); }
+function release() { sim.auto = null; clearTimeout(autoT); }
 
-/* ===================== Overlays: zone, wake, toast, hint ===================== */
-const $ = (s) => document.querySelector(s);
-const zoneEl = $('#zone'), wake = $('#wake'), toastEl = $('#toast'), hintEl = $('#hint');
+/* ===================== The scene's overlays ===================== */
+const sceneEl = $('#scene'), panel = $('#panel'), gloss = $('#gloss'), capEl = $('#cap'), hintEl = $('#hint');
+const zoneEl = $('#zone'), wake = $('#wake'), steerEl = $('#steer'), flatCv = $('#flat');
+const X = { ready: false, layout() {} };
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), W = sceneEl.clientWidth, tools = $('.tools');
+  const toolsH = tools ? tools.offsetHeight : 44, narrow = v.w < 560 || (tools && tools.getBoundingClientRect().left - sceneEl.getBoundingClientRect().left < v.x + 240);
+  zoneEl.style.left = (v.x + 12) + 'px'; zoneEl.style.top = (v.y + (narrow ? 20 + toolsH : 12)) + 'px';   /* under the tools when they'd meet */
+  zoneEl.style.maxWidth = Math.max(160, Math.min(300, v.w - 96)) + 'px';
+  X.zoneBottom = zoneEl.offsetTop + zoneEl.offsetHeight;
+  wake.style.left = (v.x + v.w - 68) + 'px'; wake.style.top = (v.y + 20 + toolsH) + 'px';
+  wake.hidden = v.h < 300 || v.w < 240;
+  Object.assign(steerEl.style, { left: (v.x + 12) + 'px', width: (v.w - 24) + 'px', top: (v.y + v.h - 68) + 'px' });
+  steerEl.style.visibility = v.h < 210 ? 'hidden' : 'visible';
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + (steerEl.hidden ? 10 : 78)) + 'px'; }
+  else { capEl.style.bottom = 'auto'; capEl.style.top = (X.zoneBottom + 10) + 'px'; }
+  hintEl.style.left = (v.x + v.w / 2) + 'px'; hintEl.style.top = (v.y + v.h - (steerEl.hidden ? 52 : 116)) + 'px';
+  Object.assign(flatCv.style, { left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+  if (!phone()) { gloss.style.right = '12px'; gloss.style.width = `min(360px, ${Math.max(220, W - v.x - 24)}px)`; } else { gloss.style.width = ''; }
+}
+/* things drawn over the scene that labels must not cover: the zone box, the wake, the tools */
+function obstacles() {
+  const s = sceneEl.getBoundingClientRect(), out = [];
+  for (const el of [zoneEl, wake, $('.tools')]) { if (!el || el.hidden) continue; const r = el.getBoundingClientRect(); if (r.width) out.push({ x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }); }
+  return out;
+}
+function caption(html, ms = 6000) { capEl.innerHTML = html; capEl.classList.add('show'); clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+let hintT = 0;
+function hint(text, ms) { hintEl.textContent = text || ''; hintEl.hidden = !text; clearTimeout(hintT); if (text && ms) hintT = setTimeout(() => (hintEl.hidden = true), ms); }
 function showZone() {
   const [label, icon, color] = ZONES[sim.zone];
-  zoneEl.innerHTML = ICON[icon] + '<span></span>';
+  zoneEl.innerHTML = ICON[icon] + '<span></span>' + (audio.on ? '<small></small>' : '');
   zoneEl.querySelector('span').textContent = label;
-  zoneEl.querySelector('svg').style.color = color;
+  if (audio.on) zoneEl.querySelector('small').textContent = audio.mode === 'choir' ? HEAR_CHOIR[audio.choirMode] : HEAR[sim.zone];
+  zoneEl.querySelector('svg').style.color = isDark() ? { chaos: '#E08A66', flow: '#A9D6CB', rig: '#B9C2BE' }[icon] : color;
+  X.zoneBottom = zoneEl.offsetTop + zoneEl.offsetHeight;
 }
-showZone();
-let toastTimer = 0;
-function toast(html, ms = 7000) { toastEl.innerHTML = html; toastEl.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.hidden = true; }, ms); }
-function hint(text) { hintEl.textContent = text || ''; hintEl.hidden = !text; }
+/* the map of where the canoe went: the wake on the scene, and the whole chapter at the end */
 function drawRiverMap(cv, samples, opts = {}) {
-  const g = cv.getContext('2d'), W = cv.width, H = cv.height, pad = W * 0.16;
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height, pad = W * 0.16, dk = isDark();
   g.clearRect(0, 0, W, H);
   const xOf = (b) => pad + (b + 1) / 2 * (W - 2 * pad);
-  g.lineWidth = Math.max(1.5, W / 60); g.strokeStyle = '#A54A2A';
+  g.lineWidth = Math.max(1.5, W / 60); g.strokeStyle = dk ? '#E08A66' : '#A54A2A';
   g.beginPath(); for (let y = 0; y <= H; y += H / 18) { const j = ((y * 7919) % 13) / 13 - 0.5; g.lineTo(pad - W * 0.06 + j * W * 0.07, y); } g.stroke();
-  g.strokeStyle = '#5E6A66'; g.beginPath(); g.moveTo(W - pad + W * 0.04, 0); g.lineTo(W - pad + W * 0.04, H); g.stroke();
-  g.setLineDash([W / 30, W / 30]); g.strokeStyle = 'rgba(30,77,71,.35)'; g.lineWidth = Math.max(1, W / 120);
+  g.strokeStyle = dk ? '#B9C2BE' : '#5E6A66'; g.beginPath(); g.moveTo(W - pad + W * 0.04, 0); g.lineTo(W - pad + W * 0.04, H); g.stroke();
+  g.setLineDash([W / 30, W / 30]); g.strokeStyle = dk ? 'rgba(169,214,203,.45)' : 'rgba(30,77,71,.35)'; g.lineWidth = Math.max(1, W / 120);
   g.beginPath(); g.moveTo(W / 2, 0); g.lineTo(W / 2, H); g.stroke(); g.setLineDash([]);
-  const n = samples.length; if (!n) return;
-  g.strokeStyle = '#C2603A'; g.lineWidth = Math.max(2, W / 40); g.lineJoin = 'round'; g.lineCap = 'round';
-  g.beginPath();
-  samples.forEach((b, i) => { const y = H - 6 - (i / Math.max(1, n - 1)) * (H - 12); i ? g.lineTo(xOf(b), y) : g.moveTo(xOf(b), y); });
-  g.stroke();
-  const last = samples[n - 1]; g.fillStyle = '#1E4D47'; g.beginPath(); g.arc(xOf(last), 6 + W / 40, W / 18, 0, Math.PI * 2); g.fill();
+  const n = samples.length;
+  if (n) {
+    g.strokeStyle = '#C2603A'; g.lineWidth = Math.max(2, W / 40); g.lineJoin = 'round'; g.lineCap = 'round';
+    g.beginPath();
+    samples.forEach((b, i) => { const y = H - 6 - (i / Math.max(1, n - 1)) * (H - 12); i ? g.lineTo(xOf(b), y) : g.moveTo(xOf(b), y); });
+    g.stroke();
+    const last = samples[n - 1]; g.fillStyle = dk ? '#A9D6CB' : '#1E4D47'; g.beginPath(); g.arc(xOf(last), 6 + W / 40, W / 18, 0, Math.PI * 2); g.fill();
+  }
   if (opts.labels) {
-    g.fillStyle = '#1B2422'; g.font = `700 ${Math.round(W / 16)}px "Atkinson Hyperlegible", sans-serif`; g.textAlign = 'center';
-    g.textAlign = 'left'; g.fillText('Chaos', pad + W * 0.03, H - 10);
-    g.textAlign = 'right'; g.fillText('Rigidity', W - pad - W * 0.03, H - 10);
+    g.fillStyle = dk ? '#EEE8DC' : '#1B2422'; g.font = `700 ${Math.round(W / 14)}px "Atkinson Hyperlegible", sans-serif`;
+    g.textAlign = 'left'; g.fillText('Chaos', 4, H - 10);
+    g.textAlign = 'right'; g.fillText('Rigidity', W - 4, H - 10);
+    g.textAlign = 'center'; g.fillText('Flow', W / 2, 22);
   }
 }
 
-/* ===================== Sound: a small choir and a river (off until asked for) ===================== */
+/* ===================== Sound: a small choir and a river (off until asked for; every change is also in words) ===================== */
 const audio = {
   ctx: null, on: false, voices: [], noise: null, master: null, mode: 'river', choirMode: 'linked', hold: 0,
   chord: [130.81, 196.0, 261.63, 329.63, 392.0],
@@ -200,12 +372,11 @@ const audio = {
     if (this.mode === 'choir') {
       const m = this.choirMode;
       freqs = m === 'same' ? this.chord.map(() => 196) : m === 'own' ? this.chord.map(() => 140 + Math.random() * 300) : this.chord;
-      noise = 0;
     } else {
       const c = sim.chaosP, r = sim.rigP;
       freqs = this.chord.map((f) => f * (1 + (Math.random() - 0.5) * 0.18 * c));
       freqs = freqs.map((f) => f + (130.81 - f) * r);
-      noise = 0.55 * c * c; level = 1 - 0.6 * r;
+      noise = 0.55 * c * c * (1 - sim.moor); level = 1 - 0.6 * r;
     }
     this.voices.forEach((v, i) => { v.o.frequency.setTargetAtTime(freqs[i], now, this.mode === 'choir' && this.choirMode === 'own' ? 0.05 : 0.25); v.g.gain.setTargetAtTime(0.14 * level, now, 0.3); });
     this.noise.gain.setTargetAtTime(noise, now, 0.3);
@@ -218,421 +389,566 @@ const audio = {
   },
 };
 const sndBtn = $('#snd');
-function paintSnd() { sndBtn.innerHTML = (audio.on ? ICON.on : ICON.off) + `<span>${audio.on ? 'Sound on' : 'Sound off'}</span>`; sndBtn.setAttribute('aria-pressed', String(audio.on)); }
+function paintSnd() { sndBtn.innerHTML = audio.on ? ICON.on : ICON.off; sndBtn.setAttribute('aria-pressed', String(audio.on)); sndBtn.setAttribute('aria-label', audio.on ? 'Sound on. Tap to turn it off' : 'Sound off. Tap to turn it on'); }
 paintSnd();
-sndBtn.addEventListener('click', () => { audio.set(!audio.on); paintSnd(); });
+sndBtn.addEventListener('click', () => { audio.set(!audio.on); paintSnd(); showZone(); if (audio.on) caption('<b>Sound on.</b> What you hear is written under the box, top left.', 4500); });
 
-/* ===================== Steering input ===================== */
-const view = $('#view');
+/* ===================== The Words card ===================== */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ===================== Steering: drag across the river, arrow keys, or the two buttons ===================== */
 let drag = null;
-view.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('button,.toast')) return;
+const notTyping = (e) => !(e.target.closest && e.target.closest('textarea,input,select,.jsteps,.gloss'));
+sceneEl.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button,a,.panel,.gloss,.jsteps,.tools')) return;
   drag = { x: e.clientX, t: sim.target, id: e.pointerId };
-  view.setPointerCapture(e.pointerId);
+  try { sceneEl.setPointerCapture(e.pointerId); } catch (_) {}
 });
-view.addEventListener('pointermove', (e) => {
+sceneEl.addEventListener('pointermove', (e) => {
   if (!drag || !sim.steer || sim.auto) return;
-  const w = view.clientWidth;
-  sim.target = clamp(drag.t + (e.clientX - drag.x) / (w * (w < 600 ? 0.28 : 0.4)), -1, 1);
+  const v = visibleRect();
+  sim.target = clamp(drag.t + (e.clientX - drag.x) / (v.w * (v.w < 600 ? 0.3 : 0.4)), -1, 1);
 });
 const endDrag = () => { drag = null; };
-view.addEventListener('pointerup', endDrag); view.addEventListener('pointercancel', endDrag);
+sceneEl.addEventListener('pointerup', endDrag); sceneEl.addEventListener('pointercancel', endDrag);
 addEventListener('keydown', (e) => {
-  if (e.target.closest && e.target.closest('textarea,input')) return;
-  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { sim.keyDir = -1; e.preventDefault(); }
-  if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { sim.keyDir = 1; e.preventDefault(); }
+  if (!sim.steer || !notTyping(e)) return;
+  if (e.key === 'ArrowLeft') { sim.keyDir = -1; e.preventDefault(); }
+  if (e.key === 'ArrowRight') { sim.keyDir = 1; e.preventDefault(); }
 });
-addEventListener('keyup', (e) => { if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].includes(e.key)) sim.keyDir = 0; });
-for (const [id, dir] of [['#sl', -1], ['#sr', 1]]) {
+addEventListener('keyup', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') sim.keyDir = 0; });
+for (const [id, dir] of [['#padL', -1], ['#padR', 1]]) {
   const b = $(id);
-  b.addEventListener('pointerdown', (e) => { e.preventDefault(); sim.keyDir = dir; b.setPointerCapture(e.pointerId); });
-  const stop = () => { sim.keyDir = 0; };
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); sim.drag = dir; b.classList.add('held'); try { b.setPointerCapture(e.pointerId); } catch (_) {} });
+  const stop = () => { sim.drag = 0; b.classList.remove('held'); };
   b.addEventListener('pointerup', stop); b.addEventListener('pointercancel', stop); b.addEventListener('lostpointercapture', stop);
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sim.target = clamp(sim.target + dir * 0.35, -1, 1); } });
 }
-const steerEl = $('#steer');
-function canSteer(on) { sim.steer = on; steerEl.hidden = !on; }
+function canSteer(on) { sim.steer = on; steerEl.hidden = !on; if (!on) { sim.keyDir = 0; sim.drag = 0; } placeOverlays(); }
 
-/* ===================== The lesson card ===================== */
-const card = $('#card'), screenEl = $('#screen'), dotsEl = $('#dots');
-const STAGES = ['scene', 'choir', 'step1', 'step2', 'step3', 'challenge', 'end'];
-const S = { i: 0, first: null, choir: null, banks: { '-1': false, '1': false }, faces: [], m: 0, placed: [], judged: [] };
-function dots(stage) { dotsEl.innerHTML = STAGES.map((s, i) => `<i class="${i <= STAGES.indexOf(stage) ? 'on' : ''}"></i>`).join(''); }
-function render(html, stage) {
-  dots(stage);
-  screenEl.innerHTML = html;
-  card.scrollTop = 0;
-  const h = screenEl.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+/* ===================== The lesson ===================== */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+const done = {};
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of 3${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_F = '<span class="stamp f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Found</span>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
 }
-function on(sel, ev, fn) { screenEl.querySelectorAll(sel).forEach((n) => n.addEventListener(ev, fn)); }
-const backBtn = (to) => `<button class="link back" type="button" data-back="${to}">Back</button>`;
-function bindBack() { on('[data-back]', 'click', (e) => go(e.currentTarget.dataset.back)); }
-
-/* ---------- Scene: 7:42 a.m. ---------- */
-function scene() {
-  sim.drift = false; canSteer(false); sim.buoys = []; audio.mode = 'river'; hint('');
-  render(`
-    <h2>7:42 in the morning</h2>
-    <p>Nobody's ready. A shoe is missing. Someone can't find their lunch. You've said “let's go” four times, a little louder each time.</p>
-    <div class="try"><b>What happens next?</b>
-      <div class="opts">
-        <button class="opt" type="button" data-pick="-1">${ICON.chaos}<span>Your voice goes up. A door slams. Everyone's upset, you too.</span></button>
-        <button class="opt" type="button" data-pick="1">${ICON.rig}<span>You go quiet. “Fine. Whatever.” You stop talking and just drive.</span></button>
-      </div>
-      <p class="fb" id="fb"></p>
-    </div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>Why does it swing?</button></div>
-  `, 'scene');
-  on('[data-pick]', 'click', async (e) => {
-    const side = +e.currentTarget.dataset.pick;
-    S.first = side;
-    screenEl.querySelectorAll('[data-pick]').forEach((b) => { b.disabled = true; b.setAttribute('aria-pressed', String(b === e.currentTarget)); });
-    const fb = $('#fb');
-    fb.textContent = 'Watch the boat.';
-    await autopilot(side * 0.97, still ? 1200 : 2600);
-    fb.textContent = 'And by 9:15, the other one.';
-    await autopilot(-side * 0.97, still ? 1200 : 2800);
-    await autopilot(0, 1600);
-    release();
-    fb.innerHTML = `Most mornings swing like this. Everyone moves between these two banks every day, and some days we zigzag between them.`;
-    $('#go').disabled = false;
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
   });
-  on('#go', 'click', () => go('choir'));
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+
+/* what the 3D shows on each screen */
+const ST = { labs: null };
+function stage(o = {}) {
+  canSteer(!!o.steer); sim.drift = !!o.drift; sim.buoys = o.buoys || []; sim.moorTo = 0; sim.picnic = 0;
+  ST.labs = o.labs || null; audio.mode = o.choir ? 'choir' : 'river'; showZone();
+  if (o.to !== undefined) { autopilot(o.to, 1400).then(release); }
 }
 
-/* ---------- Start from what everyone knows: a choir ---------- */
-let choirRaf = 0;
-function choir() {
-  canSteer(false); sim.drift = false; audio.mode = 'choir'; audio.choirMode = 'linked'; S.choir = null;
-  render(`
-    <h2>Start with a choir</h2>
-    <p class="key">Five voices. Try each way of singing and listen (or watch) for the difference.</p>
-    <canvas class="choir" id="ch" width="600" height="240" role="img" aria-label="Five voices drawn as lines"></canvas>
-    <div class="opts">
-      <button class="opt" type="button" data-cm="same" aria-pressed="false">${ICON.rig}<span>Everyone sings the same note</span></button>
-      <button class="opt" type="button" data-cm="own" aria-pressed="false">${ICON.chaos}<span>Everyone sings their own thing</span></button>
-      <button class="opt" type="button" data-cm="linked" aria-pressed="true">${ICON.flow}<span>Each voice different, all in time</span></button>
-    </div>
-    <p class="fb" id="cfb"></p>
-    <div class="try"><b>Which one makes harmony?</b>
-      <div class="opts">
-        <button class="opt" type="button" data-q="same">The same note</button>
-        <button class="opt" type="button" data-q="own">Their own thing</button>
-        <button class="opt" type="button" data-q="linked">Different, all in time</button>
-      </div>
-      <p class="fb" id="qfb"></p>
-    </div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>What's that got to do with me?</button>${backBtn('scene')}</div>
-  `, 'choir');
-  const say = {
-    same: 'One flat line. Nobody is different, so there is nothing to blend into harmony.',
-    own: 'Noise. Everyone is different, but nothing links them.',
-    linked: 'Harmony. Each voice keeps its own part, and they move together.',
-  };
-  const cfb = $('#cfb'); cfb.textContent = say.linked + (audio.on ? '' : ' Turn sound on above the river to hear it.');
-  on('[data-cm]', 'click', (e) => {
-    audio.choirMode = e.currentTarget.dataset.cm; audio.hold = 0;
-    screenEl.querySelectorAll('[data-cm]').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
-    cfb.textContent = say[audio.choirMode];
-  });
-  on('[data-q]', 'click', (e) => {
-    const a = e.currentTarget.dataset.q;
-    screenEl.querySelectorAll('[data-q]').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
-    $('#qfb').innerHTML = a === 'linked'
-      ? `Yes. Each voice stays its own, and the voices link up. That is how harmony comes out of a choir, and it is Siegel's own picture of integration.`
-      : `Not quite. ${a === 'same' ? 'All on one note is sameness. Siegel calls that the pull toward rigidity.' : 'Everyone on their own is all novelty. Siegel calls that the pull toward chaos.'} Harmony sits between the two.`;
-    $('#go').disabled = false;
-  });
-  on('#go', 'click', () => go('step1'));
-  bindBack();
-  const cv = $('#ch'), g = cv.getContext('2d');
-  const cols = ['#1E4D47', '#C2603A', '#2E6B62', '#A54A2A', '#47524F'];
-  const rnd = cols.map(() => [Math.random() * 6, 0.6 + Math.random() * 2.4, Math.random() * 30]);
-  cancelAnimationFrame(choirRaf);
-  const draw = (ms) => {
-    if (!cv.isConnected) return;
-    const t = still ? 0 : ms / 1000, W = cv.width, H = cv.height, m = audio.choirMode;
-    g.clearRect(0, 0, W, H); g.lineWidth = 5; g.lineCap = 'round';
-    cols.forEach((c, i) => {
-      g.strokeStyle = c; g.beginPath();
-      for (let x = 0; x <= W; x += 6) {
-        let y;
-        if (m === 'same') y = H / 2 + Math.sin(x / 40 + t * 2) * 3;
-        else if (m === 'own') { const [p, f, a] = rnd[i]; y = H / 2 + Math.sin(x / (18 * f) + t * f * 3 + p) * a + Math.sin(x / 9 + t * 7 * f) * 8 + (i - 2) * 10; }
-        else y = 34 + i * ((H - 68) / 4) + Math.sin(x / 46 - t * 2.2) * 12;
-        x ? g.lineTo(x, y) : g.moveTo(x, y);
-      }
-      g.stroke();
-    });
-    choirRaf = requestAnimationFrame(draw);
-  };
-  choirRaf = requestAnimationFrame(draw);
-}
+/* ---------- the screens ---------- */
+const S = [];
+let firstPick = 0;   /* what you chose at 7:42: -1 chaos, 1 rigidity; kept only while the page is open */
+let placedRight = 0;
 
-/* ---------- Step 1: different AND linked ---------- */
-function step1() {
-  audio.mode = 'river'; canSteer(true); sim.drift = false;
-  render(`
-    <h2>Step 1: Different and linked</h2>
-    <p class="key">Integration means two things at once: the parts stay different, and the parts get linked.</p>
-    <p>A fruit salad, not a smoothie. Linking doesn't blend the parts away.</p>
-    <p>And this river is only a picture. Integration itself is a real process in your brain and in your relationships.</p>
-    <ul class="faces">
-      <li><b>Brain</b>A band of fibers, the corpus callosum, links the left and right sides of your brain, which stay different and work differently.</li>
-      <li><b>Brain</b>Just behind your forehead, the middle prefrontal area links your thinking brain, feeling brain, body and even other people.</li>
-      <li><b>People</b>Between people, you honor each other's differences, then link through understanding.</li>
-    </ul>
-    <div class="aha"><b>I had no idea</b><p>When mathematicians explained this process to Siegel, he asked what they called it. They had no name for it. He suggested “integration”; they asked him not to, because in math it means adding things up until the differences vanish. He kept the everyday word anyway.</p></div>
-    <div class="try"><b>Try it: which family is integrated?</b>
-      <div class="opts">
-        <button class="opt" type="button" data-f="a">Everyone has to think the same way. No other opinions.</button>
-        <button class="opt" type="button" data-f="b">Everyone does their own thing. Nobody really talks.</button>
-        <button class="opt" type="button" data-f="c">Each person says what they think, and they really listen to each other.</button>
-      </div>
-      <p class="fb" id="ffb"></p>
-    </div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>Now take the paddle</button>${backBtn('choir')}</div>
-  `, 'step1');
-  const fb = {
-    a: 'Linked, but nobody gets to be different. That is the smoothie.',
-    b: 'Everyone is different, but nothing links them.',
-    c: `Yes. Everyone stays themselves, and they connect. Different and linked.`,
-  };
-  on('[data-f]', 'click', (e) => {
-    const k = e.currentTarget.dataset.f;
-    screenEl.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
-    $('#ffb').innerHTML = (k === 'c' ? '' : 'Not quite. ') + fb[k];
-    $('#go').disabled = false;
-  });
-  on('#go', 'click', () => go('step2'));
-  bindBack();
-}
+/* Quick check on Chapter 0 (PG-0042, PG-0090), and Starting here? (DM-0063) */
+S.push({ id: 'check', part: 1, name: 'Quick check', next: '7:42', gate: true,
+  html: () => `${ptag(1)}<h2>A quick look back</h2>
+  <p class="key">Chapter 0 asked: what is the mind? This chapter asks the next question: what makes a mind healthy?</p>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>The day so far.</b> Your alarm went off at 6:30, and the morning felt heavy. Now it’s 7:42, and everyone’s trying to get out the door.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>From <a href="00-ipnb.html" data-turn="prev" data-num="0" data-title="What IPNB Is">Chapter 0</a>.</b> Your mind isn’t only in your head. It’s in your whole body and between you and other people, noticing and steering a flow of energy and information. New words are under <b>Words</b>, top right of the picture.</p></div>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ to: 0 }); },
+  bind() { quiz($('#q'), 'Quick check: in Chapter 0, what does your mind do with the flow of energy and information?', [
+    ['Stores it away for later', 'Not quite. Think of a driver. Try again.'],
+    ['Notices it and steers it', 'Yes. It monitors and modifies, like eyes on the road and hands on the wheel. This chapter asks where it’s steering to.', true],
+    ['Lets it run on its own', 'Not quite. Think of a driver. Try again.']], () => pass()); } });
 
-/* ---------- Step 2: the two banks ---------- */
-const BANK = {
-  '-1': `<b>Chaos bank</b> Out of control, wild, overwhelming, unpredictable. In real life: feelings out of control, acting on impulse, memories that barge in.`,
-  '1': `<b>Rigidity bank</b> Stuck, unchanging, boring, completely predictable. In real life: a shut-down mood, less life in you, feeling stuck, or needing control and refusing to bend.`,
-};
-function step2() {
-  audio.mode = 'river'; canSteer(true); sim.drift = true; S.banks = { '-1': false, '1': false };
-  hint(matchMedia('(pointer: coarse)').matches ? 'Drag left or right to steer' : 'Steer with the arrow keys, or drag');
-  setTimeout(() => hint(''), 4500);
-  render(`
-    <h2>Step 2: Lose it, and you drift</h2>
-    <p class="key">When parts stop being different, or stop linking, the flow drifts toward one of two banks: chaos or rigidity.</p>
-    <div class="try"><b>Try it: steer to each bank</b>
-      <p>${matchMedia('(pointer: coarse)').matches ? 'Drag left or right on the river, or use the arrows.' : 'Use the arrow keys, drag on the river, or the arrow buttons.'} Feel what each bank is like.</p>
-      <ul class="check"><li id="c-1">The chaos bank (left)</li><li id="c1">The rigidity bank (right)</li></ul>
-      <div id="banks"></div>
-    </div>
-    <div class="aha" id="aha" hidden><b>I had no idea</b><p>Siegel noticed his clients' suffering seemed to fall into chaos, rigidity or both. He checked the big manual of mental health diagnoses, and nearly every symptom fit. When he later found the same pattern in the math of complex systems, he shouted so loudly early one morning that he woke the house.</p></div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>So where's the good part?</button><button class="link" id="skip" type="button">Skip steering</button>${backBtn('step1')}</div>
-  `, 'step2');
-  const banksEl = $('#banks');
-  const done = () => { $('#go').disabled = false; $('#aha').hidden = false; $('#skip').hidden = true; };
-  sim.onBank = (side) => {
-    const k = String(side);
-    if (S.banks[k]) return;
-    S.banks[k] = true;
-    $('#c' + k).classList.add('done');
-    const p = document.createElement('p'); p.className = 'fb bank'; p.innerHTML = BANK[k]; banksEl.append(p);
-    if (S.banks['-1'] && S.banks['1']) {
-      done();
-      toast(`<b>A picnic on the bank is fine</b>Short visits to either bank are normal. The trouble is getting stuck there for days or weeks.`, 9000);
-    }
-  };
-  on('#skip', 'click', () => { ['-1', '1'].forEach((k) => { if (!S.banks[k]) { S.banks[k] = true; $('#c' + k).classList.add('done'); const p = document.createElement('p'); p.className = 'fb bank'; p.innerHTML = BANK[k]; banksEl.append(p); } }); done(); });
-  on('#go', 'click', () => { sim.onBank = null; go('step3'); });
-  bindBack();
-}
-
-/* ---------- Step 3: FACES in the middle ---------- */
-const FACES = [
-  ['F', 'Flexible', 'able to change fluidly', 'IPCP-0055'],
-  ['A', 'Adaptive', 'changing well as things change', 'IPCP-0056'],
-  ['C', 'Coherent', 'holding together, resilient over time', 'IPCP-0057'],
-  ['E', 'Energized', 'full of life', 'IPCP-0058'],
-  ['S', 'Stable', 'reliable, without being rigid', 'IPCP-0059'],
-];
-function step3() {
-  audio.mode = 'river'; canSteer(true); sim.drift = true; S.faces = [];
-  sim.buoys = FACES.map(([L], i) => ({ L, x: [0, -0.16, 0.14, -0.1, 0.1][i], d: 22 + i * 15, got: false }));
-  hint('Steer through the five markers');
-  setTimeout(() => hint(''), 4000);
-  render(`
-    <h2>Step 3: The middle is FACES</h2>
-    <p class="key">In the middle of the river, the flow has five qualities. Their first letters spell FACES.</p>
-    <div class="try"><b>Try it: steer through the five markers down the middle</b>
-      <div class="letters" id="lt">${FACES.map(([L]) => `<span data-l="${L}">${L}</span>`).join('')}</div>
-      <ul class="faces" id="fl"></ul>
-    </div>
-    <div class="try" id="fq" hidden><b>Quick check: which quality means steady, but not stuck?</b>
-      <div class="opts" style="grid-template-columns:repeat(5,minmax(0,1fr))">${FACES.map(([L, w]) => `<button class="opt" type="button" data-s="${L}" aria-label="${w}" style="justify-content:center;font:700 20px var(--hf)">${L}</button>`).join('')}</div>
-      <p class="fb" id="sfb"></p>
-    </div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>Take the challenge</button><button class="link" id="skip" type="button">Skip steering</button>${backBtn('step2')}</div>
-  `, 'step3');
-  const fl = $('#fl');
-  const add = (L) => {
-    if (S.faces.includes(L)) return;
-    S.faces.push(L);
-    const f = FACES.find((x) => x[0] === L);
-    screenEl.querySelector(`[data-l="${L}"]`).classList.add('got');
-    const li = document.createElement('li'); li.innerHTML = `<b>${f[0]}</b>${f[1]}: ${f[2]}.`; fl.append(li);
-    if (S.faces.length === 5) { $('#fq').hidden = false; $('#skip').hidden = true; }
-  };
-  sim.onBuoy = (b) => { audio.ding(); add(b.L); };
-  on('#skip', 'click', () => { FACES.forEach(([L]) => add(L)); sim.buoys = []; });
-  on('[data-s]', 'click', (e) => {
-    const k = e.currentTarget.dataset.s;
-    screenEl.querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
-    $('#sfb').innerHTML = k === 'S' ? `Yes. Stable: reliable, without being rigid.` : `Not quite. Look for the one that is reliable without being rigid.`;
-    if (k === 'S') $('#go').disabled = false;
-  });
-  on('#go', 'click', () => { sim.onBuoy = null; sim.buoys = []; go('challenge'); });
-  bindBack();
-}
-
-/* ---------- Challenge: six moments ---------- */
-const PLACES = [['-1', 'Chaos bank', 'chaos'], ['0', 'In the flow', 'flow'], ['1', 'Rigidity bank', 'rig']];
-const MOMENTS = [
-  { t: `The car is out of gas. You yell at the steering wheel, then at whoever is closest.`, a: '-1', ok: ['-1'],
-    book: `Chaos bank. Feelings out of control and acting on impulse.`, look: `out of control, impulse, can't stop it` },
-  { t: `Someone suggests packing lunches the night before. “No. We do it the way we've always done it.”`, a: '1', ok: ['1'],
-    book: `Rigidity bank. Unwilling to adapt or compromise: stuck and predictable.`, look: `stuck, won't bend, same as always` },
-  { t: `The bus is late. You feel the frustration, say “Okay, plan B,” and drive instead.`, a: '0', ok: ['0'],
-    book: `In the flow. You felt it, and you changed course: flexible and adaptive.`, look: 'felt it, adjusted, changed plans' },
-  { t: `After drop-off you sit in the parked car. You can't make yourself go in. Everything feels flat and grey.`, a: '1', ok: ['1'],
-    book: `Rigidity bank. A shut-down mood, less life in you, feeling stuck.`, look: 'shut down, flat, stuck' },
-  { t: `You snap at a coworker over nothing, then replay it in your head all morning.`, a: '-1', ok: ['-1'],
-    book: `Chaos bank. An outburst, then thoughts that keep barging in.`, look: 'outburst, replaying, thoughts barging in' },
-  { t: `You vent to a friend for two minutes, laugh about it, and get on with your day.`, a: '0', ok: ['0', '-1'],
-    book: `In the flow, after a quick picnic on the chaos bank. Short visits to a bank are normal; the trouble is getting stuck there for days or weeks.`, look: 'a short visit, then back in the boat' },
-];
-function challenge() {
-  canSteer(false); sim.drift = false; sim.buoys = [];
-  render(`
-    <h2>Challenge: six moments</h2>
-    <p class="key">Place each moment on the river. Then say why, in your own words, and compare with the book.</p>
-    <p>Nothing you type is saved or sent anywhere.</p>
-    <div class="aha"><b>Here's one done for you</b><p>“Your voice goes up. A door slams.” Placed: chaos bank. Why: feelings out of control, acting on impulse.</p></div>
-    <div class="row"><button class="btn" id="go" type="button">Start</button>${backBtn('step3')}</div>
-  `, 'challenge');
-  S.m = 0; S.placed = []; S.judged = [];
-  on('#go', 'click', () => moment());
-  bindBack();
-}
-function moment() {
-  const k = S.m, M = MOMENTS[k];
-  autopilot(0, 1).then(() => {});
-  render(`
-    <h2>Moment ${k + 1} of 6</h2>
-    <p class="moment">${M.t}</p>
-    <div class="try"><b>Where is this on the river?</b>
-      <div class="place">${PLACES.map(([v, l, ic]) => `<button class="opt" type="button" data-p="${v}" aria-pressed="false">${ICON[ic]}<span>${l}</span></button>`).join('')}</div>
-    </div>
-    <label class="try" style="display:block"><b>Why? Say it in your own words</b><textarea class="say" id="why" placeholder="It's here because…"></textarea></label>
-    <div class="row"><button class="btn" id="cmp" type="button" disabled>Compare with the book</button></div>
-    <div class="answer" id="ans" hidden></div>
-  `, 'challenge');
-  let pick = null;
-  on('[data-p]', 'click', (e) => {
-    pick = e.currentTarget.dataset.p;
-    screenEl.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
-    autopilot(+pick * 0.95, 1);
-    $('#cmp').disabled = false;
-  });
-  on('#cmp', 'click', () => {
-    const ok = M.ok.includes(pick);
-    const where = { '-1': 'on the chaos bank', '0': 'in the flow', '1': 'on the rigidity bank' };
-    S.placed[k] = ok;
-    const ans = $('#ans'); ans.hidden = false;
-    ans.innerHTML = `
-      <p><b>${pick === M.a ? 'Same place as the book.' : ok ? 'Close. It starts on the chaos bank, then you climb back into the boat.' : `The book places it ${where[M.a]}, not ${where[pick]}.`}</b></p>
-      <p class="fb">${M.book}</p>
-      <p>A good reason mentions something like: <i>${M.look}</i>.</p>
-      <div class="try"><b>Does your reason match?</b><div class="opts" style="grid-template-columns:1fr 1fr"><button class="opt" type="button" data-j="1">Yes, it matches</button><button class="opt" type="button" data-j="0">Not quite</button></div></div>
-    `;
-    $('#cmp').disabled = true;
-    screenEl.querySelectorAll('[data-p]').forEach((b) => { b.disabled = true; if (b.dataset.p === M.a) b.classList.add('right'); });
-    ans.querySelectorAll('[data-j]').forEach((b) => b.addEventListener('click', () => {
-      S.judged[k] = b.dataset.j === '1';
-      S.m++;
-      if (S.m < MOMENTS.length) moment(); else go('end');
+/* The scene: 7:42 (written for the book; everyone swings between the banks every day: WBC-0049) */
+S.push({ id: 'scene', part: 1, name: '7:42', next: 'A choir', gate: true,
+  html: () => `${ptag(1)}<h2>7:42</h2>
+  <p>Nobody’s ready. A shoe is missing. Someone can’t find their lunch. You’ve said “hurry up” four times, a little louder each time.</p>
+  <div class="try" id="q"><b>What happens next?</b>
+   <div class="opts">
+    <button class="opt" type="button" data-pick="-1">${ICON.chaos}<span>Your voice goes up. A door slams. Everyone’s upset, you too.</span></button>
+    <button class="opt" type="button" data-pick="1">${ICON.rig}<span>You go quiet. “Fine. Whatever.” You stop talking and just drive.</span></button>
+   </div>
+   <p class="fb" id="fb" role="status"></p></div>
+  <p class="small">Watch the canoe. On a phone, pull the sheet down to see the whole river.</p>`,
+  enter() { stage({}); },
+  bind() {
+    screenEl.querySelectorAll('[data-pick]').forEach((b) => (b.onclick = async () => {
+      const side = +b.dataset.pick; firstPick = side;
+      screenEl.querySelectorAll('[data-pick]').forEach((x) => { x.disabled = true; x.setAttribute('aria-pressed', String(x === b)); });
+      const fb = $('#fb'), me = cur;
+      fb.textContent = 'Watch the canoe.';
+      await autopilot(side * 0.97, RM ? 1200 : 2600); if (cur !== me) return;
+      fb.textContent = 'And a little later, the other one.';
+      await autopilot(-side * 0.97, RM ? 1200 : 2800); if (cur !== me) return;
+      await autopilot(0, 1600); if (cur !== me) return;
+      release();
+      fb.textContent = 'Most mornings swing like this. Everyone moves between these two banks every day, and some days we zigzag between them.';
+      reveal(fb); pass();
     }));
-    ans.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
-  });
+  } });
+
+/* Start from what everyone knows: a choir (AW-0040, PG-0484, DM-2101, PIO-0799) */
+const SING = {
+  same: 'One flat line. Nobody is different, so there’s nothing to blend into harmony.',
+  own: 'Noise. Everyone is different, but nothing links them.',
+  linked: 'Harmony. Each voice keeps its own part, and they move together.',
+};
+let choirRaf = 0;
+S.push({ id: 'known', part: 1, name: 'A choir', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>Start with a choir</h2>
+  <p class="key">Five voices. Try each way of singing, and watch (or listen) for the difference.</p>
+  <canvas class="choir" id="ch" width="600" height="220" role="img" aria-label="Five voices drawn as lines"></canvas>
+  <div class="toggles" id="cm"><button type="button" data-cm="same" aria-pressed="false">Same note</button><button type="button" data-cm="own" aria-pressed="false">Their own thing</button><button type="button" data-cm="linked" aria-pressed="true">Different, in time</button></div>
+  <p class="fb" id="cfb" role="status"></p>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ choir: true }); audio.choirMode = 'linked'; audio.hold = 0; showZone(); },
+  leave() { cancelAnimationFrame(choirRaf); audio.mode = 'river'; showZone(); },
+  bind() {
+    const cfb = $('#cfb'); cfb.textContent = SING.linked + (audio.on ? '' : ' Turn on the sound, top right of the picture, to hear it.');
+    screenEl.querySelectorAll('[data-cm]').forEach((b) => (b.onclick = () => {
+      audio.choirMode = b.dataset.cm; audio.hold = 0; showZone();
+      screenEl.querySelectorAll('[data-cm]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cfb.textContent = SING[audio.choirMode];
+    }));
+    quiz($('#q'), 'Which one makes harmony?', [
+      ['Everyone on the same note', 'Not quite. All on one note is sameness. Siegel calls that the pull toward rigidity. Try again.'],
+      ['Everyone singing their own thing', 'Not quite. Everyone on their own is all novelty. Siegel calls that the pull toward chaos. Try again.'],
+      ['Each voice different, all in time', 'Yes. Each voice stays its own, and the voices link up. That’s how harmony comes out of a choir, and it’s Siegel’s own picture of integration.', true]], () => pass());
+    const cv = $('#ch'), g = cv.getContext('2d');
+    const rnd = [0, 1, 2, 3, 4].map(() => [Math.random() * 6, 0.6 + Math.random() * 2.4, Math.random() * 30]);
+    cancelAnimationFrame(choirRaf);
+    const draw = (ms) => {
+      if (!cv.isConnected) return;
+      const cols = isDark() ? ['#A9D6CB', '#E08A66', '#6E9C8E', '#F0B48F', '#CFC7B5'] : ['#1E4D47', '#C2603A', '#2E6B62', '#A54A2A', '#47524F'];
+      const t = RM ? 0 : ms / 1000, W = cv.width, H = cv.height, m = audio.choirMode;
+      g.clearRect(0, 0, W, H); g.lineWidth = 5; g.lineCap = 'round';
+      cols.forEach((c, i) => {
+        g.strokeStyle = c; g.beginPath();
+        for (let x = 0; x <= W; x += 6) {
+          let y;
+          if (m === 'same') y = H / 2 + Math.sin(x / 40 + t * 2) * 3;
+          else if (m === 'own') { const [p, f, a] = rnd[i]; y = H / 2 + Math.sin(x / (18 * f) + t * f * 3 + p) * a + Math.sin(x / 9 + t * 7 * f) * 8 + (i - 2) * 10; }
+          else y = 30 + i * ((H - 60) / 4) + Math.sin(x / 46 - t * 2.2) * 12;
+          x ? g.lineTo(x, y) : g.moveTo(x, y);
+        }
+        g.stroke();
+      });
+      choirRaf = requestAnimationFrame(draw);
+    };
+    choirRaf = requestAnimationFrame(draw);
+  } });
+
+/* Layer 1, the gist (BS-0235, PG-0513, WBC-0044, PG-0279) */
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The whole chapter in one line</h2>
+  <p class="gist">A healthy mind keeps its parts different and linked, like the choir. Then it flows like a river between two banks: chaos on one side, rigidity on the other.</p>
+  ${propLine('Siegel’s proposal: a healthy mind is an integrated one. He calls this river the river of integration.')}
+  <div class="try" id="q"></div>`,
+  enter() { stage({ to: 0, labs: ['all'] }); caption('Look ahead: <b>chaos</b> on the left, <b>rigidity</b> on the right, <b>the flow</b> down the middle.', 7000); },
+  bind() { quiz($('#q'), 'Checkpoint: where is a healthy mind on this river?', [
+    ['Stuck on one bank, where it feels safe', 'A bank is where the trouble is. Try again.'],
+    ['In the flowing middle, between the banks', 'Yes. Health flows between chaos and rigidity.', true],
+    ['Racing along the wild side', 'That’s the chaos bank. Try again.']], () => pass()); } });
+
+/* Layer 2, the shape: the flow and the two banks (BS-0236..0238, BS-0234, AW-0038, AW-0031) */
+const PARTS = [
+  { k: 'flow', n: 'The flow', d: 'The parts are kept different and linked. Down the middle, the flow has five qualities: FACES.', to: 0, ic: 'flow',
+    cap: '<b>The flow:</b> parts different and linked. Flexible, adaptive, coherent, energized, stable.' },
+  { k: 'chaos', n: 'The chaos bank', d: 'Out of control, wild, overwhelming, unpredictable.', to: -0.97, ic: 'chaos',
+    cap: '<b>The chaos bank:</b> out of control, wild, overwhelming, unpredictable.' },
+  { k: 'rig', n: 'The rigidity bank', d: 'Stuck, unchanging, boring, completely predictable.', to: 0.97, ic: 'rig',
+    cap: '<b>The rigidity bank:</b> stuck, unchanging, boring, completely predictable.' },
+];
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Checkpoint', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>Three parts of the river</h2>
+  <p class="key">Tap each part to steer there and see it.</p>
+  <div class="parts">${PARTS.map((p, i) => `<button type="button" class="part" data-i="${i}" aria-pressed="false">${ICON[p.ic]}<span><b>${p.n}</b>${p.d}</span><span class="seen"></span></button>`).join('')}</div>
+  <div id="got" hidden><div class="shape"><p><b>Integration</b> is the flow down the middle: the parts stay <b>different</b>, and they get <b>linked</b>.</p><p>When either is lost, the flow drifts toward a bank: <b>chaos</b>, <b>rigidity</b>, or both. In the middle, it moves with five qualities, <b>FACES</b>: flexible, adaptive, coherent, energized, stable.</p></div></div>`,
+  enter() { stage({ to: 0, labs: ['all'] }); },
+  bind() {
+    const seen = new Set();
+    screenEl.querySelectorAll('.part').forEach((b) => (b.onclick = () => {
+      const p = PARTS[+b.dataset.i]; seen.add(p.k);
+      screenEl.querySelectorAll('.part').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      b.querySelector('.seen').textContent = 'Seen';
+      ST.labs = [p.k]; autopilot(p.to, 99999); caption(p.cap, 7000);
+      if (seen.size === 3) { got(); pass(); }
+    }));
+  } });
+
+/* Layer 2 checkpoint, and the stop point (PIO-0799, DM-2101, MT-0698) */
+S.push({ id: 'match', part: 1, name: 'Checkpoint', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2, 'checkpoint')}<h2>Where does each one go?</h2>
+  <div class="try" id="sr"></div>
+  <div id="got" hidden><div class="soft"><p>That’s the shape of the whole chapter. Only need the gist today? <button type="button" class="link" id="jump" style="padding-left:0">Jump to the wrap-up</button></p></div></div>`,
+  enter() { stage({ to: 0, labs: ['all'] }); },
+  bind() {
+    sortRows($('#sr'), [
+      ['The choir all sings the same note. Flat.', 2, 'Yes: all sameness, the rigidity bank.', 'Nothing is different here. Which bank is that? Try again.'],
+      ['Each voice its own, all in time. Harmony.', 1, 'Yes: different and linked, the flow.', 'Different and linked: where is that? Try again.'],
+      ['Feelings out of control; acting on impulse.', 0, 'Yes: the chaos bank.', 'Out of control: which bank? Try again.'],
+      ['A shut-down mood; feeling stuck.', 2, 'Yes: the rigidity bank.', 'Stuck: which bank? Try again.']
+    ], ['Chaos bank', 'The flow', 'Rigidity bank'], () => { got(); pass(); $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'sayit')); });
+  } });
+
+/* Stop screen, part 1 */
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false, stop: 1,
+  html: () => `<h2 class="sr">Part 1 finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(1, true)}
+   <p class="recap">A healthy mind keeps its parts different and linked. Lose that, and the flow drifts to chaos or rigidity.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { stage({ to: 0 }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2 ---------------- */
+
+/* Step 1: different and linked (AW-0038, PG-0488, PG-0806, DM-0183, HPE-0896, BS-0232, YB-0056, YB-0057, CC-0023,
+   MT-0781..0787, DM-0180, WBC-0038..0043) */
+S.push({ id: 'step1', part: 2, name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 3')}<h2>Step 1: Different and linked</h2>
+  <p class="key">Integration means two things at once: the parts stay different, and the parts get linked.</p>
+  <p>A fruit salad, not a smoothie. And the river is only a picture: integration is a real process in your brain and between people.</p>
+  <ul class="take">
+   <li><b>Brain:</b> the corpus callosum links your left and right sides, which stay different.</li>
+   <li><b>Brain:</b> the middle prefrontal area, behind your forehead, links thinking, feeling, body and other people.</li>
+   <li><b>People:</b> you honor each other’s differences, then link through understanding.</li></ul>
+  <div class="aha">${STAMP_F}<p><b>1,200 brains.</b> A study of over 1,200 healthy brains found the top predictor of good outcomes, from happiness and health to work and love, was how integrated a brain was.</p></div>
+  <div class="try" id="q"></div>
+  ${deeper(`<p><b>The brain’s linking parts.</b> Siegel names several. The middle prefrontal area links thinking, feeling, the brainstem, the body and social signals. The corpus callosum links left and right.</p><p>The hippocampus weaves memory pieces into memories you know are from the past. The cerebellum links body balance with thinking and feeling. Spindle cells and the parietal lobe (awareness of your body and yourself) link too.</p><p><b>What an integrated brain brings.</b> The 1,200-brain study is the Human Connectome Project. <i>The Whole-Brain Child</i> lists better decisions, better control of body and emotions, fuller self-understanding, stronger relationships and success in school.</p><p><b>The word.</b> When mathematicians explained this process to Siegel, he asked what they called it. They had no name. He suggested “integration”; they asked him not to, because in math it means adding things up until the differences vanish. He kept the everyday word anyway.</p>`)}`,
+  enter() { stage({ to: 0 }); },
+  bind() { quiz($('#q'), 'Try it: which family is integrated?', [
+    ['Everyone has to think the same way. No other opinions.', 'Linked, but nobody gets to be different. That’s the smoothie. Try again.'],
+    ['Everyone does their own thing. Nobody really talks.', 'Everyone is different, but nothing links them. Try again.'],
+    ['Each person says what they think, and they really listen to each other.', 'Yes. Everyone stays themselves, and they connect. Different and linked.', true]], () => pass()); } });
+
+/* Step 2: lose it, and you drift (BS-0234, BS-0236, BS-0237, MT-0698, WBC-0047, CC-0021, PG-0486, DM-1293,
+   PIO-0787..0792, PG-0525, PG-0526) */
+const BANK = {
+  '-1': '<b>Chaos bank.</b> In real life: feelings out of control, acting on impulse, memories that barge in.',
+  '1': '<b>Rigidity bank.</b> In real life: a shut-down mood, feeling stuck, or needing control and refusing to bend.',
+};
+S.push({ id: 'step2', part: 2, name: 'Step 2', next: 'Extra: a picnic', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 3')}<h2>Step 2: Lose it, and you drift</h2>
+  <p class="key">When parts stop being different, or stop linking, the flow drifts toward chaos, rigidity, or both.</p>
+  <div class="try" id="t"><b>Try it: steer to each bank</b>
+   <p>${matchMedia('(pointer: coarse)').matches ? 'Drag across the river, or hold the arrow buttons.' : 'Use the arrow keys, drag across the river, or hold the arrow buttons.'} The river drifts, so keep steering.</p>
+   <ul class="check"><li id="c-1">The chaos bank (left)</li><li id="c1">The rigidity bank (right)</li></ul>
+   <div id="banks"></div>
+   <p><button type="button" class="link" id="skip" style="padding-left:0">Skip the steering</button></p></div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>Siegel noticed his clients’ suffering seemed to fall into chaos, rigidity or both. In the big manual of mental health diagnoses, nearly every symptom fit. When he found the same pattern in the math of complex systems, he shouted so loudly he woke the house.</p></div>
+   ${propLine('Siegel’s proposal: symptoms can be read as chaos, rigidity or both, signs that integration is blocked.')}</div>
+  ${deeper(`<p><b>Why a bank can hold you.</b> A mind is a complex system (Chapter 0). In one, the flow feeds back on itself and strengthens its own direction; things inside and outside shape its path; and some states become more likely than others.</p><p>Familiar chaos and rigidity also feel certain. Fear of the unknown can keep people in old patterns, even painful ones, to avoid uncertainty.</p>`, 'Go deeper: why a bank can hold you')}`,
+  enter() { stage({ steer: true, drift: true }); hint(matchMedia('(pointer: coarse)').matches ? 'Drag left or right to steer' : 'Steer with the arrow keys, or drag', 5000); },
+  leave() { sim.onBank = null; },
+  bind() {
+    const seen = { '-1': false, '1': false }, banksEl = $('#banks');
+    const mark = (k) => {
+      if (seen[k]) return; seen[k] = true;
+      $('#c' + k).classList.add('done');
+      const p = document.createElement('p'); p.className = 'fb'; p.innerHTML = BANK[k]; banksEl.append(p); reveal(p);
+      if (seen['-1'] && seen['1']) { $('#skip').hidden = true; got(); pass(); caption('<b>Both banks.</b> Steer back to the middle whenever you like.', 5000); }
+    };
+    sim.onBank = (side) => mark(String(side));
+    $('#skip').onclick = () => { mark('-1'); mark('1'); };
+  } });
+
+/* Extra: a picnic on the bank (CC-0025, PG-0514, PG-0516, PG-0517) */
+S.push({ id: 'picnic', part: 2, name: 'Extra: a picnic', next: 'Step 3', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: a picnic on the bank</h2>
+  <p class="key">Life on the river doesn’t mean staying in the middle.</p>
+  <p>Starting a new book, Siegel says, can feel a little chaotic: some mess comes before something new. Other times he gets a bit stuck, and starts cleaning the house.</p>
+  <div class="try"><b>Pull in for a picnic, then climb back in</b>
+   <div class="toggles" id="pk"><button type="button" data-s="-1" aria-pressed="false">Picnic on the chaos bank</button><button type="button" data-s="1" aria-pressed="false">Picnic on the rigidity bank</button><button type="button" data-s="0" aria-pressed="false" disabled>Climb back in</button></div>
+   <p class="fb" id="pfb" role="status"></p></div>
+  <div id="got" hidden><div class="aha"><b>A picnic is fine</b><p>Short visits to either bank are normal. The trouble is getting stuck there for days or weeks.</p></div></div>
+  ${deeper(`<p><b>Creativity.</b> Health and creativity come from the same flow, and not in a straight line: sometimes we feel stuck, sometimes flooded. Creativity emerges as we wind toward both banks without getting stuck there for long.</p><p>${STAMP_F} Careful studies of artists and their work have dispelled the romantic idea that artists need turmoil and pain.</p>`, 'Go deeper: isn’t some chaos good for creativity?')}
+  ${extraNote}`,
+  enter() { stage({}); },
+  leave() { sim.moorTo = 0; sim.picnic = 0; },
+  bind() {
+    const seen = new Set(), fb = $('#pfb'), back = screenEl.querySelector('[data-s="0"]');
+    screenEl.querySelectorAll('#pk button').forEach((b) => (b.onclick = () => {
+      const s = +b.dataset.s;
+      screenEl.querySelectorAll('#pk button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (s) {
+        seen.add(s); sim.picnic = s; sim.moorTo = 1; autopilot(s * 1, 99999);
+        fb.textContent = s < 0 ? 'You pull in beside the rapids. A little mess, a fresh start.' : 'You pull in by the still water. A bit stuck: time to clean the house.';
+        back.disabled = false; screenEl.querySelectorAll('[data-s="-1"],[data-s="1"]').forEach((x) => (x.disabled = true));
+      } else {
+        sim.moorTo = 0; autopilot(0, 1600).then(() => { if (S[cur].id === 'picnic') { release(); sim.picnic = 0; } });
+        fb.textContent = 'Back in the canoe, back to the flow.';
+        back.disabled = true; screenEl.querySelectorAll('[data-s="-1"],[data-s="1"]').forEach((x) => (x.disabled = seen.has(+x.dataset.s)));
+        if (seen.size === 2) { got(); pass(); }
+      }
+      reveal(fb);
+    }));
+  } });
+
+/* Step 3: the middle is FACES (AW-0031, IPCP-0055..0059, BS-0253, YB-0060, PWT-0116..0119, PWT-0136..0139, HPE-0882, PG-0491) */
+const FACES = [
+  ['F', 'Flexible', 'able to change fluidly'],
+  ['A', 'Adaptive', 'changing well as things change'],
+  ['C', 'Coherent', 'holding together, resilient over time'],
+  ['E', 'Energized', 'full of life'],
+  ['S', 'Stable', 'reliable, without being rigid'],
+];
+S.push({ id: 'step3', part: 2, name: 'Step 3', next: 'Stop here?', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 3 of 3')}<h2>Step 3: The middle is FACES</h2>
+  <p class="key">In the middle of the river, the flow has five qualities. Their first letters spell FACES.</p>
+  <div class="try" id="t"><b>Try it: steer through the five markers</b>
+   <p>They come down the middle, one at a time.</p>
+   <div class="letters" id="lt">${FACES.map(([L]) => `<span data-l="${L}">${L}</span>`).join('')}</div>
+   <ul class="faces" id="fl"></ul>
+   <p><button type="button" class="link" id="skip" style="padding-left:0">Skip the steering</button></p></div>
+  <div class="try" id="q" hidden></div>
+  ${deeper(`<p><b>Wholeness.</b> When people say they feel whole, they seem to mean one or more of three things: a receptive presence that can hold a lot with clarity; a widening connection to something larger than yourself; and flowing harmony, with the FACES qualities.</p><p>Siegel’s personality work speaks of wholeness between you and others, wholeness of being (a larger understanding of yourself), and wholeness within (thinking, feeling and body).</p><p><b>COHERENCE.</b> Siegel spells out how coherence feels with another acronym: connected, open, harmonious, engaged, receptive, emergent, noetic (a deep sense of knowing), compassionate and empathic. <a href="09-memory.html" data-turn="next" data-num="9" data-title="Memory and Your Story">Chapter 9</a> has more.</p>`, 'Go deeper: how the flow feels')}`,
+  enter() {
+    stage({ steer: true, drift: true, buoys: FACES.map(([L], i) => ({ L, x: [0, -0.16, 0.14, -0.1, 0.1][i], d: 22 + i * 15, got: false })) });
+    hint('Steer through the five markers', 4500);
+  },
+  leave() { sim.onBuoy = null; sim.buoys = []; },
+  bind() {
+    const fl = $('#fl'), have = [];
+    const add = (L) => {
+      if (have.includes(L)) return; have.push(L);
+      const f = FACES.find((x) => x[0] === L);
+      screenEl.querySelector(`[data-l="${L}"]`).classList.add('got');
+      const li = document.createElement('li'); li.innerHTML = `<b>${f[0]}</b>${f[1]}: ${f[2]}.`; fl.append(li);
+      if (have.length === 5) { $('#skip').hidden = true; const q = $('#q'); q.hidden = false; reveal(q); }
+    };
+    sim.onBuoy = (b) => { audio.ding(); add(b.L); };
+    $('#skip').onclick = () => { FACES.forEach(([L]) => add(L)); sim.buoys = []; };
+    quiz($('#q'), 'Checkpoint: which quality means steady, but not stuck?', FACES.map(([L, w]) => [`<span aria-hidden="true">${L}</span><span class="sr">${w}</span>`, L === 'S' ? 'Yes. S, stable: reliable, without being rigid.' : `${w}: not quite. Look for the one that’s reliable without being rigid.`, L === 'S']), () => pass());
+    $('#q .opts').classList.add('five');
+  } });
+
+/* Stop screen, part 2 */
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false, stop: 2,
+  html: () => `<h2 class="sr">Part 2 finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(2, true)}
+   <p class="recap">Different and linked is the flow. Lose either, and you drift to a bank. The middle is FACES.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { stage({ to: 0 }); BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* Challenge: six moments (MT-0698, WBC-0047, IPCP-0055, IPCP-0056, HPE-0881, CC-0025) */
+const PLACES = [['-1', 'Chaos bank', 'chaos'], ['0', 'In the flow', 'flow'], ['1', 'Rigidity bank', 'rig']];
+const WHERE = { '-1': 'on the chaos bank', '0': 'in the flow', '1': 'on the rigidity bank' };
+const MOMENTS = [
+  { t: 'The car is out of gas. You yell at the steering wheel, then at whoever is closest.', a: '-1', ok: ['-1'],
+    why: [['Feelings out of control, acting on impulse', 'Yes. That’s the chaos bank in real life.', true], ['Stuck, and refusing to bend', 'That’s the rigidity bank. Look again.'], ['You felt it, then changed course', 'That’s the flow. Look again.']] },
+  { t: 'Someone suggests packing lunches the night before. “No. We do it the way we’ve always done it.”', a: '1', ok: ['1'],
+    why: [['Out of control, on impulse', 'That’s the chaos bank. Look again.'], ['Unwilling to adapt or compromise: stuck and predictable', 'Yes. That’s the rigidity bank in real life.', true], ['You felt it, then changed course', 'That’s the flow. Look again.']] },
+  { t: 'The bus is late. You feel the frustration, say “Okay, plan B,” and drive instead.', a: '0', ok: ['0'],
+    why: [['A shut-down mood', 'That’s the rigidity bank. Look again.'], ['Thoughts that keep barging in', 'That’s the chaos bank. Look again.'], ['You felt it, and changed course: flexible and adaptive', 'Yes. That’s the flow.', true]] },
+  { t: 'After drop-off you sit in the parked car. You can’t make yourself go in. Everything feels flat and grey.', a: '1', ok: ['1'],
+    why: [['A shut-down mood, less life in you, feeling stuck', 'Yes. That’s the rigidity bank in real life.', true], ['Out of control, on impulse', 'That’s the chaos bank. Look again.'], ['You changed course easily', 'That’s the flow. Look again.']] },
+  { t: 'You snap at a coworker over nothing, then replay it in your head all morning.', a: '-1', ok: ['-1'],
+    why: [['Unwilling to adapt or compromise', 'That’s the rigidity bank. Look again.'], ['An outburst, then thoughts that keep barging in', 'Yes. That’s the chaos bank.', true], ['A quick visit, then back in the canoe', 'It went on all morning. Look again.']] },
+  { t: 'You vent to a friend for two minutes, laugh about it, and get on with your day.', a: '0', ok: ['0', '-1'],
+    why: [['Stuck there for days', 'It lasted two minutes. Look again.'], ['Out of control all morning', 'It lasted two minutes. Look again.'], ['A short visit to a bank, then back in the canoe', 'Yes. A quick picnic on the chaos bank, then back to the flow.', true]] },
+];
+S.push({ id: 'challenge', part: 3, name: 'Challenge', next: 'Say it', gate: true,
+  html: () => `${ptag(3)}<p class="layer">Challenge</p><h2>Challenge: six moments</h2>
+  <p class="key">Place each moment on the river, then pick the reason the book gives.</p>
+  <div class="aha"><b>One done for you</b><p>“Your voice goes up. A door slams.” Placed: the chaos bank. Why: feelings out of control, acting on impulse.</p></div>
+  <div class="try" id="mo"></div>
+  <div class="tally" id="tally" aria-hidden="true">${MOMENTS.map(() => '<i></i>').join('')}</div>`,
+  enter() { stage({ to: 0 }); },
+  bind() {
+    let k = 0; placedRight = 0;
+    const mo = $('#mo'), tally = $('#tally');
+    const show = () => {
+      const M = MOMENTS[k];
+      mo.innerHTML = `<b>Moment ${k + 1} of 6</b><p class="moment">${M.t}</p>
+       <div class="place">${PLACES.map(([v, l, ic]) => `<button class="opt" type="button" data-p="${v}" aria-pressed="false">${ICON[ic]}<span>${l}</span></button>`).join('')}</div>
+       <p class="fb" id="pf" role="status"></p><div id="why" hidden></div>
+       <div class="row" id="nx" hidden><button type="button" class="btn ghost" id="nm">${k < 5 ? 'Next moment' : 'See how you did'}</button></div>`;
+      mo.querySelectorAll('[data-p]').forEach((b) => (b.onclick = () => {
+        const pick = b.dataset.p, ok = M.ok.includes(pick);
+        if (ok) placedRight++;
+        mo.querySelectorAll('[data-p]').forEach((x) => { x.disabled = true; x.setAttribute('aria-pressed', String(x === b)); if (x.dataset.p === M.a) x.classList.add('right'); });
+        if (!ok) b.classList.add('wrong');
+        autopilot(+M.a * 0.95, 99999);
+        $('#pf').textContent = pick === M.a ? 'Same place as the book.' : ok ? 'Close. It starts on the chaos bank, then you climb back into the canoe.' : `The book places it ${WHERE[M.a]}, not ${WHERE[pick]}.`;
+        const w = $('#why'); w.hidden = false;
+        quiz(w, 'Which reason does the book give?', M.why, () => {
+          tally.children[k].classList.add('on');
+          const nx = $('#nx'); nx.hidden = false; reveal(nx);
+          $('#nm').onclick = () => { k++; if (k < MOMENTS.length) { show(); reveal(mo, true); } else finish(); };
+        });
+        reveal(w);
+      }));
+    };
+    const finish = () => {
+      release(); autopilot(0, 1600).then(release);
+      mo.innerHTML = `<b>All six placed</b><p>You placed ${placedRight} of 6 where the book does, and found every reason.</p>`;
+      reveal(mo); pass();
+    };
+    show();
+  } });
+
+/* Say it: back to 7:42, your path, and your own words (WBC-0049, AW-0038, BS-0234, AW-0031) */
+S.push({ id: 'sayit', part: 3, name: 'Say it', next: 'This week', gate: false,
+  html: () => `${ptag(3)}<h2>Back to 7:42</h2>
+  <div class="mine"><figure><canvas class="map" id="map" width="240" height="320" role="img" aria-label="A map of the river with the path your canoe took through the chapter, from the bottom up"></canvas><figcaption><span>Chaos</span><span>Rigidity</span></figcaption></figure>
+   <div><p>${firstPick ? `At 7:42 you picked ${firstPick < 0 ? 'the slammed door: the chaos bank' : '“Fine. Whatever.”: the rigidity bank'}, and a little later the canoe swung to the other one.` : 'You skipped the morning’s choice.'}</p><p>Everyone moves between the banks every day. The skill is noticing, and steering back.</p><p class="small">Left: the path your canoe took through this chapter, from the bottom up.</p></div></div>
+  <div class="try"><b>Say it in your own words</b><p>In two or three lines: what is integration, and what are the river’s two banks?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>`,
+  enter() { stage({ steer: true, to: 0 }); },
+  bind() {
+    const all = sim.path.length > 400 ? sim.path.filter((_, i) => i % Math.ceil(sim.path.length / 400) === 0) : sim.path.slice();
+    drawRiverMap($('#map'), all);
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: integration means the parts stay different and get linked, in your brain and between people. When it flows, it’s flexible, adaptive, coherent, energized and stable: FACES. Lose the differences or the links, and the flow drifts to one of two banks: chaos (out of control) or rigidity (stuck). How close was yours?'; reveal($('#cFb')); };
+  } });
+
+/* Use it this week: which bank, what's missing, one step back (DM3S-0120, BS-0280, BS-0282, BS-0271, AW-0031) */
+S.push({ id: 'week', part: 3, name: 'This week', next: 'Wrap-up', gate: false,
+  html: () => `${ptag(3)}<h2>This week: steer back</h2>
+  <p class="key">Noticing comes first. Then you can steer.</p>
+  <div class="aha"><b>Your challenge this week</b><p>Once a day, ask: “Chaos bank, rigidity bank, or the flow?” On a bank, look for what’s missing: room to be different, or a link. Then take one step back toward the middle: a glass of water, a stretch, fresh air, or moving around.</p></div>
+  <p class="small">You’ll feel the flow come back: more flexible, more alive, steadier. That’s FACES.</p>`,
+  enter() { stage({ steer: true, to: 0 }); } });
+
+/* The wrap-up: the three layers, back to integration, the weekly challenge, the bridge
+   (CC-0025, PG-0515, DM3S-0120, BS-0280, BS-0282, BS-0271) */
+S.push({ id: 'end', part: 3, name: 'Wrap-up', next: null, gate: false,
+  html: () => `${ptag(3)}<h2>The river, in three layers</h2>
+  ${layer(1)}<p class="gist">A healthy mind keeps its parts different and linked, and flows between two banks: chaos and rigidity.</p>
+  ${layer(2)}<div class="shape"><p>The flow: parts different and linked. The chaos bank: out of control. The rigidity bank: stuck. In the middle: FACES.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>Integration is a real process, in your brain and between people.</li>
+   <li>Lose the differences or the links, and you drift to a bank. Picnics are fine; getting stuck isn’t.</li>
+   <li>The middle is FACES.</li></ul>
+  <p><b>Back to integration.</b> This river is integration itself: a journey, not a finish line. Every chapter after this one is one more way to keep parts different and linked.</p>
+  <p class="bridge">This river runs through your body, your brain and the people around you. How do those three fit together?</p>
+  <div class="stop">
+   ${ptag(3, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="02-triangle.html" data-turn="next" data-num="2" data-title="The Triangle of Well-Being">Next: Chapter 2 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch1" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { stage({ steer: true, to: 0 }); BK && BK.finish(3); },
+  bind() {
+    $('#again').onclick = () => { for (const key in done) delete done[key]; firstPick = 0; sim.path = []; go(0); };
+  } });
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = { 1: 0, 2: S.findIndex((x) => x.part === 2), 3: S.findIndex((x) => x.part === 3) };
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
+}
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap(); hint('');
+  release(); sim.onBank = null; sim.onBuoy = null;
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, 3); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  sheet.screen();
+  X.layout();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => X.layout() }), setMin = sheet.setMin;
+
+/* ===================== The flat stand-in: shown while 3D loads, or for good if it can't run ===================== */
+function drawFlat(dt) {
+  const r = flatCv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  if (!r.width || !r.height) return;
+  if (flatCv.width !== Math.round(r.width * dpr) || flatCv.height !== Math.round(r.height * dpr)) { flatCv.width = Math.round(r.width * dpr); flatCv.height = Math.round(r.height * dpr); }
+  const g = flatCv.getContext('2d'), W = flatCv.width, H = flatCv.height, L = W * 0.14, R = W * 0.86, dk = isDark();
+  drawFlat.off = ((drawFlat.off || 0) + (RM ? 0 : sim.speed * dt * 40 * dpr)) % (H / 6);
+  const off = drawFlat.off;
+  g.fillStyle = dk ? '#11201E' : '#F6F1E7'; g.fillRect(0, 0, W, H);
+  g.fillStyle = dk ? '#163A35' : '#1E4D47'; g.fillRect(0, 0, L, H);
+  g.fillStyle = dk ? '#4A5451' : '#B9BFBB'; g.fillRect(R, 0, W - R, H);
+  g.fillStyle = dk ? '#1F4D46' : '#2E6B62'; g.fillRect(L, 0, R - L, H);
+  g.fillStyle = dk ? '#2C5F57' : '#3A786E'; g.fillRect(L, 0, (R - L) * 0.24, H);
+  g.fillStyle = dk ? '#56605D' : '#9EA8A4'; g.fillRect(L + (R - L) * 0.76, 0, (R - L) * 0.24, H);
+  g.strokeStyle = '#F6F1E7'; g.lineWidth = 3 * dpr;
+  for (let y = -H / 6; y < H; y += H / 6) { g.beginPath(); g.moveTo(L + 10 * dpr, y + off); g.lineTo(L + (R - L) * 0.2, y + off + 18 * dpr); g.stroke(); }
+  for (const b of sim.buoys) { if (b.got || b.d > 40) continue; const bx = L + (b.x + 1) / 2 * (R - L), by = H * 0.75 - (b.d / 40) * H * 0.7; g.fillStyle = '#F6F1E7'; g.beginPath(); g.arc(bx, by, 14 * dpr, 0, Math.PI * 2); g.fill(); g.fillStyle = '#1E4D47'; g.font = `700 ${16 * dpr}px Alegreya, Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(b.L, bx, by + dpr); }
+  const bx = L + (sim.bx + 1) / 2 * (R - L);
+  g.fillStyle = '#C2603A'; g.beginPath(); g.moveTo(bx, H * 0.66); g.lineTo(bx - 16 * dpr, H * 0.84); g.lineTo(bx + 16 * dpr, H * 0.84); g.closePath(); g.fill();
+  if (sim.picnic) { const px = sim.picnic < 0 ? L * 0.5 : R + (W - R) * 0.5; g.fillStyle = '#C2603A'; g.fillRect(px - 14 * dpr, H * 0.7, 28 * dpr, 20 * dpr); }
+  if (ST.labs) {
+    const v = visibleRect(), top = Math.max(...obstacles().map((o) => o.y + o.h), 0) - v.y + 8;
+    g.font = `700 ${14 * dpr}px "Atkinson Hyperlegible", sans-serif`; g.textBaseline = 'top';
+    const lab = (t, x, al) => { g.textAlign = al; g.fillStyle = dk ? '#11201E' : '#F6F1E7'; const w = g.measureText(t).width + 12 * dpr, x0 = al === 'left' ? x : al === 'right' ? x - w : x - w / 2; g.fillRect(x0, top * dpr, w, 24 * dpr); g.fillStyle = dk ? '#EEE8DC' : '#1B2422'; g.fillText(t, al === 'left' ? x + 6 * dpr : al === 'right' ? x - 6 * dpr : x, (top + 5) * dpr); };
+    const on = (k) => ST.labs.includes('all') || ST.labs.includes(k);
+    if (on('chaos')) lab('Chaos', 4 * dpr, 'left');
+    if (on('flow')) lab('The flow', W / 2, 'center');
+    if (on('rig')) lab('Rigidity', W - 4 * dpr, 'right');
+  }
 }
 
-/* ---------- End: your morning, and the bridge ---------- */
-function end() {
-  canSteer(true); sim.drift = false; release(); sim.target = 0;
-  const placed = S.placed.filter(Boolean).length, said = S.judged.filter(Boolean).length;
-  render(`
-    <h2>Your morning on the river</h2>
-    <p class="key">You placed ${placed} of 6 where the book does, and ${said} of your reasons matched.</p>
-    <p>Here is the path your boat took through this chapter. Every bend toward a bank, and every way back.</p>
-    <canvas class="map" id="map" width="300" height="400" role="img" aria-label="A map of the river with the path your boat took"></canvas>
-    <ul class="faces">
-      <li><b>1</b>Integration: parts stay different and get linked.</li>
-      <li><b>2</b>Lose it, and you drift to chaos or rigidity.</li>
-      <li><b>3</b>The middle is FACES: flexible, adaptive, coherent, energized, stable.</li>
-    </ul>
-    <p class="bridge">This river runs through something. Where is your mind, anyway?</p>
-    <div class="row">
-      <a class="btn" href="02-triangle.html" data-turn="next" data-num="2" data-title="The Triangle of Well-Being">Next: Chapter 2<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-      <button class="link" type="button" id="again">Start the chapter again</button>
-    </div>
-    <p><a class="link" href="sources.html#ch1" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></p>
-  `, 'end');
-  const all = sim.path.length > 400 ? sim.path.filter((_, i) => i % Math.ceil(sim.path.length / 400) === 0) : sim.path;
-  drawRiverMap($('#map'), all, { labels: true });
-  on('#again', 'click', () => { sim.path = []; go('scene'); });
-}
-
-const SCREENS = { scene, choir, step1, step2, step3, challenge, end };
-function go(name) {
-  cancelAnimationFrame(choirRaf);
-  release();
-  sim.onBank = null; sim.onBuoy = null; toastEl.hidden = true; hint('');
-  if (name !== 'choir') audio.mode = 'river';
-  if (name !== 'step3') sim.buoys = [];
-  SCREENS[name]();
-}
-
-/* ===================== Main loop + renderers ===================== */
-let renderer3d = null, flat = null, last = performance.now(), wakeT = 0, running = true;
-function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  step(dt);
-  if (renderer3d) renderer3d.draw(dt); else if (flat) flat.draw(dt);
-  wakeT += dt;
-  if (wakeT > 0.2) { wakeT = 0; drawRiverMap(wake, sim.path.slice(-140)); }
-  if (running) requestAnimationFrame(loop);
-}
-document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(loop); } });
-
-/* Flat view: used only if this device can't draw 3D */
-function makeFlat() {
-  const cv = $('#flat'); cv.hidden = false; $('#gl').hidden = true;
-  const g = cv.getContext('2d'); let off = 0;
-  return {
-    draw(dt) {
-      const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-      if (cv.width !== Math.round(r.width * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
-      const W = cv.width, H = cv.height, L = W * 0.12, R = W * 0.88;
-      off = (off + sim.speed * dt * 40 * dpr) % (H / 6);
-      g.fillStyle = '#1E4D47'; g.fillRect(0, 0, L, H);
-      g.fillStyle = '#B9BFBB'; g.fillRect(R, 0, W - R, H);
-      g.fillStyle = '#2E6B62'; g.fillRect(L, 0, R - L, H);
-      g.fillStyle = '#9EA8A4'; g.fillRect(L + (R - L) * 0.68, 0, (R - L) * 0.32, H);
-      g.strokeStyle = '#F6F1E7'; g.lineWidth = 3 * dpr;
-      for (let y = -H / 6; y < H; y += H / 6) { g.beginPath(); g.moveTo(L + 10, y + off); g.lineTo(L + (R - L) * 0.25, y + off + 18 * dpr); g.stroke(); }
-      const bx = L + (sim.bx + 1) / 2 * (R - L);
-      g.fillStyle = '#C2603A'; g.beginPath(); g.moveTo(bx, H * 0.62); g.lineTo(bx - 18 * dpr, H * 0.8); g.lineTo(bx + 18 * dpr, H * 0.8); g.closePath(); g.fill();
-    },
-  };
-}
-
+/* ===================== The 3D river ===================== */
+let R3 = null;
 async function make3d() {
   let T;
   try { T = await import('../lib/three.module.min.js'); } catch (e) { return null; }
@@ -640,80 +956,91 @@ async function make3d() {
   let renderer;
   try { renderer = new T.WebGLRenderer({ canvas, antialias: true }); } catch (e) { return null; }
   if (!renderer.getContext()) return null;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
-  const CREAM = new T.Color('#F6F1E7'), GREY = new T.Color('#BCC2BF');
-  const scene = new T.Scene(); scene.background = CREAM.clone();
-  scene.fog = new T.Fog(CREAM.clone(), 18, 70);
-  const camera = new T.PerspectiveCamera(60, 1, 0.08, 120);
-  scene.add(camera);
-  scene.add(new T.HemisphereLight(0xffffff, 0x5d6f68, 1.9));
+  const scene = new T.Scene();
+  const BG = new T.Color(), GREY = new T.Color();
+  scene.background = new T.Color(); scene.fog = new T.Fog(0xF6F1E7, 18, 70);
+  const cam = new T.PerspectiveCamera(60, 1, 0.08, 120);
+  scene.add(cam);
+  const hemi = new T.HemisphereLight(0xffffff, 0x5d6f68, 1.9); scene.add(hemi);
   const sun = new T.DirectionalLight(0xffffff, 1.3); sun.position.set(3, 9, 4); scene.add(sun);
 
-  const X = 5.4;            // boat x (-1..1) to world units
+  const XW = 5.4;            /* boat x (-1..1) to world units */
   const std = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 1, metalness: 0, flatShading: true }, o));
 
-  /* water: three strips that move at different speeds */
-  function waterTex(kind) {
-    const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d');
+  /* water: three strips that move at different speeds (redrawn for the dark theme) */
+  function paintWater(c, kind, dk) {
+    const g = c.getContext('2d'); g.clearRect(0, 0, 128, 256);
     if (kind === 'chaos') {
-      g.fillStyle = '#3A786E'; g.fillRect(0, 0, 128, 256);
-      g.strokeStyle = '#F6F1E7'; g.lineWidth = 3; g.lineCap = 'round';
-      for (let i = 0; i < 26; i++) { const x = Math.random() * 128, y = Math.random() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y + 8); g.lineTo(x - 2, y + 16); g.lineTo(x + 8, y + 24); g.stroke(); }
+      g.fillStyle = dk ? '#2C5F57' : '#3A786E'; g.fillRect(0, 0, 128, 256);
+      g.strokeStyle = dk ? '#CFC7B5' : '#F6F1E7'; g.lineWidth = 3; g.lineCap = 'round';
+      let s = 11; const rr = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+      for (let i = 0; i < 26; i++) { const x = rr() * 128, y = rr() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y + 8); g.lineTo(x - 2, y + 16); g.lineTo(x + 8, y + 24); g.stroke(); }
     } else if (kind === 'flow') {
-      g.fillStyle = '#2E6B62'; g.fillRect(0, 0, 128, 256);
-      g.strokeStyle = '#4C877C'; g.lineWidth = 2;
+      g.fillStyle = dk ? '#1F4D46' : '#2E6B62'; g.fillRect(0, 0, 128, 256);
+      g.strokeStyle = dk ? '#3A6E65' : '#4C877C'; g.lineWidth = 2;
       for (let y = 8; y < 256; y += 22) { g.beginPath(); for (let x = 0; x <= 128; x += 8) g.lineTo(x, y + Math.sin(x / 14 + y) * 3); g.stroke(); }
     } else {
-      g.fillStyle = '#A3ADA9'; g.fillRect(0, 0, 128, 256);
-      g.strokeStyle = '#B3BCB8'; g.lineWidth = 1;
+      g.fillStyle = dk ? '#56605D' : '#A3ADA9'; g.fillRect(0, 0, 128, 256);
+      g.strokeStyle = dk ? '#646E6B' : '#B3BCB8'; g.lineWidth = 1;
       for (let y = 0; y < 256; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(128, y); g.stroke(); }
     }
-    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.repeat.set(1, 6); return t;
   }
-  const strips = [['chaos', -X - 0.9, 3.2, 1.9], ['flow', 0, 7.4, 1], ['rig', X + 0.9, 3.2, 0.1]].map(([k, x, w, rate]) => {
-    const tex = waterTex(k);
+  const strips = [['chaos', -XW - 0.9, 3.2, 1.9], ['flow', 0, 9.4, 1], ['rig', XW + 0.9, 3.2, 0.1]].map(([k, x, w, rate]) => {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 256;
+    const tex = new T.CanvasTexture(c); tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.colorSpace = T.SRGBColorSpace; tex.repeat.set(1, 6);
     const m = new T.Mesh(new T.PlaneGeometry(w, 130), new T.MeshBasicMaterial({ map: tex, fog: true }));
     m.rotation.x = -Math.PI / 2; m.position.set(x, 0, -55); scene.add(m);
-    return { tex, rate };
+    return { k, c, tex, rate };
   });
   /* the two banks: ground */
-  const gL = new T.Mesh(new T.PlaneGeometry(40, 130), std('#1E4D47')); gL.rotation.x = -Math.PI / 2; gL.position.set(-X - 2.5 - 20, 0.02, -55); scene.add(gL);
-  const gR = new T.Mesh(new T.PlaneGeometry(40, 130), std('#B4BBB7')); gR.rotation.x = -Math.PI / 2; gR.position.set(X + 2.5 + 20, 0.02, -55); scene.add(gR);
+  const M = { gL: std('#1E4D47'), gR: std('#B4BBB7'), rock: std('#24332F'), slab: std('#2B5A52'), treeL: std('#2E5E52'), wall: std('#A2ABA7'), post: std('#8C9692'), treeR: std('#86918D'), ice: std('#DCE1DE'),
+    foam: new T.MeshBasicMaterial({ color: '#F6F1E7', fog: true, side: T.DoubleSide }), hull: std('#C2603A'), seat: std('#1E4D47'), mark: std('#1E4D47'), ring: std('#C2603A'),
+    rug: new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }), basket: std('#B08A5A') };
+  const gL = new T.Mesh(new T.PlaneGeometry(40, 130), M.gL); gL.rotation.x = -Math.PI / 2; gL.position.set(-XW - 2.5 - 20, 0.02, -55); scene.add(gL);
+  const gR = new T.Mesh(new T.PlaneGeometry(40, 130), M.gR); gR.rotation.x = -Math.PI / 2; gR.position.set(XW + 2.5 + 20, 0.02, -55); scene.add(gR);
 
   /* bank pieces that scroll past: chaos is jagged and messy, rigidity is straight and repeated */
   const geo = { rock: new T.DodecahedronGeometry(0.9, 0), slab: new T.BoxGeometry(0.25, 2.2, 1.6), tree: new T.ConeGeometry(0.9, 3.2, 5), wall: new T.BoxGeometry(0.5, 1.6, 7.6), post: new T.BoxGeometry(0.22, 1.4, 0.22), ice: new T.BoxGeometry(2.2, 0.06, 3.4), foam: new T.PlaneGeometry(0.5, 1.6) };
-  const mat = { rock: std('#24332F'), slab: std('#2B5A52'), treeL: std('#2E5E52'), wall: std('#A2ABA7'), post: std('#8C9692'), treeR: std('#86918D'), ice: std('#DCE1DE'), foam: new T.MeshBasicMaterial({ color: '#F6F1E7', fog: true, side: T.DoubleSide }) };
   const SEG = 8, N = 10, segs = [];
-  const r = (a, b) => a + Math.random() * (b - a);
+  let seed = 3; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const r = (a, b) => a + rnd() * (b - a);
   for (let i = 0; i < N; i++) {
     const s = new T.Group(); s.position.z = -i * SEG; scene.add(s); segs.push(s);
     const add = (g, m, x, y, z, rx = 0, ry = 0, rz = 0, sc = 1) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.scale.setScalar(sc); s.add(o); return o; };
-    for (let k = 0; k < 2; k++) add(geo.rock, mat.rock, -X - r(2.4, 4.2), r(0.1, 0.5), -r(0, SEG), r(0, 3), r(0, 3), r(0, 3), r(0.6, 1.4));
-    add(geo.slab, mat.slab, -X - r(2.6, 3.4), 0.8, -r(0, SEG), r(-0.5, 0.5), r(0, 3), r(-0.6, 0.6));
-    add(geo.tree, mat.treeL, -X - r(5, 9), 1.5, -r(0, SEG), r(-0.3, 0.3), 0, r(-0.35, 0.35), r(0.8, 1.4));
-    for (let k = 0; k < 3; k++) add(geo.foam, mat.foam, -X - r(-0.6, 2.2), 0.04, -r(0, SEG), -Math.PI / 2, 0, r(-0.6, 0.6));
-    add(geo.wall, mat.wall, X + 3.2, 0.8, -SEG / 2);
-    add(geo.post, mat.post, X + 2.3, 0.7, -SEG / 2);
-    add(geo.tree, mat.treeR, X + 6, 1.6, -2);
-    add(geo.tree, mat.treeR, X + 6, 1.6, -6);
-    add(geo.ice, mat.ice, X + 1.2, 0.03, -SEG / 2);
+    for (let k = 0; k < 2; k++) add(geo.rock, M.rock, -XW - r(2.6, 4.2), r(0.1, 0.5), -r(0, SEG), r(0, 3), r(0, 3), r(0, 3), r(0.6, 1.4));
+    add(geo.slab, M.slab, -XW - r(2.7, 3.4), 0.8, -r(0, SEG), r(-0.5, 0.5), r(0, 3), r(-0.6, 0.6));
+    add(geo.tree, M.treeL, -XW - r(5, 9), 1.5, -r(0, SEG), r(-0.3, 0.3), 0, r(-0.35, 0.35), r(0.8, 1.4));
+    for (let k = 0; k < 3; k++) add(geo.foam, M.foam, -XW - r(-0.6, 2.2), 0.04, -r(0, SEG), -Math.PI / 2, 0, r(-0.6, 0.6));
+    add(geo.wall, M.wall, XW + 3.2, 0.8, -SEG / 2);
+    add(geo.post, M.post, XW + 2.6, 0.7, -SEG / 2);
+    add(geo.tree, M.treeR, XW + 6, 1.6, -2);
+    add(geo.tree, M.treeR, XW + 6, 1.6, -6);
+    add(geo.ice, M.ice, XW + 1.2, 0.03, -SEG / 2);
   }
 
   /* the canoe's bow, seen from your seat */
   const bow = new T.Group();
   const hullShape = new T.Shape(); hullShape.moveTo(-0.62, 0); hullShape.quadraticCurveTo(-0.58, 1.1, 0, 2.2); hullShape.quadraticCurveTo(0.58, 1.1, 0.62, 0); hullShape.lineTo(-0.62, 0);
   const inShape = new T.Shape(); inShape.moveTo(-0.5, 0); inShape.quadraticCurveTo(-0.46, 0.95, 0, 1.85); inShape.quadraticCurveTo(0.46, 0.95, 0.5, 0); inShape.lineTo(-0.5, 0);
-  const hull = new T.Mesh(new T.ExtrudeGeometry(hullShape, { depth: 0.16, bevelEnabled: false }), std('#C2603A'));
-  const inner = new T.Mesh(new T.ShapeGeometry(inShape), std('#1E4D47'));
-  hull.rotation.x = -Math.PI / 2; inner.rotation.x = -Math.PI / 2; inner.position.y = 0.17;
-  bow.add(hull, inner); bow.position.set(0, -0.78, -0.35); camera.add(bow);
+  const hull = new T.Mesh(new T.ExtrudeGeometry(hullShape, { depth: 0.16, bevelEnabled: false }), M.hull);
+  const innerM = new T.Mesh(new T.ShapeGeometry(inShape), M.seat);
+  hull.rotation.x = -Math.PI / 2; innerM.rotation.x = -Math.PI / 2; innerM.position.y = 0.17;
+  bow.add(hull, innerM); bow.position.set(0, -0.78, -0.35); cam.add(bow);
 
   /* spray near the chaos bank */
   const NSP = 140, sp = new Float32Array(NSP * 3), spv = new Float32Array(NSP);
   for (let i = 0; i < NSP; i++) { sp[i * 3] = r(-4.5, -0.6); sp[i * 3 + 1] = r(0, 1.6); sp[i * 3 + 2] = r(-7, -0.5); spv[i] = r(0.6, 1.6); }
   const spGeo = new T.BufferGeometry(); spGeo.setAttribute('position', new T.BufferAttribute(sp, 3));
   const spMat = new T.PointsMaterial({ color: '#FFFFFF', size: 0.07, transparent: true, opacity: 0, depthWrite: false });
-  const spray = new T.Points(spGeo, spMat); scene.add(spray);
+  scene.add(new T.Points(spGeo, spMat));
+
+  /* a picnic on the bank: a blanket and a basket, on the side you pulled in */
+  const picnic = new T.Group();
+  { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#F6F1E7'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#C2603A'; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) if ((x + y) % 2) g.fillRect(x * 16, y * 16, 16, 16);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.magFilter = T.NearestFilter; M.rug.map = t; M.rug.needsUpdate = true;
+    const rug = new T.Mesh(new T.PlaneGeometry(1.8, 1.4), M.rug); rug.rotation.x = -Math.PI / 2; rug.position.y = 0.05; picnic.add(rug);
+    const bk = new T.Mesh(new T.BoxGeometry(0.5, 0.32, 0.36), M.basket); bk.position.set(0.35, 0.21, -0.2); picnic.add(bk); }
+  picnic.visible = false; scene.add(picnic);
 
   /* FACES markers */
   function letterTex(L) {
@@ -727,64 +1054,140 @@ async function make3d() {
   const markers = {};
   for (const [L] of FACES) {
     const g = new T.Group();
-    const post = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 1.1, 6), std('#1E4D47')); post.position.y = 0.55;
+    const post = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 1.1, 6), M.mark); post.position.y = 0.55;
     const disc = new T.Sprite(new T.SpriteMaterial({ map: letterTex(L), fog: true })); disc.scale.set(0.9, 0.9, 1); disc.position.y = 1.35;
-    const ring = new T.Mesh(new T.TorusGeometry(0.42, 0.08, 6, 14), std('#C2603A')); ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;
+    const ring = new T.Mesh(new T.TorusGeometry(0.42, 0.08, 6, 14), M.ring); ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;
     g.add(post, disc, ring); g.visible = false; scene.add(g); markers[L] = g;
   }
 
-  let W = 1, H = 1;
-  function fit() {
-    const rr = view.getBoundingClientRect(); W = Math.max(1, rr.width); H = Math.max(1, rr.height);
-    renderer.setSize(W, H, false); camera.aspect = W / H; camera.fov = W < H ? 74 : 58; camera.updateProjectionMatrix();
+  /* light and dark */
+  let dark = null;
+  function theme() {
+    const d = isDark(); if (d === dark) return; dark = d;
+    BG.set(d ? 0x11201E : 0xF6F1E7); GREY.set(d ? 0x2A3331 : 0xBCC2BF);
+    strips.forEach((s) => { paintWater(s.c, s.k, d); s.tex.needsUpdate = true; });
+    M.gL.color.set(d ? 0x163A35 : 0x1E4D47); M.gR.color.set(d ? 0x4A5451 : 0xB4BBB7);
+    M.rock.color.set(d ? 0x0E1816 : 0x24332F); M.slab.color.set(d ? 0x1F4640 : 0x2B5A52); M.treeL.color.set(d ? 0x24493F : 0x2E5E52);
+    M.wall.color.set(d ? 0x5E6866 : 0xA2ABA7); M.post.color.set(d ? 0x525C59 : 0x8C9692); M.treeR.color.set(d ? 0x4E5956 : 0x86918D); M.ice.color.set(d ? 0x7A8582 : 0xDCE1DE);
+    M.foam.color.set(d ? 0xCFC7B5 : 0xF6F1E7); M.seat.color.set(d ? 0x163A35 : 0x1E4D47); M.mark.color.set(d ? 0xA9D6CB : 0x1E4D47);
+    hemi.intensity = d ? 1.2 : 1.9; sun.intensity = d ? 0.8 : 1.3;
   }
-  new ResizeObserver(fit).observe(view); fit();
+  theme();
+
+  /* labels over the 3D: the banks and the flow (gist and shape) */
+  const labRoot = $('#labels'), labEls = {};
+  function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); labRoot.append(e); labEls[key] = e; } return labEls[key]; }
+  const wp = new T.Vector3();
+  function drawLabels() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, v = visibleRect(), placed = obstacles();
+    for (const k in labEls) labEls[k].style.display = 'none';
+    if (!ST.labs) return;
+    cam.updateMatrixWorld();
+    const on = (k) => ST.labs.includes('all') || ST.labs.includes(k);
+    const want = [['chaos', 'Chaos bank', [-XW - 2.4, 1.3, -11]], ['flow', 'The flow', [0, 0.9, -14]], ['rig', 'Rigidity bank', [XW + 2.4, 1.3, -11]]];
+    for (const [k, txt, p] of want) {
+      if (!on(k)) continue;
+      const q = wp.set(p[0], p[1], p[2]).project(cam); if (q.z > 1) continue;
+      const x = (q.x + 1) / 2 * W, y = (1 - q.y) / 2 * H, e = lab(k);
+      e.className = 'lab' + (ST.labs.length === 1 && !ST.labs.includes('all') ? ' on' : ' ttl');
+      e.textContent = txt; e.style.display = 'block';
+      const w = e.offsetWidth, h = e.offsetHeight, top = (X.zoneBottom || 60) + 8;
+      let px = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4), py = clamp(y - h / 2, top, v.y + v.h - h - 76);
+      for (let g = 0; g < 8; g++) { let hit = false; for (const rr of placed) if (px < rr.x + rr.w + 3 && px + w + 3 > rr.x && py < rr.y + rr.h + 2 && py + h + 2 > rr.y) { py = rr.y + rr.h + 3; hit = true; } if (!hit) break; }
+      placed.push({ x: px, y: py, w, h });
+      e.style.transform = `translate(${px}px,${py}px)`;
+    }
+  }
+
+  /* camera: keep the river inside the part of the screen the panel leaves free */
+  function fit() {
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); renderer.setSize(W, H, false);
+    const v = visibleRect(), want = v.w < v.h ? 74 : 60;
+    cam.aspect = W / H;
+    cam.fov = clamp(2 * Math.atan(Math.tan(want / 2 * D2R) * H / v.h) / D2R, 20, 150);
+    cam.setViewOffset(W, H, -((v.x + v.w / 2) - W / 2), -((v.y + v.h / 2) - H / 2), W, H);
+    cam.updateProjectionMatrix();
+  }
 
   let satNow = 1;
   return {
+    fit, drawLabels,
     draw(dt) {
+      theme();
       const sp6 = sim.speed;
       for (const s of segs) { s.position.z += sp6 * dt; if (s.position.z > SEG) s.position.z -= SEG * N; }
       strips[0].tex.offset.y += sp6 * dt * strips[0].rate * (1 + sim.chaosP) / 22;
       strips[1].tex.offset.y += sp6 * dt * strips[1].rate / 22;
       strips[2].tex.offset.y += sp6 * dt * strips[2].rate / 22;
-      const cx = sim.bx * X;
-      const shake = still ? 0 : sim.chaosP * sim.chaosP;
-      const bob = still ? 0 : Math.sin(sim.t * 1.6) * 0.03 * (1 - sim.rigP);
-      camera.position.set(cx + (Math.random() - 0.5) * 0.12 * shake, 1.25 + bob + (Math.random() - 0.5) * 0.1 * shake, 2);
-      camera.lookAt(cx * 0.92, 0.55, -12);
-      camera.rotateZ((sim.target - sim.bx) * -0.12 + (still ? 0 : (Math.random() - 0.5) * 0.05 * shake));
+      const cx = sim.bx * XW;
+      const shake = RM ? 0 : sim.chaosP * sim.chaosP * (1 - sim.moor);
+      const bob = RM ? 0 : Math.sin(sim.t * 1.6) * 0.03 * (1 - sim.rigP);
+      cam.position.set(cx + (Math.random() - 0.5) * 0.12 * shake, 1.25 + bob + (Math.random() - 0.5) * 0.1 * shake, 2);
+      cam.lookAt(cx * 0.92, 0.55, -12);
+      cam.rotateZ((sim.target - sim.bx) * -0.12 + (RM ? 0 : (Math.random() - 0.5) * 0.05 * shake));
       /* rigidity: grey, close fog, drained colour */
-      scene.fog.color.copy(CREAM).lerp(GREY, sim.rigP); scene.background.copy(scene.fog.color);
+      scene.fog.color.copy(BG).lerp(GREY, sim.rigP); scene.background.copy(scene.fog.color);
       scene.fog.near = 18 - 12 * sim.rigP; scene.fog.far = 70 - 38 * sim.rigP;
       const sat = 1 - 0.8 * sim.rigP;
       if (Math.abs(sat - satNow) > 0.02) { satNow = sat; canvas.style.filter = sat < 0.98 ? `saturate(${sat.toFixed(2)})` : ''; }
       /* chaos: spray */
-      spMat.opacity = 0.85 * sim.chaosP;
+      spMat.opacity = 0.85 * sim.chaosP * (1 - sim.moor * 0.6);
       if (sim.chaosP > 0.02) {
         const a = spGeo.attributes.position.array;
         for (let i = 0; i < NSP; i++) {
-          a[i * 3 + 1] += spv[i] * dt * (still ? 0.3 : 1.6); a[i * 3 + 2] += sp6 * dt * 0.6;
-          if (a[i * 3 + 1] > 1.8 || a[i * 3 + 2] > 1) { a[i * 3] = cx - X + r(-4.5, -0.4) + X; a[i * 3 + 1] = 0; a[i * 3 + 2] = r(-7, -1); }
+          a[i * 3 + 1] += spv[i] * dt * (RM ? 0.3 : 1.6); a[i * 3 + 2] += (sp6 * 0.6 + 0.8) * dt;
+          if (a[i * 3 + 1] > 1.8 || a[i * 3 + 2] > 1) { a[i * 3] = cx + r(-4.5, -0.4); a[i * 3 + 1] = 0; a[i * 3 + 2] = r(-7, -1); }
         }
-        spray.position.x = 0; spGeo.attributes.position.needsUpdate = true;
+        spGeo.attributes.position.needsUpdate = true;
       }
+      /* the picnic */
+      picnic.visible = !!sim.picnic && sim.moor > 0.3;
+      if (picnic.visible) picnic.position.set(sim.picnic * (XW + 3.3), 0, -6.5);
       /* markers */
       for (const [L, m] of Object.entries(markers)) {
         const b = sim.buoys.find((q) => q.L === L);
         m.visible = !!(b && !b.got && b.d < 60);
-        if (m.visible) m.position.set(b.x * X, 0, -b.d + 2);
+        if (m.visible) m.position.set(b.x * XW, 0, -b.d + 2);
       }
-      renderer.render(scene, camera);
+      renderer.render(scene, cam);
+      drawLabels();
     },
   };
 }
 
-/* start */
-go('scene');
-requestAnimationFrame(loop);
-make3d().then((r) => { if (r) renderer3d = r; else flat = makeFlat(); }).catch(() => { flat = makeFlat(); });
+/* ===================== The loop that runs with or without 3D ===================== */
+let last = performance.now(), wakeT = 0, running = true;
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  step(dt);
+  if (R3) R3.draw(dt); else drawFlat(dt);
+  wakeT += dt;
+  if (wakeT > 0.2 && !wake.hidden) { wakeT = 0; drawRiverMap(wake, sim.path.slice(-140)); }
+  if (running) requestAnimationFrame(loop);
 }
+document.addEventListener('visibilitychange', () => { const was = running; running = !document.hidden; if (running && !was) { last = performance.now(); requestAnimationFrame(loop); } });
+X.layout = () => { placeOverlays(); if (R3) { R3.fit(); R3.drawLabels(); } };
+new ResizeObserver(() => X.layout()).observe(sceneEl);
+new ResizeObserver(() => X.layout()).observe(panel);
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+showZone();
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
+}
+placeOverlays(); requestAnimationFrame(loop);
+make3d().then((r3) => {
+  if (r3) { R3 = r3; sceneEl.classList.remove('no3d'); X.layout(); }
+}).catch(() => {});
 </script>
 <script src="review.js" defer data-ch="1"></script>
 </body>

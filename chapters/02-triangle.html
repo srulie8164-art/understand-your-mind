@@ -2,56 +2,124 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 2: The Triangle of Well-Being</title>
-<meta name="claude:search" content="Chapter 2 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Triangle of Well-Being (also called the Triangle of Human Experience) and how attention rewires the brain. At breakfast one person's bad mood spreads around the table. You point to where your mind is, then spin a 3D triangle of mind, brain and relationships with energy and information flowing between them. Each point opens: your see-through body with its head-brain, heart-brain and gut-brain; the table where a mood travels seat to seat in slow motion; rings showing the mind steering the flow inside you and between you; and a neural path that grows while you hold your attention on it. Ends with a live challenge where you change one point and watch the other two move.">
+<meta name="claude:search" content="Chapter 2 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Triangle of Well-Being (also called the Triangle of Human Experience) and how attention rewires the brain. On a slow Saturday at 8:05, one person's bad mood spreads around the breakfast table. The 3D scene fills the screen: a table with four people, you nearest, and a triangle of mind, brain and relationships floating above it, with beads of energy and information flowing between its points. You point to where your mind is. Taught in three layers: the gist, the shape (three sides of one flow, like a coin) and four steps: your see-through body with its head-brain, heart-brain and gut-brain; the mood crossing the table in slow motion with a mood map; rings showing the mind steering the flow inside you and between you; and a neural path that grows while you hold your attention on it, wrapped in myelin. Extras: who sets the mood, focus or split attention, and eight brain growers. A challenge where you slide one point and watch the other two, your pin before and after, say it in your own words, and a weekly challenge.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
 <style>
-/* Chapter 2 only: the triangle view's overlays */
-.say3d{position:absolute;left:12px;top:12px;z-index:3;max-width:calc(100% - 128px);margin:0;padding:8px 12px;border-radius:14px;background:rgba(246,241,231,.94);color:#1B2422;font:700 14px/1.3 var(--tf)}
+/* Chapter 2 only. The full-screen layout itself lives in style.css (body.lesson.full); the sheet is sheet.js. */
+[hidden]{display:none!important}
+.inner h2:focus{outline:none}
+.inner,.say3d{font-variant-numeric:lining-nums}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
+.ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true],.wbtn[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.cap.show{opacity:1;transform:none}
+.cap b{color:var(--head)}
+/* the scene's own overlays */
+.say3d{position:absolute;z-index:3;margin:0;padding:8px 12px;border-radius:14px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);font:700 15px/1.3 var(--tf)}
 .say3d:empty{display:none}
-.mini{position:absolute;right:12px;top:12px;z-index:3;width:84px;height:84px;border-radius:12px;background:rgba(246,241,231,.94)}
-.mini[hidden]{display:none}
-.mini text{font:700 11px var(--tf);fill:#1B2422}
-.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;margin:0;padding:9px 16px;border-radius:999px;background:#1E4D47;color:#F6F1E7;font:700 14px/1.2 var(--tf);white-space:nowrap;pointer-events:none}
-.hint.up{bottom:78px}
-.toast{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:4;width:min(92%,400px);background:#F6F1E7;color:#1B2422;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(27,36,34,.18);font-size:15px;line-height:1.45}
-.toast b{font:700 16px/1.2 var(--hf);color:#1E4D47;display:block;margin-bottom:2px}
-.hint[hidden],.toast[hidden]{display:none}
-.scrub{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(246,241,231,.96);color:#1B2422;font:700 14px/1 var(--tf)}
-.scrub[hidden]{display:none}
-.scrub input{flex:1;min-width:0;accent-color:#C2603A;height:36px}
-.scrub button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#1E4D47;color:#F6F1E7;display:grid;place-items:center;cursor:pointer}
+.moodmap{position:absolute;z-index:3;width:96px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);padding:4px 4px 2px}
+.moodmap svg{display:block;width:100%;height:auto}
+.moodmap p{margin:0;text-align:center;font:700 14px/1.2 var(--tf);color:var(--soft)}
+.hint{position:absolute;z-index:3;margin:0;padding:9px 16px;border-radius:999px;background:var(--band);color:#F6F1E7;font:700 14px/1.2 var(--tf);white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
+.scrub{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);font:700 14px/1 var(--tf)}
+.scrub input{flex:1;min-width:0;accent-color:#C2603A;height:44px}
+.scrub button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--band);color:#F6F1E7;display:grid;place-items:center;cursor:pointer}
 .scrub button svg{width:20px;height:20px}
-.hold{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:#1E4D47;color:#F6F1E7;font:700 16px/1 var(--tf);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;white-space:nowrap}
+.hold{position:absolute;z-index:3;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--band);color:#F6F1E7;font:700 16px/1 var(--tf);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;white-space:nowrap;transform:translateX(-50%)}
 .hold[aria-pressed=true]{background:#C2603A}
-.hold[hidden]{display:none}
+.full .scene #flat{position:absolute;inset:auto;display:none}
+.full .no3d #flat{display:block}
+.no3d #gl{visibility:hidden}
+.full .scene .inner canvas{position:static;inset:auto}
+/* lesson pieces shared with Chapters 0, 1 and 7 to 11 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.inner .small{font-size:15px;color:var(--soft)}
+.inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
+.inner .try p:last-child{margin-bottom:0}
+.inner .fb{margin-top:10px}
+.opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
+.opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ul{margin:0 0 10px;padding-left:20px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
+.go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.f{color:var(--head)}.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.aha .stamp{margin:0 0 6px}
+/* Chapter 2's own pieces */
+.parts{display:grid;gap:8px;margin:8px 0}
+.part{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
+.part b{display:block;font:700 16px/1.2 var(--hf);color:var(--head)}
+.part .dot{width:16px;height:16px;border-radius:50%;background:var(--head)}
+.part[aria-pressed=true] .dot{background:var(--clay)}
+.part span.seen{font:700 14px var(--tf);color:var(--soft)}
+.part[aria-pressed=true]{border-color:var(--head);background:var(--panel)}
 .check{list-style:none;padding:0;margin:8px 0 0}
 .check li{display:flex;align-items:center;gap:8px;padding:4px 0}
 .check li::before{content:"";width:18px;height:18px;border:2px solid var(--head);border-radius:5px;flex:none}
 .check li.done::before{background:var(--head);box-shadow:inset 0 0 0 3px var(--paper)}
-.sum{list-style:none;padding:0;margin:8px 0 12px}
-.sum li{padding:7px 0;border-bottom:1px solid var(--line)}
-.sum li b{font:700 18px var(--hf);color:var(--clay);margin-right:8px}
-.moment{font:700 clamp(18px,2vw,20px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
+.moment{font:700 clamp(18px,2vw,20px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px!important}
 .slide{display:grid;gap:4px;margin:4px 0 6px}
-.slide input{width:100%;accent-color:var(--clay);height:40px}
+.slide input{width:100%;accent-color:var(--clay);height:44px}
 .ends{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
 .states{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .states li{border:1.5px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:14px;line-height:1.25}
 .states li b{display:block;font:700 15px/1.2 var(--hf);color:var(--head);margin-bottom:2px}
 .states li.drv{border-color:var(--head);background:var(--panel)}
 .states li.up{border-color:var(--clay)}
-.big{display:block;font:700 clamp(44px,6vw,56px)/1 var(--hf);color:var(--clay);margin:4px 0 8px}
-.answer{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.bridge{font:700 clamp(22px,2.6vw,26px)/1.25 var(--hf);color:var(--head);margin:22px 0 4px}
-.back{margin-top:22px}
-.opt[disabled]{opacity:.5;cursor:default}
-.opt b{font-weight:700}
+.big{display:block;font:700 clamp(40px,6vw,52px)/1 var(--hf);color:var(--claytext);margin:4px 0 8px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.toggles button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.toggles button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.toggles button[disabled]{opacity:.5;cursor:default}
+.toggles button.seen{border-style:dashed}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.tile{min-height:48px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 15px/1.25 var(--tf);text-align:left;cursor:pointer}
+.tile[aria-pressed=true]{border-color:var(--clay);background:var(--panel);color:var(--head)}
+.moodmap .mt{fill:var(--line)}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.stamp{transform:none}}
 </style>
 </head>
-<body class="lesson">
+<body class="lesson full">
 <div class="leaf">
 <nav class="bar" aria-label="Book">
   <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
@@ -59,42 +127,81 @@
   <a class="pn" href="01-river.html" data-turn="prev" data-num="1" data-title="The River of Integration" aria-label="Previous: Chapter 1, The River of Integration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
   <a class="pn" href="03-hand.html" data-turn="next" data-num="3" data-title="The Hand Model" aria-label="Next: Chapter 3, The Hand Model"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 </nav>
-<div class="stage">
-  <div class="view" id="view" aria-label="A breakfast table with a 3D triangle of mind, brain and relationships floating above it. Drag to spin the triangle; tap a point to open it.">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <canvas id="flat" aria-hidden="true" hidden></canvas>
-    <p class="say3d" id="say3d" aria-live="polite"></p>
-    <svg class="mini" id="mini" viewBox="0 0 84 84" hidden aria-hidden="true">
-      <path d="M42 12L14 56h56z" fill="none" stroke="#1E4D47" stroke-width="2"/>
-      <circle id="m-mind" cx="42" cy="12" r="5" fill="#1E4D47"/><circle id="m-brain" cx="14" cy="56" r="5" fill="#1E4D47"/><circle id="m-rel" cx="70" cy="56" r="5" fill="#1E4D47"/>
-      <text id="m-name" x="42" y="76" text-anchor="middle"></text>
-    </svg>
-    <p class="hint" id="hint" hidden></p>
-    <div class="toast" id="toast" role="status" hidden></div>
-    <div class="scrub" id="scrub" hidden>
-      <button type="button" id="play" aria-label="Play the mood's trip again"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-      <input type="range" id="mp" min="0" max="1000" value="0" aria-label="Slow motion: drag to move the mood across the table">
-      <span>Slow motion</span>
-    </div>
-    <button class="hold" id="hold" type="button" aria-pressed="false" hidden>Hold to pay attention</button>
+<div class="scene" id="scene">
+  <canvas id="gl" tabindex="0" role="img" aria-label="A breakfast table with four people, you nearest, and a 3D triangle of mind, brain and relationships floating above it, with beads of light flowing between its points. Drag to spin the triangle, or use the arrow keys; tap a point to open it."></canvas>
+  <canvas id="flat" aria-hidden="true"></canvas>
+  <p class="say3d" id="say3d" aria-live="polite"></p>
+  <div class="moodmap" id="moodmap" hidden aria-hidden="true"><svg viewBox="0 0 88 76"><circle cx="44" cy="36" r="18" class="mt"/><circle id="mm0" cx="44" cy="64" r="8"/><circle id="mm1" cx="44" cy="8" r="8"/><circle id="mm2" cx="12" cy="36" r="8"/><circle id="mm3" cx="76" cy="36" r="8"/></svg><p>Mood map</p></div>
+  <p class="hint" id="hint" hidden></p>
+  <div class="scrub" id="scrub" hidden>
+    <button type="button" id="play" aria-label="Play the mood's trip again"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    <input type="range" id="mp" min="0" max="1000" value="0" aria-label="Slow motion: drag to move the mood across the table">
+    <span>Slow motion</span>
   </div>
-  <section class="card" id="card" aria-label="Lesson">
-    <div class="dots" id="dots" aria-hidden="true"></div>
-    <div id="screen"></div>
-  </section>
+  <button class="hold" id="hold" type="button" aria-pressed="false" hidden>Hold to pay attention</button>
+  <div class="tools"><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Triangle of well-being</dt><dd>Siegel’s picture of mind, brain and relationships as three sides of one flow of energy and information. His newest name for it is the Triangle of Human Experience.</dd>
+      <dt>Brain</dt><dd>From Chapter 0: in this book, the whole nervous system, all through the body. It includes networks of nerves around the heart and the gut, sometimes called the heart-brain and the gut-brain.</dd>
+      <dt>Heart-brain and gut-brain</dt><dd>Siegel’s names for the networks of nerve cells around your heart and your gut.</dd>
+      <dt>Relationships</dt><dd>In the triangle: the flow of energy and information, shared between people.</dd>
+      <dt>Mind</dt><dd>From Chapter 0: Siegel’s working definition: a process in your whole body and in your relationships that notices and steers the flow of energy and information.</dd>
+      <dt>Energy and information flow</dt><dd>From Chapter 0: what moves through your body, your brain and your relationships, and what your mind regulates.</dd>
+      <dt>Regulate</dt><dd>From Chapter 0: to monitor something and modify it, the way a driver watches the road and steers.</dd>
+      <dt>Embodied</dt><dd>From Chapter 0: in the whole body, not only in the head.</dd>
+      <dt>Embedded</dt><dd>Woven into your relationships with other people. Siegel says the mind is embodied and embedded, both at once.</dd>
+      <dt>Attention</dt><dd>What steers the flow of energy and information in you, with or without your knowing. Where you point it.</dd>
+      <dt>Mood</dt><dd>From Chapter 7: the general tone of your feelings over a stretch of time.</dd>
+      <dt>Representation</dt><dd>Nerve cells firing in a pattern that stands for something: a picture, a sound, a word, an idea.</dd>
+      <dt>Neuron</dt><dd>A nerve cell. It has a body, branches that receive signals (dendrites) and one long wire that sends them on (the axon).</dd>
+      <dt>Synapse</dt><dd>The tiny gap where one neuron passes its signal to the next. A connection.</dd>
+      <dt>Firing</dt><dd>A neuron sending its signal: a pulse of electricity down its wire, then a puff of chemicals across to the next cell.</dd>
+      <dt>Fire together, wire together</dt><dd>Neurons that fire at the same time grow a stronger link, so next time they’re more likely to fire together.</dd>
+      <dt>Pruning</dt><dd>Use it or lose it: connections that aren’t used are cleared away, like pruning a garden so the rest can grow.</dd>
+      <dt>Myelin</dt><dd>A fatty wrapping around a neuron’s wire, laid down with practice. It makes the signal much faster and readier to go again.</dd>
+      <dt>Neuroplasticity</dt><dd>The brain changing its connections in response to experience, including how we pay attention. It goes on all life.</dd>
+      <dt>Multitasking</dt><dd>Splitting your attention between things at once, like reading while texting.</dd>
+      <dt>Time-in</dt><dd>From Chapter 11: quietly noticing what’s going on inside you.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: different parts kept different and linked, so they work together as a whole.</dd>
+      <dt>Finding</dt><dd>From Chapter 0: something research has shown.</dd>
+      <dt>Proposal</dt><dd>From Chapter 0: an idea Siegel puts forward from the research, his clinical work and reasoning across fields, for others to test.</dd>
+    </dl>
+  </div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <aside class="panel" id="panel" aria-label="Lesson">
+    <button type="button" class="grip" id="grip" aria-label="Show more or less of the lesson" aria-expanded="true"></button>
+    <div class="strip" id="strip"><span id="stripName">Quick check</span><small>Pull up to read</small></div>
+    <div class="inner" id="inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="screen"></div>
+    </div>
+    <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="btn" id="next">Next</button></div>
+  </aside>
 </div>
 </div>
-
+<script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
-{
-/* Every fact on this page is listed, with its book and entry code, on the book's Sources page (sources.html#ch2). */
-
-/* ===================== Helpers ===================== */
-const $ = (s) => document.querySelector(s);
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ================= Chapter 2: The Triangle of Well-Being =================
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept
+   is the reader's place in the book (book.js, on this device). Every fact on this page is listed, with its book
+   and entry code, on the book's Sources page (sources.html#ch2); the codes in these comments are only for that.
+   Full redo, 2026-12-14 (review Fix 6): the full-screen layout, three layers, three parts.
+   The model: a breakfast table with four people, you nearest, and Siegel's triangle of mind, brain and
+   relationships floating above it (PG-0089, DM-0099, MT-0469, PG-1240), with beads of energy and information
+   running around it. The table, the people and the morning are written for the book; what they teach comes
+   from the Siegel database. */
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, still = RM;
 const coarse = matchMedia('(pointer: coarse)').matches;
+const phone = () => Sheet.phone();   /* an upright phone: the sheet (sheet.js); a phone turned sideways gets the side panel */
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const D2R = Math.PI / 180;
+function isDark() { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const PTS = ['mind', 'brain', 'rel'];
 const NAME = { mind: 'Mind', brain: 'Brain', rel: 'Relationships' };
 const DEF = {
@@ -103,32 +210,38 @@ const DEF = {
   rel: 'The flow, shared between people.',
 };
 
-/* ===================== The model (shared by the 3D and flat views) ===================== */
-/* st: each point of the triangle, 0 = stirred up, 1 = settled. people: you, the grump, left, right (same scale). */
+/* ===================== The model (shared by the 3D and flat views) =====================
+   st: each point of the triangle, 0 = stirred up, 1 = settled. people: you, the grump, left, right (same scale). */
 const sim = {
-  t: 0, view: 'home', open: null, spin: 0, spinV: 0, drag: false,
+  t: 0, view: 'home', spin: 0, spinV: 0, drag: false,
   lit: { mind: 0, brain: 0, rel: 0 }, st: { mind: 1, brain: 1, rel: 1 },
   coupled: false, drive: null, driveVal: 1, center: false,
   people: [1, 1, 1, 1],
   see: false, parts: { head: 0, chest: 0, gut: 0 },
-  mood: { on: false, p: 0, play: false, dur: 4, done: null },
+  mood: { on: false, p: 0, play: false, dur: 4, done: null, from: 1, val: 0, base: 1 },
   streams: [], pb: [], tb: [],
   settle: 0, rings: { inner: 0, between: 0 },
-  net: { grow: 0, old: 1, holding: false },
+  net: { grow: 0, old: 1, holding: false, split: false, sprouts: 0, held: { focus: 0, split: 0 } },
   pins: [], onPick: null, onTick: null,
 };
 const LANES = [['mind', 'brain'], ['brain', 'mind'], ['brain', 'rel'], ['rel', 'brain'], ['rel', 'mind'], ['mind', 'rel']];
 const lanes = LANES.map(([a, b], i) => ({ a, b, next: i * 0.083 }));
 const EVERY = 0.5, TRI_T = still ? 2 : 1.3, PB_T = still ? 2.2 : 1.5;
-/* the grump's mood crossing the table: who it reaches, and when (0..1 of the trip) */
-const MOOD = [{ i: 2, s: 0.12 }, { i: 3, s: 0.2 }, { i: 0, s: 0.3 }], MTRAVEL = 0.42;
+/* a mood crossing the table: who starts it, who it reaches, and when (0..1 of the trip) */
+const REACH = {
+  1: [{ i: 2, s: 0.12 }, { i: 3, s: 0.2 }, { i: 0, s: 0.3 }],
+  0: [{ i: 2, s: 0.12 }, { i: 3, s: 0.2 }, { i: 1, s: 0.3 }],
+  3: [{ i: 1, s: 0.12 }, { i: 0, s: 0.2 }, { i: 2, s: 0.3 }],
+};
+const MTRAVEL = 0.42;
 function moodApply(p) {
-  sim.people[1] = 1 - smooth(0, 0.1, p);
-  for (const m of MOOD) sim.people[m.i] = 1 - smooth(m.s + MTRAVEL - 0.04, m.s + MTRAVEL + 0.16, p);
+  const M = sim.mood, b = M.base, d = M.val - b;
+  sim.people[M.from] = b + d * smooth(0, 0.1, p);
+  for (const m of REACH[M.from]) sim.people[m.i] = b + d * smooth(m.s + MTRAVEL - 0.04, m.s + MTRAVEL + 0.16, p);
 }
 function moodBeads(p) {
-  const out = [];
-  for (const m of MOOD) for (let j = 0; j < 4; j++) { const u = (p - m.s - j * 0.05) / MTRAVEL; if (u > 0 && u < 1) out.push({ a: 1, b: m.i, u, val: 0 }); }
+  const out = [], M = sim.mood;
+  for (const m of REACH[M.from]) for (let j = 0; j < 4; j++) { const u = (p - m.s - j * 0.05) / MTRAVEL; if (u > 0 && u < 1) out.push({ a: M.from, b: m.i, u, val: M.val }); }
   return out;
 }
 function personBeads() { return sim.mood.on ? moodBeads(sim.mood.p).concat(sim.pb) : sim.pb; }
@@ -157,60 +270,104 @@ function step(dt) {
   }
   if (sim.settle > 0) { sim.settle -= dt; sim.people[0] += (1 - sim.people[0]) * Math.min(1, dt * 1.4); }
   const N = sim.net;
-  if (N.holding) { N.grow = Math.min(1, N.grow + dt / 5); N.old = Math.max(0.45, N.old - dt / 12); }
+  /* focused attention grows the new path (PG-0210, AW-0071); split attention barely does (BS-1041, BS-1046) */
+  if (N.holding) {
+    N.held[N.split ? 'split' : 'focus'] += dt;
+    if (N.split) N.grow = Math.min(1, N.grow + dt / 60);
+    else { N.grow = Math.min(1, N.grow + dt / 5); N.old = Math.max(0.45, N.old - dt / 12); }
+  }
   if (sim.onTick) sim.onTick(dt);
 }
 function calmAll() {
   sim.people = [1, 1, 1, 1]; sim.st = { mind: 1, brain: 1, rel: 1 }; sim.streams = []; sim.pb = [];
   sim.mood.on = false; sim.mood.play = false; sim.mood.done = null; sim.rings = { inner: 0, between: 0 }; sim.settle = 0;
-  sim.lit = { mind: 0, brain: 0, rel: 0 }; sim.see = false; sim.center = false; sim.open = null;
+  sim.lit = { mind: 0, brain: 0, rel: 0 }; sim.see = false; sim.center = false; sim.coupled = false; sim.drive = null;
+  sim.parts = { head: 0, chest: 0, gut: 0 }; sim.pins = [];
 }
-function moodAt(p, play, dur = 4) { const M = sim.mood; M.on = true; M.p = p; M.play = play; M.dur = still ? dur * 1.3 : dur; M.done = null; }
-
-/* ===================== Overlays ===================== */
-const view = $('#view'), say3dEl = $('#say3d'), hintEl = $('#hint'), toastEl = $('#toast'), scrubEl = $('#scrub'), holdEl = $('#hold'), miniEl = $('#mini');
-function say3d(t) { if (say3dEl.textContent !== t) say3dEl.textContent = t || ''; }
-function hint(t) { hintEl.textContent = t || ''; hintEl.hidden = !t; hintEl.classList.toggle('up', !scrubEl.hidden || !holdEl.hidden); }
-let toastTimer = 0;
-function toast(html, ms = 6000) { toastEl.innerHTML = html; toastEl.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.hidden = true; }, ms); }
-function mini() {
-  const o = sim.open, show = sim.view !== 'home' && !!o;
-  miniEl.hidden = !show; if (!show) return;
-  const on = o === 'att' ? ['mind', 'brain'] : [o];
-  for (const p of PTS) { const c = miniEl.querySelector('#m-' + p); c.setAttribute('fill', on.includes(p) ? '#C2603A' : '#1E4D47'); c.setAttribute('r', on.includes(p) ? 8 : 5); }
-  miniEl.querySelector('#m-name').textContent = o === 'att' ? 'Mind → Brain' : NAME[o];
+/* from: who starts it (0 you, 1 the grump, 3 the right); val: where it takes people (0 stirred, 1 settled); base: where they start */
+function moodAt(p, play, dur = 4, from = 1, val = 0, base = 1) {
+  const M = sim.mood; Object.assign(M, { on: true, p, play, dur: still ? dur * 1.3 : dur, done: null, from, val, base });
+  moodApply(p);
 }
+function netReset() { Object.assign(sim.net, { grow: 0, old: 1, holding: false, split: false, sprouts: 0, held: { focus: 0, split: 0 } }); }
 
-/* ===================== Input: drag to spin, tap to pick ===================== */
-let R = null; /* the renderer, 3D or flat */
+/* ===================== The scene's overlays ===================== */
+const sceneEl = $('#scene'), panel = $('#panel'), gloss = $('#gloss'), capEl = $('#cap'), hintEl = $('#hint');
+const sayEl = $('#say3d'), moodEl = $('#moodmap'), scrubEl = $('#scrub'), holdEl = $('#hold'), flatCv = $('#flat'), toolsEl = $('.tools');
+const X = { layout() {} };
+function visibleRect() {
+  const W = sceneEl.clientWidth, H = sceneEl.clientHeight, p = panel.getBoundingClientRect(), s = sceneEl.getBoundingClientRect();
+  if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
+  const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
+}
+function placeOverlays() {
+  const v = visibleRect(), s = sceneEl.getBoundingClientRect(), tr = toolsEl.getBoundingClientRect();
+  const toolsH = toolsEl.offsetHeight || 44, toolsL = tr.left - s.left, narrow = toolsL - v.x < 180;
+  const below = v.y + 20 + toolsH, mapOn = !moodEl.hidden;
+  const cramped = phone() && v.h < 250;   /* the sheet pulled tall: keep the little picture clear */
+  sayEl.style.visibility = moodEl.style.visibility = cramped ? 'hidden' : '';
+  sayEl.style.left = (v.x + 12) + 'px'; sayEl.style.top = (narrow ? below : v.y + 12) + 'px';
+  sayEl.style.maxWidth = Math.max(150, (narrow ? v.w - 24 - (mapOn ? 116 : 0) : Math.min(340, toolsL - v.x - 24))) + 'px';
+  moodEl.style.left = (v.x + v.w - 108) + 'px'; moodEl.style.top = below + 'px';
+  Object.assign(scrubEl.style, { left: (v.x + 12) + 'px', width: Math.min(420, v.w - 24) + 'px', top: (v.y + v.h - 62) + 'px' });
+  holdEl.style.left = (v.x + v.w / 2) + 'px'; holdEl.style.top = (v.y + v.h - 70) + 'px';
+  const low = !scrubEl.hidden || !holdEl.hidden;
+  hintEl.style.left = (v.x + v.w / 2) + 'px'; hintEl.style.top = (v.y + v.h - (low ? 116 : 52)) + 'px';
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + (low ? 76 : 10)) + 'px'; }
+  else { capEl.style.bottom = 'auto'; capEl.style.top = ((sayEl.textContent ? sayEl.offsetTop + sayEl.offsetHeight : (narrow ? below : v.y + 12)) + 10) + 'px'; }
+  Object.assign(flatCv.style, { left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
+  gloss.style.maxHeight = Math.max(160, v.h - 80) + 'px';
+  if (!phone()) { gloss.style.right = '12px'; gloss.style.width = `min(360px, ${Math.max(220, sceneEl.clientWidth - v.x - 24)}px)`; } else { gloss.style.width = ''; }
+}
+function say3d(t) { if (sayEl.textContent !== (t || '')) { sayEl.textContent = t || ''; placeOverlays(); } }
+function caption(html, ms = 6000) { capEl.innerHTML = html; capEl.classList.add('show'); clearTimeout(caption.t); if (ms) caption.t = setTimeout(() => capEl.classList.remove('show'), RM ? ms + 2000 : ms); }
+const hideCap = () => { clearTimeout(caption.t); capEl.classList.remove('show'); };
+let hintT = 0;
+function hint(text, ms) { hintEl.textContent = text || ''; hintEl.hidden = !text; clearTimeout(hintT); if (text && ms) hintT = setTimeout(() => (hintEl.hidden = true), ms); }
+/* the mood map: the table from above, each seat clay (stirred up) or green (settled) */
+function hex(v, calm) {
+  const a = [194, 96, 58], b = [212, 165, 116], c = calm; v = clamp(v, 0, 1);
+  const m = v < 0.5 ? a.map((x, i) => x + (b[i] - x) * v / 0.5) : b.map((x, i) => x + (c[i] - x) * (v - 0.5) / 0.5);
+  return `rgb(${m.map(Math.round).join(',')})`;
+}
+function paintMap() {
+  if (moodEl.hidden) return;
+  for (let i = 0; i < 4; i++) moodEl.querySelector('#mm' + i).setAttribute('fill', hex(sim.people[i], isDark() ? [111, 186, 168] : [46, 107, 98]));
+}
+function showMap(on) { moodEl.hidden = !on; placeOverlays(); paintMap(); }
+
+/* ===================== The Words card ===================== */
+const wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
+/* ===================== Input: drag to spin, tap to pick, hold to pay attention ===================== */
 let ptr = null;
-view.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('button,input,.toast')) return;
+const notTyping = (e) => !(e.target.closest && e.target.closest('textarea,input,select,.jsteps,.gloss'));
+sceneEl.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button,a,input,textarea,.panel,.gloss,.jsteps,.tools,.scrub')) return;
   ptr = { x: e.clientX, y: e.clientY, lx: e.clientX, t: performance.now(), moved: false };
-  view.setPointerCapture(e.pointerId);
-  if (sim.view === 'net' && holdEl && !holdEl.hidden) setHold(true);
+  try { sceneEl.setPointerCapture(e.pointerId); } catch (_) {}
+  if (sim.view === 'net' && !holdEl.hidden) setHold(true);
 });
-view.addEventListener('pointermove', (e) => {
+sceneEl.addEventListener('pointermove', (e) => {
   if (!ptr) return;
   if (Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y) > 8) ptr.moved = true;
-  if (ptr.moved && sim.view === 'home') {
-    sim.drag = true; const dx = e.clientX - ptr.lx;
-    sim.spin += dx * 0.012; sim.spinV = dx * 0.6; ptr.lx = e.clientX;
-  }
+  if (ptr.moved && sim.view === 'home') { sim.drag = true; const dx = e.clientX - ptr.lx; sim.spin += dx * 0.012; sim.spinV = dx * 0.6; ptr.lx = e.clientX; }
 });
 function endPtr(e, cancel) {
   if (!ptr) return;
-  const p = ptr; ptr = null; sim.drag = false; setHold(false);
-  if (cancel || p.moved || performance.now() - p.t > 700 || !R) return;
-  const hit = R.pick(e.clientX, e.clientY);
+  const p = ptr; ptr = null; sim.drag = false; if (sim.view === 'net') setHold(false);
+  if (cancel || p.moved || performance.now() - p.t > 700) return;
+  const hit = pick(e.clientX, e.clientY);
   if (sim.onPick && sim.onPick(hit)) return;
-  if (hit && hit.startsWith('pt:')) { const k = hit.slice(3); toast(`<b>${NAME[k]}</b>${DEF[k]}`); }
+  if (hit && hit.startsWith('pt:')) { const k = hit.slice(3); caption(`<b>${NAME[k]}:</b> ${DEF[k]}`, 6000); }
 }
-view.addEventListener('pointerup', (e) => endPtr(e, false));
-view.addEventListener('pointercancel', (e) => endPtr(e, true));
+sceneEl.addEventListener('pointerup', (e) => endPtr(e, false));
+sceneEl.addEventListener('pointercancel', (e) => endPtr(e, true));
 addEventListener('keydown', (e) => {
-  if (e.target.closest && e.target.closest('textarea,input,button')) return;
-  if (sim.view !== 'home') return;
+  if (!notTyping(e) || sim.view !== 'home') return;
   if (e.key === 'ArrowLeft') { sim.spinV = -2.2; e.preventDefault(); }
   if (e.key === 'ArrowRight') { sim.spinV = 2.2; e.preventDefault(); }
 });
@@ -220,208 +377,250 @@ function setHold(on) {
   holdEl.setAttribute('aria-pressed', String(on));
   holdEl.textContent = on ? 'Paying attention…' : 'Hold to pay attention';
 }
-holdEl.addEventListener('pointerdown', (e) => { e.preventDefault(); holdEl.setPointerCapture(e.pointerId); setHold(true); });
+holdEl.addEventListener('pointerdown', (e) => { e.preventDefault(); try { holdEl.setPointerCapture(e.pointerId); } catch (_) {} setHold(true); });
 for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) holdEl.addEventListener(ev, () => setHold(false));
 holdEl.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setHold(true); } });
 holdEl.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') setHold(false); });
 holdEl.addEventListener('contextmenu', (e) => e.preventDefault());
+$('#play').addEventListener('click', () => { const M = sim.mood; if (M.p >= 0.999) M.p = 0; M.play = true; });
+$('#mp').addEventListener('input', (e) => { const M = sim.mood; M.play = false; M.p = e.target.value / 1000; if (M.p >= 0.999 && M.done) { const f = M.done; M.done = null; f(); } });
 
-/* ===================== The lesson card ===================== */
-const card = $('#card'), screenEl = $('#screen'), dotsEl = $('#dots');
-const STAGES = ['check', 'scene', 'point', 'tri', 'step1', 'step2', 'step3', 'step4', 'challenge', 'end'];
-const S = { pin0: null, regions: new Set(), judged: [], r: 0 };
-function dots(stage) { dotsEl.innerHTML = STAGES.map((s, i) => `<i class="${i <= STAGES.indexOf(stage) ? 'on' : ''}"></i>`).join(''); }
-function render(html, stage) {
-  dots(stage);
-  screenEl.innerHTML = html;
-  card.scrollTop = 0;
-  const h = screenEl.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+/* ===================== The lesson ===================== */
+const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
+const done = {};
+let cur = 0, timers = [];
+function later(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return t; }
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of 3${fin ? ', finished' : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_F = '<span class="stamp f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Found</span>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+const foundLine = (txt) => `<p class="prop">${STAMP_F}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+function reveal(el, top) {
+  if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
+  let d = 0; if (top || r.height > p.height - 20) d = r.top - p.top - 12; else if (r.bottom > p.bottom - 8) d = r.bottom - p.bottom + 16; else if (r.top < p.top) d = r.top - p.top - 12;
+  if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
 }
-function on(sel, ev, fn) { screenEl.querySelectorAll(sel).forEach((n) => n.addEventListener(ev, fn)); }
-const backBtn = (to) => `<button class="link back" type="button" data-back="${to}">Back</button>`;
-function bindBack() { on('[data-back]', 'click', (e) => go(e.currentTarget.dataset.back)); }
-function press(sel, el) { screenEl.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b === el))); }
-function reveal(...ids) { for (const id of ids) { const n = $('#' + id); if (n) n.hidden = false; } }
-const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-function openBtn(label) { return `<div class="row" style="margin-top:4px"><button class="btn ghost" id="open" type="button">${label}</button></div>`; }
-/* a step opens its point by the button or by tapping that point on the triangle */
-function openable(k, fn) {
-  let done = false;
-  const go2 = () => { if (done) return; done = true; const b = $('#open'); if (b) b.disabled = true; fn(); };
-  on('#open', 'click', go2);
-  sim.onPick = (hit) => { if (!done && hit === 'pt:' + k) { go2(); return true; } return false; };
-  return go2;
-}
-
-/* ---------- Quick check: Chapter 1 ---------- */
-function check() {
-  calmAll(); sim.view = 'home'; sim.pins = [];
-  say3d('');
-  render(`
-    <h2>Quick check: Chapter 1</h2>
-    <p class="key">Before you sit down to breakfast, one question on the river.</p>
-    <div class="try"><b>Integration means…</b>
-      <div class="opts">
-        <button class="opt" type="button" data-q="same">Making every part the same</button>
-        <button class="opt" type="button" data-q="link">Keeping parts different, and linking them</button>
-        <button class="opt" type="button" data-q="apart">Keeping parts apart so they don’t clash</button>
-      </div>
-      <p class="fb" id="qfb"></p>
-    </div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>Sit down to breakfast</button><a class="link" href="01-river.html" data-turn="prev" data-num="1" data-title="The River of Integration">Back to Chapter 1</a></div>
-  `, 'check');
-  const fb = {
-    link: 'Yes. Different, and linked. That’s integration: the flowing middle of the river.',
-    same: 'Not quite. When parts stop being different, the flow drifts toward the rigidity bank. Integration keeps parts different and links them.',
-    apart: 'Not quite. When parts stop linking, the flow drifts toward the chaos bank. Integration keeps parts different and links them.',
-  };
-  on('[data-q]', 'click', (e) => { const k = e.currentTarget.dataset.q; press('[data-q]', e.currentTarget); $('#qfb').textContent = fb[k]; $('#go').disabled = false; });
-  on('#go', 'click', () => go('scene'));
-}
-
-/* ---------- Scene: 8:05, breakfast ---------- */
-function scene() {
-  calmAll(); sim.view = 'home';
-  moodAt(0, true, 4.5);
-  say3d('Watch the table.');
-  render(`
-    <h2>8:05, breakfast</h2>
-    <p>Everyone’s at the table. Then someone sits down without a word. A sigh. A scowl. A chair scraped back hard.</p>
-    <p>Watch the table. Within a minute, nobody’s talking.</p>
-    <div class="try"><b>What do you notice first?</b>
-      <div class="opts">
-        <button class="opt" type="button" data-n="brain">My shoulders tighten and my stomach drops.</button>
-        <button class="opt" type="button" data-n="rel">I snap: “What’s your problem?”</button>
-        <button class="opt" type="button" data-n="mind">I think: “Great. Here we go again.”</button>
-      </div>
-      <p class="fb" id="fb"></p>
-    </div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>So where’s my mind in all this?</button>${backBtn('check')}</div>
-  `, 'scene');
-  sim.mood.done = () => say3d('The mood reached everyone.');
-  const lead = { brain: 'You noticed your body first. That’s the Brain point lighting up.', rel: 'You noticed the person first. That’s the Relationships point lighting up.', mind: 'You noticed your own thoughts first. That’s the Mind point lighting up.' };
-  on('[data-n]', 'click', (e) => {
-    const k = e.currentTarget.dataset.n;
-    press('[data-n]', e.currentTarget);
-    sim.lit = { mind: 0, brain: 0, rel: 0 }; sim.lit[k] = 1;
-    $('#fb').textContent = lead[k];
-    setTimeout(() => {
-      if (!screenEl.querySelector('[data-n]')) return;
-      sim.lit = { mind: 1, brain: 1, rel: 1 };
-      $('#fb').textContent = `${lead[k]} And all three were happening at once: your body, the people at the table, and your mind. They’re three sides of one thing: a flow of energy and information.`;
-      $('#go').disabled = false;
-    }, still ? 300 : 1100);
+/* a multiple-choice try-it; opts: [label, feedback, right?] */
+function quiz(el, q, opts, onRight, onAny) {
+  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  const fb = $('.fb', el);
+  el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
+    const o = opts[+b.dataset.i];
+    el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
   });
-  on('#go', 'click', () => go('point'));
-  bindBack();
+}
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+const press = (sel, el) => screenEl.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b === el)));
+
+/* what the 3D shows on each screen */
+function stage(o = {}) {
+  calmAll(); sim.view = o.view || 'home';
+  if (o.lit) Object.assign(sim.lit, o.lit);
+  sim.center = !!o.center; sim.pins = o.pins || [];
+  if (o.mood !== undefined) moodAt(o.mood, false);
+  scrubEl.hidden = true; holdEl.hidden = true; setHold(false);
+  moodEl.hidden = !o.map;
+  say3d(o.say || '');
+  placeOverlays();
 }
 
-/* ---------- Start from what everyone knows: point to your mind ---------- */
+/* ---------- the screens ---------- */
+const S = [];
+let pin0 = null;          /* where you pointed at the start; kept only while the page is open */
+let roundsRight = 0;
+
+/* Quick check on Chapter 1 (AW-0038, BS-0234; the same question review.js asks), and Starting here? (DM-0063, PG-0090) */
+S.push({ id: 'check', part: 1, name: 'Quick check', next: 'Saturday, 8:05', gate: true,
+  html: () => `${ptag(1)}<h2>A quick look back</h2>
+  <p class="key">Chapter 1 asked what makes a mind healthy. This chapter asks where it all happens: in your body, between people, or in your mind?</p>
+  <div class="newhere"><b>Starting here? Three things you need</b>
+   <p><b>The day so far.</b> It’s Saturday, 8:05: a slow morning, for once. Everyone’s at the breakfast table.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>From <a href="00-ipnb.html" data-turn="prev" data-num="0" data-title="What IPNB Is">Chapters 0</a> and <a href="01-river.html" data-turn="prev" data-num="1" data-title="The River of Integration">1</a>.</b> Your mind is in your whole body and between you and other people, noticing and steering a flow of energy and information. A healthy mind keeps its parts different and linked. New words are under <b>Words</b>, top right of the picture.</p></div>
+  <div class="try" id="q"></div>`,
+  enter() { stage({ view: 'home' }); },
+  bind() { quiz($('#q'), 'Quick check: Integration means…', [
+    ['Making every part the same', 'Not quite. When parts stop being different, the flow drifts toward the rigidity bank. Integration keeps parts different and links them. Try again.'],
+    ['Keeping parts different, and linking them', 'Yes. Different, and linked. That’s integration: the flowing middle of the river.', true],
+    ['Keeping parts apart so they don’t clash', 'Not quite. When parts stop linking, the flow drifts toward the chaos bank. Integration keeps parts different and links them. Try again.']], () => pass()); } });
+
+/* The scene: Saturday, 8:05 (written for the book); all three points at once (PG-0089) */
+S.push({ id: 'scene', part: 1, name: 'Saturday, 8:05', next: 'Your mind', gate: true,
+  html: () => `${ptag(1)}<h2>Saturday, 8:05</h2>
+  <p>Then someone sits down without a word. A sigh. A scowl. A chair scraped back hard. Within a minute, nobody’s talking.</p>
+  <div class="try" id="q"><b>What do you notice first?</b>
+   <div class="opts">
+    <button class="opt" type="button" data-n="brain">My shoulders tighten and my stomach drops.</button>
+    <button class="opt" type="button" data-n="rel">I snap: “What’s your problem?”</button>
+    <button class="opt" type="button" data-n="mind">I think: “Great. Here we go again.”</button>
+   </div>
+   <p class="fb" id="fb" role="status"></p></div>
+  <p class="small">Watch the table: the grump’s mood crosses it as beads of light. On a phone, pull the sheet down to see the whole picture.</p>`,
+  enter() { stage({ view: 'home', say: 'Watch the table.' }); moodAt(0, true, 4.5); sim.mood.done = () => { if (S[cur].id === 'scene') say3d('The mood reached everyone.'); }; },
+  bind() {
+    const lead = { brain: 'You noticed your body first. That’s the Brain point lighting up.', rel: 'You noticed the person first. That’s the Relationships point lighting up.', mind: 'You noticed your own thoughts first. That’s the Mind point lighting up.' };
+    screenEl.querySelectorAll('[data-n]').forEach((b) => (b.onclick = () => {
+      const k = b.dataset.n; press('[data-n]', b);
+      sim.lit = { mind: 0, brain: 0, rel: 0 }; sim.lit[k] = 1;
+      const fb = $('#fb'); fb.textContent = lead[k]; reveal(fb);
+      later(() => {
+        sim.lit = { mind: 1, brain: 1, rel: 1 };
+        fb.textContent = `${lead[k]} And all three were happening at once: your body, the people at the table, and your mind. They’re three sides of one thing: a flow of energy and information.`;
+        reveal(fb); pass();
+      }, still ? 300 : 1100);
+    }));
+  } });
+
+/* Start from what everyone does: point to your mind (IPCP-0024) */
 const WHERE = { head: 'Your head', chest: 'Your chest', gut: 'Your belly', between: 'Between you and other people', all: 'All of these' };
-function point() {
-  calmAll(); sim.view = 'point'; moodAt(1, false);
-  sim.pins = S.pin0 ? [{ w: S.pin0, kind: 'now' }] : [];
-  say3d('You, from across the table.');
-  render(`
-    <h2>Point to where your mind is</h2>
-    <p class="key">Go on, really point. Then tap that spot on yourself in the picture, or choose below.</p>
-    <div class="opts" id="pp">
-      <button class="opt" type="button" data-w="head">My head</button>
-      <button class="opt" type="button" data-w="chest">My chest</button>
-      <button class="opt" type="button" data-w="gut">My belly</button>
-      <button class="opt" type="button" data-w="between">Between me and other people</button>
-    </div>
-    <p class="fb" id="fb"></p>
-    <div class="aha" id="aha" hidden><b>I had no idea</b><p>Hardly anyone is taught what the mind is. Siegel has asked more than 100,000 mental health professionals around the world, and over 95% say their training never defined it.</p></div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>Show me the triangle</button>${backBtn('scene')}</div>
-  `, 'point');
-  const say = {
-    head: 'Your head. Hold that thought, and keep your pin there. We’ll ask again at the end.',
-    chest: 'Your chest. You’re already pointing outside your head. Keep your pin there; we’ll ask again at the end.',
-    gut: 'Your belly. You’re already pointing outside your head. Keep your pin there; we’ll ask again at the end.',
-    between: 'Between people. You’re a step ahead of this chapter. Keep your pin there; we’ll ask again at the end.',
-  };
-  const choose = (w) => {
-    S.pin0 = w; sim.pins = [{ w, kind: 'now' }];
-    screenEl.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.w === w)));
-    $('#fb').textContent = say[w]; reveal('aha'); $('#go').disabled = false;
-  };
-  if (S.pin0) choose(S.pin0);
-  on('[data-w]', 'click', (e) => choose(e.currentTarget.dataset.w));
-  sim.onPick = (hit) => { if (!hit) { hint('Tap your head, chest or belly, or the table'); setTimeout(() => hint(''), 2500); return true; } if (hit.startsWith('part:')) { choose(hit.slice(5)); return true; } if (hit === 'between') { choose('between'); return true; } return false; };
-  on('#go', 'click', () => go('tri'));
-  bindBack();
-}
+const MINE = { head: 'My head', chest: 'My chest', gut: 'My belly', between: 'Between me and other people', all: 'All of these' };
+S.push({ id: 'point', part: 1, name: 'Your mind', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>Point to where your mind is</h2>
+  <p class="key">Go on, really point. Then tap that spot on yourself in the picture, or choose below.</p>
+  <div class="opts" id="pp">${['head', 'chest', 'gut', 'between'].map((w) => `<button class="opt" type="button" data-w="${w}" aria-pressed="false">${MINE[w]}</button>`).join('')}</div>
+  <p class="fb" id="fb" role="status"></p>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>Hardly anyone is taught what the mind is. Siegel has asked more than 100,000 mental health professionals around the world, and over 95% say their training never defined it.</p></div></div>`,
+  enter() { stage({ view: 'point', mood: 1, say: 'You, from across the table.', pins: pin0 ? [{ w: pin0, kind: 'now' }] : [] }); },
+  bind() {
+    const say = {
+      head: 'Your head. Hold that thought, and keep your pin there. We’ll ask again at the end.',
+      chest: 'Your chest. You’re already pointing outside your head. Keep your pin there; we’ll ask again at the end.',
+      gut: 'Your belly. You’re already pointing outside your head. Keep your pin there; we’ll ask again at the end.',
+      between: 'Between people. You’re a step ahead of this chapter. Keep your pin there; we’ll ask again at the end.',
+    };
+    const choose = (w) => {
+      pin0 = w; sim.pins = [{ w, kind: 'now' }];
+      screenEl.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.w === w)));
+      const fb = $('#fb'); fb.textContent = say[w]; got(); pass();
+    };
+    if (pin0) choose(pin0);
+    screenEl.querySelectorAll('[data-w]').forEach((b) => (b.onclick = () => choose(b.dataset.w)));
+    sim.onPick = (hit) => { if (!hit) { hint('Tap your head, chest or belly, or the table', 2500); return true; } if (hit.startsWith('part:')) { choose(hit.slice(5)); return true; } if (hit === 'between') { choose('between'); return true; } return false; };
+  } });
 
-/* ---------- The 3D model: the triangle ---------- */
-function tri() {
-  calmAll(); sim.view = 'home'; moodAt(1, false); sim.center = true;
-  say3d('Beads of light are the flow.');
-  hint(coarse ? 'Drag to spin · tap a point' : 'Drag to spin · click a point');
-  setTimeout(() => { if (sim.view === 'home') hint(''); }, 5000);
-  render(`
-    <h2>The Triangle of Well-Being</h2>
-    <p class="key">Mind, brain and relationships: three points of one triangle, with one flow running through all three.</p>
-    <p>That flow is energy and information, and it sits at the very center. The three points aren’t three separate things. They’re three sides of the same flow, the way a coin has two faces and an edge.</p>
-    <p>Spin the triangle. Tap any point to see what it is.</p>
-    <div class="aha"><b>I had no idea</b><p>In the newest edition of his textbook, Siegel gives it a second name: the Triangle of Human Experience.</p></div>
-    <div class="row"><button class="btn" id="go" type="button">Open the first point</button>${backBtn('point')}</div>
-  `, 'tri');
-  on('#go', 'click', () => go('step1'));
-  bindBack();
-}
+/* Layer 1, the gist (PG-0089, PG-0093, PG-0047, PG-0086, AW-0071) */
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The whole chapter in one line</h2>
+  <p class="gist">Your brain, your relationships and your mind are three sides of one flow of energy and information. And where your attention goes, your brain grows.</p>
+  ${propLine('Siegel’s proposal: mind, brain and relationships are one reality seen three ways, like one coin with two faces and an edge.')}
+  ${foundLine('Research shows what you do with your mind can change your brain’s activity and its structure.')}
+  <div class="try" id="q"></div>`,
+  enter() { stage({ view: 'home', center: true, lit: { mind: 1, brain: 1, rel: 1 }, say: 'Beads of light are the flow.' }); },
+  bind() { quiz($('#q'), 'Checkpoint: how do mind, brain and relationships fit together?', [
+    ['Three separate things that take turns', 'They don’t take turns: at the table, all three happened at once. Try again.'],
+    ['Three sides of one flow', 'Yes. One flow of energy and information, seen three ways.', true],
+    ['The brain does it all; the other two just follow', 'At the table, the mood came from a person, and your mind noticed it. Try again.']], () => pass()); } });
 
-/* ---------- Step 1: brain is the whole body ---------- */
-function step1() {
-  calmAll(); sim.view = 'home'; moodAt(1, false); S.regions = new Set(); sim.parts = { head: 0, chest: 0, gut: 0 };
-  sim.lit.brain = 1;
-  say3d('');
-  hint('Tap the Brain point');
-  render(`
-    <h2>Step 1: Your brain is your whole body</h2>
-    <p class="key">In this book, “brain” means your whole nervous system, spread through your whole body, not just the part in your head.</p>
-    <p>It’s the mechanism that carries the flow.</p>
-    <div class="try"><b>Open the Brain point, then tap your head, heart and belly</b>
-      ${openBtn('Open the Brain point')}
-      <ul class="check"><li id="r-head">Head</li><li id="r-chest">Heart</li><li id="r-gut">Belly</li></ul>
-      <div class="row" id="tapbtns" hidden style="margin-top:6px"><button class="link" type="button" data-r="head">Light the head</button><button class="link" type="button" data-r="chest">Light the heart</button><button class="link" type="button" data-r="gut">Light the belly</button></div>
-    </div>
-    <div class="aha" id="aha" hidden><b>I had no idea</b><p>Your heart and your gut have extensive networks of nerve cells of their own. Siegel calls them your heart-brain and your gut-brain.</p></div>
-    <div class="try" id="q" hidden><b>Try it: your stomach drops when the grump sits down. Where is that happening?</b>
-      <div class="opts">
-        <button class="opt" type="button" data-a="head">Only in my head. My stomach just follows orders.</button>
-        <button class="opt" type="button" data-a="body">In the brain that runs through my whole body, gut included.</button>
-        <button class="opt" type="button" data-a="none">Nowhere real. I’m imagining it.</button>
-      </div>
-      <p class="fb" id="qfb"></p>
-    </div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>Next: the whole table</button>${backBtn('tri')}</div>
-  `, 'step1');
-  const lightPart = (r) => {
-    if (S.regions.has(r)) return;
-    S.regions.add(r); sim.parts[r] = 1; $('#r-' + r).classList.add('done');
-    const named = { head: 'head-brain', chest: 'heart-brain', gut: 'gut-brain' };
-    say3d(`Lit: ${[...S.regions].map((x) => named[x]).join(', ')}`);
-    if (S.regions.size === 3) { reveal('aha', 'q'); hint(''); }
-  };
-  openable('brain', () => {
-    sim.open = 'brain'; sim.view = 'body'; sim.see = true; hint('Tap your head, heart and belly');
-    say3d('You, see-through.');
-    reveal('tapbtns');
-    sim.onPick = (hit) => { if (hit && hit.startsWith('part:')) { lightPart(hit.slice(5)); return true; } return !!hit; };
-  });
-  on('[data-r]', 'click', (e) => lightPart(e.currentTarget.dataset.r));
-  const fb = {
-    body: 'Yes. Your gut has its own networks of nerve cells, and their signals are part of what we feel as gut feelings.',
-    head: 'Not quite. Your brain isn’t only in your head. It reaches your gut, which has extensive networks of its own.',
-    none: 'It’s real. Your gut’s own networks send signals you can feel.',
-  };
-  on('[data-a]', 'click', (e) => { const k = e.currentTarget.dataset.a; press('[data-a]', e.currentTarget); $('#qfb').textContent = fb[k]; $('#go').disabled = false; });
-  on('#go', 'click', () => go('step2'));
-  bindBack();
-}
+/* Layer 2, the shape: three points, one flow (PG-0089..0094, DM-0092, DM3S-0012, DM3S-0008, MT-0037, MT-0038) */
+const POINTS = [
+  { k: 'brain', d: 'Carries the flow: your whole nervous system, all through your body.' },
+  { k: 'rel', d: 'Shares the flow, between people.' },
+  { k: 'mind', d: 'Steers the flow: notices it and changes it.' },
+];
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Checkpoint', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>Three points, one flow</h2>
+  <p class="key">Tap each point to see what it does. ${coarse ? 'Drag the picture' : 'Drag the picture, or use the arrow keys,'} to spin the triangle.</p>
+  <div class="parts">${POINTS.map((p, i) => `<button type="button" class="part" data-i="${i}" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span><b>${NAME[p.k]}</b>${p.d}</span><span class="seen"></span></button>`).join('')}</div>
+  <div id="got" hidden><div class="shape"><p><b>Brain</b> carries the flow. <b>Relationships</b> share it. <b>Mind</b> steers it. Energy and information sit in the middle.</p><p>Not three things: three sides of one flow, like a coin’s two faces and its edge. And each point changes the other two.</p></div>
+   <div class="aha"><b>Another name</b><p>In the newest edition of his textbook, Siegel also calls it the Triangle of Human Experience.</p></div></div>
+  ${deeper(`<p><b>Why “integrative”?</b> Siegel’s approach is integrative in three ways. It doesn’t split the biological, the psychological and the social. Brain, mind and relationships each stay their own thing, none reducible to another, yet each shapes the others. And mindsight (<a href="06-wheel.html" data-turn="next" data-num="6" data-title="The Wheel of Awareness">Chapter 6</a>) lets us follow the flow and help link parts that are different.</p>`, 'Go deeper: why “integrative”?')}`,
+  enter() { stage({ view: 'home', center: true }); hint(coarse ? 'Drag to spin · tap a point' : 'Drag to spin · click a point', 5000); },
+  bind() {
+    const seen = new Set();
+    const open = (k) => {
+      seen.add(k); sim.lit = { mind: 0, brain: 0, rel: 0 }; sim.lit[k] = 1;
+      screenEl.querySelectorAll('.part').forEach((x) => { const me = POINTS[+x.dataset.i].k === k; x.setAttribute('aria-pressed', String(me)); if (me) x.querySelector('.seen').textContent = 'Seen'; });
+      caption(`<b>${NAME[k]}:</b> ${DEF[k]}`, 7000);
+      if (seen.size === 3) { sim.lit = { mind: 1, brain: 1, rel: 1 }; got(); pass(); }
+    };
+    screenEl.querySelectorAll('.part').forEach((b) => (b.onclick = () => open(POINTS[+b.dataset.i].k)));
+    sim.onPick = (hit) => { if (hit && hit.startsWith('pt:')) { open(hit.slice(3)); return true; } return false; };
+  } });
 
-/* ---------- Step 2: relationships share the flow ---------- */
+/* Layer 2 checkpoint, and the stop point (PG-1294, PG-0397, CC-0032, PG-0090, AW-0281) */
+S.push({ id: 'match', part: 1, name: 'Checkpoint', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2, 'checkpoint')}<h2>Which point is it?</h2>
+  <p class="key">Back at the table. Match each moment to the point where it mostly happens.</p>
+  <div class="try" id="sr"></div>
+  <div id="got" hidden><div class="soft"><p>That’s the shape of the whole chapter. Only need the gist today? <button type="button" class="link" id="jump" style="padding-left:0">Jump to the wrap-up</button></p></div></div>`,
+  enter() { stage({ view: 'home', center: true }); },
+  bind() {
+    sortRows($('#sr'), [
+      ['Your stomach drops as the scowl lands.', 0, 'Yes: your body, the Brain point.', 'Where in you does a stomach drop? Try again.'],
+      ['A sigh crosses the table and reaches everyone.', 1, 'Yes: shared between people, the Relationships point.', 'It travels between people. Which point is that? Try again.'],
+      ['You notice the knot, and take one slow breath.', 2, 'Yes: noticing and steering, the Mind point.', 'Noticing and steering: which point does that? Try again.'],
+      ['Your heart starts racing.', 0, 'Yes: your body, the Brain point.', 'Where does a heart race? Try again.'],
+    ], ['Brain', 'Relationships', 'Mind'], () => { got(); pass(); $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'sayit')); });
+  } });
+
+/* Stop screen, part 1 */
+S.push({ id: 'stop1', part: 1, name: 'Stop here?', next: null, gate: false, stop: 1,
+  html: () => `<h2 class="sr">Part 1 finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(1, true)}
+   <p class="recap">Brain, relationships and mind are three sides of one flow. Each point changes the other two.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { stage({ view: 'home', center: true, lit: { mind: 1, brain: 1, rel: 1 } }); BK && BK.finish(1, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 2 ---------------- */
+
+/* Step 1: brain is the whole body (DM3S-0011, PG-0092, DM-0093, MT-0038, PG-1294, PG-0401, AW-0278;
+   Go deeper: PG-0046, IPCP-0069, DM-1390..1395) */
+const PART_NAME = { head: 'head-brain', chest: 'heart-brain', gut: 'gut-brain' };
+S.push({ id: 'step1', part: 2, name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 4')}<h2>Step 1: Your brain is your whole body</h2>
+  <p class="key">In this book, “brain” means your whole nervous system, spread through your whole body, not just the part in your head. It’s the mechanism that carries the flow.</p>
+  <div class="try"><b>Try it: light up your head, heart and belly</b>
+   <p>${coarse ? 'Tap' : 'Click'} each one on the see-through you, or use these.</p>
+   <div class="toggles" id="rb"><button type="button" data-r="head" aria-pressed="false">Head</button><button type="button" data-r="chest" aria-pressed="false">Heart</button><button type="button" data-r="gut" aria-pressed="false">Belly</button></div></div>
+  <div id="got" hidden><div class="aha"><b>I had no idea</b><p>Your heart and your gut have extensive networks of nerve cells of their own. Siegel calls them your heart-brain and your gut-brain.</p></div>
+   <div class="try" id="q"></div></div>
+  ${deeper(`<p><b>What the flow carries.</b> Information is energy in a pattern that stands for something, like the words “Eiffel Tower”. When nerve cells fire in a pattern that stands for something, Siegel calls it a representation.</p><p>Steven Pinker and colleagues name four kinds: pictures, strings of sounds and syllables, grammar (nouns, verbs, phrases), and “mentalese”, the language of ideas that holds the gist of a thought. Other researchers use three kinds: sensations and perceptions, concepts, and words.</p>`, 'Go deeper: what the flow carries')}`,
+  enter() { stage({ view: 'body', mood: 1, say: 'You, see-through.' }); sim.see = true; sim.lit.brain = 1; hint(coarse ? 'Tap your head, heart and belly' : 'Click your head, heart and belly', 5000); },
+  bind() {
+    const lit = new Set();
+    const light = (r) => {
+      if (lit.has(r)) return; lit.add(r); sim.parts[r] = 1;
+      screenEl.querySelector(`[data-r="${r}"]`).setAttribute('aria-pressed', 'true');
+      say3d('Lit: ' + [...lit].map((x) => PART_NAME[x]).join(', '));
+      if (lit.size === 3) {
+        hint(''); got();
+        quiz($('#q'), 'Try it: your stomach drops when the grump sits down. Where is that happening?', [
+          ['Only in my head. My stomach just follows orders.', 'Not quite. Your brain isn’t only in your head. It reaches your gut, which has extensive networks of its own. Try again.'],
+          ['In the brain that runs through my whole body, gut included', 'Yes. Your gut has its own networks of nerve cells, and their signals are part of what we feel as gut feelings.', true],
+          ['Nowhere real. I’m imagining it.', 'It’s real. Your gut’s own networks send signals you can feel. Try again.']], () => pass());
+      }
+    };
+    screenEl.querySelectorAll('[data-r]').forEach((b) => (b.onclick = () => light(b.dataset.r)));
+    sim.onPick = (hit) => { if (hit && hit.startsWith('part:')) { light(hit.slice(5)); return true; } return !!hit; };
+  } });
+
+/* Step 2: relationships share the flow (PG-0091, DM-0094, CC-0032, PG-0397, DM-1803, WBC-0345, WBC-0346) */
 function moodPhase(p) {
   if (p < 0.01) return 'Drag the slider, or press play.';
   if (p < 0.16) return 'A scowl. A sigh.';
@@ -429,418 +628,371 @@ function moodPhase(p) {
   if (p < 0.99) return 'Each body picks them up.';
   return 'Nobody said a word.';
 }
-function step2() {
-  calmAll(); sim.view = 'home'; moodAt(1, false); sim.lit.rel = 1;
-  say3d(''); hint('Tap the Relationships point');
-  render(`
-    <h2>Step 2: Relationships share the flow</h2>
-    <p class="key">Relationships are that same flow of energy and information, shared between people.</p>
-    <p>That’s how a mood crosses a table. Open the point and watch it go, in slow motion if you like.</p>
-    ${openBtn('Open the Relationships point')}
-    <p id="how" hidden>Faces, eyes, tone, posture, gestures, timing: they all carry signals. Your body picks them up like an antenna and shifts to match, so you feel something like the other person’s state in your own body.</p>
-    <div class="aha" id="aha" hidden><b>I had no idea</b><p>Every conversation, argument, joke or hug changes the brains of both people in it. After an important talk, you walk away with a slightly different brain.</p></div>
-    <div class="try" id="q" hidden><b>Try it: nobody said a word. How did the mood reach you?</b>
-      <div class="opts">
-        <button class="opt" type="button" data-a="body">Through faces, sighs and posture, which my body picked up</button>
-        <button class="opt" type="button" data-a="none">It didn’t. I made it up.</button>
-        <button class="opt" type="button" data-a="words">Only through words</button>
-      </div>
-      <p class="fb" id="qfb"></p>
-    </div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>Next: who steers?</button>${backBtn('step1')}</div>
-  `, 'step2');
-  const mp = $('#mp');
-  openable('rel', () => {
-    sim.open = 'rel'; sim.view = 'table'; hint('');
-    scrubEl.hidden = false;
-    moodAt(0, true, 5.5);
-    sim.mood.done = () => reveal('how', 'aha', 'q');
+S.push({ id: 'step2', part: 2, name: 'Step 2', next: 'Extra: the mood', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 4')}<h2>Step 2: Relationships share the flow</h2>
+  <p class="key">Relationships are that same flow of energy and information, shared between people. That’s how a mood crosses a table.</p>
+  <div class="try"><b>Try it: watch the mood cross, slowly</b><p>Drag the slow-motion slider on the picture, or press play. The mood map shows each seat from above: clay is stirred up, green is settled.</p></div>
+  <div id="got" hidden><p>Faces, eyes, tone, posture, gestures, timing: they all carry signals. Your body picks them up like an antenna and shifts to match, so you feel something like the other person’s state.</p>
+   <div class="aha"><b>I had no idea</b><p>Every conversation, argument, joke or hug changes the brains of both people in it. After an important talk, you walk away with a slightly different brain.</p></div>
+   <div class="try" id="q"></div></div>`,
+  enter() {
+    stage({ view: 'table', map: true, say: 'Drag the slider, or press play.' });
+    moodAt(0, false, 5.5); scrubEl.hidden = false; $('#mp').value = 0; placeOverlays();
+    later(() => { if (S[cur].id === 'step2' && sim.mood.p < 0.01) sim.mood.play = true; }, still ? 2500 : 1200);
+    sim.mood.done = () => { if (S[cur].id === 'step2') afterMood(); };
+  },
+  bind() {
+    const mp = $('#mp');
     sim.onTick = () => { const p = sim.mood.p; if (document.activeElement !== mp) mp.value = Math.round(p * 1000); say3d(moodPhase(p)); };
     sim.onPick = (hit) => !!hit;
-  });
-  const fb = {
-    body: 'Yes. Your body works like an antenna for other people’s signals. It’s why we smile walking up to a laughing group, before we’ve even heard the joke.',
-    none: 'It’s real. Other people’s inner states directly affect our own. It’s why we smile walking up to a laughing group before we’ve heard the joke.',
-    words: 'Words are only one channel. Faces, eyes, tone, posture, gestures and timing all carry signals too.',
-  };
-  on('[data-a]', 'click', (e) => { const k = e.currentTarget.dataset.a; press('[data-a]', e.currentTarget); $('#qfb').textContent = fb[k]; $('#go').disabled = false; });
-  on('#go', 'click', () => go('step3'));
-  bindBack();
+  } });
+function afterMood() {
+  if (!$('#got') || !$('#got').hidden) return;
+  got();
+  quiz($('#q'), 'Try it: nobody said a word. How did the mood reach you?', [
+    ['Through faces, sighs and posture, which my body picked up', 'Yes. Your body works like an antenna for other people’s signals. It’s why we smile walking up to a laughing group, before we’ve even heard the joke.', true],
+    ['It didn’t. I made it up.', 'It’s real. Other people’s inner states directly affect our own. Try again.'],
+    ['Only through words', 'Words are only one channel. Faces, eyes, tone, posture, gestures and timing all carry signals too. Try again.']], () => pass());
 }
-$('#play').addEventListener('click', () => { const M = sim.mood; if (M.p >= 0.999) M.p = 0; M.play = true; });
-$('#mp').addEventListener('input', (e) => { const M = sim.mood; M.play = false; M.p = e.target.value / 1000; if (M.p >= 0.999 && M.done) { const f = M.done; M.done = null; f(); } });
 
-/* ---------- Step 3: mind steers the flow, inside and between ---------- */
-function step3() {
-  calmAll(); sim.view = 'home'; sim.people = [0.05, 0, 0.05, 0.05]; sim.lit.mind = 1;
-  say3d(''); hint('Tap the Mind point');
-  render(`
-    <h2>Step 3: Your mind steers the flow</h2>
-    <p class="key">Your mind is what regulates the flow. It notices it, and it changes it.</p>
-    <p>And it does that inside you and between you.</p>
-    ${openBtn('Open the Mind point')}
-    <div class="try" id="t1" hidden><b>Try it: the grump’s mood is still coming at you</b>
-      <div class="opts">
-        <button class="opt" type="button" id="n1"><span><b>1. Notice it.</b> “My stomach’s in a knot. That’s their mood landing on me.”</span></button>
-        <button class="opt" type="button" id="n2" disabled><span><b>2. Change it.</b> One slow breath, then: “Rough morning?”</span></button>
-      </div>
-      <p class="fb" id="fb"></p>
-    </div>
-    <div class="aha" id="aha" hidden><b>I had no idea</b><p>Ever walked into a room and felt the tension before anyone spoke? Siegel suggests you may be sensing something that arises between the people there, more than the sum of each person.</p></div>
-    <div class="try" id="q" hidden><b>So where is your mind?</b>
-      <div class="opts">
-        <button class="opt" type="button" data-a="head">In my head</button>
-        <button class="opt" type="button" data-a="body">In my body</button>
-        <button class="opt" type="button" data-a="between">Between me and other people</button>
-        <button class="opt" type="button" data-a="all">All of these</button>
-      </div>
-      <p class="fb" id="qfb"></p>
-    </div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>Next: attention</button>${backBtn('step2')}</div>
-  `, 'step3');
-  openable('mind', () => {
-    sim.open = 'mind'; sim.view = 'mind'; hint('');
-    sim.streams = [{ a: 1, b: 0, val: 0, push: 0.25, every: 0.6, next: 0, life: Infinity }];
-    say3d('Their mood keeps coming.');
-    reveal('t1');
+/* Extra: who sets the mood? the mood map (HPE-1504, DM-0757, CC-0041) */
+const STARTS = {
+  grump: { from: 1, val: 0, base: 1, fb: 'A scowl from the grump, and the map turns clay, seat by seat.' },
+  you: { from: 0, val: 1, base: 0.45, fb: 'Your warm “Morning!” crosses the table too. The map turns green.' },
+  joke: { from: 3, val: 1, base: 0.45, fb: 'A joke from the right, and the laughter spreads. Everyone settles.' },
+};
+S.push({ id: 'moodx', part: 2, name: 'Extra: the mood', next: 'Step 3', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: who sets the mood?</h2>
+  <p class="key">A mood can start anywhere at the table, and it can be a good one.</p>
+  <div class="try"><b>Pick who starts, and watch the mood map</b>
+   <div class="toggles" id="who"><button type="button" data-w="grump" aria-pressed="false">The grump’s scowl</button><button type="button" data-w="you" aria-pressed="false">Your warm “Morning!”</button><button type="button" data-w="joke" aria-pressed="false">A joke from the right</button></div>
+   <p class="fb" id="wfb" role="status"></p></div>
+  <div id="got" hidden><div class="aha"><b>Shared feelings change size</b><p>When sadness is shared it tends to lessen, and when pleasure is shared it tends to grow. Emotions are contagious.</p></div></div>
+  ${deeper(`<p><b>Feeling a room.</b> Ever walked into a room and felt the tension before anyone spoke? Siegel suggests you may be sensing something that arises between the people there, more than the sum of each person.</p><p>When two people’s states line up, each one shapes the other. Siegel calls this resonance.</p>`, 'Go deeper: feeling a room')}
+  ${extraNote}`,
+  enter() { stage({ view: 'table', map: true, say: 'Pick who starts.' }); },
+  bind() {
+    const seen = new Set();
+    screenEl.querySelectorAll('[data-w]').forEach((b) => (b.onclick = () => {
+      const k = b.dataset.w, o = STARTS[k]; press('[data-w]', b); seen.add(k);
+      calmAll(); moodAt(0, true, 4, o.from, o.val, o.base);
+      say3d(k === 'grump' ? 'A scowl.' : k === 'you' ? '“Morning!”' : 'A joke.');
+      sim.mood.done = () => { if (S[cur].id === 'moodx') say3d('Everyone caught it.'); };
+      const fb = $('#wfb'); fb.textContent = o.fb; reveal(fb);
+      if (seen.size === 3) got();
+    }));
     sim.onPick = (hit) => !!hit;
-  });
-  on('#n1', 'click', (e) => {
-    e.currentTarget.disabled = true; e.currentTarget.setAttribute('aria-pressed', 'true');
-    sim.rings.inner = 1; say3d('Noticing: inside you.');
-    $('#fb').textContent = 'That’s the first half: noticing, or monitoring the flow. The ring is your mind at work inside you.';
-    $('#n2').disabled = false;
-  });
-  on('#n2', 'click', (e) => {
-    e.currentTarget.disabled = true; e.currentTarget.setAttribute('aria-pressed', 'true');
-    sim.streams = []; sim.settle = 2.4; say3d('One slow breath.');
-    $('#fb').textContent = 'That’s the second half: changing the flow. Paying attention to your breath can calm your body through its nervous system…';
-    setTimeout(() => {
-      if (sim.open !== 'mind') return;
-      sim.streams = [1, 2, 3].map((b) => ({ a: 0, b, val: 1, push: 0.2, every: 0.45, next: 0, life: 3.4 }));
-      say3d('“Rough morning?”');
-    }, still ? 400 : 900);
-    setTimeout(() => {
-      if (sim.open !== 'mind') return;
-      sim.rings.between = 1; say3d('Changing it: between you.');
-      $('#fb').textContent = 'That’s the second half: changing the flow. Your breath settled your body, and your words changed what crossed the table. Your mind just worked in two places: inside you, and between you and everyone at the table.';
-      reveal('aha', 'q');
-    }, still ? 1200 : 2600);
-  });
-  const fb = {
-    all: 'Yes. Your mind is embodied in your nervous system and embedded in your relationships, both at once. It isn’t only in your head.',
-    head: 'Part of it. It’s also in your body, and between you and other people.',
-    body: 'Part of it. It’s also in your head, and between you and other people.',
-    between: 'Part of it. It’s also inside you: in your head and through your body.',
-  };
-  on('[data-a]', 'click', (e) => { const k = e.currentTarget.dataset.a; press('[data-a]', e.currentTarget); $('#qfb').textContent = fb[k]; if (k === 'all') $('#go').disabled = false; });
-  on('#go', 'click', () => go('step4'));
-  bindBack();
-}
+  } });
 
-/* ---------- Step 4: attention grows the brain ---------- */
-function step4() {
-  calmAll(); sim.view = 'home'; sim.lit.mind = 1; sim.lit.brain = 1;
-  sim.net = { grow: 0, old: 1, holding: false };
-  say3d(''); hint('Tap the Brain point to zoom in');
-  render(`
-    <h2>Step 4: Attention grows your brain</h2>
-    <p class="key">Your mind can change your brain. Where attention goes, neural firing flows, and neural connection grows.</p>
-    <p>Focused attention makes nerve cells fire more strongly and more precisely, and that’s more likely to leave a lasting change. What you do with your mind changes your brain.</p>
-    ${openBtn('Zoom into your brain')}
-    <div class="try" id="t1" hidden><b>Try it: grow a new path</b>
-      <p>Here are two paths (a picture of the idea, not a real scan). The grey one is the old habit: the grump sits down, you snap back. Hold the button on the picture to send your attention down the new one. Let go, and hold again.</p>
-      <p class="fb" id="gfb"></p>
-    </div>
-    <div class="aha" id="aha" hidden><b>I had no idea</b><span class="big">3,000×</span><p>With practice, a fatty sheath called myelin wraps a well-used path. Signals travel about 100 times faster and need about 30 times less rest, so the linked nerve cells communicate about 3,000 times more effectively.</p></div>
-    <div class="try" id="q" hidden><b>Which path grows stronger?</b>
-      <div class="opts">
-        <button class="opt" type="button" data-a="once">The one I notice once</button>
-        <button class="opt" type="button" data-a="again">The one I come back to again and again</button>
-        <button class="opt" type="button" data-a="never">Neither. Grown-up brains don’t change.</button>
-      </div>
-      <p class="fb" id="qfb"></p>
-    </div>
-    <div class="row"><button class="btn" id="go" type="button" disabled>Take the challenge</button>${backBtn('step3')}</div>
-  `, 'step4');
-  openable('brain', () => {
-    sim.open = 'att'; sim.view = 'net'; hint('');
-    holdEl.hidden = false; setHold(false);
-    say3d('Two paths in your brain.');
-    reveal('t1');
+/* Step 3: the mind steers, inside and between (PG-0090, DM-0095, AW-0281, DM-0096) */
+S.push({ id: 'step3', part: 2, name: 'Step 3', next: 'Stop here?', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 3 of 4')}<h2>Step 3: Your mind steers the flow</h2>
+  <p class="key">Your mind is what regulates the flow. It notices it, and it changes it, inside you and between you.</p>
+  <div class="try"><b>Try it: the grump’s mood is still coming at you</b>
+   <div class="opts">
+    <button class="opt" type="button" id="n1"><span><b>1. Notice it.</b> “My stomach’s in a knot. That’s their mood landing on me.”</span></button>
+    <button class="opt" type="button" id="n2" disabled><span><b>2. Change it.</b> One slow breath, then: “Rough morning?”</span></button>
+   </div>
+   <p class="fb" id="fb" role="status"></p></div>
+  <div id="got" hidden>${propLine('Siegel’s proposal: your mind is embodied in your nervous system and embedded in your relationships, both at once.')}<div class="try" id="q"></div></div>`,
+  enter() {
+    stage({ view: 'mind', say: 'Their mood keeps coming.' });
+    sim.people = [0.05, 0, 0.05, 0.05];
+    sim.streams = [{ a: 1, b: 0, val: 0, push: 0.25, every: 0.6, next: 0, life: Infinity }];
+  },
+  bind() {
+    const fb = $('#fb');
+    $('#n1').onclick = (e) => {
+      e.currentTarget.disabled = true; e.currentTarget.setAttribute('aria-pressed', 'true');
+      sim.rings.inner = 1; say3d('Noticing: inside you.');
+      fb.textContent = 'That’s the first half: noticing, or monitoring the flow. The ring is your mind at work inside you.'; reveal(fb);
+      $('#n2').disabled = false;
+    };
+    $('#n2').onclick = (e) => {
+      e.currentTarget.disabled = true; e.currentTarget.setAttribute('aria-pressed', 'true');
+      sim.streams = []; sim.settle = 2.4; say3d('One slow breath.');
+      fb.textContent = 'Paying attention to your breath can calm your body through its nervous system…'; reveal(fb);
+      later(() => { sim.streams = [1, 2, 3].map((b) => ({ a: 0, b, val: 1, push: 0.2, every: 0.45, next: 0, life: 3.4 })); say3d('“Rough morning?”'); }, still ? 400 : 900);
+      later(() => {
+        sim.rings.between = 1; say3d('Changing it: between you.');
+        fb.textContent = 'That’s the second half: changing the flow. Your breath settled your body, and your words changed what crossed the table. Your mind worked in two places: inside you, and between you.';
+        got();
+        quiz($('#q'), 'So where is your mind?', [
+          ['In my head', 'Part of it. It’s also in your body, and between you and other people. Try again.'],
+          ['In my body', 'Part of it. It’s also in your head, and between you and other people. Try again.'],
+          ['Between me and other people', 'Part of it. It’s also inside you: in your head and through your body. Try again.'],
+          ['All of these', 'Yes. Your mind is embodied in your nervous system and embedded in your relationships, both at once. It isn’t only in your head.', true]], () => pass());
+      }, still ? 1200 : 2600);
+    };
+    sim.onPick = (hit) => !!hit;
+  } });
+
+/* Stop screen, part 2 */
+S.push({ id: 'stop2', part: 2, name: 'Stop here?', next: null, gate: false, stop: 2,
+  html: () => `<h2 class="sr">Part 2 finished</h2><div class="stop">
+   <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>
+   ${ptag(2, true)}
+   <p class="recap">Your brain is your whole body. Relationships share the flow. Your mind steers it, inside you and between you.</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { stage({ view: 'home', center: true, lit: { mind: 1, brain: 1, rel: 1 } }); BK && BK.finish(2, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
+
+/* ---------------- Part 3 ---------------- */
+
+/* Step 4: attention grows the brain (PG-0086, AW-0071, AW-0367, PG-0210, PG-0205, PG-0206, DM3S-0358, MT-0741, PG-0212;
+   Go deeper: BS-1042..1045, PG-0434..0438, MT-0737..0740, PG-0180, PG-0184) */
+S.push({ id: 'step4', part: 3, name: 'Step 4', next: 'Extra: focus', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 4 of 4')}<h2>Step 4: Attention grows your brain</h2>
+  <p class="key">Your mind can change your brain. Where attention goes, neural firing flows, and neural connection grows.</p>
+  <div class="try"><b>Try it: grow a new path</b>
+   <p>Two paths in your brain (a picture of the idea, not a real scan). Grey is the old habit: the grump sits down, you snap back. Hold the button on the picture to send your attention down the new path. Let go, hold again.</p>
+   <p class="fb" id="gfb" role="status"></p>
+   <p><button type="button" class="link" id="skip" style="padding-left:0">Skip the holding</button></p></div>
+  <div id="got" hidden><div class="aha">${STAMP_F}<span class="big">3,000×</span><p>With practice, a fatty sheath called myelin wraps a well-used path: signals about 100 times faster, with about 30 times less rest in between. Together, about 3,000 times more effective.</p></div>
+   <div class="try" id="q"></div></div>
+  ${deeper(`<p><b>What close focus does.</b> When you focus hard, three things happen. An area just above the brainstem sends a chemical, acetylcholine, all through the brain. The circuits you’re focusing on fire strongly. And acetylcholine works with a growth chemical released right there (BDNF) to strengthen the links between the firing cells.</p><p><b>Four ways a brain changes.</b> Experience can grow and strengthen links between nerve cells (synapses), grow new nerve cells (novelty helps), wrap busy paths in myelin, and change how genes are switched on, without changing the genes themselves.</p><p><b>Never too late.</b> Hard experiences can change the brain too. But it’s never too late to use focused attention to change it again.</p>`, 'Go deeper: how a brain changes')}`,
+  enter() { stage({ view: 'net', say: 'Two paths in your brain.' }); netReset(); holdEl.hidden = false; setHold(false); placeOverlays(); hint(coarse ? 'Press and hold the button' : 'Press and hold the button (or Space)', 4000); },
+  leave() { setHold(false); },
+  bind() {
     let said = 0;
-    sim.onPick = () => true;
+    const fb = $('#gfb');
+    const finish = () => {
+      if (said >= 3) return; said = 3; sim.net.grow = 1; sim.net.old = 0.45;
+      say3d('Wrapped in myelin.'); fb.textContent = 'Nerve cells that fire together wire together, and the unused path thins. Now the new path is wrapped in myelin.';
+      holdEl.hidden = true; setHold(false); $('#skip').hidden = true; placeOverlays(); got();
+      quiz($('#q'), 'Which path grows stronger?', [
+        ['The one I notice once', 'Not quite. One time fires it; coming back again and again is what grows it. Try again.'],
+        ['The one I come back to again and again', 'Yes. And once wiring changes, the pattern tends to come back, whether we chose it or not. So where your attention keeps going really matters.', true],
+        ['Neither. Grown-up brains don’t change.', 'They do. Your mind can change your brain’s activity and its structure. Try again.']], () => pass());
+    };
     sim.onTick = () => {
       const g = sim.net.grow;
-      if (g > 0.02 && said < 1) { said = 1; say3d('The new path is growing.'); $('#gfb').textContent = 'Firing. Each time you hold, the new path fires and grows a little thicker.'; }
-      if (g >= 0.5 && said < 2) { said = 2; $('#gfb').textContent = 'Nerve cells that fire together wire together. And the old path, left alone, starts to thin: connections that aren’t used get pruned away.'; }
-      if (g >= 1 && said < 3) { said = 3; say3d('Wrapped in myelin.'); $('#gfb').textContent = 'Nerve cells that fire together wire together, and the unused path thins. Now the new path is wrapped in myelin.'; reveal('aha', 'q'); holdEl.hidden = true; setHold(false); }
+      if (g > 0.02 && said < 1) { said = 1; say3d('The new path is growing.'); fb.textContent = 'Firing. Each time you hold, the new path fires and grows a little thicker.'; reveal(fb); }
+      if (g >= 0.5 && said < 2) { said = 2; fb.textContent = 'Nerve cells that fire together wire together. And the old path, left alone, starts to thin: connections that aren’t used get pruned away.'; }
+      if (g >= 1 && said < 3) finish();
     };
-  });
-  const fb = {
-    again: 'Yes. Once wiring changes, the pattern tends to come back, whether we chose it or not. So where your attention keeps going really matters.',
-    once: 'Not quite. One time fires it; coming back again and again is what grows it.',
-    never: 'They do. Your mind can change your brain’s activity and its structure.',
-  };
-  on('[data-a]', 'click', (e) => { const k = e.currentTarget.dataset.a; press('[data-a]', e.currentTarget); $('#qfb').textContent = fb[k]; $('#go').disabled = false; });
-  on('#go', 'click', () => go('challenge'));
-  bindBack();
-}
+    $('#skip').onclick = finish;
+    sim.onPick = () => true;
+  } });
 
-/* ---------- Challenge: run it live ---------- */
+/* Extra: focus or split (BS-1040, BS-1041, BS-1046, PG-0191) */
+S.push({ id: 'focus', part: 3, name: 'Extra: focus', next: 'Extra: brain growers', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: focus or split?</h2>
+  <p class="key">Does it matter how you pay attention? Try both ways on a fresh new path.</p>
+  <div class="try"><b>Pick a way, then hold the button on the picture</b>
+   <div class="toggles" id="fs"><button type="button" data-m="focus" aria-pressed="true">Focus on one thing</button><button type="button" data-m="split" aria-pressed="false">Split three ways</button></div>
+   <p class="fb" id="ffb" role="status"></p></div>
+  <div id="got" hidden><div class="aha"><b>One thing at a time</b><p>The brain is built to focus on one thing at a time. Splitting attention, like reading while texting, disrupts what the brain needs to change, so little is learned for the long term.</p></div></div>
+  ${extraNote}`,
+  enter() { stage({ view: 'net', say: 'Focused: one path.' }); netReset(); holdEl.hidden = false; setHold(false); placeOverlays(); },
+  leave() { setHold(false); sim.net.split = false; },
+  bind() {
+    const fb = $('#ffb');
+    screenEl.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => {
+      press('[data-m]', b); netReset(); sim.net.split = b.dataset.m === 'split';
+      say3d(sim.net.split ? 'Split: three paths at once.' : 'Focused: one path.');
+      fb.textContent = sim.net.split ? 'Now hold. Your attention is spread across your phone, the TV and the new path.' : 'Now hold. All your attention goes down the new path.'; reveal(fb);
+    }));
+    let saidF = 0, saidS = 0;
+    sim.onTick = () => {
+      const h = sim.net.held;
+      if (h.focus > 1.5 && !saidF) { saidF = 1; fb.textContent = 'Focused: the new path fires strongly and thickens fast.'; reveal(fb); }
+      if (h.split > 1.5 && !saidS) { saidS = 1; fb.textContent = 'Split: the new path barely grows. The attention is spread too thin.'; reveal(fb); }
+      if (saidF && saidS) got();
+    };
+    sim.onPick = () => true;
+  } });
+
+/* Extra: eight brain growers (PG-0185..0193, PG-0194) */
+const GROW = [
+  ['Aerobic exercise', 'When medically possible, exercise you choose to do supports brain growth.'],
+  ['Good sleep', 'Sleep, with plenty of dreaming, locks in the day’s learning.'],
+  ['Good food and water', 'Including safe sources of omega-3s.'],
+  ['Relationships', 'Connections with others keep a brain lively and changeable.'],
+  ['Novelty', 'Getting out of ruts: new things, playfulness, being spontaneous.'],
+  ['Close attention', 'No multitasking, and caring about what you focus on.'],
+  ['Time-in', 'Reflecting inward on your sensations, images, feelings and thoughts.'],
+  ['Humor, possibly', 'Early studies suggest laughing helps the brain grow.'],
+];
+S.push({ id: 'growers', part: 3, name: 'Extra: brain growers', next: 'Challenge', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: eight brain growers</h2>
+  <p class="key">Siegel lists seven things that help a brain keep growing, and possibly an eighth. Tap each one.</p>
+  <div class="tiles" id="gr">${GROW.map((g, i) => `<button type="button" class="tile" data-g="${i}" aria-pressed="false">${g[0]}</button>`).join('')}</div>
+  <p class="fb" id="gfb" role="status"></p>
+  <div id="got" hidden><div class="aha"><b>Soil and seed</b><p>Good food and water are the soil that lets the seed of focused attention grow. <a href="11-platter.html" data-turn="next" data-num="11" data-title="The Healthy Mind Platter">Chapter 11</a>’s Healthy Mind Platter turns these into a daily menu.</p></div></div>
+  ${extraNote}`,
+  enter() { stage({ view: 'net', say: 'Each one feeds the new path.' }); netReset(); sim.net.grow = 0.35; sim.net.old = 0.8; },
+  bind() {
+    const seen = new Set(), fb = $('#gfb');
+    screenEl.querySelectorAll('[data-g]').forEach((b) => (b.onclick = () => {
+      const i = +b.dataset.g; b.setAttribute('aria-pressed', 'true');
+      fb.innerHTML = `<b>${GROW[i][0]}.</b> ${GROW[i][1]}`; reveal(fb);
+      if (!seen.has(i)) { seen.add(i); sim.net.sprouts = seen.size; sim.net.grow = Math.min(1, 0.35 + seen.size * 0.08); }
+      say3d(`${seen.size} of 8`);
+      if (seen.size === 8) got();
+    }));
+    sim.onPick = () => true;
+  } });
+
+/* Challenge: change one point, watch the other two (PG-0094, DM-0098, PG-0397, AW-0281) */
 const ROUNDS = [
-  { p: 'brain', title: 'Start with your body', t: 'Your heart is still racing from the morning rush when the grump sits down.', l: 'Heart racing', r: 'Calm and steady',
-    book: '<b>Mind:</b> your brain shapes your mind, so with a steadier body it gets easier to notice and steer. <b>Relationships:</b> you bring a calmer body to the table, and the others pick it up. Influence runs every way around the triangle.',
-    look: 'steering got easier, and the table caught my calm' },
+  { p: 'brain', title: 'Start with your body', t: 'You ran down the stairs late, and your heart is still racing when the grump sits down.', l: 'Heart racing', r: 'Calm and steady',
+    why: [['Nothing. Your body is separate from the rest.', 'Look at the other two points. Try again.'],
+      ['Steering got easier, and the table picked up your calm', 'Yes. A steadier body makes it easier for your mind to notice and steer, and the others pick up your calmer body.', true],
+      ['Only your mind changed; the table stayed tense', 'Look at the Relationships point too. Try again.']] },
   { p: 'rel', title: 'Start with the table', t: 'Someone across the table smiles at you: “Morning. Want some coffee?”', l: 'Tense', r: 'Warm',
-    book: '<b>Brain:</b> your body picks up their warmth and shifts toward it, so you feel something like their state. <b>Mind:</b> with a settled body and a warmer table, steering gets easier.',
-    look: 'my body relaxed, and it got easier to stay steady' },
+    why: [['Only the table changed; you felt nothing', 'Look at your Brain point. Try again.'],
+      ['You got more stirred up', 'Look at the colors again: green is settled. Try again.'],
+      ['Your body relaxed, and it got easier to stay steady', 'Yes. Your body picks up their warmth and shifts toward it, and with a settled body and a warmer table, steering gets easier.', true]] },
   { p: 'mind', title: 'Start with your mind', t: 'Before you answer the grump, you notice the knot in your stomach and take one slow breath.', l: 'Swept along', r: 'Noticing and steering',
-    book: '<b>Brain:</b> paying attention to your breath can calm your body through its nervous system. <b>Relationships:</b> what you say next comes out differently, and that changes what crosses the table.',
-    look: 'my body calmed down, and what I said changed the table' },
+    why: [['Your body calmed down, and what you said changed the table', 'Yes. Paying attention to your breath can calm your body through its nervous system, and what you say next changes what crosses the table.', true],
+      ['Nothing. Noticing changes nothing.', 'Watch the other two points. Try again.'],
+      ['Only your thoughts changed', 'Look at Brain and Relationships too. Try again.']] },
 ];
 const WORD = (v) => (v < 0.35 ? 'stirred up' : v < 0.7 ? 'settling' : 'settled');
-function challenge() {
-  calmAll(); sim.view = 'home';
-  say3d('');
-  render(`
-    <h2>Challenge: run it live</h2>
-    <p class="key">Tomorrow’s breakfast. Same table, same grumpy start. Each round, you change one point of the triangle and watch what it does to the other two.</p>
-    <p>Then say what you saw, and compare with the book. Nothing you type is saved or sent anywhere.</p>
-    <div class="aha"><b>The rule to watch for</b><p>The beads carry each point’s state along the triangle’s sides, in every direction. Clay is stirred up. Green is settled.</p></div>
-    <div class="row"><button class="btn" id="go" type="button">Start round 1</button>${backBtn('step4')}</div>
-  `, 'challenge');
-  S.r = 0; S.judged = [];
-  on('#go', 'click', () => round());
-  bindBack();
-}
-function round() {
-  const k = S.r, Rd = ROUNDS[k];
-  calmAll(); sim.view = 'home'; sim.spin = 0; sim.spinV = 0;
-  sim.st = { mind: 0.12, brain: 0.12, rel: 0.12 }; sim.coupled = true; sim.drive = Rd.p; sim.driveVal = 0.12;
-  sim.lit[Rd.p] = 1;
-  say3d(`You hold the ${NAME[Rd.p]} point.`);
-  const others = PTS.filter((p) => p !== Rd.p);
-  render(`
-    <h2>Round ${k + 1} of 3: ${Rd.title}</h2>
-    <p class="moment">${Rd.t}</p>
-    <div class="try"><b>Slide ${NAME[Rd.p]}, then watch the other two points</b>
-      <div class="slide"><input type="range" id="sl" min="0" max="100" value="12" aria-label="${NAME[Rd.p]}: from ${Rd.l.toLowerCase()} to ${Rd.r.toLowerCase()}"><div class="ends"><span>${Rd.l}</span><span>${Rd.r}</span></div></div>
-      <ul class="states" id="sts">${PTS.map((p) => `<li id="s-${p}" class="${p === Rd.p ? 'drv' : ''}"><b>${NAME[p]}</b><span></span></li>`).join('')}</ul>
-    </div>
-    <label class="try" style="display:block"><b>What happened at ${NAME[others[0]]} and ${NAME[others[1]]}?</b><textarea class="say" id="why" placeholder="When I changed ${NAME[Rd.p].toLowerCase()}, …"></textarea></label>
-    <div class="row"><button class="btn" id="cmp" type="button" disabled>Compare with the book</button><span class="ends" id="wait">Slide it, then watch for a moment.</span></div>
-    <div class="answer" id="ans" hidden></div>
-  `, 'challenge');
-  const sl = $('#sl');
-  sl.addEventListener('input', () => { sim.driveVal = sl.value / 100; });
-  let acc = 0, moved = 0, ready = false;
-  sim.onTick = (dt) => {
-    sim.people[0] += (sim.st.brain - sim.people[0]) * Math.min(1, dt * 2);
-    for (const i of [1, 2, 3]) sim.people[i] += (sim.st.rel - sim.people[i]) * Math.min(1, dt * 2);
-    if (sim.driveVal > 0.5) moved += dt;
-    acc += dt; if (acc < 0.2) return; acc = 0;
-    for (const p of PTS) { const li = $('#s-' + p); if (!li) return; li.querySelector('span').textContent = WORD(sim.st[p]); li.classList.toggle('up', p !== Rd.p && sim.st[p] > 0.5); }
-    if (!ready && ((sim.driveVal >= 0.75 && others.every((p) => sim.st[p] >= 0.55)) || moved > 8)) { ready = true; $('#cmp').disabled = false; $('#wait').textContent = ''; }
-  };
-  sim.onPick = (hit) => !!hit;
-  on('#cmp', 'click', () => {
-    const ans = $('#ans'); ans.hidden = false;
-    ans.innerHTML = `
-      <p><b>What the book says</b></p>
-      <p class="fb">${Rd.book}</p>
-      <p>A good answer mentions something like: <i>${Rd.look}</i>.</p>
-      <div class="try"><b>Does yours match?</b><div class="opts" style="grid-template-columns:1fr 1fr"><button class="opt" type="button" data-j="1">Yes, it matches</button><button class="opt" type="button" data-j="0">Not quite</button></div></div>
-    `;
-    $('#cmp').disabled = true;
-    ans.querySelectorAll('[data-j]').forEach((b) => b.addEventListener('click', () => {
-      S.judged[k] = b.dataset.j === '1';
-      S.r++;
-      if (S.r < ROUNDS.length) round(); else go('end');
-    }));
-    ans.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
-  });
-}
+S.push({ id: 'challenge', part: 3, name: 'Challenge', next: 'Say it', gate: true,
+  html: () => `${ptag(3)}<p class="layer">Challenge</p><h2>Challenge: change one point</h2>
+  <p class="key">Next Saturday. Same table, same grumpy start. Each round, you slide one point of the triangle and watch the other two.</p>
+  <div class="aha"><b>One done for you</b><p>The scowl crosses the table. Relationships turn tense, your stomach drops (brain), and it gets harder to steer (mind). One point moved the other two.</p></div>
+  <div class="try" id="rd"></div>
+  <div class="tally" id="tally" aria-hidden="true">${ROUNDS.map(() => '<i></i>').join('')}</div>`,
+  enter() { stage({ view: 'home', say: 'Clay: stirred up. Green: settled.' }); },
+  leave() { sim.coupled = false; sim.drive = null; },
+  bind() {
+    let k = 0; roundsRight = 0;
+    const rd = $('#rd'), tally = $('#tally');
+    const show = () => {
+      const Rd = ROUNDS[k], others = PTS.filter((p) => p !== Rd.p);
+      calmAll(); sim.st = { mind: 0.12, brain: 0.12, rel: 0.12 }; sim.coupled = true; sim.drive = Rd.p; sim.driveVal = 0.12; sim.lit[Rd.p] = 1;
+      say3d(`You hold the ${NAME[Rd.p]} point.`);
+      rd.innerHTML = `<b>Round ${k + 1} of 3: ${Rd.title}</b><p class="moment">${Rd.t}</p>
+       <p>Slide <b>${NAME[Rd.p]}</b>, then watch the other two points.</p>
+       <div class="slide"><input type="range" id="sl" min="0" max="100" value="12" aria-label="${NAME[Rd.p]}: from ${Rd.l.toLowerCase()} to ${Rd.r.toLowerCase()}"><div class="ends"><span>${Rd.l}</span><span>${Rd.r}</span></div></div>
+       <ul class="states" id="sts">${PTS.map((p) => `<li id="s-${p}" class="${p === Rd.p ? 'drv' : ''}"><b>${NAME[p]}</b><span>${WORD(sim.st[p])}</span></li>`).join('')}</ul>
+       <p class="small" id="wait">Slide it, then watch for a moment.</p>
+       <div id="why" hidden></div>
+       <div class="row" id="nx" hidden><button type="button" class="btn ghost" id="nm">${k < 2 ? 'Next round' : 'See how you did'}</button></div>`;
+      const sl = $('#sl'); sl.oninput = () => { sim.driveVal = sl.value / 100; };
+      let acc = 0, moved = 0, ready = false, first = true;
+      sim.onTick = (dt) => {
+        sim.people[0] += (sim.st.brain - sim.people[0]) * Math.min(1, dt * 2);
+        for (const i of [1, 2, 3]) sim.people[i] += (sim.st.rel - sim.people[i]) * Math.min(1, dt * 2);
+        if (sim.driveVal > 0.5) moved += dt;
+        acc += dt; if (acc < 0.2) return; acc = 0;
+        for (const p of PTS) { const li = $('#s-' + p); if (!li) return; li.querySelector('span').textContent = WORD(sim.st[p]); li.classList.toggle('up', p !== Rd.p && sim.st[p] > 0.5); }
+        if (!ready && ((sim.driveVal >= 0.75 && others.every((p) => sim.st[p] >= 0.55)) || moved > 8)) {
+          ready = true; $('#wait').hidden = true;
+          const w = $('#why'); w.hidden = false;
+          quiz(w, `What happened at ${NAME[others[0]]} and ${NAME[others[1]]}?`, Rd.why, () => {
+            if (first) roundsRight++;
+            tally.children[k].classList.add('on');
+            const nx = $('#nx'); nx.hidden = false; reveal(nx);
+            $('#nm').onclick = () => { k++; if (k < ROUNDS.length) { show(); reveal(rd, true); } else finish(); };
+          }, (i, right) => { if (!right) first = false; });
+          reveal(w);
+        }
+      };
+    };
+    const finish = () => {
+      sim.onTick = null; calmAll(); sim.lit = { mind: 1, brain: 1, rel: 1 }; say3d('');
+      rd.innerHTML = `<b>All three rounds done</b><p>You picked the book’s answer first time in ${roundsRight} of 3 rounds. Each time, one point moved the other two: influence runs every way around the triangle.</p>`;
+      reveal(rd); pass();
+    };
+    show();
+    sim.onPick = (hit) => !!hit;
+  } });
 
-/* ---------- End: point again, then the bridge ---------- */
-function end() {
-  calmAll(); sim.view = 'point';
-  sim.pins = S.pin0 ? [{ w: S.pin0, kind: 'before' }] : [];
-  say3d('Your first pin is grey.');
-  const matched = S.judged.filter(Boolean).length;
-  render(`
-    <h2>Point to your mind again</h2>
-    <p class="key">Same question as the start. Where is your mind?</p>
-    <div class="opts">
-      ${Object.entries(WHERE).map(([w, l]) => `<button class="opt" type="button" data-w="${w}">${l.replace('Your', 'My').replace('you and', 'me and')}</button>`).join('')}
-    </div>
-    <div id="after" hidden>
-      <p class="fb" id="fb"></p>
-      <p>In the challenge, ${matched} of your 3 answers matched the book.</p>
-      <ul class="sum">
-        <li><b>1</b>Brain: your whole nervous system, all through your body.</li>
-        <li><b>2</b>Relationships: the flow, shared between people. That’s how a mood crosses a table.</li>
-        <li><b>3</b>Mind: what notices and steers the flow, inside you and between you.</li>
-        <li><b>4</b>Where attention goes, neural firing flows, and neural connection grows.</li>
-      </ul>
-      <p>Tomorrow at breakfast, notice who sets the mood, and where in your body you feel it first.</p>
-      <p class="bridge">Brain is one point of the triangle. Let’s hold one in your hand.</p>
-      <div class="row">
-        <a class="btn" href="03-hand.html" data-turn="next" data-num="3" data-title="The Hand Model">Next: Chapter 3${ARROW}</a>
-        <button class="link" type="button" id="again">Start the chapter again</button>
-      </div>
-      <p><a class="link" href="sources.html#ch2" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></p>
-    </div>
-  `, 'end');
-  const choose = (w) => {
-    screenEl.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.w === w)));
-    sim.pins = (S.pin0 ? [{ w: S.pin0, kind: 'before' }] : []).concat([{ w, kind: 'now' }]);
-    say3d('Grey: before. Clay: now.');
-    const before = S.pin0 ? `Before: ${WHERE[S.pin0].toLowerCase()}. Now: ${WHERE[w].toLowerCase()}. ` : '';
-    const msg = w === 'all'
-      ? 'That’s the chapter in one tap. Your mind is embodied in your nervous system and embedded in your relationships, both at once.'
-      : w === 'head'
-        ? 'Your head is part of it. The rest of your mind runs through your body and between you and other people.'
-        : 'That’s part of it. Your mind runs through your head and your whole body, and between you and other people.';
-    $('#fb').textContent = before + msg;
-    reveal('after');
-  };
-  on('[data-w]', 'click', (e) => choose(e.currentTarget.dataset.w));
-  sim.onPick = (hit) => { if (!hit) return true; if (hit.startsWith('part:')) { choose(hit.slice(5)); return true; } if (hit === 'between') { choose('between'); return true; } return false; };
-  on('#again', 'click', () => { S.pin0 = null; go('check'); });
-}
+/* Say it: point again (your pin, before and after), and your own words (DM-0096, PG-0089, AW-0071) */
+S.push({ id: 'sayit', part: 3, name: 'Say it', next: 'This week', gate: false,
+  html: () => `${ptag(3)}<h2>Point to your mind again</h2>
+  <p class="key">Same question as at the start. Where is your mind?</p>
+  <div class="opts" id="pp">${Object.keys(MINE).map((w) => `<button class="opt" type="button" data-w="${w}" aria-pressed="false">${MINE[w]}</button>`).join('')}</div>
+  <p class="fb" id="fb" role="status"></p>
+  <div class="try"><b>Say it in your own words</b><p>In two or three lines: what are the triangle’s three points, and what does attention do to your brain?</p>
+   <textarea class="say" id="say" aria-label="Your answer"></textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>`,
+  enter() { stage({ view: 'point', say: pin0 ? 'Your first pin is grey.' : 'You, from across the table.', pins: pin0 ? [{ w: pin0, kind: 'before' }] : [] }); },
+  bind() {
+    const choose = (w) => {
+      screenEl.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.w === w)));
+      sim.pins = (pin0 ? [{ w: pin0, kind: 'before' }] : []).concat([{ w, kind: 'now' }]);
+      say3d(pin0 ? 'Grey: before. Clay: now.' : 'Your pin.');
+      const before = pin0 ? `Before: ${WHERE[pin0].toLowerCase()}. Now: ${WHERE[w].toLowerCase()}. ` : '';
+      const msg = w === 'all' ? 'That’s the chapter in one tap. Your mind is embodied in your nervous system and embedded in your relationships, both at once.'
+        : w === 'head' ? 'Your head is part of it. The rest of your mind runs through your body and between you and other people.'
+          : 'That’s part of it. Your mind runs through your head and your whole body, and between you and other people.';
+      const fb = $('#fb'); fb.textContent = before + msg; reveal(fb);
+    };
+    screenEl.querySelectorAll('[data-w]').forEach((b) => (b.onclick = () => choose(b.dataset.w)));
+    sim.onPick = (hit) => { if (!hit) return true; if (hit.startsWith('part:')) { choose(hit.slice(5)); return true; } if (hit === 'between') { choose('between'); return true; } return false; };
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: brain is your whole nervous system, carrying the flow. Relationships share the flow. Mind notices and steers it, inside you and between you. Three sides of one flow, each changing the others. And where attention goes, neural firing flows and connection grows. How close was yours?'; reveal($('#cFb')); };
+  } });
 
-const SCREENS = { check, scene, point, tri, step1, step2, step3, step4, challenge, end };
-function go(name) {
-  sim.onPick = null; sim.onTick = null; toastEl.hidden = true;
-  scrubEl.hidden = true; holdEl.hidden = true; setHold(false); hint('');
-  if (name !== 'challenge') { sim.coupled = false; sim.drive = null; }
-  SCREENS[name]();
-}
+/* Use it this week: the three points, then one steer (PG-0089, AW-0281, PG-0212) */
+S.push({ id: 'week', part: 3, name: 'This week', next: 'Wrap-up', gate: false,
+  html: () => `${ptag(3)}<h2>This week: check the three points</h2>
+  <p class="key">Noticing comes first. Then you can steer.</p>
+  <div class="aha"><b>Your challenge this week</b><p>Once a day, at a meal or with people, check the three points. Brain: where do you feel the mood in your body? Relationships: who set it? Mind: what do you notice? Then steer once: one slow breath, or one warm word.</p></div>
+  <p class="small">Each time you come back to it, that path in your brain grows a little stronger.</p>`,
+  enter() { stage({ view: 'home', center: true, lit: { mind: 1, brain: 1, rel: 1 } }); } });
 
-/* ===================== Main loop ===================== */
-let last = performance.now(), running = true;
-function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  step(dt);
-  mini();
-  if (R) R.draw(dt);
-  if (running) requestAnimationFrame(loop);
-}
-document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(loop); } });
+/* The wrap-up: the three layers, back to integration, the bridge (PG-0095, PG-0096) */
+S.push({ id: 'end', part: 3, name: 'Wrap-up', next: null, gate: false,
+  html: () => `${ptag(3)}<h2>The triangle, in three layers</h2>
+  ${layer(1)}<p class="gist">Brain, relationships and mind are three sides of one flow. Where your attention goes, your brain grows.</p>
+  ${layer(2)}<div class="shape"><p>Brain carries the flow. Relationships share it. Mind steers it. Each point changes the other two.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>Your brain is your whole nervous system, heart-brain and gut-brain included.</li>
+   <li>A mood crosses a table through faces, tone and posture, and your body picks it up.</li>
+   <li>Your mind notices and steers, inside you and between you.</li>
+   <li>Attention fires a path; firing it again and again wires it, and myelin speeds it up.</li></ul>
+  <p><b>Back to integration.</b> Integration happens at all three points: a balanced, coordinated brain; caring, connected relationships; a coherent, resilient mind. Every chapter after this one works on one point, and the other two move with it.</p>
+  <p class="bridge">Brain is one point of the triangle. Let’s hold one in your hand.</p>
+  <div class="stop">
+   ${ptag(3, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="03-hand.html" data-turn="next" data-num="3" data-title="The Hand Model">Next: Chapter 3 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch2" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { stage({ view: 'home', center: true, lit: { mind: 1, brain: 1, rel: 1 } }); BK && BK.finish(3); },
+  bind() { $('#again').onclick = () => { for (const key in done) delete done[key]; pin0 = null; go(0); }; } });
 
-/* ===================== Flat view: used only if this device can't draw 3D ===================== */
-function makeFlat() {
-  const cv = $('#flat'); cv.hidden = false; $('#gl').hidden = true;
-  const g = cv.getContext('2d');
-  let hits = [], dpr = 1;
-  const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
-  const three = (v, calm) => { v = clamp(v, 0, 1); return v < 0.5 ? mix('#C2603A', '#D4A574', v / 0.5) : mix('#D4A574', calm, (v - 0.5) / 0.5); };
-  const pcol = (v) => three(v, '#7FA79B');
-  const tcol = (v) => three(v, '#1E4D47');
-  const font = (px, w = 700) => `${w} ${Math.round(px * dpr)}px "Atkinson Hyperlegible", sans-serif`;
-  function pill(text, x, y, px) {
-    g.font = font(px); const w = g.measureText(text).width + 14 * dpr, h = px * dpr * 1.6;
-    g.fillStyle = 'rgba(246,241,231,.95)'; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - h / 2, w, h, h / 2); else g.rect(x - w / 2, y - h / 2, w, h); g.fill();
-    g.fillStyle = '#1B2422'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y + 1);
-  }
-  function dashedRing(x, y, r, a) {
-    if (a < 0.02) return;
-    g.save(); g.globalAlpha = a; g.strokeStyle = '#C2603A'; g.lineWidth = 3 * dpr; g.setLineDash([10 * dpr, 8 * dpr]);
-    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.restore();
-  }
-  function triangle(W, H) {
-    const cx = W / 2, cy = H * 0.47, s = Math.min(W, H) * 0.27, sp = Math.cos(sim.spin);
-    const P = { mind: [cx, cy - s * 0.8], brain: [cx - s * sp, cy + s * 0.55], rel: [cx + s * sp, cy + s * 0.55] };
-    g.strokeStyle = '#1E4D47'; g.lineWidth = 4 * dpr;
-    g.beginPath(); g.moveTo(...P.mind); g.lineTo(...P.brain); g.lineTo(...P.rel); g.closePath(); g.stroke();
-    for (const b of sim.tb) { const A = P[b.a], B = P[b.b]; g.fillStyle = tcol(b.val); g.beginPath(); g.arc(A[0] + (B[0] - A[0]) * b.u, A[1] + (B[1] - A[1]) * b.u, 5 * dpr, 0, 7); g.fill(); }
-    if (sim.center) { g.strokeStyle = '#C2603A'; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(cx, cy + s * 0.1, 8 * dpr, 0, 7); g.stroke(); }
-    for (const p of PTS) {
-      const [x, y] = P[p], lit = sim.lit[p] > 0.5;
-      g.fillStyle = tcol(sim.st[p]); g.beginPath(); g.arc(x, y, (lit ? 15 : 11) * dpr, 0, 7); g.fill();
-      if (lit) { g.strokeStyle = '#C2603A'; g.lineWidth = 3 * dpr; g.beginPath(); g.arc(x, y, 21 * dpr, 0, 7); g.stroke(); }
-      pill(NAME[p], x, p === 'mind' ? y - 34 * dpr : y + 34 * dpr, 13);
-      hits.push({ name: 'pt:' + p, x, y, r: 30 * dpr });
-    }
-    /* the table below, seen from above: who is stirred up */
-    const ty = H * 0.86, tr = Math.min(W * 0.16, H * 0.07);
-    g.fillStyle = '#E2D3B8'; g.beginPath(); g.ellipse(cx, ty, tr * 2.2, tr, 0, 0, 7); g.fill();
-    const seat = [[0, 1.25], [0, -1.25], [-2.6, 0], [2.6, 0]];
-    seat.forEach(([sx, sy], i) => { g.fillStyle = pcol(sim.people[i]); g.beginPath(); g.arc(cx + sx * tr, ty + sy * tr, 8 * dpr, 0, 7); g.fill(); });
-    for (const b of personBeads()) { const A = seat[b.a], B = seat[b.b]; g.fillStyle = b.val > 0.5 ? '#2E6B62' : '#C2603A'; g.beginPath(); g.arc(cx + (A[0] + (B[0] - A[0]) * b.u) * tr, ty + (A[1] + (B[1] - A[1]) * b.u) * tr, 3.5 * dpr, 0, 7); g.fill(); }
-  }
-  function body(W, H) {
-    const cx = W / 2, u = Math.min(H / 10.6, W / 6.5), oy = H - u * 9.4;
-    g.save(); g.translate(0, oy);
-    const head = [cx, u * 2.2], chest = [cx + u * 0.3, u * 4.6], gut = [cx, u * 6.4];
-    g.fillStyle = '#E2D3B8'; g.fillRect(0, u * 7.6, W, H); /* table edge, in front of you */
-    g.fillStyle = sim.see ? 'rgba(127,167,155,.22)' : pcol(sim.people[0]);
-    g.beginPath(); g.arc(head[0], head[1], u * 1.1, 0, 7); g.fill();
-    g.beginPath(); if (g.roundRect) g.roundRect(cx - u * 1.5, u * 3.4, u * 3, u * 4.6, u * 1.2); else g.rect(cx - u * 1.5, u * 3.4, u * 3, u * 4.6); g.fill();
-    if (sim.see) {
-      g.strokeStyle = '#1E4D47'; g.lineWidth = 2.5 * dpr; g.beginPath();
-      g.moveTo(cx, head[1]); g.lineTo(cx, u * 7.8);
-      for (const s of [-1, 1]) { g.moveTo(cx, u * 3.9); g.lineTo(cx + s * u * 1.4, u * 4.4); g.lineTo(cx + s * u * 1.9, u * 7.2); }
-      g.moveTo(cx, u * 4.6); g.lineTo(...chest); g.moveTo(cx, u * 6.4); g.lineTo(...gut); g.stroke();
-      const part = (n, [x, y], lab) => { const v = sim.parts[n]; g.fillStyle = v ? '#C2603A' : '#1E4D47'; g.beginPath(); g.arc(x, y, (v ? 11 : 8) * dpr, 0, 7); g.fill(); if (v) pill(lab, x + u * 2.2, y, 12); };
-      part('head', head, 'head-brain'); part('chest', chest, 'heart-brain'); part('gut', gut, 'gut-brain');
-      const t = sim.t % 1.4 / 1.4; g.fillStyle = '#C2603A'; g.beginPath(); g.arc(cx, u * 7.8 - t * (u * 7.8 - head[1]), 4 * dpr, 0, 7); g.fill();
-    }
-    hits.push({ name: 'part:head', x: head[0], y: head[1], r: u * 1.2 }, { name: 'part:chest', x: chest[0], y: chest[1], r: u * 1 }, { name: 'part:gut', x: gut[0], y: gut[1], r: u * 1 });
-    hits.push({ name: 'between', x: cx, y: u * 8.8, r: Math.max(W, u * 3) });
-    const spot = { head: [head[0], head[1] - u * 0.6], chest, gut, between: [cx - u * 2.4, u * 8.4] };
-    for (const pn of sim.pins) {
-      const ws = pn.w === 'all' ? ['head', 'chest', 'gut', 'between'] : [pn.w];
-      for (const w of ws) { const [x, y] = spot[w], dx = pn.kind === 'before' ? -10 * dpr : 10 * dpr; g.fillStyle = pn.kind === 'before' ? '#8C9692' : '#C2603A'; g.beginPath(); g.moveTo(x + dx, y); g.lineTo(x + dx - 6 * dpr, y - 18 * dpr); g.lineTo(x + dx + 6 * dpr, y - 18 * dpr); g.fill(); g.beginPath(); g.arc(x + dx, y - 22 * dpr, 7 * dpr, 0, 7); g.fill(); }
-    }
-    g.restore();
-    for (const h of hits) if (h.name.startsWith('part:') || h.name === 'between') h.y += oy;
-  }
-  function table(W, H) {
-    const cx = W / 2, cy = H * 0.52, r = Math.min(W, H) * 0.2;
-    g.fillStyle = '#E2D3B8'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
-    const seat = [[0, 1.45], [0, -1.45], [-1.45, 0], [1.45, 0]].map(([x, y]) => [cx + x * r, cy + y * r]);
-    seat.forEach(([x, y], i) => { g.fillStyle = pcol(sim.people[i]); g.beginPath(); g.arc(x, y, r * 0.28, 0, 7); g.fill(); });
-    pill('You', seat[0][0], seat[0][1] + r * 0.45, 12);
-    for (const b of personBeads()) { const A = seat[b.a], B = seat[b.b], k = Math.sin(Math.PI * b.u) * r * 0.25; g.fillStyle = b.val > 0.5 ? '#2E6B62' : '#C2603A'; g.beginPath(); g.arc(A[0] + (B[0] - A[0]) * b.u, A[1] + (B[1] - A[1]) * b.u - k, 5 * dpr, 0, 7); g.fill(); }
-    dashedRing(seat[0][0], seat[0][1], r * 0.48, sim.rings.inner);
-    dashedRing(cx, cy, r * 1.95, sim.rings.between);
-  }
-  function net(W, H) {
-    const cx = W / 2, cy = H * 0.5, s = Math.min(W * 1.4, H * 2.2);
-    const P = (x, y) => [cx + x * s, cy - y * s];
-    const I = P(-0.24, 0), O = [P(-0.08, 0.075), P(0.08, 0.1), P(0.24, 0.1)], Nw = [P(-0.08, -0.06), P(0.09, -0.1), P(0.24, -0.11)];
-    const path = (pts, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(...I); for (const p of pts) g.lineTo(...p); g.stroke(); };
-    path(O, (2 + 9 * sim.net.old) * dpr, '#8C9692');
-    if (sim.net.grow > 0.75) path(Nw, (6 + 16 * sim.net.grow) * dpr, '#FBF6EC');
-    path(Nw, (2 + 11 * sim.net.grow) * dpr, '#C2603A');
-    for (const p of [I, ...O, ...Nw]) { g.fillStyle = '#1E4D47'; g.beginPath(); g.arc(p[0], p[1], 6 * dpr, 0, 7); g.fill(); }
-    pill('Grump sits down', I[0], I[1] + 26 * dpr, 12); pill('Snap back', O[2][0], O[2][1] - 24 * dpr, 12); pill('Notice, then ask', Nw[2][0], Nw[2][1] + 24 * dpr, 12);
-  }
-  return {
-    draw() {
-      const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
-      if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
-      const W = cv.width, H = cv.height; hits = [];
-      g.fillStyle = '#F6F1E7'; g.fillRect(0, 0, W, H);
-      if (sim.view === 'home') triangle(W, H);
-      else if (sim.view === 'table' || sim.view === 'mind') table(W, H);
-      else if (sim.view === 'net') net(W, H);
-      else body(W, H);
-    },
-    pick(x, y) {
-      const r = cv.getBoundingClientRect(), px = (x - r.left) * dpr, py = (y - r.top) * dpr;
-      let best = null, bd = Infinity;
-      for (const h of hits) { const d = Math.hypot(px - h.x, py - h.y); if (d < h.r && d < bd && !(h.name === 'between' && best)) { best = h.name; bd = d; } }
-      return best;
-    },
-  };
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
+dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = { 1: 0, 2: S.findIndex((x) => x.part === 2), 3: S.findIndex((x) => x.part === 3) };
+let partNow = 0;
+function pass() { done[S[cur].id] = true; gate(); }
+function gate() {
+  const s = S[cur], ok = done[s.id] || !s.gate;
+  backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+  if (!s.next) { nextBtn.hidden = true; return; }
+  nextBtn.hidden = false; nextBtn.disabled = !ok; nextBtn.innerHTML = ok ? `${s.next} ${ARROW}` : 'Try it to go on';
 }
+function go(i) {
+  const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); hideCap(); hint('');
+  sim.onPick = null; sim.onTick = null;
+  cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, 3); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate();
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+  $('#stripName').textContent = s.name;
+  inner.scrollTop = 0;
+  const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  sheet.screen();
+  X.layout();
+}
+nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
+backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
+
+/* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
+const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => X.layout() }), setMin = sheet.setMin;
 
 /* ===================== The 3D view ===================== */
 const VIEWS = {
-  home: { pos: [1.25, 2.6, 3.6], look: [0, 1.8, 0] },
+  home: { pos: [1.25, 2.6, 3.6], look: [0, 1.6, 0] },
   point: { pos: [0.8, 1.62, -0.5], look: [0, 1.15, 1.35] },
   body: { pos: [0.55, 1.42, -0.1], look: [0, 1.1, 1.35] },
   table: { pos: [0.9, 3.4, 2.8], look: [0, 0.7, -0.05] },
@@ -848,6 +1000,7 @@ const VIEWS = {
   net: { pos: [0.04, 1.6, 0.5], look: [0, 1.58, 1.33] },
 };
 const SEAT = [0, Math.PI, -Math.PI / 2, Math.PI / 2]; /* you, the grump, left, right */
+let R3 = null;
 async function make3d() {
   let T;
   try { T = await import('../lib/three.module.min.js'); } catch (e) { return null; }
@@ -855,14 +1008,14 @@ async function make3d() {
   let renderer;
   try { renderer = new T.WebGLRenderer({ canvas, antialias: true }); } catch (e) { return null; }
   if (!renderer.getContext()) return null;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
   try { await Promise.all([document.fonts.load('700 40px "Atkinson Hyperlegible"'), document.fonts.load('700 40px Alegreya')]); } catch (e) {}
   const V = (x, y, z) => new T.Vector3(x, y, z);
-  const CREAM = new T.Color('#F6F1E7'), CLAY = new T.Color('#C2603A'), SAND = new T.Color('#D4A574'), CALM = new T.Color('#7FA79B'), GREEN = new T.Color('#1E4D47'), FLOW = new T.Color('#2E6B62');
+  const CREAM = new T.Color('#F6F1E7'), CLAY = new T.Color('#C2603A'), SAND = new T.Color('#D4A574'), CALM = new T.Color('#7FA79B');
+  const NODE = new T.Color('#1E4D47'), FLOW = new T.Color('#2E6B62');   /* the settled greens: changed for the dark theme */
   const tone = (out, v, calm) => { v = clamp(v, 0, 1); return v < 0.5 ? out.copy(CLAY).lerp(SAND, v / 0.5) : out.copy(SAND).lerp(calm, (v - 0.5) / 0.5); };
-  const scene = new T.Scene(); scene.background = CREAM.clone(); scene.fog = new T.Fog(CREAM.clone(), 7, 16);
+  const scene = new T.Scene(); scene.background = new T.Color(); scene.fog = new T.Fog(0xF6F1E7, 9, 20);
   const camera = new T.PerspectiveCamera(50, 1, 0.03, 60);
-  scene.add(new T.HemisphereLight(0xffffff, 0x8a9a94, 2.1));
+  const hemi = new T.HemisphereLight(0xffffff, 0x8a9a94, 2.1); scene.add(hemi);
   const sun = new T.DirectionalLight(0xffffff, 1.3); sun.position.set(2.5, 6, 3); scene.add(sun);
   const std = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.95, metalness: 0, flatShading: true }, o));
   const HIDE = new T.MeshBasicMaterial({ visible: false });
@@ -870,26 +1023,32 @@ async function make3d() {
   const tmp = new T.Vector3(), tmp2 = new T.Vector3();
   function between(mesh, a, b) { const d = b.clone().sub(a); mesh.position.copy(a).add(b).multiplyScalar(0.5); mesh.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); return d.length(); }
 
-  /* text labels, kept the same size on screen */
+  /* text labels, kept the same size on screen, redrawn for the dark theme */
   const labels = [];
-  function label(text, px = 22, opts = {}) {
-    const c = document.createElement('canvas'), g = c.getContext('2d'), fs = 56;
+  function paintLabel(l) {
+    const u = l.userData, c = u.c, g = c.getContext('2d'), fs = 56, dk = isDark();
     g.font = `700 ${fs}px "Atkinson Hyperlegible", sans-serif`;
-    const w = Math.ceil(g.measureText(text).width) + 44, h = fs + 30; c.width = w; c.height = h;
+    const w = Math.ceil(g.measureText(u.text).width) + 44, h = fs + 30;
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    g.clearRect(0, 0, w, h);
     g.font = `700 ${fs}px "Atkinson Hyperlegible", sans-serif`;
-    g.fillStyle = opts.bg || 'rgba(246,241,231,0.96)'; g.beginPath(); if (g.roundRect) g.roundRect(0, 0, w, h, h / 2); else g.rect(0, 0, w, h); g.fill();
-    g.fillStyle = opts.fg || '#1B2422'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2 + 3);
-    const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
+    g.fillStyle = dk ? 'rgba(27,42,39,0.95)' : 'rgba(246,241,231,0.96)'; g.beginPath(); if (g.roundRect) g.roundRect(0, 0, w, h, h / 2); else g.rect(0, 0, w, h); g.fill();
+    g.fillStyle = dk ? '#EEE8DC' : '#1B2422'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(u.text, w / 2, h / 2 + 3);
+    u.ar = w / h; l.material.map.needsUpdate = true;
+  }
+  function label(text, px = 20) {
+    const c = document.createElement('canvas'), tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
     const s = new T.Sprite(new T.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
-    s.renderOrder = 10; s.userData = { px, ar: w / h, show: 0 }; labels.push(s); return s;
+    s.renderOrder = 10; s.userData = { px, text, c, ar: 1, show: 0 }; paintLabel(s); labels.push(s); return s;
   }
 
   /* the room and the table */
-  const floor = new T.Mesh(new T.CircleGeometry(8, 48), std('#E9E1D0')); floor.rotation.x = -Math.PI / 2; scene.add(floor);
-  const top = new T.Mesh(new T.CylinderGeometry(1.0, 1.0, 0.06, 48), std('#E2D3B8')); top.position.y = 0.59; scene.add(top);
+  const floorM = std('#E9E1D0'), topM = std('#E2D3B8'), woodM = std('#B9A788');
+  const floor = new T.Mesh(new T.CircleGeometry(8, 48), floorM); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  const top = new T.Mesh(new T.CylinderGeometry(1.0, 1.0, 0.06, 48), topM); top.position.y = 0.59; scene.add(top);
   top.userData.pick = 'between'; pickables.push(top);
-  const stem = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.56, 12), std('#B9A788')); stem.position.y = 0.28; scene.add(stem);
-  const foot = new T.Mesh(new T.CylinderGeometry(0.38, 0.44, 0.04, 24), std('#B9A788')); foot.position.y = 0.02; scene.add(foot);
+  const stem = new T.Mesh(new T.CylinderGeometry(0.08, 0.08, 0.56, 12), woodM); stem.position.y = 0.28; scene.add(stem);
+  const foot = new T.Mesh(new T.CylinderGeometry(0.38, 0.44, 0.04, 24), woodM); foot.position.y = 0.02; scene.add(foot);
   const plateG = new T.CylinderGeometry(0.15, 0.13, 0.016, 24), mugG = new T.CylinderGeometry(0.045, 0.04, 0.1, 12);
   const plateM = std('#FBF8F1'), mugM = std('#C2603A');
   SEAT.forEach((th) => {
@@ -898,7 +1057,7 @@ async function make3d() {
   });
 
   /* four people; you are the one nearest the camera */
-  const wood = std('#B9A788'), eyeG = new T.SphereGeometry(0.02, 10, 8), eyeM = std('#1B2422');
+  const eyeG = new T.SphereGeometry(0.02, 10, 8), eyeM = std('#1B2422');
   const people = SEAT.map((th, i) => {
     const g = new T.Group(); g.position.set(Math.sin(th) * 1.35, 0, Math.cos(th) * 1.35); g.rotation.y = th + Math.PI; scene.add(g);
     const mat = std('#7FA79B', i === 0 ? { transparent: true } : {});
@@ -914,9 +1073,9 @@ async function make3d() {
       const thigh = new T.Mesh(new T.CapsuleGeometry(0.075, 0.3, 3, 8), mat); between(thigh, V(s * 0.1, 0.52, 0), k); g.add(thigh);
       const shin = new T.Mesh(new T.CapsuleGeometry(0.065, 0.36, 3, 8), mat); between(shin, k, V(s * 0.1, 0.06, 0.38)); g.add(shin);
     }
-    const seat = new T.Mesh(new T.BoxGeometry(0.44, 0.06, 0.42), wood); seat.position.set(0, 0.45, -0.04); g.add(seat);
-    const back = new T.Mesh(new T.BoxGeometry(0.44, 0.55, 0.05), wood); back.position.set(0, 0.76, -0.27); g.add(back);
-    for (const [x, z] of [[-0.19, -0.22], [0.19, -0.22], [-0.19, 0.14], [0.19, 0.14]]) { const leg = new T.Mesh(new T.BoxGeometry(0.04, 0.42, 0.04), wood); leg.position.set(x, 0.21, z); g.add(leg); }
+    const seat = new T.Mesh(new T.BoxGeometry(0.44, 0.06, 0.42), woodM); seat.position.set(0, 0.45, -0.04); g.add(seat);
+    const back = new T.Mesh(new T.BoxGeometry(0.44, 0.55, 0.05), woodM); back.position.set(0, 0.76, -0.27); g.add(back);
+    for (const [x, z] of [[-0.19, -0.22], [0.19, -0.22], [-0.19, 0.14], [0.19, 0.14]]) { const leg = new T.Mesh(new T.BoxGeometry(0.04, 0.42, 0.04), woodM); leg.position.set(x, 0.21, z); g.add(leg); }
     if (i !== 0) { torso.userData.pick = 'between'; head.userData.pick = 'between'; pickables.push(torso, head); }
     return { g, mat, body: [torso, head], eyes };
   });
@@ -928,7 +1087,7 @@ async function make3d() {
   const nerves = new T.Group(); you.g.add(nerves);
   const curves = [];
   const addNerve = (pts, r = 0.011) => { const c = new T.CatmullRomCurve3(pts.map((p) => V(...p))); curves.push(c); nerves.add(new T.Mesh(new T.TubeGeometry(c, 24, r, 5), nerveM)); return c; };
-  const spine = addNerve([[0, 1.48, -0.06], [0, 1.3, -0.1], [0, 0.95, -0.11], [0, 0.6, -0.08]], 0.016);
+  addNerve([[0, 1.48, -0.06], [0, 1.3, -0.1], [0, 0.95, -0.11], [0, 0.6, -0.08]], 0.016);
   for (const s of [-1, 1]) {
     addNerve([[0, 1.3, -0.08], [s * 0.2, 1.24, 0], [s * 0.22, 0.98, 0.18], [s * 0.17, 0.72, 0.36]]);
     addNerve([[0, 0.6, -0.08], [s * 0.1, 0.52, 0.12], [s * 0.1, 0.48, 0.34], [s * 0.1, 0.08, 0.38]]);
@@ -941,7 +1100,7 @@ async function make3d() {
   for (let k = 0; k < 7; k++) { const m = new T.Mesh(new T.SphereGeometry(0.022, 8, 6), partM.chest); const a = k * 0.9; m.position.set(Math.cos(a) * 0.035, Math.sin(a * 1.3) * 0.03, Math.sin(a) * 0.03); heartBrain.add(m); }
   const gutBrain = new T.Mesh(new T.TorusKnotGeometry(0.06, 0.013, 72, 6, 2, 3), partM.gut); gutBrain.position.set(0, 0.84, 0.09);
   nerves.add(headBrain, heartBrain, gutBrain);
-  const partLab = { head: label('head-brain', 20), chest: label('heart-brain', 20), gut: label('gut-brain', 20) };
+  const partLab = { head: label('head-brain', 22), chest: label('heart-brain', 22), gut: label('gut-brain', 22) };
   partLab.head.position.set(0.3, 1.56, 0.05); partLab.chest.position.set(0.3, 1.2, 0.1); partLab.gut.position.set(0.3, 0.84, 0.1);
   for (const l of Object.values(partLab)) you.g.add(l);
   const hitSpots = { head: [0, 1.53, 0, 0.19], chest: [0.03, 1.13, 0.1, 0.17], gut: [0, 0.82, 0.12, 0.17] };
@@ -962,7 +1121,7 @@ async function make3d() {
   }
   const centroid = V(0, -0.0667, 0);
   const core = new T.Mesh(new T.TorusGeometry(0.06, 0.012, 6, 24), std('#C2603A')); core.position.copy(centroid); tri.add(core);
-  const coreLab = label('energy and information', 16); coreLab.position.copy(centroid).add(V(0, -0.13, 0)); tri.add(coreLab);
+  const coreLab = label('energy and information', 22); coreLab.position.copy(centroid).add(V(0, -0.13, 0)); tri.add(coreLab);
 
   /* rings: the mind inside you, and between all of you */
   function dashed(radius) {
@@ -972,21 +1131,30 @@ async function make3d() {
   }
   const innerRing = dashed(0.42); innerRing.position.set(0, 1.0, 1.35);
   const betweenRing = dashed(1.85); betweenRing.position.set(0, 1.0, 0);
-  const innerLab = label('inside you', 18); innerLab.position.set(0.55, 1.35, 1.6); scene.add(innerLab);
-  const betweenLab = label('between you', 18); betweenLab.position.set(1.7, 1.35, 1.0); scene.add(betweenLab);
+  const innerLab = label('inside you', 22); innerLab.position.set(0.55, 1.35, 1.6); scene.add(innerLab);
+  const betweenLab = label('between you', 22); betweenLab.position.set(-1.35, 1.25, -1.3); scene.add(betweenLab);
 
-  /* the zoom: two paths in your brain */
+  /* the zoom: paths in your brain */
   const net = new T.Group(); net.position.set(0, 1.58, 1.3); net.rotation.y = Math.PI; scene.add(net);
-  const NP = { I: V(-0.24, 0, 0), a1: V(-0.08, 0.075, 0.02), a2: V(0.08, 0.1, -0.02), O: V(0.24, 0.1, 0), b1: V(-0.08, -0.06, 0.02), b2: V(0.09, -0.1, -0.01), N: V(0.24, -0.11, 0) };
-  const OLD = [NP.I, NP.a1, NP.a2, NP.O], NEW = [NP.I, NP.b1, NP.b2, NP.N];
+  const NP = { I: V(-0.24, 0, 0), a1: V(-0.08, 0.075, 0.02), a2: V(0.08, 0.1, -0.02), O: V(0.24, 0.1, 0), b1: V(-0.08, -0.06, 0.02), b2: V(0.09, -0.1, -0.01), N: V(0.24, -0.11, 0),
+    p1: V(-0.1, 0.17, 0.02), p2: V(0.06, 0.22, 0), t1: V(-0.1, -0.19, 0.02), t2: V(0.06, -0.25, 0) };
+  const OLD = [NP.I, NP.a1, NP.a2, NP.O], NEW = [NP.I, NP.b1, NP.b2, NP.N], PH = [NP.I, NP.p1, NP.p2], TV = [NP.I, NP.t1, NP.t2];
   const segG = new T.CylinderGeometry(1, 1, 1, 10);
-  const oldM = std('#8C9692'), newM = std('#C2603A'), myM = new T.MeshStandardMaterial({ color: '#FBF6EC', roughness: 1, flatShading: true, transparent: true, opacity: 0 });
+  const oldM = std('#8C9692'), newM = std('#C2603A'), awayM = std('#A3ADA9'), myM = new T.MeshStandardMaterial({ color: '#FBF6EC', roughness: 1, flatShading: true, transparent: true, opacity: 0 });
   const seg = (pts, m) => pts.slice(1).map((b, i) => { const s = new T.Mesh(segG, m); const len = between(s, pts[i], b); s.userData.len = len; net.add(s); return s; });
-  const oldSegs = seg(OLD, oldM), newSegs = seg(NEW, newM);
+  const oldSegs = seg(OLD, oldM), newSegs = seg(NEW, newM), awaySegs = seg(PH, awayM).concat(seg(TV, awayM));
   const sleeves = [];
   NEW.slice(1).forEach((b, i) => { const a = NEW[i]; for (let k = 0; k < 3; k++) { const s = new T.Mesh(segG, myM); between(s, a.clone().lerp(b, 0.08 + k * 0.31), a.clone().lerp(b, 0.3 + k * 0.31)); s.userData.len = a.distanceTo(b) * 0.22; net.add(s); sleeves.push(s); } });
+  /* sprouts: small new branches along the new path (the eight brain growers) */
+  const along = (pts, u, out) => { const n = pts.length - 1, f = u * n, i = Math.min(n - 1, Math.floor(f)); return out.copy(pts[i]).lerp(pts[i + 1], f - i); };
+  const sprouts = [];
+  for (let k = 0; k < 8; k++) {
+    const a = along(NEW, 0.12 + k * 0.105, V(0, 0, 0)), up = k % 2 ? 1 : -1, b = a.clone().add(V(0.025 * (k % 3 - 1), up * 0.06, 0.01));
+    const s = new T.Mesh(segG, newM); const len = between(s, a, b); s.userData.len = len; s.userData.a = 0; net.add(s); sprouts.push(s);
+  }
   const somaM = std('#1E4D47'), faintM = std('#C9D6D1');
-  for (const p of Object.values(NP)) { const s = new T.Mesh(new T.SphereGeometry(0.016, 12, 10), somaM); s.position.copy(p); net.add(s); }
+  for (const k of ['I', 'a1', 'a2', 'O', 'b1', 'b2', 'N']) { const s = new T.Mesh(new T.SphereGeometry(0.016, 12, 10), somaM); s.position.copy(NP[k]); net.add(s); }
+  const awaySomas = ['p1', 'p2', 't1', 't2'].map((k) => { const s = new T.Mesh(new T.SphereGeometry(0.014, 12, 10), somaM); s.position.copy(NP[k]); net.add(s); return s; });
   let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const bg = Array.from({ length: 12 }, () => V(rnd() * 0.56 - 0.28, rnd() * 0.36 - 0.18, rnd() * 0.12 - 0.06));
   for (const p of bg) {
@@ -994,9 +1162,12 @@ async function make3d() {
     const near = bg.filter((q) => q !== p).sort((x, y) => x.distanceTo(p) - y.distanceTo(p)).slice(0, 2);
     for (const q of near) { const l = new T.Mesh(segG, faintM); const len = between(l, p, q); l.scale.set(0.0016, len, 0.0016); net.add(l); }
   }
-  const netLabs = [label('Grump sits down', 20), label('Snap back', 20), label('Notice, then ask', 20)];
+  const netLabs = [label('Grump sits down', 22), label('Snap back', 22), label('Notice, then ask', 22)];
   netLabs[0].position.copy(NP.I).add(V(0, -0.07, 0)); netLabs[1].position.copy(NP.O).add(V(0, 0.065, 0)); netLabs[2].position.copy(NP.N).add(V(0, -0.065, 0));
   netLabs.forEach((l) => net.add(l));
+  const awayLabs = [label('Your phone', 22), label('The TV', 22)];
+  awayLabs[0].position.copy(NP.p2).add(V(0, 0.055, 0)); awayLabs[1].position.copy(NP.t2).add(V(0, -0.055, 0));
+  awayLabs.forEach((l) => net.add(l));
 
   /* pins */
   const pinPool = Array.from({ length: 8 }, () => {
@@ -1008,7 +1179,7 @@ async function make3d() {
   const PIN = { head: [0, 1.62, 0.15], chest: [0.04, 1.2, 0.21], gut: [0, 0.84, 0.21] };
 
   /* beads: one instanced mesh for every bead in the scene */
-  const MAXB = 220;
+  const MAXB = 240;
   const beads = new T.InstancedMesh(new T.SphereGeometry(1, 10, 8), new T.MeshBasicMaterial({ color: '#ffffff' }), MAXB);
   beads.frustumCulled = false; beads.renderOrder = 3; scene.add(beads);
   const bm = new T.Matrix4(), bq = new T.Quaternion(), bs = new T.Vector3(), bc = new T.Color();
@@ -1016,41 +1187,65 @@ async function make3d() {
   const putBead = (pos, size, col) => { if (nb >= MAXB) return; bs.setScalar(size); bm.compose(pos, bq, bs); beads.setMatrixAt(nb, bm); beads.setColorAt(nb, col); nb++; };
   const seatPos = (i, out) => { const th = SEAT[i]; return out.set(Math.sin(th) * 1.1, 1.05, Math.cos(th) * 1.1); };
 
-  /* camera */
-  let W = 1, H = 1;
-  function fit() {
-    const rr = view.getBoundingClientRect(); W = Math.max(1, rr.width); H = Math.max(1, rr.height);
-    renderer.setSize(W, H, false); camera.aspect = W / H; camera.fov = W < H * 0.9 ? 62 : 50; camera.updateProjectionMatrix();
+  /* light and dark */
+  let dark = null;
+  function theme() {
+    const d = isDark(); if (d === dark) return; dark = d;
+    scene.background.set(d ? 0x11201E : 0xF6F1E7); scene.fog.color.set(d ? 0x11201E : 0xF6F1E7);
+    floorM.color.set(d ? 0x1A2B28 : 0xE9E1D0); topM.color.set(d ? 0x56625C : 0xE2D3B8); woodM.color.set(d ? 0x7E735F : 0xB9A788);
+    NODE.set(d ? 0x7CC2B3 : 0x1E4D47); FLOW.set(d ? 0x5FB09F : 0x2E6B62);
+    edgeM.color.set(d ? 0xA9D6CB : 0x1E4D47); somaM.color.set(d ? 0xA9D6CB : 0x1E4D47); faintM.color.set(d ? 0x3A4B47 : 0xC9D6D1);
+    nerveM.color.set(d ? 0xA9D6CB : 0x1E4D47);
+    hemi.intensity = d ? 1.4 : 2.1; sun.intensity = d ? 0.9 : 1.3;
+    labels.forEach(paintLabel);
   }
-  new ResizeObserver(fit).observe(view); fit();
+  theme();
+
+  /* camera: frame the view inside the part of the screen the lesson leaves free */
+  let W = 1, H = 1, VA = 1;
+  function fit() {
+    W = sceneEl.clientWidth; H = sceneEl.clientHeight; if (!W || !H) return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, phone() ? 1.5 : 2)); renderer.setSize(W, H, false);
+    const v0 = visibleRect(), pad = Math.min(60, v0.h * 0.14), v = { x: v0.x, y: v0.y + pad, w: v0.w, h: v0.h - pad };   /* leave the top row for the tools */
+    VA = v.w / v.h;
+    const base = VA < 0.9 ? 60 : 50;
+    camera.aspect = W / H;
+    camera.fov = clamp(2 * Math.atan(Math.tan(base / 2 * D2R) * H / v.h) / D2R, 20, 150);
+    camera.setViewOffset(W, H, -((v.x + v.w / 2) - W / 2), -((v.y + v.h / 2) - H / 2), W, H);
+    camera.updateProjectionMatrix();
+  }
+  fit();
   const camPos = V(...VIEWS.home.pos), camLook = V(...VIEWS.home.look);
-  const want = (name) => { const v = VIEWS[name], look = V(...v.look), off = V(...v.pos).sub(look); const k = camera.aspect < 0.95 ? 1.4 : camera.aspect < 1.25 ? 1.28 : 1; return [look.clone().add(off.multiplyScalar(k)), look]; };
+  const want = (name) => { const v = VIEWS[name], look = V(...v.look), off = V(...v.pos).sub(look); const k = VA < 0.7 ? 1.55 : VA < 0.95 ? 1.4 : VA < 1.25 ? 1.28 : 1.1; return [look.clone().add(off.multiplyScalar(k)), look]; };
+  { const [p, l] = want('home'); camPos.copy(p); camLook.copy(l); }
   const baseYaw = Math.atan2(VIEWS.home.pos[0], VIEWS.home.pos[2]);
   let triVis = 1, netVis = 0, youOp = 1, nerveOp = 0;
   const parts = { head: 0, chest: 0, gut: 0 }, ringA = { inner: 0, between: 0 };
   const ease = (dt, r = 3) => (still ? 1 : 1 - Math.exp(-dt * r));
-
   function sizeLabel(l) {
     l.getWorldPosition(tmp); const d = tmp.distanceTo(camera.position);
-    const h = (l.userData.px / H) * 2 * d * Math.tan((camera.fov * Math.PI / 180) / 2);
+    const h = (l.userData.px / H) * 2 * d * Math.tan((camera.fov * D2R) / 2);
     l.scale.set(h * l.userData.ar, h, 1);
   }
   const ray = new T.Raycaster(), ndc = new T.Vector2();
 
   return {
+    fit,
     pick(cx, cy) {
       const r = canvas.getBoundingClientRect();
       ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+      camera.updateMatrixWorld();
       ray.setFromCamera(ndc, camera);
       const act = pickables.filter((o) => { const n = o.userData.pick; if (n.startsWith('pt:')) return triVis > 0.6; if (n.startsWith('part:')) return ['point', 'body'].includes(sim.view); return sim.view === 'point'; });
       const hit = ray.intersectObjects(act, false)[0];
       return hit ? hit.object.userData.pick : null;
     },
     draw(dt) {
+      theme();
       /* camera */
       const [tp, tl] = want(sim.view), k = ease(dt, 2.6);
       camPos.lerp(tp, k); camLook.lerp(tl, k);
-      camera.position.copy(camPos); camera.lookAt(camLook);
+      camera.position.copy(camPos); camera.lookAt(camLook); camera.updateMatrixWorld();
 
       /* nobody stands in the camera's way; close-ups of you show only you */
       const closeUp = (sim.view === 'point' || sim.view === 'body') && camPos.distanceTo(tp) < 1.2;
@@ -1064,7 +1259,7 @@ async function make3d() {
         const n = nodes[p], target = sim.lit[p] > 0 ? 1 : 0;
         n.lit += (target - n.lit) * ease(dt, 6);
         const pulse = still ? 0 : Math.sin(sim.t * 4) * 0.06 * n.lit;
-        n.s.scale.setScalar(1 + 0.4 * n.lit + pulse); tone(n.m.color, sim.st[p], GREEN);
+        n.s.scale.setScalar(1 + 0.4 * n.lit + pulse); tone(n.m.color, sim.st[p], NODE);
         n.ring.visible = n.lit > 0.05; n.ring.scale.setScalar(0.6 + 0.4 * n.lit); n.ring.lookAt(camera.position);
         n.lab.userData.show = triVis > 0.3 ? 1 : 0;
       }
@@ -1077,9 +1272,9 @@ async function make3d() {
       you.body.forEach((m) => { m.visible = youOp > 0.02; }); you.eyes.forEach((m) => { m.visible = youOp > 0.6; });
       nerveOp += ((sim.see && sim.view !== 'net' ? 1 : 0) - nerveOp) * ease(dt, 4);
       nerveM.opacity = nerveOp; nerves.visible = nerveOp > 0.02;
-      for (const [n, m] of Object.entries(partM)) { parts[n] += (sim.parts[n] - parts[n]) * ease(dt, 5); m.color.copy(GREEN).lerp(CLAY, parts[n]); partLab[n].userData.show = nerves.visible && parts[n] > 0.5 ? 1 : 0; }
+      for (const [n, m] of Object.entries(partM)) { parts[n] += (sim.parts[n] - parts[n]) * ease(dt, 5); m.color.copy(NODE).lerp(CLAY, parts[n]); partLab[n].userData.show = nerves.visible && parts[n] > 0.5 ? 1 : 0; }
       const beat = still ? 1 : 1 + 0.12 * Math.max(0, Math.sin(sim.t * 7)) * parts.chest;
-      heartBrain.scale.setScalar(beat); headBrain.rotation.y += dt * 0.3; gutBrain.rotation.z += dt * 0.4;
+      heartBrain.scale.setScalar(beat); if (!still) { headBrain.rotation.y += dt * 0.3; gutBrain.rotation.z += dt * 0.4; }
 
       /* rings */
       for (const [n, ring] of [['inner', innerRing], ['between', betweenRing]]) {
@@ -1090,14 +1285,19 @@ async function make3d() {
       betweenLab.userData.show = ringA.between > 0.5 && sim.view === 'mind' ? 1 : 0;
 
       /* the zoom into your brain */
+      const N = sim.net;
       netVis += ((sim.view === 'net' ? 1 : 0) - netVis) * ease(dt, 4);
       net.visible = netVis > 0.02; net.scale.setScalar(Math.max(0.02, netVis));
-      const ro = 0.003 + 0.01 * sim.net.old, rn = 0.003 + 0.012 * sim.net.grow;
+      const ro = 0.003 + 0.01 * N.old, rn = 0.003 + 0.012 * N.grow;
       oldSegs.forEach((s) => s.scale.set(ro, s.userData.len, ro));
       newSegs.forEach((s) => s.scale.set(rn, s.userData.len, rn));
-      myM.opacity = clamp((sim.net.grow - 0.7) / 0.3, 0, 1);
+      awaySegs.forEach((s) => { s.visible = N.split; s.scale.set(0.004, s.userData.len, 0.004); });
+      awaySomas.forEach((s) => { s.visible = N.split; });
+      myM.opacity = clamp((N.grow - 0.7) / 0.3, 0, 1);
       sleeves.forEach((s) => { s.scale.set(rn * 1.45, s.userData.len, rn * 1.45); s.visible = myM.opacity > 0.02; });
+      sprouts.forEach((s, i) => { s.userData.a += ((i < N.sprouts ? 1 : 0) - s.userData.a) * ease(dt, 4); s.visible = s.userData.a > 0.02; s.scale.set(0.006, s.userData.len * s.userData.a, 0.006); });
       netLabs.forEach((l) => { l.userData.show = netVis > 0.5 ? 1 : 0; });
+      awayLabs.forEach((l) => { l.userData.show = netVis > 0.5 && N.split ? 1 : 0; });
 
       /* pins */
       const spots = [];
@@ -1130,9 +1330,9 @@ async function make3d() {
         }
       }
       if (net.visible) {
-        const along = (pts, u, out) => { const n = pts.length - 1, f = u * n, i = Math.min(n - 1, Math.floor(f)); return out.copy(pts[i]).lerp(pts[i + 1], f - i); };
-        if (sim.net.holding) for (let j = 0; j < 5; j++) { along(NEW, (sim.t * 1.3 + j / 5) % 1, tmp); net.localToWorld(tmp); putBead(tmp, 0.013 * netVis, CREAM); }
-        else for (let j = 0; j < 2; j++) { along(OLD, (sim.t * 0.5 + j / 2) % 1, tmp); net.localToWorld(tmp); putBead(tmp, 0.009 * netVis, GREEN); }
+        if (N.holding && N.split) { const paths = [NEW, PH, TV]; for (let j = 0; j < 6; j++) { along(paths[j % 3], (sim.t * 1.3 + j / 6) % 1, tmp); net.localToWorld(tmp); putBead(tmp, 0.009 * netVis, CREAM); } }
+        else if (N.holding) for (let j = 0; j < 5; j++) { along(NEW, (sim.t * 1.3 + j / 5) % 1, tmp); net.localToWorld(tmp); putBead(tmp, 0.013 * netVis, CREAM); }
+        else for (let j = 0; j < 2; j++) { along(OLD, (sim.t * 0.5 + j / 2) % 1, tmp); net.localToWorld(tmp); putBead(tmp, 0.009 * netVis, NODE); }
       }
       beads.count = nb; beads.instanceMatrix.needsUpdate = true; if (beads.instanceColor) beads.instanceColor.needsUpdate = true;
 
@@ -1144,11 +1344,150 @@ async function make3d() {
   };
 }
 
-/* start */
-go('check');
-requestAnimationFrame(loop);
-make3d().then((r) => { R = r || makeFlat(); }).catch(() => { R = makeFlat(); });
+/* ===================== The flat stand-in: shown while 3D loads, or for good if it can't run ===================== */
+function makeFlat() {
+  const cv = flatCv, g = cv.getContext('2d');
+  let hits = [], dpr = 1, dk = false;
+  const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+  const three = (v, calm) => { v = clamp(v, 0, 1); return v < 0.5 ? mix('#C2603A', '#D4A574', v / 0.5) : mix('#D4A574', calm, (v - 0.5) / 0.5); };
+  const pcol = (v) => three(v, '#7FA79B');
+  const tcol = (v) => three(v, dk ? '#7CC2B3' : '#1E4D47');
+  const GRN = () => (dk ? '#A9D6CB' : '#1E4D47'), FLW = () => (dk ? '#5FB09F' : '#2E6B62');
+  const font = (px, w = 700) => `${w} ${Math.round(px * dpr)}px "Atkinson Hyperlegible", sans-serif`;
+  function pill(text, x, y, px) {
+    g.font = font(px); const w = g.measureText(text).width + 14 * dpr, h = px * dpr * 1.6;
+    g.fillStyle = dk ? 'rgba(27,42,39,.95)' : 'rgba(246,241,231,.95)'; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - h / 2, w, h, h / 2); else g.rect(x - w / 2, y - h / 2, w, h); g.fill();
+    g.fillStyle = dk ? '#EEE8DC' : '#1B2422'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, x, y + 1);
+  }
+  function dashedRing(x, y, r, a) {
+    if (a < 0.02) return;
+    g.save(); g.globalAlpha = a; g.strokeStyle = '#C2603A'; g.lineWidth = 3 * dpr; g.setLineDash([10 * dpr, 8 * dpr]);
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); g.restore();
+  }
+  function triangle(W, H) {
+    const cx = W / 2, cy = H * 0.42, s = Math.min(W, H) * 0.26, sp = Math.cos(sim.spin);
+    const P = { mind: [cx, cy - s * 0.8], brain: [cx - s * sp, cy + s * 0.55], rel: [cx + s * sp, cy + s * 0.55] };
+    g.strokeStyle = GRN(); g.lineWidth = 4 * dpr;
+    g.beginPath(); g.moveTo(...P.mind); g.lineTo(...P.brain); g.lineTo(...P.rel); g.closePath(); g.stroke();
+    for (const b of sim.tb) { const A = P[b.a], B = P[b.b]; g.fillStyle = tcol(b.val); g.beginPath(); g.arc(A[0] + (B[0] - A[0]) * b.u, A[1] + (B[1] - A[1]) * b.u, 5 * dpr, 0, 7); g.fill(); }
+    if (sim.center) { g.strokeStyle = '#C2603A'; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(cx, cy + s * 0.1, 8 * dpr, 0, 7); g.stroke(); }
+    for (const p of PTS) {
+      const [x, y] = P[p], lit = sim.lit[p] > 0.5;
+      g.fillStyle = tcol(sim.st[p]); g.beginPath(); g.arc(x, y, (lit ? 15 : 11) * dpr, 0, 7); g.fill();
+      if (lit) { g.strokeStyle = '#C2603A'; g.lineWidth = 3 * dpr; g.beginPath(); g.arc(x, y, 21 * dpr, 0, 7); g.stroke(); }
+      pill(NAME[p], x, p === 'mind' ? y - 34 * dpr : y + 34 * dpr, 14);
+      hits.push({ name: 'pt:' + p, x, y, r: 30 * dpr });
+    }
+    /* the table below, seen from above: who is stirred up */
+    const ty = H * 0.84, tr = Math.min(W * 0.16, H * 0.07);
+    g.fillStyle = dk ? '#56625C' : '#E2D3B8'; g.beginPath(); g.ellipse(cx, ty, tr * 2.2, tr, 0, 0, 7); g.fill();
+    const seat = [[0, 1.25], [0, -1.25], [-2.6, 0], [2.6, 0]];
+    seat.forEach(([sx, sy], i) => { g.fillStyle = pcol(sim.people[i]); g.beginPath(); g.arc(cx + sx * tr, ty + sy * tr, 8 * dpr, 0, 7); g.fill(); });
+    for (const b of personBeads()) { const A = seat[b.a], B = seat[b.b]; g.fillStyle = b.val > 0.5 ? FLW() : '#C2603A'; g.beginPath(); g.arc(cx + (A[0] + (B[0] - A[0]) * b.u) * tr, ty + (A[1] + (B[1] - A[1]) * b.u) * tr, 3.5 * dpr, 0, 7); g.fill(); }
+  }
+  function body(W, H) {
+    const cx = W / 2, u = Math.min(H / 10.6, W / 6.5), oy = H - u * 9.4;
+    g.save(); g.translate(0, oy);
+    const head = [cx, u * 2.2], chest = [cx + u * 0.3, u * 4.6], gut = [cx, u * 6.4];
+    g.fillStyle = dk ? '#56625C' : '#E2D3B8'; g.fillRect(0, u * 7.6, W, H);
+    g.fillStyle = sim.see ? 'rgba(127,167,155,.22)' : pcol(sim.people[0]);
+    g.beginPath(); g.arc(head[0], head[1], u * 1.1, 0, 7); g.fill();
+    g.beginPath(); if (g.roundRect) g.roundRect(cx - u * 1.5, u * 3.4, u * 3, u * 4.6, u * 1.2); else g.rect(cx - u * 1.5, u * 3.4, u * 3, u * 4.6); g.fill();
+    if (sim.see) {
+      g.strokeStyle = GRN(); g.lineWidth = 2.5 * dpr; g.beginPath();
+      g.moveTo(cx, head[1]); g.lineTo(cx, u * 7.8);
+      for (const s of [-1, 1]) { g.moveTo(cx, u * 3.9); g.lineTo(cx + s * u * 1.4, u * 4.4); g.lineTo(cx + s * u * 1.9, u * 7.2); }
+      g.moveTo(cx, u * 4.6); g.lineTo(...chest); g.moveTo(cx, u * 6.4); g.lineTo(...gut); g.stroke();
+      const part = (n, [x, y], lab) => { const v = sim.parts[n]; g.fillStyle = v ? '#C2603A' : GRN(); g.beginPath(); g.arc(x, y, (v ? 11 : 8) * dpr, 0, 7); g.fill(); if (v) pill(lab, x + u * 2.2, y, 14); };
+      part('head', head, 'head-brain'); part('chest', chest, 'heart-brain'); part('gut', gut, 'gut-brain');
+      const t = sim.t % 1.4 / 1.4; g.fillStyle = '#C2603A'; g.beginPath(); g.arc(cx, u * 7.8 - t * (u * 7.8 - head[1]), 4 * dpr, 0, 7); g.fill();
+    }
+    hits.push({ name: 'part:head', x: head[0], y: head[1], r: u * 1.2 }, { name: 'part:chest', x: chest[0], y: chest[1], r: u * 1 }, { name: 'part:gut', x: gut[0], y: gut[1], r: u * 1 });
+    hits.push({ name: 'between', x: cx, y: u * 8.8, r: Math.max(W, u * 3) });
+    const spot = { head: [head[0], head[1] - u * 0.6], chest, gut, between: [cx - u * 2.4, u * 8.4] };
+    for (const pn of sim.pins) {
+      const ws = pn.w === 'all' ? ['head', 'chest', 'gut', 'between'] : [pn.w];
+      for (const w of ws) { const [x, y] = spot[w], dx = pn.kind === 'before' ? -10 * dpr : 10 * dpr; g.fillStyle = pn.kind === 'before' ? '#8C9692' : '#C2603A'; g.beginPath(); g.moveTo(x + dx, y); g.lineTo(x + dx - 6 * dpr, y - 18 * dpr); g.lineTo(x + dx + 6 * dpr, y - 18 * dpr); g.fill(); g.beginPath(); g.arc(x + dx, y - 22 * dpr, 7 * dpr, 0, 7); g.fill(); }
+    }
+    g.restore();
+    for (const h of hits) if (h.name.startsWith('part:') || h.name === 'between') h.y += oy;
+  }
+  function table(W, H) {
+    const cx = W / 2, cy = H * 0.52, r = Math.min(W, H) * 0.2;
+    g.fillStyle = dk ? '#56625C' : '#E2D3B8'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+    const seat = [[0, 1.45], [0, -1.45], [-1.45, 0], [1.45, 0]].map(([x, y]) => [cx + x * r, cy + y * r]);
+    seat.forEach(([x, y], i) => { g.fillStyle = pcol(sim.people[i]); g.beginPath(); g.arc(x, y, r * 0.28, 0, 7); g.fill(); });
+    pill('You', seat[0][0], seat[0][1] + r * 0.45, 14);
+    for (const b of personBeads()) { const A = seat[b.a], B = seat[b.b], k = Math.sin(Math.PI * b.u) * r * 0.25; g.fillStyle = b.val > 0.5 ? FLW() : '#C2603A'; g.beginPath(); g.arc(A[0] + (B[0] - A[0]) * b.u, A[1] + (B[1] - A[1]) * b.u - k, 5 * dpr, 0, 7); g.fill(); }
+    dashedRing(seat[0][0], seat[0][1], r * 0.48, sim.rings.inner);
+    dashedRing(cx, cy, r * 1.95, sim.rings.between);
+  }
+  function net(W, H) {
+    const cx = W / 2, cy = H * 0.5, s = Math.min(W * 1.4, H * 1.9), N = sim.net;
+    const P = (x, y) => [cx + x * s, cy - y * s];
+    const I = P(-0.24, 0), O = [P(-0.08, 0.075), P(0.08, 0.1), P(0.24, 0.1)], Nw = [P(-0.08, -0.06), P(0.09, -0.1), P(0.24, -0.11)];
+    const path = (pts, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(...I); for (const p of pts) g.lineTo(...p); g.stroke(); };
+    if (N.split) { path([P(-0.1, 0.17), P(0.06, 0.22)], 3 * dpr, '#A3ADA9'); path([P(-0.1, -0.19), P(0.06, -0.25)], 3 * dpr, '#A3ADA9'); pill('Your phone', ...P(0.06, 0.27), 14); pill('The TV', ...P(0.06, -0.3), 14); }
+    path(O, (2 + 9 * N.old) * dpr, '#8C9692');
+    if (N.grow > 0.75) path(Nw, (6 + 16 * N.grow) * dpr, dk ? '#EEE8DC' : '#FBF6EC');
+    path(Nw, (2 + 11 * N.grow) * dpr, '#C2603A');
+    for (let k = 0; k < N.sprouts; k++) { const u = 0.12 + k * 0.105, f = u * 3, i = Math.min(2, Math.floor(f)), pts = [I, ...Nw], a = pts[i], b = pts[i + 1], x = a[0] + (b[0] - a[0]) * (f - i), y = a[1] + (b[1] - a[1]) * (f - i); g.strokeStyle = '#C2603A'; g.lineWidth = 3 * dpr; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 0.025 * s * (k % 3 - 1), y - (k % 2 ? 1 : -1) * 0.06 * s); g.stroke(); }
+    for (const p of [I, ...O, ...Nw]) { g.fillStyle = GRN(); g.beginPath(); g.arc(p[0], p[1], 6 * dpr, 0, 7); g.fill(); }
+    pill('Grump sits down', I[0], I[1] + 26 * dpr, 14); pill('Snap back', O[2][0] - 20 * dpr, O[2][1] - 24 * dpr, 14); pill('Notice, then ask', Nw[2][0] - 30 * dpr, Nw[2][1] + 24 * dpr, 14);
+  }
+  return {
+    draw() {
+      const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); dk = isDark();
+      if (!r.width || !r.height) return;
+      if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+      const W = cv.width, H = cv.height; hits = [];
+      g.fillStyle = dk ? '#11201E' : '#F6F1E7'; g.fillRect(0, 0, W, H);
+      if (sim.view === 'home') triangle(W, H);
+      else if (sim.view === 'table' || sim.view === 'mind') table(W, H);
+      else if (sim.view === 'net') net(W, H);
+      else body(W, H);
+    },
+    pick(x, y) {
+      const r = cv.getBoundingClientRect(), px = (x - r.left) * dpr, py = (y - r.top) * dpr;
+      let best = null, bd = Infinity;
+      for (const h of hits) { const d = Math.hypot(px - h.x, py - h.y); if (d < h.r && d < bd && !(h.name === 'between' && best)) { best = h.name; bd = d; } }
+      return best;
+    },
+  };
 }
+const FLAT = makeFlat();
+function pick(x, y) { return R3 ? R3.pick(x, y) : FLAT.pick(x, y); }
+
+/* ===================== The loop that runs with or without 3D ===================== */
+let last = performance.now(), mapT = 0, running = true;
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  step(dt);
+  if (R3) R3.draw(dt); else FLAT.draw();
+  mapT += dt; if (mapT > 0.15) { mapT = 0; paintMap(); }
+  if (running) requestAnimationFrame(loop);
+}
+document.addEventListener('visibilitychange', () => { const was = running; running = !document.hidden; if (running && !was) { last = performance.now(); requestAnimationFrame(loop); } });
+X.layout = () => { placeOverlays(); if (R3) R3.fit(); };
+new ResizeObserver(() => X.layout()).observe(sceneEl);
+new ResizeObserver(() => X.layout()).observe(panel);
+
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+sceneEl.classList.add('no3d');
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
+}
+placeOverlays(); requestAnimationFrame(loop);
+make3d().then((r3) => {
+  if (r3) { R3 = r3; sceneEl.classList.remove('no3d'); X.layout(); }
+}).catch(() => {});
 </script>
 <script src="review.js" defer data-ch="2" data-skip="1"></script>
 </body>

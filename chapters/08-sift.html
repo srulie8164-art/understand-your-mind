@@ -19,6 +19,7 @@
 .lab.bowl i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);font:700 15px/1 var(--hf);font-style:normal;color:var(--claytext)}
 .lab.bowl svg{width:18px;height:18px;flex:none}
 .lab.pc{pointer-events:auto;cursor:pointer;font:700 14px/1.2 var(--tf);color:var(--ink);min-height:30px;border-color:var(--soft)}
+.lab.pc::after,.lab.bowl::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}  /* a 44px tap area; the label keeps its size */
 .lab.pc:hover{box-shadow:0 0 0 2px var(--clay)}
 .lab.pc.kT{background:var(--band);color:#F6F1E7;border-color:var(--band)}
 .lab.pc.kF{border-width:2.5px}
@@ -51,7 +52,7 @@
 .flat .fi{cursor:pointer}
 .no3d .flat{display:grid}
 .no3d canvas,.no3d #labels,.no3d #reset,.no3d #liftBtn{display:none}
-.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
 .layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
 .layer .lb i{width:8px;border-radius:2px;background:var(--line)}
 .layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
@@ -79,14 +80,14 @@
 .srow:last-of-type{border-bottom:0}
 .srow p{margin:0!important}
 .srow .pair{display:flex;flex-wrap:wrap;gap:6px}
-.srow .opt,.chips .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
 .srow .pair.k4 .opt{padding:6px 10px}
 .srow.done p{color:var(--head);font-weight:700}
-.srow .tag{display:inline-block;margin-left:6px;font:700 13px/1 var(--tf);color:var(--claytext);border:1.5px solid var(--clay);border-radius:999px;padding:3px 8px;vertical-align:1px}
+.srow .tag{display:inline-block;margin-left:6px;font:700 14px/1 var(--tf);color:var(--claytext);border:1.5px solid var(--clay);border-radius:999px;padding:3px 8px;vertical-align:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .chips .opt.right{background:var(--panel)}
 .seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
-.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:42px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:44px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
 .seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
 .said{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
 .said span{display:block;font:400 15px/1.4 var(--tf);color:var(--soft);margin-bottom:2px}
@@ -97,7 +98,8 @@
 .para{font-size:17px;line-height:1.7;margin:6px 0 12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px}
 .para mark{background:transparent;color:inherit;box-shadow:inset 0 -2px 0 var(--line);padding:0 1px}
 .para mark.sorted{box-shadow:inset 0 -3px 0 var(--clay)}
-.para mark sup{font:700 11px/1 var(--tf);color:var(--claytext);margin-left:2px}
+.para p:last-child{margin-bottom:0!important}
+.para mark sup{font:700 14px/1 var(--tf);color:var(--claytext);margin-left:2px}
 .story{display:grid;gap:10px;margin:8px 0}
 .story label{display:grid;gap:4px;font-size:15px;color:var(--soft)}
 .story select{font:400 16px/1.3 var(--tf);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
@@ -122,6 +124,7 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.cap{transition:none}}
+.foot #back{min-width:44px;min-height:44px}
 </style>
 </head>
 <body class="lesson full">
@@ -170,6 +173,7 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 8: SIFT: Name It to Tame It =================
    One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
@@ -656,6 +660,7 @@ function turned() { X.turned = true; $('#hint').style.opacity = 0; onTurn && onT
 
 /* ================= the lesson ================= */
 const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
 const done = {};
 let sceneChoice = -1; /* what the reader chose at 6:15; kept only while the page is open */
 const CHOICES = ['Leave it at “Fine” and start dinner', 'Snap: “Fine. Some of us were on time.”', 'Say: “Give me a minute. I’m sorting something out.”'];
@@ -669,6 +674,20 @@ const liftBtn = $('#liftBtn');
 liftBtn.onclick = () => { ST.lift = ST.lift ? 0 : 1; liftBtn.setAttribute('aria-pressed', String(!!ST.lift)); dirty(); caption(ST.lift ? 'Sieve lifted. Now you can see into the bowls.' : 'Sieve back down.', 2400); };
 function tipBowl(k) { ST.tip = ST.tip === k ? null : k; dirty(); if (ST.tip) caption(`<b>${KW[k]}</b> tipped out. Tap a piece to read it, or tap the bowl’s name again to put them back.`, 4200); }
 const FOCUSYAW = { S: -2.2, I: 2.2, F: -0.75, T: 0.75 }; /* look at a bowl from its own side */
+const PARTS = 3;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${PARTS}${fin ? ', finished' : ''}</p>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>';
+/* a stop screen: the last screen of a part (style.css: .stop); st() sets the picture */
+const stopScreen = (n, recap, st) => ({ id: 'stop' + n, part: n, name: 'Stop here?', next: null, gate: false, stop: n,
+  html: () => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   ${MARK}
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { st(); BK && BK.finish(n, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
 const LAYER = ['The gist', 'The shape', 'The real thing'];
 const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
 const deeper = (html) => `<button type="button" class="link deepbtn" aria-expanded="false">Go deeper</button><div class="deep" hidden>${html}</div>`;
@@ -749,8 +768,8 @@ function chips(el, list, onAllRight) {
 const S = [];
 
 /* Quick check on Chapter 7, and the three things a new reader needs (PG-0866, PG-0871..0876, MT-0011, PG-0760..0763) */
-S.push({ id: 'check', name: 'Quick check', next: '6:15', gate: true,
-  html: () => `<h2>Quick check: Chapter 7</h2>
+S.push({ id: 'check', part: 1, name: 'Quick check', next: '6:15', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check: Chapter 7</h2>
   <p class="key">Before the evening, one question about the landscape.</p>
   <div class="try" id="q"></div>
   <div class="newhere"><b>Starting here? Three things you need</b>
@@ -766,8 +785,8 @@ S.push({ id: 'check', name: 'Quick check', next: '6:15', gate: true,
     ['The open plane', 'The plane is open possibility, where anything could come. A heavy mood isn’t open. Try again.']], () => pass()); } });
 
 /* The scene: 6:15 (written for the book) */
-S.push({ id: 'scene', name: '6:15', next: 'The gist', gate: true,
-  html: () => `<h2>6:15</h2>
+S.push({ id: 'scene', part: 1, name: '6:15', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>6:15</h2>
   <p>Dinner isn’t started. The front door opens: your partner is home, late, after that “Running late” text at 3:40.</p>
   <p class="said"><span>Your partner</span>“Hi. How are you?”</p>
   <p class="said"><span>You</span>“Fine.”</p>
@@ -785,8 +804,8 @@ S.push({ id: 'scene', name: '6:15', next: 'The gist', gate: true,
   } });
 
 /* Layer 1, the gist: start from what everyone knows (BS-0184, WBC-0296, WBC-0093, DM-1209, DM-1743, DM-1741) */
-S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
-  html: () => `${layer(1)}<h2>Everyone knows this one</h2>
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>Everyone knows this one</h2>
   <p class="key">“Fine” is the easiest answer there is. It’s one word for a whole pile.</p>
   <p>Everyone says it: to a neighbor, to a coworker, to the people they love. It keeps things moving. But inside, a moment is rarely just one thing.</p>
   <div class="try"><b>Try it</b><p>Shake the sieve and see what’s inside “Fine.”</p>
@@ -812,8 +831,8 @@ S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
   } });
 
 /* Layer 2, the shape: the four kinds in one paragraph (BS-0184, BS-0185..0188, WBC-0296, WBC-0295, BS-0277, BS-0922, BS-0186, WBC-0300, BS-0188) */
-S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
-  html: () => `${layer(2)}<h2>Four kinds, four shapes</h2>
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>Four kinds, four shapes</h2>
   <p class="key">Siegel calls it SIFT: Sensations, Images, Feelings, Thoughts. Here, each kind has its own shape, so each one falls through its own slot.</p>
   <div class="shape">
    <p><b>S, Sensations:</b> what you feel in your body. Smooth stones, through the oval slot.</p>
@@ -827,7 +846,7 @@ S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
    <div id="m" hidden></div></div>
   <div class="aha" id="got" hidden><b>I had no idea</b><p>You don’t have to be a therapist to do this for someone. Siegel says anyone willing to stay present with another person can help them sift.</p></div>
   <p class="small" id="rim" hidden>From Chapter 6: all four are points on the rim of your Wheel of Awareness. SIFT is a way of checking the rim.</p>
-  <p class="small" id="stop" hidden>Only need the gist today? <button type="button" class="link" id="skip" style="padding:0;min-height:0">Jump to the wrap-up</button>. The six steps ahead are Layer 3: they go deeper, one idea at a time.</p>`,
+  <p class="small" id="stop" hidden>Only need the gist today? <button type="button" class="link" id="skip" style="padding-left:0">Jump to the wrap-up</button>. The six steps ahead are Layer 3: they go deeper, one idea at a time.</p>`,
   enter() { pileState({ where: 'sieve', known: 0, st: { ayaw: 0.3, el: 0.62 } }); },
   bind() {
     const mark = checks($('#ck'), 3, () => { ['#got', '#rim', '#stop'].forEach((s) => ($(s).hidden = false)); pass(); later(() => reveal($('#got')), 200); });
@@ -855,9 +874,13 @@ S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
     $('#skip').onclick = () => go(S.length - 1);
   } });
 
+/* Stop screen, part 1 */
+S.push(stopScreen(1, 'Inside any moment are four kinds of things: sensations, images, feelings and thoughts. Sort them out and put them into words, and they settle down.',
+  () => pileState({ where: 'sieve', known: 0, st: { ayaw: 0.3, el: 0.62 } })));
+
 /* Layer 3, step 1: sensations (BS-0185, BS-0189, WBC-0298, WBC-0305) */
-S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
-  html: () => `${layer(3, 'Step 1 of 6')}<h2>S is for sensations</h2>
+S.push({ id: 's1', part: 2, name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 6')}<h2>S is for sensations</h2>
   <p class="key">Sensations are what you feel in your body.</p>
   <p>Tight muscles, your heartbeat, your breathing, or a general wash of feeling through your whole body. At 6:15 there are three stones in the bowl.</p>
   <div class="try"><b>Find the sensations</b><p>Which of these are sensations?</p><div id="rows"></div></div>
@@ -875,8 +898,8 @@ S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
   } });
 
 /* Layer 3, step 2: images (BS-0186, BS-0190, WBC-0299, WBC-0305) */
-S.push({ id: 's2', name: 'Step 2', next: 'Step 3', gate: true,
-  html: () => `${layer(3, 'Step 2 of 6')}<h2>I is for images</h2>
+S.push({ id: 's2', part: 2, name: 'Step 2', next: 'Step 3', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 6')}<h2>I is for images</h2>
   <p class="key">Images are what’s in your mind’s eye. And they aren’t only pictures.</p>
   <p>An image can be a picture, and also a sound, a touch, a whole time of your life, or a hope for the future. Images are often hard to put into words. At 6:15: the ping of the text (a sound), the table you booked (a picture) and their face at lunch.</p>
   <div class="try"><b>Which of these can be an image?</b><p>Pick every one that can.</p><div id="ch"></div></div>
@@ -895,8 +918,8 @@ S.push({ id: 's2', name: 'Step 2', next: 'Step 3', gate: true,
   } });
 
 /* Layer 3, step 3: feelings (BS-0187, BS-0191, WBC-0300, WBC-0301, WBC-0302, PG-0914, DM-1190, PG-1065, BS-0913) */
-S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
-  html: () => `${layer(3, 'Step 3 of 6')}<h2>F is for feelings</h2>
+S.push({ id: 's3', part: 2, name: 'Step 3', next: 'Step 4', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 3 of 6')}<h2>F is for feelings</h2>
   <p class="key">Feelings often come as a mix: a full palette, not black and white.</p>
   <p>“Fine” and “bad” are vague words. Precise words sound like disappointed, anxious, jealous or excited. Siegel and Bryson’s goal for children is a whole rainbow of feelings: a full palette.</p>
   <div class="try"><b>Swap “Fine” for precise words</b><p>Five beads, five feelings. Which words fit 6:15? Each right one puts a name on a bead.</p><div id="ch"></div></div>
@@ -921,8 +944,8 @@ S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
   } });
 
 /* Layer 3, step 4: thoughts (BS-0188, BS-0192, WBC-0303, BS-0748) */
-S.push({ id: 's4', name: 'Step 4', next: 'Extra: argue with a thought', gate: true,
-  html: () => `${layer(3, 'Step 4 of 6')}<h2>T is for thoughts</h2>
+S.push({ id: 's4', part: 2, name: 'Step 4', next: 'Extra: argue with a thought', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 4 of 6')}<h2>T is for thoughts</h2>
   <p class="key">Thoughts are what you tell yourself, often in words. You don’t have to believe every one.</p>
   <p>They’re the wordiest part of the pile: the story you tell about what’s going on. At 6:15, three strips are on repeat.</p>
   <div class="try" id="q"></div>
@@ -938,8 +961,8 @@ S.push({ id: 's4', name: 'Step 4', next: 'Extra: argue with a thought', gate: tr
   } });
 
 /* Extra: argue with a thought (WBC-0303, WBC-0304) */
-S.push({ id: 'argue', name: 'Extra: argue with a thought', next: 'Step 5', gate: false,
-  html: () => `${layer(3, 'Extra')}<h2>Extra: Argue with a thought</h2>
+S.push({ id: 'argue', part: 2, name: 'Extra: argue with a thought', next: 'Step 5', gate: false,
+  html: () => `${ptag(2)}${layer(3, 'Extra')}<h2>Extra: Argue with a thought</h2>
   <p class="key">You can talk back to a thought.</p>
   <div class="aha"><b>From the book</b><p>At camp, an eleven-year-old got sunburned, looked in the mirror and called herself stupid. Then she argued back: forgetting is normal, and nearly everyone got too much sun.</p></div>
   <div class="try"><b>Now you</b><p>Pick one of your 6:15 strips. Write what you’d say back, and the strip flips over with your words on the back.</p>
@@ -964,8 +987,8 @@ S.push({ id: 'argue', name: 'Extra: argue with a thought', next: 'Step 5', gate:
   } });
 
 /* Layer 3, step 5: the four shape each other (WBC-0306, WBC-0296, WBC-0298, HPE-1171, PG-0866) */
-S.push({ id: 's5', name: 'Step 5', next: 'Step 6', gate: true,
-  html: () => `${layer(3, 'Step 5 of 6')}<h2>The four shape each other</h2>
+S.push({ id: 's5', part: 2, name: 'Step 5', next: 'Step 6', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 5 of 6')}<h2>The four shape each other</h2>
   <p class="key">The four aren’t separate. Each one shapes the others.</p>
   <p>Your body shapes your feelings. Your feelings shape your thoughts and images. And it runs the other way too. All four together make your state of mind.</p>
   <div class="try"><b>Pull a thread</b>
@@ -1012,8 +1035,8 @@ const W3 = [['my jaw was tight', ['s1']], ['my shoulders were heavy', ['s2']], [
 const W4 = [['“They don’t care about tonight”', ['t1']], ['“I always come last”', ['t2']], ['“Dinner won’t make itself”', ['t3']]];
 const sel = (id, list, lbl) => `<label>${lbl}<select id="${id}">${list.map((o, i) => `<option value="${i}">${o[0]}</option>`).join('')}</select></label>`;
 let myStory = '';
-S.push({ id: 's6', name: 'Step 6', next: 'The challenge', gate: true,
-  html: () => `${layer(3, 'Step 6 of 6')}<h2>Name it to tame it, so you can frame it</h2>
+S.push({ id: 's6', part: 2, name: 'Step 6', next: 'Stop here?', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 6 of 6')}<h2>Name it to tame it, so you can frame it</h2>
   <p class="key">Put a feeling into words and it calms down. Put the pieces into a story and the moment starts to make sense.</p>
   <p>You’ve seen this with small children. A child falls, and a parent tells the story with them: “You were running, and you slipped…” The child fills in the rest. Told in words and in order, a scary moment gets smaller. Fred Rogers said it this way: what’s mentionable is manageable.</p>
   <div class="try"><b>Try it at 6:15</b>
@@ -1053,30 +1076,34 @@ S.push({ id: 's6', name: 'Step 6', next: 'The challenge', gate: true,
     };
   } });
 
+/* Stop screen, part 2 */
+S.push(stopScreen(2, 'The four shape each other. Name a feeling and it calms down; put the pieces into a story and the moment starts to make sense.',
+  () => pileState({ named: 1, st: { lift: 1, ayaw: 0.3, el: 0.5 } })));
+
 /* The challenge: three of the books' own moments, told as if they were yours; some pieces are tangled.
    Round 1: the SIFT car game (WBC-0307). Round 2: the windshield of awareness (WBC-0297; tangled pieces: BS-0184).
    Round 3: Sara's SIFT (BS-0924, BS-0904; tangled heavy chest: BS-0187, WBC-0298; the thought: WBC-0303; naming: BS-0910, BS-0925, BS-0936). */
 const tangleFb = (k) => `Tangled: it fits ${k === 'F' ? 'Feelings' : 'Thoughts'}, and it would fit ${k === 'F' ? 'Thoughts' : 'Feelings'} too. The four flow into each other: that’s why it’s called sifting.`;
 const ROUNDS = [
-  { title: 'A car ride', text: 'You’re in the car with your family, taking turns saying what’s going on inside. [[hungry|Your stomach says you’re hungry]], and [[belt|the seat belt is scratchy]]. [[play|A funny scene from the school play]] keeps playing in your head, and so does [[preview|a movie preview]]. [[excited|You’re excited that your grandparents are coming to visit]]. And you’re thinking that [[milk|you need to buy milk]], and that [[chores|your big sister should do more chores]].',
+  { title: 'A car ride', text: 'You’re in the car with your family, taking turns saying what’s going on inside. [[hungry|Your stomach says you’re hungry]], and [[belt|the seat belt is scratchy]]. [[play|A funny scene from the school play]] keeps playing in your head, and so does [[preview|a movie preview]].\n\n[[excited|You’re excited that your grandparents are coming to visit]]. And you’re thinking that [[milk|you need to buy milk]], and that [[chores|your big sister should do more chores]].',
     P: { hungry: { ok: ['S'], s: 'Hungry', fb: 'Yes: a body signal.' }, belt: { ok: ['S'], s: 'Scratchy seat belt', fb: 'Yes: a sensation, right on your skin.' }, play: { ok: ['I'], s: 'The school play', ic: 'stage', fb: 'Yes: a picture in your mind’s eye.' }, preview: { ok: ['I'], s: 'A movie preview', ic: 'film', fb: 'Yes: an image, sound and all.' }, excited: { ok: ['F'], s: 'Excited', c: 0xD9A441, fb: 'Yes: a feeling.' }, milk: { ok: ['T'], s: '“I need to buy milk.”', fb: 'Yes: a thought.' }, chores: { ok: ['T'], s: '“My sister should do more chores.”', fb: 'Yes: a thought, in words.' } },
     book: 'Siegel and Bryson’s SIFT game for car rides. Each person takes a turn naming what their body is telling them, an image, a feeling and a thought. Even when it gets silly, it builds the habit of looking inside.' },
   { title: 'A ballgame put off', text: 'Your dad has to put off the ballgame you were going to this weekend. In the car to school, [[angry|you’re angry at him]]. [[disap|You’re disappointed]]. But [[trust|you trust his promise: next weekend]]. And [[lunch|you know you’ll still have fun at lunch, playing kickball with a friend]].',
     P: { angry: { ok: ['F'], s: 'Angry at Dad', c: 0x9A2E22, fb: 'Yes: a feeling.' }, disap: { ok: ['F'], s: 'Disappointed', c: 0x8C7BAA, fb: 'Yes: a feeling, right next to the anger.' }, trust: { ok: ['F', 'T'], s: 'Trusting his promise', c: 0x5E9C86, fb: tangleFb }, lunch: { ok: ['F', 'T'], s: 'Fun at lunch', c: 0x6FA2C7, fb: tangleFb } },
-    book: 'Tina Payne Bryson, Siegel’s co-author, drove her disappointed son to school after his ballgame was put off. She pointed to spots on the windshield: a smudge for his anger at his dad, a bug splat for the disappointment, a spot for trusting his dad’s promise, and one for knowing he could still enjoy lunch and kickball. All of them were him, at the same time.' },
+    book: 'Tina Payne Bryson, Siegel’s co-author, drove her disappointed son to school after his ballgame was put off.</p><p>She pointed to spots on the windshield: a smudge for his anger at his dad, a bug splat for the disappointment, a spot for trusting his dad’s promise, and one for knowing he could still enjoy lunch and kickball. All of them were him, at the same time.' },
   { title: 'Someone leaving', text: 'The person you love is leaving to study abroad for a year. [[chest|There’s a heaviness in your chest]], and [[pit|an empty pit in your stomach]]. [[alone|You picture next year at school, alone]]. [[far|You picture them far away, with someone new]]. [[afraid|You feel afraid]], and [[reject|rejected]]. And one thought keeps coming back: [[never|“I’ll never find another love like this.”]]',
     P: { chest: { ok: ['S', 'F'], s: 'Heavy chest', c: 0x8E8A84, fb: (k) => k === 'S' ? 'Yes: the book lists it as a sensation. And it’s tangled: a heavy chest can be part of a feeling too, because emotions live partly in the body.' : 'True: a heavy chest can be part of a feeling, because emotions live partly in the body. The book lists it as a sensation, so it’s tangled: it fits both.' },
       pit: { ok: ['S'], s: 'Empty pit', fb: 'Yes: a sensation in your body.' }, alone: { ok: ['I'], s: 'Next year, alone', ic: 'alone', fb: 'Yes: an image of the future.' }, far: { ok: ['I'], s: 'Far away, someone new', ic: 'far', fb: 'Yes: an image, and a painful one.' },
       afraid: { ok: ['F'], s: 'Afraid', c: 0x6C6A8F, fb: 'Yes: a feeling.' }, reject: { ok: ['F'], s: 'Rejected', c: 0xB4533A, fb: 'Yes: a feeling. And rejection uses the brain’s pain circuits.' }, never: { ok: ['T'], s: '“I’ll never find another love like this.”', fb: 'Yes: a thought, and a strong one.' } },
     book: 'This was Sara, a college student Siegel worked with, when the person she loved was leaving for a year abroad. Once she had sifted all of it with him, she felt truly felt. Later, she could miss him without fretting.' }
 ];
-const paraHTML = (t) => t.replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (_, k, x) => `<mark data-m="${k}">${x}</mark>`);
+const paraHTML = (t) => t.split('\n\n').map((x) => '<p>' + x.replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (_, k, y) => `<mark data-m="${k}">${y}</mark>`) + '</p>').join('');   /* a blank line in a moment's text starts a new paragraph */
 const marksOf = (t) => [...t.matchAll(/\[\[(\w+)\|([^\]]+)\]\]/g)].map((m) => [m[1], m[2].replace(/^[“"]|[.,”"]+$/g, '').replace(/^./, (c) => c.toUpperCase())]);
 const FEELW = /\b(hurt|sad|afraid|scared|fear|frightened|reject|lonely|alone|loss|lost|angry|mad|upset|disappoint|anxious|worried|nervous|heartbroken|jealous|miss|grief|griev|sorrow|pain|terrified)/i;
 const ORDERW = /\b(when|after|since|because|then|now that|as soon as|first|leaving|left|is going|goes)\b/i;
 const BODYW = /\b(chest|stomach|heavy|heaviness|pit|throat|tight|tense|body|heart|breath|shoulder|tears|cry|picture|imagine|see them|far away|next year)/i;
-S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
-  html: () => `${layer(3, 'Challenge')}<h2>Challenge: sift it, then name it</h2>
+S.push({ id: 'challenge', part: 3, name: 'Challenge', next: 'Wrap up', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Challenge')}<h2>Challenge: sift it, then name it</h2>
   <p class="key">Three moments from Siegel’s books, told as if they were yours. Sift each one into the bowls. Some pieces are tangled.</p>
   <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
   enter() { pileState({ pieces: [], st: { ayaw: 0.3, el: 0.6 } }); },
@@ -1138,8 +1165,8 @@ const BACK = [
   'You snapped. That came from the pile: feelings you haven’t noticed can drive things you wouldn’t choose if you had.',
   'You asked for a minute. That’s SIFT: a little space to sort what’s inside before you choose what to say.'
 ];
-S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
-  html: () => `<h2>Now you can sift a moment</h2>
+S.push({ id: 'end', part: 3, name: 'What you know now', next: null, gate: false,
+  html: () => `${ptag(3)}<h2>Now you can sift a moment</h2>
   <div class="aha"><b>Back to 6:15</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}“Fine” was one word. Under it: three sensations, three images, five feelings and three thoughts.</p>${myStory ? `<p class="framed" style="margin:8px 0 0">${esc(myStory)}</p>` : ''}</div>
   <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: what does SIFT stand for, and what does naming do?</p>
    <textarea class="say" id="say" aria-label="Your answer"></textarea>
@@ -1155,11 +1182,15 @@ S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
    <li>The four shape each other, and together they make your state of mind.</li>
    <li>Name it to tame it, so you can frame it: words calm a feeling, and a story helps it make sense.</li>
    <li>Naming is integration too: it links the words of your left side with the feeling of your right side, and puts the feeling into a story. That’s why it calms.</li></ul>
-  <div class="aha"><b>Your challenge this week</b><p>Once a day, close your eyes and SIFT. What am I sensing in my body? What images are here? What feelings? What thoughts? You don’t need words for all of it: noticing is what counts. Later, writing it down can take it deeper. And on a car ride with family, take turns: one sensation, one image, one feeling and one thought each.</p></div>
+  <div class="aha"><b>Your challenge this week</b><p>Once a day, close your eyes and SIFT. What am I sensing in my body? What images are here? What feelings? What thoughts? You don’t need words for all of it: noticing is what counts.</p><p>Later, writing it down can take it deeper. And on a car ride with family, take turns: one sensation, one image, one feeling and one thought each.</p></div>
   <p class="bridge">One feeling in the pile was way bigger than the moment. Where did it come from?</p>
-  <div class="go2"><a class="btn" href="09-memory.html" data-turn="next" data-num="9" data-title="Memory and Your Story">Next: Chapter 9 ${ARROW}</a></div>
+  <div class="stop">
+   ${ptag(3, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="09-memory.html" data-turn="next" data-num="9" data-title="Memory and Your Story">Next: Chapter 9 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
   <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch8" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
-  enter() { pileState({ named: 1, st: { lift: 1, ayaw: 0.3, el: 0.5 } }); const h = pc('f1'); h.glow = 1; h.lab = 1; later(() => caption('Calm now. And still the biggest bead in the bowl.', 4200), 600); },
+  enter() { pileState({ named: 1, st: { lift: 1, ayaw: 0.3, el: 0.5 } }); const h = pc('f1'); h.glow = 1; h.lab = 1; later(() => caption('Calm now. And still the biggest bead in the bowl.', 4200), 600); BK && BK.finish(3); },
   bind() {
     $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: SIFT is checking your Sensations, Images, Feelings and Thoughts. Naming a feeling helps calm it, and putting the pieces into a story helps the moment make sense. How close was yours?'; reveal($('#cFb')); };
     $('#again').onclick = () => { for (const key in done) delete done[key]; sceneChoice = -1; myStory = ''; go(0); };
@@ -1167,6 +1198,8 @@ S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
 
 /* ---------- moving between screens ---------- */
 dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; S.forEach((s, i) => { if (PART_START[s.part] === undefined) PART_START[s.part] = i; });
+let partNow = 0;
 function pass() { done[S[cur].id] = true; gate(); }
 function gate() {
   const s = S[cur], ok = done[s.id] || !s.gate;
@@ -1177,6 +1210,7 @@ function gate() {
 function go(i) {
   const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
   cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, PARTS); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
   screenEl.innerHTML = s.html(); s.enter && s.enter(); if (X.ready && X.pieceSnap) X.pieceSnap(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
   [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
   $('#stripName').textContent = s.name;
@@ -1203,7 +1237,17 @@ function loop(now) {
 
 /* ---------- start ---------- */
 sceneEl.classList.add('no3d');
-go(0); placeOverlays(); requestAnimationFrame(loop);
+{ /* open where the reader left off, if they chose Continue; the Steps list and #s= links (jump.js) */
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = Object.keys(PART_START).every((n) => finished.includes(+n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));
+}
+placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(placeOverlays).observe(sceneEl);
 start3D().then((ok) => {
   if (ok) { sceneEl.classList.remove('no3d'); X.layout(); if (X.snap) X.snap(); }

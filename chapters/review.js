@@ -8,7 +8,7 @@
    data-ch    this chapter's number
    data-skip  the chapter(s) its own quick check already asks about (comma-separated), so it won't repeat them
    It finds the quick check by its heading (an h2, or a .try's <b>, whose text starts "Quick check") and puts the
-   box right after the quick check's .try. If that .try is hidden (Chapter 1), the box hides with it.
+   box right after the quick check's .try. If that .try is hidden, the box hides with it.
    Chapter 0 has no quick check; Chapter 13's quick check already mixes every Part 1 chapter, so it's off there.
 
    WHICH CHAPTER: any earlier chapter in the bank, except data-skip. Part 1 (0 to 12) counts as read, because it's

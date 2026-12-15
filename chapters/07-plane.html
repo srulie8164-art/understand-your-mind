@@ -14,6 +14,7 @@
 #labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .lab{position:absolute;left:0;top:0;display:none;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:4px 10px;white-space:nowrap;pointer-events:none}
 .lab.pk{pointer-events:auto;cursor:pointer;font:700 14px/1.2 var(--tf);border-color:var(--clay);color:var(--ink);min-height:30px}
+.lab.pk::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}  /* a 44px tap area; the label keeps its size */
 .lab.pk:hover{box-shadow:0 0 0 2px var(--clay)}
 .lab.pk.lit{background:var(--clay);color:#F6F1E7}
 .lab.pk.soft{border-style:dashed;color:var(--soft);font-weight:400}
@@ -49,7 +50,7 @@
 .flat .fi{cursor:pointer}
 .no3d .flat{display:grid}
 .no3d canvas,.no3d #labels,.no3d #reset{display:none}
-.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
 .layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
 .layer .lb i{width:8px;border-radius:2px;background:var(--line)}
 .layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
@@ -76,12 +77,12 @@
 .srow:last-of-type{border-bottom:0}
 .srow p{margin:0!important}
 .srow .pair{display:flex;flex-wrap:wrap;gap:6px}
-.srow .opt,.chips .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
 .srow.done p{color:var(--head);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .chips .opt.right{background:var(--panel)}
 .seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
-.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:42px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:44px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
 .seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
 .evs{list-style:none;padding:0;margin:4px 0 12px;display:grid;gap:6px}
 .evs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;font-size:16px;opacity:.3;transition:opacity .4s}
@@ -110,6 +111,7 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
 .deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
 .deep p{font-size:16px}
 .deep p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.foot #back{min-width:44px;min-height:44px}
 </style>
 </head>
 <body class="lesson full">
@@ -154,6 +156,7 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 7: The Plane of Possibility =================
    One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
@@ -163,6 +166,20 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
    positions and comparisons (flat or raised, high and narrow or low and broad), never amounts. */
 const $ = (s, r = document) => r.querySelector(s);
 /* Go deeper boxes (review Fix 9), as in Chapter 11: an optional label names what's inside */
+const PARTS = 3;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${PARTS}${fin ? ', finished' : ''}</p>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>';
+/* a stop screen: the last screen of a part (style.css: .stop); st() sets the picture */
+const stopScreen = (n, recap, st) => ({ id: 'stop' + n, part: n, name: 'Stop here?', next: null, gate: false, stop: n,
+  html: () => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   ${MARK}
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { st(); BK && BK.finish(n, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
 const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
 function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -501,6 +518,7 @@ let onTurn = null;
 
 /* ================= the lesson ================= */
 const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
 const done = {};
 let sceneChoice = -1; /* what the reader chose at 3:30; kept only while the page is open */
 const CHOICES = ['Write back: “What did I do?”', 'Push through and work faster', 'Stop and ask: what is this heaviness about?'];
@@ -571,8 +589,8 @@ function chips(el, list, onAllRight) {
 const S = [];
 
 /* Quick check on Chapter 6, and the two things a new reader needs (PG-0760..0763, MT-0011) */
-S.push({ id: 'check', name: 'Quick check', next: '3:30', gate: true,
-  html: () => `<h2>Quick check: Chapter 6</h2>
+S.push({ id: 'check', part: 1, name: 'Quick check', next: '3:30', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check: Chapter 6</h2>
   <p class="key">Before the afternoon, one question about the wheel.</p>
   <div class="try" id="q"></div>
   <div class="newhere"><b>Starting here? Two things you need</b>
@@ -598,8 +616,8 @@ function playScene(onEnd) {
   }, 700 + i * 3300));
   later(() => { caption('Same email. Same text. Same joke. Different thoughts.', 6000, true); onEnd && onEnd(); }, RM ? 300 : 700 + 3 * 3300);
 }
-S.push({ id: 'scene', name: '3:30', next: 'The gist', gate: true,
-  html: () => `<h2>3:30</h2>
+S.push({ id: 'scene', part: 1, name: '3:30', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>3:30</h2>
   <p>Back at your desk. Lunch still stings: tonight’s plans fell through, and the argument didn’t help. A heaviness hangs on.</p>
   <p>Here is the same afternoon twice. On the left, the one you’re having. On the right, the one you’d have had if lunch had gone fine. The same three things happen in both.</p>
   <ol class="evs" id="evs">${EVENTS.map((e, i) => `<li><b>${e.at}</b><span>${e.t}<em>Left: ${HEAVY[i].full} · Right: ${CALM[i].t}</em></span></li>`).join('')}</ol>
@@ -614,8 +632,8 @@ S.push({ id: 'scene', name: '3:30', next: 'The gist', gate: true,
   } });
 
 /* Layer 1, the gist: start from what everyone knows (DM-1105, DM-1106, MT-0695, AW-0190, PG-0866) */
-S.push({ id: 'gist', name: 'The gist', next: 'Extra: guess my word', gate: true,
-  html: () => `${layer(1)}<h2>Everyone knows this one</h2>
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'Extra: guess my word', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>Everyone knows this one</h2>
   <p class="key">A bad mood makes bad thoughts come easier.</p>
   <p>Nothing about the email changed between your two afternoons. What changed was you: the heavy mood was there before the email arrived.</p>
   <p>Siegel’s whole idea fits in one sentence:</p>
@@ -637,8 +655,8 @@ function scatterWords() {
   let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   return ANYWORDS.map((t, i) => { const a = rnd() * Math.PI * 2, r = 4 + rnd() * 11; return { id: 'g' + i, t, x: Math.cos(a) * r, z: Math.sin(a) * r * 0.8, y: 0.7 + rnd() * 1.4 }; });
 }
-S.push({ id: 'word', name: 'Extra: guess my word', next: 'The shape', gate: false,
-  html: () => `${layer(1, 'Extra')}<h2>Extra: Guess my word</h2>
+S.push({ id: 'word', part: 1, name: 'Extra: guess my word', next: 'The shape', gate: false,
+  html: () => `${ptag(1)}${layer(1, 'Extra')}<h2>Extra: Guess my word</h2>
   <p class="key">Probability means how likely something is. Siegel uses a word game to make it easy to feel.</p>
   <div class="try"><b>1. Any word could come</b><p>Before Siegel says his next word, almost any word could be next: about a million of them. Each one has about a one-in-a-million chance.</p>
    <div class="row" style="margin-top:6px"><button type="button" class="btn" id="hint1">Now give me a hint</button></div></div>
@@ -664,8 +682,8 @@ S.push({ id: 'word', name: 'Extra: guess my word', next: 'The shape', gate: fals
   } });
 
 /* Layer 2, the shape: the whole landscape in one paragraph (PG-0866..0869, PG-0855, PG-0877, PG-0871, PG-0878, CC-0305, AW-0703, AW-0687, PG-0857, PG-0880) */
-S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
-  html: () => `${layer(2)}<h2>A landscape of your mind</h2>
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>A landscape of your mind</h2>
   <p class="key">Siegel draws the mind as a landscape. Height means one thing: how likely something is to show up in your mind.</p>
   <div class="shape">
    <p><b style="display:inline;font:inherit;font-weight:700">Peaks</b> are single thoughts, images, feelings or memories. At the top, they’re actually here.</p>
@@ -679,7 +697,7 @@ S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
    <div id="m" hidden></div></div>
   <div class="aha" id="got" hidden><b>I had no idea</b><p>Moods are harder to notice than thoughts. A thought stands out like a peak. The mood under it is low and spread out, and it can shape which thoughts come without your noticing it at all.</p></div>
   <p class="small" id="why" hidden>Why a landscape? Siegel borrowed the idea from physics, where the tiniest bits of energy are described by how likely they are. He offers it as a working idea, a starting point, not a final answer.</p>
-  <p class="small" id="stop" hidden>Only need the gist today? <button type="button" class="link" id="skip" style="padding:0;min-height:0">Jump to the wrap-up</button>. The five steps ahead are Layer 3: they go deeper, one idea at a time.</p>`,
+  <p class="small" id="stop" hidden>Only need the gist today? <button type="button" class="link" id="skip" style="padding-left:0">Jump to the wrap-up</button>. The five steps ahead are Layer 3: they go deeper, one idea at a time.</p>`,
   enter() { landState({ ph: HIGH, fog: 1, ruler: 1, ayaw: 0.5, el: 0.5, peaks: heavyPeaks() }); },
   bind() {
     const mark = checks($('#ck'), 3, () => { ['#got', '#why', '#stop'].forEach((s) => ($(s).hidden = false)); pass(); later(() => reveal($('#got')), 200); });
@@ -702,9 +720,13 @@ S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
     $('#skip').onclick = () => go(S.length - 1);
   } });
 
+/* Stop screen, part 1 */
+S.push(stopScreen(1, 'A mood is raised ground that makes certain thoughts pop up more easily. Height means how likely something is to show up.',
+  () => landState({ ph: HIGH, fog: 1, ruler: 1, ayaw: 0.5, el: 0.5, peaks: heavyPeaks() })));
+
 /* Layer 3, step 1: a peak (PG-0869, AW-0664, AW-0681, DM3S-0037, PG-0855) */
-S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
-  html: () => `${layer(3, 'Step 1 of 5')}<h2>A peak is one thought, here for certain</h2>
+S.push({ id: 's1', part: 2, name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 5')}<h2>A peak is one thought, here for certain</h2>
   <p class="key">A peak is one specific thing in your mind right now: a thought, an image, a feeling or a memory.</p>
   <p>It reaches the very top of the landscape. For that moment it’s certain: 100 percent. It isn’t a maybe any more. It’s actually here.</p>
   <div class="try"><b>Watch one become certain</b><p>Tap a peak, in the picture or here.</p>
@@ -733,8 +755,8 @@ S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
   } });
 
 /* Layer 3, step 2: a plateau (PG-0868, PG-0866, AW-0683, AW-0686, MT-0688, PG-0882, DM-1106, MT-0695, CC-0305) */
-S.push({ id: 's2', name: 'Step 2', next: 'Extra: ballroom or freeform', gate: true,
-  html: () => `${layer(3, 'Step 2 of 5')}<h2>A plateau is a mood</h2>
+S.push({ id: 's2', part: 2, name: 'Step 2', next: 'Extra: ballroom or freeform', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 5')}<h2>A plateau is a mood</h2>
   <p class="key">A plateau is a mood or state of mind. It makes certain peaks more likely.</p>
   <p>Siegel’s plateaus also include intentions, attitudes and motivations. Each one raises the odds of a related set of thoughts and feelings.</p>
   <div class="try"><b>Try it</b>
@@ -776,8 +798,8 @@ const DANCE = {
   free: { ph: 1.4, pr: 8.6, label: 'Freeform dancing', say: 'Freeform: a lower, broader plateau. Ballet, jazz, hip hop, anything might come.', peaks: [{ id: 'f1', t: 'Ballet', x: -5, z: -2.4 }, { id: 'f2', t: 'Jazz', x: 4.4, z: -3.4 }, { id: 'f3', t: 'Hip hop', x: -2.6, z: 4.4 }, { id: 'f4', t: 'Anything', x: 5.2, z: 3.2 }] },
   tennis: { ph: 2.8, pr: 4.6, label: 'Getting ready for tennis', say: 'Getting ready for tennis: you’re in a tennis state. You know what to wear and how to act.', peaks: [{ id: 't1', t: 'What to wear', x: -1.6, z: -1 }, { id: 't2', t: 'How to act on the court', x: 1.8, z: 1.4 }] }
 };
-S.push({ id: 'dance', name: 'Extra: ballroom or freeform', next: 'Step 3', gate: false,
-  html: () => `${layer(3, 'Extra')}<h2>Extra: Ballroom or freeform</h2>
+S.push({ id: 'dance', part: 2, name: 'Extra: ballroom or freeform', next: 'Step 3', gate: false,
+  html: () => `${ptag(2)}${layer(3, 'Extra')}<h2>Extra: Ballroom or freeform</h2>
   <p class="key">Plateaus aren’t bad. They come in different heights and widths.</p>
   <p>Siegel ballroom dances, and he uses dancing to show this.</p>
   <div class="try"><b>Pick a plateau</b>
@@ -803,8 +825,8 @@ S.push({ id: 'dance', name: 'Extra: ballroom or freeform', next: 'Step 3', gate:
   } });
 
 /* Layer 3, step 3: the plane, and the hub (PG-0867, PG-0851, PG-0877, AW-0712, AW-0713, DM3S-0050, PG-0869, AW-0693, PG-0880) */
-S.push({ id: 's3', name: 'Step 3', next: 'Extra: what people find', gate: true,
-  html: () => `${layer(3, 'Step 3 of 5')}<h2>The plane is open possibility</h2>
+S.push({ id: 's3', part: 2, name: 'Step 3', next: 'Extra: what people find', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 3 of 5')}<h2>The plane is open possibility</h2>
   <p class="key">Under every plateau lies the plane: open possibility, where anything could come.</p>
   <p>Nothing has been picked yet down here. That’s why it’s so wide.</p>
   <div class="try"><b>Try it</b>
@@ -839,8 +861,8 @@ S.push({ id: 's3', name: 'Step 3', next: 'Extra: what people find', gate: true,
 
 /* Extra: what people find on the plane (AW-0711, MT-0705, TTP-0033, CC-0300, ATP-0010, CC-0314) */
 const FOUND = ['open', 'vast', 'peaceful', 'clear', 'spacious', 'at ease', 'time disappearing', 'love', 'joy', 'God', 'infinite', 'empty and full at once', 'wide-open sky', 'deep ocean'];
-S.push({ id: 'wall', name: 'Extra: what people find', next: 'Step 4', gate: false,
-  html: () => `${layer(3, 'Extra')}<h2>Extra: What people find on the plane</h2>
+S.push({ id: 'wall', part: 2, name: 'Extra: what people find', next: 'Step 4', gate: false,
+  html: () => `${ptag(2)}${layer(3, 'Extra')}<h2>Extra: What people find on the plane</h2>
   <p class="key">Siegel has asked a great many people what the hub feels like. Their answers sound alike.</p>
   <p>By his count, around 65,000 people have done the Wheel practice with him, across many languages and cultures. And people described these things before he ever wrote about them.</p>
   <div class="try"><b>Set their words on the plane around you</b><div class="chips" id="fw">${FOUND.map((w, i) => `<button type="button" class="opt" data-i="${i}">${w}</button>`).join('')}</div><p class="fb" id="ffb" role="status"></p></div>
@@ -858,10 +880,10 @@ S.push({ id: 'wall', name: 'Extra: what people find', next: 'Step 4', gate: fals
 
 /* Layer 3, step 4: name the peaks (PG-0871..0876, MT-0690, MT-0691) */
 const FEEL = ['Sad', 'Disappointed', 'Worried', 'Hurt', 'Helpless'];
-S.push({ id: 's4', name: 'Step 4', next: 'Step 5', gate: true,
-  html: () => `${layer(3, 'Step 4 of 5')}<h2>Name the peaks</h2>
+S.push({ id: 's4', part: 2, name: 'Step 4', next: 'Step 5', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 4 of 5')}<h2>Name the peaks</h2>
   <p class="key">Naming the peaks softens them, and the plateau comes down.</p>
-  <div class="aha"><b>Siegel tried it himself</b><p>While writing, Siegel noticed a heavy, despairing mood. He went looking for the peaks and found images: a friend whose father had just died, his own father, who was ill, and distress about a disaster in the news. He put them into words: “I am sad. I feel helpless.” The peaks softened, the plateau lowered, and within moments he dropped toward the open plane and felt vastness and freedom.</p></div>
+  <div class="aha"><b>Siegel tried it himself</b><p>While writing, Siegel noticed a heavy, despairing mood. He went looking for the peaks and found images: a friend whose father had just died, his own father, who was ill, and distress about a disaster in the news.</p><p>He put them into words: “I am sad. I feel helpless.” The peaks softened, the plateau lowered, and within moments he dropped toward the open plane and felt vastness and freedom.</p></div>
   <p>His steps:</p>
   <ol class="steps4"><li>Notice the plateau, and get curious: what’s it about?</li><li>Look for the specific peaks.</li><li>Name them.</li><li>Let them soften, and drop to the plane.</li></ol>
   <div class="try"><b>Now you, at 3:30</b>
@@ -902,8 +924,8 @@ S.push({ id: 's4', name: 'Step 4', next: 'Step 5', gate: true,
   } });
 
 /* Layer 3, step 5: health is moving easily (PG-0878, MT-0689, CC-0511, AW-0708, AW-0744, AW-0691, PG-0877) */
-S.push({ id: 's5', name: 'Step 5', next: 'The challenge', gate: true,
-  html: () => `${layer(3, 'Step 5 of 5')}<h2>Health is moving easily</h2>
+S.push({ id: 's5', part: 2, name: 'Step 5', next: 'Stop here?', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 5 of 5')}<h2>Health is moving easily</h2>
   <p class="key">Peaks and plateaus aren’t the problem. Getting stuck is. Health is moving easily between plane, plateau and peak.</p>
   <p>Siegel suggests this easy movement may be how mental health works. It’s integration again, from Chapter 1: three different things, kept different and linked.</p>
   <div class="try"><b>Move freely</b>
@@ -933,6 +955,10 @@ S.push({ id: 's5', name: 'Step 5', next: 'The challenge', gate: true,
     document.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => { const k = +b.dataset.m; fb.textContent = MOVES[k](); dirty(); X.layout(); mark(k); reveal(fb); }));
   } });
 
+/* Stop screen, part 2 */
+S.push(stopScreen(2, 'Peaks, plateaus and the plane. Name the peaks, and the plateau comes down. Health is moving easily between them.',
+  () => landState({ ph: 0, pr: WIDE, fog: 0, ruler: 1, ayaw: 0.45, el: 0.5 })));
+
 /* The challenge: build a mood's plateau and peaks, then bring it down step by step.
    Every mood, peak and answer is one the books give (MT-0695, DM-1106, CC-0303, AW-0691, TTP-0051, TTP-0052, AW-0694, CC-0299, PG-0871..0876). */
 const STEPS = ['Notice the mood, and ask what it’s about', 'Look for the specific peaks', 'Name them', 'Let them soften, and drop to the plane'];
@@ -955,8 +981,8 @@ const CH = [
     names: 'I am sad. I feel helpless.', tag: 'sad, helpless', ok: 'The peaks softened, the plateau lowered, and within moments he dropped toward the open plane and felt vastness and freedom.' }
 ];
 const SLOTS = [[-2.4, -1.3], [2.4, 0.4], [-0.4, 2.5], [1.4, -2.8]];
-S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
-  html: () => `${layer(3, 'Challenge')}<h2>Challenge: build it, then bring it down</h2>
+S.push({ id: 'challenge', part: 3, name: 'Challenge', next: 'Wrap up', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Challenge')}<h2>Challenge: build it, then bring it down</h2>
   <p class="key">Five moods from Siegel’s books. Build each one’s plateau and peaks. Then bring it down to the plane, step by step, if it needs it.</p>
   <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
   enter() { landState({ ph: 0, fog: 0, ruler: 1, ayaw: 0.45, el: 0.5 }); },
@@ -1015,8 +1041,8 @@ const BACK = [
   'You chose to push through. The plateau came along with you, quietly shaping which thoughts could show up.',
   'You chose to stop and ask what the heaviness was about. That’s Siegel’s first step: notice the plateau, and get curious.'
 ];
-S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
-  html: () => `<h2>Now you know the landscape</h2>
+S.push({ id: 'end', part: 3, name: 'What you know now', next: null, gate: false,
+  html: () => `${ptag(3)}<h2>Now you know the landscape</h2>
   <div class="aha"><b>Back to 3:30</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}The email didn’t change between your two afternoons. The ground under it did.</p></div>
   <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: what’s the difference between a plateau and a peak?</p>
    <textarea class="say" id="say" aria-label="Your answer"></textarea>
@@ -1032,9 +1058,13 @@ S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
    <li>Health is moving easily between plane, plateau and peak. Getting stuck is the problem.</li></ul>
   <div class="aha"><b>Your challenge this week</b><p>When a mood hangs on, try Siegel’s four steps: notice it and ask what it’s about, look for the peaks, name them, and let them soften. And once a day, simply ask: what plateau am I on right now?</p></div>
   <p class="bridge">Naming helps. But how do you know what’s in there to name?</p>
-  <div class="go2"><a class="btn" href="08-sift.html" data-turn="next" data-num="8" data-title="SIFT: Name It to Tame It">Next: Chapter 8 ${ARROW}</a></div>
+  <div class="stop">
+   ${ptag(3, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="08-sift.html" data-turn="next" data-num="8" data-title="SIFT: Name It to Tame It">Next: Chapter 8 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
   <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch7" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
-  enter() { landState({ ph: 1.2, fog: 0, ruler: 1, platLabel: '', ayaw: 0.5, el: 0.42, peaks: heavyPeaks({ S: 1 }) }); HEAVY.forEach((h) => { const p = peakBy(h.id); if (p) p.t = h.t; }); },
+  enter() { landState({ ph: 1.2, fog: 0, ruler: 1, platLabel: '', ayaw: 0.5, el: 0.42, peaks: heavyPeaks({ S: 1 }) }); HEAVY.forEach((h) => { const p = peakBy(h.id); if (p) p.t = h.t; }); BK && BK.finish(3); },
   bind() {
     $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: a peak is one specific thought, image, feeling or memory, here for certain. A plateau is a mood or state of mind: raised ground that makes certain peaks more likely. How close was yours?'; reveal($('#cFb')); };
     $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); };
@@ -1042,6 +1072,8 @@ S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
 
 /* ---------- moving between screens ---------- */
 dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; S.forEach((s, i) => { if (PART_START[s.part] === undefined) PART_START[s.part] = i; });
+let partNow = 0;
 function pass() { done[S[cur].id] = true; gate(); }
 function gate() {
   const s = S[cur], ok = done[s.id] || !s.gate;
@@ -1052,6 +1084,7 @@ function gate() {
 function go(i) {
   const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
   cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, PARTS); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
   screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
   [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
   $('#stripName').textContent = s.name;
@@ -1078,7 +1111,17 @@ function loop(now) {
 
 /* ---------- start ---------- */
 sceneEl.classList.add('no3d');
-go(0); placeOverlays(); requestAnimationFrame(loop);
+{ /* open where the reader left off, if they chose Continue; the Steps list and #s= links (jump.js) */
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = Object.keys(PART_START).every((n) => finished.includes(+n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));
+}
+placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(placeOverlays).observe(sceneEl);
 start3D().then((ok) => {
   if (ok) { sceneEl.classList.remove('no3d'); X.layout(); if (X.snap) X.snap(); }

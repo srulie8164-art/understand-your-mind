@@ -36,7 +36,7 @@
 .cap b{color:var(--head)}
 .cap.big{font:700 clamp(18px,2.2vw,21px)/1.35 var(--hf);color:var(--head)}
 .cap.their{border-color:var(--clay)}
-.key3{position:absolute;z-index:2;margin:0;display:flex;gap:10px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font:700 13px/1.2 var(--tf);color:var(--ink);pointer-events:none}
+.key3{position:absolute;z-index:2;margin:0;display:flex;gap:10px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font:700 14px/1.2 var(--tf);color:var(--ink);pointer-events:none}
 .key3 span{display:inline-flex;align-items:center;gap:5px}.key3 i{width:14px;height:4px;border-radius:2px;display:inline-block}
 .hint{position:absolute;z-index:2;margin:0;font-size:14px;color:var(--soft);transition:opacity .6s;pointer-events:none;background:var(--paper);border-radius:999px;padding:2px 10px}
 .flat{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;padding:60px 12px 12px;gap:6px}
@@ -44,7 +44,7 @@
 .flat svg{width:min(100%,600px);height:min(100%,420px)}
 .no3d .flat{display:grid}
 .no3d canvas,.no3d #labels,.no3d #reset{display:none}
-.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
 .layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
 .layer .lb i{width:8px;border-radius:2px;background:var(--line)}
 .layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
@@ -67,13 +67,13 @@
 .srow:last-of-type{border-bottom:0}
 .srow p{margin:0!important}
 .srow .pair{display:flex;flex-wrap:wrap;gap:6px}
-.srow .opt,.chips .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
 .srow.done p{color:var(--head);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .chips .opt.right{background:var(--panel)}
 .chips .opt.picked{background:var(--panel);border-color:var(--head)}
 .seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
-.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:42px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:44px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
 .seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
 .said{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
 .said span{display:block;font:400 15px/1.4 var(--tf);color:var(--soft);margin-bottom:2px}
@@ -103,17 +103,17 @@
 .order .opt b{font:700 15px var(--tf);color:var(--claytext);min-width:1.4em;display:inline-block}
 .timebar{position:relative;height:34px;border:1.5px solid var(--line);border-radius:10px;margin:8px 0 4px;overflow:hidden}
 .timebar i{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--panel)}
-.timebar span{position:absolute;top:50%;transform:translateY(-50%);font:700 12px/1.1 var(--tf);color:var(--soft);padding:0 6px;white-space:nowrap}
+.timebar span{position:absolute;top:50%;transform:translateY(-50%);font:700 14px/1.1 var(--tf);color:var(--soft);padding:0 6px;white-space:nowrap}
 .timebar .mk{position:absolute;top:0;bottom:0;width:3px;background:var(--clay)}
 .round{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.round span{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font:700 12px var(--tf);color:var(--soft)}
+.round span{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font:700 14px var(--tf);color:var(--soft)}
 .round span.hit{background:var(--band);color:#F6F1E7;box-shadow:none}
 .round span.fix{background:var(--panel);color:var(--head);box-shadow:inset 0 0 0 2px var(--head)}
 .lineset{display:grid;gap:8px;margin:8px 0}
 .lineset .opt{font-weight:400;text-align:left}
 .lineset .opt.tie{border-color:var(--head);background:var(--panel)}
 .lineset .opt.snap{border-color:var(--clay)}
-.lineset .opt small{display:block;font:700 12px var(--tf);color:var(--soft);margin-bottom:2px}
+.lineset .opt small{display:block;font:700 14px var(--tf);color:var(--soft);margin-bottom:2px}
 .slow{margin-top:6px}
 .slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
 .slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
@@ -121,6 +121,8 @@
 .pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
 @media (min-width:861px){.no3d .cap{top:auto!important;bottom:18px!important}}
 @media (prefers-reduced-motion:reduce){.cap{transition:none}.lines p{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}}
+.foot #back{min-width:44px;min-height:44px}
+.full .scene:has(.panel.tall) #key{visibility:hidden}  /* while the sheet is tall, the band shows the model itself; the key is back at half */
 </style>
 </head>
 <body class="lesson full">
@@ -174,6 +176,7 @@
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 10: Feeling Felt, and Rupture and Repair =================
    One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
@@ -646,6 +649,7 @@ function turned() { X.turned = true; $('#hint').style.opacity = 0; onTurn && onT
 
 /* ================= the lesson ================= */
 const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
 const done = {};
 let firstWords = -1; /* what the reader chose at 8:20; kept only while the page is open */
 const FIRST = ['“Let’s just forget it, OK?”', '“You know, you hurt my feelings too.”', '“I’m sorry I snapped. Can we make up?”', 'Say nothing. Just tuck them in.'];
@@ -656,6 +660,20 @@ function laterRT(fn, ms) { const t = setTimeout(fn, ms); timers.push(t); return 
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 let resetTo = null;
 $('#reset').onclick = () => { if (resetTo) resetTo(); };
+const PARTS = 4;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${PARTS}${fin ? ', finished' : ''}</p>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>';
+/* a stop screen: the last screen of a part (style.css: .stop); st() sets the picture */
+const stopScreen = (n, recap, st) => ({ id: 'stop' + n, part: n, name: 'Stop here?', next: null, gate: false, stop: n,
+  html: () => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   ${MARK}
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { st(); BK && BK.finish(n, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
 const LAYER = ['The gist', 'The shape', 'The real thing'];
 const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
 const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
@@ -723,14 +741,15 @@ const got = () => { const g = $('#got'); if (!g) return; g.hidden = false; later
 const S = [];
 
 /* Quick check on Chapter 9, and the three things a new reader needs (WBC-0208, DM3S-0067, MT-0011, DM-1835, PG-0083, WB2-0002) */
-S.push({ id: 'check', name: 'Quick check', next: '8:20', gate: true,
-  html: () => `<h2>Quick check: Chapter 9</h2>
+S.push({ id: 'check', part: 1, name: 'Quick check', next: '8:20', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check: Chapter 9</h2>
   <p class="key">Before you go back in, one question about 8:00.</p>
   <div class="try" id="q"></div>
   <div class="newhere"><b>Starting here? Three things you need</b>
    <p><b>The day so far.</b> You’re the main character. This morning you shouted on the school run. At lunch you and your partner argued. At 6:15 you said “Fine” when you weren’t. At 8:00 your child wanted your partner to read tonight, not you. It stung, and you snapped: “Fine. Go ask them, then.” Then you walked out to the hall.</p>
    <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
-   <p><b>Two ideas from earlier.</b> In Chapter 3, your fist was a model of the brain. Under stress you can “flip your lid”: the thinking front of the brain goes offline, and nine of its jobs, drawn as lamps on your fingertips, can stop working. In Chapter 5, you saw that people connect through words and, at the same time, through tone, face and touch.</p>
+   <p><b>Two ideas from earlier.</b> In Chapter 3, your fist was a model of the brain. Under stress you can “flip your lid”: the thinking front of the brain goes offline, and nine of its jobs, drawn as lamps on your fingertips, can stop working.</p>
+   <p>In Chapter 5, you saw that people connect through words and, at the same time, through tone, face and touch.</p>
    <p class="small" style="margin:0">New words? Tap <b>Words</b> at the top right of the picture, any time.</p></div>
   <p><a class="link" href="09-memory.html" data-turn="prev" data-num="9" data-title="Memory and Your Story">Back to Chapter 9</a></p>`,
   enter() { stage({ cam: 'room', you: 'hall', th: 'snapped', child: { turn: 0.7 }, their: 'The books say that when a parent’s anger breaks the connection, a child often feels shame and turns away.' }); },
@@ -740,8 +759,8 @@ S.push({ id: 'check', name: 'Quick check', next: '8:20', gate: true,
     ['Nothing: feelings are random', 'Not quite. Chapter 9 said a reaction that doesn’t fit is a cue to look deeper. Try again.']], () => pass()); } });
 
 /* The scene: 8:20 (written for the book; the four openers are ones the books discuss: PIO-0741, PIO-0757, PIO-0777, PG-0691) */
-S.push({ id: 'scene', name: '8:20', next: 'The gist', gate: true,
-  html: () => `<h2>8:20</h2>
+S.push({ id: 'scene', part: 1, name: '8:20', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>8:20</h2>
   <p>Your partner has finished the story. The house is quiet. You’ve been standing in the hall since 8:00.</p>
   <div class="try" id="pl"><b>Play the moment</b><div class="row" style="margin-top:6px"><button type="button" class="btn" id="play">Play</button></div></div>
   <div class="lines" id="ln" hidden>
@@ -768,8 +787,8 @@ S.push({ id: 'scene', name: '8:20', next: 'The gist', gate: true,
   } });
 
 /* Layer 1, the gist: start from what everyone knows (BS-0608..0610, PIO-0391..0393, PIO-0699, PSU-0047, PG-0587, PG-0704, DM-1836, PIO-0741, CC-0144) */
-S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
-  html: () => `${layer(1)}<h2>Everyone knows this one</h2>
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>Everyone knows this one</h2>
   <p class="key">Think of someone you feel safe with. What do they do?</p>
   <div class="try"><p id="lin">This takes about twenty seconds. One line at a time will appear. Let each one sink in before the next comes.</p>
    <div class="row"><button type="button" class="btn" id="lgo">Start</button><button type="button" class="link" id="lskip" hidden>Skip the pauses</button></div>
@@ -817,8 +836,8 @@ S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
   } });
 
 /* Layer 2, the shape (MT-0217, BS-0821, PIO-0390, PIO-0698, PG-0704, PIO-0743, PG-0705, PG-0706, CC-0144, PSU-0032) */
-S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
-  html: () => `${layer(2)}<h2>The shape of it</h2>
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape of it</h2>
   <p class="key">Feeling felt, again and again, builds a secure bond. Ruptures break it; repair mends it.</p>
   <div class="shape"><p>When someone takes you into their mind, you feel felt. Siegel names its parts: being present, tuning in, letting your feelings move them, and the trust that grows from that. When this happens again and again, a child feels seen, safe and soothed, and those three add up to secure.</p>
    <p>A rupture is a break in that connection, and it happens in every close relationship. Repair mends it: calm down first, then own your part and reach out. Shame, pride and blaming get in the way. Mended well, people often end up closer than before.</p></div>
@@ -844,9 +863,13 @@ S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
       ['Threads tied again, with a knot', 2, 'Yes: a repair.', 'Not that one. Try again.']], ['Feeling felt', 'A rupture', 'A repair'], () => pass());
   } });
 
+/* Stop screen, part 1 */
+S.push(stopScreen(1, 'Feeling felt, again and again, builds a secure bond. Ruptures break it; repair mends it.',
+  () => stage({ cam: 'room', you: 'bed', th: 'none', their: 'From here, a repair looks like the person who snapped coming back, and getting down to your level.' })));
+
 /* Step 1: the four S's, and the Chapter 3 callback (PIO-0390..0394, BS-0607..0611, PSU-0026, PSU-0030, PSU-0032, PG-0803, DM3S-0263, PIO-0389, BS-0612, DM3S-0157) */
-S.push({ id: 's1', name: 'Seen, safe, soothed', next: 'Step 2', gate: true,
-  html: () => `${layer(3, 'step 1 of 6')}<h2>Seen, safe, soothed: secure</h2>
+S.push({ id: 's1', part: 2, name: 'Seen, safe, soothed', next: 'Step 2', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 1 of 6')}<h2>Seen, safe, soothed: secure</h2>
   <p class="key">When a child feels seen, safe and soothed, again and again, those add up to secure.</p>
   <p>That’s how Siegel and his co-authors sum up about fifty years of attachment research. <b>Attachment</b> means the bond a child forms with the people who care for them.</p>
   <div class="try"><b>Tie the threads</b><p>Tap each one.</p><div class="row" id="tie"><button type="button" class="btn ghost" data-i="0">Seen</button><button type="button" class="btn ghost" data-i="1">Safe</button><button type="button" class="btn ghost" data-i="2">Soothed</button></div><p class="fb" id="tieFb" role="status"></p></div>
@@ -884,8 +907,8 @@ S.push({ id: 's1', name: 'Seen, safe, soothed', next: 'Step 2', gate: true,
   } });
 
 /* Step 2: feeling felt and PART (MT-0217, BS-0821..0825, MT-0216, MT-0218, BS-0826, CC-0106) */
-S.push({ id: 's2', name: 'Feeling felt', next: 'Step 3', gate: true,
-  html: () => `${layer(3, 'step 2 of 6')}<h2>Feeling felt</h2>
+S.push({ id: 's2', part: 2, name: 'Feeling felt', next: 'Step 3', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 2 of 6')}<h2>Feeling felt</h2>
   <p class="key">You feel felt when you can tell someone has taken you into their mind.</p>
   <p>You feel close, heard or seen. Just sensing that, even without words, changes how you feel, and the two of you become a “we.”</p>
   <p>Siegel’s word for how we do this for each other is <b>PART</b>: Present, Attune, Resonate, Trust.</p>
@@ -922,8 +945,8 @@ S.push({ id: 's2', name: 'Feeling felt', next: 'Step 3', gate: true,
   } });
 
 /* Step 3: ruptures happen (CC-0129, PG-0704, DM-1834, PIO-0705..0709, PIO-0712, PIO-0725, PIO-0735..0739, BS-0261, CC-0150, PG-0719, PIO-0733) */
-S.push({ id: 's3', name: 'Ruptures happen', next: 'Extra: the half-second face', gate: true,
-  html: () => `${layer(3, 'step 3 of 6')}<h2>Ruptures happen</h2>
+S.push({ id: 's3', part: 2, name: 'Ruptures happen', next: 'Extra: the half-second face', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 3 of 6')}<h2>Ruptures happen</h2>
   <p class="key">Every close relationship has ruptures. That’s being human.</p>
   <p>A <b>rupture</b> is a break in the connection: someone isn’t present, doesn’t tune in, doesn’t feel with you, or trust is lost. Missing each other through distraction or misunderstanding is common, perhaps even the norm.</p>
   <div class="try"><b>Watch 8:00 again</b><div class="row"><button type="button" class="btn ghost" id="rp">Replay it</button></div><p class="fb" id="rFb" role="status"></p></div>
@@ -954,8 +977,8 @@ S.push({ id: 's3', name: 'Ruptures happen', next: 'Extra: the half-second face',
   } });
 
 /* Extra: the half-second face (HPE-0540..0543) */
-S.push({ id: 'x1', name: 'The half-second face', next: 'Extra: one try in three', gate: false,
-  html: () => `<h2>Extra: the half-second face</h2>${extraNote}
+S.push({ id: 'x1', part: 2, name: 'The half-second face', next: 'Extra: one try in three', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: the half-second face</h2>${extraNote}
   <p class="key">A rupture can be too fast for adults to see, and still be felt.</p>
   <p>Researchers filmed a baby pulling his mother’s hair while she tried to get him to let go. Watch it at real speed first. Can you spot the rupture?</p>
   <div class="try"><b>The replay</b><p class="small">The figures are ours. What happens, and how long it takes, comes from the study as the book describes it.</p>
@@ -994,8 +1017,8 @@ S.push({ id: 'x1', name: 'The half-second face', next: 'Extra: one try in three'
   } });
 
 /* Extra: one try in three (IPCP-0587, IPCP-0597, PSU-0401, PIO-0712, PG-1242) */
-S.push({ id: 'x2', name: 'One try in three', next: 'Step 4', gate: false,
-  html: () => `<h2>Extra: one try in three</h2>${extraNote}
+S.push({ id: 'x2', part: 2, name: 'One try in three', next: 'Stop here?', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: one try in three</h2>${extraNote}
   <p class="key">Even close, secure parents mostly miss on the first try.</p>
   <p>A baby fusses. Babies can’t say what they mean. Guess what this one needs. If you miss, watch the thread, and try again.</p>
   <p class="small">A game, not a study: here the right answer is random, so no one can read it on the first try.</p>
@@ -1034,9 +1057,13 @@ S.push({ id: 'x2', name: 'One try in three', next: 'Step 4', gate: false,
     }));
   } });
 
+/* Stop screen, part 2 */
+S.push(stopScreen(2, 'Seen, safe and soothed, again and again, add up to secure. Feeling felt matters, and ruptures happen in every close relationship.',
+  () => stage({ cam: 'room', you: 'bed', th: 'tied', braid: 1, their: 'The books list the signs of a rupture on this side: looking away, a change in the voice, pulling back. Bigger ones: withdrawing, or getting aggressive.' })));
+
 /* Step 4: calm down first (PIO-0740, PG-0720, PIO-0743..0748, PIO-0724, PSU-0351, PG-0717, PG-0723, PIO-0755, PG-0692) */
-S.push({ id: 's4', name: 'Calm down first', next: 'Step 5', gate: true,
-  html: () => `${layer(3, 'step 4 of 6')}<h2>Calm down first</h2>
+S.push({ id: 's4', part: 3, name: 'Calm down first', next: 'Step 5', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 4 of 6')}<h2>Calm down first</h2>
   <p class="key">You can’t repair while you’re still upset. Calm down first, and don’t go back too early.</p>
   <p>Repair starts with the person who snapped. It’s nearly impossible while you’re angry. A rupture can push your body into fight, flight or freeze, and from there, repair is very hard.</p>
   <div class="try"><b>First, try going in right now</b><div class="row"><button type="button" class="btn ghost" id="now">Go in now</button></div><p class="fb" id="nFb" role="status"></p></div>
@@ -1068,8 +1095,8 @@ S.push({ id: 's4', name: 'Calm down first', next: 'Step 5', gate: true,
   } });
 
 /* Step 5: own your part and reach out; what gets in the way (PG-0705, PIO-0696, PG-0704, PG-0706..0711, PG-0690, PG-0713..0715, PIO-0753..0759, PIO-0777, PIO-0702, PG-0691, CC-0143) */
-S.push({ id: 's5', name: 'Own it, reach out', next: 'Extra: words that tie or snap', gate: true,
-  html: () => `${layer(3, 'step 5 of 6')}<h2>Own your part, and reach out</h2>
+S.push({ id: 's5', part: 3, name: 'Own it, reach out', next: 'Extra: words that tie or snap', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 5 of 6')}<h2>Own your part, and reach out</h2>
   <p class="key">Repair means owning your part and reaching out. Shame, pride and blaming get in the way.</p>
   <p>Repair takes two things: saying what happened, and an effort to reconnect. Siegel’s line for it: <b>not your fault, but your responsibility.</b> Flipping your lid is how brains work. Mending it is up to you.</p>
   <div class="try"><b>Before you go in: what might stop you?</b><p>Each grey lump on the threads is something that blocks repair. Name each one.</p><div id="bl"></div></div>
@@ -1098,8 +1125,8 @@ S.push({ id: 's5', name: 'Own it, reach out', next: 'Extra: words that tie or sn
   } });
 
 /* Extra: words that tie or snap (PIO-0741, CC-0147, BS-0833, CC-0130, CC-0141, PIO-0757, PG-0711, BS-0835) */
-S.push({ id: 'x3', name: 'Words that tie or snap', next: 'Step 6', gate: false,
-  html: () => `<h2>Extra: words that tie or snap</h2>${extraNote}
+S.push({ id: 'x3', part: 3, name: 'Words that tie or snap', next: 'Step 6', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: words that tie or snap</h2>${extraNote}
   <p class="key">The same moment can go either way, depending on the words.</p>
   <p>Tap each line and watch the threads.</p>
   <div class="lineset" id="ls"></div><p class="fb" id="lFb" role="status"></p>`,
@@ -1128,8 +1155,8 @@ S.push({ id: 'x3', name: 'Words that tie or snap', next: 'Step 6', gate: false,
   } });
 
 /* Step 6: closer than before (CC-0144, HPE-1030, HPE-1031, PIO-0728, PSU-0358, PG-0587, PSU-0353, CC-0149, CC-0131) */
-S.push({ id: 's6', name: 'Closer than before', next: 'The challenge', gate: true,
-  html: () => `${layer(3, 'step 6 of 6')}<h2>Closer than before</h2>
+S.push({ id: 's6', part: 3, name: 'Closer than before', next: 'Stop here?', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 6 of 6')}<h2>Closer than before</h2>
   <p class="key">After a repair, people often end up closer than before.</p>
   <p>When a repair is complete, with empathy, kindness to each other and to yourself, owning your part and forgiving, two people often feel closer than they were, with a surge of energy. Siegel isn’t suggesting you make ruptures. But when they happen and are repaired, the connection grows.</p>
   <div class="try"><b>Compare</b><div class="seg2" role="group" aria-label="Before or after"><button type="button" id="bf" aria-pressed="true">Before tonight</button><button type="button" id="af" aria-pressed="false">After the repair</button></div>
@@ -1154,6 +1181,10 @@ S.push({ id: 's6', name: 'Closer than before', next: 'The challenge', gate: true
       ['Helping the child forget it happened', 'The opposite. Try again.']], () => pass());
   } });
 
+/* Stop screen, part 3 */
+S.push(stopScreen(3, 'Calm down first, own your part and reach out. After a repair, people often end up closer than before.',
+  () => stage({ cam: 'bed', you: 'bed', th: 'tied', braid: 1, their: 'From this side, the repair said: things may get hard between us, but my love can’t be lost.' })));
+
 /* The challenge: four ruptures from the books, told as if they were yours.
    1 the toy store (PIO-0772, PIO-0773, PIO-0777, PIO-0778, PIO-0740); 2 the call (CC-0130, CC-0141, CC-0142);
    3 the denied outbursts (DM-1021, PG-0692); 4 twist: the apartment (BS-1009, BS-1012, BS-1018). */
@@ -1165,15 +1196,15 @@ const ORDER = [
   'Listen: he’d been thinking about that game for a long time',
   'Share what was going on in you, and say the ten-month ban was too much'];
 const MOMENTS = [
-  { t: 'You have half an hour before an important meeting, and you’ve skipped lunch. You take your twelve-year-old to buy a $20 part for his video games. He spots a $40 game and wants to pay with $65 he saved himself. Hungry and distracted, you lecture him about money. It escalates: you storm out, swear at him, and ban video games for ten months. At home, you both go to your rooms.' },
+  { t: 'You have half an hour before an important meeting, and you’ve skipped lunch. You take your twelve-year-old to buy a $20 part for his video games. He spots a $40 game and wants to pay with $65 he saved himself.</p><p class="moment">Hungry and distracted, you lecture him about money. It escalates: you storm out, swear at him, and ban video games for ten months. At home, you both go to your rooms.' },
   { t: 'A friend is telling you about losing a promotion. Your phone rings, and you chat for minutes about getting shoes fixed. Later your friend says, “That hurt.” You answer, “You’re so sensitive.”',
     q: 'What’s in the way of repair?', o: [['Shame', 'Not this time. Look at what you said back. Try again.'], ['Defending and blaming', 'Yes. Pushing it back on them turns their invitation to repair into a humiliating rupture. Siegel’s own repair in this story: look under your behavior, own it, say you didn’t mean to hurt them, and ask forgiveness.', true], ['Nothing: that was a repair', 'It wasn’t: it made things worse. Try again.']] },
   { t: 'You sometimes explode at your daughter. You’re ashamed of it, so you deny the outbursts and never bring them up.',
     q: 'What’s in the way of repair?', o: [['Shame', 'Yes. Shame blocked the repair. Over time, ruptures left unrepaired built in her a picture of a confusing, unreliable father.', true], ['Pride', 'Close, but the book names the feeling under the denial. Try again.'], ['Nothing: it’s best left alone', 'Repeated unrepaired ruptures wear trust down. Try again.']] },
-  { t: 'Your son, 22, has moved home after college. You hear him tell your partner a few plates aren’t a big deal, and you blurt: “Our house, our rules. If you don’t like it, get your own apartment.” You feel bad at once. You think about why you got so mad so fast. Then you talk with him and apologize: it is his home, and he does need to keep it clean, but the apartment line was out of line.',
+  { t: 'Your son, 22, has moved home after college. You hear him tell your partner a few plates aren’t a big deal, and you blurt: “Our house, our rules. If you don’t like it, get your own apartment.”</p><p class="moment">You feel bad at once. You think about why you got so mad so fast. Then you talk with him and apologize: it is his home, and he does need to keep it clean, but the apartment line was out of line.',
     q: 'What’s in the way of repair?', o: [['Pride', 'Not here: you apologized. Try again.'], ['Self-blame', 'You felt bad, but you used it to reflect, not to attack yourself. Try again.'], ['Nothing: this repair worked', 'Twist: nothing. He thanked you, and in the book Siegel and his son have stayed strongly connected since, talking more deeply than before.', true]] }];
-S.push({ id: 'challenge', name: 'The challenge', next: 'What you know now', gate: true,
-  html: () => `<h2>Challenge: four ruptures</h2>
+S.push({ id: 'challenge', part: 4, name: 'The challenge', next: 'What you know now', gate: true,
+  html: () => `${ptag(4)}<h2>Challenge: four ruptures</h2>
   <p class="key">Four moments from the books, told as if they were yours. Put the repair in order, and spot what’s in the way.</p>
   <div class="score"><div><b id="sc">0</b>of 4 done</div></div>
   <div id="mo"></div>`,
@@ -1223,8 +1254,8 @@ const BACK = [
   'You chose “You hurt my feelings too.” Naming their part has a place: Siegel did it with his son, but only after apologizing and listening. As an opener, it lands as blame.',
   'You chose “I’m sorry I snapped. Can we make up?” That’s close to how Siegel opened with his own son.',
   'You chose to say nothing and tuck them in. Gentle, but the snap is still there: skipping past a rupture can make it bigger.'];
-S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
-  html: () => `<h2>Back to 8:20</h2>
+S.push({ id: 'end', part: 4, name: 'What you know now', next: null, gate: false,
+  html: () => `${ptag(4)}<h2>Back to 8:20</h2>
   <div class="aha"><b>Your first words</b><p>${firstWords >= 0 ? BACK[firstWords] : 'You jumped ahead, so you didn’t pick your first words. Here’s the repair the books describe.'}</p></div>
   <div class="try"><b>Go back in</b><p>The clouds have lifted. Play the repair.</p><div class="row"><button type="button" class="btn ghost" id="go">Go back in</button></div>
    <div class="lines" id="ln" hidden>
@@ -1248,9 +1279,13 @@ S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
    <li>This is integration between two people: each is honored as different, and still linked. A rupture breaks the link; repair restores it, and often leaves you closer.</li></ul>
   <div class="aha"><b>Your challenge this week</b><p>Pick one relationship with a recent rupture, small or big. When you’re calm, check it’s a good time, and say you’d like to reconnect. Ask about their side before you share yours, and use “I” words, not “you” words. You can’t control how they answer. Reaching out still counts.</p></div>
   <p class="bridge">The day is almost over. What did it have too much of, and what was missing?</p>
-  <div class="go2"><a class="btn" href="11-platter.html" data-turn="next" data-num="11" data-title="The Healthy Mind Platter">Next: Chapter 11 ${ARROW}</a></div>
+  <div class="stop">
+   ${ptag(4, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="11-platter.html" data-turn="next" data-num="11" data-title="The Healthy Mind Platter">Next: Chapter 11 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
   <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch10" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
-  enter() { stage({ cam: 'room', you: 'hall', th: 'snapped', child: { turn: 0.7 }, their: 'From the pillow: the person who snapped came back, got down to your level, and said sorry. Your love can’t be lost.' }); },
+  enter() { stage({ cam: 'room', you: 'hall', th: 'snapped', child: { turn: 0.7 }, their: 'From the pillow: the person who snapped came back, got down to your level, and said sorry. Your love can’t be lost.' }); BK && BK.finish(4); },
   bind() {
     $('#go').onclick = () => {
       $('#go').disabled = true; const lines = [...$('#ln').children]; $('#ln').hidden = false; reveal($('#ln'));
@@ -1267,6 +1302,8 @@ S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
 
 /* ---------- moving between screens ---------- */
 dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; S.forEach((s, i) => { if (PART_START[s.part] === undefined) PART_START[s.part] = i; });
+let partNow = 0;
 function pass() { done[S[cur].id] = true; gate(); }
 function gate() {
   const s = S[cur], ok = done[s.id] || !s.gate;
@@ -1277,6 +1314,7 @@ function gate() {
 function go(i) {
   const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
   cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, PARTS); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
   screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
   [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
   $('#stripName').textContent = s.name;
@@ -1305,7 +1343,17 @@ function loop(now) {
 
 /* ---------- start ---------- */
 sceneEl.classList.add('no3d');
-go(0); placeOverlays(); requestAnimationFrame(loop);
+{ /* open where the reader left off, if they chose Continue; the Steps list and #s= links (jump.js) */
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = Object.keys(PART_START).every((n) => finished.includes(+n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));
+}
+placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(placeOverlays).observe(sceneEl);
 start3D().then((ok) => {
   if (ok) { sceneEl.classList.remove('no3d'); X.layout(); }

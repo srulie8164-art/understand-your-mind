@@ -21,6 +21,7 @@
 .lab.zone{font:700 15px/1.1 var(--hf);background:var(--band);color:#F6F1E7;border-color:var(--band)}
 .lab.ttl{font:700 14px/1.1 var(--hf);border-color:var(--clay);color:var(--claytext)}
 .lab.lid{pointer-events:auto;cursor:pointer;font:700 15px/1.1 var(--hf);background:var(--panel);min-height:32px}
+.lab.pc::after,.lab.lid::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}  /* a 44px tap area; the label keeps its size */
 @media (max-width:860px){.lab.lid{font-size:12.5px;padding:3px 8px;min-height:26px}}
 .lab.lid.on{background:var(--band);color:#F6F1E7}
 .lab.note{font:400 13px/1.25 var(--tf);color:var(--soft);border-color:var(--line);white-space:normal;max-width:220px;text-align:center}
@@ -48,7 +49,7 @@
 .flat .fi{cursor:pointer}
 .no3d .flat{display:grid}
 .no3d canvas,.no3d #labels,.no3d #reset{display:none}
-.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
 .layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
 .layer .lb i{width:8px;border-radius:2px;background:var(--line)}
 .layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
@@ -64,6 +65,7 @@
 .inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
 .inner .try p:last-child{margin-bottom:0}
 .inner .fb{margin-top:10px}
+.inner div.fb p:last-child{margin-bottom:0}
 .opt[disabled]{opacity:.55;cursor:default}
 .opt.right[disabled]{opacity:1}
 .opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
@@ -76,13 +78,13 @@
 .srow:last-of-type{border-bottom:0}
 .srow p{margin:0!important}
 .srow .pair{display:flex;flex-wrap:wrap;gap:6px}
-.srow .opt,.chips .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
 .srow.done p{color:var(--head);font-weight:700}
-.srow .tag{display:inline-block;margin-left:6px;font:700 13px/1 var(--tf);color:var(--claytext);border:1.5px solid var(--clay);border-radius:999px;padding:3px 8px;vertical-align:1px}
+.srow .tag{display:inline-block;margin-left:6px;font:700 14px/1 var(--tf);color:var(--claytext);border:1.5px solid var(--clay);border-radius:999px;padding:3px 8px;vertical-align:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .chips .opt.right{background:var(--panel)}
 .seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
-.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:42px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:44px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
 .seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
 .said{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
 .said span{display:block;font:400 15px/1.4 var(--tf);color:var(--soft);margin-bottom:2px}
@@ -136,6 +138,7 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
 .own{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .own input{flex:1 1 180px}
 .phrase{font:700 clamp(20px,2.2vw,23px)/1.3 var(--hf);color:var(--head);border:3px double var(--head);border-radius:6px;padding:10px 14px;margin:10px 0}
+.foot #back{min-width:44px;min-height:44px}
 @media (min-width:861px){.no3d .cap{top:auto!important;bottom:18px!important}}
 @media (prefers-reduced-motion:reduce){.cap{transition:none}.lines p{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}}
 </style>
@@ -194,6 +197,7 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 9: Memory and Your Story =================
    One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
@@ -864,6 +868,7 @@ function turned() { X.turned = true; $('#hint').style.opacity = 0; onTurn && onT
 
 /* ================= the lesson ================= */
 const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
 const done = {};
 let sceneChoice = -1; /* what the reader chose at 8:00; kept only while the page is open */
 const CHOICES = ['Tell yourself you’re just tired', 'Decide your child just likes your partner more', 'Stop and ask: “Does this reaction make sense?”'];
@@ -876,6 +881,20 @@ let resetTo = null;
 $('#reset').onclick = () => { if (resetTo) resetTo(); };
 const LAYER = ['The gist', 'The shape', 'The real thing'];
 const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const PARTS = 4;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${PARTS}${fin ? ', finished' : ''}</p>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>';
+/* a stop screen: the last screen of a part (style.css: .stop) */
+const stopScreen = (n, recap, st) => ({ id: 'stop' + n, part: n, name: 'Stop here?', next: null, gate: false, stop: n,
+  html: () => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   ${MARK}
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { st(); BK && BK.finish(n, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
 const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
 function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
 
@@ -947,8 +966,8 @@ const got = () => { const g = $('#got'); if (!g) return; g.hidden = false; later
 const S = [];
 
 /* Quick check on Chapter 8, and the three things a new reader needs (WBC-0296, BS-0184, MT-0011, DM3S-0022) */
-S.push({ id: 'check', name: 'Quick check', next: '8:00', gate: true,
-  html: () => `<h2>Quick check: Chapter 8</h2>
+S.push({ id: 'check', part: 1, name: 'Quick check', next: '8:00', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check: Chapter 8</h2>
   <p class="key">Before bedtime, one question about 6:15.</p>
   <div class="try" id="q"></div>
   <div class="newhere"><b>Starting here? Three things you need</b>
@@ -964,8 +983,8 @@ S.push({ id: 'check', name: 'Quick check', next: '8:00', gate: true,
     ['Past, present, future and dreams', 'Not quite. Think of the four bowls: S, I, F, T. Try again.']], () => pass()); } });
 
 /* The scene: 8:00 (written for the book; the hurt that doesn't fit is the books' own example, WBC-0263) */
-S.push({ id: 'scene', name: '8:00', next: 'The gist', gate: true,
-  html: () => `<h2>8:00</h2>
+S.push({ id: 'scene', part: 1, name: '8:00', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>8:00</h2>
   <p>Bedtime. Bath, teeth, pajamas: done. Your child is in bed, the night-light is on, and you’re at the bedside with the book.</p>
   <div class="try" id="pl"><b>Play the moment</b><p class="small">It has a quiet night-light tune. Sound is up to you.</p>
    <div class="row" style="margin-top:6px"><button type="button" class="btn" id="ws">With sound</button><button type="button" class="btn ghost" id="ns">Without sound</button></div></div>
@@ -994,8 +1013,8 @@ S.push({ id: 'scene', name: '8:00', next: 'The gist', gate: true,
   } });
 
 /* Layer 1, the gist: start from what everyone knows (CC-0464, WBC-0202, PG-0907, CC-0433, WBC-0225, PIO-0472) */
-S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
-  html: () => `${layer(1)}<h2>Everyone knows this one</h2>
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>Everyone knows this one</h2>
   <p class="key">A song or a smell can bring a feeling back before you know why.</p>
   <p>A song comes on, and you’re somewhere else, years ago. Siegel has songs like that: a few he played over and over at nineteen, visiting his brother. When he hears them now, he’s back in that apartment, feeling all of it.</p>
   <div class="try" id="lemon"><b>Try it on yourself</b><p id="lin">This takes about half a minute. One line at a time will appear. Let each one sink in before the next comes.</p>
@@ -1050,8 +1069,8 @@ S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
   } });
 
 /* Layer 2, the shape (HPE-0963, WBC-0230, DM3S-0069, DM3S-0067, DM3S-0075, PG-0895, BS-0632, PIO-0472, PIO-0474, DM3S-0186) */
-S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
-  html: () => `${layer(2)}<h2>Pieces, a seahorse, a box lid, a story</h2>
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>Pieces, a seahorse, a box lid, a story</h2>
   <p class="key">Here’s the whole chapter in one picture. Zoom out, and it grows, one step at a time.</p>
   <div class="shape">
    <p><b>Loose pieces.</b> Memory starts as pieces: what you saw or heard (a perception), what you felt (an emotion), what your body felt (a body sensation), what you did without thinking (a habit). Loose pieces have no date on them, so they feel like now.</p>
@@ -1064,7 +1083,7 @@ S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
    <div class="row"><button type="button" class="btn" id="zo">Zoom out</button></div>
    <div id="m" hidden></div></div>
   <div class="aha" id="got" hidden><b>I had no idea</b><p>The seahorse isn’t only a picture. The real hippocampus is shaped like one.</p></div>
-  <p class="small" id="stop" hidden>Only need the gist today? <button type="button" class="link" id="skip" style="padding:0;min-height:0">Jump to the wrap-up</button>. The six steps ahead are Layer 3: they go deeper, one idea at a time.</p>`,
+  <p class="small" id="stop" hidden>Only need the gist today? <button type="button" class="link" id="skip" style="padding-left:0">Jump to the wrap-up</button>. The six steps ahead are Layer 3: they go deeper, one idea at a time.</p>`,
   enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(TONIGHT, [NOW + 0.35, 2.55, 0.35]) }); },
   bind() {
     const mark = checks($('#ck'), 2, () => { $('#got').hidden = false; $('#stop').hidden = false; pass(); later(() => reveal($('#got')), 200); });
@@ -1091,11 +1110,16 @@ S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
     $('#skip').onclick = () => go(S.length - 1);
   } });
 
+/* Stop screen, part 1 */
+S.push(stopScreen(1, 'Some memories come back as a feeling that seems to be about right now. Making sense of them loosens their hold.',
+  () => stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(TONIGHT, [NOW + 0.35, 2.55, 0.35]) })));
+
 /* Layer 3, step 1: implicit memory (WBC-0213, WBC-0207, WBC-0208, PIO-0070, DM3S-0066, DM3S-0067, DM3S-0069, DM3S-0070, DM3S-0078, PG-0318, CC-0415, CC-0416, WBC-0218, WBC-0201, WBC-0215, CC-0464) */
-S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
-  html: () => `${layer(3, 'Step 1 of 6')}<h2>Remembering without knowing it</h2>
+S.push({ id: 's1', part: 2, name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 6')}<h2>Remembering without knowing it</h2>
   <p class="key">You can remember something without feeling that you’re remembering. It just feels like now.</p>
-  <p>Think of riding a bike. You don’t recall the day you learned. You just ride. That’s memory too. This kind is called <b>implicit memory</b>. It holds emotions, ways of seeing, body sensations and habits. It starts before you’re born, and it stores things even when you weren’t paying attention. When it comes back, nothing says “this is from the past.” It just feels like the present.</p>
+  <p>Think of riding a bike. You don’t recall the day you learned. You just ride. That’s memory too.</p>
+  <p>This kind is called <b>implicit memory</b>. It holds emotions, ways of seeing, body sensations and habits. It starts before you’re born, and it stores things even when you weren’t paying attention. When it comes back, nothing says “this is from the past.” It just feels like the present.</p>
   <p class="small">Tap tonight’s pieces in the picture. Look at what’s missing on each one.</p>
   <div class="try"><b>Remembering, or right now?</b><p>For each one: does it feel like remembering, or does it just feel like now?</p><div id="rows"></div></div>
   <div class="aha" id="got" hidden><b>I had no idea</b><p>Siegel once explained this to a friend who had been through hard things as a child. She cried with relief. She had been afraid she was going crazy, because feelings from long ago felt like they were happening now. She wasn’t crazy. She was human: that’s how this kind of memory works.</p></div>
@@ -1114,8 +1138,8 @@ S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
 
 /* Layer 3, step 2: the hippocampus (DM3S-0186, DM3S-0022, WBC-0230, HPE-0963, DM3S-0075, PG-0896, WBC-0212, PG-0319, WBC-0197, WBC-0220, PIO-0079, HT-0030, DM3S-0370, DM3S-0369, WBC-0204, WBC-0205) */
 const BABY = [{ id: 'b1', k: 'P', slot: 0, t: 'The sounds of home' }, { id: 'b2', k: 'B', slot: 2, t: 'Hunger in your belly' }, { id: 'b3', k: 'E', slot: 1, t: 'The bliss of warm milk' }];
-S.push({ id: 's2', name: 'Step 2', next: 'Extra: the remote', gate: true,
-  html: () => `${layer(3, 'Step 2 of 6')}<h2>The seahorse that puts it together</h2>
+S.push({ id: 's2', part: 2, name: 'Step 2', next: 'Extra: the remote', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 6')}<h2>The seahorse that puts it together</h2>
   <p class="key">The hippocampus fits loose pieces together into memories that feel like the past.</p>
   <p>It’s shaped like a seahorse, and it sits in the brain’s emotional area (the thumb, in Chapter 3’s hand model). It gathers the pieces into a picture you can call up, with a sense of you in it, and of when. That’s what makes it feel like the past.</p>
   <div class="try"><b>Before and after</b><p>The hippocampus comes online in the second year of life. Switch between the two.</p>
@@ -1162,8 +1186,8 @@ S.push({ id: 's2', name: 'Step 2', next: 'Extra: the remote', gate: true,
   } });
 
 /* Extra: the remote of the mind (WBC-0241..0250) */
-S.push({ id: 'remote', name: 'Extra: the remote', next: 'Step 3', gate: false,
-  html: () => `${layer(3, 'Extra')}<h2>Extra: The remote of the mind</h2>
+S.push({ id: 'remote', part: 2, name: 'Extra: the remote', next: 'Step 3', gate: false,
+  html: () => `${ptag(2)}${layer(3, 'Extra')}<h2>Extra: The remote of the mind</h2>
   <p class="key">A hard memory doesn’t have to be faced all at once. You can hold the remote.</p>
   <p>Siegel and Bryson give children an imaginary remote control: play, pause, fast-forward, rewind. Here’s their story, as if it were yours.</p>
   <p class="moment">You’re ten. You used to love building race cars with your dad. Now you don’t want to, and you keep away from tools with blades.</p>
@@ -1201,8 +1225,8 @@ S.push({ id: 'remote', name: 'Extra: the remote', next: 'Step 3', gate: false,
 /* Layer 3, step 3: mental models (PG-0895, PIO-0071, DM3S-0068, WBC-0214, WBC-0215, WBC-0202, WBC-0203, DM3S-0228, PIO-0072) */
 const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI'];
 const B13 = `<svg viewBox="0 0 44 56" aria-hidden="true"><path d="M9 8v40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M17 8h9a10 10 0 0 1 0 20h-6h6a10 10 0 0 1 0 20h-9" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-S.push({ id: 's3', name: 'Step 3', next: 'Extra: talk to your brain', gate: true,
-  html: () => `${layer(3, 'Step 3 of 6')}<h2>When it happens again and again</h2>
+S.push({ id: 's3', part: 2, name: 'Step 3', next: 'Extra: talk to your brain', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 3 of 6')}<h2>When it happens again and again</h2>
   <p class="key">Repeated experiences become mental models, and the models shape what we expect next.</p>
   <p>A mental model is like the picture on a puzzle box. Before you place a single piece, you already know what it’s going to look like. Your mind makes one whenever something happens again and again.</p>
   <div class="try"><b>Build a model</b><p>A toddler gets a hug every evening when his parent comes home. Add the evenings.</p>
@@ -1266,8 +1290,8 @@ S.push({ id: 's3', name: 'Step 3', next: 'Extra: talk to your brain', gate: true
 
 /* Extra: talk to your brain (WBC-0220, WBC-0221, WBC-0222, WBC-0223, WBC-0224) */
 const TALK = ['Thank your brain for trying to keep you safe', 'Remind it what’s different now: a new teacher, a new pool, and you can swim', 'Blow the butterflies out with big, slow breaths', 'Think about the good parts, like swimming with your friend last week'];
-S.push({ id: 'talk', name: 'Extra: talk to your brain', next: 'Step 4', gate: false,
-  html: () => `${layer(3, 'Extra')}<h2>Extra: Talk to your brain</h2>
+S.push({ id: 'talk', part: 2, name: 'Extra: talk to your brain', next: 'Stop here?', gate: false,
+  html: () => `${ptag(2)}${layer(3, 'Extra')}<h2>Extra: Talk to your brain</h2>
   <p class="key">Your brain labels things good or bad, from the past, to keep you safe. You can talk back to it.</p>
   <p>Back to the swim lessons. Not knowing why he was nervous had been a big part of the problem. Once his mom explained where the butterflies came from, the seven-year-old could take charge of them.</p>
   <div class="try"><b>Put his steps in order</b><p>Tap them in the order the book gives.</p><div class="order" id="ord"></div><p class="fb" id="ofb" role="status"></p></div>
@@ -1291,6 +1315,10 @@ S.push({ id: 'talk', name: 'Extra: talk to your brain', next: 'Step 4', gate: fa
     $('#mk').onclick = make; $('#ph').onkeydown = (e) => { if (e.key === 'Enter') make(); };
   } });
 
+/* Stop screen, part 2 */
+S.push(stopScreen(2, 'Loose pieces feel like now. The seahorse fits them into memories that feel like the past, and repeated ones become models of what to expect.',
+  () => stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(TONIGHT, [NOW + 0.35, 2.55, 0.35]) })));
+
 /* Layer 3, step 4: four ways we attach (DM-0772, DM-0774, BS-0634, BS-0632, BS-0633, PSU-0149, BS-0635, BS-0636, PSU-0173, BS-0642, BS-0643, PSU-0185,
    BS-0645, BS-0647, DM-0796, PSU-0205, BS-0637, BS-0639, BS-0630, BS-0629, TTP-0064, BS-0681, BS-0624, DM-0773, CC-0182) */
 const WAYS = [
@@ -1300,8 +1328,8 @@ const WAYS = [
   { id: 'dis', title: 'Disorganized', at: 3.45, d: '<b>Disorganized.</b> The child heads toward the parent, then turns away, or goes still. This can happen when the person who should bring comfort is also a source of fear. The child is pulled two ways at once: toward them for comfort, and away. The child’s model: “I don’t know what to do.”' }
 ];
 const REUNION_FLAT = { secure: 'Reunion: goes to the parent, is comforted, goes back to play.', avoid: 'Reunion: stays with the toys, doesn’t go to the parent.', amb: 'Reunion: holds on to the parent, can’t settle, doesn’t go back to play.', dis: 'Reunion: heads toward the parent, turns away, goes still.' };
-S.push({ id: 's4', name: 'Step 4', next: 'Step 5', gate: true,
-  html: () => `${layer(3, 'Step 4 of 6')}<h2>Four ways we attach</h2>
+S.push({ id: 's4', part: 3, name: 'Step 4', next: 'Step 5', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 4 of 6')}<h2>Four ways we attach</h2>
   <p class="key">With the people who raised us, the models become our ways of attaching. There are four broad ones.</p>
   <p><b>Attachment</b> is the bond a child forms with the people who take care of them. To see it, researchers watch one ordinary moment. A one-year-old is in a playroom, and the parent leaves for a few minutes. What matters most is what the child does when the parent comes back.</p>
   <div class="soft"><p>Reading about this can stir up feelings, even ones that don’t come with memories. Siegel’s advice: be kind to yourself, and give it room.</p></div>
@@ -1343,10 +1371,11 @@ S.push({ id: 's4', name: 'Step 4', next: 'Step 5', gate: true,
 const GEN_FIG = { you: YOU_FRONT, child: 1, parent: PARENT_HOME, toddler: TODDLER_HOME };
 const OLDLID = () => L({ id: 'old', kind: 'blank', title: 'Your lid from then', sub: 'Any of the four', at: [THEN, 3.1, 0], s: 0.85 });
 const CHILDLID = (more) => L({ id: 'kid', kind: more ? 'secure' : 'child', title: 'Your child', sub: more ? 'Secure: more likely' : 'Secure: less likely', at: [NOW - 1.0, 2.35, -0.4], s: 0.62 });
-S.push({ id: 's5', name: 'Step 5', next: 'Step 6', gate: true,
-  html: () => `${layer(3, 'Step 5 of 6')}<h2>Your story, and the next generation</h2>
+S.push({ id: 's5', part: 3, name: 'Step 5', next: 'Step 6', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 5 of 6')}<h2>Your story, and the next generation</h2>
   <p class="key">How clearly parents can tell the story of their own childhood is the best predictor of how their child attaches to them.</p>
-  <p>Researchers ask parents about their own childhoods. What best predicts the child’s attachment isn’t what happened to the parent. It’s how much sense the parent has made of it: whether the story hangs together, the good parts and the hard ones. The researchers can’t even check whether the facts are right. What they listen to is how the story is told.</p>
+  <p>Researchers ask parents about their own childhoods. What best predicts the child’s attachment isn’t what happened to the parent. It’s how much sense the parent has made of it: whether the story hangs together, the good parts and the hard ones.</p>
+  <p>The researchers can’t even check whether the facts are right. What they listen to is how the story is told.</p>
   <div class="try"><b>Same pieces, two stories</b><p>Zoomed out: your childhood on the left, you in the middle, your child in bed. Switch your story.</p>
    <div class="seg2" id="sw" role="group" aria-label="Your story"><button type="button" aria-pressed="true" data-v="0">Pieces still loose</button><button type="button" aria-pressed="false" data-v="1">Made sense of</button></div>
    <p class="fb" id="wfb" role="status">Loose: the hard pieces are still there, with no story around them.</p></div>
@@ -1384,8 +1413,8 @@ S.push({ id: 's5', name: 'Step 5', next: 'Step 6', gate: true,
   } });
 
 /* Layer 3, step 6: never too late (PIO-0474, BS-0661, PSU-0226, PIO-0475, PSU-0227, PIO-0477, PSU-0217, WBC-0400, BS-0663, BS-0652..0662, DM3S-0376, DM-0787) */
-S.push({ id: 's6', name: 'Step 6', next: 'Extra: a tune', gate: true,
-  html: () => `${layer(3, 'Step 6 of 6')}<h2>It’s never too late</h2>
+S.push({ id: 's6', part: 3, name: 'Step 6', next: 'Extra: a tune', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 6 of 6')}<h2>It’s never too late</h2>
   <p class="key">People with hard childhoods can earn security, by making sense of what happened.</p>
   <p>Researchers call it <b>earned security</b>. Siegel says you could also call it learned security. Many secure adults had imperfect parents who met their needs most of the time. Others didn’t have that, and earned it later. Studies show people moving from nonsecure as children to secure as adults, with their life stories growing clearer as they do.</p>
   <p>Making sense can happen inside you, by reflecting, and between people: with a friend, a partner or a therapist. You can’t change the past. You can change how you understand it.</p>
@@ -1413,8 +1442,8 @@ S.push({ id: 's6', name: 'Step 6', next: 'Extra: a tune', gate: true,
   } });
 
 /* Extra: a tune you've heard before (WBC-0211, CC-0434, PG-0907) */
-S.push({ id: 'tune', name: 'Extra: a tune', next: 'The challenge', gate: false,
-  html: () => `${layer(3, 'Extra')}<h2>Extra: A tune you’ve heard before</h2>
+S.push({ id: 'tune', part: 3, name: 'Extra: a tune', next: 'Stop here?', gate: false,
+  html: () => `${ptag(3)}${layer(3, 'Extra')}<h2>Extra: A tune you’ve heard before</h2>
   <p class="key">At 8:00, a night-light played a little tune. Here are three. Which one feels familiar?</p>
   <div id="tn"></div>
   <div class="aha" id="got" hidden><b>From the book</b><p>Before each of his children was born, in the last months of pregnancy, Siegel sang them an old Russian song his grandmother had sung. In their first week, with a colleague watching and the song kept secret, he sang three songs. At the familiar one, the babies’ eyes widened and they became more alert. A memory, stored before birth.</p></div>`,
@@ -1438,6 +1467,10 @@ S.push({ id: 'tune', name: 'Extra: a tune', next: 'The challenge', gate: false,
     }));
   } });
 
+/* Stop screen, part 3 */
+S.push(stopScreen(3, 'With the people who raised us, models become ways of attaching. Making sense of your story matters most, and it’s never too late.',
+  () => stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(TONIGHT, [NOW + 0.35, 2.55, 0.35]) })));
+
 /* The challenge: four of the books' own moments, told as if they were yours.
    1. Preschool mornings (WBC-0053, WBC-0095, WBC-0096, WBC-0097, WBC-0021, WBC-0229). 2. Your baby's cry (PIO-0051, PIO-0052, PIO-0059, PIO-0083, PIO-0084, PIO-0086, PIO-0089, PIO-0092).
    3. Twist: a missing Lego piece (WBC-0235, WBC-0240). 4. Buying shoes (PIO-0046, PIO-0047, PIO-0096). */
@@ -1449,7 +1482,7 @@ const MOMENTS = [
     q2: [['Your dad cheers you up and moves on: ice cream after school!', 'Cheering up and moving on leaves a child holding the big, scary feelings alone, without knowing what happened. Try again.'],
       ['Your dad tells the story of the sick day with you, in order: you got sick, your teacher took care of you, he came right away.', 'That’s what her dad did. Then they made a little book of the story, with her favorite places at school. She read it again and again, and loved school again.', true],
       ['Everyone waits, and hopes you’ll forget it', 'The book says don’t hope a child just forgets. Help them put it together. Try again.']] },
-  { title: 'Your baby’s cry', text: 'You’re a new parent. When your baby cries and can’t be soothed, you don’t feel calm. You feel dread and terror, and you want to run. One night, holding your crying baby, an image breaks through: years ago, as a young doctor on a children’s ward, a feverish, terrified child held down while you tried to draw blood, in the middle of the night.',
+  { title: 'Your baby’s cry', text: 'You’re a new parent. When your baby cries and can’t be soothed, you don’t feel calm. You feel dread and terror, and you want to run.</p><p>One night, holding your crying baby, an image breaks through: years ago, as a young doctor on a children’s ward, a feverish, terrified child held down while you tried to draw blood, in the middle of the night.',
     pieces: [['P', 'The cry'], ['E', 'Dread and terror'], ['B', 'Sweating, trembling'], ['H', 'An urge to run']], old: 1, stamp: 'THEN: THE HOSPITAL YEAR',
     q1: 'Yes. The crying set off a year he had filed away as fun and over. The panic was an old memory, with no date on it.',
     q2: [['Make up a likely reason, like “maybe I was left to cry as a baby”', 'Siegel tried exactly that first. A logical story with no feelings in it changed nothing. Try again.'],
@@ -1466,8 +1499,8 @@ const MOMENTS = [
     q2: [['Let his question open the old story, and link it to now: “This dread is from back then”', 'That’s what Mary did. She saw that the past, not the present, was steering her.', true],
       ['Blame the boys for being so picky', 'The book’s point: we often try to control our children when our own past is what’s upsetting us. Try again.']] }
 ];
-S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
-  html: () => `${layer(3, 'Challenge')}<h2>Challenge: old memory, or now?</h2>
+S.push({ id: 'challenge', part: 4, name: 'Challenge', next: 'Wrap up', gate: true,
+  html: () => `${ptag(4)}${layer(3, 'Challenge')}<h2>Challenge: old memory, or now?</h2>
   <p class="key">Four moments from Siegel’s books, told as if they were yours. For each one: is it an old memory that feels like now? Then pick the step that helps.</p>
   <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
   enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, sea: { on: 1, at: [NOW + 2.9, 3.0, 0.4] } }); },
@@ -1500,15 +1533,15 @@ const BACK = [
   'You decided your child just likes your partner more. That thought could be a model talking: models nudge you to see what you already expect. The books use this very moment as an example of a hurt that doesn’t fit what happened. That’s your cue to look deeper.',
   'You asked the book’s own question: does this reaction make sense? Feeling hurt that your child wants the other parent to read tonight is the books’ example of one that doesn’t.'
 ];
-S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
-  html: () => `<h2>Now you know where to look</h2>
+S.push({ id: 'end', part: 4, name: 'What you know now', next: null, gate: false,
+  html: () => `${ptag(4)}<h2>Now you know where to look</h2>
   <div class="aha"><b>Back to 8:00</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}Next question: does it remind me of something? You may find an old picture behind it, or nothing at all. Don’t force it. Either way, you snapped, and there’s someone in bed who heard it.</p></div>
   ${deeper(`<p>Siegel traces how a parent slides onto the low road, Chapter 3’s flipped lid, one step at a time. A child’s irritated face shifts his state. It links to old pictures of irritated faces, and those links stir something unresolved.</p><p>Old pieces flood in and feel like now: an urge to flee, images from long ago, terror and shame, tension in the body. His state shifts suddenly, into a frozen fog or an explosive rage, and his flexible, thinking brain switches off.</p>`, 'Go deeper: how an old feeling takes over')}
   <div class="try"><b>Put tonight together</b><p>Even if no old picture turns up, tonight can be put together. Put your attention on its four pieces.</p>
    <div class="row"><button type="button" class="btn ghost" id="att">Put tonight together</button></div></div>
   <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: why can a feeling be much bigger than the moment, and what helps?</p>
    <textarea class="say" id="say" aria-label="Your answer"></textarea>
-   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><div class="fb" id="cFb" role="status"></div>
    <p class="small">Nothing you type is saved or sent anywhere.</p></div>
   ${layer(1)}<p class="gist">Some memories come back as a feeling, a body sense or an urge that seems to be about right now. Fitting the pieces into a story that makes sense loosens their hold, on you and on the people you raise.</p>
   ${layer(2)}<div class="shape"><p>Memory starts as loose pieces: perceptions, emotions, body sensations and habits. Loose, they feel like now. The hippocampus, shaped like a seahorse, fits them into pictures stamped “then.” Repeated pictures become models of what to expect, and with the people who raised us, ways of attaching. How much sense you’ve made of your story matters, and it can change.</p></div>
@@ -1520,19 +1553,25 @@ S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
    <li>How clearly parents can tell their own childhood story is the best predictor of how their child attaches.</li>
    <li>It’s never too late: people with hard childhoods can earn security by making sense of what happened.</li>
    <li>It’s integration again: the hippocampus links loose pieces into memories that feel like the past, and making sense links your past, present and future into one story.</li></ul>
-  <div class="aha"><b>Your challenge this week</b><p>Whenever your feelings heat up with your child, or anyone close, jot down what happened and what set you off. Just notice for now: don’t try to change anything yet. Then ask the book’s question: does my reaction make sense? And at dinner, try one family’s ritual from the book: everyone shares a high point, a low point and one kind thing they did for someone.</p></div>
+  <div class="aha"><b>Your challenge this week</b><p>Whenever your feelings heat up with your child, or anyone close, jot down what happened and what set you off. Just notice for now: don’t try to change anything yet. Then ask the book’s question: does my reaction make sense?</p><p>And at dinner, try one family’s ritual from the book: everyone shares a high point, a low point and one kind thing they did for someone.</p></div>
   <p class="bridge">Seen, safe and soothed came up here. How do we give that to someone, especially right after we snapped at them?</p>
-  <div class="go2"><a class="btn" href="10-repair.html" data-turn="next" data-num="10" data-title="Rupture and Repair">Next: Chapter 10 ${ARROW}</a></div>
+  <div class="stop">
+   ${ptag(4, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="10-repair.html" data-turn="next" data-num="10" data-title="Rupture and Repair">Next: Chapter 10 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
   <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch9" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
-  enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(TONIGHT, [NOW - 0.9, 2.7, 0.35]), frames: [F({ id: 'tonight', at: [NOW + 1.25, 2.8, 0.05], title: 'Tonight', stamp: 'TONIGHT, 8:00' })], sea: { on: 1, at: [NOW + 2.9, 3.0, 0.4] } }); },
+  enter() { stage({ cam: 'cloud', light: 1, fig: { you: YOU_DOOR }, pieces: loose(TONIGHT, [NOW - 0.9, 2.7, 0.35]), frames: [F({ id: 'tonight', at: [NOW + 1.25, 2.8, 0.05], title: 'Tonight', stamp: 'TONIGHT, 8:00' })], sea: { on: 1, at: [NOW + 2.9, 3.0, 0.4] } }); BK && BK.finish(4); },
   bind() {
     $('#att').onclick = () => { $('#att').disabled = true; assemble(TONIGHT.map((p) => p.id), 'tonight', () => caption('Now it’s a memory with a time stamp: tonight, 8:00. You can tell it. And you can go back.', 5200, true)); };
-    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: some memory comes back without feeling like memory, so an old feeling can seem to be about right now. The hippocampus fits pieces together so they feel like the past. Repeated experiences become models, and with the people who raised us, ways of attaching. Making sense of your story loosens the old pieces’ hold, and helps your children feel secure. How close was yours?'; reveal($('#cFb')); };
+    $('#cmp').onclick = () => { $('#cFb').innerHTML = '<p>The book: some memory comes back without feeling like memory, so an old feeling can seem to be about right now. The hippocampus fits pieces together so they feel like the past.</p><p>Repeated experiences become models, and with the people who raised us, ways of attaching. Making sense of your story loosens the old pieces’ hold, and helps your children feel secure. How close was yours?</p>'; reveal($('#cFb')); };
     $('#again').onclick = () => { for (const key in done) delete done[key]; sceneChoice = -1; go(0); };
   } });
 
 /* ---------- moving between screens ---------- */
 dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; S.forEach((s, i) => { if (PART_START[s.part] === undefined) PART_START[s.part] = i; });
+let partNow = 0;
 function pass() { done[S[cur].id] = true; gate(); }
 function gate() {
   const s = S[cur], ok = done[s.id] || !s.gate;
@@ -1543,6 +1582,7 @@ function gate() {
 function go(i) {
   const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
   cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, PARTS); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
   screenEl.innerHTML = s.html(); s.enter && s.enter(); if (X.ready && X.pieceSnap) X.pieceSnap(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
   [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
   $('#stripName').textContent = s.name;
@@ -1569,7 +1609,17 @@ function loop(now) {
 
 /* ---------- start ---------- */
 sceneEl.classList.add('no3d');
-go(0); placeOverlays(); requestAnimationFrame(loop);
+{ /* open where the reader left off, if they chose Continue; the Steps list and #s= links (jump.js) */
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = Object.keys(PART_START).every((n) => finished.includes(+n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));
+}
+placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(placeOverlays).observe(sceneEl);
 start3D().then((ok) => {
   if (ok) { sceneEl.classList.remove('no3d'); X.layout(); if (X.snap) X.snap(); }
