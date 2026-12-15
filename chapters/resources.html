@@ -13,7 +13,9 @@
    No 3D and no parts; book.js doesn't remember this page, like the other back pages.
    Every line comes from the Siegel database (codes on sources.html#resources). The one exception is the dashed
    "Beyond the book" box at the end: Yisroel's own practice, Integrate Therapy (Yisroel, 2026-12-14).
-   Nothing typed here is saved or sent anywhere: answers live in this page's memory and are gone on reload.
+   Nothing typed here is saved or sent anywhere: answers live in this page's memory and are gone on reload. The one
+   exception (2026-12-15): inside claude.ai, a reader signed in to Claude has their answers saved to their own account,
+   and can ask Claude for a reflection (see the end of the script).
    So while any box has text, a link or the bar that leaves the page asks "Leave without copying?" first (see the end of the script).
    Class names start with r- so they never meet a shared rule in style.css. */
 .res [hidden]{display:none!important}
@@ -49,6 +51,14 @@
 .r-gentle{border-left:4px solid var(--clay);background:var(--panel);border-radius:0 12px 12px 0;padding:10px 14px}
 .r-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .r-fb{min-height:1.4em;font-size:16px;color:var(--head)}
+/* saved to the reader's Claude account, and Reflect with Claude (2026-12-15) */
+.r-acct{margin:0 0 10px;color:var(--head);font-size:16px}
+.r-acct:empty{display:none}
+.r-acctdel{font-size:16px;margin-top:2px}
+.r-refl{margin-top:20px}
+.r-refl .r-beyond.r-rout{margin-top:12px}
+.r-rtext p{margin:8px 0 0}
+.r-rtext:empty::before{content:"…";color:var(--soft)}
 .res .link{min-width:44px;padding:8px 10px}
 
 /* two-way and many-way choices */
@@ -1009,6 +1019,9 @@ $('#stPic').addEventListener('click', async () => {
 /* ---------- the reading guide ---------- */
 pick($('#bkPick'), (k) => $$('[data-bk]').forEach((d) => (d.hidden = k !== 'all' && d.dataset.bk !== k)));
 
+/* the reader's Claude account (set up at the end of this script) */
+const acc = { on: false, failed: false, pending: new Set(), flush: () => Promise.resolve() };
+
 /* ---------- "Leave without copying?" (Yisroel, 2026-12-14) ----------
    Nothing typed here is saved, so while any box has text, a link or the bar that would leave the page asks first:
    Stay, Copy everything, then leave, or Leave without copying. Same-page links (#practices) and the Call link don't ask.
@@ -1034,6 +1047,12 @@ document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !leaves(a)) return;
   const typed = typedCards();
   if (!typed.length) return;
+  if (acc.on && !acc.failed) {                       /* saved to their Claude account: finish saving, then go */
+    if (!acc.pending.size) return;
+    e.preventDefault();
+    acc.flush().then(() => leaveBy(a));
+    return;
+  }
   e.preventDefault();
   target = a;
   $('#leaveWhat').textContent = 'You typed in ' + andList(typed.map((c) => '“' + $('.r-open b', c).textContent + '”')) + '.';
@@ -1052,7 +1071,7 @@ $('#lvCopy').addEventListener('click', async () => {
 });
 function onUnload(e) { if (leaving) return; e.preventDefault(); e.returnValue = ''; }
 function guard() {
-  const has = typedCards().length > 0;
+  const has = typedCards().length > 0 && !(acc.on && !acc.failed && !acc.pending.size);
   if (has === guarded) return;
   guarded = has;
   if (has) window.addEventListener('beforeunload', onUnload); else window.removeEventListener('beforeunload', onUnload);
@@ -1064,6 +1083,126 @@ $('#callCopy').addEventListener('click', async () => {
   let ok = false; try { await navigator.clipboard.writeText('848-986-7246'); ok = true; } catch (_) {}
   $('#callFb').textContent = ok ? 'Copied: 848-986-7246. Paste it into your phone app to call.' : 'Copying didn’t work here. The number is 848-986-7246.';
 });
+
+/* ---------- Saved to your Claude account, and Reflect with Claude (Yisroel, 2026-12-15) ----------
+   Only inside claude.ai, for a reader signed in to Claude (book.js finds their account: Book.acct).
+   1. What they type in the four answer cards (SIFT, the attachment questions, How secure are you?, the story book)
+      saves itself a moment after they stop typing, to their own account (db docs res-<card> under
+      data/users/<their id>/, which only they can read, not even the book's owner), and is filled back in next time,
+      on any device. The leave box then steps aside (it comes back if a save fails). "Remove my saved answers"
+      deletes them from the account and clears the boxes.
+   2. "Reflect with Claude" (SIFT, the attachment questions, How secure are you?): Claude reads what they typed in
+      that card and writes back a short, gentle reflection through their own Claude account (the sample capability;
+      the platform asks them once). It's Claude's writing, not the book's, so it sits in a dashed "Beyond the book"
+      box, like every outside piece in the book. Nothing of it is kept.
+   Signed out, outside claude.ai, or on the GitHub copy, none of this shows and the page works as it always has. */
+const SAVE = ['sift', 'attach', 'secure', 'story'];
+const REFLECT = { sift: () => siftText(), attach: () => attText(true), secure: () => secText(true) };
+const fieldsOf = (c) => $$('textarea, input.r-in', c);
+const SAVED = 'Saved to your Claude account. Only you can see it.';
+const FAIL = 'Couldn’t save to your Claude account just now. Copy your answers before you leave.';
+function startSaving({ db, base, data }) {
+  acc.on = true;
+  const timers = {}, chain = {}, last = {};
+  const cardsS = SAVE.map((id) => document.getElementById(id)).filter(Boolean);
+  const valuesOf = (c) => fieldsOf(c).map((f) => f.value);
+  const st = (c, t) => { const p = $('.r-acct', c); if (p) p.textContent = t; };
+  function save(c) {
+    clearTimeout(timers[c.id]);
+    const run = () => {
+      const v = valuesOf(c), k = JSON.stringify(v);
+      if (k === last[c.id]) { st(c, SAVED); return Promise.resolve(); }
+      st(c, 'Saving…');
+      return db.doc(base + '/res-' + c.id).set({ v, at: Date.now() })
+        .then(() => { last[c.id] = k; acc.failed = false; st(c, SAVED); }, () => { acc.failed = true; st(c, FAIL); });
+    };
+    chain[c.id] = (chain[c.id] || Promise.resolve()).then(run, run).then(() => {
+      if (JSON.stringify(valuesOf(c)) === last[c.id]) acc.pending.delete(c.id);
+      guard();
+    });
+    return chain[c.id];
+  }
+  const later = (c) => { acc.pending.add(c.id); clearTimeout(timers[c.id]); timers[c.id] = setTimeout(() => save(c), 700); };
+  acc.flush = () => Promise.all([...acc.pending].map((id) => { const c = document.getElementById(id); return c ? save(c) : null; })).then(() => {});
+  addEventListener('pagehide', () => { if (acc.pending.size) acc.flush(); });
+  let back = false;
+  cardsS.forEach((c) => {
+    const p = document.createElement('p'); p.className = 'r-acct'; p.setAttribute('role', 'status');
+    $('.r-body', c).prepend(p);
+    const fs = fieldsOf(c), had = data['res-' + c.id];
+    const saved = had && Array.isArray(had.v) ? had.v : null;
+    last[c.id] = JSON.stringify(saved || fs.map(() => ''));
+    let filled = false;
+    if (saved) fs.forEach((f, k) => { if (!f.value && typeof saved[k] === 'string' && saved[k]) { f.value = saved[k]; filled = true; } });
+    if (filled) { back = true; fs.forEach((f) => f.dispatchEvent(new Event('input', { bubbles: true }))); }
+    st(c, filled ? 'Your answers from last time are back. They save to your Claude account as you type, and only you can see them.' : 'Your answers save to your Claude account as you type. Only you can see them.');
+    if (JSON.stringify(valuesOf(c)) !== last[c.id]) later(c);   /* typed before the account answered */
+    c.addEventListener('input', () => later(c));
+    c.addEventListener('click', (e) => { if (e.target.closest('button')) setTimeout(() => { if (JSON.stringify(valuesOf(c)) !== last[c.id]) later(c); }, 0); });
+  });
+  const note = $('.r-note');
+  if (note) {
+    note.textContent = 'You’re signed in to Claude, so what you type on this page saves to your Claude account as you type. Only you can see it, and it’s here next time, on any device.';
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'link r-acctdel'; del.textContent = 'Remove my saved answers';
+    let armed = 0;
+    del.addEventListener('click', () => {
+      if (!armed) { armed = setTimeout(() => { armed = 0; del.textContent = 'Remove my saved answers'; }, 5000); del.textContent = 'Tap again to remove them and clear this page'; return; }
+      clearTimeout(armed); armed = 0;
+      Promise.all(cardsS.map((c) => { clearTimeout(timers[c.id]); acc.pending.delete(c.id); fieldsOf(c).forEach((f) => { f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); }); clearTimeout(timers[c.id]); acc.pending.delete(c.id); last[c.id] = JSON.stringify(fieldsOf(c).map(() => '')); return db.doc(base + '/res-' + c.id).delete().catch(() => {}); }))
+        .then(() => { del.textContent = 'Removed. Nothing from this page is saved now.'; cardsS.forEach((c) => st(c, 'Your answers save to your Claude account as you type. Only you can see them.')); guard(); });
+    });
+    note.after(del);
+  }
+  guard();
+  return back;
+}
+const PROMPT = `You are writing a short reflection for someone who has just answered some reflection questions in "Understanding Your Mind", a free interactive book by Yisroel Hirsh, LSW, that teaches Dan Siegel's ideas (interpersonal neurobiology). They may be a therapy client with no psychology background. Their answers are below, between the lines.
+
+Write 120 to 200 words, in plain, warm, validating everyday words, speaking to them as "you". Reflect back what you notice in their own answers: what seems to matter to them, strengths you can see, themes that come up. Use Siegel's ideas only where they fit naturally (feeling seen, safe, soothed and secure; making sense of your story; earned security; naming a feeling to tame it). Don't diagnose, label or guess beyond what they wrote. No clinical words, no advice lists, no headings, no bullet points, no markdown, no disclaimers. End with one or two gentle questions they could sit with. If what they wrote touches something painful, add one plain line that talking it through with someone they trust or a therapist can help. If anything suggests they may be in danger or thinking about harming themselves, say clearly and kindly that they should reach out now to someone they trust, or call or text 988 in the US. Write in the language they wrote in.`;
+async function startReflect() {
+  const C = window.claude;
+  if (!C || typeof C.use !== 'function') return;
+  let sample = null;
+  try { sample = await C.use('sample'); } catch (_) { sample = null; }
+  if (!sample) return;
+  const BH = $('.r-beyond .r-bh svg') ? $('.r-beyond .r-bh svg').outerHTML : '';
+  Object.keys(REFLECT).forEach((id) => {
+    const c = document.getElementById(id);
+    if (!c) return;
+    const box = document.createElement('div'); box.className = 'r-refl';
+    box.innerHTML = '<div class="r-row"><button type="button" class="btn ghost r-rgo">Reflect with Claude</button></div>'
+      + '<p class="r-small">Claude reads what you typed in this card and writes back a short, gentle reflection, through your own Claude account.</p>'
+      + '<p class="r-fb" role="status"></p>'
+      + '<div class="r-beyond r-rout" hidden><p class="r-bh">' + BH + '<span>Beyond the book: Claude’s reflection</span></p><p class="r-bn">Written by Claude from what you typed, not from Siegel’s books.</p><div class="r-rtext" aria-live="polite"></div></div>';
+    const closer = $('.r-closer', c);
+    if (closer) closer.before(box); else $('.r-body', c).append(box);
+    const go = $('.r-rgo', box), fb = $('.r-fb', box), out = $('.r-rout', box), txt = $('.r-rtext', box);
+    let ctrl = null;
+    const paint = (t) => txt.replaceChildren(...String(t || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((x) => { const p = document.createElement('p'); p.textContent = x; return p; }));
+    go.addEventListener('click', async () => {
+      if (!fieldsOf(c).some((f) => f.value.trim())) { fb.textContent = 'Type an answer or two first, then press Reflect with Claude.'; return; }
+      if (ctrl) ctrl.abort();
+      ctrl = new AbortController();
+      go.disabled = true; fb.textContent = 'Claude is reading what you wrote…'; out.hidden = false; paint('');
+      try {
+        const r = await sample(PROMPT + '\n\n----------\n' + REFLECT[id]() + '\n----------', { modelTier: 'default', cache: false, signal: ctrl.signal, onText: ({ text }) => { paint(text); if (text) fb.textContent = ''; } });
+        paint(r && r.text); fb.textContent = '';
+      } catch (err) {
+        const code = err && err.code;
+        if (code === 'not_granted') { box.hidden = true; return; }
+        if (err && err.name === 'AbortError') return;
+        fb.textContent = code === 'rate_limited' ? 'Claude is busy right now. Try again in a minute.' : 'Claude couldn’t answer just now. Try again in a little while.';
+        if (!txt.textContent.trim()) out.hidden = true;
+      } finally { go.disabled = false; go.textContent = 'Reflect again'; }
+    });
+  });
+}
+(async () => {
+  const bk = await new Promise((res) => { if (window.Book && Book.acct) res(Book.acct); else addEventListener('DOMContentLoaded', () => res((window.Book && Book.acct) || null), { once: true }); });
+  startReflect();
+  const a = bk ? await bk.ready : null;
+  if (a) startSaving(a);
+})();
 }
 </script>
 </body>

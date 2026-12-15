@@ -278,6 +278,9 @@
       if (free(t)) to(t); else open(btn, t);
     });
 
+    /* where the reader is now, for the scores in book.js (2026-12-15) */
+    Jump.here = function () { var i = now(); var s = S[i]; return s ? { id: String(s.id), part: s.part, parts: parts, stop: isStop(s) } : null; };
+
     return api;
   }
   window.Jump = Jump;

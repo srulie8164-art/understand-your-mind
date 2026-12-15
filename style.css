@@ -233,7 +233,7 @@ textarea.say:focus{outline:3px solid var(--clay);outline-offset:2px;border-color
 .full .scene{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--paper);touch-action:none;user-select:none;-webkit-user-select:none}
 .full .scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
 .full .panel{position:absolute;z-index:4;left:16px;top:16px;bottom:16px;width:min(430px,44vw);display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 28px rgba(27,36,34,.14);overflow:hidden;user-select:text;-webkit-user-select:text;touch-action:auto}
-.full .grip,.full .strip,.full .pin,.full .pintip{display:none}
+.full .grip,.full .strip,.full .shpin,.full .shpintip{display:none}
 .full .inner{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px clamp(18px,2vw,26px) 26px}
 .full .foot{flex:none;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
 .full .foot .btn{min-height:46px;padding:10px 20px}
@@ -261,15 +261,16 @@ textarea.say:focus{outline:3px solid var(--clay);outline-offset:2px;border-color
   .full .inner .ptag + .layer{display:inline-flex!important;vertical-align:middle;margin:0 0 8px!important}
   .full .scene:has(.panel.tall) #cap,.full .scene:has(.panel.tall) #hint,.full .scene:has(.panel.tall) #labels{visibility:hidden}  /* while tall, the strip shows the model itself; the caption and labels are back at half */
   /* the pin (sheet.js, review Fix 3): at the right of the grip; pinned, the sheet stays where it is while you scroll */
-  .full .pin{display:grid;place-items:center;position:absolute;z-index:2;top:0;right:4px;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--soft);cursor:pointer}
-  .full .pin svg{width:20px;height:20px}
-  .full .pin[aria-pressed=true]{color:var(--clay)}
-  .full .pin[aria-pressed=true] svg{fill:currentColor}
-  .full .pin[aria-pressed=true] svg path:last-child{fill:none}
-  .full .pintip{position:absolute;z-index:2;top:12px;right:52px;font:700 14px/1.2 var(--tf);color:var(--head);background:var(--paper);padding:2px 6px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
-  .full .pintip.show{opacity:1}
+  /* the sheet's pin (sheet.js): named shpin, because many chapters use .pin for their paced try-its' first line */
+  .full .shpin{display:grid;place-items:center;position:absolute;z-index:2;top:0;right:4px;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--soft);cursor:pointer}
+  .full .shpin svg{width:20px;height:20px}
+  .full .shpin[aria-pressed=true]{color:var(--clay)}
+  .full .shpin[aria-pressed=true] svg{fill:currentColor}
+  .full .shpin[aria-pressed=true] svg path:last-child{fill:none}
+  .full .shpintip{position:absolute;z-index:2;top:12px;right:52px;font:700 14px/1.2 var(--tf);color:var(--head);background:var(--paper);padding:2px 6px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .full .shpintip.show{opacity:1}
   .full .panel.has-pin .inner .dots{right:56px}
-  .full .panel.min .pin,.full .panel.min .pintip{visibility:hidden}
+  .full .panel.min .shpin,.full .panel.min .shpintip{visibility:hidden}
   .full .panel.min .inner,.full .panel.min .foot{visibility:hidden}
   .full .panel.min .strip{display:flex;position:absolute;left:0;right:0;top:44px;height:44px;align-items:center;justify-content:center;gap:8px;padding:0 18px;font:700 16px/1.2 var(--hf);color:var(--head);cursor:pointer}
   .full .panel.min .strip small{font:400 14px var(--tf);color:var(--soft)}
@@ -277,7 +278,7 @@ textarea.say:focus{outline:3px solid var(--clay);outline-offset:2px;border-color
 /* a phone turned sideways: the lesson sits down the left side, full height, so the reading area isn't a sliver */
 @media(max-width:860px) and (orientation:landscape) and (max-height:520px){
   .full .panel,.full .panel.min,.full .panel.tall{left:8px;right:auto;top:8px;bottom:8px;width:min(380px,50vw);height:auto;border-radius:16px;border-width:1px;box-shadow:0 10px 28px rgba(27,36,34,.14)}
-  .full .grip,.full .strip,.full .panel.min .strip,.full .pin,.full .pintip{display:none}
+  .full .grip,.full .strip,.full .panel.min .strip,.full .shpin,.full .shpintip{display:none}
   .full .panel.min .inner,.full .panel.min .foot{visibility:visible}
   .full .inner{padding:12px 16px 18px;overscroll-behavior:auto}   /* Safari's claude.ai page can be taller than the screen sideways: at the end of the text, let the swipe carry on and scroll that page (review Fix 3) */
   .full .inner .dots{position:static;height:auto;margin:0 0 12px;gap:6px}
@@ -325,6 +326,17 @@ div.nudge:not(.try){border-radius:12px}
 .placelink input{width:100%;font:400 16px var(--tf);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 .cont .placelink{margin-top:10px}
 .copypic{display:grid;gap:6px;justify-items:start;margin:8px 0}   /* "Copy the picture", under any picture a page makes (book.js) */
+/* Scores (book.js, 2026-12-15): each stop screen's box, a chapter's line on the contents page and the book's total */
+.scbox{display:grid;gap:6px;margin:6px 0 4px;padding:14px 16px;background:var(--panel);border-radius:14px;max-width:30em}
+.scbox p{margin:0;font-size:16px;color:var(--ink)}
+.scbox .sc-h{font:700 19px/1.3 var(--hf);color:var(--head)}
+.scbox .sc-miss{margin:0;padding-left:1.2em;display:grid;gap:2px}
+.scbox .sc-miss a{display:inline-block;min-height:44px;padding:10px 0;color:var(--head);font-size:16px;text-decoration:underline;text-underline-offset:3px}
+.chs p.sc{color:var(--head);font-weight:700;font-size:15px}
+.booksc{margin:10px 0 0;color:var(--head);font-weight:700;font-size:16px}
+/* Saved to the reader's Claude account (book.js) */
+.acctnote{margin:0;color:var(--head);font-size:16px}
+.cont .acctnote{padding-left:4px}
 .copypic .fb{margin:0;font-size:16px;color:var(--head)}
 
 /* ---------- The Steps list (review Fix 2, 2026-12-14): chapters/jump.js ----------

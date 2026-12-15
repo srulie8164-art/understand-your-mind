@@ -119,7 +119,7 @@
   window.bookTurn = turn;
 
   /* ---------- Place-keeping ---------- */
-  const AT = 'uym.at', DONE = 'uym.done';
+  const AT = 'uym.at', DONE = 'uym.done', SC = 'uym.score';
   const SHARE = 'https://claude.ai/artifact/JDZWc1LBbQwf8zN3s7vqmg';
   /* the book's own copy (GitHub Pages, a file, a local server) keeps the place; claude.ai's viewer doesn't, after closing */
   const own = location.protocol === 'file:' || /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname);
@@ -137,6 +137,102 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) { /* full or blocked: carry on without it */ }
   }
 
+  /* ---------- Saved to the reader's Claude account (Yisroel, 2026-12-15) ----------
+     Inside claude.ai, a reader signed in to Claude also keeps their place, finished parts and scores in their own
+     account (the book's db, under data/users/<their id>/, which only they can read: not even the book's owner).
+     So Continue works after Safari forgets this browser's storage, and on another device. Docs: "place" {f, p, s, t},
+     "done" {m: {file: [parts]}}, "score-<chapter>" {q: {...}} (see Scores), "hello" {at} (a test write, once a visit:
+     a reader who can read but not write here, like someone with view-only access, gets none of this). Resources keeps
+     "res-<card>" there too.
+     On load the account's copy and this browser's are merged (place: the newer; parts and scores: both), then every
+     change is written back a moment later. Anywhere else (the GitHub copy, signed out, or if the account can't be
+     reached) nothing changes: the place stays in this browser as before. Book.acct.ready gives {db, base, data} or null. */
+  var acct = { on: false, db: null, base: '', data: {}, timers: {}, chain: {}, ready: null };
+  function push(name) {
+    if (!acct.on) return;
+    clearTimeout(acct.timers[name]);
+    acct.timers[name] = setTimeout(() => write(name), 1200);
+  }
+  function valueFor(name) {
+    if (name === 'place') { const at = get(AT); return at && at.f ? at : null; }
+    if (name === 'done') return { m: get(DONE) || {} };
+    if (name.indexOf('score-') === 0) { const f = name.slice(6) + '.html', all = get(SC) || {}; return all[f] ? { q: all[f].q || {} } : null; }
+    return null;
+  }
+  function write(name) {
+    const v = valueFor(name);
+    if (!v || !acct.on) return Promise.resolve();
+    const run = () => acct.db.doc(acct.base + '/' + name).set(v).catch(() => {});
+    acct.chain[name] = (acct.chain[name] || Promise.resolve()).then(run, run);   /* one write at a time per doc */
+    return acct.chain[name];
+  }
+  function flushAll() { Object.keys(acct.timers).forEach((n) => { clearTimeout(acct.timers[n]); write(n); }); acct.timers = {}; }
+  addEventListener('pagehide', () => { if (acct.on) flushAll(); });
+  function acctNote(txt) { const p = document.createElement('p'); p.className = 'acctnote'; p.textContent = txt; return p; }
+  function merge(data) {
+    let changed = { place: false, done: false, scores: [] };
+    /* place: the newer one */
+    const r = data.place, l = get(AT);
+    if (r && r.f && (!l || !l.f || (r.t || 0) > (l.t || 0))) { if (!isChapter) set(AT, r); }
+    else if (l && l.f && (!r || (l.t || 0) > (r.t || 0))) changed.place = true;
+    /* finished parts: both */
+    const rd = (data.done && data.done.m) || {}, ld = get(DONE) || {};
+    const md = Object.assign({}, ld);
+    Object.keys(rd).forEach((f) => { const a = Array.isArray(md[f]) ? md[f] : [], b = Array.isArray(rd[f]) ? rd[f] : []; md[f] = [...new Set(a.concat(b))].sort((x, y) => x - y); });
+    if (JSON.stringify(md) !== JSON.stringify(ld)) set(DONE, md);
+    if (Object.keys(ld).some((f) => (md[f] || []).length !== ((rd[f] || []).length))) changed.done = true;
+    /* scores: both (the first try kept wherever it was first recorded) */
+    const ls = get(SC) || {}, ms = Object.assign({}, ls);
+    Object.keys(data).forEach((k) => {
+      if (k.indexOf('score-') !== 0) return;
+      const f = k.slice(6) + '.html', rq = (data[k] && data[k].q) || {};
+      const lq = (ms[f] && ms[f].q) || {};
+      ms[f] = { q: Object.assign({}, lq, rq) };
+      if (Object.keys(lq).some((x) => !rq[x])) changed.scores.push(k);
+    });
+    Object.keys(ls).forEach((f) => { if (!data['score-' + f.replace(/\.html$/, '')] && ls[f] && ls[f].q && Object.keys(ls[f].q).length) changed.scores.push('score-' + f.replace(/\.html$/, '')); });
+    if (JSON.stringify(ms) !== JSON.stringify(ls)) set(SC, ms);
+    return changed;
+  }
+  function acctStart() {
+    const C = window.claude;
+    if (own || !C || typeof C.use !== 'function') return Promise.resolve(null);
+    return (async () => {
+      let db = null, user = null, id = null;
+      try { [db, user] = await Promise.all([C.use('db'), C.use('user')]); } catch (err) { return null; }
+      if (!db || !user) return null;
+      try { id = await user.id(); } catch (err) { id = null; }
+      if (!id) return null;
+      const base = 'data/users/' + id;
+      /* wait for the account's own copy, not a cached one (10 s at most) */
+      const snap = await new Promise((res) => {
+        let off = null, done = false;
+        const end = (v) => { if (done) return; done = true; clearTimeout(t); try { off && off(); } catch (err) {} res(v); };
+        const t = setTimeout(() => end(null), 10000);
+        try { off = db.collection(base).onSnapshot((sn) => { if (!sn.metadata || !sn.metadata.fromCache) end(sn); }, () => end(null)); } catch (err) { end(null); }
+      });
+      if (!snap) return null;
+      /* can this reader write to their own space here? (someone with view-only access can read but not save):
+         try once per visit, and stay quiet if not */
+      let okd = false; try { okd = sessionStorage.getItem('uym.acctok') === base; } catch (err) {}
+      if (!okd) {
+        try { await db.doc(base + '/hello').set({ at: Date.now() }); } catch (err) { return null; }
+        try { sessionStorage.setItem('uym.acctok', base); } catch (err) {}
+      }
+      const data = {};
+      (snap.docs || []).forEach((d) => { try { data[d.id || String(d.ref && d.ref.id || '').split('/').pop()] = d.data(); } catch (err) {} });
+      acct.db = db; acct.base = base; acct.data = data; acct.on = true;
+      document.documentElement.classList.add('acct');
+      const ch = merge(data);
+      if (ch.place || (isChapter)) write('place');
+      if (ch.done) write('done');
+      ch.scores.forEach((n) => write(n));
+      afterAcct();
+      return { db, base, data };
+    })().catch(() => null);
+  }
+
+
   /* Which page is this? A chapter page is chapters/NN-name.html or chapters/closing.html. */
   const last = decodeURIComponent(location.pathname.split('/').pop() || '');
   const m = /^(\d\d-[a-z0-9-]+|closing)(\.html)?$/i.exec(last);
@@ -146,16 +242,17 @@
 
   if (isChapter) {
     const at = get(AT);
-    if (!at || at.f !== file) set(AT, { f: file });
+    if (!at || at.f !== file) { set(AT, { f: file, t: Date.now() }); push('place'); }
     else { cur.p = at.p || 0; cur.s = at.s ?? null; }
   }
 
   function save() {
     if (!isChapter) return;
-    const v = { f: file };
+    const v = { f: file, t: Date.now() };
     if (cur.p) v.p = cur.p;
     if (cur.s !== null && cur.s !== undefined) v.s = cur.s;
     set(AT, v);
+    push('place');
   }
 
   const place = {
@@ -170,6 +267,7 @@
       if (!list.includes(n)) list.push(n);
       all[file] = list.sort((a, b) => a - b);
       set(DONE, all);
+      push('done');
       if (next !== undefined && next !== null) { cur.p = n + 1; cur.s = next; }
       save();
     },
@@ -186,6 +284,133 @@
     link() { return hereLink(); },
   };
   window.Book = Object.assign(window.Book || {}, { place });
+
+  /* ---------- Scores (Yisroel, 2026-12-15) ----------
+     Every question with a right answer counts once: the reader's FIRST try (quick check, checkpoints, try-its, the
+     challenge). They can still try again until it's right, as before; only the first try is scored. A tap on a button
+     in the lesson (#screen) is a try when the chapter then marks that button "right" or "wrong" (every chapter's own
+     quiz, sort and order helpers do), or marks another button of the same group "right" (a reveal after a wrong pick).
+     A question is its group of buttons, keyed by its screen id (Jump.here(), from jump.js) and a short hash of the
+     question's own words, so it stays the same question on the next visit. Kept in uym.score:
+     {file: {q: {key: [right 1/0, part, screen id, screen heading, time]}}}, and in the reader's account (above).
+     Shown on every stop screen (that part, the screens worth another look, and on the last part the chapter and the
+     whole book so far) and on the contents page (each chapter's line and the book's total). "One from earlier"
+     (review.js) is another chapter's question and doesn't count. */
+  function hash(t) { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function sig(g) {
+    const host = g.parentElement && g.parentElement.id !== 'screen' ? g.parentElement : g;
+    const c = host.cloneNode(true);
+    c.querySelectorAll('.fb, [role=status], [aria-live], .rv, .mstep, .scbox, .placelink, .acctnote, script, style, svg').forEach((n) => n.remove());
+    return c.textContent.replace(/\b\d+\.\s/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  }
+  const gkeys = new WeakMap(), waiting = new Set();
+  function tally(f) {
+    const q = ((get(SC) || {})[f] || {}).q || {};
+    let r = 0, n = 0; for (const k in q) { n++; if (q[k][0]) r++; }
+    return { r, n, q };
+  }
+  function bookTally() {
+    const all = get(SC) || {};
+    let r = 0, n = 0, c = 0;
+    Object.keys(all).forEach((f) => { const t = tally(f); if (t.n) { r += t.r; n += t.n; c++; } });
+    return { r, n, c };
+  }
+  function record(key, right, here, title) {
+    const all = get(SC) || {};
+    const ch = all[file] || (all[file] = { q: {} });
+    if (!ch.q) ch.q = {};
+    if (ch.q[key]) return;
+    ch.q[key] = [right ? 1 : 0, here.part | 0, here.id, title.replace(/\s+/g, ' ').trim().slice(0, 90), Date.now()];
+    set(SC, all);
+    push('score-' + file.replace(/\.html$/, ''));
+  }
+  function verdict(b, opts, before) {
+    if (b.classList.contains('right')) return 1;
+    if (b.classList.contains('wrong')) return 0;
+    if (opts.some((x) => x !== b && x.classList.contains('right') && !before.has(x))) return 0;
+    return null;
+  }
+  function onTry(e) {
+    const b = e.target.closest && e.target.closest('button');
+    if (!b || b.disabled || b.classList.contains('right')) return;
+    const scr = document.getElementById('screen');
+    if (!scr || !scr.contains(b) || b.closest('.rv, .jsteps, .placelink, .copypic, .scbox, .stop')) return;
+    const g = b.parentElement;
+    if (!g) return;
+    const opts = [...g.children].filter((x) => x.tagName === 'BUTTON');
+    if (opts.length < 2 || !opts.includes(b)) return;
+    const here = window.Jump && typeof Jump.here === 'function' ? Jump.here() : null;
+    if (!here || here.stop) return;
+    let key = gkeys.get(g);
+    if (!key) { key = String(here.id).replace(/[^A-Za-z0-9_-]/g, '_') + '~' + hash(sig(g)); gkeys.set(g, key); }
+    if (waiting.has(key) || tally(file).q[key]) return;
+    const before = new Set(opts.filter((x) => x.classList.contains('right')));
+    const title = ((scr.querySelector('h2') || {}).textContent) || '';
+    waiting.add(key);
+    setTimeout(() => {
+      const v = verdict(b, opts, before);
+      if (v !== null) { waiting.delete(key); record(key, v, here, title); return; }
+      let t = 0;
+      const mo = new MutationObserver(() => { const v2 = verdict(b, opts, before); if (v2 !== null) { mo.disconnect(); clearTimeout(t); waiting.delete(key); record(key, v2, here, title); } });
+      mo.observe(g, { attributes: true, subtree: true, attributeFilter: ['class'] });
+      t = setTimeout(() => { mo.disconnect(); waiting.delete(key); }, 1500);   /* no right or wrong: not a question with an answer */
+    }, 0);
+  }
+  if (isChapter) document.addEventListener('click', onTry, true);
+  function line(r, n) { return r + ' of ' + n + ' right on the first try'; }
+  function scoreBox() {
+    const here = window.Jump && typeof Jump.here === 'function' ? Jump.here() : null;
+    if (!here) return null;
+    const t = tally(file), list = Object.keys(t.q).map((k) => t.q[k]).filter((v) => v[1] === here.part);
+    const last = here.part >= here.parts;
+    if (!list.length && !(last && t.n)) return null;
+    const d = document.createElement('div');
+    d.className = 'scbox';
+    const add = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; n.textContent = txt; d.append(n); return n; };
+    if (list.length) {
+      const r = list.filter((v) => v[0]).length;
+      add('p', 'sc-h', 'Part ' + here.part + ': ' + line(r, list.length) + '.');
+      const miss = [], seenS = new Set();
+      list.filter((v) => !v[0]).forEach((v) => { if (!seenS.has(v[2])) { seenS.add(v[2]); miss.push(v); } });
+      if (miss.length) {
+        add('p', '', 'Worth another look:');
+        const ul = document.createElement('ul'); ul.className = 'sc-miss';
+        miss.forEach((v) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = '#s=' + encodeURIComponent(v[2]); a.textContent = v[3] || 'A try-it in this part'; li.append(a); ul.append(li); });
+        d.append(ul);
+      }
+    }
+    if (last && t.n) {
+      add('p', 'sc-h', 'This chapter: ' + line(t.r, t.n) + '.');
+      const b = bookTally();
+      if (b.c > 1) add('p', '', 'The whole book so far: ' + b.r + ' of ' + b.n + ', across ' + b.c + ' chapters.');
+    }
+    return d;
+  }
+  function showScores(lines) {
+    lines.forEach((li) => {
+      const t = tally(li.dataset.file);
+      let p = li.querySelector('.sc');
+      if (!t.n) { if (p) p.remove(); return; }
+      if (!p) { p = document.createElement('p'); p.className = 'sc'; li.append(p); }
+      p.textContent = 'Your score: ' + line(t.r, t.n);
+    });
+    const box = document.getElementById('cont');
+    if (!box) return;
+    const b = bookTally();
+    let p = document.getElementById('booksc');
+    if (!b.n) { if (p) p.remove(); return; }
+    if (!p) { p = document.createElement('p'); p.id = 'booksc'; p.className = 'booksc'; box.after(p); }
+    p.textContent = 'Your answers so far: ' + b.r + ' of ' + b.n + ' right on the first try, across ' + b.c + (b.c === 1 ? ' chapter.' : ' chapters.');
+  }
+  function afterAcct() {
+    if (document.getElementById('cont')) showPlace();
+    document.querySelectorAll('.stop').forEach((st) => {
+      if (st.querySelector('.acctnote')) return;
+      const pl = st.querySelector('.placelink');
+      const n = acctNote('Your place and your score are saved to your Claude account. Only you can see them.');
+      if (pl) pl.before(n); else st.append(n);
+    });
+  }
 
   /* ---------- A link to your place ---------- */
   let lastPart = false;
@@ -257,6 +482,9 @@
   function addToStops(root) {
     (root.querySelectorAll ? root.querySelectorAll('.stop') : []).forEach((st) => {
       if (st.querySelector('.placelink')) return;
+      const sc = scoreBox();
+      if (sc) st.append(sc);
+      if (acct.on) st.append(acctNote('Your place and your score are saved to your Claude account. Only you can see them.'));
       st.append(placeBox('Want to come back to this spot another day? Keep a link to it.'));
     });
   }
@@ -277,6 +505,7 @@
     /* Yisroel (2026-12-13): the contents page shows just the chapter, with no parts or minutes under it.
        data-parts stays on each line: the Continue box below still uses it to count a chapter's parts. */
     for (const li of lines) li.querySelector('.pts')?.remove();
+    showScores(lines);
 
     /* Continue where you left off. */
     const box = document.getElementById('cont');
@@ -309,9 +538,12 @@
     const sub = box.querySelector('.ct');
     if (sub) sub.textContent = n ? title : '';
     box.dataset.link = resume ? linkFor(at.f, part, at.s) : linkFor(li.dataset.file, 0, 0);
+    if (acct.on && !box.querySelector('.acctnote')) box.append(acctNote('Your place and your scores are saved to your Claude account. Only you can see them.'));
     if (!box.querySelector('.placelink')) box.append(placeBox('Reading on a phone? Keep a link to your place, to pick up here another day.', () => box.dataset.link));
     box.hidden = false;
   }
   showPlace();
   addEventListener('hashchange', showPlace);
+  acct.ready = acctStart();
+  window.Book.acct = { get on() { return acct.on; }, ready: acct.ready, push, write };
 }

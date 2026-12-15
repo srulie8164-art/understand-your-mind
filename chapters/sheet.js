@@ -44,8 +44,8 @@
 
     /* the pin: keeps the sheet where it is while the reader scrolls (shown on an upright phone only, by style.css) */
     var pin = document.createElement('button'), tip = document.createElement('span');
-    pin.type = 'button'; pin.className = 'pin'; pin.innerHTML = PIN_SVG;
-    tip.className = 'pintip'; tip.setAttribute('role', 'status');
+    pin.type = 'button'; pin.className = 'shpin'; pin.innerHTML = PIN_SVG;
+    tip.className = 'shpintip'; tip.setAttribute('role', 'status');
     function paintPin() {
       var on = pinned();
       pin.setAttribute('aria-pressed', String(on));
