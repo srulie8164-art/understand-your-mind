@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 4: The Window of Tolerance</title>
-<meta name="claude:search" content="Chapter 4 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Window of Tolerance. At 9:05 your mind goes blank at an easy question; by 11:00 you feel nothing. A 3D window on a house wall holds a glowing ball you can drag: above the window is chaos, below it rigidity, and when your ball leaves the window the lesson's own words scatter or freeze until you bring it back. Five steps: the window is the river of integration in one moment; above is chaos and below is rigid, and behavior out there is a message; every feeling has its own window (the camera pulls back to a house with windows for anger, fear and sadness, and the same push tips only the narrow one); the No/Yes exercise in the browser's voice with words on screen, always ending on yes; and windows can widen. Then a challenge with six moments from Siegel's books: above, inside or below, and which feeling's window.">
+<meta name="claude:search" content="Chapter 4 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Window of Tolerance. At 9:05, still buzzing from the school run, you can't answer an easy question; at 11:00 you feel nothing. The 3D scene fills the screen: a window on the front of a house with a glowing ball you drag up and down; when your ball leaves the window, the lesson's own words scatter or freeze grey. Taught in three layers: the gist (the zone where you can feel things and still think clearly; above it is chaos, below it is rigidity, where you shut down), the shape (inside, above, below; a window for each feeling; windows widen) and five steps: the river in one moment, above is chaos and below is rigid, every feeling has its own window, the No/Yes exercise in your body, and windows that widen. Extras: body, feeling and behavior (with Calkins's inside and outside helpers), where's my ball (a paced check-in), two windows in one room, and Siegel's seven dials of emotion regulation. A six-moment challenge, back to 9:05, say it in your own words, and a weekly challenge.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
 <style>
@@ -15,7 +15,7 @@
 .scene .lab.clay{border-color:var(--clay);color:var(--claytext)}
 .scene .lab.grey{border-color:#7E918A;color:var(--soft)}
 .scene .lab.big{font:700 15px/1.2 var(--hf)}
-.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
 .ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
 .ico svg{width:20px;height:20px}
 .ico[hidden]{display:none}
@@ -27,8 +27,8 @@
 .out.show{display:flex}
 .out.below{border-color:#7E918A}
 .out p{margin:0;flex:1 1 220px}
-.out .btn{min-height:42px;padding:8px 16px;font-size:15px}
-@media(max-width:860px){.out{font-size:14px;padding:8px 10px 8px 12px;gap:8px}.out p{flex-basis:150px}.out .btn{min-height:40px;padding:6px 14px;font-size:14px}}
+.out .btn{min-height:44px;padding:8px 16px;font-size:15px}
+@media(max-width:860px){.out{font-size:14px;padding:8px 10px 8px 12px;gap:8px}.out p{flex-basis:150px}.out .btn{min-height:44px;padding:6px 14px;font-size:14px}}
 .word{position:absolute;z-index:3;margin:0;display:grid;justify-items:center;gap:6px;pointer-events:none;text-align:center;opacity:0;transition:opacity .25s;background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:18px 40px 16px;transform:translate(-50%,-50%);box-shadow:0 10px 28px rgba(27,36,34,.12)}
 .word.show{opacity:1}
 .word b{font:700 clamp(64px,11vw,132px)/1 var(--hf);color:var(--head)}
@@ -53,15 +53,17 @@
 .checks li::before{content:"";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1 var(--tf);color:#F6F1E7}
 .checks li.ok{color:var(--ink)}
 .checks li.ok::before{content:"✓";background:var(--band);box-shadow:none}
-.seg2{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:3px;margin:2px 0 10px}
-.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:40px;font:700 15px var(--tf);color:var(--head);cursor:pointer}
+.seg2{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:0;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:44px;font:700 15px var(--tf);color:var(--head);cursor:pointer}
 .seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
 .segrow{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 .segrow .seg2{margin:2px 0 6px}
 .segrow span.l{font:700 16px var(--tf);color:var(--head);min-width:5.2em}
 .srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .srow:last-of-type{border-bottom:0}
-.srow .pair{display:flex;gap:6px}
+.srow .pair{display:flex;gap:6px;flex-wrap:wrap}
+.srow p{margin:0!important}
+.srow.done p{color:var(--head);font-weight:700}
 .srow .opt{min-height:44px;width:auto;padding:6px 14px;font-weight:700}
 .srow.done span.s{color:var(--head);font-weight:700}
 @media(max-width:420px){.srow{grid-template-columns:minmax(0,1fr)}}
@@ -91,7 +93,54 @@
 .panel.chaos .inner{color:var(--claytext)}
 .panel.rigid{border-color:#7E918A}
 .panel.rigid .inner{filter:grayscale(1) blur(1.4px);opacity:.4;transition:filter .5s,opacity .5s}
-@media (prefers-reduced-motion:reduce){.panel.chaos .inner .w{animation:none}.panel .w{transition:none}}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.inner{font-variant-numeric:lining-nums}
+.stagebox{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:14px 0}
+.stagebox b{display:block;font:700 19px/1.25 var(--hf);color:var(--head);margin-bottom:4px}
+.stagebox p{margin:0!important}
+.foot #back{min-width:44px;min-height:44px}
+/* lesson pieces shared with Chapters 1, 2 and 7 to 11 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.deep li b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ul{margin:0 0 10px;padding-left:20px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.f{color:var(--head)}.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.aha .stamp{margin:0 0 6px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.toggles button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.toggles button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.toggles button[disabled]{opacity:.5;cursor:default}
+/* paced try-its (Chapter 9's lemon is the model) */
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.panel.chaos .inner .w{animation:none}.panel .w{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}.stamp{transform:none}}
 </style>
 </head>
 <body class="lesson full">
@@ -106,7 +155,31 @@
   <canvas id="gl" tabindex="0" aria-label="A 3D window on the front of a house, with a ball you can drag up and down. Use the up and down arrow keys to move the ball." role="img"></canvas>
   <div id="labels" aria-hidden="true"></div>
   <div class="flat" id="flat"></div>
-  <div class="tools"><button type="button" class="ico" id="up" aria-label="Move the ball up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="ico" id="down" aria-label="Move the ball down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <div class="tools"><button type="button" class="ico" id="up" aria-label="Move the ball up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" class="ico" id="down" aria-label="Move the ball down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Window of tolerance</dt><dd>The zone where you can feel things and still think clearly. Above it is chaos; below it is rigidity, where you shut down. Dan Siegel coined the name.</dd>
+      <dt>Above the window</dt><dd>Too revved up: chaos, a flood. Heart and breath speed up; you might yell, cry or lash out.</dd>
+      <dt>Below the window</dt><dd>Rigidity, where you shut down: you go quiet, pull away, or feel flat or numb.</dd>
+      <dt>Chaos</dt><dd>From Chapter 1: one bank of the river: out of control, overwhelming, unpredictable. Feelings and impulses take over.</dd>
+      <dt>Rigidity</dt><dd>From Chapter 1: the other bank: stuck, shut down, unchanging.</dd>
+      <dt>River of integration</dt><dd>From Chapter 1: Siegel’s picture of a mind over time: a flowing middle between two banks, chaos and rigidity. The window is that river in one moment.</dd>
+      <dt>Flipping your lid</dt><dd>From Chapter 3: when the upstairs stops linking and calming the parts below for a while, and the downstairs runs the show.</dd>
+      <dt>Reactive</dt><dd>A “no” state: braced as if under threat, ready for fight or flight above the window, or freeze or faint below it.</dd>
+      <dt>Receptive</dt><dd>A “yes” state: inside the window, open and able to take things in.</dd>
+      <dt>Fight, flight, freeze, faint</dt><dd>From Chapter 3: the downstairs brain’s four fast survival moves when it senses danger: push back, run, go still, or collapse.<br>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</dd>
+      <dt>No/Yes exercise</dt><dd>Siegel’s short practice: hear “no” seven times, then “yes” seven times, and notice what happens in your body. It always ends on yes.</dd>
+      <dt>Interoception</dt><dd>Noticing what’s going on inside your body: your heartbeat, your breath, your muscles.</dd>
+      <dt>Emotion regulation</dt><dd>How your mind steers a feeling. Done well, it lets you feel a wide range, even strongly, while what you do stays flexible.</dd>
+      <dt>Three levels of a feeling</dt><dd>Your body, what it’s like inside, and what you do. A feeling can get out of balance on any of the three.</dd>
+      <dt>Seven aspects of emotion regulation</dt><dd>Siegel’s proposed list: intensity (how strongly a feeling switches on), sensitivity (how small a push sets it off), specificity (the meaning your mind gives to what happens), the window, recovery (how you come back in), noticing (whether it reaches your awareness) and showing (how much of it others see).</dd>
+      <dt>Temperament</dt><dd>From Chapter 21: the part of how you react that was there from birth.</dd>
+      <dt>Repair</dt><dd>Going back after a rupture: reconnecting, owning your part, and saying sorry if you need to.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: different parts kept different and linked, so they work together as a whole. Siegel sees it as the heart of a healthy mind.</dd>
+      <dt>Proposal</dt><dd>From Chapter 0: an idea Siegel puts forward from the research, his clinical work and reasoning across fields, for others to test.</dd>
+    </dl>
+  </div>
   <p class="cap" id="cap" aria-live="polite"></p>
   <div class="out" id="out" role="status"><p id="outText"></p><button type="button" class="btn" id="outBack">Bring it back in</button></div>
   <p class="word" id="word" aria-live="assertive"><b id="wordB"></b><small id="wordS"></small></p>
@@ -123,9 +196,14 @@
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 4: The Window of Tolerance =================
-   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept
+   is the reader's place in the book (book.js, on this device). Every fact on this page is listed, with its book
+   and entry code, on the book's Sources page (sources.html#ch4); the codes in these comments are only for that.
+   Full redo, 2026-12-14 (review Fix 8): three layers, four parts, Starting here?, Words, paced try-its, extras.
+   The house, the window, the ball, the scattering page, the No/Yes and the 9:05 scene are kept from the first build.
    The books give window sizes only as comparisons (narrow, wide, nearly closed, wider), never a measurement,
    so the model uses those few fixed sizes and no scale. */
 const $ = (s, r = document) => r.querySelector(s);
@@ -202,8 +280,11 @@ function visibleRect() {
   const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(160, W - left), h: H };
 }
 const flat = $('#flat'), wordEl = $('#word');
+const toolsBottom = () => { const t = $('.tools'); if (!t) return 56; const r = t.getBoundingClientRect(), s = sceneEl.getBoundingClientRect(); return r.bottom - s.top; };
 function placeOverlays() {
-  const v = visibleRect(), hint = $('#hint');
+  const v = visibleRect(), hint = $('#hint'), gl = $('#gloss');
+  gl.style.top = (toolsBottom() + 8) + 'px'; gl.style.maxHeight = Math.max(160, (phone() ? v.h : sceneEl.clientHeight) - toolsBottom() - 20) + 'px';
+  if (!phone()) gl.style.width = `min(360px, ${Math.max(220, sceneEl.clientWidth - v.x - 24)}px)`; else gl.style.width = '';
   capEl.style.left = (v.x + 12) + 'px'; capEl.style.top = (v.y + 64) + 'px'; capEl.style.maxWidth = Math.min(420, v.w - 24) + 'px';
   outEl.style.left = (v.x + 12) + 'px'; outEl.style.top = 'auto'; outEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 12) + 'px'; outEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
   hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 30) + 'px';
@@ -373,7 +454,8 @@ async function start3D() {
   const labRoot = $('#labels'), labEls = {}, wp = new THREE.Vector3();
   function lab(k) { if (!labEls[k]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[k] = e; } return labEls[k]; }
   function drawLabels(vr) {
-    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [], rv = G.s.river;
+    cam.updateMatrixWorld();
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [], rv = G.s.river, top = Math.max(vr.y + 56, toolsBottom() + 6);
     WIN.forEach((w, i) => { if (w.s.show > 0.6 && w.label && rv < 0.3) L.push(['p' + i, (i - 1) * GAP, -w.s.half - 0.36, 0.3, w.label, 'big']); });
     if (G.zoneLabels && G.view === 'one' && rv < 0.3) { L.push(['ch', 0, TOP + 0.32, 0.3, 'Chaos', 'clay big']); L.push(['rg', 0, -TOP - 0.3, 0.3, 'Rigidity', 'grey big']); }
     if (rv > 0.5) { const h = WIN[1].s.half; L.push(['rc', 0, h + 0.3, -8.5, 'Chaos bank', 'clay']); L.push(['rr', 0, -h - 0.3, -8.5, 'Rigidity bank', 'grey']); L.push(['re', 0, 0, -RL, 'Earlier', '']); L.push(['rn', 0, h + 0.45, 0.2, 'Now: the window', 'big']); }
@@ -384,8 +466,9 @@ async function start3D() {
       wp.set(x, y, z).project(cam); if (wp.z > 1) { e.style.display = 'none'; continue; }
       e.style.display = 'block';
       const sx = (wp.x + 1) / 2 * W, sy = (1 - wp.y) / 2 * H, w = e.offsetWidth, hgt = e.offsetHeight || 26;
-      const px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, sx - w / 2))); let py = Math.round(Math.min(vr.y + vr.h - 34, Math.max(vr.y + 56, sy - hgt / 2)));
+      const px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, sx - w / 2))); let py = Math.round(Math.min(vr.y + vr.h - 34, Math.max(top, sy - hgt / 2)));
       for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) py = r.y + r.h + 4;
+      if (py + hgt > vr.y + vr.h - 2) { e.style.display = 'none'; continue; }
       placed.push({ x: px, y: py, w, h: hgt }); e.style.transform = `translate(${px}px,${py}px)`;
     }
   }
@@ -396,7 +479,7 @@ async function start3D() {
     house: { t: [0, 0.95, 0], d: [0.12, 0.08, 1], sx: 6.4, sy: 4.85 },
     river: { t: [0, 0, -5.4], d: [0.95, 0.38, 0.62], sx: 6.6, sy: 3.2 }
   };
-  const frameRect = () => { const v = visibleRect(); const top = phone() ? 52 : 60, bot = phone() ? 28 : 40; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top - bot) }; };
+  const frameRect = () => { const v = visibleRect(); const top = phone() ? Math.max(52, toolsBottom() + 4 - v.y) : 60, bot = phone() ? 28 : 40; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top - bot) }; };
   const dist = (V) => { const vr = frameRect(), H = Math.max(1, sceneEl.clientHeight), tf = Math.tan(cam.fov * Math.PI / 360); return Math.max(V.sy * H / (vr.h * tf), V.sx * H / (vr.w * tf)); };
   function goal(name) { const V = VIEWS[name], tv = new THREE.Vector3(...V.t), d = dist(V); ctl.minDistance = d * 0.55; ctl.maxDistance = d * 1.7; return [new THREE.Vector3(...V.d).normalize().multiplyScalar(d).add(tv), tv]; }
   let lastView = 'one';
@@ -496,13 +579,25 @@ async function start3D() {
 
 /* ================= the lesson ================= */
 const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
 const done = {};
 let sceneChoice = -1; /* what the reader said at 9:05; kept only while the page is open */
 const SAID = ['“Sorry. Give me a minute.”', '“Whatever. Either.”', '“Can I get back to you?”'];
 let cur = 0, timers = [];
 const later = (fn, ms) => { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; };
+const hold = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };   /* reading pauses: kept with reduced motion */
 const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const PARTS = 4;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${PARTS}${fin ? ', finished' : ''}</p>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
 
 /* scroll the lesson panel (only the panel) so an element is in view */
 function reveal(el, top) {
@@ -512,63 +607,125 @@ function reveal(el, top) {
 }
 $('#reset').onclick = () => X.reset();
 
+/* ---------- the Words card ---------- */
+const gloss = $('#gloss'), wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
-function quiz(el, q, opts, onRight) {
+function quiz(el, q, opts, onRight, onAny) {
   el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i];
     el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    fb.textContent = o[1]; reveal(fb);
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
     if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
-    else { b.classList.add('wrong'); el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+    else { b.classList.add('wrong'); wobble(el); }
   });
 }
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
 /* a two-way toggle */
 function seg(el, labels, i0, on) {
   el.innerHTML = labels.map((l, i) => `<button type="button" aria-pressed="${i === i0}">${l}</button>`).join('');
   const bs = [...el.children]; bs.forEach((b, i) => (b.onclick = () => { bs.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i))); on(i); }));
 }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback, onRight?] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; r[4] && r[4](); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+
+/* a paced try-it: one line at a time with a pause after each (Chapter 9's lemon is the model).
+   lines: [text, ms, fn?]; fn changes the picture as its line appears. The pauses stay with reduced motion. */
+const pacedHTML = (intro, label = 'Start') => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${label}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+function paced(root, lines, onEnd) {
+  const go = $('.pgo', root), skip = $('.pskip', root), intro = $('.pin', root), box = $('.slow', root), pace = $('.pace', root), bar = $('i', pace);
+  let k = 0, running = false, lt = [];
+  const end = () => { running = false; pace.hidden = true; skip.hidden = true; onEnd && onEnd(); };
+  const line = () => {
+    if (k >= lines.length) { end(); return; }
+    const [t, ms, fn] = lines[k++];
+    box.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.textContent = t; box.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(pace.hidden ? e : pace);
+    fn && fn();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    lt.push(hold(line, ms));
+  };
+  go.onclick = () => { if (running) return; running = true; k = 0; box.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; pace.hidden = false; line(); };
+  skip.onclick = () => { lt.forEach(clearTimeout); lt = []; box.innerHTML = ''; lines.forEach(([t, , fn]) => { const e = document.createElement('p'); e.className = 'in'; e.textContent = t; box.append(e); fn && fn(); }); end(); };
+}
+/* a stop screen: the last screen of a part (style.css: .stop); st() sets the picture */
+const stopScreen = (n, recap, st) => ({ id: 'stop' + n, part: n, name: 'Stop here?', next: null, gate: false, stop: n,
+  html: () => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   ${MARK}
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { st(); BK && BK.finish(n, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
 
 /* ---------- the screens ---------- */
 const S = [];
 
-/* Quick check on Chapter 3 */
-S.push({ id: 'check', name: 'Quick check', next: 'Start the morning', gate: true,
-  html: () => `<h2>Quick check: Chapter 3</h2>
+/* ================= Part 1: 9:05, the gist and the shape ================= */
+
+/* Quick check on Chapter 3 (AW-0928); Starting here? (Chapters 1 and 3) */
+S.push({ id: 'check', part: 1, name: 'Quick check', next: '9:05', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check: Chapter 3</h2>
   <p class="key">Before 9:05, one question on the hand.</p>
-  <div class="try" id="q"></div>
-  <p><a class="link" href="03-hand.html" data-turn="prev" data-num="3" data-title="The Hand Model">Back to Chapter 3</a></p>`,
+  <div class="newhere"><b>Starting here? Four things you need</b>
+   <p><b>The day so far.</b> A rushed weekday. At 8:30, on the school run, a car cut you off and you shouted, with the kids in the back seat. Now it’s 9:05, and you’ve just got to work.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>From <a href="01-river.html" data-turn="prev" data-num="1" data-title="The River of Integration">Chapter 1</a>.</b> A healthy mind flows like a river between two banks: chaos (out of control) and rigidity (stuck).</p>
+   <p><b>From <a href="03-hand.html" data-turn="prev" data-num="3" data-title="The Hand Model">Chapter 3</a>.</b> When you “flip your lid”, the thinking upstairs lets go of the feeling downstairs for a while. New words are under <b>Words</b>, at the top of the picture.</p></div>
+  <div class="try" id="q"></div>`,
   enter() { calm(); X.view('one'); },
   bind() { quiz($('#q'), 'When you flip your lid, what happens to the hand model?', [
     ['The thumb folds in tighter', 'Not quite. The thumb stays where it is. Picture the fingers: what do they do?'],
     ['The fingertips let go of the thumb and palm', 'Yes. The thinking part lets go of the parts below it, and the downstairs runs the show. Today you’ll see that same moment from a new angle.', true],
     ['The wrist goes stiff', 'The wrist is the spinal cord, and it stays put. Look at the fingertips.']], () => pass()); } });
 
-/* The scene */
-S.push({ id: 'scene', name: '9:05', next: 'Too wound up, too flat', gate: true,
-  html: () => `<h2>9:05, then 11:00</h2>
-  <p>9:05. You get to work still buzzing from the school run. Your heart hasn’t caught up with you yet.</p>
-  <p>Someone leans over with an easy question: “Tuesday or Thursday?”</p>
-  <p>And there’s nothing there. Your mind won’t hold still long enough to answer.</p>
-  <div class="try" id="q"></div>
+/* The scene: 9:05, then 11:00 (written for the book), paced */
+const SCENE = [
+  ['9:05. You get to work still buzzing from the school run.', 4000, () => ball(1, 1.95)],
+  ['Your heart hasn’t caught up with you yet.', 3800],
+  ['Someone leans over with an easy question: “Tuesday or Thursday?”', 4800],
+  ['And there’s nothing there. Your mind won’t hold still long enough to answer.', 5200]];
+S.push({ id: 'scene', part: 1, name: '9:05', next: 'Too wound up, too flat', gate: true,
+  html: () => `${ptag(1)}<h2>9:05, then 11:00</h2>
+  <div class="try" id="sc"><b>Read it slowly</b>${pacedHTML('A short scene, one line at a time. Watch the glowing ball, too.')}
+   <div id="sq" hidden></div></div>
   <div id="eleven" hidden>
    <p>11:00. The buzz is gone. So is everything else.</p>
    <p>A message comes in that you’d usually care about. You read it twice and feel… nothing.</p>
    <p class="key">Too wound up to think. Then too flat to care. Same you, same morning.</p>
   </div>`,
-  enter() { calm(); X.view('one'); later(() => ball(1, 1.95), 700); },
+  enter() { calm(); X.view('one'); },
   bind() {
-    const say = 'Hold on to that. You’ll come back to it at the end of the chapter.';
-    quiz($('#q'), 'What do you say?', SAID.map((s) => [s, say, true]), (i) => {
+    const sq = $('#sq'), say = 'Hold on to that. You’ll come back to it near the end of the chapter.';
+    paced($('#sc'), SCENE, () => { sq.hidden = false; reveal(sq); });
+    quiz(sq, 'What do you say?', SAID.map((s) => [s, say, true]), (i) => {
       sceneChoice = i; const e = $('#eleven'); e.hidden = false; later(() => reveal(e), 80);
       later(() => ball(1, -1.95), 900); pass();
     });
+    if (done.scene) { sq.hidden = false; $('#eleven').hidden = false; ball(1, -1.95); }
   } });
 
 /* Start from what everyone knows */
-S.push({ id: 'known', name: 'Wound up, flat', next: 'Meet the window', gate: true,
-  html: () => `<h2>Too wound up, too flat</h2>
+S.push({ id: 'known', part: 1, name: 'Wound up, flat', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>Too wound up, too flat</h2>
   <p class="key">Everyone has been both. Too wound up to think. Too flat to care.</p>
   <p>In between is a place where you can think clearly and still care. You’ve been there a lot today, without noticing it.</p>
   <div class="try" id="q"></div>`,
@@ -578,25 +735,58 @@ S.push({ id: 'known', name: 'Wound up, flat', next: 'Meet the window', gate: tru
     ['Too flat', 'That one, yes. And the other end too. Try again.'],
     ['Both, in different ways', 'Yes. Out at either end, the clear-thinking part of you goes quiet. Here’s a way to see why.', true]], () => pass()); } });
 
-/* Meet the model: feel it before naming it */
-S.push({ id: 'meet', name: 'Meet the window', next: 'Step 1: name it', gate: true,
-  html: () => `<h2>Meet the window</h2>
-  <p class="key">This is a window. The glowing ball is your energy right now: how revved up or slowed down your body and brain are.</p>
+/* Layer 1, the gist (YB-0128, YB-0336, YB-0415; the name: TTP-0029, PG-0959) */
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The whole chapter in one line</h2>
+  <p class="gist">Your window of tolerance is the zone where you can feel things and still think clearly. Above it is chaos; below it is rigidity, where you shut down.</p>
+  <p class="small">Dan Siegel coined the name.</p>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); X.view('one'); G.zoneLabels = true; WIN[1].label = 'Window of tolerance'; drawFlat(); },
+  bind() { quiz($('#q'), 'Checkpoint: at 9:05, when you couldn’t answer an easy question, where was your ball?', [
+    ['Above the window', 'Yes: too wound up to think. And at 11:00, too flat to care, it was below.', true],
+    ['Inside the window', 'Inside, you could have felt the buzz and still answered. Try again.'],
+    ['Below the window', 'Below is too flat to care: that was 11:00. Try again.']], () => { ball(1, 1.95); later(() => ball(1, 0), 2400); pass(); }); } });
+
+/* Layer 2, the shape: drag the ball out (YB-0128, YB-0141, DM-1663, PG-0968; each feeling: PG-0960; widen: PG-0958) */
+S.push({ id: 'meet', part: 1, name: 'The shape', next: 'Checkpoint', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>Meet the window</h2>
+  <p class="key">The glowing ball is your energy right now: how revved up or slowed down your body and brain are.</p>
   <p>Drag the ball out of the window. Watch this page while you do.</p>
   <div class="try"><b>Try it</b>
    <ul class="checks" id="ck"><li>Drag the ball above the window</li><li>Bring it back in</li><li>Drag it below the window</li><li>Bring it back in</li></ul>
    <p class="small">No mouse? Use the arrow buttons at the top of the picture, or the up and down arrow keys.</p></div>
-  <div class="aha" id="got" hidden><b>That’s the whole idea in one move</b><p>Outside the window, the part of you that thinks clearly goes offline. Inside, it comes back. Now let’s give it its name.</p></div>`,
-  enter() { calm(); X.view('one'); G.drag = true; setTools(); scatterOK = true; $('#hint').style.opacity = 1; },
+  <div id="got" hidden><div class="shape"><p><b>Inside</b> the window you can feel things and still think. <b>Above</b> it is chaos: a flood. <b>Below</b> it is rigidity, where you shut down. Outside, at either end, the part of you that thinks clearly goes offline.</p><p>And there’s more than one window: each feeling has its own, and windows can <b>widen</b>.</p></div></div>`,
+  enter() { calm(); X.view('one'); G.drag = true; setTools(); scatterOK = true; G.zoneLabels = true; drawFlat(); $('#hint').style.opacity = 1; },
   bind() {
     const li = [...$('#ck').children], ok = [0, 0, 0, 0];
-    const mark = (k) => { if (ok[k]) return; ok[k] = 1; li[k].classList.add('ok'); if (ok.every(Boolean)) { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 400); } };
+    const mark = (k) => { if (ok[k]) return; ok[k] = 1; li[k].classList.add('ok'); if (ok.every(Boolean)) { got(); pass(); } };
     onZone = (st, prev) => { if (st === 'above') mark(0); if (st === 'below') mark(2); if (st === 'in' && prev === 'above' && ok[0]) mark(1); if (st === 'in' && prev === 'below' && ok[2]) mark(3); };
+    if (done.meet) { ok.fill(1); li.forEach((l) => l.classList.add('ok')); $('#got').hidden = false; }
   } });
 
-/* Step 1 */
-S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
-  html: () => `<h2>Step 1: The river in one moment</h2>
+/* Layer 2 checkpoint, and the stop point (YB-0149, YB-0161, YB-0170, YB-0173, DM-1663) */
+S.push({ id: 'match', part: 1, name: 'Checkpoint', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2, 'checkpoint')}<h2>Above, inside or below?</h2>
+  <div class="try" id="sr"></div>
+  <div id="got" hidden><div class="soft"><p>That’s the shape of the whole chapter. Only need the gist today? <button type="button" class="link" id="jump" style="padding-left:0">Jump to the wrap-up</button></p></div></div>`,
+  enter() { calm(); X.view('one'); G.zoneLabels = true; drawFlat(); },
+  bind() {
+    sortRows($('#sr'), [
+      ['Heart pounding, voice rising, yelling', 0, 'Yes: above. A flood.', 'Look again: is the body revving up or shutting down?', () => ball(1, 1.95)],
+      ['Worried, and still able to think it through', 1, 'Yes: inside. You can feel it and still think.', 'Look again: can this person still think?', () => ball(1, 0)],
+      ['Quiet, numb, pulling away', 2, 'Yes: below. Rigidity, where you shut down.', 'Look again: is the body revving up or shutting down?', () => ball(1, -1.95)],
+      ['Can’t answer an easy question at 9:05', 0, 'Yes: above. Too wound up to think.', 'Look again: you were buzzing. Revved up or shut down?', () => ball(1, 1.95)]
+    ], ['Above', 'Inside', 'Below'], () => { got(); pass(); later(() => ball(1, 0), 1400); $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'sayit')); });
+  } });
+
+S.push(stopScreen(1, 'Inside your window you can feel things and still think. Above it is chaos; below it is rigidity, where you shut down.',
+  () => { calm(); X.view('one'); G.zoneLabels = true; WIN[1].label = 'Window of tolerance'; drawFlat(); }));
+
+/* ================= Part 2: the river in one moment, chaos and rigidity, every feeling's window ================= */
+
+/* Step 1: the river in one moment (TTP-0029, PG-0959, MT-0207) */
+S.push({ id: 's1', part: 2, name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 5')}<h2>Step 1: The river in one moment</h2>
   <p class="key">Dan Siegel coined the name: the window of tolerance.</p>
   <p>Remember the river from Chapter 1? It flows through time, between the chaos bank and the rigidity bank. The window is that same river in one single moment.</p>
   <div class="try"><b>See it both ways</b><div class="seg2" id="vw" role="group" aria-label="Window or river"></div>
@@ -614,40 +804,29 @@ S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
   },
   leave() { G.t.river = 0; } });
 
-/* Step 2 */
-const SIGNS = [
-  ['Heart racing, fists clenched', 'above', 'Right: above. The gas pedal is floored.'],
-  ['Goes quiet and leaves the room', 'below', 'Right: below. Shutting down and pulling away.'],
-  ['Yelling and crying', 'above', 'Right: above. Chaos spills out.'],
-  ['Floppy body, hardly any eye contact', 'below', 'Right: below. The brakes are slammed on.']
-];
-S.push({ id: 's2', name: 'Step 2', next: 'Step 3', gate: true,
-  html: () => `<h2>Step 2: Above is chaos, below is rigid</h2>
+/* Step 2: above is chaos, below is rigid (YB-0128, YB-0148..0175, DM-1661, DM-1663, PG-0968, PSU-0501, DM-1672; can't, not won't: YB-0131, YB-0137, YB-0163) */
+S.push({ id: 's2', part: 2, name: 'Step 2', next: 'Step 3', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 5')}<h2>Step 2: Above is chaos, below is rigid</h2>
   <p class="key">Above the window, the mind turns chaotic. Below it, the mind turns rigid.</p>
   <p><b>Above:</b> your heart and breath speed up, you clench your fists and teeth, your skin heats up. Yelling, crying, lashing out.</p>
   <p><b>Below:</b> you go quiet and pull away. Your body goes limp, like a noodle, and you hardly make eye contact. Some people feel numb.</p>
   <div class="aha"><b>Remember what happened to this page?</b><p>Outside the window, at either end, clear thinking and looking inward shut down, and so does the pause before you act. In Chapter 3 you called it flipping your lid. It’s the same moment, seen two ways.</p></div>
   <p class="key">Behavior out there is a message: “I don’t have the skills, right now, to stay balanced.” Most of the time it’s can’t, not won’t.</p>
-  <div class="try" id="sort"><b>Above or below?</b>
-   ${SIGNS.map((s, k) => `<div class="srow" data-k="${k}"><span class="s">${s[0]}</span><span class="pair"><button type="button" class="opt" data-a="above">Above</button><button type="button" class="opt" data-a="below">Below</button></span></div>`).join('')}
-   <p class="fb" role="status"></p></div>`,
+  <div class="try"><b>Above or below?</b><div id="sort"></div></div>`,
   enter() { calm(); X.view('one'); G.drag = true; setTools(); scatterOK = true; G.zoneLabels = true; drawFlat(); },
   bind() {
-    const fb = $('#sort .fb'), got = new Set();
-    $('#sort').querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
-      const k = +row.dataset.k, s = SIGNS[k];
-      if (b.dataset.a === s[1]) {
-        b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); got.add(k);
-        ball(1, s[1] === 'above' ? 1.95 : -1.95); fb.textContent = s[2];
-        if (got.size === SIGNS.length) { fb.textContent = s[2] + ' All four sorted.'; pass(); later(() => ball(1, 0), 1600); }
-      } else { b.classList.add('wrong'); fb.textContent = s[1] === 'above' ? 'Look again: that’s the body revving up, not slowing down.' : 'Look again: that’s the body shutting down, not revving up.'; }
-      reveal(fb);
-    })));
+    const up = () => ball(1, 1.95), dn = () => ball(1, -1.95);
+    sortRows($('#sort'), [
+      ['Heart racing, fists clenched', 0, 'Right: above. The gas pedal is floored.', 'Look again: that’s the body revving up, not slowing down.', up],
+      ['Goes quiet and leaves the room', 1, 'Right: below. Shutting down and pulling away.', 'Look again: that’s the body shutting down, not revving up.', dn],
+      ['Yelling and crying', 0, 'Right: above. Chaos spills out.', 'Look again: that’s the body revving up, not slowing down.', up],
+      ['Floppy body, hardly any eye contact', 1, 'Right: below. The brakes are slammed on.', 'Look again: that’s the body shutting down, not revving up.', dn]
+    ], ['Above', 'Below'], () => { pass(); later(() => ball(1, 0), 1600); });
   } });
 
-/* Step 3 */
-S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
-  html: () => `<h2>Step 3: Every feeling has its own window</h2>
+/* Step 3: every feeling has its own window (YB-0128, PG-0960, MT-0208, DM-1664, DM-1668, DM-1658) */
+S.push({ id: 's3', part: 2, name: 'Step 3', next: 'Extra: body, feeling, behavior', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 3 of 5')}<h2>Step 3: Every feeling has its own window</h2>
   <p class="key">You don’t have one window. You have one for each feeling.</p>
   <p>Someone can handle a lot of fear and tip over at a little anger.</p>
   <div class="try" id="pushBox"><b>Send the same push to all three</b>
@@ -666,26 +845,50 @@ S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
     const settle = () => WIN.forEach((w) => ball(w.i, 0));
     const segs = () => FEEL.forEach((f, i) => seg($('#fw' + i), ['Narrow', 'Wide'], WIN[i].t.half < 0.5 ? 0 : 1, (k) => win(i, { half: k ? WIDE : NARROW })));
     let asked = false;
+    const askQ = () => {
+      quiz($('#pq'), 'Same push. Which window tipped over?', [
+        ['Fear', 'Look again: the fear window is wide. The push stayed inside it.'],
+        ['Anger', 'Yes. Only the narrow window tipped. Same push, different windows. Now try your own widths.', true],
+        ['Sadness', 'Look again: the sadness window is wide. The push stayed inside it.'],
+        ['All three', 'Look again: two of the balls are still inside their windows.']], () => {
+        pass(); $('#flip').hidden = false; segs(); G.tap = true;
+        X.onTapWin = (i) => { win(i, { half: WIN[i].t.half < 0.5 ? WIDE : NARROW }); segs(); };
+        later(() => reveal($('#flip')), 120);
+      });
+      reveal($('#pq'));
+    };
     $('#push').onclick = () => {
       settle(); later(() => WIN.forEach((w) => ball(w.i, PUSH)), 420);
-      if (asked) return; asked = true;
-      later(() => {
-        quiz($('#pq'), 'Same push. Which window tipped over?', [
-          ['Fear', 'Look again: the fear window is wide. The push stayed inside it.'],
-          ['Anger', 'Yes. Only the narrow window tipped. Same push, different windows. Now try your own widths.', true],
-          ['Sadness', 'Look again: the sadness window is wide. The push stayed inside it.'],
-          ['All three', 'Look again: two of the balls are still inside their windows.']], () => {
-          pass(); $('#flip').hidden = false; segs(); G.tap = true;
-          X.onTapWin = (i) => { win(i, { half: WIN[i].t.half < 0.5 ? WIDE : NARROW }); segs(); };
-          later(() => reveal($('#flip')), 120);
-        });
-        reveal($('#pq'));
-      }, 1300);
+      if (asked) return; asked = true; later(askQ, 1300);
     };
     $('#settle').onclick = settle;
+    if (done.s3) { asked = true; askQ(); }
   } });
 
-/* Step 4: the No/Yes exercise. Always ends on yes. */
+/* Extra: body, feeling, behavior (DM-1227, DM-1226, DM-1229; Calkins: DM-1220..1225) */
+S.push({ id: 'levels', part: 2, name: 'Extra: body, feeling, behavior', next: 'Stop here?', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: body, feeling, behavior</h2>
+  <p class="key">A feeling runs on three levels at once, and it can get out of balance on any of them.</p>
+  <p>Your <b>body</b>: heart, breath, muscles. What it’s <b>like inside</b>: the feeling itself. And what you <b>do</b>. Good regulation doesn’t mean feeling less. It lets you feel a wide range, even strongly, while what you do stays flexible.</p>
+  <div class="try"><b>Which level?</b><div id="lv"></div></div>
+  ${deeper('<p><b>Inside helpers and outside helpers.</b> Susan Calkins, a researcher Siegel draws on, says we regulate feelings with help from inside us and from outside. Inside: our nervous system, traits like how easily we’re soothed, and knowing that we need to calm down, with ways to do it.</p><p>Outside: caregivers who respond, cooperate and accept us, and what we learn from watching them and from being taught.</p>', 'Go deeper: inside helpers and outside helpers')}
+  ${extraNote}`,
+  enter() { calm(); X.view('one'); G.zoneLabels = true; drawFlat(); },
+  bind() {
+    sortRows($('#lv'), [
+      ['Your heart races', 0, 'Yes: the body.', 'Try again: that’s happening in your chest.', () => ball(1, 1.95)],
+      ['You feel numb inside', 1, 'Yes: what it’s like inside.', 'Try again: it’s how it feels, not what you do.', () => ball(1, -1.95)],
+      ['You yell', 2, 'Yes: what you do.', 'Try again: it’s an action.', () => ball(1, 1.95)]
+    ], ['Body', 'Inside', 'What you do'], () => later(() => ball(1, 0), 1600));
+  } });
+
+S.push(stopScreen(2, 'The window is the river in one moment. Above it, chaos; below it, rigidity. And every feeling has its own window.',
+  () => { calm(); WIN.forEach((w) => { w.t.show = 1; w.label = w.name; }); WIN[0].t.half = NARROW; drawFlat(); X.view('house'); }));
+
+/* ================= Part 3: your body, windows that widen, two windows, seven dials ================= */
+
+/* Step 4: the No/Yes exercise. Always ends on yes. (WBC-0358..0361, YB-0010..0017, YB-0022, YB-0144..0146, CC-0389,
+   MT-0090..0092; freeze note: YB-0174, YB-0175, CC-0383, HPE-1133, DM-1859, DM-1860, PG-1348, MT-0078; interoception: DM-2205, WBC-0118) */
 let speechOn = true;
 function say(w, kind) {
   if (!speechOn || !('speechSynthesis' in window)) return;
@@ -700,21 +903,21 @@ let exT = [];
 const exClear = () => { exT.forEach(clearTimeout); exT = []; try { speechSynthesis.cancel(); } catch (e) {} };
 function showWord(w, sub, yes) { $('#wordB').textContent = w; $('#wordS').textContent = sub; wordEl.classList.toggle('yes', !!yes); wordEl.classList.add('show'); }
 const hideWord = () => wordEl.classList.remove('show');
-S.push({ id: 's4', name: 'Step 4', next: 'Step 5', gate: true,
-  html: () => `<h2>Step 4: Feel it in your body</h2>
+S.push({ id: 's4', part: 3, name: 'Step 4', next: 'Extra: where’s my ball?', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 4 of 5')}<h2>Step 4: Feel it in your body</h2>
   <p class="key">Siegel’s No/Yes exercise. It’s short, and it always ends on yes.</p>
   <p>Sit comfortably. Close your eyes if you like. You’ll hear “no” seven times, said firmly. Then a pause. Then “yes” seven times, said gently. Just notice what happens in your body.</p>
   <div class="try" id="ny"><b>The No/Yes exercise</b>
    <div class="row" style="margin-top:4px"><button type="button" class="btn" id="nyGo">Start</button><button type="button" class="tog" id="nySound" aria-pressed="true">Sound <span class="sw"></span></button><button type="button" class="btn ghost" id="nyStop" hidden>Stop</button></div>
-   <p class="small" id="nyState">The voice is your browser’s own. The words also show on the picture.</p></div>
+   <p class="small" id="nyState">The words also show on the picture.</p></div>
   <p><button type="button" class="link" id="nySkip">I’d rather read about it</button></p>
   <div class="try" id="place" hidden><b id="plQ">During the “no”, where did your ball go?</b><p class="small" id="plHelp">Drag it there, then tap Done.</p>
    <div class="row"><button type="button" class="btn" id="plDone">Done</button><button type="button" class="link" id="plSkip">Skip this</button></div><p class="fb" id="plFb" role="status"></p></div>
   <div id="after" hidden>
-   <div class="aha"><b>What people usually say</b><p>During the no: tight, shut down, tense, defensive, even angry at the speaker. During the yes: open, calm, relaxed, lighter. Face and voice muscles loosen; breathing and heart rate settle. There’s no right or wrong answer.</p></div>
+   <div class="aha"><b>What people usually say</b><p>During the no: tight, tense, defensive, even angry at the speaker. During the yes: open, calm and lighter, with breath and heart settling. There’s no right or wrong answer.</p></div>
    <p class="key">“No” tends to make you reactive: fight or flight above the window, freeze or faint below it. “Yes” makes you receptive: inside the window, open and able to take things in.</p>
    <p>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</p>
-   <p>Noticing that difference in your body is called interoception. It’s how the staircase from Chapter 3 gets built: body and brain linking up.</p>
+   <p>Noticing that in your body is called interoception. It helps build Chapter 3’s staircase.</p>
    <div class="try" id="q"></div>
   </div>`,
   enter() { calm(); X.view('one'); G.zoneLabels = true; drawFlat(); },
@@ -758,30 +961,126 @@ S.push({ id: 's4', name: 'Step 4', next: 'Step 5', gate: true,
     };
     stop.onclick = () => finish(true);
     $('#nySkip').onclick = () => { exClear(); hideWord(); after(); };
+    if (done.s4) after();
   },
   leave() { exClear(); hideWord(); } });
 
-/* Step 5 */
-S.push({ id: 's5', name: 'Step 5', next: 'The challenge', gate: true,
-  html: () => `<h2>Step 5: Windows can widen</h2>
+/* Extra: where's my ball? A paced check-in on your own body (interoception: DM-2205, WBC-0118; signs: YB-0149..0173; written for the book) */
+const CHECKIN = [
+  ['Pause for a moment, wherever you are.', 4000],
+  ['Notice your heart: racing, slow, or steady?', 5200],
+  ['Notice your breath: fast and shallow, or slow and easy?', 5200],
+  ['Notice your hands and jaw: clenched, or loose?', 5200],
+  ['Notice how much energy is in you: revved up, flat, or somewhere in between?', 6000],
+  ['Now place your ball.', 3000, () => { G.drag = true; setTools(); }]];
+const ZTEXT = { above: 'Above: revved up. Noticing it is already the first step back in.', in: 'Inside: you can feel what’s there and still think.', below: 'Below: flat or shut down. Noticing it is already the first step back in.' };
+S.push({ id: 'ball', part: 3, name: 'Extra: where’s my ball?', next: 'Step 5', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: where’s my ball?</h2>
+  <p class="key">Your body can tell you where your ball is, if you ask it.</p>
+  <div class="try" id="ci"><b>Check in, one line at a time</b>${pacedHTML('About half a minute. Let each line land before the next.')}
+   <div id="cq" hidden><div class="opts" id="cz"><button type="button" class="opt" data-z="above">Above the window</button><button type="button" class="opt" data-z="in">Inside the window</button><button type="button" class="opt" data-z="below">Below the window</button></div><p class="small">Or drag the ball in the picture.</p><p class="fb" id="cfb" role="status"></p></div></div>
+  <p class="small">There’s no right answer. Asking is the skill: noticing the inside of your body, which Step 4 called interoception.</p>
+  ${extraNote}`,
+  enter() { calm(); X.view('one'); G.zoneLabels = true; drawFlat(); },
+  bind() {
+    const cq = $('#cq'), cfb = $('#cfb');
+    paced($('#ci'), CHECKIN, () => { cq.hidden = false; reveal(cq); });
+    cq.querySelectorAll('[data-z]').forEach((b) => (b.onclick = () => {
+      const z = b.dataset.z; cq.querySelectorAll('[data-z]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      ball(1, z === 'above' ? 1.95 : z === 'below' ? -1.95 : 0); cfb.textContent = ZTEXT[z]; reveal(cfb);
+    }));
+    onZone = (st) => { if (!cq.hidden) cfb.textContent = ZTEXT[st]; };
+  } });
+
+/* Step 5: windows can widen (PG-0958, YB-0318; the kindergartner: YB-0189..0196; adults: MT-0697, DM-1799, YB-0129, MT-0685, MT-0211;
+   conditions involving dysregulation, gently: DM-1609, DM-1792) */
+S.push({ id: 's5', part: 3, name: 'Step 5', next: 'Extra: two windows', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 5 of 5')}<h2>Step 5: Windows can widen</h2>
   <p class="key">A narrow window isn’t a life sentence. Windows can widen.</p>
-  <p>A kindergartner fell apart at every goodbye. Each morning at the carpool circle he yelled, bit, even ripped his clothes. His window for being apart from his mom was nearly closed.</p>
+  <p>A kindergartner fell apart at every goodbye at the carpool circle: yelling, biting, even ripping his clothes. His window for being apart from Mom was nearly closed.</p>
   <div class="try"><b>His window for being apart from Mom</b><div class="seg2" id="ba" role="group" aria-label="Before or after"></div>
-   <p class="small">What they did, together with Siegel:</p>
-   <ol class="plan"><li>They made a book about how hard goodbyes are, and how fun school is once he’s there.</li><li>They practiced very short goodbyes in places where he felt safe, a little longer each time.</li><li>His teacher met them at drop-off, and Mom stayed at first.</li><li>Then Mom moved farther away and stayed gone longer, as fast as he could handle.</li></ol></div>
-  <p>Adults too. With practice, people learn to feel sadness without falling apart. Practice makes trips out of the window rarer and milder, and you come back faster. Sometimes a professional’s help is needed, and it can help a lot.</p>
-  <p>Windows widen at their edges: going close to the edge, not over it, with someone steady beside you.</p>
-  <div class="try" id="q"></div>`,
+   <p class="small">What they did, with Siegel:</p>
+   <ol class="plan"><li>A book about how hard goodbyes are, and how fun school is once he’s there.</li><li>Very short goodbyes where he felt safe, a little longer each time.</li><li>His teacher met them at drop-off; Mom stayed at first, then moved farther and stayed gone longer, as fast as he could handle.</li></ol></div>
+  <p>Adults too: with practice, trips out of the window get rarer and milder, and you come back faster. Sometimes a professional’s help is needed, and it can help a lot. Windows widen at their edges: close to the edge, not over it, with someone steady beside you.</p>
+  <div class="try" id="q"></div>
+  ${deeper('<p>Siegel notes that many mental health conditions involve trouble regulating emotion: mood conditions like depression, anxiety conditions, dissociative conditions and some personality conditions. Often the trouble is sudden trips out of the window that are hard to come back from.</p><p>That isn’t a label for you. If this stirs something, talk to someone you trust or a therapist.</p>', 'Go deeper: when it keeps happening')}`,
   enter() { calm(); X.view('one'); WIN[1].label = 'Being apart from Mom'; WIN[1].t.half = NEAR; G.drag = true; setTools(); scatterOK = true; G.t.air = 1; drawFlat(); },
   bind() {
     seg($('#ba'), ['Before', 'After practice'], 0, (i) => { win(1, { half: i ? WIDER : NEAR }); ball(1, 0); });
     quiz($('#q'), 'What helped widen his window?', [
-      ['Telling him big boys don’t need to be sad', 'That brushes his feelings aside. The book calls it a No Brain response. Try again.'],
-      ['Comparing him to the other kids', 'That uses shame. The book calls it a No Brain response. Try again.'],
+      ['Telling him big boys don’t need to be sad', 'That brushes his feelings aside. Try again.'],
+      ['Comparing him to the other kids', 'That uses shame. Try again.'],
       ['Small goodbyes that grew as fast as he could handle', 'Yes. Small, safe doses at the edge of his window, with his feelings taken seriously.', true]], () => pass());
   } });
 
-/* The challenge: six moments from Siegel's books */
+/* Extra: two windows, one room (PG-0967..0971; widening together: DM-1782, PG-0972, PG-0974) */
+S.push({ id: 'two', part: 3, name: 'Extra: two windows', next: 'Extra: seven dials', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: two windows, one room</h2>
+  <p class="key">Two people, two windows. When one tips out, the other can follow.</p>
+  <p>Say one of you grew up where anger led to rage, so your window for anger is narrow. The other can sit with anger comfortably. In the same conversation, one stays inside while the other is overwhelmed.</p>
+  <div class="try"><b>Watch it cascade, then repair</b>
+   <div class="row"><button type="button" class="btn" id="cas">One tips out</button><button type="button" class="btn ghost" id="agr" disabled>Use the agreement</button></div>
+   <p class="fb" id="tfb" role="status"></p></div>
+  <div id="got" hidden><div class="aha"><b>Agree ahead of time</b><p>Knowing about windows, people can agree in advance: when one of us is out, we give each other space to get back in. Then we repair. Honor the differences first, then link.</p></div></div>
+  ${deeper('<p><b>How windows widen together.</b> Sharing good feelings and calming hard ones, again and again, helps a child learn to tolerate a wider range of feeling. Tuning in to someone with a caring stance helps them steady themselves, and it helps the brain’s linking parts grow.</p>', 'Go deeper: how windows widen together')}
+  ${extraNote}`,
+  enter() {
+    calm(); WIN[0].t.show = 1; WIN[2].t.show = 1; WIN[1].t.show = 0; WIN[0].label = 'One of you'; WIN[2].label = 'The other'; WIN[0].t.half = NARROW; WIN[2].t.half = NARROW;
+    X.view('house'); drawFlat();
+  },
+  bind() {
+    const fb = $('#tfb'), cas = $('#cas'), agr = $('#agr');
+    cas.onclick = () => {
+      cas.disabled = true; ball(0, 1.95);
+      fb.textContent = 'One bursts through the anger window, and the other feels rejected.'; reveal(fb);
+      later(() => { ball(2, -1.95); fb.textContent = 'The other has a narrow window for being left alone, and withdraws. Within moments, both are outside their windows.'; agr.disabled = false; reveal(fb); }, 1800);
+    };
+    agr.onclick = () => {
+      agr.disabled = true; fb.textContent = 'Space to get back in, as agreed. Then the repair.';
+      later(() => ball(0, 0), 700); later(() => ball(2, 0), 1500); later(() => { got(); cas.disabled = false; cas.textContent = 'Run it again'; }, 2200);
+    };
+  } });
+
+/* Extra: seven dials (DM-1612, DM-1783..1790; the attorney: DM-1610) */
+const DIALS = [
+  ['Intensity', 'How strongly a feeling switches on.', () => { ball(1, 0); later(() => ball(1, 1.95), 300); }],
+  ['Sensitivity', 'How small a push it takes to set a feeling off.', () => { ball(1, 0); later(() => ball(1, 0.7), 300); }],
+  ['Meaning', 'The meaning your mind gives to what happens. Siegel calls it specificity.', () => { WIN[1].label = 'What does it mean?'; drawFlat(); }],
+  ['The window', 'How much you can hold and still think.', () => { win(1, { half: NARROW }); later(() => win(1, { half: WIDE }), 1200); }],
+  ['Recovery', 'How you come back in after being pushed out.', () => { ball(1, 1.95); later(() => ball(1, 0), 1400); }],
+  ['Noticing', 'Whether a feeling reaches your awareness, so you can reflect on it.', () => {}],
+  ['Showing', 'How much of a feeling you show to others, or hide.', () => {}]];
+S.push({ id: 'dials', part: 3, name: 'Extra: seven dials', next: 'Stop here?', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: seven dials</h2>
+  <p class="key">Siegel describes seven parts of how anyone regulates feelings. Tap each one.</p>
+  ${propLine('Siegel’s proposed model, drawn from science and his clinical work. He says the list isn’t complete.')}
+  <div class="toggles" id="dl">${DIALS.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="false">${d[0]}</button>`).join('')}</div>
+  <div class="stagebox" id="dbx" role="status"><p>Pick one above.</p></div>
+  <div class="try"><b>The attorney with sudden rages</b><p>An attorney was fired by her client of ten years after screaming at a colleague who missed a mailing deadline. Her feelings had “taken over” before, and it had cost her relationships. Which dial is each clue?</p><div id="att"></div></div>
+  <p class="small">Temperament (what you were born with) and early relationships shape all seven.</p>
+  ${extraNote}`,
+  enter() { calm(); X.view('one'); G.zoneLabels = true; drawFlat(); },
+  bind() {
+    const box = $('#dbx');
+    screenEl.querySelectorAll('#dl button').forEach((b) => (b.onclick = () => {
+      const d = DIALS[+b.dataset.i];
+      screenEl.querySelectorAll('#dl button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      calm(); X.view('one'); G.zoneLabels = true; drawFlat();
+      box.innerHTML = `<b>${d[0]}</b><p>${d[1]}</p>`; d[2](); reveal(box);
+    }));
+    sortRows($('#att'), [
+      ['“Sudden”: she didn’t see it coming', 1, 'Yes: noticing. The feeling hadn’t reached her awareness before it burst out.', 'Try again: “sudden” means she wasn’t aware of it coming.'],
+      ['“Intense”: a huge rush of feeling', 0, 'Yes: intensity. Strong arousal, which came out as rage.', 'Try again: this is about how strong it was.', () => ball(1, 1.95)],
+      ['She screamed at a colleague', 2, 'Yes: showing. How the feeling came out to others.', 'Try again: this is what others saw.']
+    ], ['Intensity', 'Noticing', 'Showing'], () => later(() => ball(1, 0), 1600));
+  } });
+
+S.push(stopScreen(3, 'Your body can tell you where your ball is. Windows widen with practice at the edge, and with people who help you feel safe.',
+  () => { calm(); X.view('one'); WIN[1].label = 'Being apart from Mom'; WIN[1].t.half = WIDER; drawFlat(); }));
+
+/* ================= Part 4: the challenge, back to 9:05, and the wrap-up ================= */
+
+/* The challenge: six moments from Siegel's books (YB-0105, YB-0164, YB-0167; CC-0057, CC-0058; WBC-0068, WBC-0074; PG-0967; WBC-0053, WBC-0096; MT-0697) */
 const PL = { above: 'Above', in: 'Inside', below: 'Below' };
 const MOM = [
   { s: 'You’re on the sideline. Your eight-year-old misses a shot. He pouts, cries, stomps off the field and won’t play.', z: 'above', f: [['Frustration', 1, ''], ['Fear', 0, 'Look at what set him off: a missed shot.'], ['Sadness', 0, 'There are tears, but the book names his narrow window: frustration, when the game doesn’t go his way.']], fl: 'Frustration',
@@ -797,8 +1096,8 @@ const MOM = [
   { s: 'A loss used to knock you flat. After working on it with a therapist, you feel the sadness, and you don’t fall apart.', z: 'in', f: [['Fear', 0, 'Read it again: what do you feel now, without falling apart?'], ['Anger', 0, 'Read it again: what do you feel now, without falling apart?'], ['Sadness', 1, '']], fl: 'Sadness',
     say: 'Inside. That’s a window that widened. It’s Siegel’s own example: learning to feel sadness without falling apart.' }
 ];
-S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
-  html: () => `<h2>Challenge: read six windows</h2>
+S.push({ id: 'challenge', part: 4, name: 'Challenge', next: 'Back to 9:05', gate: true,
+  html: () => `${ptag(4)}<p class="layer">Challenge</p><h2>Challenge: read six windows</h2>
   <p class="key">Six moments from Siegel’s books. For each one: where’s the ball, and which feeling’s window is it?</p>
   <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
   enter() { calm(); X.view('one'); G.zoneLabels = true; WIN[1].label = '?'; drawFlat(); },
@@ -822,14 +1121,14 @@ S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
         fb.textContent = 'Right: ' + PL[m.z].toLowerCase() + (m.z === 'in' ? ' the window.' : '.');
         ball(1, m.z === 'above' ? 1.95 : m.z === 'below' ? -1.95 : 0); stage = 2; $('#c2').hidden = false; later(() => reveal($('#c2')), 60);
       } else {
-        miss = true; b.classList.add('wrong'); const c1 = $('#c1'); c1.classList.remove('shake'); void c1.offsetWidth; if (!RM) c1.classList.add('shake');
-        fb.textContent = m.z === 'above' ? 'Look again: is the body revving up, or shutting down?' : m.z === 'below' ? 'Look again: is the body revving up, or shutting down?' : 'Look again: is anything spilling out, or shutting down? Or can this person still think and feel?';
+        miss = true; b.classList.add('wrong'); wobble($('#c1'));
+        fb.textContent = m.z === 'in' ? 'Look again: is anything spilling out, or shutting down? Or can this person still think and feel?' : 'Look again: is the body revving up, or shutting down?';
       }
     };
     const a2 = (b) => {
       if (stage !== 2) return; const m = MOM[i], c2 = $('#c2'), fb = $('#c2 .fb'), o = m.f[+b.dataset.k];
       c2.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      if (!o[1]) { miss = true; b.classList.add('wrong'); fb.textContent = o[2]; c2.classList.remove('shake'); void c2.offsetWidth; if (!RM) c2.classList.add('shake'); reveal(fb); return; }
+      if (!o[1]) { miss = true; b.classList.add('wrong'); fb.textContent = o[2]; wobble(c2); reveal(fb); return; }
       stage = 3; b.classList.add('right'); c2.querySelectorAll('.opt').forEach((x) => (x.disabled = true));
       if (!miss) firstTry++;
       WIN[1].label = m.fl; drawFlat(); fb.textContent = m.say;
@@ -841,32 +1140,52 @@ S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
     $('#go').onclick = start;
   } });
 
-/* The end, and the bridge */
-S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
-  html: () => `<h2>Now you know why you couldn’t think straight</h2>
-  <div class="aha"><b>Back to 9:05</b><p>${sceneChoice >= 0 ? `You said ${SAID[sceneChoice]} ` : ''}At 9:05 your ball was above your window: too wound up for the thinking part of you to answer an easy question. At 11:00 it was below: too flat to care. Both times, you were outside your window.</p></div>
-  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines, what’s a window of tolerance?</p>
+/* Back to 9:05, and say it in your own words (YB-0128, DM-1787) */
+S.push({ id: 'sayit', part: 4, name: 'Back to 9:05', next: 'This week', gate: false,
+  html: () => `${ptag(4)}<h2>Back to 9:05</h2>
+  <div class="aha"><b>Now you know why you couldn’t think straight</b><p>${sceneChoice >= 0 ? `You said ${SAID[sceneChoice]} ` : ''}At 9:05 your ball was above your window: too wound up for the thinking part of you to answer an easy question. At 11:00 it was below: too flat to care. Both times, you were outside your window.</p></div>
+  <div class="try"><b>Say it in your own words</b><p>In one or two lines, what’s a window of tolerance?</p>
    <textarea class="say" id="say" aria-label="Your answer"></textarea>
    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
-   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
-  <ul class="take">
-   <li>The window is the river in one moment: the span where you can think clearly and still care.</li>
-   <li>Above it, chaos. Below it, rigidity. Out there, clear thinking goes offline, and behavior is a message about missing skills, not a verdict on who someone is.</li>
-   <li>Every feeling has its own window. Hunger, exhaustion and surprises can narrow one; people who make you feel safe and understood help you hold more.</li>
-   <li>“No” pulls you toward reactive. “Yes” brings you back to receptive. You can feel the difference in your body.</li>
-   <li>Windows widen with practice at the edges, with someone steady beside you.</li></ul>
-  <div class="aha"><b>Your challenge this week</b><p>Notice which feeling tips you out of your window fastest, and whether you tend to go above (a flood) or below (shutting down). When you catch yourself in a “no” state, pause. That pause is the start of coming back in.</p></div>
-  <p class="bridge">When someone is outside their window, why do our good explanations bounce off?</p>
-  <div class="go2"><a class="btn" href="05-left-right.html" data-turn="next" data-num="5" data-title="Left and Right">Next: Chapter 5 ${ARROW}</a></div>
-  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch4" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
-  enter() { calm(); X.view('one'); G.drag = true; setTools(); scatterOK = true; G.zoneLabels = true; drawFlat(); },
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>`,
+  enter() { calm(); X.view('one'); G.zoneLabels = true; drawFlat(); ball(1, 1.95); later(() => ball(1, -1.95), 1600); later(() => ball(1, 0), 3200); },
   bind() {
-    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: the span of activation in which you work well. Above its upper edge the mind turns chaotic; below its lower edge, rigid. Each feeling has its own window, and windows can widen. How close was yours?'; };
-    $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); };
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: the span of activation in which you work well. Above its upper edge the mind turns chaotic; below its lower edge, rigid. Each feeling has its own window, and windows can widen. How close was yours?'; reveal($('#cFb')); };
   } });
 
-/* ---------- moving between screens ---------- */
+/* This week (unchanged; the closing page's plan and Resources' Week 5 use it) */
+S.push({ id: 'week', part: 4, name: 'This week', next: 'Wrap-up', gate: false,
+  html: () => `${ptag(4)}<h2>This week: notice, and pause</h2>
+  <p class="key">You can’t stay inside your window all the time. You can notice when you leave it.</p>
+  <div class="aha"><b>Your challenge this week</b><p>Notice which feeling tips you out of your window fastest, and whether you tend to go above (a flood) or below (shutting down). When you catch yourself in a “no” state, pause. That pause is the start of coming back in.</p></div>
+  <p class="small">The extra “Where’s my ball?” in Part 3 is a quick way to check in, any time.</p>`,
+  enter() { calm(); X.view('one'); G.zoneLabels = true; drawFlat(); } });
+
+/* The wrap-up: the three layers, back to integration, the bridge (YB-0415, YB-0146, PG-0960, PG-0958, MT-0207, WBC-0363) */
+S.push({ id: 'end', part: 4, name: 'Wrap-up', next: null, gate: false,
+  html: () => `${ptag(4)}<h2>The window, in three layers</h2>
+  ${layer(1)}<p class="gist">The zone where you can feel things and still think clearly. Above it is chaos; below it is rigidity, where you shut down.</p>
+  ${layer(2)}<div class="shape"><p>Inside: feel and think. Above: a flood. Below: shutting down. Each feeling has its own window, and windows can widen.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>Outside the window, clear thinking goes offline. Behavior out there is a message about missing skills, not a verdict on who someone is.</li>
+   <li>Hunger, exhaustion and surprises can narrow a window; people who make you feel safe and understood help you hold more.</li>
+   <li>“No” pulls you toward reactive. “Yes” brings you back to receptive. You can feel the difference in your body.</li>
+   <li>Windows widen with practice at the edges, with someone steady beside you.</li></ul>
+  <p><b>Back to integration.</b> The window is the river in one moment: the span where you can think clearly and still care.</p>
+  <p class="bridge">When someone is outside their window, why do our good explanations bounce off?</p>
+  <div class="stop">
+   ${ptag(4, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="05-left-right.html" data-turn="next" data-num="5" data-title="Left and Right">Next: Chapter 5 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch4" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { calm(); X.view('one'); G.drag = true; setTools(); scatterOK = true; G.zoneLabels = true; drawFlat(); BK && BK.finish(4); },
+  bind() { $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); }; } });
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
 dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; S.forEach((s, i) => { if (PART_START[s.part] === undefined) PART_START[s.part] = i; });
+let partNow = 0;
 function pass() { done[S[cur].id] = true; gate(); }
 function gate() {
   const s = S[cur], ok = done[s.id] || !s.gate;
@@ -878,13 +1197,14 @@ function go(i) {
   const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers();
   capEl.classList.remove('show');
   cur = i; const s = S[i];
-  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); drawFlat(); checkPage();
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, PARTS); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); drawFlat(); checkPage();
   [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
   $('#stripName').textContent = s.name;
   inner.scrollTop = 0;
   const h = screenEl.querySelector('h2'); if (h && i > 0) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   sheet.screen();
-  if (i > 3) $('#hint').style.opacity = 0;
+  if (i > 4) $('#hint').style.opacity = 0;
 }
 nextBtn.onclick = () => { if (!nextBtn.disabled && cur < S.length - 1) go(cur + 1); };
 backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
@@ -893,8 +1213,18 @@ backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
 const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => X.layout() }), setMin = sheet.setMin;
 addEventListener('pagehide', exClear);
 
-/* ---------- start ---------- */
-go(0); placeOverlays();
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
+}
+placeOverlays();
 
 sceneEl.classList.add('no3d');
 start3D().then((ok) => { if (ok) { sceneEl.classList.remove('no3d'); X.layout(); } else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); new ResizeObserver(placeOverlays).observe(sceneEl); } });

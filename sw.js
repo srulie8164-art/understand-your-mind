@@ -1,5 +1,5 @@
 // Offline copy of "Understanding Your Mind". Saves every page on the first visit.
-const CACHE='uym-b5ff42219f';
+const CACHE='uym-9e7eefddfa';
 const FILES=[
 "./",
 "book.js",

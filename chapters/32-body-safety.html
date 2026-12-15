@@ -687,7 +687,8 @@ async function start3D() {
   const labRoot = $('#labels'), labEls = {};
   function lab(key) { if (!labEls[key]) { const e = document.createElement('span'); e.className = 'lab'; labRoot.append(e); labEls[key] = e; } return labEls[key]; }
   const placed = [];
-  function put(key, cls, html, world, used, border) {
+  /* above: on a phone the figures are small, so a label tied to a head sits just over it and makes room upward (review Fix 3: labels covered the figures) */
+  function put(key, cls, html, world, used, border, above) {
     const e = lab(key); tmp.set(world[0], world[1], world[2]).project(cam); used.add(key);
     if (tmp.z > 1 || Math.abs(tmp.x) > 1.15 || Math.abs(tmp.y) > 1.2) { e.style.display = 'none'; return; }
     const Wd = sceneEl.clientWidth, Hd = sceneEl.clientHeight; let x = (tmp.x + 1) / 2 * Wd, y = (1 - tmp.y) / 2 * Hd;
@@ -696,10 +697,10 @@ async function start3D() {
     if (e.dataset.s !== (border || '')) { e.style.borderColor = border || ''; e.style.color = border ? (isDark() ? '' : border) : ''; e.dataset.s = border || ''; }
     e.style.display = 'block';
     const w = e.offsetWidth, h = e.offsetHeight, v = visibleRect();
-    x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(y - h / 2, v.y + 56, v.y + v.h - h - 4);
-    /* keep labels from piling on one another: nudge down past any already placed */
-    for (let n = 0; n < 6; n++) { const hit = placed.find((p) => x < p.x + p.w + 2 && x + w > p.x - 2 && y < p.y + p.h + 2 && y + h > p.y - 2); if (!hit) break; y = hit.y + hit.h + 3; }
-    if (y > v.y + v.h - h - 4) { e.style.display = 'none'; return; }   /* no room left: hide rather than pile up */
+    x = clamp(x - w / 2, v.x + 4, v.x + v.w - w - 4); y = clamp(above ? y - h - 8 : y - h / 2, v.y + 56, v.y + v.h - h - 4);
+    /* keep labels from piling on one another: nudge down past any already placed (up, for a label over a head) */
+    for (let n = 0; n < 6; n++) { const hit = placed.find((p) => x < p.x + p.w + 2 && x + w > p.x - 2 && y < p.y + p.h + 2 && y + h > p.y - 2); if (!hit) break; y = above ? hit.y - h - 3 : hit.y + hit.h + 3; }
+    if (y > v.y + v.h - h - 4 || y < v.y + 56) { e.style.display = 'none'; return; }   /* no room left: hide rather than pile up */
     placed.push({ x, y, w, h });
     e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
   }
@@ -803,12 +804,12 @@ async function start3D() {
     main.updateMatrixWorld(); cam.updateMatrixWorld();   /* so labels use this frame's camera, also with reduced motion */
 
     /* ---- labels ---- */
-    const pu = (key, c, h, wld, b) => put(key, c, h, wld, used, b);
+    const pu = (key, c, h, wld, b, ab) => put(key, c, h, wld, used, b, ab), up = phone();
     const close = ['face', 'fish', 'rat'].includes(v);
     if (F.lab2) pu('l2', 'big', esc(F.lab2), v === 'fish' ? [FISH[0], FISH[1] + 0.75, FISH[2]] : v === 'rat' ? [RAT[0], RAT[1] + 0.55, RAT[2]] : v === 'tower' ? [0, 2.85, 0] : [0, 2.55, 0]);
-    if (F.say && !close) pu('say', 'say', F.say.t, F.say.who === 'you' ? headW(you, 0.62) : headW(client, 0.62));
-    if (F.who && !close) { pu('ly', 'who', 'You', headW(you, 0.36)); pu('lc', 'who', F.cname, headW(client, 0.36)); }
-    if (F.look && !close) pu('lk', 'part', 'Her lookout: ' + (VERD[F.verdict] || VERD.safe).n, headW(client, 0.6), (VERD[F.verdict] || VERD.safe).c);
+    if (F.say && !close) pu('say', 'say', F.say.t, F.say.who === 'you' ? headW(you, 0.62) : headW(client, 0.62), undefined, up);
+    if (F.who && !close) { pu('ly', 'who', 'You', headW(you, 0.36), undefined, up); pu('lc', 'who', F.cname, headW(client, 0.36), undefined, up); }
+    if (F.look && !close) pu('lk', 'part', 'Her lookout: ' + (VERD[F.verdict] || VERD.safe).n, headW(client, 0.6), (VERD[F.verdict] || VERD.safe).c, up);
     if ((v === 'tower' || v === 'two' || F.flab) && lowers) FL.forEach((fl, i) => { if (v === 'two' && i === 2) return; pu('f' + i, 'fl', phone() ? fl.n.replace(' floor', '') : `${fl.n}<br><span style="font-weight:400">${fl.s}</span>`, [SL.x0 + 0.9, FY[i] + 2.1, SL.z0 + 0.3], fl.c); });
     if (F.stairs && lowers && !close) pu('st', 'floor', phone() ? 'Stairs: cues of safety' : 'Your cues of safety: the stairs back up', [STX, FY[1] + 1.4, 0.2]);
     if (s.win > 0.5 && !close) { const z = zoneOf(s.a, s.ww); pu('wn', 'part', { in: 'Her window: inside', edge: 'Her window: at the edge', above: 'Her window: above it', below: 'Her window: below it' }[z], [WINP[0], WINP[1] + 1.05, WINP[2]]); }
@@ -816,8 +817,8 @@ async function start3D() {
     if (F.lights && xr > 0.5 && (v === 'her' || v === 'face')) lights.forEach((L, i) => { tmp2.copy(L.o.position); client.upper.localToWorld(tmp2); pu('li' + i, 'part', L.n, [tmp2.x - 0.25, tmp2.y, tmp2.z]); });
     if (xr > 0.5 && heart.visible && v === 'her' && F.brake !== null && F.brakeLab) pu('br', 'part', F.brake ? 'Vagal brake: on' : 'Vagal brake: eased', upW(client, 0.3, 0.36, 0.1));
     if (F.sys && !close) sysL.forEach((L, i) => { if (F.sys.includes(SYS[i][0])) pu('sy' + i, 'part', SYS[i][0], [L.o.position.x, L.o.position.y + 0.13, L.o.position.z], SYS[i][1]); });
-    if (F.parts && lowers && F.ghostLab) [['A part that fights', 0], ['A part that submits', 1], ['A part that’s gone', 2]].forEach(([t, i]) => pu('gp' + i, 'warm', t, headW(ghosts[i], 0.32)));
-    if (F.marks.length && !close) F.marks.forEach((t, i) => pu('mk' + i, 'warm', esc(t), headW(F.markYou ? you : client, 0.5 + i * 0.001)));
+    if (F.parts && lowers && F.ghostLab) [['A part that fights', 0], ['A part that submits', 1], ['A part that’s gone', 2]].forEach(([t, i]) => pu('gp' + i, 'warm', t, headW(ghosts[i], 0.32), undefined, up));
+    if (F.marks.length && !close) F.marks.forEach((t, i) => pu('mk' + i, 'warm', esc(t), headW(F.markYou ? you : client, 0.5 + i * 0.001), undefined, up));
     if (v === 'fish' && F.gills) pu('fh', 'part', 'Arches behind the fish’s head', [FISH[0] + 0.55, FISH[1] - 0.45, FISH[2]]);
     if (v === 'rat' && performance.now() / 1000 - X.chirpAt < 3) pu('ch', 'warm', '50 kHz chirps', [RAT[0] + 0.25, RAT[1] + 0.33, RAT[2]]);
     R.setClearColor(isDark() ? 0x11201E : 0xE9E6DD, 1); R.clear(); R.render(main, cam);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 6: The Wheel of Awareness</title>
-<meta name="claude:search" content="Chapter 6 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Wheel of Awareness, with mindsight and its lens. At 1:30 you walk off the lunch argument, lost in the replay, and walk right past the café. A café table with a glass center, a wooden rim and legs that show through like spokes (Siegel's real office table) grows into a wheel you stand inside: the hub is the knowing, the rim is the known in four parts (five senses, body, mental activities, connection), and a spoke is your attention. Four steps: mindsight (seeing your own mind, another's mind, and linking them, shown as two wheels), the mindsight lens steadied by openness, observation and objectivity (you look through a shaky, blurry lens), 'I am sad' versus 'I have sadness', and how the hub feels: COAL, curiosity, openness, acceptance and love. Extras: a short voiced spin around the rim, bending the spoke back into the hub, holding the hub while thoughts rise, and placing what is on your own rim right now. Challenge: six inner experiences from Siegel's books; place each on the rim, then have it instead of being it.">
+<meta name="claude:search" content="Chapter 6 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Wheel of Awareness, with mindsight and its lens. At 1:30 you walk off the lunch argument, lost in the replay, and walk right past the café. A café table with a glass center, a wooden rim and legs that show through like spokes grows into a wheel you stand inside: the hub is the knowing, the rim is the known in four parts (five senses, body, mental activities, connection), and a spoke is your attention. Taught in three layers: the gist (from the hub you can say I have sadness, not I am sad), the shape (hub, rim, spoke) and five steps: the four parts of the rim (CLIFF in Go deeper), mindsight as insight, empathy and integration (the science words in Go deeper), the lens and its tripod of openness, observation and objectivity, I am sad versus I have sadness (metacognition in Go deeper), and COAL, how the hub feels. Extras: maps of me, you and we; hold the hub in a storm; the hidden observer; two sides of awareness; the Wheel for parents; your own rim; a short voiced spin. Challenge: six inner experiences from Siegel's books; place each on the rim, then have it instead of being it.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
 <style>
@@ -34,14 +34,16 @@
 .lab.known{border-style:dashed}
 @keyframes bob{50%{transform:var(--t) translateY(-4px)}}
 @media(max-width:860px){.lab.item{font-size:13px;padding:3px 8px;min-height:28px}}
-.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
+/* tappable 3D labels: an invisible 44px tap area that doesn't change how they look */
+.lab.item::after,.lab.mark::after,.lab.lure::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
 .ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
 .ico svg{width:20px;height:20px}
-.vsw{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:3px;gap:2px}
-.vsw button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:0 12px;min-height:38px;font:700 14px var(--tf);color:var(--head);cursor:pointer;white-space:nowrap}
+.vsw{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:0;gap:2px}
+.vsw button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:0 12px;min-height:44px;font:700 14px var(--tf);color:var(--head);cursor:pointer;white-space:nowrap}
 .vsw button svg{width:18px;height:18px;flex:none}
 .vsw button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
-@media(max-width:420px){.vsw button{padding:0 9px;font-size:13px}}
+@media(max-width:420px){.vsw button{padding:0 9px;font-size:14px}}
 .cap{position:absolute;z-index:4;margin:0;max-width:min(440px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
 .cap.show{opacity:1;transform:none}
 .cap b{color:var(--head)}
@@ -83,12 +85,6 @@
 .parts li b{color:var(--head)}
 .parts li span{grid-column:2;color:var(--soft);font-size:15px}
 .card1{font:700 clamp(19px,2vw,21px)/1.3 var(--hf);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 12px;text-align:center}
-.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
-.srow:last-of-type{border-bottom:0}
-.srow p{margin:0!important}
-.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
-.srow .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
-.srow.done p{color:var(--head);font-weight:700}
 .legs{display:grid;gap:8px;margin:6px 0}
 .leg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.35 var(--tf);cursor:pointer}
 .leg b{font:700 17px/1.2 var(--hf);color:var(--head)}
@@ -96,8 +92,8 @@
 .leg span{display:none;grid-column:2}
 .leg.on{border-color:var(--head);background:var(--panel)}
 .leg.on span{display:block}
-.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
-.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:42px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
+.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:0;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:44px;font:700 16px var(--hf);color:var(--head);cursor:pointer}
 .seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
 .hold{position:relative;display:grid;place-items:center;width:132px;height:132px;margin:8px auto;border-radius:50%;border:0;background:var(--panel);color:var(--head);font:700 15px/1.2 var(--tf);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
 .hold svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -125,7 +121,61 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
 .go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){.cap,.thought{transition:none}.lab.mark{animation:none}}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.inner{font-variant-numeric:lining-nums}
+.stagebox{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:14px 0}
+.stagebox b{display:block;font:700 19px/1.25 var(--hf);color:var(--head);margin-bottom:4px}
+.stagebox p{margin:0!important}
+.shape .parts{margin:0}
+.foot #back{min-width:44px;min-height:44px}
+/* lesson pieces shared with Chapters 1, 2 and 7 to 11 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.deep li b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ul{margin:0 0 10px;padding-left:20px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.f{color:var(--head)}.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.aha .stamp{margin:0 0 6px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.toggles button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.toggles button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.toggles button[disabled]{opacity:.5;cursor:default}
+/* paced try-its (Chapter 9's lemon is the model) */
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.cap,.thought{transition:none}.lab.mark{animation:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}.stamp{transform:none}}
 </style>
 </head>
 <body class="lesson full">
@@ -142,7 +192,39 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
   <div id="labels"></div>
   <div class="thoughts" id="thoughts" aria-hidden="true"></div>
   <div class="flat" id="flat"></div>
-  <div class="tools"><div class="vsw" id="vsw" role="group" aria-label="Where you watch from" hidden><button type="button" id="vIn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21c0-4 3-7 6-7s6 3 6 7"/></svg>Inside</button><button type="button" id="vAbove" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="15" rx="9" ry="4"/><path d="M12 3v8"/></svg>Above</button></div><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <div class="tools"><div class="vsw" id="vsw" role="group" aria-label="Where you watch from" hidden><button type="button" id="vIn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21c0-4 3-7 6-7s6 3 6 7"/></svg>Inside</button><button type="button" id="vAbove" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="15" rx="9" ry="4"/><path d="M12 3v8"/></svg>Above</button></div><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Wheel of Awareness</dt><dd>Siegel’s picture of the mind, and a practice: a hub of knowing, a rim of everything you can know, and spokes of attention between them.</dd>
+      <dt>Hub, rim, spoke</dt><dd>The hub is the knowing, awareness itself. The rim is the known: anything you can be aware of. A spoke is your attention, aimed from the hub at one point on the rim.</dd>
+      <dt>Non-focal attention</dt><dd>Attention that steers you without filling your awareness, like staying on the path while you’re lost in thought.</dd>
+      <dt>Focal attention</dt><dd>Attention that fills your awareness, like a flashlight: whatever you shine it on is what you notice.</dd>
+      <dt>The four parts of the rim</dt><dd>The five senses; the body (a sixth sense); mental activities like feelings, thoughts and memories (a seventh sense); and connection to other people and the planet (an eighth sense).</dd>
+      <dt>CLIFF</dt><dd>Five ways energy can vary, which you can sense: contour (its shape), location (where it is), intensity (how strong), frequency (how often it repeats) and form (what kind it is, like light or sound).</dd>
+      <dt>Mindsight</dt><dd>Seeing minds: your own, other people’s, and moving both toward integration.</dd>
+      <dt>Insight</dt><dd>Seeing your own mind: sensing what’s going on inside you.</dd>
+      <dt>Empathy</dt><dd>Seeing another person’s mind, from their side.</dd>
+      <dt>Mindsight maps</dt><dd>The maps the brain makes of minds: a map of me (insight), a map of you (empathy) and a map of we (belonging to something larger, and morality).</dd>
+      <dt>Theory of mind</dt><dd>Grasping that another person has a mind of their own, with its own focus, intention and feelings.</dd>
+      <dt>Mentalization</dt><dd>Understanding minds, others’ and your own. One of several science words close to mindsight, with mind-mindedness, psychological mindedness, reflective function and theory of mind.</dd>
+      <dt>Mindsight lens</dt><dd>Mindsight pictured as a lens. A shaky lens gives a blurry picture; a tripod steadies it.</dd>
+      <dt>Openness, observation, objectivity</dt><dd>The three legs of the tripod. Openness: take in what’s here without judging. Observation: step back a little, so you’re not swept away. Objectivity: see a thought or feeling as something passing, not all of you.</dd>
+      <dt>Metacognition</dt><dd>Thinking about thinking. It includes knowing that things can look one way and be another, that your ideas can change, that others can see it differently, that feelings color your thinking, and that you can feel two things at once.</dd>
+      <dt>COAL</dt><dd>Curiosity, openness, acceptance and love: Siegel’s word for how resting in the hub feels.</dd>
+      <dt>Presence</dt><dd>From Chapter 25: being wide awake and open to what is happening right now, inside you and between you and the world. Your body can be somewhere while your mind is elsewhere; presence is when both are here.</dd>
+      <dt>Self-compassion</dt><dd>COAL turned toward yourself.</dd>
+      <dt>Bending the spoke back</dt><dd>Siegel’s advanced step: aiming your attention at awareness itself, the hub.</dd>
+      <dt>Flow state</dt><dd>Losing yourself in something you love, like birdsong. Siegel calls it flow; it’s fine to get lost this way.</dd>
+      <dt>Sweep ratio</dt><dd>How much of your attention’s sweep is in the hub (the knowing) and how much is on the rim (the known), written as two numbers, like 50/50.</dd>
+      <dt>Hidden observer</dt><dd>A part of the mind that seems to watch you from outside and comment, as if about someone else.</dd>
+      <dt>Observer memory</dt><dd>Remembering yourself in a past scene as if watching from a distance.</dd>
+      <dt>Two sides of awareness</dt><dd>Having access to something (it’s there for you to notice and use) and its felt quality (what it’s like for you).</dd>
+      <dt>Neuron groups (Edelman)</dt><dd>Gerald Edelman’s three kinds: groups set off by the senses or the body, groups that recognize something from before with a larger meaning, and groups for language. Their mix gives different kinds of consciousness.</dd>
+      <dt>Seen, safe, soothed, secure</dt><dd>From Chapter 10: the four S’s. Feeling seen, safe and soothed adds up to feeling secure.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: different parts kept different and linked, so they work together as a whole. Siegel sees it as the heart of a healthy mind.</dd>
+    </dl>
+  </div>
   <p class="cap" id="cap" aria-live="polite"></p>
   <p class="hint" id="hint">Drag to look around.</p>
   <aside class="panel" id="panel" aria-label="Lesson">
@@ -157,9 +239,14 @@ input.mine:focus{outline:3px solid var(--clay);outline-offset:2px;border-color:v
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 6: The Wheel of Awareness =================
-   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept
+   is the reader's place in the book (book.js, on this device). Every fact on this page is listed, with its book
+   and entry code, on the book's Sources page (sources.html#ch6); the codes in these comments are only for that.
+   Full redo, 2026-12-14 (review Fix 8): three layers, five parts, Starting here?, Words, paced try-its, extras.
+   The park walk, the café table that becomes the wheel, the lens, the hub button and the spin are kept.
    Everything the scene shows is a state the books describe (lost in a thought or not, a spoke aimed or not,
    a lens shaky or steady, a feeling filling you or sitting on the rim). No meters, no amounts. */
 const $ = (s, r = document) => r.querySelector(s);
@@ -225,10 +312,13 @@ function visibleRect() {
   if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(140, top) }; }
   const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(200, W - left), h: H };
 }
+const toolsBottom = () => { const t = $('.tools'); if (!t) return 56; const r = t.getBoundingClientRect(), s = sceneEl.getBoundingClientRect(); return r.bottom - s.top; };
 function placeOverlays() {
-  const v = visibleRect(), hint = $('#hint');
+  const v = visibleRect(), hint = $('#hint'), gl = $('#gloss');
+  gl.style.top = (toolsBottom() + 8) + 'px'; gl.style.maxHeight = Math.max(160, (phone() ? v.h : sceneEl.clientHeight) - toolsBottom() - 20) + 'px';
+  if (!phone()) gl.style.width = `min(360px, ${Math.max(220, sceneEl.clientWidth - v.x - 24)}px)`; else gl.style.width = '';
   capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(440, v.w - 24) + 'px';
-  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = Math.max(v.y + 64, toolsBottom() + 8) + 'px'; }
   hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 32) + 'px';
   Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
   for (const el of [lensEl, thoughtsEl]) Object.assign(el.style, { left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
@@ -472,7 +562,8 @@ async function start3D() {
   for (const it of ITEMS) { const b = lab('i:' + it.id, 'button'); b.dataset.id = it.id; b.onclick = () => onPick && onPick(it.id); }
   ['birds', 'sun', 'air'].forEach((k) => { const b = lab('m:' + k, 'button'); b.onclick = () => markHandler && markHandler(k); });
   function drawLabels(vr) {
-    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [], fp = camMode() === 'fp';
+    cam.updateMatrixWorld();
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [], fp = camMode() === 'fp', top = Math.max(vr.y + 52, toolsBottom() + 6);
     const names = { birds: 'Birdsong', sun: 'Sunlight on the path', air: 'The air on your skin' };
     if (ST.station === 'walk' && ST.marks) {
       for (const [k, p] of [['birds', BIRD.clone().setY(BIRD.y + 0.55)], ['sun', SUNP.clone().setY(0.5)], ['air', AIRP.clone().setY(2.3)]]) L.push(['m:' + k, p, ST.got[k] ? names[k] : '?', 'mark' + (ST.got[k] ? ' got' : ''), { hideOut: true }]);
@@ -531,9 +622,9 @@ async function start3D() {
       const k2 = Math.max(o.being || 0, o.float || 0);
       if (k2 > 0) { if (behind) { sx = cx; sy = cy; } sx = lerp(sx, cx, k2); sy = lerp(sy, cy - (o.float ? vr.h * 0.12 : 0), k2); sc = 1 + (o.being || 0) * (phone() ? 0.9 : 1.4) + (o.float || 0) * 0.35; }
       px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, sx - w / 2)));
-      py = Math.round(Math.min(vr.y + vr.h - hgt - 6, Math.max(vr.y + 52, sy - hgt / 2)));
+      py = Math.round(Math.min(vr.y + vr.h - hgt - 6, Math.max(top, sy - hgt / 2)));
       if (k2 > 0) { px = Math.round(sx - w / 2); py = Math.round(sy - hgt / 2); }
-      else if (!o.dx) { for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) py = Math.min(r.y + r.h + 4, py + 40); placed.push({ x: px, y: py, w, h: hgt }); }
+      else if (!o.dx) { for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) py = Math.min(r.y + r.h + 4, py + 40); if (py + hgt > vr.y + vr.h - 2) { e.style.display = 'none'; continue; } placed.push({ x: px, y: py, w, h: hgt }); }
       const tf = `translate(${px}px,${py}px)` + (sc !== 1 ? ` scale(${sc.toFixed(3)})` : '');
       e.style.setProperty('--t', `translate(${px}px,${py}px)`);
       e.style.transform = tf; e.style.zIndex = k2 > 0 ? 3 : '';
@@ -666,19 +757,35 @@ let onTurn = null;
 
 /* ================= the lesson ================= */
 const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
 const done = {};
 let sceneChoice = -1; /* what the reader chose at 1:30; kept only while the page is open */
 const CHOICES = ['Replay lunch one more time', 'Check your phone', 'Stop, and notice what’s here'];
 let cur = 0, timers = [];
-function later(fn, ms) { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; }
+const later = (fn, ms) => { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; };
+const hold = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };   /* reading pauses: kept with reduced motion */
 const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const PARTS = 5;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${PARTS}${fin ? ', finished' : ''}</p>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
+
 const vI = $('#vIn'), vA = $('#vAbove');
 function setView(v) { ST.view = v; vI.setAttribute('aria-pressed', String(v === 'inside')); vA.setAttribute('aria-pressed', String(v === 'above')); dirty(); }
 vI.onclick = () => setView('inside'); vA.onclick = () => setView('above');
 function tools(on) { $('#vsw').hidden = !on; }
 let resetTo = null;
 $('#reset').onclick = () => { if (resetTo) resetTo(); };
+
+/* ---------- the Words card ---------- */
+const gloss = $('#gloss'), wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
 
 /* setting the scene */
 function wheelState(o) {
@@ -724,6 +831,49 @@ function sortRows(el, rows, labels, onAll) {
     reveal(fb);
   })));
 }
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+/* a set of toggle buttons that each show a short card (style: .toggles, .stagebox) */
+function toggleCards(btnBox, box, cards, onEach) {
+  const seen = new Set();
+  btnBox.querySelectorAll('button').forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.i, c = cards[i];
+    btnBox.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    box.innerHTML = `<b>${c[0]}</b><p>${c[1]}</p>`; reveal(box); seen.add(i); onEach && onEach(i, seen.size === cards.length);
+  }));
+}
+
+/* a paced try-it: one line at a time with a pause after each (Chapter 9's lemon is the model).
+   lines: [text, ms, fn?]; fn changes the picture as its line appears. The pauses stay with reduced motion. */
+const pacedHTML = (intro, label = 'Start') => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${label}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+function paced(root, lines, onEnd) {
+  const go = $('.pgo', root), skip = $('.pskip', root), intro = $('.pin', root), box = $('.slow', root), pace = $('.pace', root), bar = $('i', pace);
+  let k = 0, running = false, lt = [];
+  const end = () => { running = false; pace.hidden = true; skip.hidden = true; onEnd && onEnd(); };
+  const line = () => {
+    if (k >= lines.length) { end(); return; }
+    const [t, ms, fn] = lines[k++];
+    box.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.textContent = t; box.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(pace.hidden ? e : pace);
+    fn && fn();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    lt.push(hold(line, ms));
+  };
+  go.onclick = () => { if (running) return; running = true; k = 0; box.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; pace.hidden = false; line(); };
+  skip.onclick = () => { lt.forEach(clearTimeout); lt = []; box.innerHTML = ''; lines.forEach(([t, , fn]) => { const e = document.createElement('p'); e.className = 'in'; e.textContent = t; box.append(e); fn && fn(); }); end(); };
+}
+/* a stop screen: the last screen of a part (style.css: .stop); st() sets the picture */
+const stopScreen = (n, recap, st) => ({ id: 'stop' + n, part: n, name: 'Stop here?', next: null, gate: false, stop: n,
+  html: () => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   ${MARK}
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { st(); BK && BK.finish(n, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
 
 /* the hub button you press and hold */
 const HOLD = { need: 0, t: 0, on: false, done: null, rel: null, el: null, fast: false };
@@ -759,7 +909,7 @@ function say(w) {
   try { const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; u.rate = 0.86; u.pitch = 1; const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)); if (vs.length) u.voice = vs.find((v) => v.localService) || vs[0]; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { /* the words stay on screen */ }
 }
 function stopVoice() { try { speechSynthesis.cancel(); } catch (e) {} }
-/* a short spin around the rim (BS-0567, BS-0570, BS-0572..0580, MT-0453..0456) */
+/* a short spin around the rim (BS-0567, BS-0570, BS-0572..0576, BS-0578, BS-0580) */
 const SPIN = [
   ['hub', 'Start in the hub. Let a few breaths come and go.', 7000],
   ['seg:1', 'Send your spoke to the first part: your five senses. Sounds. Light. Smells. Tastes. Touch, wherever your skin meets your clothes.', 12000],
@@ -791,48 +941,61 @@ function bindSpin(id, onEnd) {
 /* ---------- the screens ---------- */
 const S = [];
 
-/* Quick check on Chapter 5 */
-S.push({ id: 'check', name: 'Quick check', next: '1:30', gate: true,
-  html: () => `<h2>Quick check: Chapter 5</h2>
-  <p class="key">Before the walk, one question about lunch.</p>
-  <div class="try" id="q"></div>
-  <p><a class="link" href="05-left-right.html" data-turn="prev" data-num="5" data-title="Left and Right">Back to Chapter 5</a></p>`,
-  enter() { walkState(); },
-  bind() { quiz($('#q'), 'At 12:30 your partner was flooded, and every good reason bounced. What goes first?', [
-    ['Better reasons, said more slowly', 'Reasons still travel left to left, and a flooded right side can’t take them in. Try again.'],
-    ['Connect first: a hand, a softer voice. Then the plan.', 'Yes. Connect, then redirect. That helps the other person. This chapter is about what helps you step back from your own storm.', true],
-    ['Stay quiet until they calm down', 'Quiet isn’t the same as connecting. Think back to the hug. Try again.']], () => pass()); } });
+/* ================= Part 1: 1:30, the gist and the shape ================= */
 
-/* The scene: a walk after lunch */
+/* Quick check on Chapter 5 (WB2-0002, WBC-0081, WBC-0082); Starting here? (Chapters 1 and 5) */
 function walkState(o) {
   stopVoice(); stopTweens();
   Object.assign(ST, { station: 'walk', wheel: 0, two: 0, walkZ: 4, walkYaw: 0, walking: false, lost: 0, marks: false, tableTop: 0, morph: 0, spoke: null, bent: 0, colored: 0, parts: 0, lens: 0, open: 0, obs: 0, obj: 0, being: 0, beingId: null, glow: 0, coal: 0, lures: [], chId: null, chFloat: 0, hide: {}, yaw: 0, pitch: -0.05, ayaw: 0 }, o || {});
   tools(false); onPick = null; onTurn = null; markHandler = null; clearThoughts(); resetTo = () => { ST.yaw = 0; ST.pitch = -0.05; }; dirty();
   if (X.snap) X.snap();
 }
+S.push({ id: 'check', part: 1, name: 'Quick check', next: '1:30', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check: Chapter 5</h2>
+  <p class="key">Before the walk, one question about lunch.</p>
+  <div class="newhere"><b>Starting here? Four things you need</b>
+   <p><b>The day so far.</b> A rushed weekday that hasn’t gone well. At lunch your partner was upset that tonight’s plans fell through, and every good reason you gave only made them louder. Now it’s 1:30.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>From <a href="01-river.html" data-turn="prev" data-num="1" data-title="The River of Integration">Chapter 1</a>.</b> A healthy mind keeps its parts different and linked, so they work together. Siegel calls that integration.</p>
+   <p><b>From <a href="05-left-right.html" data-turn="prev" data-num="5" data-title="Left and Right">Chapter 5</a>.</b> When someone is upset, connect first (a hand, a softer voice), then bring in the plan. New words are under <b>Words</b>, at the top of the picture.</p></div>
+  <div class="try" id="q"></div>`,
+  enter() { walkState(); },
+  bind() { quiz($('#q'), 'At 12:30 your partner was flooded, and every good reason bounced. What goes first?', [
+    ['Better reasons, said more slowly', 'Reasons still travel left to left, and a flooded right side can’t take them in. Try again.'],
+    ['Connect first: a hand, a softer voice. Then the plan.', 'Yes. Connect, then redirect. That helps the other person. This chapter is about what helps you step back from your own storm.', true],
+    ['Stay quiet until they calm down', 'Quiet isn’t the same as connecting. Think back to the hug. Try again.']], () => pass()); } });
+
+/* The scene: a walk after lunch, paced (written for the book; the replay's lines are Chapter 5's) */
 function playWalk(onEnd) {
   walkState(); showThoughts(0); ST.walking = true; ST.lost = 1;
   tween(9.5, (e) => { ST.walkZ = lerp(4, -38, e); dirty(); }, () => { ST.walking = false; });
   REPLAY.forEach((_, i) => later(() => thought(i, 'show'), 900 + i * 1700));
-  later(() => { [0, 1, 2, 3].forEach((i) => thought(i, 'fade')); ST.lost = 0.45; ST.walkYaw = 0.35; caption('You look up. The café is behind you. You walked right past it.', 7000, true); onEnd && onEnd(); }, RM ? 200 : 9900);
+  later(() => { [0, 1, 2, 3].forEach((i) => thought(i, 'fade')); ST.lost = 0.45; ST.walkYaw = 0.35; onEnd && onEnd(); }, RM ? 200 : 9900);
 }
-S.push({ id: 'scene', name: '1:30', next: 'You walked right past it', gate: true,
-  html: () => `<h2>1:30</h2>
-  <p>After lunch you go for a walk to clear your head. The park is green and bright, and you meant to stop at the café for a coffee.</p>
-  <p>But you’re not really in the park. You’re back at the table. “It’s ruined. The whole evening is ruined.” Your reasons. Their voice getting louder.</p>
-  <p>Your jaw is tight. There’s a heaviness about tonight.</p>
-  <p id="up" hidden><b>You look up. You walked right past the café.</b></p>
-  <p><button type="button" class="link" id="again">Walk it again</button></p>
-  <div class="try" id="q" hidden></div>`,
-  enter() { playWalk(() => { $('#up').hidden = false; $('#q').hidden = false; reveal($('#q')); }); },
+const SCENE = [
+  ['1:30. After lunch you go for a walk to clear your head.', 3800, () => playWalk()],
+  ['The park is green and bright, and you meant to stop at the café for a coffee.', 4600],
+  ['But you’re not really in the park. You’re back at the table.', 4200],
+  ['“It’s ruined. The whole evening is ruined.” Your reasons. Their voice getting louder.', 5200],
+  ['Your jaw is tight. There’s a heaviness about tonight.', 4400],
+  ['You look up. You walked right past the café.', 4400, () => caption('You look up. The café is behind you. You walked right past it.', 7000, true)]];
+S.push({ id: 'scene', part: 1, name: '1:30', next: 'You walked right past it', gate: true,
+  html: () => `${ptag(1)}<h2>1:30</h2>
+  <div class="try" id="sc"><b>Read it slowly</b>${pacedHTML('A short scene, one line at a time. Watch the walk, too.')}
+   <div id="sq" hidden></div>
+   <p id="ag" hidden><button type="button" class="link" id="again" style="padding-left:0">Walk it again</button></p></div>`,
+  enter() { walkState(); },
   bind() {
+    const sq = $('#sq'), show = () => { sq.hidden = false; $('#ag').hidden = false; reveal(sq); };
+    paced($('#sc'), SCENE, show);
     $('#again').onclick = () => playWalk();
-    quiz($('#q'), 'What do you do now?', CHOICES.map((s) => [s, 'Hold on to that. You’ll come back to it at the end of the chapter.', true]), (i) => { sceneChoice = i; pass(); });
+    quiz(sq, 'What do you do now?', CHOICES.map((s) => [s, 'Hold on to that. You’ll come back to it near the end of the chapter.', true]), (i) => { sceneChoice = i; pass(); });
+    if (done.scene) show();
   } });
 
 /* Start from what everyone knows: lost in a thought, you still don't trip (AW-0184..0186, AW-0190) */
-S.push({ id: 'known', name: 'You walked right past it', next: 'It started as a table', gate: true,
-  html: () => `<h2>You walked right past it</h2>
+S.push({ id: 'known', part: 1, name: 'You walked right past it', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>You walked right past it</h2>
   <p class="key">Everyone knows this one: lost in a thought, you walk right past your turn. And yet you didn’t trip once.</p>
   <p>Something kept you on the path while your mind was back at lunch. Siegel calls it non-focal attention: attention that steers you without filling your awareness.</p>
   <p>The attention that does fill your awareness works like a flashlight along a path. Whatever you shine it on is what you notice.</p>
@@ -860,7 +1023,18 @@ S.push({ id: 'known', name: 'You walked right past it', next: 'It started as a t
     $('#list').onclick = () => ids.forEach((k) => markHandler(k));
   } });
 
-/* The model: a table becomes the wheel (BS-0560, PG-0760..0763, BS-0559) */
+/* Layer 1, the gist (PG-0760, BS-0156) */
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The whole chapter in one line</h2>
+  <p class="gist">Your awareness is like a wheel: from its hub you can notice anything on its rim, so you can say “I have sadness,” not “I am sad.”</p>
+  <div class="try" id="q"></div>`,
+  enter() { walkState({ walkZ: -38, walkYaw: 0.35 }); },
+  bind() { quiz($('#q'), 'Checkpoint: on your walk, the lunch replay was…', [
+    ['All there was', 'It felt that way. But the birdsong and the sunlight were there too. Try again.'],
+    ['One thing among many you could notice', 'Yes. It filled your awareness, but it was one thing. The wheel shows why that matters.', true],
+    ['Not really there', 'It was very much there. It just wasn’t the only thing. Try again.']], () => pass()); } });
+
+/* Layer 2, the shape: a table becomes the wheel (BS-0560, PG-0760..0763, BS-0559) */
 let morphing = false;
 function doMorph(onDone) {
   if (morphing) return; morphing = true; ST.station = 'morph'; ST.morph = 0; dirty();
@@ -869,45 +1043,47 @@ function doMorph(onDone) {
     later(() => { lookAt(0); ST.pitch = -0.08; setView('inside'); later(() => { ST.parts = 1; ST.spoke = 'replay'; dirty(); onDone && onDone(); }, 1200); }, 1400);
   });
 }
-S.push({ id: 'meet', name: 'It started as a table', next: 'The spoke', gate: true,
-  html: () => `<h2>It started as a table</h2>
+S.push({ id: 'meet', part: 1, name: 'The shape', next: 'The spoke', gate: true,
+  html: () => `${ptag(1)}${layer(2, 'the wheel')}<h2>It started as a table</h2>
   <p class="key">Dan Siegel had a table in his office: a glass center, a wooden rim, and legs you could see through the glass, like spokes. It became his picture of awareness.</p>
   <p>Here’s one just like it, at the café you walked past.</p>
   <div class="try"><b>Try it</b>
    <ul class="checks" id="ck"><li>Look through the glass</li><li>Turn it into the wheel</li><li>Turn around inside it</li></ul>
-   <div class="row"><button type="button" class="btn" id="look">Look through the glass</button><button type="button" class="btn" id="turn" hidden>Turn it into the wheel</button></div>
-   <p class="small" id="turnNote" hidden>You’re standing in the middle now. Drag to look around.</p></div>
-  <div class="aha" id="got" hidden><b>The Wheel of Awareness</b>
+   <div class="row"><button type="button" class="btn" id="look">Look through the glass</button><button type="button" class="btn" id="turn" hidden>Turn it into the wheel</button><button type="button" class="btn ghost" id="spin90" hidden>Turn around</button></div>
+   <p class="small" id="turnNote" hidden>You’re standing in the middle now. Drag to look around, or tap Turn around.</p></div>
+  <div id="got" hidden><div class="shape">
    <ul class="parts">
     <li><i style="--c:var(--clay)"></i><b>The hub is the knowing.</b><span>Awareness itself. You’re standing in it.</span></li>
     <li><i style="--c:var(--clay)"></i><b>The rim is the known.</b><span>Anything you can be aware of. Everything from your walk is out there now.</span></li>
     <li><i style="--c:var(--clay)"></i><b>A spoke is your attention.</b><span>It reaches from the hub to one point on the rim. Right now it’s on the replay.</span></li>
-   </ul></div>`,
+   </ul></div></div>`,
   enter() { walkState({ walkZ: -38, walkYaw: Math.PI }); ST.station = 'table'; ST.tableTop = 0; dirty(); },
   bind() {
-    const mark = checks($('#ck'), 3, () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+    const mark = checks($('#ck'), 3, () => { got(); pass(); });
     $('#look').onclick = () => { ST.tableTop = 1; dirty(); mark(0); $('#look').hidden = true; $('#turn').hidden = false; caption('From above, the legs show through the glass like spokes.', 5000); };
     $('#turn').onclick = () => {
       $('#turn').disabled = true; mark(1);
       doMorph(() => {
-        $('#turnNote').hidden = false; $('#hint').style.opacity = 1; reveal($('#turnNote'));
+        $('#turnNote').hidden = false; $('#spin90').hidden = false; $('#hint').style.opacity = 1; reveal($('#turnNote'));
         const y0 = ST.yaw; onTurn = () => { if (Math.abs(ST.yaw - y0) > 0.9) { onTurn = null; mark(2); } };
         if (!X.ready) later(() => mark(2), 800);
       });
     };
+    $('#spin90').onclick = () => { ST.yaw += Math.PI / 2; X.turned = true; onTurn && onTurn(); dirty(); };
+    if (done.meet) { $('#ck').querySelectorAll('li').forEach((l) => l.classList.add('ok')); $('#got').hidden = false; }
   } });
 
-/* The spoke (PG-0763, MT-0374, PG-0770) */
-S.push({ id: 'spoke', name: 'The spoke', next: 'Four parts', gate: true,
-  html: () => `<h2>Your attention is a spoke</h2>
+/* Layer 2: the spoke (PG-0763, MT-0374, PG-0770) */
+S.push({ id: 'spoke', part: 1, name: 'The spoke', next: 'Checkpoint', gate: true,
+  html: () => `${ptag(1)}${layer(2, 'the spoke')}<h2>Your attention is a spoke</h2>
   <p class="key">The flashlight from your walk has a new name. Siegel calls it the spoke: attention you aim from the hub at one point on the rim. And you get to choose where it goes.</p>
   <div class="try"><b>Try it</b><p>The birdsong is behind you. Turn around and tap it to aim your spoke there.</p>
-   <div class="row"><button type="button" class="btn ghost" id="turnMe">Can’t find it? Turn me around</button></div><p class="fb" id="fb" role="status"></p></div>
+   <div class="row"><button type="button" class="btn ghost" id="turnMe">Can’t find it? Turn and aim for me</button></div><p class="fb" id="fb" role="status"></p></div>
   <p class="small">You don’t always need a spoke. The hub can also simply open and let anything arrive from the rim.</p>`,
   enter() { wheelState({ view: 'inside', yaw: 0 }); lookAt(0); ST.spoke = 'replay'; },
   bind() {
     const fb = $('#fb');
-    $('#turnMe').onclick = () => { setView('inside'); lookAt(itemAngle(byId('birds'))); ST.pitch = -0.02; };
+    $('#turnMe').onclick = () => { setView('inside'); lookAt(itemAngle(byId('birds'))); ST.pitch = -0.02; later(() => onPick && onPick('birds'), 900); };
     onPick = (id) => {
       ST.spoke = id; dirty(); const it = byId(id);
       if (id === 'birds') { fb.textContent = 'Got it. Out of everything on the rim, you picked one point. That’s the spoke.'; pass(); }
@@ -916,15 +1092,36 @@ S.push({ id: 'spoke', name: 'The spoke', next: 'Four parts', gate: true,
     };
   } });
 
-/* Four parts of the rim (BS-0562..0566, PG-0765..0769, MT-0453..0456) */
+/* Layer 2 checkpoint, and the stop point (PG-0760..0763) */
+S.push({ id: 'match', part: 1, name: 'Checkpoint', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2, 'checkpoint')}<h2>Hub, rim or spoke?</h2>
+  <div class="try" id="sr"></div>
+  <div id="got" hidden><div class="soft"><p>That’s the shape of the whole chapter. Only need the gist today? <button type="button" class="link" id="jump" style="padding-left:0">Jump to the wrap-up</button></p></div></div>`,
+  enter() { wheelState({ view: 'above', walkItems: 'wide' }); ST.parts = 1; },
+  bind() {
+    sortRows($('#sr'), [
+      ['Awareness itself: the knowing', 0, 'Hub: the knowing.', 'Look again: this is the knowing, not something known.', () => { ST.spoke = null; ST.glow = 0.6; dirty(); }],
+      ['Birdsong', 1, 'Rim: something you can be aware of.', 'Look again: it’s something you know, not the knowing.', () => { ST.glow = 0; dirty(); }],
+      ['Your attention, aimed at the birdsong', 2, 'Spoke: attention, from the hub to one point.', 'Look again: it’s the attention itself.', () => { ST.spoke = 'birds'; dirty(); }],
+      ['Sadness about tonight', 1, 'Rim: a feeling is something you can be aware of.', 'Look again: a feeling is something you know.']
+    ], ['Hub', 'Rim', 'Spoke'], () => { got(); pass(); $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'sayit')); });
+  } });
+
+S.push(stopScreen(1, 'The hub is the knowing, the rim is everything you can know, and a spoke is your attention.',
+  () => { wheelState({ view: 'above', colored: 0, walkItems: 'wide' }); ST.parts = 1; ST.spoke = 'birds'; }));
+
+/* ================= Part 2: the rim and mindsight ================= */
+
+/* Step 1: four parts of the rim (BS-0562..0566, PG-0765..0769, MT-0453..0456; CLIFF: AW-0229..0234, IPCP-0035, IPCP-0040;
+   the rim as a growing self: AW-0293) */
 const SORT = [
   { t: 'Light through your closed eyelids', seg: 1, hint: 'It comes in from outside, through your eyes. Try again.' },
   { t: 'The muscles in your legs and arms', seg: 2, hint: 'You feel these from the inside of your body. Try again.' },
   { t: 'A memory from long ago', seg: 3, hint: 'Remembering is something the mind does. Try again.' },
   { t: 'Everyone on the planet', seg: 4, hint: 'This one is about your connection to others. Try again.' }
 ];
-S.push({ id: 'rim', name: 'Four parts', next: 'Step 1', gate: true,
-  html: () => `<h2>The rim has four parts</h2>
+S.push({ id: 'rim', part: 2, name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 5')}<h2>The rim has four parts</h2>
   <p class="key">Everything you could be aware of sits in one of four parts of the rim.</p>
   <ul class="parts">
    <li><i style="--c:var(--s1)"></i><b>1 · Five senses</b><span>Sight, hearing, smell, taste and touch.</span></li>
@@ -933,7 +1130,8 @@ S.push({ id: 'rim', name: 'Four parts', next: 'Step 1', gate: true,
    <li><i style="--c:var(--s4)"></i><b>4 · Connection</b><span>Your sense of connection to other people and to the planet. An eighth sense.</span></li></ul>
   <p class="small">Calling them senses helps some people and confuses others. Use whatever helps you.</p>
   <div class="try" id="sort"><b>Put each one on its part of the rim</b><div class="card1" id="card"></div><div class="segs" id="segs"></div><p class="fb" id="fb" role="status"></p></div>
-  <div id="spinBox" hidden>${spinCard('sp')}</div>`,
+  <div id="spinBox" hidden>${spinCard('sp')}</div>
+  ${deeper('<p><b>CLIFF: what you sense.</b> Each sense brings in energy, and energy can vary in five ways: its contour (its shape), location (where it is), intensity (how strong it is), frequency (how often it repeats) and form (what kind it is, like light or sound). Sensing energy means being open to these, and to how they change.</p><p><b>The rim as a growing self.</b> The four parts also widen your sense of self. The senses open to the world outside; the body is you, as different from others; mental activities shape your life story; and connection senses how separate people are linked.</p>', 'Go deeper: CLIFF, and a growing self')}`,
   enter() { wheelState({ view: 'above', colored: 1, walkItems: 'wide' }); },
   bind() {
     let i = 0; const fb = $('#fb');
@@ -950,9 +1148,10 @@ S.push({ id: 'rim', name: 'Four parts', next: 'Step 1', gate: true,
   },
   leave() { ST.extra = ST.extra.filter((e) => !String(e.id).startsWith('sort')); } });
 
-/* Step 1: mindsight (BS-0165, AW-0112, BS-0149..0152, BS-0146) */
-S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
-  html: () => `<h2>Step 1: Mindsight</h2>
+/* Step 2: mindsight (BS-0165, AW-0112, BS-0149..0152, BS-0146; science words: PG-0059, PG-1450, DM-1549;
+   building blocks: PIO-0908..0912) */
+S.push({ id: 's1', part: 2, name: 'Step 2', next: 'Extra: me, you and we', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 5')}<h2>Step 2: Mindsight</h2>
   <p class="key">Mindsight is seeing minds: your own, other people’s, and moving both toward integration.</p>
   <p>Your partner has a wheel too. Their rim has their own feelings about tonight on it.</p>
   <div class="try"><b>Try it: three ways of seeing</b>
@@ -960,7 +1159,8 @@ S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
    <div class="row"><button type="button" class="btn" id="m1">See mine</button><button type="button" class="btn" id="m2">See theirs</button><button type="button" class="btn" id="m3">Link us</button></div>
    <p class="fb" id="mfb" role="status"></p></div>
   <div class="try" id="sortm" hidden></div>
-  <div class="aha" id="got" hidden><b>I had no idea</b><p>Siegel made up the word mindsight in medical school. He noticed that many of his professors couldn’t see the minds of their patients and students, and he wanted a word for what was missing.</p></div>`,
+  <div class="aha" id="got" hidden><b>I had no idea</b><p>Siegel made up the word mindsight in medical school. He noticed that many of his professors couldn’t see the minds of their patients and students, and he wanted a word for what was missing.</p></div>
+  ${deeper('<p><b>Words scientists use.</b> Researchers have their own words close to mindsight: empathy, compassion, mind-mindedness, psychological mindedness, reflective function, mentalization and theory of mind. Theory of mind is grasping that another person has a mind of their own, with its own focus, intention and feelings.</p><p><b>How it starts.</b> In early childhood it grows from sharing feelings, back-and-forth signals without words, looking at the same thing together, and pretend play. Later, thinking about thinking makes it richer.</p>', 'Go deeper: the science words, and how it starts')}`,
   enter() { wheelState({ view: 'above', two: 1, colored: 1, ayaw: 0 }); ST.ayaw = 0; },
   bind() {
     const fb = $('#mfb');
@@ -971,17 +1171,35 @@ S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
         ['You notice the replay is a memory, and the heaviness is about tonight.', 0, 'Yes: insight. Sensing your own inner life.', 'This one is about your own inner life. Try again.'],
         ['You picture the ruined evening from your partner’s side.', 1, 'Yes: empathy. Seeing it from their side, walking in their mental shoes.', 'This one is about their mind. Try again.'],
         ['You let each of you feel it your own way, and still reach out.', 2, 'Yes: integration. You stay different and you link up.', 'Look for the one that links two people who stay themselves. Try again.']
-      ], ['Insight', 'Empathy', 'Integration'], () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 200); });
+      ], ['Insight', 'Empathy', 'Integration'], () => { got(); pass(); });
     });
     $('#m1').onclick = () => { ST.mind.me = 1; ST.spoke = 'sad'; dirty(); mark(0); fb.textContent = 'Insight: seeing your own mind. You sense what’s on your rim: sadness about tonight.'; };
     $('#m2').onclick = () => { ST.mind.you = 1; dirty(); mark(1); fb.textContent = 'Empathy: seeing another mind, from their side. What’s on their rim? Disappointment about tonight.'; };
     $('#m3').onclick = () => { ST.mind.link = 1; dirty(); mark(2); fb.textContent = 'Integration: your two wheels stay different, and now they’re linked. Siegel describes mindsight as honoring how different we are while we link with each other.'; };
   } });
 
-/* Step 2: the lens and its tripod (AW-0113..0116, MT-0405..0408) */
+/* Extra: maps of me, you and we (BS-0158..0162; the cortex makes maps: BS-0153, BS-0154) */
+S.push({ id: 'maps', part: 2, name: 'Extra: me, you and we', next: 'Step 3', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: maps of me, you and we</h2>
+  <p class="key">Your brain makes maps of minds: a map of me, a map of you, and a map of we.</p>
+  <p>The very front of the brain makes maps of the mind itself, so you can sense and imagine another person’s feelings, thoughts and memories. Siegel calls them mindsight maps.</p>
+  <div class="try"><b>Which map is it?</b><div id="mp"></div></div>
+  <p class="small">In the teenage years we make these maps in new ways. The more this skill grows, the freer and more flexible life becomes.</p>
+  ${extraNote}`,
+  enter() { wheelState({ view: 'above', two: 1, colored: 1, ayaw: 0 }); ST.ayaw = 0; },
+  bind() {
+    sortRows($('#mp'), [
+      ['“I’m still upset about lunch.”', 0, 'Map of me: insight, sensing your own inner life.', 'Look again: whose mind is this about?', () => { ST.mind.me = 1; ST.spoke = 'sad'; dirty(); }],
+      ['“They were really looking forward to tonight.”', 1, 'Map of you: empathy, sensing another person’s inner life.', 'Look again: whose mind is this about?', () => { ST.mind.you = 1; dirty(); }],
+      ['“What would be fair for all of us tonight?”', 2, 'Map of we: belonging to something larger. Siegel ties it to morality: thinking of the larger good.', 'Look again: this one is about the whole group.', () => { ST.mind.link = 1; dirty(); }],
+      ['“My jaw is tight.”', 0, 'Map of me: your own body is part of your inner life.', 'Look again: whose body is it?']
+    ], ['Me', 'You', 'We']);
+  } });
+
+/* Step 3: the lens and its tripod (AW-0113..0116, MT-0405..0407) */
 const LEGI = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="7" r="4"/><path d="M14 11v4M14 15l-8 11M14 15l8 11M14 15v11"/></svg>';
-S.push({ id: 's2', name: 'Step 2', next: 'Step 3', gate: true,
-  html: () => `<h2>Step 2: Steady the lens</h2>
+S.push({ id: 's2', part: 2, name: 'Step 3', next: 'Stop here?', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 3 of 5')}<h2>Step 3: Steady the lens</h2>
   <p class="key">Mindsight works like a lens. A shaky lens gives a blurry picture. Siegel steadies it with a tripod of three legs: openness, observation and objectivity.</p>
   <p>Right now you’re looking at the lunch replay through a shaky lens. Set each leg and watch what changes.</p>
   <div class="try"><b>Set the three legs</b>
@@ -1010,16 +1228,22 @@ S.push({ id: 's2', name: 'Step 2', next: 'Step 3', gate: true,
   },
   leave() { ST.lens = 0; drawLens(); } });
 
-/* Step 3: I am sad, I have sadness (BS-0156, AW-0116, PG-0830) */
-S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
-  html: () => `<h2>Step 3: “I am sad” or “I have sadness”</h2>
+S.push(stopScreen(2, 'The rim has four parts. Mindsight sees your own mind and other people’s, steadied by openness, observation and objectivity.',
+  () => { wheelState({ view: 'above', two: 1, colored: 1, ayaw: 0 }); ST.ayaw = 0; ST.mind = { me: 1, you: 1, link: 1 }; ST.spoke = 'sad'; }));
+
+/* ================= Part 3: having, not being, and the hub ================= */
+
+/* Step 4: I am sad, I have sadness (BS-0156, AW-0116, PG-0830; metacognition: DM-1710..1717, PG-1451) */
+S.push({ id: 's3', part: 3, name: 'Step 4', next: 'Step 5', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 4 of 5')}<h2>Step 4: “I am sad” or “I have sadness”</h2>
   <p class="key">A feeling is a point on the rim. It isn’t all of you.</p>
   <p>Flip between the two sentences and watch the wheel.</p>
   <div class="seg2" id="flip" role="group" aria-label="Which sentence"><button type="button" aria-pressed="false">I am sad</button><button type="button" aria-pressed="false">I have sadness</button></div>
   <p id="flipFb" class="small" aria-live="polite">&nbsp;</p>
   <p>Mindsight lets you go from being sad to having sadness. You see the feeling isn’t all of who you are, you accept it, and you let it change, so it doesn’t harden into depression or rage.</p>
   <div class="aha"><b>I had no idea</b><p>You can feel heaviness in your chest and tears, think “I am sad,” feel the sadness, and be aware of all of it at once. The body, the thought and the feeling are on the rim. The awareness is the hub.</p></div>
-  <div class="try" id="q"></div>`,
+  <div class="try" id="q"></div>
+  ${deeper('<p><b>Thinking about thinking.</b> Siegel calls it metacognition. It begins in the second year of life and keeps growing.</p><p>It means knowing that things can look one way and be another, that your ideas can change, that someone else can see it differently and both views can be valid, that feelings color what you think and see, and that you can feel two opposite things about the same person.</p>', 'Go deeper: thinking about thinking')}`,
   enter() { wheelState({ view: 'inside', yaw: 0, colored: 1, beingId: 'sad' }); lookAt(0); },
   bind() {
     const seen = [0, 0], bs = [...$('#flip').children], ff = $('#flipFb');
@@ -1032,18 +1256,16 @@ S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
       ['I shouldn’t feel sad.', 'That one pushes the feeling away. Having it means accepting it’s here. Try again.']], () => { qOk = true; set(1); if (!seen[0]) $('#flipFb').textContent = 'Now flip to “I am sad” once, to see the difference.'; check(); });
   } });
 
-/* Step 4: what the hub feels like: COAL (MT-0390, AW-0178..0182, MT-0220, BS-0529..0533, MT-0389, PG-0774) */
-S.push({ id: 's4', name: 'Step 4', next: 'Extra: hold the hub', gate: true,
-  html: () => `<h2>Step 4: What the hub feels like</h2>
+/* Step 5: what the hub feels like: COAL (MT-0390, AW-0178..0182, MT-0220, BS-0529..0533, MT-0389, PG-0774; bend the spoke: BS-0583, AW-0411, AW-0421, AW-0436, AW-0439) */
+S.push({ id: 's4', part: 3, name: 'Step 5', next: 'Extra: hold the hub', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 5 of 5')}<h2>Step 5: What the hub feels like</h2>
   <p class="key">Resting in the hub is what Siegel calls presence. His word for how it feels is COAL: curiosity, openness, acceptance and love.</p>
   <div class="try"><b>Rest in the hub</b><p>Press and hold the hub for a moment.</p>${holdBtn('Hold the hub')}</div>
   <div class="try" id="coal" hidden><b>Sadness about tonight is on your rim. Match each line to its letter.</b><div id="rows"></div></div>
   <div id="after" hidden>
    <p>COAL toward yourself is self-compassion. And resting in the hub isn’t doing nothing: you’ll still make a plan for tonight. You’ll just make it from the hub.</p>
    <div class="aha"><b>I had no idea</b><p>A young student about to get into a fight on the playground asked her teacher for a time out, so she could get back into her hub.</p></div>
-   <div class="try"><b>Extra: bend the spoke back</b><p>Siegel’s advanced step: aim your attention at awareness itself, the hub. He leaves it out for beginners.</p>
-    <div class="row"><button type="button" class="btn ghost" id="bend">Bend the spoke back</button></div>
-    <div id="bendTxt" hidden><p>People around the world describe it as wide as the sky, deep as the ocean, peace, joy, feeling at home. Not everyone: some notice wandering, confusion, or just their breath. Many feel odd at first, and that’s fine.</p><p>Expecting a certain feeling usually gets in the way. Just see what’s there.</p></div></div>
+   ${deeper('<p>Siegel’s advanced step: aim your attention at awareness itself, the hub. He leaves it out for beginners.</p><div class="row"><button type="button" class="btn ghost" id="bend">Bend the spoke back</button></div><div id="bendTxt" hidden><p>People around the world describe it as wide as the sky, deep as the ocean, peace, joy, feeling at home. Not everyone: some notice wandering, confusion, or just their breath. Many feel odd at first, and that’s fine.</p><p>Expecting a certain feeling usually gets in the way. Just see what’s there.</p></div>', 'Go deeper: bend the spoke back')}
   </div>`,
   enter() { wheelState({ view: 'above', colored: 1, walkItems: false, segLabels: 'wide' }); ST.spoke = null; },
   bind() {
@@ -1056,29 +1278,84 @@ S.push({ id: 's4', name: 'Step 4', next: 'Extra: hold the hub', gate: true,
         ['“Whatever comes up, I’ll let it come.”', 1, 'Openness: open to whatever arises.', 'This one is about letting anything arrive. Try again.', hi('O')],
         ['“This is what’s here right now.”', 2, 'Acceptance: this is the present moment, no judging it.', 'This one takes the moment as it is. Try again.', hi('A')],
         ['“Of course this hurts. Be gentle with yourself.”', 3, 'Love: a kind, warm stance toward the feeling and toward yourself.', 'This one is kindness toward yourself. Try again.', hi('L')]
-      ], ['C', 'O', 'A', 'L'], () => { $('#after').hidden = false; pass(); later(() => reveal($('#after')), 200); });
+      ], ['C', 'O', 'A', 'L'], () => { $('#after').hidden = false; bindDeeper(); bindBend(); pass(); later(() => reveal($('#after')), 200); });
     });
-    $('#bend').onclick = () => { ST.bent = 0; dirty(); setTimeout(() => { ST.bent = 1; dirty(); }, 30); $('#bendTxt').hidden = false; reveal($('#bendTxt')); };
+    const bindBend = () => { const b = $('#bend'); if (b) b.onclick = () => { ST.bent = 0; dirty(); setTimeout(() => { ST.bent = 1; dirty(); }, 30); $('#bendTxt').hidden = false; reveal($('#bendTxt')); }; };
+    bindBend();
   } });
 
-/* Extra: hold the hub in a storm (MT-0380, BS-0528, BS-0543, MT-0382) */
+/* Extra: hold the hub in a storm (MT-0380, BS-0528, BS-0543, MT-0382; the sweep: AW-0796, AW-0811, AW-0813, AW-0817, AW-0819, AW-0820, AW-0831, AW-0835..0837, AW-0844..0849) */
 const LURES = ['Did I ruin lunch?', 'Check your phone', 'What will I say tonight?', 'I should have stayed calm', 'Reply to that email', 'Is it going to rain?'];
-S.push({ id: 'storm', name: 'Extra: hold the hub', next: 'The challenge', gate: false,
-  html: () => `<h2>Extra: Hold the hub in a storm</h2>
+S.push({ id: 'storm', part: 3, name: 'Extra: hold the hub', next: 'Extra: the hidden observer', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: hold the hub in a storm</h2>
   <p class="key">Thoughts will keep coming. The practice is noticing you’ve followed one, and coming back, kindly.</p>
   <p>Press and hold the hub until the ring fills, while thoughts from your day pop up on the rim. Let go to chase one, and the ring empties. That’s normal. Just come back.</p>
   <div class="try">${holdBtn('Hold the hub')}<p class="fb" id="fb" role="status"></p></div>
-  <p class="small">The real practice is longer. This is a few seconds of it.</p>`,
+  <p class="small">The real practice is longer. This is a few seconds of it.</p>
+  ${deeper('<p><b>The sweep.</b> Siegel pictures your spoke as a quick, looping sweep that links the hub to what you’re aware of. He writes how much of the sweep is in the hub (the knowing) and how much is on the rim (the known) as two numbers.</p><p><b>50/50:</b> knowing and known in balance, as when you’re mindfully aware of your breath. <b>1/99:</b> lost on the rim, as when a worry about next week’s meeting takes over your breath practice. <b>99/1:</b> mostly in the knowing, wide open, with only a little on the known.</p><p>Being 99 percent in your breath because you chose it is different from getting lost: you set the balance yourself. Attention can only hold one thing at a time, so learning to shift the balance lets you put it where you choose. Chapter 7 draws the same sweep on its own picture.</p><p>Try it at a meal: talk for a while, then let the taste and smell of the food fill almost all of your awareness for a few minutes. Then go back to talking and notice what changed.</p>', 'Go deeper: how much is in the hub?')}
+  ${extraNote}`,
   enter() { wheelState({ view: 'inside', yaw: 0, colored: 1 }); lookAt(0); ST.dimOthers = true; },
   bind() {
     const fb = $('#fb');
     storm = { t: 0.3, i: 0, words: LURES.slice().sort(() => Math.random() - 0.5), onFollow: () => { fb.textContent = 'You followed a thought. Everyone does. Come back to the hub.'; } };
-    holdSetup(RM ? 3 : 10, () => { storm = null; ST.lures = []; dirty(); fb.textContent = 'You held the hub while thoughts kept coming. Every time you come back is one lift of the weight: drift, notice, return. That’s the workout.'; caption('Thoughts came. You stayed in the hub.', 4000); done.storm = true; gate(); reveal(fb); },
+    holdSetup(RM ? 3 : 10, () => { storm = null; ST.lures = []; dirty(); fb.textContent = 'You held the hub while thoughts kept coming. Every time you come back is one lift of the weight: drift, notice, return. That’s the workout.'; caption('Thoughts came. You stayed in the hub.', 4000); reveal(fb); },
       () => { fb.textContent = 'You let go. That’s normal. Just come back to the hub.'; ST.lures = []; dirty(); }, true);
   },
   leave() { storm = null; ST.lures = []; } });
 
-/* The challenge: six inner experiences from the books. Place it, then have it. */
+/* Extra: the hidden observer, with a paced observer-memory try-it (DM-2118..2124, DM-2126; the try-it is written for the book) */
+const OBSERVE = [
+  ['Think of a small, easy moment from this morning, like a sip of something warm.', 4800, () => setView('inside')],
+  ['See it the way it happened, through your own eyes.', 4600],
+  ['Now picture the same moment from across the room, as if you were watching yourself.', 5800, () => setView('above')],
+  ['Notice: there you are, in the scene.', 4400]];
+S.push({ id: 'observer', part: 3, name: 'Extra: the hidden observer', next: 'Extra: two sides of awareness', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: the hidden observer</h2>
+  <p class="key">Part of your mind can watch you as if from outside, and comment.</p>
+  <p>In studies of people under hypnosis, most show an observing part that comments on them as if about someone else: he works too much, he should slow down. Researchers call it the hidden observer.</p>
+  <div class="try" id="ob"><b>Try it</b>${pacedHTML('About half a minute.')}<div id="oq" hidden></div></div>
+  <p>It shows up outside hypnosis too: young children telling their own story from the outside, and memories where you see yourself from a distance.</p>
+  ${deeper('<p>Siegel sees the hidden observer as the mind trying to hold its different states together over time: mindsight at work. He wonders whether a parent’s reflective talk with a child plants this helpful inner voice.</p><p>It isn’t always kind. In depression, some people hear a harsh inner voice that keeps the low mood going. Therapists also meet an inner helper part in some dissociative conditions. If any of this stirs something, talk to someone you trust or a therapist.</p>', 'Go deeper: why it matters')}
+  ${extraNote}`,
+  enter() { wheelState({ view: 'inside', yaw: 0, colored: 1, walkItems: 'wide' }); lookAt(0); },
+  bind() {
+    const oq = $('#oq');
+    paced($('#ob'), OBSERVE, () => { oq.hidden = false; reveal(oq); });
+    quiz(oq, 'Seeing yourself in a memory from a distance: what do researchers call it?', [
+      ['An observer memory', 'Yes. It’s one sign of a watching, commenting part of the mind.', true],
+      ['A false memory', 'No. It’s the same moment, remembered from another angle. Try again.'],
+      ['A daydream', 'It’s a real memory, seen from the outside. Try again.']]);
+  } });
+
+/* Extra: two sides of awareness (DM-1419, DM3S-0314, DM3S-0315; Edelman: DM-1411..1414) */
+const SIDES = [
+  ['Knowing it’s there', 'Access: the birdsong is available to your awareness, ready for you to use.'],
+  ['What it’s like', 'The felt quality: what hearing it is like for you, right now. It’s personal.']];
+S.push({ id: 'aware', part: 3, name: 'Extra: two sides of awareness', next: 'Stop here?', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: two sides of awareness</h2>
+  <p class="key">Being aware of something has two sides: knowing it’s there, and what it’s like.</p>
+  <div class="toggles" id="sd">${SIDES.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="false">${d[0]}</button>`).join('')}</div>
+  <div class="stagebox" id="sbx" role="status"><p>Your spoke is on the birdsong. Pick a side above.</p></div>
+  <p>Where does it come from? The scientist Gerald Edelman describes three kinds of neuron groups. Their mix gives different kinds of consciousness.</p>
+  <div class="try"><b>Which kind of group?</b><div id="ed"></div></div>
+  ${extraNote}`,
+  enter() { wheelState({ view: 'inside', yaw: 0, colored: 1 }); lookAt(itemAngle(byId('birds'))); ST.spoke = 'birds'; },
+  bind() {
+    toggleCards($('#sd'), $('#sbx'), SIDES, (i) => { ST.glow = i ? 0.7 : 0; dirty(); });
+    sortRows($('#ed'), [
+      ['The sound reaching your ears', 0, 'Perceptual groups: set off by the senses or the body.', 'Look again: this is the raw sensation.'],
+      ['Knowing it’s birdsong, a sound you’ve heard before', 1, 'Categorical groups: a sensation recognized from before, with a larger meaning.', 'Look again: this is recognizing it.'],
+      ['The word “birdsong”', 2, 'Linguistic groups: language. Edelman ties them to higher-order consciousness.', 'Look again: this one is a word.']
+    ], ['Senses', 'Recognizing', 'Words']);
+  } });
+
+S.push(stopScreen(3, 'A feeling is one point on your rim: you can have sadness without being sad. The hub feels like COAL: curiosity, openness, acceptance and love.',
+  () => { wheelState({ view: 'above', colored: 1, walkItems: false, segLabels: 'wide' }); ST.coal = 1; }));
+
+/* ================= Part 4: the challenge ================= */
+
+/* The challenge: six inner experiences from the books. Place it, then have it.
+   (BS-0156; BS-0582; MT-0220; AW-0190; flow: the twist; MWe: Chapter 26) */
 const CH = [
   { id: 'c1', t: 'Anger', s: 'Lunch still stings, and anger flares up.', seg: 3,
     hint: { 1: 'Anger doesn’t come in through your eyes or ears. Try again.', 2: 'You may feel it in your body too, but anger itself is a feeling. Try again.', 4: 'It’s about someone, but anger itself is a feeling. Where do feelings go?' },
@@ -1106,8 +1383,8 @@ const CH = [
     be: 'There’s no me anymore, only us.', have: 'I’m part of a “we,” and I’m still me.', beFb: 'Close, but that’s melting into the group. Joining a “we” doesn’t mean losing the “me.” Try the other one.',
     ok: 'Yes. From just me, to connected to you, to part of a we, without losing me. That’s integration, not melting together.' }
 ];
-S.push({ id: 'challenge', name: 'Challenge', next: 'Extra: your rim', gate: true,
-  html: () => `<h2>Challenge: place it, then have it</h2>
+S.push({ id: 'challenge', part: 4, name: 'Challenge', next: 'Extra: the Wheel for parents', gate: true,
+  html: () => `${ptag(4)}<p class="layer">Challenge</p><h2>Challenge: place it, then have it</h2>
   <p class="key">Six inner experiences from Siegel’s books. Put each one on its part of the rim. Then have it, instead of being it.</p>
   <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
   enter() { wheelState({ view: 'above', colored: 1, walkItems: false, segLabels: 'wide' }); },
@@ -1116,7 +1393,7 @@ S.push({ id: 'challenge', name: 'Challenge', next: 'Extra: your rim', gate: true
     const ch = $('#ch'); let i = 0, firstTry = 0, miss = false, stage = 0;
     const start = () => {
       const m = CH[i]; miss = false; stage = 1; ST.being = 0; ST.beingId = null;
-      const it = addExtra({ id: m.id, seg: m.seg, t: m.short || m.t, big: true }); ST.chId = m.id; ST.chFloat = 1; ST.hide[m.id] = false; dirty();
+      addExtra({ id: m.id, seg: m.seg, t: m.short || m.t, big: true }); ST.chId = m.id; ST.chFloat = 1; ST.hide[m.id] = false; dirty();
       ch.innerHTML = `<p class="small">Moment ${i + 1} of 6</p><p class="moment">${m.s}</p>
        <div class="try" id="c1"><b>1. Which part of the rim?</b><div class="segs" id="cs"></div><p class="fb" role="status"></p></div>
        <div class="try" id="c2" hidden><b>2. Now have it. Which sentence has it, rather than being it?</b><div class="opts" id="co"></div><p class="fb" role="status"></p></div><div id="c3"></div>`;
@@ -1149,15 +1426,45 @@ S.push({ id: 'challenge', name: 'Challenge', next: 'Extra: your rim', gate: true
     $('#go').onclick = start;
   } });
 
+/* Extra: the Wheel for parents (AW-0934..0938, AW-0932, AW-0933; Mona: AW-0054, AW-0927, AW-0939) */
+const PSS = [
+  ['Seen', 'Seeing your child’s inner world, beyond their behavior and your own expectations, so they feel felt. Mindsight is presence for a child’s inner life.'],
+  ['Safe', 'Protecting them from real danger, and helping them feel safe. Children feel a parent’s moods strongly; after a scary moment of anger, recenter and repair. The Wheel gives you a bird’s-eye view of your own behavior.'],
+  ['Soothed', 'When an upset child feels cared for, she can come back to calm. A fully present parent can soothe her, and help her back to the wider view of the hub.'],
+  ['Secure', 'Seen, safe and soothed, again and again, add up to secure. When stress makes you abrupt or angry, repair teaches that things can be mended.']];
+S.push({ id: 'parents', part: 4, name: 'Extra: the Wheel for parents', next: 'Stop here?', gate: false,
+  html: () => `${ptag(4)}<p class="layer">Extra</p><h2>Extra: the Wheel for parents</h2>
+  <p class="key">The hub helps a parent help a child feel seen, safe, soothed and secure.</p>
+  <p>Siegel tells of Mona, a mother of three young children with little help, often irritated with them and then furious at herself. The hub became her sanctuary from bursts of rage and from burned-out shutting down.</p>
+  <div class="toggles" id="ps">${PSS.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="false">${d[0]}</button>`).join('')}</div>
+  <div class="stagebox" id="pbx" role="status"><p>Tap each one.</p></div>
+  <div class="try" id="q"></div>
+  <p class="small">There’s no perfect parenting. Aim to stay connected, and repair reliably when you rupture.</p>
+  ${extraNote}`,
+  enter() { wheelState({ view: 'inside', yaw: 0, colored: 1, walkItems: 'wide' }); lookAt(SEG[4].c); ST.hiSeg = 4; ST.spoke = 'family'; },
+  bind() {
+    toggleCards($('#ps'), $('#pbx'), PSS, (i) => { ST.glow = (i + 1) / 4; dirty(); });
+    quiz($('#q'), 'Stress made you snap at your child. What does the Wheel help you do next?', [
+      ['Pretend it didn’t happen', 'Children feel it. Repair is what teaches them things can be mended. Try again.'],
+      ['Recenter in your hub, then go back and repair', 'Yes. And living from your hub helps your child learn to live from theirs.', true],
+      ['Promise yourself you’ll never snap again', 'There’s no perfect parenting. What matters is reliable repair. Try again.']]);
+  } });
+
+S.push(stopScreen(4, 'Every one of those moments was a point on the rim, and none of them was all of you.',
+  () => { wheelState({ view: 'above', colored: 1, walkItems: 'wide' }); }));
+
+/* ================= Part 5: your rim, back to 1:30, and the wrap-up ================= */
+
 /* Extra: your own rim, right now. Nothing is saved. */
-S.push({ id: 'yours', name: 'Extra: your rim', next: 'Wrap up', gate: false,
-  html: () => `<h2>Extra: Your rim, right now</h2>
+S.push({ id: 'yours', part: 5, name: 'Extra: your rim', next: 'Back to 1:30', gate: false,
+  html: () => `${ptag(5)}<p class="layer">Extra</p><h2>Extra: your rim, right now</h2>
   <p class="key">What’s on your rim at this moment? Add up to four things, put each on its part, and have it.</p>
   <div class="try" id="my"><label for="myT"><b>Something on your rim</b></label>
    <input class="mine" id="myT" maxlength="32" autocomplete="off" placeholder="For example: tired eyes">
    <p class="small" style="margin:10px 0 6px">Which part of the rim?</p><div class="segs" id="ms"></div>
    <p class="fb" id="mfb" role="status"></p><ol class="mylist" id="ml"></ol></div>
-  <p class="small">Nothing you type is saved or sent anywhere. It’s gone when you leave this page.</p>`,
+  <p class="small">Nothing you type is saved or sent anywhere. It’s gone when you leave this page.</p>
+  ${extraNote}`,
   enter() { wheelState({ view: 'above', colored: 1, walkItems: 'wide' }); },
   leave() { ST.extra = ST.extra.filter((e) => !e.mine); },
   bind() {
@@ -1167,42 +1474,61 @@ S.push({ id: 'yours', name: 'Extra: your rim', next: 'Wrap up', gate: false,
       if (n >= 4) { fb.textContent = 'That’s four. Plenty for one rim.'; return; }
       n++; addExtra({ id: 'mine' + n, seg: s, t, mine: true });
       ml.insertAdjacentHTML('beforeend', `<li>“${esc(t)}” is on your rim: part ${s}, ${SEG[s].name.toLowerCase()}. You have it. It isn’t all of you.</li>`);
-      fb.textContent = ''; inp.value = ''; done.yours = true; gate(); reveal(ml);
+      fb.textContent = ''; inp.value = ''; reveal(ml);
     });
   } });
 
-/* The end, and the bridge */
+/* Back to 1:30, and say it in your own words (PG-0760..0763) */
 const BACK = [
   'You chose to replay lunch one more time. That’s getting lost in one point on the rim, a memory, like a cork bobbing on the surface. The hub was there the whole time.',
   'You chose your phone. That aims your spoke at something new, but the feelings from lunch are still on your rim, waiting.',
   'You chose to stop and notice what’s here. That’s the move this chapter is about: the birds, a tight jaw, the replay and the sadness, each a point on the rim, seen from the hub.'
 ];
-S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
-  html: () => `<h2>Now you know where to stand</h2>
-  <div class="aha"><b>Back to 1:30</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}The birds were singing the whole walk. And the hub was there the whole time, too.</p></div>
-  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: what’s the difference between the hub and the rim?</p>
+S.push({ id: 'sayit', part: 5, name: 'Back to 1:30', next: 'This week', gate: false,
+  html: () => `${ptag(5)}<h2>Back to 1:30</h2>
+  <div class="aha"><b>Now you know where to stand</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}The birds were singing the whole walk. And the hub was there the whole time, too.</p></div>
+  <div class="try"><b>Say it in your own words</b><p>In one or two lines: what’s the difference between the hub and the rim?</p>
    <textarea class="say" id="say" aria-label="Your answer"></textarea>
    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
-   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
-  <ul class="take">
-   <li>The hub is the knowing. The rim is everything you can know, in four parts: senses, body, mental activities, connection. Attention is the spoke.</li>
-   <li>Mindsight is seeing your own mind and other people’s, and moving both toward integration.</li>
-   <li>Openness, observation and objectivity steady the lens.</li>
-   <li>A feeling is a point on the rim: you can have sadness without being sad. The hub feels like COAL: curiosity, openness, acceptance and love.</li></ul>
-  <div class="aha"><b>Your challenge this week</b><p>Once a day, take a short spin around the rim: senses, body, mind, connection, and back to the hub. When a big feeling comes, try “I have…” instead of “I am…”. And when you need it, do what that student did: ask for a minute to get back into your hub.</p></div>
-  ${spinCard('sp2')}
-  <p class="bridge">The hub feels open. So why do some moods hang on for hours?</p>
-  <div class="go2"><a class="btn" href="07-plane.html" data-turn="next" data-num="7" data-title="The Plane of Possibility">Next: Chapter 7 ${ARROW}</a></div>
-  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch6" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
-  enter() { wheelState({ view: 'inside', yaw: 0, colored: 1, walkItems: 'wide' }); lookAt(0); },
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>`,
+  enter() { wheelState({ view: 'inside', yaw: 0, colored: 1, walkItems: 'wide' }); lookAt(itemAngle(byId('birds'))); ST.spoke = 'birds'; },
   bind() {
-    bindSpin('sp2');
-    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: the hub is the knowing, awareness itself. The rim is the known: anything you can be aware of, from your senses and body to your thoughts, feelings and connections. Attention is the spoke that links them. How close was yours?'; };
-    $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); };
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: the hub is the knowing, awareness itself. The rim is the known: anything you can be aware of, from your senses and body to your thoughts, feelings and connections. Attention is the spoke that links them. How close was yours?'; reveal($('#cFb')); };
   } });
 
-/* ---------- moving between screens ---------- */
+/* This week (unchanged; the closing page's plan and Resources' Week 7 use it) */
+S.push({ id: 'week', part: 5, name: 'This week', next: 'Wrap-up', gate: false,
+  html: () => `${ptag(5)}<h2>This week: spin, and have it</h2>
+  <p class="key">A short spin a day keeps the hub close.</p>
+  <div class="aha"><b>Your challenge this week</b><p>Once a day, take a short spin around the rim: senses, body, mind, connection, and back to the hub. When a big feeling comes, try “I have…” instead of “I am…”. And when you need it, do what that student did: ask for a minute to get back into your hub.</p></div>
+  ${spinCard('sp2')}`,
+  enter() { wheelState({ view: 'above', colored: 1, walkItems: 'wide' }); },
+  bind() { bindSpin('sp2'); } });
+
+/* The wrap-up: the three layers, back to integration, the bridge (PG-0760; BS-0165; BS-0156; MT-0390) */
+S.push({ id: 'end', part: 5, name: 'Wrap-up', next: null, gate: false,
+  html: () => `${ptag(5)}<h2>The wheel, in three layers</h2>
+  ${layer(1)}<p class="gist">Your awareness is like a wheel: from its hub you can notice anything on its rim, so you can say “I have sadness,” not “I am sad.”</p>
+  ${layer(2)}<div class="shape"><p>The hub is the knowing. The rim is everything you can know. A spoke is your attention, and you choose where it goes.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>The rim has four parts: senses, body, mental activities, connection.</li>
+   <li>Mindsight is seeing your own mind and other people’s; openness, observation and objectivity steady the lens.</li>
+   <li>A feeling is a point on the rim: you can have sadness without being sad. The hub feels like COAL: curiosity, openness, acceptance and love.</li></ul>
+  <p><b>Back to integration.</b> Mindsight is seeing minds: your own, other people’s, and moving both toward integration.</p>
+  <p class="bridge">The hub feels open. So why do some moods hang on for hours?</p>
+  <div class="stop">
+   ${ptag(5, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="07-plane.html" data-turn="next" data-num="7" data-title="The Plane of Possibility">Next: Chapter 7 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch6" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { wheelState({ view: 'inside', yaw: 0, colored: 1, walkItems: 'wide' }); lookAt(0); BK && BK.finish(5); },
+  bind() { $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); }; } });
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
 dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; S.forEach((s, i) => { if (PART_START[s.part] === undefined) PART_START[s.part] = i; });
+let partNow = 0;
 function pass() { done[S[cur].id] = true; gate(); }
 function gate() {
   const s = S[cur], ok = done[s.id] || !s.gate;
@@ -1214,7 +1540,8 @@ function go(i) {
   const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap(); stopVoice(); spinT.forEach(clearTimeout); spinT = [];
   HOLD.done = null; HOLD.on = false; storm = null; morphing = false;
   cur = i; const s = S[i];
-  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); dirty();
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, PARTS); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
   [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
   $('#stripName').textContent = s.name;
   inner.scrollTop = 0;
@@ -1240,9 +1567,19 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
-/* ---------- start ---------- */
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
 sceneEl.classList.add('no3d');
-go(0); placeOverlays(); requestAnimationFrame(loop);
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4, 5].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
+}
+placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(placeOverlays).observe(sceneEl);
 start3D().then((ok) => {
   if (ok) { sceneEl.classList.remove('no3d'); X.layout(); if (X.snap) X.snap(); }

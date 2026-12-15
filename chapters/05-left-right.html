@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 5: Left and Right</title>
-<meta name="claude:search" content="Chapter 5 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Left and Right, Connect and Redirect. At 12:30 your partner gets louder the more calmly you explain. Two see-through people sit at a lunch table, each brain in two halves; you can lift a brain out, turn it and pull the halves apart to see the bridge of fibers between them, and a switch flips between watching from above and sitting in your partner's chair. Words fly left to left as cards; tone, face and touch travel right to right as a warm wave; the two channels cross. Four steps: the two modes; the two channels, with a text-message switch and the double message of 'I'm fine' said with a sad face; connect with the right before you redirect with the left (soothe before you solve), with the hand-holding study; and feelings live on both sides, with a swimmer who goes in circles with one arm. Then a challenge with five moments from Siegel's books: pick the connect move, then the redirect move.">
+<meta name="claude:search" content="Chapter 5 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: Left and Right, Connect and Redirect. At 12:30 your partner gets louder the more calmly you explain. Two see-through people sit at a lunch table, each brain in two halves; you can lift a brain out, turn it and pull the halves apart to see the bridge of fibers between them, and a switch flips between watching from above and sitting in your partner's chair. Taught in three layers: the gist (two halves that know the world differently; connect with the right first, then redirect with the left), the shape (left and right, the bridge, two channels) and five steps: two ways of knowing (the four L's; two streams underneath in Go deeper), two channels at once with the seven signals, connect then redirect, give it time (limits still hold; the hand-holding study), and don't oversell it (the swimmer). Extras: two experiments (texting, a double message), cut the bridge (the split-brain studies and the four kinds of evidence), say it two ways (paced), and which side for which feeling (competing ideas). A five-moment challenge, back to 12:30, say it in your own words, and a weekly challenge.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
 <style>
@@ -17,14 +17,14 @@
 .scene .lab.big{font:700 15px/1.2 var(--hf)}
 .scene .lab.job{font:400 14px/1.2 var(--tf);border-width:1px}
 .scene .lab.q{font:700 22px/1 var(--hf);padding:4px 12px;border-color:var(--clay);color:var(--claytext)}
-.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
 .ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
 .ico svg{width:20px;height:20px}
-.vsw{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:3px;gap:2px}
-.vsw button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:0 12px;min-height:38px;font:700 14px var(--tf);color:var(--head);cursor:pointer;white-space:nowrap}
+.vsw{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:0;gap:2px}
+.vsw button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:999px;padding:0 12px;min-height:44px;font:700 14px var(--tf);color:var(--head);cursor:pointer;white-space:nowrap}
 .vsw button svg{width:18px;height:18px;flex:none}
 .vsw button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
-@media(max-width:420px){.vsw button{padding:0 9px;font-size:13px}}
+@media(max-width:420px){.vsw button{padding:0 9px;font-size:14px}}
 .cap{position:absolute;z-index:3;margin:0;max-width:min(420px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
 .cap.show{opacity:1;transform:none}
 .cap.clay{border-color:var(--clay)}
@@ -55,21 +55,15 @@
 .checks li::before{content:"";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px var(--line);font:700 13px/1 var(--tf);color:#F6F1E7}
 .checks li.ok{color:var(--ink)}
 .checks li.ok::before{content:"✓";background:var(--band);box-shadow:none}
-.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
-.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:40px;font:700 15px var(--tf);color:var(--head);cursor:pointer}
+.seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:0;margin:2px 0 10px}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:44px;font:700 15px var(--tf);color:var(--head);cursor:pointer}
 .seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.srow:last-of-type{border-bottom:0}
-.srow .pair{display:flex;gap:6px}
-.srow .opt{min-height:44px;width:auto;padding:6px 14px;font-weight:700}
-.srow.done span.s{color:var(--head);font-weight:700}
-@media(max-width:420px){.srow{grid-template-columns:minmax(0,1fr)}}
 /* moves you can send: right channel (connect) in clay, left channel (redirect) in green */
 .moves{display:grid;gap:8px;margin:6px 0 4px}
 .moves .lbl{font:700 14px/1.2 var(--tf);color:var(--soft);margin:6px 0 0}
 .mv{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;text-align:left;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 16px/1.3 var(--tf);cursor:pointer}
 .mv:hover{border-color:var(--head)}
-.mv .tag{flex:none;font:700 12px/1 var(--tf);padding:5px 8px;border-radius:999px;color:#F6F1E7;background:var(--band)}
+.mv .tag{flex:none;font:700 14px/1 var(--tf);padding:5px 8px;border-radius:999px;color:#F6F1E7;background:var(--band)}
 .mv.r .tag{background:var(--clay)}
 .mv.r:hover{border-color:var(--clay)}
 .mv[disabled]{opacity:.5;cursor:default}
@@ -96,7 +90,61 @@
 .go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){.cap{transition:none}}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
+.inner{font-variant-numeric:lining-nums}
+.stagebox{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:14px 0}
+.stagebox b{display:block;font:700 19px/1.25 var(--hf);color:var(--head);margin-bottom:4px}
+.stagebox p{margin:0!important}
+
+.foot #back{min-width:44px;min-height:44px}
+/* lesson pieces shared with Chapters 1, 2 and 7 to 11 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.deep li b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ul{margin:0 0 10px;padding-left:20px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.f{color:var(--head)}.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.aha .stamp{margin:0 0 6px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.toggles button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.toggles button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.toggles button[disabled]{opacity:.5;cursor:default}
+/* paced try-its (Chapter 9's lemon is the model) */
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}.stamp{transform:none}}
 </style>
 </head>
 <body class="lesson full">
@@ -113,7 +161,30 @@
   <div class="fp" id="fp" aria-hidden="true"><svg id="fpSvg" preserveAspectRatio="none"></svg></div>
   <div class="hud" id="hud" aria-hidden="true"><small>Their two halves</small><svg viewBox="0 0 100 60"><path id="hudL" d="M49 4C24 4 8 16 8 31C8 47 22 56 49 56Z" stroke="#1E4D47" stroke-width="2.5"/><path id="hudR" d="M51 4C76 4 92 16 92 31C92 47 78 56 51 56Z" stroke="#1E4D47" stroke-width="2.5"/><text x="30" y="36" font-size="14" font-weight="700" fill="#1B2422" text-anchor="middle">L</text><text x="70" y="36" font-size="14" font-weight="700" fill="#1B2422" text-anchor="middle">R</text></svg></div>
   <div class="flat" id="flat"></div>
-  <div class="tools"><div class="vsw" id="vsw" role="group" aria-label="Where you watch from"><button type="button" id="vAbove" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Above</button><button type="button" id="vChair" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v10h10M7 13v8M17 13v8M7 9h9"/></svg>Their chair</button></div><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <div class="tools"><div class="vsw" id="vsw" role="group" aria-label="Where you watch from"><button type="button" id="vAbove" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Above</button><button type="button" id="vChair" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v10h10M7 13v8M17 13v8M7 9h9"/></svg>Their chair</button></div><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Left and right sides</dt><dd>The brain’s two halves, also called hemispheres. The left works in words, logic and order; the right reads faces, tone, feelings, the body and the whole picture.</dd>
+      <dt>Hemispheres</dt><dd>The brain’s two halves, left and right.</dd>
+      <dt>The four L’s</dt><dd>The left side’s specialties: language, logic, linear (step by step) and literal, plus making lists.</dd>
+      <dt>Corpus callosum</dt><dd>From Chapter 1: the bridge of fibers between the brain’s left and right halves.</dd>
+      <dt>Two channels</dt><dd>Two ways people reach each other at once: words, left side to left side, and signals beyond words, right side to right side.</dd>
+      <dt>Signals beyond words</dt><dd>Also called nonverbal signals: eye contact, facial expression, tone of voice, posture, gestures and touch, timing and intensity.</dd>
+      <dt>Double message</dt><dd>Words and face that disagree, like “I’m fine” said with a sad face. The listener is left trying to make the two fit.</dd>
+      <dt>Connect and redirect</dt><dd>Connect first on the right channel, with touch, tone, face and empathy, so the person feels felt. Then redirect on the left: words, plans and limits. Soothe before you solve.</dd>
+      <dt>Feeling felt</dt><dd>From Chapter 10: the sense that someone has taken you into their mind: you feel close, heard or seen.</dd>
+      <dt>Flood and desert</dt><dd>One side working alone. Right without left is a flood of feelings and images, near the chaos bank; left without right is an emotional desert, near the rigidity bank.</dd>
+      <dt>Split brain</dt><dd>When the bridge between the halves has been cut, as some people with epilepsy had done to control seizures. Studying them showed what each half does on its own.</dd>
+      <dt>Dichotomania</dt><dd>Stretching left and right findings far past the evidence, like calling whole people or cultures “left-brained”. Both halves usually take part in most of what you do.</dd>
+      <dt>Two streams</dt><dd>Tucker, Luu and Pribram’s proposal: two streams of information run between the deep brain and the front of the cortex, one leading on the right (the body, the setting, what’s new), one on the left (details).</dd>
+      <dt>Approach and withdraw</dt><dd>Moving toward something, or pulling back from it. At the front of the brain, approach goes more with the left side, pulling back with the right.</dd>
+      <dt>Valence</dt><dd>Whether a feeling is pleasant or unpleasant.</dd>
+      <dt>Window of tolerance</dt><dd>From Chapter 4: the zone where you can feel things and still think clearly. Above it is chaos; below it is rigidity, where you shut down.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: different parts kept different and linked, so they work together as a whole. Siegel sees it as the heart of a healthy mind.</dd>
+      <dt>Proposal</dt><dd>From Chapter 0: an idea Siegel puts forward from the research, his clinical work and reasoning across fields, for others to test.</dd>
+    </dl>
+  </div>
   <p class="cap" id="cap" aria-live="polite"></p>
   <p class="hint" id="hint">Drag to turn the view. Switch seats at the top.</p>
   <aside class="panel" id="panel" aria-label="Lesson">
@@ -128,9 +199,14 @@
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 5: Left and Right =================
-   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept
+   is the reader's place in the book (book.js, on this device). Every fact on this page is listed, with its book
+   and entry code, on the book's Sources page (sources.html#ch5); the codes in these comments are only for that.
+   Full redo, 2026-12-14 (review Fix 8): three layers, four parts, Starting here?, Words, paced try-its, extras.
+   The lunch table, the two-halves brain, the channels, their chair, the swimmer and the 12:30 scene are kept.
    The books describe states, not amounts: a right side that is flooded or settled, a channel that is
    open or blocked, a gap that widens. So the model shows those few states and no meters or scales. */
 const $ = (s, r = document) => r.querySelector(s);
@@ -145,7 +221,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ST = {
   view: 'above', station: 'table', lanes: 0, text: 0, flood: 0, excited: 0, gap: 0, hand: 0, loud: 0,
   yFace: 'calm', pFace: 'calm', lift: null, split: 0, show: null, open: true, pSize: 1, pLabel: 'Your partner',
-  swim: 'none', dbl: null, q: 0, dimR: 0
+  swim: 'none', dbl: null, q: 0, dimR: 0, cut: 0, faceTo: null, quiet: 0
 };
 /* smoothed copies the 3D eases toward */
 const SM = { lanes: 0, text: 0, flood: 0, excited: 0, gap: 0, hand: 0, split: 0, lift: 0, litL: 0, litR: 0, pSize: 1, dimR: 0, q: 0 };
@@ -178,16 +254,19 @@ function visibleRect() {
   if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(120, top) }; }
   const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(160, W - left), h: H };
 }
+const toolsBottom = () => { const t = $('.tools'); if (!t) return 56; const r = t.getBoundingClientRect(), s = sceneEl.getBoundingClientRect(); return r.bottom - s.top; };
 function placeOverlays() {
-  const v = visibleRect(), hint = $('#hint');
+  const v = visibleRect(), hint = $('#hint'), gl = $('#gloss');
+  gl.style.top = (toolsBottom() + 8) + 'px'; gl.style.maxHeight = Math.max(160, (phone() ? v.h : sceneEl.clientHeight) - toolsBottom() - 20) + 'px';
+  if (!phone()) gl.style.width = `min(360px, ${Math.max(220, sceneEl.clientWidth - v.x - 24)}px)`; else gl.style.width = '';
   capEl.style.left = (v.x + 12) + 'px'; capEl.style.maxWidth = Math.min(420, v.w - 24) + 'px';
   /* on a phone the picture is short, so captions sit at its foot instead of over the people's heads */
-  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = (v.y + 64) + 'px'; }
+  if (phone()) { capEl.style.top = 'auto'; capEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 10) + 'px'; } else { capEl.style.bottom = 'auto'; capEl.style.top = Math.max(v.y + 64, toolsBottom() + 8) + 'px'; }
   hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 30) + 'px';
   Object.assign(flat.style, { inset: 'auto', left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
   Object.assign(fpEl.style, { left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
   hudEl.style.left = (v.x + 12) + 'px';
-  if (phone()) { hudEl.style.bottom = 'auto'; hudEl.style.top = (v.y + 62) + 'px'; } else { hudEl.style.top = 'auto'; hudEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 12) + 'px'; }
+  if (phone()) { hudEl.style.bottom = 'auto'; hudEl.style.top = Math.max(v.y + 62, toolsBottom() + 8) + 'px'; } else { hudEl.style.top = 'auto'; hudEl.style.bottom = (sceneEl.clientHeight - (v.y + v.h) + 12) + 'px'; }
   drawFrame(v.w, v.h);
 }
 /* the jagged clay frame you see from their chair while their right side is flooded */
@@ -232,9 +311,11 @@ function drawFlat() {
     let s = `<text x="180" y="24" font-size="14" font-weight="700" fill="${HEX.green}" text-anchor="middle">Your brain, seen from above and behind</text>`;
     s += `<path class="fhalf" data-h="L" d="M${176 - g} 60C${110 - g} 60 ${92 - g} 110 ${92 - g} 150C${92 - g} 200 ${116 - g} 250 ${176 - g} 250Z" fill="${lc}" stroke="${HEX.green}" stroke-width="2.5"/>`;
     s += `<path class="fhalf" data-h="R" d="M${184 + g} 60C${250 + g} 60 ${268 + g} 110 ${268 + g} 150C${268 + g} 200 ${244 + g} 250 ${184 + g} 250Z" fill="${rc}" stroke="${HEX.green}" stroke-width="2.5"/>`;
-    if (g > 2) for (let k = 0; k < 9; k++) s += `<line x1="${176 - g}" y1="${110 + k * 9}" x2="${184 + g}" y2="${110 + k * 9}" stroke="${HEX.green}" stroke-width="2"/>`;
+    if (g > 2 && !ST.cut) for (let k = 0; k < 9; k++) s += `<line x1="${176 - g}" y1="${110 + k * 9}" x2="${184 + g}" y2="${110 + k * 9}" stroke="${HEX.green}" stroke-width="2"/>`;
     s += `<text x="${134 - g}" y="158" font-size="15" font-weight="700" fill="${HEX.ink}" text-anchor="middle">Left</text><text x="${226 + g}" y="158" font-size="15" font-weight="700" fill="${HEX.ink}" text-anchor="middle">Right</text>`;
     s += `<text x="180" y="282" font-size="12" fill="${HEX.soft}" text-anchor="middle">Front of the head is at the top. Tap a half.</text>`;
+    if (ST.cut) s += `<text x="180" y="52" font-size="12" font-weight="700" fill="${HEX.clay}" text-anchor="middle">Bridge cut</text>`;
+    if (ST.faceTo) { const fx = ST.faceTo === 'L' ? 46 - g * 0.4 : 314 + g * 0.4; s += `<circle cx="${fx}" cy="96" r="22" fill="${HEX.cream}" stroke="${HEX.clay}" stroke-width="3"/><circle cx="${fx - 8}" cy="90" r="3" fill="#A54A2A"/><circle cx="${fx + 8}" cy="90" r="3" fill="#A54A2A"/><path d="M${fx - 9} 102 Q${fx} 110 ${fx + 9} 102" fill="none" stroke="#A54A2A" stroke-width="3" stroke-linecap="round"/>`; }
     fsvg.setAttribute('viewBox', '0 0 360 300'); fsvg.innerHTML = s;
     return;
   }
@@ -495,6 +576,7 @@ async function start3D() {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; signTex[kind] = t; return t;
   }
   const qSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: sign('q'), depthTest: false, transparent: true })); qSprite.scale.setScalar(0.2); qSprite.visible = false; qSprite.renderOrder = 9; scene.add(qSprite);
+  const fSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: sign('face'), depthTest: false, transparent: true })); fSprite.scale.setScalar(0.24); fSprite.visible = false; fSprite.renderOrder = 9; scene.add(fSprite);
 
   /* ---------- the two channels ---------- */
   const laneMat = (col, dash) => new THREE.ShaderMaterial({
@@ -582,7 +664,8 @@ async function start3D() {
     R: ['Faces', 'Tone of voice', 'Feelings', 'The body', 'The whole picture', 'Your life’s memories']
   };
   function drawLabels(vr) {
-    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [];
+    cam.updateMatrixWorld();
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, L = [], top = Math.max(vr.y + 56, toolsBottom() + 6);
     if (ST.station === 'table') {
       const yh = you.head.getWorldPosition(new THREE.Vector3()), th = them.head.getWorldPosition(new THREE.Vector3());
       if (ST.lift) { /* the brain has the stage */ }
@@ -601,8 +684,8 @@ async function start3D() {
       if (ST.lift) {
         const P = ST.lift === 'you' ? you : them, a = hp(P, 'L'), b = hp(P, 'R');
         L.push(['bl', a.x, a.y + 0.42, a.z, 'Left side', 'big']); L.push(['br', b.x, b.y + 0.42, b.z, 'Right side', 'big clay']);
-        if (SM.split > 0.4) { const c = P.brain.cc.getWorldPosition(new THREE.Vector3()); L.push(['cc', c.x, c.y - 0.3, c.z, 'The bridge between them', '']); }
-        if (ST.show) {
+        if (SM.split > 0.4) { const c = P.brain.cc.getWorldPosition(new THREE.Vector3()); L.push(['cc', c.x, c.y - 0.3, c.z, ST.cut ? 'The bridge, cut' : 'The bridge between them', ST.cut ? 'clay' : '']); }
+        if (ST.show && !ST.quiet && !ST.faceTo) {
           const P2 = ST.show === 'L' ? a : b, list = JOBS[ST.show];
           const c = P.brain.g.getWorldPosition(new THREE.Vector3()), o = P2.clone().sub(c); o.y = 0; o.normalize();
           list.forEach((t, i) => { const v = (i / (list.length - 1) - 0.5) * 2; L.push(['j' + i, P2.x + o.x * (0.62 - 0.12 * v * v), P2.y - v * 0.42, P2.z + o.z * (0.62 - 0.12 * v * v), t, 'job' + (ST.show === 'R' ? ' clay' : '')]); });
@@ -616,15 +699,16 @@ async function start3D() {
       wp.set(x, y, z).project(cam); if (wp.z > 1 || wp.z < -1) { e.style.display = 'none'; continue; }
       e.style.display = 'block';
       const sx = (wp.x + 1) / 2 * W, sy = (1 - wp.y) / 2 * H, w = e.offsetWidth, hgt = e.offsetHeight || 26;
-      const px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, sx - w / 2))); let py = Math.round(Math.min(vr.y + vr.h - 34, Math.max(vr.y + 56, sy - hgt / 2)));
+      const px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, sx - w / 2))); let py = Math.round(Math.min(vr.y + vr.h - 34, Math.max(top, sy - hgt / 2)));
       for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && py < r.y + r.h + 3 && py + hgt + 3 > r.y) py = r.y + r.h + 4;
+      if (py + hgt > vr.y + vr.h - 2) { e.style.display = 'none'; continue; }
       placed.push({ x: px, y: py, w, h: hgt }); e.style.transform = `translate(${px}px,${py}px)`;
     }
   }
 
   /* ---------- camera views and the part of the screen the panel leaves free ---------- */
   const LIFT = new THREE.Vector3(0, 2.2, 0.05);
-  const frameRect = () => { const v = visibleRect(); const top = phone() ? 52 : 60, bot = phone() ? 28 : 40; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top - bot) }; };
+  const frameRect = () => { const v = visibleRect(); const top = phone() ? Math.max(52, toolsBottom() + 4 - v.y) : 60, bot = phone() ? 28 : 40; return { x: v.x, y: v.y + top, w: v.w, h: Math.max(100, v.h - top - bot) }; };
   function dist(sx, sy) { const vr = frameRect(), H = Math.max(1, sceneEl.clientHeight), tf = Math.tan(cam.fov * Math.PI / 360); return Math.max(sy * H / (vr.h * tf), sx * H / (vr.w * tf)); }
   let mode = 'above';
   function goal() {
@@ -647,6 +731,12 @@ async function start3D() {
     if (now || RM) { cam.position.copy(p); ctl.target.copy(t); cam.fov = fovGoal; fit(); camGoal = tgtGoal = null; ctl.update(); } else { camGoal = p; tgtGoal = t; }
   };
   X.reset = () => X.view();
+  X.spin = () => {
+    if (mode === 'chair') return;
+    const off = cam.position.clone().sub(ctl.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2);
+    camGoal = ctl.target.clone().add(off); tgtGoal = ctl.target.clone(); X.turned = true;
+    if (RM) { cam.position.copy(camGoal); camGoal = tgtGoal = null; ctl.update(); }
+  };
   function fit() {
     const W = sceneEl.clientWidth, H = sceneEl.clientHeight; if (!W || !H) return;
     R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(W, H, false);
@@ -718,7 +808,7 @@ async function start3D() {
       b.g.position.copy(home).lerp(LIFT, f); b.g.quaternion.copy(q);
       b.g.scale.setScalar((0.4 + (1.2 - 0.4) * f) * (P === them ? s : 1));
       const sp = lifted ? SM.split : 0; b.L.h.position.x = sp * 0.3; b.R.h.position.x = -sp * 0.3;
-      b.cc.visible = sp > 0.02; b.cc.scale.x = Math.max(0.001, 2 * OFF + sp * 0.6);
+      b.cc.visible = sp > 0.02 && !ST.cut; b.cc.scale.x = Math.max(0.001, 2 * OFF + sp * 0.6);
       b.g.visible = table && !(chairView && P === them);
       /* colors */
       const shownDim = (h) => lifted && ST.show && ST.show !== h;
@@ -744,6 +834,8 @@ async function start3D() {
       r.material.opacity = (1 - u) * 0.9; r.visible = table && !chairView;
     }
     if (RM && ST.loud && table && !chairView) { const r = rings[0]; r.visible = true; r.position.copy(mouthW).addScaledVector(toYou, 0.2 * s); r.scale.setScalar(0.12 * s); r.lookAt(r.position.clone().add(toYou)); r.material.opacity = 0.9; }
+    fSprite.visible = table && !!ST.faceTo && !!ST.lift;
+    if (fSprite.visible) { const P = ST.lift === 'you' ? you : them, p = hp(P, ST.faceTo), c = P.brain.g.getWorldPosition(new THREE.Vector3()), o = p.clone().sub(c); o.y = 0; o.normalize(); fSprite.position.copy(p).addScaledVector(o, 0.2).add(new THREE.Vector3(0, 0.62, 0)); }
     qSprite.visible = table && SM.q > 0.5 && !chairView; qSprite.position.copy(them.head.getWorldPosition(new THREE.Vector3())).add(new THREE.Vector3(-0.42 * s, 0.22 * s, 0));
 
     /* the channels */
@@ -829,21 +921,35 @@ async function start3D() {
 
 /* ================= the lesson ================= */
 const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
 const done = {};
 let sceneChoice = -1; /* what the reader chose at 12:30; kept only while the page is open */
 const SAID = ['Explain it again, more slowly', 'Stop talking, and reach for their hand', '“You’re overreacting.”'];
 let cur = 0, timers = [], onViewChange = null;
-function later(fn, ms) { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; }
+const later = (fn, ms) => { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; };
+const hold = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };   /* reading pauses: kept with reduced motion */
 const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const PARTS = 4;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${PARTS}${fin ? ', finished' : ''}</p>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
 
 /* setting the scene */
 function calm() {
-  Object.assign(ST, { station: 'table', lanes: 0, text: 0, flood: 0, excited: 0, gap: 0, hand: 0, loud: 0, yFace: 'calm', pFace: 'calm', lift: null, split: 0, show: null, open: true, pSize: 1, pLabel: 'Your partner', swim: 'none', dbl: null, q: 0, dimR: 0 });
+  Object.assign(ST, { station: 'table', lanes: 0, text: 0, flood: 0, excited: 0, gap: 0, hand: 0, loud: 0, yFace: 'calm', pFace: 'calm', lift: null, split: 0, show: null, open: true, pSize: 1, pLabel: 'Your partner', swim: 'none', dbl: null, q: 0, dimR: 0, cut: 0, faceTo: null, quiet: 0 });
   X.clear(); X.onPick = null; onViewChange = null; X.view(); setTools(); drawFlat();
 }
 function storm() { Object.assign(ST, { flood: 1, open: false, loud: 1, pFace: 'loud' }); drawFlat(); }
 function settle() { Object.assign(ST, { flood: 0, open: true, loud: 0, pFace: 'soft', gap: 0 }); drawFlat(); }
+/* your brain lifted out over the table, halves pulled apart */
+function liftMine(split = 1) { Object.assign(ST, { lift: 'you', split, station: X.ready ? 'table' : 'brain' }); X.view(); setTools(); drawFlat(); }
 
 /* where you watch from: above the table, or in their chair */
 const vA = $('#vAbove'), vC = $('#vChair');
@@ -852,6 +958,11 @@ vA.onclick = () => setView('above'); vC.onclick = () => setView('chair');
 function setTools() { $('#vsw').hidden = !(ST.station === 'table' && !ST.lift); }
 $('#reset').onclick = () => X.reset();
 
+/* ---------- the Words card ---------- */
+const gloss = $('#gloss'), wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
 /* scroll the lesson panel (only the panel) so an element is in view */
 function reveal(el, top) {
   if (!el) return; const r = el.getBoundingClientRect(), p = inner.getBoundingClientRect();
@@ -859,13 +970,13 @@ function reveal(el, top) {
   if (d) inner.scrollBy({ top: d, behavior: RM ? 'auto' : 'smooth' });
 }
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
-function quiz(el, q, opts, onRight) {
+function quiz(el, q, opts, onRight, onAny) {
   el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i];
     el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    fb.textContent = o[1]; reveal(fb);
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
     if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
     else { b.classList.add('wrong'); shake(el); }
   });
@@ -881,42 +992,102 @@ function checks(ul, n, onAll) {
   const li = [...ul.children], ok = Array(n).fill(0);
   return (k) => { if (ok[k]) return; ok[k] = 1; li[k].classList.add('ok'); if (ok.every(Boolean)) onAll && onAll(); };
 }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback, onRight?] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; r[4] && r[4](); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; shake(row); }
+    reveal(fb);
+  })));
+}
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+
+/* a paced try-it: one line at a time with a pause after each (Chapter 9's lemon is the model).
+   lines: [text, ms, fn?]; fn changes the picture as its line appears. The pauses stay with reduced motion. */
+const pacedHTML = (intro, label = 'Start') => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${label}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+function paced(root, lines, onEnd) {
+  const go = $('.pgo', root), skip = $('.pskip', root), intro = $('.pin', root), box = $('.slow', root), pace = $('.pace', root), bar = $('i', pace);
+  let k = 0, running = false, lt = [];
+  const end = () => { running = false; pace.hidden = true; skip.hidden = true; onEnd && onEnd(); };
+  const line = () => {
+    if (k >= lines.length) { end(); return; }
+    const [t, ms, fn] = lines[k++];
+    box.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.textContent = t; box.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(pace.hidden ? e : pace);
+    fn && fn();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    lt.push(hold(line, ms));
+  };
+  go.onclick = () => { if (running) return; running = true; k = 0; box.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; pace.hidden = false; line(); };
+  skip.onclick = () => { lt.forEach(clearTimeout); lt = []; box.innerHTML = ''; lines.forEach(([t, , fn]) => { const e = document.createElement('p'); e.className = 'in'; e.textContent = t; box.append(e); fn && fn(); }); end(); };
+}
+/* a stop screen: the last screen of a part (style.css: .stop); st() sets the picture */
+const stopScreen = (n, recap, st) => ({ id: 'stop' + n, part: n, name: 'Stop here?', next: null, gate: false, stop: n,
+  html: () => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   ${MARK}
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { st(); BK && BK.finish(n, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
 
 /* ---------- the screens ---------- */
 const S = [];
 
-/* Quick check on Chapter 4 */
-S.push({ id: 'check', name: 'Quick check', next: 'Lunch', gate: true,
-  html: () => `<h2>Quick check: Chapter 4</h2>
+/* ================= Part 1: 12:30, the gist and the shape ================= */
+
+/* Quick check on Chapter 4 (DM-1663, PG-0968); Starting here? (Chapters 1 and 4) */
+S.push({ id: 'check', part: 1, name: 'Quick check', next: 'Lunch', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check: Chapter 4</h2>
   <p class="key">Before lunch, one question on the window.</p>
-  <div class="try" id="q"></div>
-  <p><a class="link" href="04-window.html" data-turn="prev" data-num="4" data-title="The Window of Tolerance">Back to Chapter 4</a></p>`,
+  <div class="newhere"><b>Starting here? Four things you need</b>
+   <p><b>The day so far.</b> A rushed weekday. On the school run you shouted at another driver; at 9:05 you couldn’t answer an easy question; by 11:00 you felt flat. Now it’s 12:30, and you’re having lunch with your partner.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>From <a href="01-river.html" data-turn="prev" data-num="1" data-title="The River of Integration">Chapter 1</a>.</b> A healthy mind keeps its parts different and linked, so they work together. Siegel calls that integration.</p>
+   <p><b>From <a href="04-window.html" data-turn="prev" data-num="4" data-title="The Window of Tolerance">Chapter 4</a>.</b> Inside your window of tolerance you can feel things and still think clearly. Outside it, clear thinking goes offline. New words are under <b>Words</b>, at the top of the picture.</p></div>
+  <div class="try" id="q"></div>`,
   enter() { calm(); },
   bind() { quiz($('#q'), 'Someone’s ball is way above their window. What happens to their clear thinking?', [
     ['It gets sharper under pressure', 'Not quite. Above the window the mind turns chaotic. What happens to clear thinking out there?'],
     ['It goes offline', 'Yes. Outside the window, clear thinking shuts down. Hold on to that: it’s about to matter at lunch.', true],
     ['Nothing changes', 'Remember the page scattering when your ball went above the window? Something does change.']], () => pass()); } });
 
-/* The scene */
+/* The scene (written for the book), paced: each reason flies as a card and bounces (WBC-0077) */
 const LUNCH = ['We can go next week', 'It’s not a big deal', 'Here’s the plan'];
+const SCENE = [
+  ['12:30. Lunch. Your partner sits down hard.', 3800, () => { X.clear(); storm(); }],
+  ['The plans you were both looking forward to tonight just fell through.', 4600],
+  ['“It’s ruined. The whole evening is ruined.”', 4200],
+  ['You stay calm. You explain: you can go next week.', 4400, () => X.sendWords(LUNCH[0])],
+  ['It’s really not a big deal.', 3800, () => X.sendWords(LUNCH[1])],
+  ['Here’s what you’ll do instead.', 3800, () => X.sendWords(LUNCH[2])],
+  ['Every reason is a good one. And with every one, your partner only gets louder.', 5200]];
 function playLunch() { X.clear(); storm(); ST.gap = 0; LUNCH.forEach((w, i) => later(() => X.sendWords(w), 700 + i * 1100)); }
-S.push({ id: 'scene', name: '12:30', next: 'Where words fail', gate: true,
-  html: () => `<h2>12:30</h2>
-  <p>Lunch. Your partner sits down hard. The plans you were both looking forward to tonight just fell through.</p>
-  <p>“It’s ruined. The whole evening is ruined.”</p>
-  <p>You stay calm. You explain, clearly and logically. You can go next week. It’s really not a big deal. Here’s what you’ll do instead.</p>
-  <p>Every reason is a good one. And with every one, your partner only gets louder.</p>
-  <p><button type="button" class="link" id="again">Play it again</button></p>
-  <div class="try" id="q"></div>`,
-  enter() { calm(); playLunch(); },
+S.push({ id: 'scene', part: 1, name: '12:30', next: 'Where words fail', gate: true,
+  html: () => `${ptag(1)}<h2>12:30</h2>
+  <div class="try" id="sc"><b>Read it slowly</b>${pacedHTML('A short scene, one line at a time. Watch your reasons fly across the table.')}
+   <div id="sq" hidden></div>
+   <p id="ag" hidden><button type="button" class="link" id="again" style="padding-left:0">Play the reasons again</button></p></div>`,
+  enter() { calm(); },
   bind() {
+    const sq = $('#sq'), say = 'Hold on to that. You’ll come back to it near the end of the chapter.';
+    const show = () => { sq.hidden = false; $('#ag').hidden = false; reveal(sq); };
+    paced($('#sc'), SCENE, show);
     $('#again').onclick = playLunch;
-    quiz($('#q'), 'What do you do next?', SAID.map((s) => [s, 'Hold on to that. You’ll come back to it at the end of the chapter.', true]), (i) => { sceneChoice = i; pass(); });
+    quiz(sq, 'What do you do next?', SAID.map((s) => [s, say, true]), (i) => { sceneChoice = i; pass(); });
+    if (done.scene) { show(); storm(); }
   } });
 
-/* Start from what everyone knows */
-S.push({ id: 'known', name: 'Where words fail', next: 'Meet your two halves', gate: true,
-  html: () => `<h2>Where words fail</h2>
+/* Start from what everyone knows (WBC-0081, PSU-0514) */
+S.push({ id: 'known', part: 1, name: 'Where words fail', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>Where words fail</h2>
   <p class="key">Everyone knows this one: a hug can work where words fail.</p>
   <p>Think of a time someone was upset, and a hug, a hand on the shoulder, or just sitting close helped more than any good advice.</p>
   <div class="try" id="q"></div>`,
@@ -926,74 +1097,98 @@ S.push({ id: 'known', name: 'Where words fail', next: 'Meet your two halves', ga
     ['The hug went down a different channel', 'Yes. You have two ways of reaching someone, and two ways of taking things in. Your reasons went down one channel. The upset was on the other. Let’s look inside.', true],
     ['A hug just distracts people', 'The books say something more interesting. Try again.']], () => pass()); } });
 
-/* Meet the model: lift it out, turn it, pull it apart */
-S.push({ id: 'meet', name: 'Meet your two halves', next: 'Step 1', gate: true,
-  html: () => `<h2>Meet your two halves</h2>
-  <p class="key">Inside your head is a brain with two halves, a left and a right. They work very differently, almost as if each had a mind of its own.</p>
+/* Layer 1, the gist (WB2-0002, WBC-0075, WBC-0056, WBC-0077) */
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The whole chapter in one line</h2>
+  <p class="gist">Your brain has two halves that know the world in different ways. When someone is upset, connect with the right first (touch, tone, face), then redirect with the left (words, plans).</p>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); ST.lanes = 1; storm(); },
+  bind() { quiz($('#q'), 'Checkpoint: at 12:30, which side did your good reasons speak to?', [
+    ['Their left side: words and logic', 'Yes. Your reasons were words, and words go to the left. But your partner’s upset was on the right.', true],
+    ['Their right side: feelings and the body', 'That’s where the upset was. But reasons are words. Which side takes in words?'],
+    ['Neither side', 'They went somewhere. Words go to one side in particular. Try again.']], () => pass()); } });
+
+/* Layer 2, the shape: lift it out, turn it, pull it apart (WBC-0056, WBC-0063, PIO-0294; the channels: DM-1566, DM-1567) */
+S.push({ id: 'meet', part: 1, name: 'The shape', next: 'Checkpoint', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>Meet your two halves</h2>
+  <p class="key">Inside your head is a brain with two halves, called hemispheres. They work very differently, almost as if each had a mind of its own.</p>
   <div class="try"><b>Try it</b>
    <ul class="checks" id="ck"><li>Lift your brain out</li><li>Turn it around</li><li>Pull the halves apart</li></ul>
-   <div class="row"><button type="button" class="btn" id="lift">Lift it out</button><button type="button" class="btn ghost" id="split" hidden>Pull them apart</button></div>
-   <p class="small" id="turnNote" hidden>Turn it: drag on the picture.</p></div>
-  <div class="aha" id="got" hidden><b>The bridge in the middle</b><p>A bundle of fibers runs along the middle and joins the two halves. Messages crossing it let the two sides work as a team.</p></div>`,
+   <div class="row"><button type="button" class="btn ghost" id="turn" hidden>Turn it</button><button type="button" class="btn ghost" id="split" hidden>Pull them apart</button><button type="button" class="btn" id="lift">Lift it out</button></div>
+   <p class="small" id="turnNote" hidden>You can also drag on the picture to turn it.</p></div>
+  <div id="got" hidden><div class="shape"><p>Your <b>left</b> side works in words, logic and order. Your <b>right</b> side reads faces, tone, feelings and the body. A <b>bridge</b> of fibers joins them, so they can work as a team.</p><p>Between two people, two <b>channels</b> run at once: words go left to left; tone, face and touch go right to right. So when someone is upset, <b>connect</b> on the right first, then <b>redirect</b> on the left.</p></div></div>`,
   enter() { calm(); },
   bind() {
-    const mark = checks($('#ck'), 3, () => { $('#got').hidden = false; pass(); later(() => reveal($('#got')), 300); });
+    const mark = checks($('#ck'), 3, () => { got(); pass(); });
     $('#lift').onclick = () => {
-      if (ST.lift) { ST.lift = null; ST.split = 0; ST.station = 'table'; $('#lift').textContent = 'Lift it out'; $('#split').hidden = true; X.view(); setTools(); drawFlat(); return; }
-      ST.lift = 'you'; ST.station = X.ready ? 'table' : 'brain'; X.turned = false; X.view(); setTools(); drawFlat(); mark(0);
-      $('#lift').textContent = 'Put it back'; $('#split').hidden = false; $('#turnNote').hidden = !X.ready;
-      if (!X.ready) later(() => mark(1), 400);
+      if (ST.lift) { ST.lift = null; ST.split = 0; ST.station = 'table'; $('#lift').textContent = 'Lift it out'; $('#split').hidden = $('#turn').hidden = true; $('#turnNote').hidden = true; X.view(); setTools(); drawFlat(); return; }
+      liftMine(0); X.turned = false; mark(0);
+      $('#lift').textContent = 'Put it back'; $('#split').hidden = false; $('#turn').hidden = false; $('#turnNote').hidden = !X.ready;
       const poll = () => { if (X.turned) mark(1); else later(poll, 300); }; later(poll, 300);
     };
+    $('#turn').onclick = () => { if (X.spin) X.spin(); X.turned = true; mark(1); };
     $('#split').onclick = () => { ST.split = ST.split ? 0 : 1; $('#split').textContent = ST.split ? 'Push them together' : 'Pull them apart'; drawFlat(); if (ST.split) { mark(2); caption('<b>The bridge between them:</b> a bundle of fibers joining the two halves.'); } };
+    if (done.meet) { $('#ck').querySelectorAll('li').forEach((l) => l.classList.add('ok')); $('#got').hidden = false; }
   } });
 
-/* Step 1: two modes */
+/* Layer 2 checkpoint, and the stop point (WB2-0002, WBC-0081, WBC-0082) */
+S.push({ id: 'match', part: 1, name: 'Checkpoint', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2, 'checkpoint')}<h2>Connect or redirect?</h2>
+  <div class="try" id="sr"></div>
+  <div id="got" hidden><div class="soft"><p>That’s the shape of the whole chapter. Only need the gist today? <button type="button" class="link" id="jump" style="padding-left:0">Jump to the wrap-up</button></p></div></div>`,
+  enter() { calm(); ST.lanes = 1; drawFlat(); },
+  bind() {
+    sortRows($('#sr'), [
+      ['Hold their hand', 0, 'Connect: touch goes right to right.', 'Look again: is it words, or something without words?', () => X.sendRight('touch')],
+      ['“Let’s make a new plan for next week.”', 1, 'Redirect: a plan, in words, left to left.', 'Look again: it’s words and a plan.', () => X.sendWords('A new plan')],
+      ['A softer voice', 0, 'Connect: tone goes right to right.', 'Look again: is it the words, or how they sound?', () => X.sendRight('tone')],
+      ['“Here’s why it’s not a big deal.”', 1, 'Redirect: reasons, in words. They come after connecting.', 'Look again: it’s reasons, in words.', () => X.sendWords('Here’s why')]
+    ], ['Connect (right)', 'Redirect (left)'], () => { got(); pass(); $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'sayit')); });
+  } });
+
+S.push(stopScreen(1, 'Two halves, two channels. When someone is upset, connect with the right first, then redirect with the left.',
+  () => { calm(); ST.lanes = 1; ST.hand = 1; ST.yFace = 'warm'; ST.pFace = 'soft'; drawFlat(); }));
+
+/* ================= Part 2: two halves, two channels ================= */
+
+/* Step 1: two ways of knowing (WBC-0057..0060, BS-0690..0694, BS-0696, MT-0796, PIO-0160, PIO-0161, DM-1465;
+   two streams in Go deeper: DM-1434..1437) */
 const SORT = [
-  ['The words in a sentence', 'L', 'Left: words are its language.'],
-  ['The tone of a voice', 'R', 'Right: it sends and reads tone.'],
-  ['A step-by-step plan', 'L', 'Left: one thing after another.'],
-  ['The look on a face', 'R', 'Right: faces are its specialty.'],
-  ['A gut feeling', 'R', 'Right: it gets the body’s signals.'],
-  ['Taking words literally', 'L', 'Left: it reads the letter of things, not the spirit.']
+  ['A step-by-step plan', 0, 'Left: one thing after another.'],
+  ['The look on a face', 1, 'Right: faces are its specialty.'],
+  ['A gut feeling', 1, 'Right: it gets the body’s signals.'],
+  ['Taking words literally', 0, 'Left: it reads the letter of things, not the spirit.']
 ];
 const JOBTXT = { L: '<b>Left side:</b> words, logic, step by step, literal, lists.', R: '<b>Right side:</b> faces, tone of voice, feelings, the body, the whole picture, your life’s memories.' };
-S.push({ id: 's1', name: 'Step 1', next: 'Step 2', gate: true,
-  html: () => `<h2>Step 1: Two ways of knowing</h2>
+S.push({ id: 's1', part: 2, name: 'Step 1', next: 'Step 2', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 5')}<h2>Step 1: Two ways of knowing</h2>
   <p class="key">Your left side loves words, logic and order. Your right side reads the body, feelings, faces, tone and the whole picture.</p>
   <div class="try"><b>Tap a half</b><div class="seg2" id="half" role="group" aria-label="Which half"></div><p class="small">Or tap a half on the brain itself.</p><p class="fb" id="hFb" role="status"></p></div>
+  <p>The left’s specialties are sometimes called the four L’s: language, logic, linear (step by step) and literal, plus making lists.</p>
   <div class="aha"><b>I had no idea</b><p>Only your right side keeps a map of your body’s insides: your heart, lungs and gut. Signals from the body reach the right side first. That’s why people call it the “emotional” side: it’s more directly in touch with the body.</p></div>
-  <div class="try" id="sort"><b>Left or right?</b>
-   ${SORT.map((s, k) => `<div class="srow" data-k="${k}"><span class="s">${s[0]}</span><span class="pair"><button type="button" class="opt" data-a="L">Left</button><button type="button" class="opt" data-a="R">Right</button></span></div>`).join('')}
-   <p class="fb" role="status"></p></div>`,
-  enter() { calm(); ST.lift = 'you'; ST.split = 1; ST.station = X.ready ? 'table' : 'brain'; X.view(); setTools(); drawFlat(); },
+  <div class="try"><b>Left or right?</b><div id="sort"></div></div>
+  ${deeper('<p><b>Two streams underneath.</b> The researchers Tucker, Luu and Pribram describe two streams of information running between the deep brain and the front of the cortex. Both run on each side, but each one leads on one side.</p><p>The stream that leads on the right takes in the body’s state, the setting and what’s new, and looks ahead. The one that leads on the left zooms in on details and checks what you do against what you see.</p><p>This is their proposal: it may help explain why the left and right front of the brain add different things to how we steady ourselves.</p>', 'Go deeper: two streams underneath')}`,
+  enter() { calm(); liftMine(1); },
   bind() {
     const setSeg = seg($('#half'), ['Left side', 'Right side'], -1, (i) => show(i ? 'R' : 'L'));
     const show = (h) => { ST.show = h; setSeg(h === 'L' ? 0 : 1); $('#hFb').innerHTML = JOBTXT[h]; drawFlat(); };
     X.onPick = show;
-    const fb = $('#sort .fb'), got = new Set();
-    $('#sort').querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
-      const k = +row.dataset.k, s = SORT[k];
-      if (b.dataset.a === s[1]) {
-        b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); got.add(k);
-        show(s[1]); fb.textContent = s[2] + (got.size === SORT.length ? ' All six sorted.' : '');
-        if (got.size === SORT.length) pass();
-      } else { b.classList.add('wrong'); fb.textContent = s[1] === 'L' ? 'Look again: is it about words and order?' : 'Look again: is it about the body, faces or feelings?'; shake(row); }
-      reveal(fb);
-    })));
+    sortRows($('#sort'), SORT.map((s) => [s[0], s[1], s[2], s[1] === 0 ? 'Look again: is it about words and order?' : 'Look again: is it about the body, faces or feelings?', () => show(s[1] ? 'R' : 'L')]),
+      ['Left', 'Right'], () => pass());
   },
   leave() { ST.show = null; } });
 
-/* Step 2: two channels */
+/* Step 2: two channels (DM-1566, DM-1567, PIO-0327, PIO-0341; the seven signals: BS-0699..0706, CC-0337; DM-1190) */
 const HELLO = ['How was your morning?', 'I got the tickets', 'Let’s eat'];
-S.push({ id: 's2', name: 'Step 2', next: 'Two experiments', gate: true,
-  html: () => `<h2>Step 2: Two channels at once</h2>
+S.push({ id: 's2', part: 2, name: 'Step 2', next: 'Extra: two experiments', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 5')}<h2>Step 2: Two channels at once</h2>
   <p class="key">When two people talk, two channels run at the same time. Words go left to left. Tone and face go right to right.</p>
   <p>Facing each other, your left side sits across from their right. So the two channels cross.</p>
   <div class="try"><b>Send something</b>
    <div class="row" style="margin-top:4px"><button type="button" class="btn" id="sw">Send words</button><button type="button" class="btn ghost" id="sr">Send a warm tone</button></div>
    <ul class="checks" id="ck"><li>Words, left to left</li><li>Tone, right to right</li><li>Watch from their chair</li></ul>
-   <p class="small">The switch at the top of the picture puts you in your partner’s seat.</p></div>
+   <div class="row"><button type="button" class="btn ghost" id="seat">Sit in their chair</button></div>
+   <p class="small">The switch at the top of the picture does the same: Above, or Their chair.</p></div>
   <p>The right channel carries seven kinds of signal:</p>
   <ul class="sig"><li>Eye contact</li><li>Facial expression</li><li>Tone of voice</li><li>Posture</li><li>Gestures and touch</li><li>Timing</li><li>Intensity</li></ul>
   <div class="try" id="q"></div>`,
@@ -1004,29 +1199,30 @@ S.push({ id: 's2', name: 'Step 2', next: 'Two experiments', gate: true,
     let n = 0;
     $('#sw').onclick = () => { ST.yFace = 'calm'; X.sendWords(HELLO[n++ % HELLO.length], () => { mark(0); caption('<b>Left to left.</b> The words landed in their left side.'); }); };
     $('#sr').onclick = () => { ST.yFace = 'warm'; X.sendRight('tone', () => { mark(1); ST.pFace = 'soft'; caption('<b>Right to right.</b> A warm tone reaches their right side.', 5600, true); }); };
-    onViewChange = (v) => { if (v === 'chair') mark(2); };
-    if (ST.view === 'chair') mark(2);
+    onViewChange = (v) => { if (v === 'chair') mark(2); $('#seat').textContent = v === 'chair' ? 'Back above the table' : 'Sit in their chair'; };
+    $('#seat').onclick = () => setView(ST.view === 'chair' ? 'above' : 'chair');
+    if (ST.view === 'chair') { mark(2); $('#seat').textContent = 'Back above the table'; }
     quiz($('#q'), 'Your partner says “Fine,” with a sigh, arms crossed, eyes on the floor. Which channel tells you more?', [
       ['The words: they said fine', 'The words say fine. What do the sigh, the arms and the eyes say?'],
       ['The sigh, the arms and the eyes', 'Yes. Face, voice and gesture carry how someone feels more fully, and faster, than words can.', true]], () => { ok++; both(); });
   } });
 
-/* Two experiments: turn one channel off; make the channels disagree */
-S.push({ id: 's2x', name: 'Two experiments', next: 'Step 3', gate: true,
-  html: () => `<h2>Two experiments</h2>
+/* Extra: two experiments: turn one channel off; make the channels disagree (BS-1072; PIO-0327..0329) */
+S.push({ id: 's2x', part: 2, name: 'Extra: two experiments', next: 'Extra: cut the bridge', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: two experiments</h2>
   <p class="key">Turn one channel off, or make the two channels disagree, and see what happens.</p>
   <div class="try"><b>1. Text instead of talk</b><div class="seg2" id="tx" role="group" aria-label="Talking or texting"></div>
    <p class="fb" id="txFb" role="status"></p></div>
   <div class="try"><b>2. Same words, two faces</b>
    <div class="row" style="margin-top:4px"><button type="button" class="btn" id="d1">Say “I’m fine” with a sad face</button></div>
    <div class="row" id="d2r" hidden><button type="button" class="btn ghost" id="d2">Now say it with words that match</button></div>
-   <p class="fb" id="dFb" role="status"></p></div>`,
+   <p class="fb" id="dFb" role="status"></p></div>
+  ${extraNote}`,
   enter() { calm(); ST.lanes = 1; drawFlat(); },
   bind() {
-    let a = 0, b = 0; const both = () => { if (a && b) pass(); };
     const setTx = seg($('#tx'), ['Talking', 'Texting'], 0, (i) => {
       ST.text = i; ST.dimR = i; ST.dbl = null; ST.q = 0; drawFlat();
-      if (i) { X.sendWords('Running late, sorry', () => { a = 1; both(); }); $('#txFb').textContent = 'Texting carries the words and leaves out all seven signals: no face, no tone, no touch, no timing. Much of the brain is left with nothing to work with.'; }
+      if (i) { X.sendWords('Running late, sorry'); $('#txFb').textContent = 'Texting carries the words and leaves out all seven signals: no face, no tone, no touch, no timing. Much of the brain is left with nothing to work with.'; }
       else $('#txFb').textContent = 'Back to talking: both channels open again.';
       reveal($('#txFb'));
     });
@@ -1043,18 +1239,69 @@ S.push({ id: 's2x', name: 'Two experiments', next: 'Step 3', gate: true,
     };
     $('#d2').onclick = () => dbl('I’m a bit sad today', () => {
       ST.dbl = ['“sad”', 'sad']; ST.q = 0; ST.pFace = 'soft'; drawFlat();
-      $('#dFb').textContent = 'Now the words and the face agree, and the message makes sense.'; b = 1; both(); reveal($('#dFb'));
+      $('#dFb').textContent = 'Now the words and the face agree, and the message makes sense.'; reveal($('#dFb'));
     });
   },
   leave() { ST.text = 0; ST.dimR = 0; ST.dbl = null; ST.q = 0; } });
 
-/* Step 3: connect, then redirect */
+/* Extra: cut the bridge: how we know (the four sources: DM-1439..1443; split-brain faces: DM-1198;
+   ancient asymmetry: DM-1444; dichotomania: DM-1445) */
+S.push({ id: 'bridge', part: 2, name: 'Extra: cut the bridge', next: 'Stop here?', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: cut the bridge</h2>
+  <p class="key">How do scientists know what each half does? Partly from people whose bridge was cut.</p>
+  <p>To control seizures, some people with epilepsy had the bridge between their halves cut. Afterward, researchers could show something to one half only and see how it answered.</p>
+  <div class="try"><b>Try the test</b>
+   <div class="row"><button type="button" class="btn" id="cut">Cut the bridge</button></div>
+   <div class="row" id="fr" hidden><button type="button" class="btn ghost" id="fL">Show a face to the left half</button><button type="button" class="btn ghost" id="fR">Show it to the right half</button></div>
+   <p class="fb" id="bFb" role="status"></p></div>
+  <div id="got" hidden>
+   <div class="aha"><b>What they found</b><p>On its own, the left half seemed unable to read the expression on a face. The right half could read faces and voices, and send its own. So the right may lead in sensing and showing basic feelings, though both halves likely take part.</p></div>
+   <p>That’s one of four kinds of evidence. The others: people with a stroke or tumor on one side, tests that reach only one half in healthy people, and brain scans. Scans are tricky: an area that looks busy may be one half quieting itself while the other works.</p>
+   <div class="try" id="q"></div>
+  </div>
+  ${deeper('<p><b>Don’t take it too far.</b> Brains with two different sides are old: animals with backbones have had them for over 300 million years. But some people stretch the findings far past the evidence, calling whole people or even cultures “left-brained” or “right-brained”. One name for that is dichotomania.</p><p>Both halves usually take part in most of what you do.</p>', 'Go deeper: don’t take it too far')}
+  ${extraNote}`,
+  enter() { calm(); liftMine(1); ST.quiet = 1; },
+  bind() {
+    const fb = $('#bFb'), seen = new Set();
+    const face = (h) => {
+      Object.assign(ST, { faceTo: h, show: h }); drawFlat(); seen.add(h);
+      fb.textContent = h === 'L' ? 'The left half sees the face, but can’t make out the expression on it.' : 'The right half reads the feeling on the face, and can make a face back.';
+      caption(h === 'L' ? '<b>Left half only:</b> no read on the expression.' : '<b>Right half only:</b> it reads the face.', 5600, h === 'R');
+      reveal(fb);
+      if (seen.size === 2) {
+        got();
+        if (!$('#q').childElementCount) quiz($('#q'), 'Which of these is not one of the four kinds of evidence?', [
+          ['People whose bridge was cut', 'That’s one: the split-brain studies.'],
+          ['People with a stroke on one side', 'That’s one: injuries to one side.'],
+          ['Asking people which side they think they use', 'Right: that isn’t one. The four are split-brain studies, injuries to one side, one-sided tests and brain scans.', true],
+          ['Brain scans', 'That’s one, though scans are tricky to read.']]);
+      }
+    };
+    $('#cut').onclick = () => {
+      ST.cut = ST.cut ? 0 : 1; drawFlat();
+      $('#cut').textContent = ST.cut ? 'Join it again' : 'Cut the bridge';
+      $('#fr').hidden = !ST.cut;
+      if (ST.cut) { caption('<b>The bridge is cut.</b> The two halves can’t pass messages to each other.'); fb.textContent = 'Now show a face to one half at a time.'; }
+      else { Object.assign(ST, { faceTo: null, show: null }); drawFlat(); fb.textContent = 'Joined again: the halves can talk.'; }
+      reveal(fb);
+    };
+    $('#fL').onclick = () => face('L'); $('#fR').onclick = () => face('R');
+  },
+  leave() { Object.assign(ST, { cut: 0, faceTo: null, show: null, quiet: 0 }); } });
+
+S.push(stopScreen(2, 'Your left side works in words and logic; your right reads faces, tone, feelings and the body. Two people talk on two channels at once.',
+  () => { calm(); liftMine(1); }));
+
+/* ================= Part 3: connect, then redirect ================= */
+
+/* Step 3: connect, then redirect (WB2-0002, WBC-0075, WBC-0077, WBC-0081, WBC-0082, WBC-0085; YB-0204..0206) */
 const MOVES = [
   ['r', 'touch', 'Hold their hand'], ['r', 'tone', 'Soften your voice'], ['r', 'face', 'A kind face'], ['r', 'empathy', '“That’s so disappointing.”'], ['r', 'pause', 'Pause'],
   ['l', 'Logically, it’s fine', '“Logically, it’s fine.”'], ['l', 'A new plan for next week', '“Let’s make a new plan for next week.”'], ['l', 'Let’s keep our voices down', '“Let’s keep our voices down.”']
 ];
-S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
-  html: () => `<h2>Step 3: Connect, then redirect</h2>
+S.push({ id: 's3', part: 3, name: 'Step 3', next: 'Step 4', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 3 of 5')}<h2>Step 3: Connect, then redirect</h2>
   <p class="key">Soothe before you solve. Connect with the right first: touch, tone, face, empathy, a pause. Then redirect with the left: words, plans, limits.</p>
   <div class="flow"><span>Connect: right</span><i>then</i><span class="l">Redirect: left</span></div>
   <p>Back to 12:30. Your partner’s right side is flooded. Try the moves in any order, and watch what lands. Try it from their chair too.</p>
@@ -1066,12 +1313,8 @@ S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
     ${MOVES.filter((m) => m[0] === 'l').map((m, i) => `<button type="button" class="mv" data-i="${i + 5}"><span class="tag">Left</span>${m[2]}</button>`).join('')}
    </div>
    <p class="fb" id="mFb" role="status"></p>
-   <button type="button" class="link" id="redo">Start lunch over</button></div>
-  <div class="aha"><b>I had no idea: hold my hand</b><p>In experiments by the neuroscientist James Coan, people waiting for a shock felt less anxious, and even felt less pain, when their partner held their hand.</p>
-   <div class="seg2" id="coan" role="group" aria-label="Alone or holding a hand"></div>
-   <table class="cmp"><tr><th>Waiting for the shock</th><th>Anxiety</th><th>Pain</th></tr><tr><td><b id="cw">Alone</b></td><td id="ca" class="more">More</td><td id="cp" class="more">More</td></tr></table></div>
-  <p class="small">Think of a lifeguard: swim out, hold them, bring them to shore. The talk about not swimming out so far comes after.</p>
-  <p class="small">It won’t always work right away. Sometimes the storm has to pass, or someone needs food or sleep first. The redirect can wait, even until the next day. And connecting isn’t giving in: limits still hold.</p>`,
+   <button type="button" class="link" id="redo" style="padding-left:0">Start lunch over</button></div>
+  <p class="small">Think of a lifeguard: swim out, hold them, bring them to shore. The talk about not swimming out so far comes after.</p>`,
   enter() { calm(); ST.lanes = 1; storm(); },
   bind() {
     const fb = $('#mFb'); let connected = false, finished = false;
@@ -1092,21 +1335,63 @@ S.push({ id: 's3', name: 'Step 3', next: 'Step 4', gate: true,
       }
     }));
     $('#redo').onclick = () => { X.clear(); Object.assign(ST, { hand: 0, gap: 0, yFace: 'calm' }); storm(); connected = false; $('#mv').querySelectorAll('.mv').forEach((b) => b.classList.remove('sent')); fb.textContent = ''; };
+  } });
+
+/* Step 4: give it time (WBC-0083, PSU-0509; limits hold: WBC-0084, WBC-0078; Coan: PSU-0517; soothing: PSU-0511, PSU-0510, PSU-0556) */
+S.push({ id: 'wait', part: 3, name: 'Step 4', next: 'Extra: say it two ways', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 4 of 5')}<h2>Step 4: Give it time</h2>
+  <p class="key">Connecting won’t always work right away, and it isn’t giving in.</p>
+  <p>Sometimes the storm has to pass first, or someone needs food or sleep. Nervous systems take time to settle. The redirect can wait, even until the next day.</p>
+  <p>And limits still hold. Connecting first isn’t a way around the rules: it’s how you get cooperation faster, with less drama.</p>
+  <div class="aha"><b>I had no idea: hold my hand</b><p>In experiments by the neuroscientist James Coan, people waiting for a shock felt less anxious, and even felt less pain, when their partner held their hand.</p>
+   <div class="seg2" id="coan" role="group" aria-label="Alone or holding a hand"></div>
+   <table class="cmp"><tr><th>Waiting for the shock</th><th>Anxiety</th><th>Pain</th></tr><tr><td><b id="cw">Alone</b></td><td id="ca" class="more">More</td><td id="cp" class="more">More</td></tr></table></div>
+  <p>Most soothing happens without words. And everyone needs others to help them settle, at any age.</p>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); ST.lanes = 1; storm(); ST.hand = 1; ST.yFace = 'warm'; drawFlat(); hold(settle, 3000); },
+  bind() {
     seg($('#coan'), ['Alone', 'Holding a partner’s hand'], 0, (i) => {
       $('#cw').textContent = i ? 'Holding a partner’s hand' : 'Alone';
       for (const id of ['ca', 'cp']) { $('#' + id).textContent = i ? 'Less' : 'More'; $('#' + id).classList.toggle('more', !i); }
     });
+    quiz($('#q'), 'You’ve held their hand and softened your voice. They’re still upset. What now?', [
+      ['Give up on connecting and explain again', 'More reasons would bounce again. Try again.'],
+      ['Stay close and let it pass; the plan can wait, even until tomorrow', 'Yes. Nervous systems take time to settle. The redirect can come later.', true],
+      ['Drop the limit so they calm down', 'Connecting isn’t giving in. Limits still hold.']], () => pass());
   } });
 
-/* Step 4: feelings on both sides; the swimmer */
+/* Extra: say it two ways, paced (written for the book; what it shows: DM-1190, BS-0699..0706) */
+const TWOWAYS = [
+  ['Think of someone close to you who’s upset about something small.', 4400, () => { X.clear(); storm(); }],
+  ['Say these words out loud, flat and quick: “That’s so disappointing.”', 5400, () => { ST.yFace = 'calm'; X.sendWords('That’s so disappointing'); }],
+  ['Notice how it sounds.', 3800],
+  ['Now say the same words softer and slower, with a kind face.', 5400, () => { ST.yFace = 'warm'; X.sendRight('empathy', () => settle()); }],
+  ['Notice the difference.', 4400]];
+S.push({ id: 'say2', part: 3, name: 'Extra: say it two ways', next: 'Step 5', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: say it two ways</h2>
+  <p class="key">The same words can travel on two channels, or on one.</p>
+  <div class="try" id="tw"><b>Try it out loud</b>${pacedHTML('About half a minute. Can’t speak right now? Say it in your head.')}
+   <div id="tq" hidden></div></div>
+  ${extraNote}`,
+  enter() { calm(); ST.lanes = 1; drawFlat(); },
+  bind() {
+    const tq = $('#tq');
+    paced($('#tw'), TWOWAYS, () => { tq.hidden = false; reveal(tq); });
+    quiz(tq, 'Same words both times. What changed?', [
+      ['The words', 'The words were the same. Try again.'],
+      ['The right channel: tone, face and timing', 'Yes. The words stayed the same; the signals beyond words changed. They carry how you feel more fully, and faster, than words.', true],
+      ['Nothing', 'Most people hear a real difference. What changed?']]);
+  } });
+
+/* Step 5: don't oversell it (DM-1463, DM-1468, DM-1462, MT-0808; DM-1472, DM-1196; MT-0809, MT-0810; WBC-0064, WBC-0065, WBC-0074) */
 const SWIM = ['left', 'right', 'both'];
 const SWIMTXT = [
   'Left side only: words and order, with the feelings cut off. The book calls it an emotional desert, near the rigid bank of the river.',
   'Right side only: images, body sensations and feelings, with nothing to put them in order. The book calls it a flood, near the chaotic bank.',
   'Both sides together: straight down the river.'
 ];
-S.push({ id: 's4', name: 'Step 4', next: 'The challenge', gate: true,
-  html: () => `<h2>Step 4: Don’t oversell it</h2>
+S.push({ id: 's4', part: 3, name: 'Step 5', next: 'Extra: which side for which feeling?', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 5 of 5')}<h2>Step 5: Don’t oversell it</h2>
   <p class="key">Feelings aren’t only on the right. Both sides are full of feeling and meaning. The goal isn’t right beats left: it’s the two sides working together.</p>
   <div class="aha"><b>I had no idea</b><p>Anger, a so-called negative feeling, goes with more activity at the front of the <em>left</em> side. The left front goes with moving toward things; the right front with pulling back.</p></div>
   <p>So be careful with neat labels like “right is emotional, left is cold.” Siegel compares the two sides to a good marriage: they don’t become the same, and together they’re more than either one alone.</p>
@@ -1126,7 +1411,43 @@ S.push({ id: 's4', name: 'Step 4', next: 'The challenge', gate: true,
   },
   leave() { ST.swim = 'none'; ST.station = 'table'; } });
 
-/* The challenge: five moments from Siegel's books */
+/* Extra: which side for which feeling? Competing ideas (DM-1194..1197; DM-1470..1473; mindfulness: DM-1474) */
+const IDEAS = [
+  ['Pleasant or unpleasant', 'Unpleasant feelings on the right, pleasant ones on the left. The evidence is mixed.'],
+  ['Toward or away', 'Feelings that move you toward something on the left; feelings that pull you back on the right, most clearly at the front. This one has some agreement.'],
+  ['Social or spontaneous', 'Social feelings, like guilt, and the learned rules about showing feelings on the left; basic, spontaneous feelings on the right.']];
+S.push({ id: 'feel', part: 3, name: 'Extra: which side for which feeling?', next: 'Stop here?', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: which side for which feeling?</h2>
+  <p class="key">Researchers have competing ideas about how feelings split between the two sides.</p>
+  ${propLine('These are competing ideas, not settled facts.')}
+  <div class="toggles" id="th">${IDEAS.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="false">${d[0]}</button>`).join('')}</div>
+  <div class="stagebox" id="tbx" role="status"><p>Pick an idea above.</p></div>
+  <div class="try"><b>By each idea, which side?</b><div id="ts"></div></div>
+  ${deeper('<p>Mindfulness feels like quiet, wordless noticing, the kind of thing people call “right-side”. Yet meditation research shows a shift toward more activity at the front of the left side.</p>', 'Go deeper: a surprise about mindfulness')}
+  ${extraNote}`,
+  enter() { calm(); liftMine(0.6); ST.quiet = 1; },
+  bind() {
+    const box = $('#tbx'), side = (h) => { ST.show = h; drawFlat(); };
+    screenEl.querySelectorAll('#th button').forEach((b) => (b.onclick = () => {
+      const d = IDEAS[+b.dataset.i]; screenEl.querySelectorAll('#th button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      box.innerHTML = `<b>${d[0]}</b><p>${d[1]}</p>`; reveal(box);
+    }));
+    sortRows($('#ts'), [
+      ['Sadness, by the pleasant-or-unpleasant idea', 1, 'Right: unpleasant feelings go to the right, by this idea.', 'Look again: is sadness pleasant or unpleasant?', () => side('R')],
+      ['Anger, by the toward-or-away idea', 0, 'Left: anger moves you toward something, so it goes with the left front, even though it’s unpleasant.', 'Look again: does anger move you toward, or pull you back?', () => side('L')],
+      ['Guilt, by the social-or-spontaneous idea', 0, 'Left: guilt is a social feeling, by this idea.', 'Look again: guilt comes from living with other people.', () => side('L')],
+      ['Pulling back from something new, by the toward-or-away idea', 1, 'Right: pulling back goes with the right, by this idea.', 'Look again: toward, or away?', () => side('R')]
+    ], ['Left', 'Right'], () => { $('#ts > .fb').textContent = 'So one feeling can land on different sides, depending on the idea. And the books say feelings live on both sides.'; side(null); });
+  },
+  leave() { Object.assign(ST, { show: null, quiet: 0 }); } });
+
+S.push(stopScreen(3, 'Connect first, then redirect. It won’t always work right away, limits still hold, and feelings live on both sides.',
+  () => { calm(); ST.lanes = 1; ST.hand = 1; ST.yFace = 'warm'; ST.pFace = 'soft'; drawFlat(); }));
+
+/* ================= Part 4: the challenge, back to 12:30, and the wrap-up ================= */
+
+/* The challenge: five moments from Siegel's books (WBC-0076, WBC-0077; WBC-0446, WBC-0021; PSU-0508, PSU-0509, WBC-0084, YB-0127;
+   YB-0560..0565; BS-0846, BS-0847) */
 const MOM = [
   { who: 'Your seven-year-old', size: 0.72, start: 'storm',
     s: 'After bedtime, your seven-year-old comes out, upset that you never leave him notes at night. Then it all pours out: you never do anything nice, his birthday is ten months away, he hates homework.',
@@ -1174,8 +1495,8 @@ const MOM = [
       ['Keep celebrating, and skip the safety talk', 0, 'Connecting first doesn’t mean skipping the left. Safety still gets planned.']],
     say: 'A twist: connecting isn’t only for storms. This was Siegel and his own daughter. Understanding doesn’t mean going along with every plan. It means starting with connection, then exploring together how she can stay safe.' }
 ];
-S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
-  html: () => `<h2>Challenge: connect, then redirect</h2>
+S.push({ id: 'challenge', part: 4, name: 'Challenge', next: 'Back to 12:30', gate: true,
+  html: () => `${ptag(4)}<p class="layer">Challenge</p><h2>Challenge: connect, then redirect</h2>
   <p class="key">Five moments from Siegel’s books. In each one, pick the connect move first, then the redirect move.</p>
   <div id="ch"><button type="button" class="btn" id="go">Start</button></div>`,
   enter() { calm(); ST.lanes = 1; drawFlat(); },
@@ -1225,36 +1546,55 @@ S.push({ id: 'challenge', name: 'Challenge', next: 'Wrap up', gate: true,
     $('#go').onclick = start;
   } });
 
-/* The end, and the bridge */
+/* Back to 12:30, and say it in your own words (WBC-0077, WBC-0082, WB2-0002) */
 const BACK = [
   'You chose to explain it again, more slowly. More words down the left channel would have bounced again.',
   'You chose to stop talking and reach for their hand. That’s the connect move: right to right.',
   'You chose “You’re overreacting.” That’s a verdict sent down the left channel, and it would have bounced too, leaving them feeling even less understood.'
 ];
-S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
-  html: () => `<h2>Now you know why your reasons bounced</h2>
-  <div class="aha"><b>Back to 12:30</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}Your partner’s right side was flooded. Your reasons were good, but they went down the left channel, and a flooded right side couldn’t take them in. A hand, a softer voice, “That’s so disappointing,” and then the plan for next week: that order is what lets the words land.</p></div>
-  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines, what does “connect and redirect” mean?</p>
+S.push({ id: 'sayit', part: 4, name: 'Back to 12:30', next: 'This week', gate: false,
+  html: () => `${ptag(4)}<h2>Back to 12:30</h2>
+  <div class="aha"><b>Now you know why your reasons bounced</b><p>${sceneChoice >= 0 ? BACK[sceneChoice] + ' ' : ''}Your partner’s right side was flooded. Your reasons were good, but they went down the left channel, and a flooded right side couldn’t take them in. A hand, a softer voice, “That’s so disappointing,” and then the plan for next week: that order is what lets the words land.</p></div>
+  <div class="try"><b>Say it in your own words</b><p>In one or two lines, what does “connect and redirect” mean?</p>
    <textarea class="say" id="say" aria-label="Your answer"></textarea>
    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
-   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
-  <ul class="take">
-   <li>Your left side works in words, logic and order. Your right side reads faces, tone, feelings, the body and the whole picture.</li>
-   <li>Two people talk on two channels at once: words left to left, tone and face right to right. Texting drops the right channel.</li>
-   <li>When someone’s right side is flooded, logic bounces. Connect first, then redirect. Soothe before you solve.</li>
-   <li>Feelings live on both sides. The goal is the two sides working together, like swimming with both arms.</li></ul>
-  <div class="aha"><b>Your challenge this week</b><p>When someone you love is upset, try one right-channel move before any reasons: a hand, a softer voice, a kind face, a pause. When they’ve settled, bring in the plan. And when it matters, say it face to face, not by text.</p></div>
-  <p class="bridge">Connecting helps the other person. What helps you step back from your own storm?</p>
-  <div class="go2"><a class="btn" href="06-wheel.html" data-turn="next" data-num="6" data-title="The Wheel of Awareness">Next: Chapter 6 ${ARROW}</a></div>
-  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch5" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
-  enter() { calm(); ST.lanes = 1; ST.hand = 1; ST.yFace = 'warm'; ST.pFace = 'soft'; drawFlat(); },
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>`,
+  enter() { calm(); ST.lanes = 1; storm(); later(() => { ST.hand = 1; ST.yFace = 'warm'; X.sendRight('touch', () => { settle(); X.sendWords('A new plan for next week'); }); }, 1200); },
   bind() {
-    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: when someone is upset, connect first with the right brain, through touch, tone, face, empathy and a pause, so they feel felt. Then redirect with the left: words, plans and limits. Soothe before you solve. How close was yours?'; };
-    $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); };
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: when someone is upset, connect first with the right brain, through touch, tone, face, empathy and a pause, so they feel felt. Then redirect with the left: words, plans and limits. Soothe before you solve. How close was yours?'; reveal($('#cFb')); };
   } });
 
-/* ---------- moving between screens ---------- */
+/* This week (unchanged; the closing page's plan and Resources' Week 6 use it) */
+S.push({ id: 'week', part: 4, name: 'This week', next: 'Wrap-up', gate: false,
+  html: () => `${ptag(4)}<h2>This week: soothe before you solve</h2>
+  <p class="key">The next time someone you love is upset, start on the right channel.</p>
+  <div class="aha"><b>Your challenge this week</b><p>When someone you love is upset, try one right-channel move before any reasons: a hand, a softer voice, a kind face, a pause. When they’ve settled, bring in the plan. And when it matters, say it face to face, not by text.</p></div>`,
+  enter() { calm(); ST.lanes = 1; ST.hand = 1; ST.yFace = 'warm'; ST.pFace = 'soft'; drawFlat(); } });
+
+/* The wrap-up: the three layers, back to integration, the bridge (WB2-0002; WBC-0064, WBC-0065, WBC-0074; MT-0809) */
+S.push({ id: 'end', part: 4, name: 'Wrap-up', next: null, gate: false,
+  html: () => `${ptag(4)}<h2>Left and right, in three layers</h2>
+  ${layer(1)}<p class="gist">Your brain has two halves that know the world in different ways. When someone is upset, connect with the right first (touch, tone, face), then redirect with the left (words, plans).</p>
+  ${layer(2)}<div class="shape"><p>Left: words, logic, order. Right: faces, tone, feelings, the body. A bridge joins them. Two channels run between people: words left to left, tone and face right to right.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>Two people talk on two channels at once: words left to left, tone and face right to right. Texting drops the right channel.</li>
+   <li>When someone’s right side is flooded, logic bounces. Connect first, then redirect. Soothe before you solve; it may take time, and limits still hold.</li>
+   <li>Feelings live on both sides. The goal is the two sides working together, like swimming with both arms.</li></ul>
+  <p><b>Back to integration.</b> Left side only: an emotional desert, near the rigid bank of the river. Right side only: a flood, near the chaotic bank. Both sides together: straight down the river.</p>
+  <p class="bridge">Connecting helps the other person. What helps you step back from your own storm?</p>
+  <div class="stop">
+   ${ptag(4, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="06-wheel.html" data-turn="next" data-num="6" data-title="The Wheel of Awareness">Next: Chapter 6 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch5" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { calm(); ST.lanes = 1; ST.hand = 1; ST.yFace = 'warm'; ST.pFace = 'soft'; drawFlat(); BK && BK.finish(4); },
+  bind() { $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); }; } });
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
 dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; S.forEach((s, i) => { if (PART_START[s.part] === undefined) PART_START[s.part] = i; });
+let partNow = 0;
 function pass() { done[S[cur].id] = true; gate(); }
 function gate() {
   const s = S[cur], ok = done[s.id] || !s.gate;
@@ -1266,7 +1606,8 @@ function go(i) {
   const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers();
   capEl.classList.remove('show');
   cur = i; const s = S[i];
-  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); drawFlat();
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, PARTS); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); drawFlat();
   [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
   $('#stripName').textContent = s.name;
   inner.scrollTop = 0;
@@ -1280,8 +1621,18 @@ backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
 /* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
 const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => X.layout() }), setMin = sheet.setMin;
 
-/* ---------- start ---------- */
-go(0); placeOverlays();
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
+}
+placeOverlays();
 
 sceneEl.classList.add('no3d');
 start3D().then((ok) => {

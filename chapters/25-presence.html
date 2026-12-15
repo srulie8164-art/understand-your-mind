@@ -170,7 +170,10 @@ textarea.say{width:100%;min-height:120px}
 /* the breath pad: hold while you breathe in */
 .padrow{display:flex;align-items:center;gap:14px;margin:10px 0}
 .pad{flex:none;width:88px;height:88px;border-radius:50%;border:2px solid var(--head);background:var(--panel);color:var(--head);font:700 14px/1.2 var(--tf);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:grid;place-items:center;text-align:center;padding:8px;transition:transform .9s ease,background .3s}
-.pad.on{background:var(--band);color:#F6F1E7;transform:scale(1.08)}
+.pad{position:relative;isolation:isolate}
+.pad::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--head);opacity:.2;z-index:-1;transform:scale(calc(.22 + .78 * var(--b, 0)))}   /* your breath, filling as you breathe in and emptying as you breathe out (review Fix 3) */
+.pad.on{border-color:var(--clay);border-width:3px;transform:scale(1.04)}
+.padrow.stick{position:sticky;top:0;z-index:3;background:var(--paper);margin:0 -6px 10px;padding:8px 6px;border-bottom:1px solid var(--line)}   /* the practice: the circle stays in reach while its lines appear below */
 .padrow p{margin:0!important;font-size:15px;color:var(--soft)}
 /* catch your mind wandering */
 .drift{width:100%;min-height:64px;border-radius:16px;border:2px solid var(--clay);background:transparent;color:var(--claytext);font:700 19px/1.2 var(--hf);cursor:pointer}
@@ -712,7 +715,7 @@ async function start3D() {
       });
       /* the lantern: where it wants to be, plus a tug when something pulls it up */
       const sinceP = (now - ST.pullAt) / 1000, tug = sinceP >= 0 && sinceP < 2.2 ? Math.sin(Math.min(1, sinceP / 2.2) * Math.PI) : 0;
-      const bob = (BRE.padUsed ? (bre - 0.5) * 0.16 : 0);
+      const bob = (BRE.padUsed ? (bre - 0.5) * 0.36 : 0);   /* review Fix 3: was 0.16, too small to see on a phone */
       const lx = s.lampX, ly = Math.min(-0.2, s.lampY + tug * (LAMPY.lost - s.lampY) + bob);
       lamp.position.set(lx + tug * 0.6, ly, 0.05);
       const buoyH = seaH(0, 0, clock, w); buoy.position.set(0, buoyH, 0);
@@ -982,7 +985,11 @@ function sortRows(el, rows, labels, onAll, onEach) {
 /* the browser's own voice, for the practice only; off unless you turn it on, and every line is on the screen too */
 let voiceOn = false;
 const canSpeak = 'speechSynthesis' in window;
-function speak(html) { if (!voiceOn || !canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(html.replace(/<[^>]+>/g, '').replace(/[“”]/g, '')); u.rate = 0.86; speechSynthesis.speak(u); } catch (_) {} }
+/* review Fix 3: an iPhone stays silent unless the voice is named, so pick an English one, as Chapters 4 and 6 do; a silent word inside the tap that turns the voice on lets the timed lines speak */
+function enVoice(u) { u.lang = 'en-US'; try { const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)); if (vs.length) u.voice = vs.find((v) => v.localService) || vs[0]; } catch (_) {} }
+function primeVoice() { try { const p = new SpeechSynthesisUtterance(' '); p.volume = 0; enVoice(p); speechSynthesis.speak(p); } catch (_) {} }
+try { speechSynthesis.getVoices(); } catch (_) {}
+function speak(html) { if (!voiceOn || !canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(html.replace(/<[^>]+>/g, '').replace(/[“”]/g, '')); u.rate = 0.86; enVoice(u); speechSynthesis.speak(u); } catch (_) {} }
 const hush = () => { try { canSpeak && speechSynthesis.cancel(); } catch (_) {} };
 /* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
 function paced(box, LINES, onDone) {
@@ -1011,9 +1018,10 @@ const stopScreen = (n, recap) => `<h2 class="sr">Part ${n} finished</h2><div cla
    <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
     <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`;
 /* the breath pad: hold it while you breathe in, let go as you breathe out; the scene follows your own breath */
-const padRow = (txt) => `<div class="padrow"><button type="button" class="pad" id="pad" aria-pressed="false">Hold while you breathe in</button><p>${txt || 'Optional. Hold the circle while you breathe in, let go as you breathe out. The lantern rides your own breath.'}</p></div>`;
+const padRow = (txt, stick) => `<div class="padrow${stick ? ' stick' : ''}"><button type="button" class="pad" id="pad" aria-pressed="false">Hold while you breathe in</button><p>${txt || 'Optional. Hold the circle while you breathe in, let go as you breathe out. The lantern rides your own breath.'}</p></div>`;
+let padNode = null;
 function bindPad() {
-  const p = $('#pad'); if (!p) return;
+  const p = $('#pad'); padNode = p; if (!p) return;
   const on = (e) => { e.preventDefault(); if (ST.mode === 'breath' && ST.F.reason === 'psych' && !ST.F.steer) { ST.F.steer = 1; screenEl.querySelectorAll('#sw button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === '1'))); } BRE.hold = true; BRE.padUsed = true; p.classList.add('on'); p.setAttribute('aria-pressed', 'true'); p.textContent = 'Breathing in… let go to breathe out'; dirty(); };
   const off = () => { if (!BRE.hold) return; BRE.hold = false; p.classList.remove('on'); p.setAttribute('aria-pressed', 'false'); p.textContent = 'Hold while you breathe in'; dirty(); };
   p.addEventListener('pointerdown', (e) => { on(e); try { p.setPointerCapture(e.pointerId); } catch (_) {} });
@@ -1310,7 +1318,7 @@ S.push({ id: 'practice', part: 3, name: 'Step 6: try it', next: 'Next', gate: tr
   html: () => `${ptag(3)}${stepTag(6)}<h2>Try it: the three pillars</h2>
   <p class="key">A short practice: all three pillars, one after another. About two and a half minutes.</p>
   <p class="small"><b>Siegel’s starting tips:</b> stay awake (if you’re sleepy, open your eyes wider or sit up); reflection isn’t relaxation; let the breath fill your awareness, rather than commenting on it; and be kind to yourself. In a group, he adds, agree ahead of time to gently wake anyone who starts to snore.</p>
-  ${padRow()}
+  ${padRow('', true)}
   ${canSpeak ? '<div class="voice"><button type="button" class="hsw" role="switch" aria-checked="false" id="vsw"><span class="knob" aria-hidden="true"></span><span><b>Read it to me</b>Your browser’s voice reads each line. Every line stays on the screen too.</span></button></div>' : ''}
   <div class="try" id="pc">${pacedBox('When you’re ready.', 'Start the practice')}</div>
   <div class="try" id="q" hidden></div>
@@ -1319,7 +1327,7 @@ S.push({ id: 'practice', part: 3, name: 'Step 6: try it', next: 'Next', gate: tr
   leave() { hush(); },
   bind() {
     bindPad();
-    const vsw = $('#vsw'); if (vsw) { vsw.setAttribute('aria-checked', String(voiceOn)); vsw.onclick = () => { voiceOn = !voiceOn; vsw.setAttribute('aria-checked', String(voiceOn)); if (!voiceOn) hush(); }; }
+    const vsw = $('#vsw'); if (vsw) { vsw.setAttribute('aria-checked', String(voiceOn)); vsw.onclick = () => { voiceOn = !voiceOn; if (voiceOn && canSpeak) primeVoice(); vsw.setAttribute('aria-checked', String(voiceOn)); if (!voiceOn) hush(); }; }
     paced($('#pc'), PRACTICE, () => {
       hush(); $('#q').hidden = false; pass();
       reflect($('#q'), 'What did you notice?', [
@@ -1697,6 +1705,7 @@ function loop(now) {
   e1('open', F.open, 2); e1('kind', F.kind ? 1 : 0, 1.6); e1('warm', F.kind === 2 ? 1 : 0, 1.6); e1('others', F.others, 2.5);
   e1('practice', F.practice, 2.5); e1('doors', F.doors, 3);
   const bt = BRE.hold ? 1 : 0, bd = bt - BRE.v; if (Math.abs(bd) > 0.002) { BRE.v += bd * (1 - Math.exp(-dt * 1.4)); moving = true; } else BRE.v = bt;
+  if (padNode && padNode.isConnected) padNode.style.setProperty('--b', BRE.v.toFixed(3));
   if (moving) busyUntil = now + 1600;   /* poses and the camera settle for a moment after each change */
   if (X.ready) { if (now < busyUntil || X.anim()) X.render(dt); }
   else if (moving) drawFlat();

@@ -4,23 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 3: The Hand Model</title>
-<meta name="claude:search" content="Chapter 3 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Hand Model of the brain, with the upstairs and downstairs brain. On the school run a car cuts you off and you shout with the kids in the back seat. You make a fist, turn a 3D hand that is a model of your brain (wrist: spinal cord, palm: brainstem, thumb: limbic area with the amygdala, fingers: cortex, fingertips: prefrontal cortex), build the staircase between upstairs and downstairs, light the nine middle prefrontal functions as lamps on the fingertips and watch them go dark when the lid flips, grow the upstairs from birth to the mid-twenties, see why lids flip more easily when you are tired, hungry or under pressure, replay the moment in slow motion with your hand and your child's hand through trigger, transition, immersion and recovery, then read five moments in a challenge.">
+<meta name="claude:search" content="Chapter 3 of Understanding Your Mind, an interactive book on Dan Siegel's ideas: The Hand Model of the brain, with the upstairs and downstairs brain. Back to the weekday: on the 8:30 school run a car cuts you off and you shout with the kids in the back seat. Taught in three layers: the gist (a thinking upstairs and a feeling downstairs; flip your lid and the link is lost for a while), the shape (wrist: spinal cord, palm: brainstem, thumb: limbic area with the amygdala, fingers: cortex, fingertips: prefrontal cortex) and five steps: the staircase between the floors, the nine middle prefrontal functions as lamps on the fingertips that go dark when the lid flips, the upstairs maturing in the mid-twenties, why lids flip more easily when you are tired, hungry or under pressure, and repair: not your fault, your responsibility. Extras: two roads to the alarm, flip your own lid (paced), inside the real brain (four lobes, the back-to-front map, MacLean's three layers, the limbic area's five jobs), and teaching the hand model to a child. A five-moment challenge, a slow-motion replay of 8:30 with your hand and your child's, say it in your own words, and a weekly challenge with a paced rehearsal: do no harm, collect yourself, repair.">
 <link rel="stylesheet" href="../style.css">
 <script src="../book.js" defer></script>
 <style>
-/* Chapter 3 only. The full-screen layout itself lives in style.css (body.lesson.full). */
+/* Chapter 3 only. The full-screen layout itself lives in style.css (body.lesson.full); the sheet is sheet.js. */
 [hidden]{display:none!important}
 .inner h2:focus{outline:none}
 .scene .lab{position:absolute;left:0;top:0;font:700 13px/1.2 var(--tf);background:var(--paper);color:var(--head);border:1.5px solid var(--head);border-radius:999px;padding:4px 10px;white-space:nowrap;pointer-events:none;display:none}
 .scene .lab.clay{border-color:var(--clay);color:var(--claytext)}
 .scene .lab.big{font:700 15px/1.2 var(--hf)}
-.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px}
-.seg{display:flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:3px}
-.seg button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:38px;font:700 14px var(--tf);color:var(--head);cursor:pointer}
+.tools{position:absolute;z-index:3;display:flex;gap:8px;align-items:center;top:12px;right:12px;flex-wrap:wrap;justify-content:flex-end}
+.seg{display:flex;background:var(--paper);border:1.5px solid var(--head);border-radius:999px;padding:0}
+.seg button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:44px;font:700 14px var(--tf);color:var(--head);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
-.seg[hidden]{display:none}
+.seg .sh{display:none}
+@media (max-width:560px){.seg .lg{display:none}.seg .sh{display:inline}}
 .ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--head);background:var(--paper);color:var(--head);cursor:pointer;display:grid;place-items:center;padding:0}
 .ico svg{width:20px;height:20px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.wbtn[aria-expanded=true]{background:var(--band);color:#F6F1E7}
+.gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
+.gloss h3{font-size:20px;margin:0 0 8px}
+.gloss dl{margin:0;display:grid;gap:8px}
+.gloss dt{font:700 16px/1.2 var(--hf);color:var(--head)}
+.gloss dd{margin:0;font-size:16px;line-height:1.4;color:var(--ink)}
 .cap{position:absolute;z-index:3;margin:0;max-width:min(420px,calc(100% - 24px));background:var(--paper);border:1.5px solid var(--head);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
 .cap.show{opacity:1;transform:none}
 .cap b{color:var(--head)}
@@ -33,7 +41,10 @@
 .flat .fing{transition:transform .5s ease}
 .flat .lamp{transition:fill .3s}
 .flat .amy.on{animation:beat .6s infinite alternate}
+.flat .lobe{transition:fill .4s,opacity .4s}
+.flat text{font:700 14px var(--tf);fill:var(--ink)}
 @keyframes beat{to{fill:#E8845A}}
+.inner,.lab{font-variant-numeric:lining-nums}
 .inner .small{font-size:15px;color:var(--soft)}
 .inner .try>b,.inner .try h3{display:block;font:700 18px/1.25 var(--hf);color:var(--head);margin:0 0 8px}
 .inner .try p:last-child{margin-bottom:0}
@@ -48,34 +59,75 @@
 .chip.dark i{background:#0E2A26}
 .lampgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 12px}
 .lampgrid .chip{width:100%}
-.slider{width:100%;accent-color:var(--clay);margin:10px 0 2px;min-height:32px}
+.slider{width:100%;accent-color:var(--clay);margin:6px 0 2px;min-height:44px}
 .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
-.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:2px}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:2px}
 .readout{font:700 18px/1.3 var(--hf);color:var(--head);margin:10px 0 0}
-.toggles{display:grid;gap:8px;margin:6px 0 12px}
-.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 16px var(--tf);cursor:pointer}
-.tog span.sw{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
-.tog span.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .2s}
-.tog[aria-pressed=true]{border-color:var(--head)}
-.tog[aria-pressed=true] span.sw{background:var(--clay)}
-.tog[aria-pressed=true] span.sw::after{transform:translateX(18px)}
 .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
-.stages span{font-size:13px;text-align:center;color:var(--soft);border-top:3px solid var(--line);padding-top:4px}
+.stages span{font-size:14px;text-align:center;color:var(--soft);border-top:3px solid var(--line);padding-top:4px}
 .stages span.on{color:var(--head);font-weight:700;border-color:var(--clay)}
 .stagebox{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:14px 0}
 .stagebox b{display:block;font:700 19px/1.25 var(--hf);color:var(--head);margin-bottom:4px}
+.stagebox p{margin:0 0 8px!important}.stagebox p:last-child{margin:0!important}
+.stagebox p b,.stagebox li b{display:inline;font:inherit;font-weight:700;margin:0}
+.stagebox ol,.stagebox ul{margin:6px 0 8px;padding-left:22px}.stagebox li{margin:0 0 6px}
+.stagebox li.on{color:var(--claytext);font-weight:700}
 .moment{font:700 clamp(19px,2vw,21px)/1.35 var(--hf);color:var(--ink);margin:6px 0 12px}
 .score{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
 .score div{border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
 .score b{display:block;font:700 34px/1.1 var(--hf);color:var(--clay)}
 .take{padding-left:20px;margin:0 0 14px}.take li{margin:0 0 8px}
+.steps3{padding-left:22px;margin:0 0 14px}.steps3 li{margin:0 0 8px}
 .bridge{font:700 clamp(21px,2.4vw,24px)/1.3 var(--hf);color:var(--head);margin:22px 0 12px}
 .go2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
 .opt[disabled]{opacity:.55;cursor:default}
+.opt.right[disabled]{opacity:1}
 .opt.wrong{border-color:var(--clay);text-decoration:line-through;text-decoration-color:var(--clay)}
-.scene3d-note{font-size:14px;color:var(--soft)}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.foot #back{min-width:44px;min-height:44px}
+/* lesson pieces shared with Chapters 1, 2 and 7 to 11 */
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
+.layer .lb i{width:8px;border-radius:2px;background:var(--line)}
+.layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
+.layer .lb i.on{background:var(--clay)}
+.gist{font:700 clamp(20px,2.2vw,23px)/1.35 var(--hf);color:var(--ink);border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:6px 0 14px!important}
+.shape{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.shape p{margin:0 0 8px!important}.shape p:last-child{margin:0!important}
+.newhere{border:1.5px dashed var(--head);border-radius:14px;padding:12px 14px;margin:16px 0}
+.newhere b{display:block;font:700 17px/1.2 var(--hf);color:var(--head);margin-bottom:6px}
+.newhere p{font-size:16px}
+.newhere p b,.shape p b,.aha p b,.deep p b,.deep li b,.soft p b,.try p b{display:inline;font:inherit;font-weight:700;color:inherit;margin:0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:last-of-type{border-bottom:0}
+.srow p{margin:0!important}
+.srow .pair{display:flex;flex-wrap:wrap;gap:6px}
+.srow .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow.done p{color:var(--head);font-weight:700}
+.deepbtn{padding-left:0}
+.deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
+.deep p{font-size:16px}
+.deep ul{margin:0 0 10px;padding-left:20px}.deep li{margin:0 0 4px;font-size:16px}
+.soft{border-left:3px solid var(--clay);padding:6px 0 6px 14px;margin:12px 0}
+.soft p{font-size:15px;color:var(--soft);margin:0 0 6px!important}.soft p:last-child{margin:0!important}
+.stamp{display:inline-flex;align-items:center;gap:5px;font:700 14px/1 var(--tf);letter-spacing:.02em;padding:4px 8px 4px 7px;border-radius:6px;border:1.5px solid currentColor;transform:rotate(-2deg);vertical-align:middle;white-space:nowrap}
+.stamp svg{width:12px;height:12px}
+.stamp.f{color:var(--head)}.stamp.p{color:var(--claytext);border-style:dashed}
+.prop{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:4px 0 14px}
+.prop .stamp{flex:none;margin-top:2px}
+.aha .stamp{margin:0 0 6px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.toggles button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--tf);cursor:pointer}
+.toggles button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
+.toggles button[disabled]{opacity:.5;cursor:default}
+/* paced try-its (Chapter 9's lemon is the model) */
+.slow{margin-top:6px}
+.slow p{font:700 20px/1.4 var(--hf);color:var(--head);margin:0 0 12px;opacity:0;transform:translateY(4px);transition:opacity 1.2s,transform 1.2s}
+.slow p.in{opacity:1;transform:none}.slow p.in.past{opacity:.42}
+.pace{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 12px}
+.pace i{display:block;height:100%;background:var(--clay);transform-origin:left center;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.cap{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}.stamp{transform:none}.flat .fing,.flat .lobe{transition:none}}
 </style>
 </head>
 <body class="lesson full">
@@ -90,7 +142,44 @@
   <canvas id="gl" aria-label="A 3D hand you can turn and tap. It is a model of the brain." role="img"></canvas>
   <div id="labels" aria-hidden="true"></div>
   <div class="flat" id="flat" aria-hidden="true"></div>
-  <div class="tools"><div class="seg" id="seg" role="group" aria-label="Which model"><button type="button" id="mHand" aria-pressed="true">Hand model</button><button type="button" id="mBrain" aria-pressed="false">Real brain</button></div><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button></div>
+  <div class="tools"><div class="seg" id="seg" role="group" aria-label="Which model"><button type="button" id="mHand" aria-pressed="true" aria-label="Hand model"><span class="lg">Hand model</span><span class="sh">Hand</span></button><button type="button" id="mBrain" aria-pressed="false" aria-label="Real brain"><span class="lg">Real brain</span><span class="sh">Brain</span></button></div><button type="button" class="ico" id="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button><button type="button" class="wbtn" id="wbtn" aria-expanded="false" aria-controls="gloss">Words</button></div>
+  <div class="gloss" id="gloss" hidden>
+    <h3>Words in this chapter</h3>
+    <dl>
+      <dt>Hand model</dt><dd>Siegel’s handy model of the brain: a fist with the thumb tucked in. The wrist, palm, thumb, fingers and fingertips each stand for a part of the brain.</dd>
+      <dt>Spinal cord</dt><dd>The cord down your back that carries signals between your body and your brain. The wrist in the hand model.</dd>
+      <dt>Brainstem</dt><dd>The deepest, oldest part of the brain. It runs breathing and heart rate and fires fight, flight, freeze or faint. The palm in the hand model.</dd>
+      <dt>Fight, flight, freeze, faint</dt><dd>The downstairs brain’s four fast survival moves when it senses danger: push back, run, go still, or collapse.<br>A note on freeze: you go still on the outside while your body stays revved up inside. So some books put freeze below the window, where movement stops, and others put it with fight and flight. When a book says “limp freeze”, it means faint.</dd>
+      <dt>Limbic area</dt><dd>The part tucked under the cortex. With the brainstem and body it creates emotion, and it helps with motivation, meaning, memory and attachment. The thumb in the hand model.</dd>
+      <dt>Amygdala</dt><dd>An almond-shaped part of the limbic area, one deep on each side, always watching for danger: your alarm. The thumb’s knuckle in the hand model.</dd>
+      <dt>Hippocampus</dt><dd>Part of the limbic area that links pieces of experience into memories of facts and of your own life.</dd>
+      <dt>Hypothalamus</dt><dd>Part of the limbic area that links body and brain through hormones.</dd>
+      <dt>Cortex</dt><dd>The brain’s folded outer layer, which perceives the world and thinks. The fingers in the hand model. Also called the neocortex.</dd>
+      <dt>Prefrontal cortex</dt><dd>The front of the cortex, just behind your forehead. The fingertips in the hand model.</dd>
+      <dt>Middle prefrontal area</dt><dd>The middle of the prefrontal cortex: the two middle fingertips. It links the cortex, the limbic area, the brainstem, the body and other people’s signals, and does nine jobs.</dd>
+      <dt>Orbitofrontal cortex</dt><dd>Part of the middle prefrontal area, just behind and above your eye sockets.</dd>
+      <dt>Anterior cingulate</dt><dd>A part on the border of the limbic area and the cortex. It steers attention, senses body states, helps calm emotion and responds to pain and to being left out.</dd>
+      <dt>Insula</dt><dd>Part of the middle prefrontal area that takes in signals straight from the body.</dd>
+      <dt>Upstairs and downstairs</dt><dd>The thinking front of the brain (upstairs) and the faster, older parts below it (downstairs).</dd>
+      <dt>Staircase</dt><dd>Siegel’s picture of the upstairs and downstairs linked, so they work as a team: the upstairs calms what comes from below, and the body and feelings still get a say.</dd>
+      <dt>Flipping your lid</dt><dd>When the fingertips lift off the thumb and palm: the upstairs stops linking and calming the parts below for a while, and the downstairs runs the show.</dd>
+      <dt>Low road</dt><dd>Siegel’s name for a flipped-lid state, when we act before we can think. It runs through four stages: trigger, transition, immersion and recovery.</dd>
+      <dt>Nine middle prefrontal functions</dt><dd>The fingertips’ nine jobs: body regulation, attuned communication, emotional balance, response flexibility, fear modulation, insight, empathy, morality and intuition.</dd>
+      <dt>Response flexibility</dt><dd>The pause before you act, so you can choose.</dd>
+      <dt>Attuned communication</dt><dd>Tuning in to what’s going on inside someone else.</dd>
+      <dt>Insight</dt><dd>Knowing yourself, linking your past, present and future.</dd>
+      <dt>Intuition</dt><dd>Listening to the wisdom of your body.</dd>
+      <dt>Thalamus</dt><dd>A gateway for what your senses take in.</dd>
+      <dt>Cerebellum</dt><dd>A part just behind the limbic area that helps balance the body’s movements, and thoughts with feelings. The hand model doesn’t show it.</dd>
+      <dt>Lobes of the cortex</dt><dd>The cortex’s four main areas on each side: occipital (space and seeing), temporal (sound), parietal (touch and how your body moves) and frontal (chosen movement, planning, thinking, imagining and attention).</dd>
+      <dt>Triune brain</dt><dd>Paul MacLean’s picture of the brain as three linked layers, oldest to newest: the brainstem, the limbic area and the neocortex.</dd>
+      <dt>Remodeling</dt><dd>Siegel’s word for what happens to the upstairs in the teenage years, from about 12 to about 24.</dd>
+      <dt>Repair</dt><dd>Going back after you’ve flipped your lid: reconnecting, owning your part, and saying sorry if you need to.</dd>
+      <dt>Integration</dt><dd>From Chapter 1: different parts kept different and linked, so they work together as a whole. Siegel sees it as the heart of a healthy mind.</dd>
+      <dt>Finding</dt><dd>From Chapter 0: something research has shown.</dd>
+      <dt>Proposal</dt><dd>From Chapter 0: an idea Siegel puts forward from the research, his clinical work and reasoning across fields, for others to test.</dd>
+    </dl>
+  </div>
   <p class="cap" id="cap" aria-live="polite"></p>
   <p class="hint" id="hint">Drag to turn the hand. Tap a part to name it.</p>
   <aside class="panel" id="panel" aria-label="Lesson">
@@ -105,10 +194,16 @@
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 3: The Hand Model =================
-   One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
-   Shared state below is read by the 3D scene and by the flat stand-in. */
+   One file. The 3D scene uses the book's own three.js (lib/). Nothing is sent anywhere; the only thing kept
+   is the reader's place in the book (book.js, on this device). Every fact on this page is listed, with its book
+   and entry code, on the book's Sources page (sources.html#ch3); the codes in these comments are only for that.
+   Full redo, 2026-12-14 (review Fix 8): three layers, four parts, Starting here?, Words, paced try-its, extras.
+   The 3D hand, the real brain, the staircase, the lamps and the 8:30 scene are kept from the 2026-12-11 build.
+   The hand is Siegel's hand model (PG-0076, PG-0354); the lamps, the staircase's beads, the lobe colours and the
+   bands are this book's drawing of what the books say; the morning and its moments are written for the book. */
 const $ = (s, r = document) => r.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone = () => Sheet.phone();   /* an upright phone: the sheet (sheet.js); a phone turned sideways gets the side panel */
@@ -131,9 +226,10 @@ const LET = 0.14;
 
 const handState = () => ({ fold: 1, curl: 1, lid: 0, alarm: 0, build: 1, show: 1, lamps: [1, 1, 1, 1, 1, 1, 1, 1, 1] });
 const A = { t: handState(), s: handState() };               // your hand
-const B = { t: handState(), s: handState() };               // the child's hand (replay only)
+const B = { t: handState(), s: handState() };               // the child's hand (replay, the kids' extra and the rehearsal)
 B.t.show = B.s.show = 0;
-const G = { t: { mix: 0, open: 0, stairs: 0, down: 0, up: 0, two: 0 }, s: { mix: 0, open: 0, stairs: 0, down: 0, up: 0, two: 0 } };
+const G = { t: { mix: 0, open: 0, stairs: 0, down: 0, up: 0, two: 0, lobes: 0, thumb: 0 }, s: { mix: 0, open: 0, stairs: 0, down: 0, up: 0, two: 0, lobes: 0, thumb: 0 } };
+let BAND = -1;   /* the back-to-front map: which band of the real brain's cortex is lit (-1: none) */
 function snap() { for (const o of [A, B, G]) for (const k in o.t) o.s[k] = Array.isArray(o.t[k]) ? o.t[k].slice() : o.t[k]; }
 
 /* What the lesson can ask of the scene. Replaced by the real thing once 3D is ready. */
@@ -181,8 +277,32 @@ function flatHand(id, sc) {
     <g stroke="none">${lamps}</g>
    </g></g>`;
 }
-flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D hand here, so this is a flat picture. Every step still works.</p><svg viewBox="20 10 460 300" role="img" aria-label="A drawing of the hand model: wrist, palm, thumb and fingers"><g transform="translate(40 0)">${flatHand('fa', 1)}</g><g transform="translate(290 100)" id="fbWrap">${flatHand('fb', 0.66)}</g></svg>`;
+const BOUT = 'M70 150 C58 92 104 40 182 34 C262 26 342 58 358 118 C368 156 350 186 326 194 C304 212 262 214 240 200 C214 222 160 226 130 204 C96 206 72 190 70 150 Z';
+const LOBEFILL = ['#6FA597', '#B9D3DD', '#EBB898', '#E2D29C'];   /* frontal, parietal, temporal, occipital: this book's colours */
+const LOBEPATH = ['M0 0 L198 0 L176 135 L95 170 L0 170 Z', 'M198 0 L300 0 L292 160 L250 152 L176 135 Z', 'M0 170 L95 170 L176 135 L250 152 L292 160 L292 280 L0 280 Z', 'M300 0 L420 0 L420 280 L292 280 L292 160 Z'];
+const BANDPATH = ['M248 0 L420 0 L420 280 L0 280 L0 170 L95 170 L176 135 L236 150 Z', 'M198 0 L248 0 L236 150 L176 135 Z', 'M118 0 L198 0 L176 135 L108 166 Z', 'M0 0 L118 0 L108 166 L0 170 Z'];
+const LOBETXT = [['Frontal', 92, 100], ['Parietal', 236, 78], ['Temporal', 168, 196], ['Occipital', 322, 126]];
+const BANDTXT = ['Back: the world outside', 'Touch', 'Action', 'Time, minds, right and wrong'];
+flat.innerHTML = `<p class="flatnote">This browser can’t draw the 3D hand here, so this is a flat picture. Every step still works.</p><svg id="fhands" viewBox="20 10 460 300" role="img" aria-label="A drawing of the hand model: wrist, palm, thumb and fingers"><g transform="translate(40 0)">${flatHand('fa', 1)}</g><g transform="translate(290 100)" id="fbWrap">${flatHand('fb', 0.66)}</g></svg>
+ <svg id="fbrain" viewBox="40 8 360 262" role="img" aria-label="A side view of the real brain, front on the left" style="display:none">
+  <defs><clipPath id="bclip"><path d="${BOUT}"/></clipPath></defs>
+  <ellipse cx="300" cy="212" rx="46" ry="25" fill="#A9BFB4" stroke="#1E4D47" stroke-width="3"/>
+  <path d="M238 196 C236 226 240 246 246 262 L268 262 C262 240 262 220 266 198 Z" fill="#E3C3A2" stroke="#1E4D47" stroke-width="3"/>
+  <g clip-path="url(#bclip)">${LOBEPATH.map((d, i) => `<path class="lobe" data-l="${i}" d="${d}" fill="#DCE6E0"/>`).join('')}${BANDPATH.map((d, i) => `<path class="lobe" data-b="${i}" d="${d}" fill="#E08A66" opacity="0"/>`).join('')}</g>
+  <path d="${BOUT}" fill="none" stroke="#1E4D47" stroke-width="3"/>
+  <path d="M198 38 L176 135 M95 170 L176 135 L250 152 L292 160 M300 64 L292 160" fill="none" stroke="#1E4D47" stroke-width="2" stroke-dasharray="5 5"/>
+  <g id="flobe" style="display:none">${LOBETXT.map(([t, x, y]) => `<text x="${x}" y="${y}" text-anchor="middle">${t}</text>`).join('')}</g>
+  <text id="fband" x="220" y="250" text-anchor="middle" style="display:none"></text>
+ </svg>`;
 function drawFlat() {
+  const brainOn = G.t.mix > 0.5, fh = $('#fhands'), fbr = $('#fbrain');
+  if (fh && fbr) {
+    fh.style.display = brainOn ? 'none' : ''; fbr.style.display = brainOn ? '' : 'none';
+    fbr.querySelectorAll('[data-l]').forEach((p) => p.setAttribute('fill', G.t.lobes > 0.5 ? LOBEFILL[+p.dataset.l] : '#DCE6E0'));
+    fbr.querySelectorAll('[data-b]').forEach((p) => p.setAttribute('opacity', BAND === +p.dataset.b ? '0.85' : '0'));
+    $('#flobe').style.display = G.t.lobes > 0.5 ? '' : 'none';
+    const fb = $('#fband'); fb.style.display = BAND >= 0 ? '' : 'none'; if (BAND >= 0) fb.textContent = BANDTXT[BAND];
+  }
   for (const [H, id] of [[A, 'fa'], [B, 'fb']]) {
     const g = $('#' + id); if (!g) continue;
     if (H === B) { $('#fbWrap').style.display = B.t.show > 0.5 ? '' : 'none'; flat.querySelector('svg').setAttribute('viewBox', B.t.show > 0.5 ? '20 10 460 300' : '70 10 210 300'); }
@@ -199,9 +319,12 @@ function visibleRect() {
   if (phone()) { const top = p.top - s.top; return { x: 0, y: 0, w: W, h: Math.max(120, top) }; }
   const left = p.right - s.left + 8; return { x: left, y: 0, w: Math.max(160, W - left), h: H };
 }
+const toolsBottom = () => { const t = $('.tools'); if (!t) return 56; const r = t.getBoundingClientRect(), s = sceneEl.getBoundingClientRect(); return r.bottom - s.top; };
 function placeOverlays() {
-  const v = visibleRect(), tools = $('.tools'), hint = $('#hint');
-  capEl.style.left = (v.x + 12) + 'px'; capEl.style.top = (v.y + 64) + 'px'; capEl.style.maxWidth = Math.min(420, v.w - 24) + 'px';
+  const v = visibleRect(), tools = $('.tools'), hint = $('#hint'), gl = $('#gloss');
+  gl.style.top = (toolsBottom() + 8) + 'px'; gl.style.maxHeight = Math.max(160, (phone() ? v.h : sceneEl.clientHeight) - toolsBottom() - 20) + 'px';
+  if (!phone()) gl.style.width = `min(360px, ${Math.max(220, sceneEl.clientWidth - v.x - 24)}px)`; else gl.style.width = '';
+  capEl.style.left = (v.x + 12) + 'px'; capEl.style.top = Math.max(v.y + 64, toolsBottom() + 8) + 'px'; capEl.style.maxWidth = Math.min(420, v.w - 24) + 'px';
   hint.style.left = (v.x + 14) + 'px'; hint.style.top = (v.y + v.h - 30) + 'px';
   tools.style.right = '12px';
   flat.style.inset = 'auto'; Object.assign(flat.style, { left: v.x + 'px', top: v.y + 'px', width: v.w + 'px', height: v.h + 'px' });
@@ -335,7 +458,7 @@ async function start3D() {
     const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     function seg2(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy))); return Math.hypot(px - ax - t * dx, py - ay - t * dy); }
     const hemi = (side) => {
-      const g = merge(new THREE.IcosahedronGeometry(1, 40)); const p = g.attributes.position, n = p.count, grv = new Float32Array(n), pw = new Float32Array(n), vw = new Float32Array(n), v = new THREE.Vector3();
+      const g = merge(new THREE.IcosahedronGeometry(1, 40)); const p = g.attributes.position, n = p.count, grv = new Float32Array(n), pw = new Float32Array(n), vw = new Float32Array(n), lb = new Uint8Array(n), bd = new Uint8Array(n), v = new THREE.Vector3();
       for (let i = 0; i < n; i++) {
         v.fromBufferAttribute(p, i); const ux = v.x, uy = v.y, uz = v.z, lz = uz * side;
         const x = ux * 1.24; let y = uy * 0.84; const w = lz >= 0 ? lz * 0.5 : lz * 0.17;
@@ -349,9 +472,12 @@ async function start3D() {
         const d = 1 - (1 - gv) * 0.04 + gv * 0.01;
         p.setXYZ(i, x * d, y * d, side * (0.25 + w * d)); grv[i] = gv;
         pw[i] = ss(-0.44, -0.56, ux + 0.18 * uy) * ss(-0.78, -0.5, uy); vw[i] = ss(0.7, 0.88, ux);
+        const ys = -0.2 + (ux + 0.62) * 0.2885, xc = -0.05 + (0.99 - uy) * 0.3086;   /* the lateral fissure and the central groove, roughly */
+        const lo = ux > 0.62 ? 3 : (uy < ys && ux > -0.72) ? 2 : ux < xc ? 0 : 1; lb[i] = lo;
+        bd[i] = pw[i] > 0.5 ? 3 : lo === 0 ? 2 : (lo === 1 && ux < xc + 0.26) ? 1 : 0;
       }
       g.computeVertexNormals(); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-      const me = new THREE.Mesh(g, cortexMat); me.add(new THREE.Mesh(g, OLc)); me.userData = { part: 'bcortex', who: 'brain', side, grv, pw, vw, regional: true }; pick.push(me); brain.add(me); hemis.push(me);
+      const me = new THREE.Mesh(g, cortexMat); me.add(new THREE.Mesh(g, OLc)); me.userData = { part: 'bcortex', who: 'brain', side, grv, pw, vw, lb, bd, regional: true }; pick.push(me); brain.add(me); hemis.push(me);
     };
     hemi(1); hemi(-1);
     const cbl = mk(ell(0.42, 0.25, 0.6), M(COL.cbl), 'cbl', 'brain'); cbl.position.set(0.86, -0.56, 0); brain.add(cbl);
@@ -375,10 +501,16 @@ async function start3D() {
     theme();
   }
   const cP = new THREE.Color(COL.pfc), cC = new THREE.Color(COL.cortex), cDim = new THREE.Color(COL.dim), cL = new THREE.Color(COL.line), cLP = new THREE.Color(COL.lineP), cV = new THREE.Color(0xBFD3CB), tmp = new THREE.Color();
-  function paintBrain(think, vis) {
-    const key = think.toFixed(2) + vis.toFixed(2); if (key === BR.lastKey) return; BR.lastKey = key;
+  const LOBE = [0x6FA597, 0xB9D3DD, 0xEBB898, 0xE2D29C].map((c) => new THREE.Color(c)), cBand = new THREE.Color(0xE08A66);
+  function paintBrain(think, vis, lobes, band) {
+    lobes = Math.round(lobes * 20) / 20;
+    const key = think.toFixed(2) + vis.toFixed(2) + lobes + ':' + band; if (key === BR.lastKey) return; BR.lastKey = key;
     const pc = new THREE.Color().copy(cP).lerp(cDim, 1 - think), ln = new THREE.Color();
-    for (const h of BR.hemis) { const { grv, pw, vw } = h.userData, col = h.geometry.attributes.color; for (let i = 0; i < grv.length; i++) { tmp.copy(cC).lerp(cV, vw[i] * vis); tmp.lerp(pc, pw[i]); ln.copy(cL).lerp(cLP, pw[i]); tmp.lerp(ln, (1 - grv[i]) * 0.85); col.setXYZ(i, tmp.r, tmp.g, tmp.b); } col.needsUpdate = true; }
+    for (const h of BR.hemis) { const { grv, pw, vw, lb, bd } = h.userData, col = h.geometry.attributes.color; for (let i = 0; i < grv.length; i++) {
+      tmp.copy(cC).lerp(cV, vw[i] * vis); tmp.lerp(pc, pw[i]);
+      if (lobes > 0) tmp.lerp(LOBE[lb[i]], lobes * 0.9);
+      if (band >= 0) { if (bd[i] === band) tmp.lerp(cBand, 0.85); else tmp.lerp(cDim, 0.55); }
+      ln.copy(cL).lerp(cLP, pw[i]); tmp.lerp(ln, (1 - grv[i]) * 0.85); col.setXYZ(i, tmp.r, tmp.g, tmp.b); } col.needsUpdate = true; }
   }
 
   /* ---------- theme: outlines follow light and dark ---------- */
@@ -399,14 +531,20 @@ async function start3D() {
     'b-amyg': [() => BR.amyg && BR.amyg[0], 'Amygdala', [0, -0.05, 0.25], 'clay'], 'b-amyg2': [() => BR.amyg && BR.amyg[1], 'Amygdala', [0, -0.05, -0.25], 'clay'],
     'b-pfc': [() => brain, 'Prefrontal cortex', [-1.15, 0.35, 0.35]], 'b-thal': [() => BR.thal, 'Thalamus', [0, 0.15, 0.1]],
     'b-stem': [() => brain && brain.children.find((c) => c.userData.part === 'bstem'), 'Brainstem', [0, -0.25, 0]], 'b-cbl': [() => brain && brain.children.find((c) => c.userData.part === 'cbl'), 'Cerebellum', [0.1, -0.1, 0.5]],
-    'b-back': [() => brain, 'Back of the cortex', [1.15, 0.2, 0.45]]
+    'b-back': [() => brain, 'Back of the cortex', [1.15, 0.2, 0.45]],
+    'h-neo': [() => HA.fingers[3][1].children[0], 'Neocortex', [0, 0.06, 0.1]], 'h-hippo': [() => HA.segs[1], 'Hippocampus', [0, 0, 0.13]],
+    'b-fr': [() => brain, 'Frontal lobe', [-0.85, 0.5, 0.72]], 'b-par': [() => brain, 'Parietal lobe', [0.35, 0.72, 0.6]],
+    'b-tem': [() => brain, 'Temporal lobe', [-0.15, -0.3, 0.8]], 'b-occ': [() => brain, 'Occipital lobe', [1.15, 0.05, 0.5]],
+    'b-band0': [() => brain, 'The world outside', [0.95, 0.25, 0.6], 'clay'], 'b-band1': [() => brain, 'Touch', [0.3, 0.72, 0.6], 'clay'],
+    'b-band2': [() => brain, 'Action', [-0.35, 0.78, 0.6], 'clay'], 'b-band3': [() => brain, 'Time, minds, right and wrong', [-1.05, 0.25, 0.55], 'clay']
   };
   const labEls = {};
   for (const k in LAB) { const e = document.createElement('span'); e.className = 'lab' + (LAB[k][3] ? ' ' + LAB[k][3] : ''); e.textContent = LAB[k][1]; labelsEl.appendChild(e); labEls[k] = e; }
   let activeLabels = [];
   X.labels = (a) => { activeLabels = a || []; };
   function drawLabels(vr) {
-    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, handMode = G.s.mix < 0.5, placed = [];
+    cam.updateMatrixWorld();
+    const W = sceneEl.clientWidth, H = sceneEl.clientHeight, handMode = G.s.mix < 0.5, placed = [], top = Math.max(vr.y + 56, toolsBottom() + 6);
     for (const k in labEls) {
       const e = labEls[k], isBrain = k.startsWith('b-');
       let on = activeLabels.includes(k) && (isBrain ? !handMode : handMode);
@@ -415,9 +553,10 @@ async function start3D() {
       if (wp.z > 1) { e.style.display = 'none'; continue; }
       e.style.display = 'block';
       const x = (wp.x + 1) / 2 * W, y = (1 - wp.y) / 2 * H, w = e.offsetWidth;
-      const px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, x - w / 2))), py = Math.round(Math.min(vr.y + vr.h - 34, Math.max(vr.y + 56, y - 14)));
+      const px = Math.round(Math.min(vr.x + vr.w - w - 6, Math.max(vr.x + 6, x - w / 2))), py = Math.round(Math.min(vr.y + vr.h - 34, Math.max(top, y - 14)));
       let qy = py; const hgt = e.offsetHeight || 26;
       for (const r of placed) if (px < r.x + r.w + 4 && px + w + 4 > r.x && qy < r.y + r.h + 3 && qy + hgt + 3 > r.y) qy = r.y + r.h + 4;
+      if (qy + hgt > vr.y + vr.h - 2) { e.style.display = 'none'; continue; }
       placed.push({ x: px, y: qy, w, h: hgt });
       e.style.transform = `translate(${px}px,${qy}px)`;
     }
@@ -450,7 +589,7 @@ async function start3D() {
   X.VIEWS = VIEWS;
   let lastView = 'front';
   /* far enough back that the model fits the part of the screen the panel leaves free */
-  const frameRect = () => { const v = visibleRect(); return { x: v.x, y: v.y + 52, w: v.w, h: Math.max(100, v.h - 84) }; };
+  const frameRect = () => { const v = visibleRect(), y = Math.max(v.y + 52, phone() ? toolsBottom() + 4 : 0); return { x: v.x, y, w: v.w, h: Math.max(100, v.h - (y - v.y) - 32) }; };
   const dist = (vr, k) => { const H = Math.max(1, sceneEl.clientHeight); return k * 1.42 / (Math.tan(cam.fov * Math.PI / 360) * Math.min(vr.w, vr.h) / H); };
   function goal(name) { const vr = frameRect(), [t, d, k] = VIEWS[name]; const tv = new THREE.Vector3(...t); return [new THREE.Vector3(...d).normalize().multiplyScalar(dist(vr, k)).add(tv), tv]; }
   X.view = (name, now) => { lastView = name; const [p, t] = goal(name); if (now || RM) { cam.position.copy(p); ctl.target.copy(t); camGoal = tgtGoal = null; ctl.update(); } else { camGoal = p; tgtGoal = t; } };
@@ -477,7 +616,7 @@ async function start3D() {
 
   /* ---------- one frame ---------- */
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-  const cOn = new THREE.Color(COL.lampOn), cOff = new THREE.Color(COL.lampOff), cAm = new THREE.Color(COL.amyg), cAm2 = new THREE.Color(COL.amygHi);
+  const cOn = new THREE.Color(COL.lampOn), cOff = new THREE.Color(COL.lampOff), cAm = new THREE.Color(COL.amyg), cAm2 = new THREE.Color(COL.amygHi), cThumb = new THREE.Color(0xF2A57E);
   const pa = new THREE.Vector3(), pb = new THREE.Vector3();
   function stepHand(H, h, now) {
     const S = H.s;
@@ -490,6 +629,7 @@ async function start3D() {
     h.mats.amyg.color.copy(cAm).lerp(cAm2, a * pulse); h.mats.amyg.emissive.setRGB(a * pulse * 0.25, a * pulse * 0.06, 0);
     h.amyg.scale.setScalar(1 + a * pulse * 0.35);
     h.mats.limbic.color.set(COL.limbic).lerp(cAm, a * 0.35);
+    const th = H === A ? G.s.thumb : 0; if (th > 0.01) h.mats.limbic.color.lerp(cThumb, th * 0.6); h.mats.limbic.emissive.setRGB(th * 0.16, th * 0.07, 0);
     const b = S.build, tr = b < 0.99;
     for (const k of ['cortex', 'pfc', 'mpfc']) { const m = h.mats[k]; m.transparent = tr; m.opacity = 0.16 + 0.84 * b; m.depthWrite = !tr; }
     h.olF.uniforms.o.value = 0.25 + 0.75 * b;
@@ -534,7 +674,7 @@ async function start3D() {
         BR.hemis.forEach((h) => { h.children[0].visible = op < 0.25; h.position.z = h.userData.side * op * 0.18; });
         const pulse = RM ? 0.6 : Math.sin(now / 1000 * 7) * 0.5 + 0.5, al = A.s.alarm;
         BR.amygMat.color.copy(cAm).lerp(cAm2, al * pulse); BR.amyg.forEach((s) => s.scale.setScalar(1 + al * pulse * 0.18));
-        paintBrain(1 - A.s.lid * 0.85, race ? Math.min(1, race.t * 2) : 0);
+        paintBrain(1 - A.s.lid * 0.85, race ? Math.min(1, race.t * 2) : 0, G.s.lobes, BAND);
         const rv = !!race; BR.roads.visible = rv && op > 0.25; BR.eyes.forEach((e) => (e.visible = BR.roads.visible));
         if (race) {
           race.t += dt / (RM ? 1.6 : 3.6); const r = race.t; BR.pf.visible = BR.ps.visible = true;
@@ -560,12 +700,25 @@ async function start3D() {
 
 /* ================= the lesson ================= */
 const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
 const done = {};
 let sceneChoice = -1; /* what the reader chose at 8:30; kept only while the page is open */
 let cur = 0, timers = [];
 const later = (fn, ms) => { const t = setTimeout(fn, RM ? Math.min(ms, 60) : ms); timers.push(t); return t; };
+const hold = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };   /* reading pauses: kept with reduced motion */
 const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const PARTS = 4;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${PARTS}${fin ? ', finished' : ''}</p>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>';
+const LAYER = ['The gist', 'The shape', 'The real thing'];
+const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
+const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
+const extraNote = '<p class="small">This is an extra. Skip it with Next if you like.</p>';
+const STAMP_F = '<span class="stamp f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Found</span>';
+const STAMP_P = '<span class="stamp p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v9M12 19h.01"/></svg>Proposed</span>';
+const propLine = (txt) => `<p class="prop">${STAMP_P}<span>${txt}</span></p>`;
+function bindDeeper() { screenEl.querySelectorAll('.deepbtn').forEach((b) => (b.onclick = () => { const d = b.nextElementSibling; d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); b.textContent = d.hidden ? b.dataset.l : 'Show less'; if (!d.hidden) reveal(d); })); }
 
 /* scroll the lesson panel (only the panel) so an element is in view */
 function reveal(el, top) {
@@ -578,111 +731,224 @@ function hand(H, o) { Object.assign(H.t, o); if (o.lamps === 1) H.t.lamps = [1, 
 function calm() {
   hand(A, { fold: 1, curl: 1, lid: 0, alarm: 0, build: 1, show: 1, lamps: 1 }); A.remodel = 0; A.hideLamps = false;
   hand(B, { fold: 1, curl: 1, lid: 0, alarm: 0, build: 1, show: 0, lamps: 1 });
-  Object.assign(G.t, { mix: 0, open: 0, stairs: 0, down: 0, up: 0, two: 0 });
-  X.labels([]); X.onTap = null; setModelUI(false); $('#seg').hidden = false;
+  Object.assign(G.t, { mix: 0, open: 0, stairs: 0, down: 0, up: 0, two: 0, lobes: 0, thumb: 0 }); BAND = -1;
+  X.labels([]); X.onTap = null; setModelUI(false); $('#seg').hidden = false; drawFlat();
 }
 
 /* hand model or real brain */
 const mHand = $('#mHand'), mBrain = $('#mBrain');
 let modelHook = null;
 function setModelUI(b) { mHand.setAttribute('aria-pressed', String(!b)); mBrain.setAttribute('aria-pressed', String(b)); }
-function setModel(b) { if (b && X.buildBrain) X.buildBrain(); G.t.mix = b ? 1 : 0; G.t.open = b ? 0.75 : 0; setModelUI(b); modelHook && modelHook(b); }
+function setModel(b) { if (b && X.buildBrain) X.buildBrain(); G.t.mix = b ? 1 : 0; G.t.open = b ? 0.75 : 0; setModelUI(b); drawFlat(); modelHook && modelHook(b); }
 mHand.onclick = () => setModel(false); mBrain.onclick = () => setModel(true);
 $('#reset').onclick = () => X.reset();
 
+/* ---------- the Words card ---------- */
+const gloss = $('#gloss'), wbtn = $('#wbtn');
+wbtn.onclick = () => { gloss.hidden = !gloss.hidden; wbtn.setAttribute('aria-expanded', String(!gloss.hidden)); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.hidden) { gloss.hidden = true; wbtn.setAttribute('aria-expanded', 'false'); wbtn.focus(); } });
+
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
-function quiz(el, q, opts, onRight) {
+function quiz(el, q, opts, onRight, onAny) {
   el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i];
     el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    fb.textContent = o[1]; reveal(fb);
-    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(); }
-    else b.classList.add('wrong');
+    fb.textContent = o[1]; reveal(fb); onAny && onAny(+b.dataset.i, !!o[2]);
+    if (o[2]) { b.classList.add('right'); el.querySelectorAll('.opt').forEach((x) => { if (x !== b) x.disabled = true; }); onRight && onRight(+b.dataset.i); }
+    else { b.classList.add('wrong'); wobble(el); }
   });
 }
+function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
+/* a row sort: each line gets one of a few labels; rows: [text, rightIndex, rightFeedback, wrongFeedback, onRight?] */
+function sortRows(el, rows, labels, onAll) {
+  el.innerHTML = rows.map((r, i) => `<div class="srow" data-i="${i}"><p>${r[0]}</p><div class="pair">${labels.map((l, j) => `<button type="button" class="opt" data-j="${j}">${l}</button>`).join('')}</div></div>`).join('') + '<p class="fb" role="status"></p>';
+  const fb = $(':scope > .fb', el); let left = rows.length;
+  el.querySelectorAll('.srow').forEach((row) => row.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
+    const r = rows[+row.dataset.i]; if (row.classList.contains('done')) return;
+    if (+b.dataset.j === r[1]) { b.classList.add('right'); row.classList.add('done'); row.querySelectorAll('.opt').forEach((x) => (x.disabled = true)); fb.textContent = r[2]; r[4] && r[4](); if (--left === 0) onAll && onAll(); }
+    else { b.classList.add('wrong'); fb.textContent = r[3]; wobble(row); }
+    reveal(fb);
+  })));
+}
+const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return; g.hidden = false; later(() => reveal(g), 200); };
+
+/* a paced try-it: one line at a time with a pause after each (Chapter 9's lemon is the model).
+   lines: [text, ms, fn?]; fn changes the picture as its line appears. The pauses stay with reduced motion. */
+const pacedHTML = (intro, label = 'Start') => `<p class="pin">${intro}</p><div class="row"><button type="button" class="btn pgo">${label}</button><button type="button" class="link pskip" hidden>Skip the pauses</button></div><div class="slow"></div><div class="pace" hidden><i></i></div>`;
+function paced(root, lines, onEnd) {
+  const go = $('.pgo', root), skip = $('.pskip', root), intro = $('.pin', root), box = $('.slow', root), pace = $('.pace', root), bar = $('i', pace);
+  let k = 0, running = false, lt = [];
+  const end = () => { running = false; pace.hidden = true; skip.hidden = true; onEnd && onEnd(); };
+  const line = () => {
+    if (k >= lines.length) { end(); return; }
+    const [t, ms, fn] = lines[k++];
+    box.querySelectorAll('p').forEach((x) => x.classList.add('past'));
+    const e = document.createElement('p'); e.textContent = t; box.append(e);
+    requestAnimationFrame(() => e.classList.add('in')); reveal(pace.hidden ? e : pace);
+    fn && fn();
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth;
+    bar.style.transition = `transform ${ms}ms linear`; bar.style.transform = 'scaleX(1)';
+    lt.push(hold(line, ms));
+  };
+  go.onclick = () => { if (running) return; running = true; k = 0; box.innerHTML = ''; go.hidden = true; if (intro) intro.hidden = true; skip.hidden = false; pace.hidden = false; line(); };
+  skip.onclick = () => { lt.forEach(clearTimeout); lt = []; box.innerHTML = ''; lines.forEach(([t, , fn]) => { const e = document.createElement('p'); e.className = 'in'; e.textContent = t; box.append(e); fn && fn(); }); end(); };
+}
+
+/* a stop screen: the last screen of a part (style.css: .stop); st() sets the picture */
+const stopScreen = (n, recap, st) => ({ id: 'stop' + n, part: n, name: 'Stop here?', next: null, gate: false, stop: n,
+  html: () => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   ${MARK}
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { st(); BK && BK.finish(n, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
 
 /* ---------- the screens ---------- */
 const S = [];
 
-/* Quick check on Chapter 2 */
-S.push({ id: 'check', name: 'Quick check', next: 'Start the school run', gate: true,
-  html: () => `<h2>Quick check: Chapter 2</h2>
+/* ================= Part 1: the scene, the gist and the shape ================= */
+
+/* Quick check on Chapter 2 (DM3S-0139), and Starting here? (WBC-0001, PG-0353) */
+S.push({ id: 'check', part: 1, name: 'Quick check', next: '8:30', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check: Chapter 2</h2>
   <p class="key">Before the school run, one question on the triangle.</p>
-  <div class="try" id="q"></div>
-  <p><a class="link" href="02-triangle.html" data-turn="prev" data-num="2" data-title="The Triangle of Well-Being">Back to Chapter 2</a></p>`,
+  <div class="newhere"><b>Starting here? Four things you need</b>
+   <p><b>The day so far.</b> Back to the weekday: at 7:42 everyone rushed to get out the door. (Chapter 2’s slow breakfast was a Saturday.) Now it’s 8:30, and you’re driving the kids to school.</p>
+   <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
+   <p><b>From <a href="01-river.html" data-turn="prev" data-num="1" data-title="The River of Integration">Chapter 1</a>.</b> A healthy mind keeps its parts different and linked. When the links are lost, you drift to a bank: chaos (out of control) or rigidity (stuck).</p>
+   <p><b>From <a href="02-triangle.html" data-turn="prev" data-num="2" data-title="The Triangle of Well-Being">Chapter 2</a>.</b> Your mind, your brain and your relationships are three sides of one flow. Today you hold the brain in one hand. New words are under <b>Words</b>, at the top of the picture.</p></div>
+  <div class="try" id="q"></div>`,
   enter() { calm(); X.view('front'); },
   bind() { quiz($('#q'), 'In this book, “brain” means…', [
     ['Only the organ inside your skull', 'That’s the part we zoom into today. But in this book “brain” means more than that: your whole nervous system, all through your body.'],
     ['Your whole nervous system, all through your body', 'Yes. Today we zoom in on the part inside your skull, and you’ll hold it in one hand. Your wrist will stand for the cord that links it to the rest of you.', true],
     ['Another word for your mind', 'Close, but they’re different. The brain carries the flow; the mind steers it. “Brain” here means your whole nervous system.']], () => pass()); } });
 
-/* The scene */
-S.push({ id: 'scene', name: '8:30', next: 'What just happened?', gate: true,
-  html: () => `<h2>8:30, the school run</h2>
-  <p>The kids are in the back seat, arguing over the window. You’re already late.</p>
-  <p>A car swerves into your lane. You slam on the brakes, and your right arm shoots out across the passenger seat. You never decided to do that.</p>
-  <p>Then it comes out of you, loud. At the other driver. Then at the back seat: “Quiet! Both of you!”</p>
-  <p>Silence. In the mirror, a small face, eyes wide.</p>
-  <div class="try" id="q"></div>`,
-  enter() { calm(); X.view('front'); $('#seg').hidden = true; later(() => hand(A, { alarm: 1 }), 900); later(() => hand(A, { lid: 1 }), 1500); },
+/* The scene: 8:30 (written for the book; the arm thrown out across a passenger: WBC-0125), paced */
+const SCENE = [
+  ['The kids are in the back seat, arguing over the window. You’re already late.', 4500],
+  ['A car swerves into your lane.', 3200, () => hand(A, { alarm: 1 })],
+  ['You slam on the brakes. Your right arm shoots out across the passenger seat. You never decided to do that.', 6000],
+  ['Then it comes out of you, loud. At the other driver.', 4200, () => hand(A, { lid: 1 })],
+  ['Then at the back seat: “Quiet! Both of you!”', 4200],
+  ['Silence. In the mirror, a small face, eyes wide.', 4500]];
+S.push({ id: 'scene', part: 1, name: '8:30', next: '“I lost it”', gate: true,
+  html: () => `${ptag(1)}<h2>8:30, the school run</h2>
+  <div class="try" id="sc"><b>Read it slowly</b>${pacedHTML('A short scene, one line at a time. Let each line land before the next. Watch the hand, too.')}
+   <div id="sq" hidden></div></div>`,
+  enter() { calm(); X.view('front'); $('#seg').hidden = true; },
   bind() {
-    const el = $('#q'); const say = 'Hold on to your answer. Later in this chapter you’ll replay this moment in slow motion, inside you and inside the back seat.';
-    const ch = [['Keep driving. Say nothing.', say, true], ['“That driver nearly hit us!”', say, true], ['“I yelled. That car scared me. I’m sorry.”', say, true]];
-    quiz(el, 'What do you do next?', ch, () => pass());
-    el.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => { sceneChoice = +b.dataset.i; }));
+    const el = $('#sq'), say = 'Hold on to your answer. At the end of this chapter you’ll replay this moment in slow motion, inside you and inside the back seat.';
+    paced($('#sc'), SCENE, () => { el.hidden = false; reveal(el); });
+    quiz(el, 'What do you do next?', [['Keep driving. Say nothing.', say, true], ['“That driver nearly hit us!”', say, true], ['“I yelled. That car scared me. I’m sorry.”', say, true]], () => pass(), (i) => { sceneChoice = i; });
+    if (done.scene) { el.hidden = false; hand(A, { alarm: 1, lid: 1 }); }
   } });
 
-/* Start from what everyone knows */
-S.push({ id: 'known', name: '“I lost it”', next: 'Meet the parts', gate: true,
-  html: () => `<h2>“I lost it”</h2>
+/* Start from what everyone knows: "I lost it", and make the fist (PG-0354, PG-0355, BS-0388), paced */
+const FIST = [
+  ['Hold up one hand.', 3200, () => hand(A, { fold: 0, curl: 0 })],
+  ['Fold your thumb into your palm.', 4200, () => hand(A, { fold: 1 })],
+  ['Now fold your fingers down over your thumb.', 4200, () => hand(A, { curl: 1 })],
+  ['Turn it so your knuckles face you.', 3800],
+  ['Feel your two middle fingertips. They touch your thumb and your palm at the same time.', 6000, () => { for (let i = 0; i < 9; i++) X.flash(i, 2.4); }]];
+S.push({ id: 'known', part: 1, name: '“I lost it”', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>“I lost it”</h2>
   <p class="key">Everyone has said it. “I lost it.” “I flipped.” “I wasn’t thinking.”</p>
   <p>It sounds like a figure of speech. It’s closer to a description. And you can hold it in one hand.</p>
-  <div class="try"><b>Try it with your own hand</b><p>Hold up one hand. Fold your thumb into your palm. Now fold your fingers down over your thumb.</p>
-  <button type="button" class="btn" id="fist">I made a fist</button><p class="fb" id="fistFb" role="status"></p></div>
-  <p class="small">Turn the 3D hand with your finger or mouse. Keep your own hand handy: you’ll use it all chapter.</p>`,
+  <div class="try" id="fi"><b>Try it with your own hand</b>${pacedHTML('Keep one hand free. One line at a time will appear; do each one as you read it.')}
+   <div id="fq" hidden></div></div>
+  <p class="small">Turn the 3D hand with your finger or mouse.</p>`,
   enter() { calm(); hand(A, { fold: 0, curl: 0 }); X.view('front'); },
   bind() {
-    const b = $('#fist');
-    const make = () => { hand(A, { fold: 1 }); later(() => hand(A, { curl: 1 }), 450); $('#fistFb').textContent = 'That’s it. You’re holding a model of your brain, the one psychiatrist Dan Siegel uses to explain it.'; b.disabled = true; pass(); };
-    b.onclick = make; if (done.known) { hand(A, { fold: 1, curl: 1 }); b.disabled = true; }
+    const fq = $('#fq');
+    paced($('#fi'), FIST, () => { fq.hidden = false; reveal(fq); });
+    quiz(fq, 'Did you make one?', [
+      ['Yes, I made a fist', 'That’s it. You’re holding a model of your brain, the one psychiatrist Dan Siegel uses to explain it. Keep your hand handy: you’ll use it all chapter.', true],
+      ['My hands are busy right now', 'No problem: the 3D hand made one for you. Try it with your own hand later; you’ll use it all chapter.', true]], () => pass());
+    if (done.known) { hand(A, { fold: 1, curl: 1 }); fq.hidden = false; }
   } });
 
-/* The tour */
+/* Layer 1, the gist (WBC-0107, WBC-0118, PG-0381, PG-0083) */
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>The whole chapter in one line</h2>
+  <p class="gist">Your brain has a fast, feeling downstairs and a thinking upstairs. Linked, the upstairs calms the downstairs. When you “flip your lid”, that link is lost for a while, and the downstairs runs the show.</p>
+  <div class="row"><button type="button" class="btn ghost" id="flipit">Show me on the hand</button></div>
+  <div class="try" id="q"></div>`,
+  enter() { calm(); X.view('front'); X.labels(['up', 'down']); $('#seg').hidden = true; },
+  bind() {
+    $('#flipit').onclick = () => {
+      hand(A, { lid: 1, alarm: 1 }); caption('<b>Lid flipped.</b> The fingertips, upstairs, let go of the thumb and palm, downstairs.');
+      later(() => { if (S[cur].id === 'gist') hand(A, { lid: 0, alarm: 0 }); }, 3800);
+    };
+    quiz($('#q'), 'Checkpoint: at 8:30, when you shouted, which part was running the show?', [
+      ['The thinking upstairs', 'Not quite. You never chose to shout: that’s the sign the upstairs had lost its hold. Try again.'],
+      ['The fast downstairs, with the link lost for a while', 'Yes. For a moment your lid had flipped, and the downstairs ran the show.', true],
+      ['Neither: you planned it', 'Look again at the scene: it came out of you before you’d decided anything. Try again.']], () => pass());
+  } });
+
+/* Layer 2, the shape: the parts of the hand (PG-0076..0081, PG-0356..0359, PIO-0653, PIO-0654, WBC-0108, WBC-0110,
+   PG-0381; the fingertips' links: PIO-0667, PG-0380, BS-0409) */
 const TOUR = [['cord', 'Wrist', 'h-cord'], ['stem', 'Palm', 'h-stem'], ['limbic', 'Thumb', 'h-limbic'], ['cortex', 'Fingers', 'h-cortex'], ['pfc', 'Fingertips', 'h-pfc']];
-S.push({ id: 'tour', name: 'Your fist is a brain', next: 'Step 1', gate: true,
-  html: () => `<h2>Your fist is a brain</h2>
+S.push({ id: 'tour', part: 1, name: 'The shape', next: 'Checkpoint', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>Your fist is a brain</h2>
   <p class="key">Your face would be just in front of your fingernails. Tap each part of the 3D fist, or the names below.</p>
   <div class="chips" id="chips">${TOUR.map(([k, t]) => `<button type="button" class="chip" data-k="${k}">${t}</button>`).join('')}</div>
-  <div class="aha"><b>I had no idea</b><p>Your two middle fingertips touch your thumb and your palm at the same time. In a real brain, that area behind your forehead is just one connection away from the thinking cortex, the feeling limbic area and the brainstem. It takes in signals from your body, and from other people, too.</p></div>
-  <div class="try" id="q"></div>
-  <p class="small">Want the real thing? Switch to <b>Real brain</b> at the top of the picture. You have two amygdalae, one deep on each side. Your thumb shows only one.</p>`,
+  <div id="got" hidden><div class="shape"><p><b>Downstairs</b> is your palm and thumb: the brainstem and the limbic area, with the amygdala, your alarm. Fast, built for survival and strong feelings.</p><p><b>Upstairs</b> is your fingers, the cortex, and above all the fingertips: the prefrontal cortex, which links and calms the parts below. When the fingertips lift off, you’ve <b>flipped your lid</b>.</p></div></div>
+  <p class="small">Want the real thing? Switch to <b>Real brain</b> at the top of the picture. You have two amygdalae, one deep on each side; your thumb shows one.</p>`,
   enter() { calm(); X.view('front'); },
   bind() {
-    const got = new Set(), chips = $('#chips');
-    const showLabels = () => X.labels([...got].map((k) => (TOUR.find((t) => t[0] === k) || [])[2]).filter(Boolean).concat(got.has('limbic') ? ['h-amyg'] : []).concat(['b-amyg', 'b-amyg2', 'b-pfc', 'b-thal', 'b-stem', 'b-cbl']));
-    const mark = (k) => { const map = { amyg: 'limbic', hippo: 'limbic', mpfc: 'pfc' }; k = map[k] || k; const c = chips.querySelector(`[data-k="${k}"]`); if (!c) return; got.add(k); c.classList.add('got'); showLabels(); };
+    const seen = new Set(), chips = $('#chips');
+    const showLabels = () => X.labels([...seen].map((k) => (TOUR.find((t) => t[0] === k) || [])[2]).filter(Boolean).concat(seen.has('limbic') ? ['h-amyg'] : []).concat(['b-amyg', 'b-amyg2', 'b-pfc', 'b-thal', 'b-stem', 'b-cbl']));
+    const mark = (k) => {
+      const map = { amyg: 'limbic', hippo: 'limbic', mpfc: 'pfc' }; k = map[k] || k;
+      const c = chips.querySelector(`[data-k="${k}"]`); if (!c) return;
+      seen.add(k); c.classList.add('got'); showLabels();
+      if (seen.size === 5) { got(); pass(); }
+    };
     chips.onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; mark(b.dataset.k); infoCap(b.dataset.k); if (b.dataset.k === 'limbic' && G.t.mix < 0.5) { hand(A, { lid: 0.7 }); later(() => { if (S[cur].id === 'tour') hand(A, { lid: 0 }); }, 2600); } };
     X.onTap = (k) => { mark(k); return false; };
     modelHook = () => showLabels();
-    quiz($('#q'), 'On your own head, where would your middle fingertips be?', [
-      ['At the back of my head', 'The back of your hand is the back of your head. The fingertips are at the front.'],
-      ['Right behind my forehead', 'Right. The front of the fist is the front of your brain, just behind your forehead.', true],
-      ['At the top of my neck', 'That’s nearer the brainstem: your palm and wrist.']], () => pass());
+    if (done.tour) TOUR.forEach(([k]) => mark(k));
   } });
 
-/* Step 1: upstairs, downstairs and the staircase */
-S.push({ id: 'stairs', name: 'Step 1: The staircase', next: 'Step 2', gate: true,
-  html: () => `<h2>Step 1: Two floors and a staircase</h2>
-  <p class="key">Think of your brain as a house with two floors.</p>
-  <p><b>Downstairs</b> is your palm and thumb: the brainstem and the limbic area. It runs the basics, like breathing and blinking, your fight-or-flight reactions, and strong feelings like anger and fear.</p>
-  <p><b>Upstairs</b> is your fingers, especially the parts behind your forehead. It thinks, imagines and plans.</p>
+/* Layer 2 checkpoint, and the stop point (WBC-0108, WBC-0110, PG-0365, WBC-0124, PG-0796) */
+S.push({ id: 'match', part: 1, name: 'Checkpoint', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2, 'checkpoint')}<h2>Upstairs or downstairs?</h2>
+  <p class="key">Which floor does each job?</p>
+  <div class="try" id="sr"></div>
+  <div id="got" hidden><div class="soft"><p>That’s the shape of the whole chapter. Only need the gist today? <button type="button" class="link" id="jump" style="padding-left:0">Jump to the wrap-up</button></p></div></div>`,
+  enter() { calm(); X.view('front'); X.labels(['up', 'down']); $('#seg').hidden = true; },
+  bind() {
+    const lit = (o) => () => hand(A, o);
+    sortRows($('#sr'), [
+      ['Breathing and your heartbeat', 0, 'Yes: the palm, the brainstem.', 'Try again: these go on even while you sleep. Which floor?', lit({ alarm: 0 })],
+      ['The alarm that spots danger', 0, 'Yes: the amygdala, at the thumb’s knuckle.', 'Try again: it’s fast, and it’s in the thumb.', () => { hand(A, { alarm: 1 }); later(() => hand(A, { alarm: 0 }), 2200); }],
+      ['Planning your day', 1, 'Yes: thinking, imagining and planning happen upstairs.', 'Try again: planning takes thought. Which floor?'],
+      ['The pause before you act', 1, 'Yes: the fingertips, the prefrontal cortex.', 'Try again: pausing to choose is a thinking job.'],
+      ['Anger and fear', 0, 'Yes: strong feelings start downstairs.', 'Try again: strong, fast feelings. Which floor?']
+    ], ['Downstairs', 'Upstairs'], () => { got(); pass(); $('#jump').onclick = () => go(S.findIndex((x) => x.id === 'sayit')); });
+  } });
+
+S.push(stopScreen(1, 'Your brain is a two-floor house you can hold in your hand. When the upstairs fingertips let go, you flip your lid, and the downstairs runs the show.',
+  () => { calm(); X.view('front'); X.labels(['up', 'down']); $('#seg').hidden = true; }));
+
+/* ================= Part 2: the staircase and the lamps ================= */
+
+/* Step 1: two floors and a staircase (WBC-0107, WBC-0108, WBC-0110, WBC-0118, WBC-0119; PIO-0667, PG-0380, BS-0409) */
+S.push({ id: 'stairs', part: 2, name: 'Step 1', next: 'Extra: two roads', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 1 of 5')}<h2>Step 1: Two floors and a staircase</h2>
+  <p class="key">The upstairs and the downstairs are meant to work as a team, linked by a staircase.</p>
+  <p>Think of a house. Downstairs, like the kitchen, the basics get done: breathing and blinking, fight-or-flight reactions, strong feelings like anger and fear. Upstairs is a library full of light: thinking, imagining and planning.</p>
   <p class="small">The fingers are lifted a little in the picture so you can see between the floors.</p>
   <div class="try"><b>Try it: build the staircase</b><p>Add steps until the stairs reach the fingertips. Then ring the alarm and watch what travels the stairs.</p>
   <div class="row"><button type="button" class="btn" id="add">Add a step</button><button type="button" class="btn ghost" id="ring">Ring the alarm</button></div><p class="fb" id="sFb" role="status"></p></div>
   <div class="try" id="q"></div>
-  <div class="aha"><b>Why the downstairs gets there first</b><p>There are two roads to the alarm. The fast road skips the cortex and goes straight to the amygdala. The slow road goes through the cortex, which sifts and reasons, and then calmly informs the amygdala.</p><button type="button" class="btn ghost" id="race">Watch the race</button></div>`,
+  ${deeper('<p>Your two middle fingertips touch your thumb and your palm at the same time. In a real brain, that area behind your forehead is one connection away from the cortex, the limbic area and the brainstem.</p><p>It takes in five streams: the cortex, the limbic area, the brainstem, your body, and other people’s signals. That’s why it can link them all.</p>', 'Go deeper: why the fingertips matter')}`,
   enter() { calm(); hand(A, { lid: 0.72 }); X.view('stairs'); X.labels(['up', 'down', 'h-amyg']); },
   bind() {
     let n = 0, rang = false, quizOk = false; const fb = $('#sFb'), STEPS = 7;
@@ -705,23 +971,46 @@ S.push({ id: 'stairs', name: 'Step 1: The staircase', next: 'Step 2', gate: true
       ['Ignores the knot. It’s just nerves.', 'Not quite. The traffic runs both ways: your body’s signals are information the upstairs should weigh.'],
       ['Lets the knot decide', 'That’s the downstairs running things on its own. The upstairs is there to weigh it.'],
       ['Takes the knot into account before deciding', 'Yes. The upstairs calms the downstairs, and the body still gets a say.', true]], () => { quizOk = true; check(); });
-    $('#race').onclick = (e) => { const b = e.currentTarget; b.disabled = true; X.race(() => { b.disabled = false; b.textContent = 'Watch it again'; later(() => { if (S[cur].id === 'stairs') { setModel(false); hand(A, { lid: 0.72 }); X.view('stairs'); } }, 1400); }); if (!X.ready) b.disabled = false; };
     X.onTap = () => false;
   } });
 
-/* Step 2: nine lamps */
-S.push({ id: 'lamps', name: 'Step 2: Nine lamps', next: 'Step 3', gate: true,
-  html: () => `<h2>Step 2: Nine lamps on your fingertips</h2>
+/* Extra: two roads to the alarm (BS-0488; the arm across the passenger seat: WBC-0125) */
+S.push({ id: 'race', part: 2, name: 'Extra: two roads', next: 'Step 2', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: two roads to the alarm</h2>
+  <p class="key">Why did your arm shoot out before you knew why?</p>
+  <p>There are two roads to the alarm. The fast road skips the cortex and goes straight to the amygdala. The slow road goes through the cortex, which sifts and reasons, and then calmly informs the amygdala.</p>
+  <div class="row"><button type="button" class="btn" id="race">Watch the race</button></div>
+  <p class="fb" id="rFb" role="status"></p>
+  ${extraNote}`,
+  enter() { calm(); X.view('front'); $('#seg').hidden = true; },
+  bind() {
+    const fb = $('#rFb');
+    $('#race').onclick = (e) => {
+      const b = e.currentTarget; b.disabled = true; fb.textContent = 'Clay takes the fast road. Green takes the slow one, through the cortex.';
+      X.race(() => {
+        b.disabled = false; b.textContent = 'Watch it again';
+        fb.textContent = 'The fast road sets off the alarm first. The slow road arrives later with the full picture. On the road, the fast one threw your arm out before you knew why.'; reveal(fb);
+        later(() => { if (S[cur].id === 'race') { setModel(false); X.view('front'); } }, 1600);
+      });
+      if (!X.ready) { b.disabled = false; fb.textContent = 'The fast road sets off the alarm first. The slow road arrives later with the full picture. On the road, the fast one threw your arm out before you knew why.'; }
+    };
+  } });
+
+/* Step 2: nine lamps (PG-0794..0802, PG-0127, HPE-0947; offline when the lid flips: PG-0083, PG-0132, DM-1835;
+   where the list came from: PG-0791, HPE-0957, PG-0803, DM3S-0263; the middle prefrontal regions: DM-0170..0175,
+   MT-0428..0432, PG-0422) */
+S.push({ id: 'lamps', part: 2, name: 'Step 2', next: 'Extra: flip your own lid', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'Step 2 of 5')}<h2>Step 2: Nine lamps on your fingertips</h2>
   <p class="key">Your two middle fingertips do nine jobs. Light them up, one at a time.</p>
   <div class="lampgrid" id="lg">${FN.map((f, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false"><i></i>${f[0]}</button>`).join('')}</div>
   <div class="try" id="flipTry" hidden><b>Now flip the lid</b>
    <label for="lid" class="small">Lift your fingertips.</label>
    <input class="slider" type="range" id="lid" min="0" max="100" value="0">
    <div class="ends"><span>Lid down</span><span>Lid flipped</span></div>
-   <p class="fb" id="lFb" role="status">Lid down. The fingertips touch the thumb and palm, and all nine lamps are on.</p>
-   <p class="small">Try it with your own hand too: lift your fingers straight up, thumb still tucked in.</p></div>
+   <p class="fb" id="lFb" role="status">Lid down. The fingertips touch the thumb and palm, and all nine lamps are on.</p></div>
   <div class="try" id="q" hidden></div>
-  <div class="aha" id="aha" hidden><b>I had no idea</b><p>Siegel put this list together while helping a family whose mother had injured the area behind her forehead in a car accident. Later he noticed something remarkable: the first eight are what secure relationships grow in children, and all nine grow with mindfulness practice.</p></div>`,
+  <div class="aha" id="aha" hidden><b>I had no idea</b><p>Siegel put this list together while helping a family whose mother had injured the area behind her forehead in a car accident. Later he noticed: the first eight are what secure relationships grow in children, and all nine grow with mindfulness practice.</p></div>
+  ${deeper('<p><b>Where is it, exactly?</b> The middle prefrontal area is a team: the <b>orbitofrontal cortex</b>, just behind and above your eye sockets; the <b>medial prefrontal cortex</b>, along the midline; the <b>ventrolateral prefrontal cortex</b>, which includes the <b>insula</b>, taking in signals straight from the body; and the <b>anterior cingulate</b>, which responds to physical pain and to being left out.</p><p>Some scientists count the orbitofrontal cortex and the anterior cingulate as limbic; others call them a bridge to the cortex. The names matter less than what they do: link what’s below with the cortex.</p>', 'Go deeper: where the nine jobs live')}`,
   enter() { calm(); hand(A, { lamps: 0 }); X.view('tips'); X.labels(['h-pfc']); $('#seg').hidden = true; },
   bind() {
     const lg = $('#lg'), lit = new Set(); let flipped = false, quizOk = false;
@@ -729,7 +1018,7 @@ S.push({ id: 'lamps', name: 'Step 2: Nine lamps', next: 'Step 3', gate: true,
     const light = (i) => {
       lit.add(i); A.t.lamps[i] = 1; drawFlat(); X.flash(i); infoCap('lamp' + i);
       const c = lg.querySelector(`[data-i="${i}"]`); c.classList.add('lit'); c.setAttribute('aria-pressed', 'true');
-      if (lit.size === 9) { $('#flipTry').hidden = false; $('#q').hidden = false; $('#aha').hidden = false; X.labels([]); later(() => X.view('front'), 1800); }
+      if (lit.size === 9 && $('#flipTry').hidden) { $('#flipTry').hidden = false; X.labels([]); later(() => X.view('front'), 1800); later(() => reveal($('#flipTry')), 300); }
     };
     lg.onclick = (e) => { const c = e.target.closest('.chip'); if (c) light(+c.dataset.i); };
     X.onTap = (k) => { if (k.startsWith('lamp')) { light(+k.slice(4)); return true; } return false; };
@@ -740,16 +1029,48 @@ S.push({ id: 'lamps', name: 'Step 2: Nine lamps', next: 'Step 3', gate: true,
       const off = v > LET;
       lg.querySelectorAll('.chip').forEach((c) => c.classList.toggle('dark', off));
       fb.textContent = off ? 'Lid flipped. The fingertips have let go of the thumb and palm, so the middle prefrontal area goes offline. Any of the nine jobs can go dark now.' : v < 0.04 ? 'Lid down. The fingertips touch the thumb and palm, and all nine lamps are on.' : 'Lid lifting. The fingertips are still touching.';
-      if (off) { flipped = true; check(); }
+      if (off && !flipped) { flipped = true; $('#q').hidden = false; later(() => reveal($('#q')), 200); check(); }
     };
     quiz($('#q'), 'Which lamp is the pause between feeling something and acting on it?', [
       ['Response flexibility', 'Yes: pausing before you act, so you can choose. When the lid flips it goes dark, and you can act on an impulse before you’ve chosen.', true],
       ['Intuition', 'Intuition is listening to the wisdom of your body. The pause before you act is response flexibility.'],
-      ['Morality', 'Morality is thinking and acting for the larger good. The pause before you act is response flexibility.']], () => { quizOk = true; check(); });
+      ['Morality', 'Morality is thinking and acting for the larger good. The pause before you act is response flexibility.']], () => { quizOk = true; $('#aha').hidden = false; later(() => reveal($('#aha')), 200); check(); });
+    if (done.lamps) { s.value = 100; s.oninput(); }
   } });
 
-/* Step 3: the upstairs is finished in the mid-twenties */
-/* Stages only, as the books give them. The look of each stage (scaffolding, remodeling, solid) is a picture, not a measure. */
+/* Extra: flip your own lid, paced (PG-0381, BS-0466, PG-0083) */
+const FLIP = [
+  ['Make your fist again: thumb tucked in, fingers over it.', 4500, () => hand(A, { fold: 1, curl: 1, lid: 0, alarm: 0 })],
+  ['Picture that car swerving into your lane again.', 4500, () => hand(A, { alarm: 1 })],
+  ['Now lift your fingers straight up. Keep your thumb tucked in.', 5000, () => hand(A, { lid: 1 })],
+  ['Look at your fingertips. They’re not touching your thumb or your palm anymore.', 5500],
+  ['That’s a flipped lid. The thinking part has let go of the parts below.', 5000],
+  ['Now slowly fold your fingers back down over your thumb.', 5000, () => hand(A, { lid: 0, alarm: 0.3 })],
+  ['Feel them touch again. The link is back.', 4000, () => hand(A, { alarm: 0 })]];
+S.push({ id: 'flip', part: 2, name: 'Extra: flip your own lid', next: 'Stop here?', gate: false,
+  html: () => `${ptag(2)}<p class="layer">Extra</p><h2>Extra: flip your own lid</h2>
+  <p class="key">Do it slowly, with your own hand, while the 3D hand does it with you.</p>
+  <div class="try" id="pf"><b>Your hand, one line at a time</b>${pacedHTML('Keep one hand free. Do each line as you read it.')}
+   <div id="pq" hidden></div></div>
+  ${extraNote}`,
+  enter() { calm(); X.view('front'); $('#seg').hidden = true; },
+  bind() {
+    const pq = $('#pq');
+    paced($('#pf'), FLIP, () => { pq.hidden = false; reveal(pq); });
+    quiz(pq, 'When you lifted your fingers, what did your fingertips stop touching?', [
+      ['Your wrist', 'The wrist, the spinal cord, never moved. Look at the fingertips again. Try again.'],
+      ['Your thumb and your palm', 'Yes: the limbic area and the brainstem. Without that touch, the upstairs can’t calm the downstairs.', true],
+      ['Nothing; they still touched', 'Lift your fingers again and look: they’re off. Try again.']]);
+  } });
+
+S.push(stopScreen(2, 'The upstairs calms the downstairs through the staircase. When the lid flips, the fingertips let go, and any of their nine jobs can go dark.',
+  () => { calm(); hand(A, { lid: 1, alarm: 1 }); X.view('front'); $('#seg').hidden = true; }));
+
+/* ================= Part 3: growing up, rough mornings, inside the real brain ================= */
+
+/* Step 3: the upstairs is finished in the mid-twenties (WBC-0120, WBC-0036, WBC-0122, WBC-0123, WBC-0124, WBC-0128,
+   BS-0001, BS-0469, BS-0470, WBC-0026; the popsicles: WBC-0129, WBC-0130, WBC-0132, WBC-0133).
+   Stages only, as the books give them. The look of each stage (scaffolding, remodeling, solid) is a picture, not a measure. */
 const AGE_TXT = ['Birth. The downstairs is already well developed. The upstairs is one of the last parts to mature.',
   'The first years. The upstairs is under massive construction.',
   'Childhood. The upstairs is still under construction, so it can’t work fully, or stay linked up, all the time yet.',
@@ -758,16 +1079,17 @@ const AGE_TXT = ['Birth. The downstairs is already well developed. The upstairs 
   'Still changing: experience keeps molding the brain all through life, even into old age.'];
 const AGE_LOOK = [[0.3, 0], [0.3, 0], [0.3, 0], [0.7, 1], [1, 0], [1, 0]];
 const ageStage = (y) => (y === 0 ? 0 : y < 6 ? 1 : y < 12 ? 2 : y < 25 ? 3 : y === 25 ? 4 : 5);
-S.push({ id: 'age', name: 'Step 3: Mid-twenties', next: 'Step 4', gate: true,
-  html: () => `<h2>Step 3: The upstairs isn’t finished until your mid-twenties</h2>
+S.push({ id: 'age', part: 3, name: 'Step 3', next: 'Step 4', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 3 of 5')}<h2>Step 3: The upstairs isn’t finished until your mid-twenties</h2>
   <p class="key">The downstairs is well built at birth. The upstairs is one of the last parts to finish.</p>
   <div class="try"><b>Try it: grow up</b>
    <label for="age" class="small">Drag through the years and watch the upstairs.</label>
    <input class="slider" type="range" id="age" min="0" max="30" value="0" step="1">
    <div class="ticks"><span>Birth</span><span>10</span><span>20</span><span>30</span></div>
    <p class="readout" id="ageR" role="status">${AGE_TXT[0]}</p></div>
-  <div class="aha"><b>I had no idea</b><p>The teenage years, from about 12 to about 24, are a remodel of the upstairs. On a building site the stairs and the electricity can be off for a while, and no one calls the building broken. Siegel suggests we stop calling teen lid-flips “crazy” and call them what they are: remodeling.</p></div>
-  <div class="try" id="q"></div>`,
+  <div class="aha"><b>Remodeling, not “crazy”</b><p>On a building site the stairs and the electricity can be off for a while, and no one calls the building broken. The teenage years are like that for the upstairs.</p>${propLine('Siegel proposes calling teen lid-flips what they are: remodeling, not “crazy”.')}</div>
+  <div class="try" id="q"></div>
+  ${deeper('<p>The Whole-Brain Child gives two reasons kids can’t always use the upstairs. One: it’s still under construction. Two: the amygdala, the brain’s watchdog, can take it over.</p><p>Especially in children, the amygdala can block the staircase like a latched baby gate. So even the parts of the upstairs that already work can be out of reach in a big feeling.</p>', 'Go deeper: two reasons kids get stuck downstairs')}`,
   enter() { calm(); A.hideLamps = true; hand(A, { build: AGE_LOOK[0][0] }); A.remodel = 0; X.view('front'); X.labels(['up', 'down']); $('#seg').hidden = true; },
   bind() {
     let grown = false, quizOk = false; const check = () => { if (grown && quizOk) pass(); };
@@ -782,21 +1104,18 @@ S.push({ id: 'age', name: 'Step 3: Mid-twenties', next: 'Step 4', gate: true,
       ['He understands, but chooses to scream', 'Sometimes kids do choose it (you’ll meet that in the challenge). But at three, with the alarm ringing, the upstairs isn’t reachable.']], () => { quizOk = true; check(); });
   } });
 
-/* Step 4: poor sleep, not eating, pressure (Brainstorm); not your fault, your repair (Parenting from the Inside Out) */
-S.push({ id: 'morning', name: 'Step 4: Some mornings', next: 'Replay it in slow motion', gate: true,
-  html: () => `<h2>Step 4: Some mornings it flips more easily</h2>
-  <p class="key">Poor sleep, not eating and being under pressure weaken the upstairs’ calming hold, so a flipped lid becomes more likely. That goes for teens and for adults.</p>
+/* Step 4: poor sleep, not eating, pressure (BS-0467); not your fault, your repair (PIO-0696, PG-0385, PG-0386, WBC-0194);
+   a picture of the brain makes people kinder (PG-0384) */
+S.push({ id: 'morning', part: 3, name: 'Step 4', next: 'Step 5', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 4 of 5')}<h2>Step 4: Some mornings it flips more easily</h2>
+  <p class="key">Poor sleep, not eating and pressure weaken the upstairs’ calming hold, so a flipped lid is more likely. For teens and for adults.</p>
   <div class="try"><b>Try it: two mornings, same squabble</b><p>The kids start squabbling in the back seat. Look at each morning, and watch the green calming traffic coming down the stairs.</p>
    <div class="opts"><button type="button" class="opt" id="mA">Morning A: slept well, ate breakfast, on time</button><button type="button" class="opt" id="mB">Morning B: slept badly, skipped breakfast, running late</button></div>
    <p class="fb" id="mFb" role="status"></p></div>
-  <div class="try" id="q2" hidden></div>
-  <p class="key" style="margin-top:22px">Not your fault. Your job is the repair.</p>
-  <p>A mother in one of Siegel’s workshops put it best: flipping her lid wasn’t her fault, but repairing it, and making it happen less, was her responsibility. That’s just how brains work. Your mind is how you take the responsibility.</p>
-  <div class="try" id="q"></div>
-  <div class="aha"><b>I had no idea</b><p>People who carry a picture of the brain, like the one in your hand, become kinder: to other people, and to themselves.</p></div>`,
+  <div class="try" id="q2" hidden></div>`,
   enter() { calm(); hand(A, { lid: 0.72 }); Object.assign(G.t, { stairs: 1 }); X.view('stairs'); X.labels(['up', 'down', 'h-amyg']); $('#seg').hidden = true; },
   bind() {
-    const seen = new Set(); let pickOk = false, quizOk = false; const check = () => { if (seen.size === 2 && pickOk && quizOk) pass(); };
+    const seen = new Set(); let pickOk = false; const check = () => { if (seen.size === 2 && pickOk) pass(); };
     const fb = $('#mFb'), mA = $('#mA'), mB = $('#mB');
     const show = (k) => {
       seen.add(k); setModel(false); hand(A, { lid: 0.72, alarm: 0.7 });
@@ -811,14 +1130,167 @@ S.push({ id: 'morning', name: 'Step 4: Some mornings', next: 'Replay it in slow 
     quiz($('#q2'), 'On which morning is your lid more likely to flip?', [
       ['Morning A', 'Look again at the green traffic. Which morning has the weaker calming hold?'],
       ['Morning B', 'Yes. Poor sleep, an empty stomach and pressure weaken the upstairs’ calming hold, so the same squabble is more likely to flip your lid.', true]], () => { pickOk = true; check(); });
-    quiz($('#q'), 'Back in the car. Which one is a repair?', [
-      ['Act like it never happened', 'Repair means going back: reconnecting, and dealing with what happened.'],
-      ['Later, go back: say what happened, own your part, reconnect', 'Yes. And the sooner the better: the faster the repair, the sooner you both find your balance again.', true],
-      ['Explain that they made you yell', 'Repair means taking responsibility for your part, and maybe saying sorry.']], () => { quizOk = true; check(); });
+    if (done.morning) { show('A'); show('B'); }
     X.onTap = () => false;
   } });
 
-/* The museum extra: slow-motion replay with both hands */
+/* Step 5: not your fault, your repair (PIO-0696, PG-0385, PG-0386, PG-0085, WBC-0194); a picture of the brain makes people kinder (PG-0384) */
+S.push({ id: 'repair', part: 3, name: 'Step 5', next: 'Extra: inside the real brain', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'Step 5 of 5')}<h2>Step 5: Not your fault. Your job is the repair.</h2>
+  <p class="key">Flipping your lid is how brains work. Repairing it is your part.</p>
+  <p>A mother in one of Siegel’s workshops put it best: flipping her lid wasn’t her fault, but repairing it, and making it happen less, was her responsibility. Your mind is how you take the responsibility.</p>
+  <p>Knowing this helps you go back. Without it, people can feel so ashamed that they never return to repair.</p>
+  <div class="try" id="q"></div>
+  <div class="aha">${STAMP_F}<p>People who carry a picture of the brain, like the one in your hand, become kinder: to other people, and to themselves.</p></div>`,
+  enter() { calm(); G.t.two = 1; hand(B, { show: 1, alarm: 0.6 }); hand(A, { lid: 0, alarm: 0.2 }); X.view('both'); X.labels(['you', 'child']); $('#seg').hidden = true; },
+  bind() {
+    quiz($('#q'), 'Back in the car. Which one is a repair?', [
+      ['Act like it never happened', 'Repair means going back: reconnecting, and dealing with what happened.'],
+      ['Later, go back: say what happened, own your part, reconnect', 'Yes. And the sooner the better: the faster the repair, the sooner you both find your balance again.', true],
+      ['Explain that they made you yell', 'Repair means taking responsibility for your part, and maybe saying sorry.']], () => { hand(B, { alarm: 0 }); hand(A, { alarm: 0 }); pass(); });
+  } });
+
+/* Extra: inside the real brain. Four lobes (PG-0440..0445); back to front (PG-0373..0379); MacLean's three layers
+   (PIO-0268..0271, PG-0076, PG-0365, PG-0366, PG-0425); the thumb's five jobs (PG-0366..0371, PG-0419..0424, PG-0428)
+   and who's who in it (PIO-0272, PIO-0273, PG-0416, PG-0417, PG-0422, DM-0171, DM-0174, DM-0175).
+   The lobe colours and the bands are this book's drawing; the lines between the lobes are rough. */
+const BANDS = [['Back: the world outside', 'what you see, hear and perceive'], ['A strip across the middle: touch', 'the feel of your skin'], ['The frontal lobe: action', 'movement and planning it'], ['The very front: the prefrontal cortex', 'things far from the physical world, like time, minds, and right and wrong']];
+const RB = {
+  lobes: { lab: 'Four lobes', html: '<b>Four lobes</b><p>The fingers stand for the cortex, the brain’s folded outer layer. It has four lobes on each side. The <b>occipital</b> lobe, at the back, maps space, including what you see. The <b>temporal</b> lobes, low on the sides, process sound.</p><p>The <b>parietal</b> lobes, on top toward the back, map touch and how your body moves. The <b>frontal</b> lobe handles movement you choose, planning, thinking, imagining and focusing attention.</p><p>Each lobe has its general jobs, but most of what you do comes from many areas working together.</p>' },
+  map: { lab: 'Back to front', html: `<b>Back to front</b><p>Siegel gives a simple map, from the back of your hand toward your fingernails. Press Walk it to light each band in turn.</p><ol id="bands">${BANDS.map((b) => `<li><b>${b[0]}</b>: ${b[1]}.</li>`).join('')}</ol><div class="row"><button type="button" class="btn ghost" id="walk">Walk it</button></div><p>He calls it oversimplified, on purpose: a handy way to find your way around.</p>` },
+  layers: { lab: 'Three layers', html: '<b>Three layers</b><p>A scientist named Paul MacLean described the brain as three linked layers, and the hand shows them. The palm, the brainstem, is the deepest and oldest, over 300 million years old: he called it “reptilian”. The thumb, the limbic area, came with mammals, about 200 million years ago.</p><p>The fingers, the neocortex, are the newest layer, most developed in humans: language, reasoning, and ideas like freedom and the future.</p><p>Older doesn’t mean worse. A healthy brain links the three, through teamwork rather than a war.</p>' },
+  thumb: { lab: 'The thumb’s five jobs', html: `<b>The thumb’s five jobs</b><p>The limbic area helps with at least five things:</p><ol><li><b>Emotion</b>, made with the brainstem and the body.</li><li><b>Motivation</b>: drives like exploring and connecting with others.</li><li><b>Meaning</b>: deciding what matters, and turning your attention toward it.</li><li><b>Memory</b>: it helps store memories of many kinds.</li><li><b>Attachment</b>: seeking comfort from the people who care for us.</li></ol><p>Because it judges what things mean, a strong feeling isn’t always a fact.</p>` }
+};
+S.push({ id: 'brain', part: 3, name: 'Extra: the real brain', next: 'Extra: teach it to a child', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: inside the real brain</h2>
+  <p class="key">The hand is a simple model. Here’s a little more of the real thing. Tap each one.</p>
+  <div class="toggles" id="rb">${Object.keys(RB).map((k) => `<button type="button" data-k="${k}" aria-pressed="false">${RB[k].lab}</button>`).join('')}</div>
+  <div class="stagebox" id="rbx" role="status"><p>Pick one above. The picture changes with it.</p></div>
+  ${deeper('<p><b>Who’s who in the thumb.</b> The <b>amygdala</b> handles fear, and probably anger and sadness, and reads faces. The <b>hippocampus</b> builds memories of facts and of your life, and gives them a context. The <b>hypothalamus</b> links body and brain through hormones.</p><p>Two more sit on the border: the <b>anterior cingulate</b>, which steers attention and senses body states, and the <b>orbitofrontal cortex</b>, just behind your eye sockets, which helps calm emotion and helps with memories of your own life. Some count them as limbic, some as prefrontal.</p>', 'Go deeper: who’s who in the thumb')}
+  ${extraNote}`,
+  enter() { calm(); X.view('front'); $('#seg').hidden = true; },
+  leave() { BAND = -1; },
+  bind() {
+    const box = $('#rbx'); let walkT = [];
+    const stopWalk = () => { walkT.forEach(clearTimeout); walkT = []; };
+    const pick = (k) => {
+      stopWalk(); BAND = -1;
+      screenEl.querySelectorAll('#rb button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+      box.innerHTML = RB[k].html;
+      if (k === 'lobes' || k === 'map') {
+        setModel(true); G.t.open = 0; G.t.lobes = k === 'lobes' ? 1 : 0; G.t.thumb = 0; X.view('side');
+        X.labels(k === 'lobes' ? ['b-fr', 'b-par', 'b-tem', 'b-occ'] : []);
+      } else {
+        setModel(false); G.t.lobes = 0; hand(A, { lid: 0, alarm: 0 });
+        if (k === 'layers') { G.t.thumb = 0; X.view('front'); X.labels(['h-stem', 'h-limbic', 'h-neo']); }
+        else { G.t.thumb = 1; X.view('front'); X.labels(['h-limbic', 'h-amyg', 'h-hippo']); hand(A, { lid: 0.7 }); }
+      }
+      drawFlat();
+      if (k === 'map') {
+        const lis = [...box.querySelectorAll('#bands li')];
+        const light = (i) => { BAND = i; lis.forEach((li, j) => li.classList.toggle('on', j === i)); X.labels(i >= 0 ? ['b-band' + i] : []); drawFlat(); };
+        $('#walk').onclick = () => { stopWalk(); [0, 1, 2, 3].forEach((i) => walkT.push(hold(() => light(i), i * 2600))); walkT.push(hold(() => light(-1), 4 * 2600 + 400)); };
+      }
+      reveal(box);
+    };
+    screenEl.querySelectorAll('#rb button').forEach((b) => (b.onclick = () => pick(b.dataset.k)));
+    S[cur].leave = () => { stopWalk(); BAND = -1; };
+  } });
+
+/* Extra: teach it to a child (PG-0382, PG-0383, WBC-0187; the parts in a child's words: WBC-0108, WBC-0110, PG-0365) */
+S.push({ id: 'child', part: 3, name: 'Extra: teach it to a child', next: 'Stop here?', gate: false,
+  html: () => `${ptag(3)}<p class="layer">Extra</p><h2>Extra: teach it to a child</h2>
+  <p class="key">Even kindergartners can learn the hand model.</p>
+  <p>Schools that teach it find children understand themselves better, notice their impulses and respond more flexibly. At home, call the brainstem and limbic area the “downstairs brain”. Kids can grasp that the upstairs keeps the downstairs working well, and still needs it to feel things.</p>
+  <div class="try"><b>Try it: say it in a child’s words</b><p>Which part of the hand is each one?</p><div id="kw"></div></div>
+  <p class="small">The Whole-Brain Child has an illustrated page to read aloud with kids, to start the conversation.</p>
+  ${extraNote}`,
+  enter() { calm(); G.t.two = 1; hand(B, { show: 1 }); X.view('both'); X.labels(['you', 'child']); $('#seg').hidden = true; },
+  bind() {
+    const both = (o) => () => { hand(A, o); hand(B, o); };
+    sortRows($('#kw'), [
+      ['“The part that keeps you breathing, even when you’re asleep.”', 0, 'Yes: the palm, the brainstem.', 'Try again: it works even while you sleep.', both({ lid: 0, alarm: 0 })],
+      ['“The part that gets scared or mad, really fast.”', 1, 'Yes: the thumb, the downstairs feelings, with the alarm.', 'Try again: fast, big feelings live in…', () => { hand(A, { alarm: 1 }); hand(B, { alarm: 1 }); later(() => { hand(A, { alarm: 0 }); hand(B, { alarm: 0 }); }, 2400); }],
+      ['“The part that helps you stop, think and calm down.”', 2, 'Yes: the fingertips, the upstairs.', 'Try again: stopping to think is an upstairs job.'],
+      ['“When you flip your lid, these lift off.”', 2, 'Yes. Show it together: lift your fingers, then fold them back down.', 'Try again: which part lifts off?', () => { hand(A, { lid: 1 }); hand(B, { lid: 1 }); later(() => { hand(A, { lid: 0 }); hand(B, { lid: 0 }); }, 2600); }]
+    ], ['Palm', 'Thumb', 'Fingertips']);
+  } });
+
+S.push(stopScreen(3, 'The upstairs matures last, in your mid-twenties. Sleep, food and less pressure help it hold. Flipping isn’t your fault; the repair is your job.',
+  () => { calm(); X.view('front'); $('#seg').hidden = true; }));
+
+/* ================= Part 4: the challenge, back to 8:30, and the wrap-up ================= */
+
+/* The challenge: five moments, two twists. Every moment and answer comes from the books:
+   carpool (WBC-0126), rattlesnake (WBC-0125), bath time (WBC-0138, WBC-0139), slippers (WBC-0135, WBC-0136),
+   anger at a four-year-old (WBC-0326); what goes offline (PG-0083, PG-0132, DM-1835); what keeps running (PG-0365, PG-0381). */
+const STILL = 'Still running: the palm, the brainstem, keeps it going. When the lid flips, the downstairs is the part in charge. Something upstairs went offline.';
+const AWAKE = 'That alarm is wide awake: it’s the part in charge now. Something upstairs went offline.';
+const MOM = [
+  { s: 'Pickup time. Another parent breaks the carpool rules, again. Before you know it, you’re out of the car and yelling.', who: 'down', kind: 'flip', key: 3,
+    q: 'Which of these just went offline?', o: [['Response flexibility: the pause before you act', 1], ['Your breathing', 0, STILL], ['Your fight-or-flight reaction', 0, 'That’s the downstairs, and it’s running the show now. Something upstairs went offline.']],
+    say: 'Downstairs, with the lid flipped. The pause before acting goes offline, and the rest of the nine can go with it. When there’s no real danger, you want to think first.' },
+  { s: 'On a hike with your child, you shout “Stop!” before you even know why. Then you see it: a rattlesnake on the path ahead.', who: 'down', kind: 'danger',
+    q: 'Was acting before thinking a good thing here?', o: [['Yes. In real danger, it’s exactly right.', 1], ['No. You should have stopped to think it through.', 0, 'In real danger, stopping to weigh it all up would have been too slow.']],
+    say: 'A twist. The downstairs acted before you could think, and it got it right. Acting before thinking can save you in real danger. In everyday moments, it usually does harm.' },
+  { s: 'Bath time. You pour water over your toddler’s head. He’s furious: screaming, throwing toys, swinging at you.', who: 'down', kind: 'flip', key: 2,
+    q: 'Which of these went offline for him?', o: [['Emotional balance: keeping feelings from overwhelming him', 1], ['His heart rate', 0, STILL], ['The alarm at his thumb’s knuckle', 0, AWAKE]],
+    say: 'Downstairs. He has flipped his lid: right now he can’t control his body or his feelings, think about what happens next, solve problems or think about anyone else. First calm the alarm, with comfort and a soothing voice. Talk about it once he’s calm.' },
+  { s: 'At the store, your four-year-old screams for the sparkly slippers. The moment you say “Okay, fine,” the screaming stops. Big smile.', who: 'up', kind: 'upstairs',
+    q: 'Which of these went offline?', o: [['Response flexibility', 0, 'Look again: she stopped the second she got her way. Could she do that if her lid had flipped?'], ['Her breathing', 0, 'Her breathing kept going, as it always does. Did anything go offline at all?'], ['None. Her upstairs was working the whole time.', 1]],
+    say: 'A twist: an “upstairs tantrum.” She chose it, and she could stop in a second. Next time: calmly name what she wants, say you don’t like the behavior, name the consequence, and follow through.' },
+  { s: 'Your four-year-old does something completely normal for a four-year-old. A few minutes ago you were laughing together. Now your anger burns so bright you can’t see any of that.', who: 'down', kind: 'flip', key: 6,
+    q: 'Which of these went offline?', o: [['Empathy: seeing it from their side', 1], ['Your breathing', 0, STILL], ['The alarm in your thumb', 0, AWAKE]],
+    say: 'Downstairs, with the lid flipped. Empathy goes offline, and so can emotional balance, morality, the pause before acting and insight. Take a break, collect yourself, then repair.' }
+];
+S.push({ id: 'challenge', part: 4, name: 'Challenge', next: 'Back to 8:30', gate: true,
+  html: () => `${ptag(4)}<p class="layer">Challenge</p><h2>Challenge: read the hand</h2>
+  <p class="key">Five moments. For each one, say who’s in charge, then what went offline. Two of them aren’t what they look like.</p>
+  <div id="ch"><button type="button" class="btn" id="go">Start moment 1</button></div>`,
+  enter() { calm(); X.view('front'); $('#seg').hidden = true; },
+  bind() {
+    const ch = $('#ch'); let i = 0, firstTry = 0, q1Miss = false, q2Miss = false, stage = 0;
+    const start = () => {
+      const M = MOM[i]; q1Miss = q2Miss = false; stage = 1;
+      setModel(false); hand(A, { lid: 0, alarm: 0, lamps: 1 }); X.view('front'); X.labels(['up', 'down']);
+      ch.innerHTML = `<p class="small">Moment ${i + 1} of 5</p><p class="moment">${M.s}</p>
+       <div class="try" id="c1"><b>1. Who’s in charge?</b><div class="opts"><button type="button" class="opt" data-w="up">Upstairs: the fingertips</button><button type="button" class="opt" data-w="down">Downstairs: the palm and thumb</button></div><p class="small">You can tap the 3D hand, too.</p><p class="fb" role="status"></p></div>
+       <div class="try" id="c2" hidden><b>2. ${M.q}</b><div class="opts">${M.o.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+       <div id="c3"></div>`;
+      ch.querySelectorAll('#c1 .opt').forEach((b) => (b.onclick = () => answer1(b.dataset.w)));
+      ch.querySelectorAll('#c2 .opt').forEach((b) => (b.onclick = () => answer2(b)));
+      X.onTap = (k) => { if (stage !== 1) return false; const up = ['cortex', 'pfc', 'mpfc'].includes(k) || k.startsWith('lamp'), dn = ['stem', 'limbic', 'hippo', 'amyg', 'cord'].includes(k); if (up || dn) { answer1(up ? 'up' : 'down'); return true; } return false; };
+      reveal(ch, true);
+    };
+    const answer1 = (w) => {
+      const M = MOM[i], fb = $('#c1 .fb'), btn = $(`#c1 [data-w="${w}"]`);
+      $('#c1').querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (w === M.who) {
+        btn.classList.add('right'); $('#c1').querySelectorAll('.opt').forEach((b) => (b.disabled = true));
+        fb.textContent = w === 'down' ? 'Right: the downstairs.' : 'Right: the upstairs.'; stage = 2; $('#c2').hidden = false; later(() => reveal($('#c2')), 50);
+        hand(A, M.kind === 'flip' ? { lid: 1, alarm: 1 } : M.kind === 'danger' ? { alarm: 1 } : { lid: 0, alarm: 0 });
+      } else { q1Miss = true; btn.classList.add('wrong'); fb.textContent = w === 'down' ? 'Look again. Could she have stopped in a second if the downstairs were running things?' : 'Look again. Was there any pause, any choosing, in that moment?'; wobble(ch); }
+    };
+    const answer2 = (btn) => {
+      if (stage !== 2) return;
+      const M = MOM[i], c2 = $('#c2'), fb = $('#c2 .fb'), o = M.o[+btn.dataset.k];
+      c2.querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (!o[1]) { q2Miss = true; btn.classList.add('wrong'); fb.textContent = o[2]; wobble(c2); reveal(fb); return; }
+      stage = 3; btn.classList.add('right'); c2.querySelectorAll('.opt').forEach((b) => (b.disabled = true));
+      if (!q1Miss && !q2Miss) firstTry++;
+      if (M.kind === 'flip') { hand(A, { lid: 1, alarm: 1 }); fb.textContent = M.say + ' On the hand: the fingertips have let go, and all nine lamps are dark.'; }
+      else if (M.kind === 'danger') { hand(A, { alarm: 1 }); fb.textContent = M.say; later(() => { if (S[cur].id === 'challenge') hand(A, { alarm: 0.2 }); }, 2600); }
+      else { hand(A, { lid: 0, alarm: 0, lamps: 1 }); fb.textContent = M.say; }
+      const last = i === MOM.length - 1;
+      $('#c3').innerHTML = last ? `<div class="score"><div><b>${firstTry} of 5</b>read right the first time</div></div>` : `<button type="button" class="btn" id="nm">Next moment</button>`;
+      later(() => reveal($('#c3')), 60);
+      if (last) pass(); else $('#nm').onclick = () => { i++; start(); };
+    };
+    $('#go').onclick = start;
+    S[cur].leave = () => { X.onTap = null; };
+  } });
+
+/* Back to 8:30, in slow motion, with both hands (PIO-0593..0597, WBC-0345, WBC-0194) */
 const STAGES = [
   ['Trigger', 'Something sets it off, from outside or from inside. The car swerves into your lane. Your alarm fires.'],
   ['Transition', 'The on-the-edge feeling. It can come fast or creep up slowly. Your fingertips start to lift.'],
@@ -827,8 +1299,8 @@ const STAGES = [
 ];
 function stageAt(s) { return s < 0.2 ? 0 : s < 0.4 ? 1 : s < 0.65 ? 2 : 3; }
 const clamp01 = (v) => Math.max(0, Math.min(1, v)), ramp = (s, a, b) => clamp01((s - a) / (b - a));
-S.push({ id: 'replay', name: 'Slow motion', next: 'Take the challenge', gate: true,
-  html: () => `<h2>Slow motion: your 8:30</h2>
+S.push({ id: 'replay', part: 4, name: 'Back to 8:30', next: 'Say it', gate: true,
+  html: () => `${ptag(4)}<h2>Back to 8:30, in slow motion</h2>
   <p class="key">Stop time, and look inside both of you. Drag the bar, or press Play.</p>
   <input class="slider" type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time through the moment">
   <div class="stages" id="stg">${STAGES.map((s, i) => `<span data-i="${i}">${s[0]}</span>`).join('')}</div>
@@ -855,7 +1327,7 @@ S.push({ id: 'replay', name: 'Slow motion', next: 'Take the challenge', gate: tr
     };
     sc.oninput = () => { cancelAnimationFrame(raf); apply(+sc.value / 1000); };
     play.onclick = () => {
-      cancelAnimationFrame(raf); let s = +sc.value >= 999 ? 0 : +sc.value / 1000, t0 = performance.now(), s0 = s;
+      cancelAnimationFrame(raf); let s = +sc.value >= 999 ? 0 : +sc.value / 1000; const t0 = performance.now(), s0 = s;
       if (RM) { s = 1; sc.value = 1000; apply(1); return; }
       const tick = (now) => { s = Math.min(1, s0 + (now - t0) / 11000); sc.value = Math.round(s * 1000); apply(s); if (s < 1 && S[cur].id === 'replay') raf = requestAnimationFrame(tick); };
       raf = requestAnimationFrame(tick);
@@ -871,100 +1343,69 @@ S.push({ id: 'replay', name: 'Slow motion', next: 'Take the challenge', gate: tr
     apply(0);
   } });
 
-/* The challenge: five moments, two twists. Every moment and answer comes from the books:
-   carpool (WBC-0126), rattlesnake (WBC-0125), bath time (WBC-0138, WBC-0139), slippers (WBC-0135, WBC-0136),
-   anger at a four-year-old (WBC-0326); what goes offline (PG-0083, PG-0132, DM-1835); what keeps running (PG-0365, PG-0381). */
-const STILL = 'Still running: the palm, the brainstem, keeps it going. When the lid flips, the downstairs is the part in charge. Something upstairs went offline.';
-const AWAKE = 'That alarm is wide awake: it’s the part in charge now. Something upstairs went offline.';
-const MOM = [
-  { s: 'Pickup time. Another parent breaks the carpool rules, again. Before you know it, you’re out of the car and yelling.', who: 'down', kind: 'flip', key: 3,
-    q: 'Which of these just went offline?', o: [['Response flexibility: the pause before you act', 1], ['Your breathing', 0, STILL], ['Your fight-or-flight reaction', 0, 'That’s the downstairs, and it’s running the show now. Something upstairs went offline.']],
-    say: 'Downstairs, with the lid flipped. The pause before acting goes offline, and the rest of the nine can go with it. When there’s no real danger, you want to think first.' },
-  { s: 'On a hike with your child, you shout “Stop!” before you even know why. Then you see it: a rattlesnake on the path ahead.', who: 'down', kind: 'danger',
-    q: 'Was acting before thinking a good thing here?', o: [['Yes. In real danger, it’s exactly right.', 1], ['No. You should have stopped to think it through.', 0, 'In real danger, stopping to weigh it all up would have been too slow.']],
-    say: 'A twist. The downstairs acted before you could think, and it got it right. Acting before thinking can save you in real danger. In everyday moments, it usually does harm.' },
-  { s: 'Bath time. You pour water over your toddler’s head. He’s furious: screaming, throwing toys, swinging at you.', who: 'down', kind: 'flip', key: 2,
-    q: 'Which of these went offline for him?', o: [['Emotional balance: keeping feelings from overwhelming him', 1], ['His heart rate', 0, STILL], ['The alarm at his thumb’s knuckle', 0, AWAKE]],
-    say: 'Downstairs. He has flipped his lid: right now he can’t control his body or his feelings, think about what happens next, solve problems or think about anyone else. First calm the alarm, with comfort and a soothing voice. Talk about it once he’s calm.' },
-  { s: 'At the store, your four-year-old screams for the sparkly slippers. The moment you say “Okay, fine,” the screaming stops. Big smile.', who: 'up', kind: 'upstairs',
-    q: 'Which of these went offline?', o: [['Response flexibility', 0, 'Look again: she stopped the second she got her way. Could she do that if her lid had flipped?'], ['Her breathing', 0, 'Her breathing kept going, as it always does. Did anything go offline at all?'], ['None. Her upstairs was working the whole time.', 1]],
-    say: 'A twist: an “upstairs tantrum.” She chose it, and she could stop in a second. Next time: calmly name what she wants, say you don’t like the behavior, name the consequence, and follow through.' },
-  { s: 'Your four-year-old does something completely normal for a four-year-old. A few minutes ago you were laughing together. Now your anger burns so bright you can’t see any of that.', who: 'down', kind: 'flip', key: 6,
-    q: 'Which of these went offline?', o: [['Empathy: seeing it from their side', 1], ['Your breathing', 0, STILL], ['The alarm in your thumb', 0, AWAKE]],
-    say: 'Downstairs, with the lid flipped. Empathy goes offline, and so can emotional balance, morality, the pause before acting and insight. Take a break, collect yourself, then repair.' }
-];
-S.push({ id: 'challenge', name: 'Challenge', next: 'See what you know', gate: true,
-  html: () => `<h2>Challenge: read the hand</h2>
-  <p class="key">Five moments. For each one, say who’s in charge, then what went offline. Two of them aren’t what they look like.</p>
-  <div id="ch"><button type="button" class="btn" id="go">Start moment 1</button></div>`,
-  enter() { calm(); X.view('front'); $('#seg').hidden = true; },
-  bind() {
-    const ch = $('#ch'); let i = 0, firstTry = 0, q1Miss = false, q2Miss = false, stage = 0;
-    const start = () => {
-      const M = MOM[i]; q1Miss = q2Miss = false; stage = 1;
-      setModel(false); hand(A, { lid: 0, alarm: 0, lamps: 1 }); X.view('front'); X.labels(['up', 'down']);
-      ch.innerHTML = `<p class="small">Moment ${i + 1} of 5</p><p class="moment">${M.s}</p>
-       <div class="try" id="c1"><b>1. Who’s in charge?</b><div class="opts"><button type="button" class="opt" data-w="up">Upstairs: the fingertips</button><button type="button" class="opt" data-w="down">Downstairs: the palm and thumb</button></div><p class="small">You can tap the 3D hand, too.</p><p class="fb" role="status"></p></div>
-       <div class="try" id="c2" hidden><b>2. ${M.q}</b><div class="opts">${M.o.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
-       <div id="c3"></div>`;
-      ch.querySelectorAll('#c1 .opt').forEach((b) => (b.onclick = () => answer1(b.dataset.w)));
-      ch.querySelectorAll('#c2 .opt').forEach((b) => (b.onclick = () => answer2(b)));
-      X.onTap = (k) => { if (stage !== 1) return false; const up = ['cortex', 'pfc', 'mpfc'].includes(k) || k.startsWith('lamp'), dn = ['stem', 'limbic', 'hippo', 'amyg', 'cord'].includes(k); if (up || dn) { answer1(up ? 'up' : 'down'); return true; } return false; };
-      reveal(ch, true);
-    };
-    const answer1 = (w) => {
-      const M = MOM[i], fb = $('#c1 .fb'), btn = $(`#c1 [data-w="${w}"]`);
-      $('#c1').querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      if (w === M.who) {
-        btn.classList.add('right'); $('#c1').querySelectorAll('.opt').forEach((b) => (b.disabled = true));
-        fb.textContent = w === 'down' ? 'Right: the downstairs.' : 'Right: the upstairs.'; stage = 2; $('#c2').hidden = false; later(() => reveal($('#c2')), 50);
-        hand(A, M.kind === 'flip' ? { lid: 1, alarm: 1 } : M.kind === 'danger' ? { alarm: 1 } : { lid: 0, alarm: 0 });
-      } else { q1Miss = true; btn.classList.add('wrong'); fb.textContent = w === 'down' ? 'Look again. Could she have stopped in a second if the downstairs were running things?' : 'Look again. Was there any pause, any choosing, in that moment?'; ch.classList.remove('shake'); void ch.offsetWidth; if (!RM) ch.classList.add('shake'); }
-    };
-    const answer2 = (btn) => {
-      if (stage !== 2) return;
-      const M = MOM[i], c2 = $('#c2'), fb = $('#c2 .fb'), o = M.o[+btn.dataset.k];
-      c2.querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      if (!o[1]) { q2Miss = true; btn.classList.add('wrong'); fb.textContent = o[2]; c2.classList.remove('shake'); void c2.offsetWidth; if (!RM) c2.classList.add('shake'); reveal(fb); return; }
-      stage = 3; btn.classList.add('right'); c2.querySelectorAll('.opt').forEach((b) => (b.disabled = true));
-      if (!q1Miss && !q2Miss) firstTry++;
-      if (M.kind === 'flip') { hand(A, { lid: 1, alarm: 1 }); fb.textContent = M.say + ' On the hand: the fingertips have let go, and all nine lamps are dark.'; }
-      else if (M.kind === 'danger') { hand(A, { alarm: 1 }); fb.textContent = M.say; later(() => { if (S[cur].id === 'challenge') hand(A, { alarm: 0.2 }); }, 2600); }
-      else { hand(A, { lid: 0, alarm: 0, lamps: 1 }); fb.textContent = M.say; }
-      const last = i === MOM.length - 1;
-      $('#c3').innerHTML = last ? `<div class="score"><div><b>${firstTry} of 5</b>read right the first time</div></div>` : `<button type="button" class="btn" id="nm">Next moment</button>`;
-      later(() => reveal($('#c3')), 60);
-      if (last) pass(); else $('#nm').onclick = () => { i++; start(); };
-    };
-    $('#go').onclick = start;
-    S[cur].leave = () => { X.onTap = null; };
-  } });
-
-/* The end, and the bridge */
-S.push({ id: 'end', name: 'What you know now', next: null, gate: false,
-  html: () => `<h2>Now you know what “I lost it” means</h2>
-  <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines, what happens when you flip your lid?</p>
+/* Say it in your own words (PG-0381, PG-0083, BS-0466) */
+S.push({ id: 'sayit', part: 4, name: 'Say it', next: 'This week', gate: false,
+  html: () => `${ptag(4)}<h2>Say it in your own words</h2>
+  <p class="key">Now you know what “I lost it” means.</p>
+  <div class="try"><b>Before you read on</b><p>In one or two lines: what happens when you flip your lid? Use your hand if it helps.</p>
    <textarea class="say" id="say" aria-label="Your answer"></textarea>
    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost" id="cmp">Compare with the book</button></div><p class="fb" id="cFb" role="status"></p>
-   <p class="small">Nothing you type is saved or sent anywhere.</p></div>
-  <ul class="take">
-   <li>Your brain has two floors. When the staircase is built, the upstairs calms the downstairs, and your body still gets a say.</li>
-   <li>When the lid flips, the fingertips let go of the thumb and palm. The middle prefrontal area goes offline, and any of its nine jobs can go dark: from the pause before you act to seeing how someone else feels.</li>
-   <li>The upstairs matures in the mid-twenties. At any age, a lid is more likely to flip after poor sleep, without food or under pressure.</li>
-   <li>Flipping isn’t your fault. The repair is your job, and the sooner you make it, the sooner you both find your balance.</li>
-   <li>It’s integration again, from Chapter 1: the upstairs links the parts below it, your body and even other people’s signals. Flipping your lid is that linking lost for a while.</li></ul>
-  <div class="aha"><b>Your challenge this week</b><p>Next time you feel your lid lifting: first, do no harm. Close your mouth and put your hands behind your back. Then step away and collect yourself (tell them you need a minute to calm down): move, stretch, breathe slowly. Then go back and repair, quickly.</p></div>
-  <p class="bridge">Why couldn’t they think straight, and how much can a person take before the lid flips?</p>
-  <div class="go2"><a class="btn" href="04-window.html" data-turn="next" data-num="4" data-title="The Window of Tolerance">Next: Chapter 4 ${ARROW}</a></div>
-  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch3" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
-  enter() { calm(); X.view('front'); },
+   <p class="small">Nothing you type is saved or sent anywhere.</p></div>`,
+  enter() { calm(); X.view('front'); X.labels(['up', 'down']); $('#seg').hidden = true; },
   bind() {
-    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: the fingertips lift off the thumb and palm. The middle prefrontal area stops linking and calming the parts below, so the downstairs runs the show, and the nine jobs can go offline until the lid comes back down. How close was yours?'; };
-    $('#again').onclick = () => { for (const k in done) delete done[k]; go(0); };
+    $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: the fingertips lift off the thumb and palm. The middle prefrontal area stops linking and calming the parts below, so the downstairs runs the show, and the nine jobs can go offline until the lid comes back down. How close was yours?'; hand(A, { lid: 1, alarm: 1 }); later(() => { if (S[cur].id === 'sayit') hand(A, { lid: 0, alarm: 0 }); }, 3400); reveal($('#cFb')); };
   } });
 
-/* ---------- moving between screens ---------- */
+/* This week: the three steps, with a paced rehearsal (WBC-0188, WBC-0192, WBC-0193, WBC-0194; PSU-0344, PSU-0345) */
+const REHEARSE = [
+  ['Picture a moment this week when you feel your lid starting to lift.', 5000, () => { hand(A, { alarm: 0.9, lid: 0.55 }); hand(B, { show: 0 }); G.t.two = 0; }],
+  ['Do no harm. Close your mouth. Put your hands behind your back.', 5500],
+  ['Step away. Say, “I need a minute to calm down.”', 5000],
+  ['Breathe in. Now breathe out, slower than you breathed in.', 6500, () => hand(A, { alarm: 0.4 })],
+  ['Notice your arms and shoulders. Let the tightness go.', 5000, () => hand(A, { lid: 0, alarm: 0.15 })],
+  ['Now go back. Reconnect, and own your part.', 5000, () => { G.t.two = 1; hand(B, { show: 1, alarm: 0 }); hand(A, { alarm: 0 }); X.view('both'); }]];
+S.push({ id: 'week', part: 4, name: 'This week', next: 'Wrap-up', gate: false,
+  html: () => `${ptag(4)}<h2>This week: three steps after a lid flip</h2>
+  <p class="key">You’ll flip your lid again. Everyone does. Here’s what to do when you feel it lifting.</p>
+  <ol class="steps3"><li><b>Do no harm.</b> Close your mouth so you don’t say something you’ll regret, and put your hands behind your back.</li><li><b>Collect yourself.</b> Step away, and say you need a minute to calm down, so they don’t feel pushed away. Move, stretch, breathe slowly.</li><li><b>Repair, quickly.</b> Once you’re calm, go back. Reconnect, own your part, and say sorry if you need to.</li></ol>
+  <div class="try" id="rh"><b>Rehearse it once now</b>${pacedHTML('About half a minute. One line at a time; let each one land.')}
+   <div id="rq" hidden></div></div>
+  <div class="aha"><b>Your challenge this week</b><p>Next time you feel your lid lifting: first, do no harm. Then step away and collect yourself. Then go back and repair, quickly.</p></div>`,
+  enter() { calm(); X.view('front'); $('#seg').hidden = true; },
+  bind() {
+    const rq = $('#rq');
+    paced($('#rh'), REHEARSE, () => { rq.hidden = false; reveal(rq); });
+    quiz(rq, 'Which step comes first?', [
+      ['Repair', 'Repair comes last, once you’re calm. Try again.'],
+      ['Do no harm', 'Yes. Close your mouth and keep your hands still first. Then collect yourself, then repair.', true],
+      ['Explain why you yelled', 'Explaining can wait. First keep anyone from getting hurt. Try again.']]);
+  } });
+
+/* The wrap-up: the three layers, back to integration, the bridge (PG-0362, PG-0381, BS-0466, BS-0468) */
+S.push({ id: 'end', part: 4, name: 'Wrap-up', next: null, gate: false,
+  html: () => `${ptag(4)}<h2>The hand model, in three layers</h2>
+  ${layer(1)}<p class="gist">A thinking upstairs and a feeling downstairs. Linked, the upstairs calms the downstairs; flip your lid, and the link is lost for a while.</p>
+  ${layer(2)}<div class="shape"><p>Wrist: spinal cord. Palm: brainstem. Thumb: limbic area, with the amygdala. Fingers: cortex. Fingertips: the prefrontal cortex, the link.</p></div>
+  ${layer(3)}<ul class="take">
+   <li>The staircase carries traffic both ways: the upstairs calms, and your body and feelings still get a say.</li>
+   <li>When the lid flips, any of the nine fingertip jobs can go dark, from the pause before you act to empathy.</li>
+   <li>The upstairs matures in the mid-twenties. Poor sleep, no food and pressure make a flip more likely.</li>
+   <li>Not your fault; the repair is your job. Do no harm, collect yourself, repair.</li></ul>
+  <p><b>Back to integration.</b> It’s integration again, from Chapter 1: the upstairs links the parts below it, your body and even other people’s signals. Flipping your lid is that linking lost for a while.</p>
+  <p class="bridge">Why couldn’t they think straight, and how much can a person take before the lid flips?</p>
+  <div class="stop">
+   ${ptag(4, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="04-window.html" data-turn="next" data-num="4" data-title="The Window of Tolerance">Next: Chapter 4 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
+  <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch3" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
+  enter() { calm(); X.view('front'); BK && BK.finish(4); },
+  bind() { $('#again').onclick = () => { for (const k in done) delete done[k]; sceneChoice = -1; go(0); }; } });
+
+/* ---------- moving between screens; telling book.js where the reader is ---------- */
 dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; S.forEach((s, i) => { if (PART_START[s.part] === undefined) PART_START[s.part] = i; });
+let partNow = 0;
 function pass() { done[S[cur].id] = true; gate(); }
 function gate() {
   const s = S[cur], ok = done[s.id] || !s.gate;
@@ -976,7 +1417,8 @@ function go(i) {
   const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); modelHook = null;
   capEl.classList.remove('show');
   cur = i; const s = S[i]; s.leave = null;
-  screenEl.innerHTML = s.html(); s.enter && s.enter(); s.bind && s.bind(); gate(); drawFlat();
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, PARTS); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
+  screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); drawFlat();
   [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j <= i));
   $('#stripName').textContent = s.name;
   inner.scrollTop = 0;
@@ -990,8 +1432,18 @@ backBtn.onclick = () => { if (cur > 0) go(cur - 1); };
 /* ---------- the phone sheet: strip, half, and tall as you read (shared: sheet.js) ---------- */
 const sheet = Sheet({ panel, inner, scene: sceneEl, next: nextBtn, layout: () => X.layout() }), setMin = sheet.setMin;
 
-/* ---------- start ---------- */
-go(0); placeOverlays();
+/* ---------- start: open where the reader left off, if they chose Continue ---------- */
+{
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = [1, 2, 3, 4].every((n) => finished.includes(n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));   /* the Steps list and #s= links (jump.js) */
+}
+placeOverlays();
 
 sceneEl.classList.add('no3d');
 start3D().then((ok) => { if (ok) { sceneEl.classList.remove('no3d'); X.layout(); } else { $('#hint').hidden = true; X.layout = placeOverlays; placeOverlays(); new ResizeObserver(placeOverlays).observe(sceneEl); } });

@@ -1624,7 +1624,11 @@ const AREAS = [
   ['whole', 'The whole inside of your body, head to toe']
 ];
 let scanLong = false, scanVoice = false;
-function speak(t) { if (!scanVoice || !('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g, '')); u.rate = 0.9; speechSynthesis.speak(u); } catch (_) {} }
+/* review Fix 3: an iPhone stays silent unless the voice is named, so pick an English one, as Chapters 4 and 6 do; a silent word inside the tap that turns the voice on lets the timed lines speak */
+function enVoice(u) { u.lang = 'en-US'; try { const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)); if (vs.length) u.voice = vs.find((v) => v.localService) || vs[0]; } catch (_) {} }
+function primeVoice() { try { const p = new SpeechSynthesisUtterance(' '); p.volume = 0; enVoice(p); speechSynthesis.speak(p); } catch (_) {} }
+try { speechSynthesis.getVoices(); } catch (_) {}
+function speak(t) { if (!scanVoice || !('speechSynthesis' in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g, '')); u.rate = 0.9; enVoice(u); speechSynthesis.speak(u); } catch (_) {} }
 const hush = () => { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (_) {} };
 function scanLines() {
   const per = scanLong ? 15000 : 5000;
@@ -1654,7 +1658,7 @@ S.push({ id: 'end', part: 5, name: 'Your week', next: null, gate: false,
     wire();
     pickBind('#len', (k) => { scanLong = k === 'l'; clearTimers(); hush(); $('#pc').innerHTML = pacedBox('The figure lights each area as you go. Every line stays on screen, with or without the voice.', 'Start the tour'); wire(); });
     if (!('speechSynthesis' in window)) $('#vc').hidden = true;
-    $('#vc').onclick = () => { scanVoice = !scanVoice; $('#vc').setAttribute('aria-pressed', String(scanVoice)); $('#vc').textContent = scanVoice ? 'Voice on' : 'Voice off'; if (!scanVoice) hush(); };
+    $('#vc').onclick = () => { scanVoice = !scanVoice; if (scanVoice) primeVoice(); $('#vc').setAttribute('aria-pressed', String(scanVoice)); $('#vc').textContent = scanVoice ? 'Voice on' : 'Voice off'; if (!scanVoice) hush(); };
     const txt = 'This week: tour your body\nOnce a day, a few seconds (or up to about 15) on each area:\n' + AREAS.map((a, i) => `${i + 1}. ${a[1]}`).join('\n') + '\nThen take a deeper breath.\n\nFrom Understanding Your Mind, Chapter 20: Your Body Knows';
     $('#wcp').onclick = async () => { try { await navigator.clipboard.writeText(txt); $('#wfb').textContent = 'Copied. Paste it wherever you keep your plans.'; } catch (_) { $('#wfb').textContent = 'This browser didn’t allow copying. Make it a picture instead.'; } reveal($('#wfb')); };
     $('#wpic').onclick = async () => { const u = await picture(); if (!u) { $('#wfb').textContent = 'This browser couldn’t make the picture. Copy it as text instead.'; return; } $('#picImg').src = u; $('#pic').hidden = false; reveal($('#pic')); };

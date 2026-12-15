@@ -955,7 +955,11 @@ function sortRows(el, rows, labels, onAll, onEach) {
 /* the browser's own voice, for the practice only; off unless you turn it on, and every line is on the screen too */
 let voiceOn = false;
 const canSpeak = 'speechSynthesis' in window;
-function speak(html) { if (!voiceOn || !canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(html.replace(/<[^>]+>/g, '').replace(/[“”]/g, '')); u.rate = 0.86; speechSynthesis.speak(u); } catch (_) {} }
+/* review Fix 3: an iPhone stays silent unless the voice is named, so pick an English one, as Chapters 4 and 6 do; a silent word inside the tap that turns the voice on lets the timed lines speak */
+function enVoice(u) { u.lang = 'en-US'; try { const vs = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)); if (vs.length) u.voice = vs.find((v) => v.localService) || vs[0]; } catch (_) {} }
+function primeVoice() { try { const p = new SpeechSynthesisUtterance(' '); p.volume = 0; enVoice(p); speechSynthesis.speak(p); } catch (_) {} }
+try { speechSynthesis.getVoices(); } catch (_) {}
+function speak(html) { if (!voiceOn || !canSpeak) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(html.replace(/<[^>]+>/g, '').replace(/[“”]/g, '')); u.rate = 0.86; enVoice(u); speechSynthesis.speak(u); } catch (_) {} }
 const hush = () => { try { canSpeak && speechSynthesis.cancel(); } catch (_) {} };
 /* a paced try-it: one line at a time, a pause after each, a thin bar filling during each pause */
 function paced(box, LINES, onDone) {
@@ -1563,7 +1567,7 @@ S.push({ id: 'practice', part: 6, name: 'Before the door opens', next: 'Your wee
   enter() { stage({ F: { herAway: 1, who: 0, you: 'sit', plane: 1 } }); },
   leave() { hush(); },
   bind() {
-    const vsw = $('#vsw'); if (vsw) { vsw.setAttribute('aria-checked', String(voiceOn)); vsw.onclick = () => { voiceOn = !voiceOn; vsw.setAttribute('aria-checked', String(voiceOn)); if (!voiceOn) hush(); }; }
+    const vsw = $('#vsw'); if (vsw) { vsw.setAttribute('aria-checked', String(voiceOn)); vsw.onclick = () => { voiceOn = !voiceOn; if (voiceOn && canSpeak) primeVoice(); vsw.setAttribute('aria-checked', String(voiceOn)); if (!voiceOn) hush(); }; }
     paced($('#pc'), PRACTICE, () => {
       hush(); $('#q').hidden = false;
       reflect($('#q'), 'What did you find?', [

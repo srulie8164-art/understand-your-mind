@@ -273,7 +273,7 @@ label.r-lab small{display:block;font-weight:400;color:var(--soft);font-size:16px
       <h3><button class="r-open" type="button" aria-expanded="true" aria-controls="plan-b"><span class="r-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14.5l2 2 4-4"/></svg></span><span class="r-t"><b>Your practice plan</b><small>One chapter a week, and a daily platter</small></span><svg class="r-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3>
       <div class="r-body" id="plan-b">
         <p class="r-key">Fourteen weeks, one small practice each week. Then start again with whichever week helped most.</p>
-        <p>This is the plan from the closing page, <a href="closing.html" data-turn="prev" data-title="Me and We">Me and We</a>. Each line is its chapter’s own weekly challenge.</p>
+        <p>This is the plan from the closing page, <a href="closing.html" data-turn="prev" data-title="Part 1 wrap-up">the Part 1 wrap-up</a>. Each line is its chapter’s own weekly challenge.</p>
         <ol class="r-weeks">
           <li><span class="r-wk">Week 1</span><span><a href="00-ipnb.html" data-turn="prev" data-num="0" data-title="What IPNB Is">What IPNB Is</a>. Each morning before you get up, notice what’s going on in your body, and between you and the people around you. Write one line about it.</span></li>
           <li><span class="r-wk">Week 2</span><span><a href="01-river.html" data-turn="prev" data-num="1" data-title="The River of Integration">The River of Integration</a>. Once a day, ask: chaos bank, rigidity bank, or the flow? On a bank, find what’s missing, room to be different or a link, and take one step back toward the middle.</span></li>
@@ -617,7 +617,8 @@ label.r-lab small{display:block;font-weight:400;color:var(--soft);font-size:16px
     <p class="r-who">Yisroel Hirsh, LSW</p>
     <p>Integrate Therapy · Lakewood, NJ</p>
     <p style="margin-top:10px">If something in this book stirred you, or you’d like to work on it with someone, you’re welcome to call.</p>
-    <div class="r-row"><a class="btn" href="tel:+18489867246"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 848-986-7246</a></div>
+    <div class="r-row"><a class="btn" href="tel:+18489867246"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call 848-986-7246</a><button class="btn ghost" type="button" id="callCopy">Copy the number</button></div>
+    <p class="small" id="callFb" role="status">If the Call button won’t open your phone here, copy the number and call 848-986-7246 from your phone app.</p>
   </section>
 
   <div class="r-end">
@@ -1057,6 +1058,11 @@ function guard() {
 }
 $('main.res').addEventListener('input', guard);
 addEventListener('pageshow', (e) => { if (e.persisted) { leaving = false; pass = null; if (dlg.open) dlg.close(); } });
+/* the Call button can't open the phone inside some viewers (Yisroel's real-phone test, review Fix 3): copy the number instead */
+$('#callCopy').addEventListener('click', async () => {
+  let ok = false; try { await navigator.clipboard.writeText('848-986-7246'); ok = true; } catch (_) {}
+  $('#callFb').textContent = ok ? 'Copied: 848-986-7246. Paste it into your phone app to call.' : 'Copying didn’t work here. The number is 848-986-7246.';
+});
 }
 </script>
 </body>

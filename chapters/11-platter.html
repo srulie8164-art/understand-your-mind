@@ -28,7 +28,7 @@
 .wbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--head);background:var(--paper);color:var(--head);font:700 15px var(--tf);cursor:pointer}
 .wbtn[aria-expanded=true],.wbtn[aria-pressed=true]{background:var(--band);color:#F6F1E7}
 .viewseg{display:inline-flex;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:2px}
-.viewseg button{border:0;background:none;border-radius:999px;padding:0 13px;min-height:38px;font:700 14px var(--tf);color:var(--head);cursor:pointer}
+.viewseg button{border:0;background:none;border-radius:999px;padding:0 13px;min-height:44px;font:700 14px var(--tf);color:var(--head);cursor:pointer}
 .viewseg button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
 .gloss{position:absolute;z-index:6;right:12px;top:64px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 80px);overflow-y:auto;background:var(--paper);border:1.5px solid var(--head);border-radius:16px;padding:14px 16px;box-shadow:0 10px 28px rgba(27,36,34,.16);user-select:text;-webkit-user-select:text;touch-action:auto}
 .gloss h3{font-size:20px;margin:0 0 8px}
@@ -46,7 +46,7 @@
 .flat svg{width:min(100%,560px);height:min(100%,520px);touch-action:manipulation}
 .no3d .flat{display:grid}
 .no3d canvas,.no3d #labels,.no3d #reset{display:none}
-.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 13px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
+.layer{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:700 14px/1.2 var(--tf);color:var(--claytext);letter-spacing:0}
 .layer .lb{display:inline-flex;align-items:flex-end;gap:3px}
 .layer .lb i{width:8px;border-radius:2px;background:var(--line)}
 .layer .lb i:nth-child(1){height:8px}.layer .lb i:nth-child(2){height:13px}.layer .lb i:nth-child(3){height:18px}
@@ -70,14 +70,14 @@
 .srow:last-of-type{border-bottom:0}
 .srow p{margin:0!important}
 .srow .pair{display:flex;flex-wrap:wrap;gap:6px}
-.srow .opt,.chips .opt{min-height:42px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
+.srow .opt,.chips .opt{min-height:44px;width:auto;padding:6px 12px;font-weight:700;font-size:15px}
 .srow.done p{color:var(--head);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .chips .opt.right{background:var(--panel)}
 .chips .opt.picked{background:var(--panel);border-color:var(--head)}
 .chips .opt i,.seven i,.blk i,.idea i,.wk i{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}
 .seg2{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1.5px solid var(--head);border-radius:22px;padding:3px;margin:2px 0 10px}
-.seg2 button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:42px;font:700 15px var(--tf);color:var(--head);cursor:pointer}
+.seg2 button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:44px;font:700 15px var(--tf);color:var(--head);cursor:pointer}
 .seg2 button[aria-pressed=true]{background:var(--band);color:#F6F1E7}
 .deepbtn{padding-left:0}
 .deep{border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:4px 0 12px}
@@ -106,8 +106,8 @@
 /* the parts of your day */
 .blks{display:grid;gap:6px;margin:8px 0}
 .blk{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:44px;text-align:left;padding:7px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:400 15px/1.3 var(--tf);cursor:pointer}
-.blk small{font:700 13px var(--tf);color:var(--soft)}
-.blk span.to{display:inline-flex;align-items:center;gap:5px;font:700 13px var(--tf);color:var(--head);white-space:nowrap}
+.blk small{font:700 14px var(--tf);color:var(--soft)}
+.blk span.to{display:inline-flex;align-items:center;gap:5px;font:700 14px var(--tf);color:var(--head);white-space:nowrap}
 .blk[aria-pressed=true]{border-color:var(--clay);box-shadow:inset 0 0 0 1.5px var(--clay)}
 .blk.placed{background:var(--panel);border-color:var(--panel);cursor:default}
 .pick{border:1.5px dashed var(--clay);border-radius:12px;padding:10px 12px;margin:8px 0}
@@ -121,7 +121,7 @@
 .idea{display:grid;gap:4px;margin:10px 0 0}
 .idea h3{display:flex;align-items:center;gap:7px;font:700 16px/1.2 var(--hf);color:var(--head);margin:0}
 .idea .chips{margin:2px 0 0}
-.idea .chips .opt{font-weight:400;font-size:14px;min-height:40px}
+.idea .chips .opt{font-weight:400;font-size:14px;min-height:44px}
 .mine{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
 .mine li{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border-radius:999px;padding:4px 4px 4px 12px;font-size:14px}
 .mine li button{width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--soft);cursor:pointer;font:700 16px var(--tf)}
@@ -131,6 +131,7 @@
 .own select option{color:#1B2422;background:#F6F1E7}
 @media (min-width:861px){.no3d .cap{top:auto!important;bottom:18px!important}}
 @media (prefers-reduced-motion:reduce){.cap{transition:none}.lines p{transition:none}.slow p{transition:none;transform:none}.pace i{transition:none!important}}
+.foot #back{min-width:44px;min-height:44px}
 </style>
 </head>
 <body class="lesson full">
@@ -180,6 +181,7 @@
 </div>
 </div>
 <script src="sheet.js"></script>
+<script src="jump.js"></script>
 <script type="module">
 /* ================= Chapter 11: The Healthy Mind Platter =================
    One file. The 3D scene uses the book's own three.js (lib/). Nothing is saved or sent anywhere.
@@ -766,6 +768,7 @@ function dayBeads(d, fixed) { const D = DAYS[d]; return beads(`w${d}_`, fixed ? 
 
 /* ================= the lesson ================= */
 const screenEl = $('#screen'), nextBtn = $('#next'), backBtn = $('#back'), dotsEl = $('#dots'), inner = $('#inner');
+const BK = (window.Book && window.Book.place) || null;    /* place-keeping, from book.js */
 const done = {};
 let lastHour = -1; /* what the reader chose at 9:30; kept only while the page is open */
 const HOUR = ['Scroll on your phone in bed', 'Finish some work email', 'Sit outside with nothing to do', 'Write the day down in a notebook'];
@@ -775,6 +778,20 @@ const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 let resetTo = null;
 $('#reset').onclick = () => { if (resetTo) resetTo(); };
+const PARTS = 5;
+const ptag = (n, fin) => `<p class="ptag"><span class="pd" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Part ${n} of ${PARTS}${fin ? ', finished' : ''}</p>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 24.5l7 7 13-14"/></svg>';
+/* a stop screen: the last screen of a part (style.css: .stop); st() sets the picture */
+const stopScreen = (n, recap, st) => ({ id: 'stop' + n, part: n, name: 'Stop here?', next: null, gate: false, stop: n,
+  html: () => `<h2 class="sr">Part ${n} finished</h2><div class="stop">
+   ${MARK}
+   ${ptag(n, true)}
+   <p class="recap">${recap}</p>
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><button class="btn" type="button" id="keep">Keep going</button>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>`,
+  enter() { st(); BK && BK.finish(n, cur + 1); },
+  bind() { $('#keep').onclick = () => go(cur + 1); } });
 const LAYER = ['The gist', 'The shape', 'The real thing'];
 const layer = (n, extra) => `<p class="layer"><span class="lb" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>Layer ${n} of 3, ${LAYER[n - 1]}${extra ? ': ' + extra : ''}</p>`;
 const deeper = (html, label) => `<button type="button" class="link deepbtn" aria-expanded="false" data-l="${label || 'Go deeper'}">${label || 'Go deeper'}</button><div class="deep" hidden>${html}</div>`;
@@ -855,12 +872,13 @@ const got = (id = 'got') => { const g = $('#' + id); if (!g || !g.hidden) return
 const S = [];
 
 /* Quick check on Chapter 10, and what a new reader needs (PIO-0743, PIO-0740, PG-0706, MT-0011, WBC-0023, WBC-0296) */
-S.push({ id: 'check', name: 'Quick check', next: '9:30', gate: true,
-  html: () => `<h2>Quick check: Chapter 10</h2>
+S.push({ id: 'check', part: 1, name: 'Quick check', next: '9:30', gate: true,
+  html: () => `${ptag(1)}<h2>Quick check: Chapter 10</h2>
   <p class="key">Before the evening, one question about 8:20.</p>
   <div class="try" id="q"></div>
   <div class="newhere"><b>Starting here? Three things you need</b>
-   <p><b>The day so far.</b> You’re the main character. It’s been a full day: a rushed morning, a shout on the school run, a blank mind at work, an argument with your partner at lunch, a walk lost in the replay, a heavy afternoon, a “Fine” at 6:15 when you weren’t. At 8:00 you snapped at your child, and at 8:20 you went back and made it right.</p>
+   <p><b>The day so far.</b> You’re the main character. It’s been a full day: a rushed morning, a shout on the school run, a blank mind at work, an argument with your partner at lunch, a walk lost in the replay, a heavy afternoon, a “Fine” at 6:15 when you weren’t.</p>
+   <p>At 8:00 you snapped at your child, and at 8:20 you went back and made it right.</p>
    <p><b>Who’s talking.</b> Dan Siegel is a psychiatrist: a medical doctor who works with the mind. This book walks through his big ideas.</p>
    <p><b>Two ideas from earlier.</b> In Chapter 1, a healthy mind was an integrated one: its different parts kept different and linked, working together. In Chapter 8, you checked inside for four kinds of things: sensations, images, feelings and thoughts, or SIFT for short.</p>
    <p class="small" style="margin:0">New words? Tap <b>Words</b> at the top right of the picture, any time.</p></div>
@@ -872,8 +890,8 @@ S.push({ id: 'check', name: 'Quick check', next: '9:30', gate: true,
     ['Working out why you were right', 'That kind of defending gets in the way of repair. Try again.']], () => pass()); } });
 
 /* The scene: 9:30 (written for the book; the day's parts come from Chapters 1 to 10) */
-S.push({ id: 'scene', name: '9:30', next: 'The gist', gate: true,
-  html: () => `<h2>9:30</h2>
+S.push({ id: 'scene', part: 1, name: '9:30', next: 'The gist', gate: true,
+  html: () => `${ptag(1)}<h2>9:30</h2>
   <p>The house is quiet at last. The kids are asleep. You sit down at the kitchen table.</p>
   <div class="try" id="pl"><b>Play the moment</b><div class="row" style="margin-top:6px"><button type="button" class="btn" id="play">Play</button></div></div>
   <div class="lines" id="ln" hidden>
@@ -900,8 +918,8 @@ S.push({ id: 'scene', name: '9:30', next: 'The gist', gate: true,
   } });
 
 /* Layer 1, the gist: start from what everyone knows, the food plate (YB-0282, PG-1080, YB-0294, YB-0283) */
-S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
-  html: () => `${layer(1)}<h2>Everyone knows the food plate</h2>
+S.push({ id: 'gist', part: 1, name: 'The gist', next: 'The shape', gate: true,
+  html: () => `${ptag(1)}${layer(1)}<h2>Everyone knows the food plate</h2>
   <p class="key">Your body needs a mix of foods. What does your mind need?</p>
   <div class="try" id="pc">${pacedBox('This takes about twenty seconds. One line at a time will appear. Let each one sink in before the next comes.')}</div>
   <div class="try" id="pz" hidden></div>
@@ -929,8 +947,8 @@ S.push({ id: 'gist', name: 'The gist', next: 'The shape', gate: true,
   } });
 
 /* Layer 2, the shape (PG-1081, YB-0283, PG-1096, YB-0294, BS-1019) */
-S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
-  html: () => `${layer(2)}<h2>The shape of it</h2>
+S.push({ id: 'shape', part: 1, name: 'The shape', next: 'Stop here?', gate: true,
+  html: () => `${ptag(1)}${layer(2)}<h2>The shape of it</h2>
   <p class="key">Seven slices, each a kind of time. A bit of each, most days.</p>
   <div class="shape"><p>The platter has seven slices: <b>focus time, play time, connecting time, physical time, time-in, down time and sleep time</b>. Each feeds your brain and your relationships in its own way. Siegel calls them daily mental nutrients.</p>
    <p>It’s a reminder drawn from the research, not a strict recipe: needs differ from person to person, and change over time. The idea is a bit of each, most days. Too much or too little of any one, over time, is a problem.</p></div>
@@ -951,6 +969,10 @@ S.push({ id: 'shape', name: 'The shape', next: 'Step 1', gate: true,
       ['Time with no goal: letting your mind wander or just relax', 2, 'Yes: down time.', 'Not that one. Try again.', () => liftOnly(5)]], ['Focus time', 'Time-in', 'Down time'], () => pass());
   } });
 
+/* Stop screen, part 1 */
+S.push(stopScreen(1, 'Your mind needs a mix of seven kinds of time each day, the way your body needs a mix of foods. A bit of each, most days.',
+  () => stage({ items: [], labs: ['slices'], side: 0, ring: 0, cam: 'close' })));
+
 /* Step 1: the seven (PG-1081, PG-1080, BS-1019) and your day on the plate (YB-0291 family meals; BS-1041; BS-1050; PG-1084) */
 const SEVEN = [
   'paying close attention to one thing at a time.',
@@ -960,8 +982,8 @@ const SEVEN = [
   'quietly noticing what’s inside you: sensations, images, feelings and thoughts (SIFT, from Chapter 8).',
   'time with no goal, to chill out and simply be.',
   'rest for the brain and body.'];
-S.push({ id: 'step1', name: 'Step 1', next: 'Two walks', gate: true,
-  html: () => `${layer(3, 'step 1 of 4')}<h2>The seven, and your day</h2>
+S.push({ id: 'step1', part: 2, name: 'Step 1', next: 'Two walks', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 1 of 4')}<h2>The seven, and your day</h2>
   <p class="key">Seven kinds of time make up the platter. Put your day on it and see what’s missing.</p>
   <ul class="seven">${SL.map((s, i) => `<li>${dot(i)}<span><b>${s.n}:</b> ${SEVEN[i]}</span></li>`).join('')}</ul>
   ${deeper('<p>Siegel and David Rock made the platter as a daily reminder of what helps the brain and relationships stay integrated (Chapter 1’s word: parts linked and working together). It came out alongside the new food plate, for children, teenagers and adults, and it’s now used in many schools and programs. Varying among the seven each day is the point.</p>')}
@@ -1018,13 +1040,13 @@ S.push({ id: 'step1', name: 'Step 1', next: 'Two walks', gate: true,
 
 /* Extra: two walks (YB-0287, BS-1049, BS-1050, CC-0087, PG-1084, BS-1073) */
 const WALK = { a: [{ key: 'wk0', where: 'slice', s: PH }], b: [{ key: 'wk0', where: 'slice', s: PH }, { key: 'wk1', where: 'slice', s: DN }], c: [{ key: 'wk0', where: 'slice', s: PH }, { key: 'wk1', where: 'slice', s: DN }, { key: 'wk2', where: 'slice', s: C }] };
-S.push({ id: 'walks', name: 'Two walks', next: 'Step 2', gate: false,
-  html: () => `<h2>Extra: Two walks</h2>${extraNote}
+S.push({ id: 'walks', part: 2, name: 'Two walks', next: 'Step 2', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: Two walks</h2>${extraNote}
   <p class="key">Same legs, same park. What a walk feeds depends on where your mind is.</p>
   <div class="seg2" role="group" aria-label="Which walk"><button type="button" id="wa" aria-pressed="true">Your 1:30 walk</button><button type="button" id="wb" aria-pressed="false">A walk with no plans</button></div>
   <div id="wt"></div>
   <div class="try" id="q"></div>
-  ${deeper('<p>Down time is a break you choose. Drifting off during a task, like a conversation, an assignment or a lecture, gets in the way of the task, and some studies suggest it isn’t good for health and happiness. Many people feel guilty doing nothing; Siegel notes studies showing that daily down time makes you more productive during focus time, and more creative.</p>')}`,
+  ${deeper('<p>Down time is a break you choose. Drifting off during a task, like a conversation, an assignment or a lecture, gets in the way of the task, and some studies suggest it isn’t good for health and happiness.</p><p>Many people feel guilty doing nothing; Siegel notes studies showing that daily down time makes you more productive during focus time, and more creative.</p>')}`,
   enter() { stage({ items: WALK.a, labs: ['slices'], ring: 0, side: 0, cam: 'close' }); },
   bind() {
     const A = '<p>You walked, so it’s <b>physical time</b>: moving your body strengthens the brain. But your mind was stuck on the lunch replay, and you walked right past the birdsong.</p>';
@@ -1043,15 +1065,15 @@ S.push({ id: 'walks', name: 'Two walks', next: 'Step 2', gate: false,
 
 /* Step 2: what each one does for the brain (YB-0284..0290, PG-1082..1094, BS-1022..1063, CC-0089, YB-0272) */
 const DOES = [
-  ['Paying close attention to one thing, with a goal, makes deep connections in the brain. It’s how learning sticks.', '<p>When you focus closely, the brain releases chemicals (acetylcholine, and one called BDNF) that help strengthen the links between the brain cells you’re using. That’s the basis of learning. Doing several things at once, like reading while texting, gets in the way, for adults as well as teens. Grown-ups need focus time too: a course, a book club, an absorbing project.</p>'],
+  ['Paying close attention to one thing, with a goal, makes deep connections in the brain. It’s how learning sticks.', '<p>When you focus closely, the brain releases chemicals (acetylcholine, and one called BDNF) that help strengthen the links between the brain cells you’re using. That’s the basis of learning.</p><p>Doing several things at once, like reading while texting, gets in the way, for adults as well as teens. Grown-ups need focus time too: a course, a book club, an absorbing project.</p>'],
   ['Being spontaneous and creative, and enjoying something new, helps the brain make new connections.', '<p>Play here means free, creative fun: no winners, no rigid rules, no judging, and silliness welcome. It lets the brain try new combinations, and brings vitality and fun. Team sports and graded lessons are worth doing, but they belong to other slices.</p>'],
   ['Being with others, ideally in person, and taking in the natural world strengthens the brain’s circuits for relationships.', '<p>Research on health, long life, happiness and wisdom keeps pointing to one thing: good relationships. Siegel’s reminder is <b>3g2p</b>: bring three g’s, gratitude, generosity and giving back, to two p’s, people and the planet. Studies show that giving helps the giver too.</p>'],
   ['Moving your body, getting your heart going if you’re medically able to, strengthens the brain in many ways.', '<p>Movement itself helps the brain change and grow. Some studies suggest the benefits come when the movement is chosen, not forced. Siegel suggests getting your heart rate up for over thirty minutes, ideally closer to forty-five, after checking with your doctor if needed. Aerobic exercise lifts mood, even in people prone to depression.</p>'],
   ['Quietly noticing what’s inside you, your sensations, images, feelings and thoughts, helps the brain’s parts work together.', '<p>That’s SIFT, from Chapter 8. Regular time-in has been shown to grow brain fibers that link different areas, especially the ones that steady attention, emotion and thinking, and it builds empathy and compassion. Even a few minutes a day is a good start.</p>'],
   ['Time with no goal, letting your mind wander or simply relax, lets the brain recharge.', '<p>A busy brain is always on. Down time lets it sort itself out, settle what you learned and recalibrate. It’s a break you choose: vacations are great, but a small daily break matters too.</p>'],
   ['Sleep gives the brain the rest it needs: it stores the day’s learning for the long term, and lets you recover.', '<p>Short sleep makes attention, learning and memory worse, makes weight gain more likely, and limits the body’s repair. Siegel’s book reports the US National Sleep Foundation’s figures: most adults need seven to nine hours a night, and most teens eight and a half to nine and a quarter.</p><p><b>A leading idea, not settled yet:</b> the day is like hosting a party, and sleep is cleaning up after it. During sleep the brain may clear away what the day’s busy firing left behind.</p>']];
-S.push({ id: 'step2', name: 'Step 2', next: 'Is that the slice?', gate: true,
-  html: () => `${layer(3, 'step 2 of 4')}<h2>What each slice does</h2>
+S.push({ id: 'step2', part: 2, name: 'Step 2', next: 'Is that the slice?', gate: true,
+  html: () => `${ptag(2)}${layer(3, 'step 2 of 4')}<h2>What each slice does</h2>
   <p class="key">Each slice feeds your brain in its own way.</p>
   <p>Tap a slice on the plate, or a name here.</p>
   <div class="chips" id="sc">${SL.map((s, i) => `<button type="button" class="opt" data-i="${i}">${dot(i)}${s.s}</button>`).join('')}</div>
@@ -1081,8 +1103,8 @@ S.push({ id: 'step2', name: 'Step 2', next: 'Is that the slice?', gate: true,
   } });
 
 /* Extra: is that really the slice? (BS-1054, YB-0248, YB-0291, BS-1050, PG-1084, BS-1041, BS-1046, BS-1058, BS-1024) */
-S.push({ id: 'sorter', name: 'Is that the slice?', next: 'Step 3', gate: false,
-  html: () => `<h2>Extra: Is that really the slice?</h2>${extraNote}
+S.push({ id: 'sorter', part: 2, name: 'Is that the slice?', next: 'Stop here?', gate: false,
+  html: () => `${ptag(2)}<h2>Extra: Is that really the slice?</h2>${extraNote}
   <p class="key">Some of these surprise people. Does each one count?</p>
   <div class="try" id="q"></div>`,
   enter() { stage({ labs: ['slices'], ring: 0, side: 0, items: [], cam: 'close' }); },
@@ -1098,14 +1120,19 @@ S.push({ id: 'sorter', name: 'Is that the slice?', next: 'Step 3', gate: false,
     ], ['Yes, it counts', 'Not really'], () => { $('#q').insertAdjacentHTML('beforeend', '<div class="aha"><b>The pattern</b><p>A slice is about the kind of time, not the activity’s name: free or judged, chosen or drifting, one thing or many, face to face or not.</p></div>'); });
   } });
 
+/* Stop screen, part 2 */
+S.push(stopScreen(2, 'Seven kinds of time make up the platter, and each feeds your brain in its own way. A slice is about the kind of time, not the activity’s name.',
+  () => { stage({ labs: ['slices', 'side', 'clock', 'tonight', 'empty'], view: 'platter' }); placeAll(); }));
+
 /* Step 3: too much or too little (YB-0283, YB-0292, YB-0293, YB-0294, YB-0296, YB-0636) */
-S.push({ id: 'step3', name: 'Step 3', next: 'Step 4', gate: true,
-  html: () => `${layer(3, 'step 3 of 4')}<h2>Too much or too little</h2>
+S.push({ id: 'step3', part: 3, name: 'Step 3', next: 'Step 4', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 3 of 4')}<h2>Too much or too little</h2>
   <p class="key">Too much or too little of any one slice, day after day, is a problem.</p>
   <p>Look at your plate: focus time heaped up, three slices empty. If every day looked like this one, both would be a problem.</p>
   <div class="try"><b>See it on the plate</b><div class="seg2" role="group" aria-label="Which plate"><button type="button" data-v="day" aria-pressed="true">Your day</button><button type="button" data-v="focus" aria-pressed="false">All focus</button><button type="button" data-v="play" aria-pressed="false">All play</button></div><p id="st3"></p></div>
-  <p>So how much of each? There’s no exact recipe: needs differ from person to person, and change over time. The books give only a few rough guides, for sleep and exercise (they’re under Go deeper in Step 2). The aim is a bit of each, ideally every day. Varying your attention across the slices wires the rhythm of a balanced life.</p>
-  ${deeper('<p>The books’ example of too much: a child pushed hard for grades. Too much focus time crowds out the rest of the platter, and a child may come to feel nothing they do is ever good enough. Child psychologist Michael Thompson says many children and teens tell him their parents care more about their grades than about them. And past a certain amount, homework does little except cut sleep.</p>')}
+  <p>So how much of each? There’s no exact recipe: needs differ from person to person, and change over time. The books give only a few rough guides, for sleep and exercise (they’re under Go deeper in Step 2).</p>
+  <p>The aim is a bit of each, ideally every day. Varying your attention across the slices wires the rhythm of a balanced life.</p>
+  ${deeper('<p>The books’ example of too much: a child pushed hard for grades. Too much focus time crowds out the rest of the platter, and a child may come to feel nothing they do is ever good enough.</p><p>Child psychologist Michael Thompson says many children and teens tell him their parents care more about their grades than about them. And past a certain amount, homework does little except cut sleep.</p>')}
   <div class="try" id="q"></div>`,
   enter() { stage({ labs: ['slices', 'side', 'empty'], view: 'platter' }); placeAll(); },
   leave() { BLOCKS.forEach((b) => { b.placed = b.ans; }); },
@@ -1127,8 +1154,8 @@ S.push({ id: 'step3', name: 'Step 3', next: 'Step 4', gate: true,
 /* Step 4: busy weeks run short on rest (YB-0291, YB-0271, YB-0280, CC-0087, BS-1058) */
 const KID = [...rep(F, 6), ...rep(P, 4), ...rep(C, 4), ...rep(PH, 4), IN, DN, SLP];
 const QUIET = [...rep(IN, 6), ...rep(F, 3), P, P, DN, DN, SLP, SLP, SLP, PH, C];
-S.push({ id: 'step4', name: 'Step 4', next: 'Short sleep', gate: true,
-  html: () => `${layer(3, 'step 4 of 4')}<h2>Busy weeks run short on rest</h2>
+S.push({ id: 'step4', part: 3, name: 'Step 4', next: 'Short sleep', gate: true,
+  html: () => `${ptag(3)}${layer(3, 'step 4 of 4')}<h2>Busy weeks run short on rest</h2>
   <p class="key">Busy weeks often have plenty of focus, play and time with others, and little down time, time-in or sleep.</p>
   <p>The books describe a busy child’s week. School gives plenty of focus time, play time and connecting time; dance or sports give physical time.</p>
   <div class="try" id="pr"><b>Before you look: which three slices run thin?</b><p class="small" style="margin:0 0 4px">Tap three.</p><div class="chips" id="prc">${SL.map((s, i) => `<button type="button" class="opt" data-i="${i}">${dot(i)}${s.s}</button>`).join('')}</div><p class="fb" id="pfb" role="status"></p></div>
@@ -1151,8 +1178,8 @@ S.push({ id: 'step4', name: 'Step 4', next: 'Short sleep', gate: true,
   } });
 
 /* Extra: short sleep, smaller window (YB-0273, YB-0280, BS-0467; Chapter 4's window, Chapter 3's lid) */
-S.push({ id: 'wins', name: 'Short sleep', next: 'Challenge', gate: false,
-  html: () => `<h2>Extra: Short sleep, smaller window</h2>${extraNote}
+S.push({ id: 'wins', part: 3, name: 'Short sleep', next: 'Stop here?', gate: false,
+  html: () => `${ptag(3)}<h2>Extra: Short sleep, smaller window</h2>${extraNote}
   <p class="key">Without enough sleep, your window of tolerance narrows.</p>
   <p>In Chapter 4, your window of tolerance was the zone where you can feel things and still think clearly. Above it, things get chaotic.</p>
   <p>The books say that without enough sleep, a child’s window narrows: they’re more easily upset, and less able to calm down or solve problems. Grown-ups short on sleep get less patient and less able to steady their feelings too.</p>
@@ -1172,9 +1199,13 @@ S.push({ id: 'wins', name: 'Short sleep', next: 'Challenge', gate: false,
       ['Smaller', 'Not that one. Try again.']]);
   } });
 
+/* Stop screen, part 3 */
+S.push(stopScreen(3, 'Too much or too little of any one slice, day after day, is a problem. Busy weeks often run short on the quiet slices: down time, time-in and sleep.',
+  () => { stage({ labs: ['slices', 'side', 'empty'], view: 'platter' }); placeAll(); }));
+
 /* Challenge: fix your week (each day and its fix from the books; see DAYS) */
-S.push({ id: 'challenge', name: 'Challenge', next: 'Your tomorrow', gate: true,
-  html: () => `<h2>Challenge: fix your week</h2>
+S.push({ id: 'challenge', part: 4, name: 'Challenge', next: 'Stop here?', gate: true,
+  html: () => `${ptag(4)}<h2>Challenge: fix your week</h2>
   <p class="key">Seven days, seven problems from the books. For each, pick the books’ fix.</p>
   <div class="week" id="wk">${DAYS.map((d, i) => `<span class="wk${ST.dayFixed[i] ? ' done' : ''}" data-i="${i}">${d.d}${ST.dayFixed[i] ? ' ✓' : ''}</span>`).join('')}</div>
   <div id="mo"></div>`,
@@ -1196,6 +1227,10 @@ S.push({ id: 'challenge', name: 'Challenge', next: 'Your tomorrow', gate: true,
     show(0);
   } });
 
+/* Stop screen, part 4 */
+S.push(stopScreen(4, 'Seven plates, seven fixes, every one from the books: a bit more sleep, free time, play, a break, screens off, one thing at a time, a face to see.',
+  () => { stage({ items: [], labs: ['days'], ring: 0, side: 1, cam: 'week', week: 1 }); ST.dayFixed = [1, 1, 1, 1, 1, 1, 1]; dirty(); }));
+
 /* Plan your own tomorrow (ideas from BS-1041, BS-1047, BS-1052, WBC-0368, YB-0291, BS-1072, PG-1084, BS-1073, BS-1066, YB-0287, BS-1023, BS-1024, CC-0087, BS-1051, BS-1032, BS-1033) */
 const IDEAS = [
   [F, 'One thing at a time, phone away'], [F, 'Learn something: a class, a book'],
@@ -1207,14 +1242,14 @@ const IDEAS = [
   [SLP, 'Screens off an hour before bed'], [SLP, 'Dim the lights before bed']];
 let mine = []; /* your tomorrow, kept only while this page is open */
 let mineN = 0;
-S.push({ id: 'tomorrow', name: 'Your tomorrow', next: 'Wrap-up', gate: false,
-  html: () => `<h2>Now plan your own tomorrow</h2>
+S.push({ id: 'tomorrow', part: 5, name: 'Your tomorrow', next: 'Wrap-up', gate: false,
+  html: () => `${ptag(5)}<h2>Now plan your own tomorrow</h2>
   <p class="key">Your real tomorrow. Try to put something in every slice.</p>
   <p>Tap an idea from the books, or type your own and pick its slice. Nothing you type is saved or sent anywhere.</p>
   <p class="small" id="left"></p>
   <div id="ideas">${SL.map((s, i) => `<div class="idea"><h3>${dot(i)}${s.n}</h3><div class="chips">${IDEAS.filter((x) => x[0] === i).map((x) => `<button type="button" class="opt" data-s="${i}" data-t="${esc(x[1])}">${esc(x[1])}</button>`).join('')}</div><ul class="mine" data-s="${i}"></ul></div>`).join('')}</div>
   <div class="try"><b>Or type your own</b><div class="own"><input id="ownT" type="text" maxlength="60" placeholder="For example: Call Grandma" aria-label="Something you’ll do tomorrow"><select id="ownS" aria-label="Which slice"><option value="" selected disabled>Which slice?</option>${SL.map((s, i) => `<option value="${i}">${s.n}</option>`).join('')}</select><button type="button" class="btn ghost" id="ownB">Add it</button></div></div>
-  <div class="row"><button type="button" class="btn ghost" id="dl">Make it a picture</button><button type="button" class="btn ghost" id="cp">Copy as text</button><button type="button" class="link" id="clr">Clear</button></div>
+  <div class="row"><button type="button" class="btn ghost" id="dl">Make it a picture</button><button type="button" class="btn ghost" id="cp">Copy as text</button><button type="button" class="link" id="clr" style="min-width:44px">Clear</button></div>
   <p class="fb" id="kfb" role="status"></p>
   <div id="pic" hidden><img id="picImg" alt="Your tomorrow as a picture: a plate with seven slices and your list beside it" style="display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line);margin:6px 0"><p class="small">To keep it, press and hold the picture, or right-click it, and save it. It stays on your device; nothing is sent anywhere.</p></div>`,
   enter() { stage({ items: [], labs: ['slices', 'empty'], ring: 0, side: 0, cam: 'close' }); },
@@ -1276,8 +1311,8 @@ const BACK = [
   'You chose to finish some work email. That’s more focus time, on a day already heaped with it. And if it’s in bed, the books say keep work out of bed: the bed should mean rest.',
   'You chose to sit outside with nothing to do. That’s down time, one of today’s empty slices. Look up at the sky, and it’s connecting time too.',
   'You chose to write the day down in a notebook. The books suggest it: journaling can keep worries from following you to sleep. Paper is better than a bright screen at night.'];
-S.push({ id: 'end', name: 'Wrap-up', next: null, gate: false,
-  html: () => `<h2>Back to 9:30</h2>
+S.push({ id: 'end', part: 5, name: 'Wrap-up', next: null, gate: false,
+  html: () => `${ptag(5)}<h2>Back to 9:30</h2>
   <div class="aha"><b>Your last hour</b><p>${lastHour >= 0 ? BACK[lastHour] : 'You jumped ahead, so you didn’t pick your last hour. Today was missing play, down time and time-in, and sleep is still to come.'}</p></div>
   <div class="try"><b>Lights out</b><p>One slice is left for today.</p><div class="row"><button type="button" class="btn ghost" id="lo">Lights out</button></div><p class="fb" id="lfb" role="status"></p></div>
   <div class="try"><b>Before you read on: say it in your own words</b><p>In one or two lines: what does a healthy mind need each day, and how much of it?</p>
@@ -1293,11 +1328,15 @@ S.push({ id: 'end', name: 'Wrap-up', next: null, gate: false,
    <li>Down time: a chosen break lets the brain recharge. Sleep: it stores the day’s learning.</li>
    <li>Too much of one slice crowds out the rest; too little leaves a gap.</li>
    <li>Busy weeks often run short on the quiet slices: down time, time-in and sleep.</li></ul>
-  <div class="aha"><b>Your challenge this week</b><p>Each evening, look back over your day’s platter. Which slice did it miss? Add a bit of it tomorrow.</p><p>If you have children, ask the books’ questions about their week: Are they often tired, grumpy or anxious? Is there unstructured time to play? Enough sleep? Time with friends or siblings? Dinner together? Do you hear yourself saying “hurry up” all day, or feel so busy you’re mostly reacting? One yes is a cue to pause. More than one: seriously consider whether it’s too much.</p></div>
+  <div class="aha"><b>Your challenge this week</b><p>Each evening, look back over your day’s platter. Which slice did it miss? Add a bit of it tomorrow.</p><p>If you have children, ask the books’ questions about their week: Are they often tired, grumpy or anxious? Is there unstructured time to play? Enough sleep? Time with friends or siblings? Dinner together?</p><p>Do you hear yourself saying “hurry up” all day, or feel so busy you’re mostly reacting? One yes is a cue to pause. More than one: seriously consider whether it’s too much.</p></div>
   <p class="bridge">Lights out, but your mind keeps replaying the day. What does every moment of it have in common?</p>
-  <div class="go2"><a class="btn" href="12-domains.html" data-turn="next" data-num="12" data-title="The Domains of Integration">Next: Chapter 12 ${ARROW}</a></div>
+  <div class="stop">
+   ${ptag(5, true)}
+   <p class="saved">Good place to stop. <span class="if-saved">Your place is saved on this device.</span></p>
+   <div class="row"><a class="btn" href="12-domains.html" data-turn="next" data-num="12" data-title="The Domains of Integration">Next: Chapter 12 ${ARROW}</a>
+    <a class="btn ghost" href="../index.html#contents" data-turn="prev" data-title="Contents">Back to contents</a></div></div>
   <div class="go2"><button type="button" class="link" id="again">Start the chapter again</button><a class="link" href="sources.html#ch11" data-turn="next" data-title="Sources">Where this chapter’s facts come from</a></div>`,
-  enter() { stage({ labs: ['slices', 'side', 'clock', 'tonight', 'empty'], seg: true, view: 'platter' }); placeAll(); },
+  enter() { stage({ labs: ['slices', 'side', 'clock', 'tonight', 'empty'], seg: true, view: 'platter' }); placeAll(); BK && BK.finish(5); },
   bind() {
     $('#lo').onclick = () => { $('#lo').disabled = true; to(ST, { tonight: 1 }, 1.2); liftOnly(SLP); light([SLP], 0.3); caption('Tonight: sleep. Rest for the brain, and the day’s learning stored.', 6000, true); $('#lfb').textContent = 'The night on the clock turns to sleep. Tomorrow is a new plate.'; reveal($('#lfb')); };
     $('#cmp').onclick = () => { $('#cFb').textContent = 'The book: a healthy mind needs seven kinds of time each day: focus, play, connecting, physical, time-in, down time and sleep. There’s no exact recipe: a bit of each, most days. Too much or too little of any one, over time, is a problem. How close was yours?'; reveal($('#cFb')); };
@@ -1306,6 +1345,8 @@ S.push({ id: 'end', name: 'Wrap-up', next: null, gate: false,
 
 /* ---------- moving between screens ---------- */
 dotsEl.innerHTML = S.map(() => '<i></i>').join('');
+const PART_START = {}; S.forEach((s, i) => { if (PART_START[s.part] === undefined) PART_START[s.part] = i; });
+let partNow = 0;
 function pass() { done[S[cur].id] = true; gate(); }
 function gate() {
   const s = S[cur], ok = done[s.id] || !s.gate;
@@ -1316,6 +1357,7 @@ function gate() {
 function go(i) {
   const prev = S[cur]; prev && prev.leave && prev.leave(); clearTimers(); stopTweens(); hideCap();
   cur = i; const s = S[i];
+  if (BK) { if (s.part !== partNow) { partNow = s.part; BK.part(s.part, PARTS); } BK.screen(i); }   /* before enter(): a stop screen's finish() then wins */
   /* the day on the plate: before Step 1 it waits on the clock; Step 1 keeps what you placed */
   if (i < S.findIndex((x) => x.id === 'step1') && !done.step1) BLOCKS.forEach((b) => (b.placed = null));
   screenEl.innerHTML = s.html(); s.enter && s.enter(); bindDeeper(); s.bind && s.bind(); gate(); dirty();
@@ -1344,7 +1386,17 @@ function loop(now) {
 
 /* ---------- start ---------- */
 sceneEl.classList.add('no3d');
-go(0); placeOverlays(); requestAnimationFrame(loop);
+{ /* open where the reader left off, if they chose Continue; the Steps list and #s= links (jump.js) */
+  let startAt = 0;
+  const r = BK && BK.resume();
+  if (r) {
+    const finished = BK.done(), allDone = Object.keys(PART_START).every((n) => finished.includes(+n));
+    if (r.chose && r.screen !== null && r.screen >= 0 && r.screen < S.length) startAt = r.screen;
+    else if (!allDone && PART_START[r.part] !== undefined) startAt = PART_START[r.part];
+  }
+  go(Jump({ S, go, done, now: () => cur, BK }).first(startAt));
+}
+placeOverlays(); requestAnimationFrame(loop);
 new ResizeObserver(placeOverlays).observe(sceneEl);
 start3D().then((ok) => {
   if (ok) { sceneEl.classList.remove('no3d'); X.layout(); }

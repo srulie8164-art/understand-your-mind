@@ -213,7 +213,7 @@ textarea.say:focus{outline:3px solid var(--clay);outline-offset:2px;border-color
 .full .scene{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--paper);touch-action:none;user-select:none;-webkit-user-select:none}
 .full .scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
 .full .panel{position:absolute;z-index:4;left:16px;top:16px;bottom:16px;width:min(430px,44vw);display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 28px rgba(27,36,34,.14);overflow:hidden;user-select:text;-webkit-user-select:text;touch-action:auto}
-.full .grip,.full .strip{display:none}
+.full .grip,.full .strip,.full .pin,.full .pintip{display:none}
 .full .inner{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px clamp(18px,2vw,26px) 26px}
 .full .foot{flex:none;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
 .full .foot .btn{min-height:46px;padding:10px 20px}
@@ -228,7 +228,7 @@ textarea.say:focus{outline:3px solid var(--clay);outline-offset:2px;border-color
    is a side panel instead (below). The sizes here and in sheet.js's heights() go together. */
 @media(max-width:860px){
   .full .panel{left:0;right:0;top:auto;bottom:0;width:auto;height:52%;border-radius:20px 20px 0 0;border-width:1px 0 0;box-shadow:0 -8px 24px rgba(27,36,34,.12);transition:height .3s ease}
-  .full .panel.tall{height:calc(100% - max(20%, 156px))}
+  .full .panel.tall{height:calc(100% - max(10%, 72px))}   /* a thin strip of the model stays (review Fix 3; sheet.js heights() matches) */
   .full .panel.min{height:92px}
   .full .panel.drag{transition:none}
   .full .grip{display:grid;place-items:start center;flex:none;width:100%;height:44px;border:0;padding:12px 0 0;background:none;cursor:grab;touch-action:none}
@@ -239,7 +239,17 @@ textarea.say:focus{outline:3px solid var(--clay);outline-offset:2px;border-color
   .full .inner .ptag{margin:0 8px 8px 0;vertical-align:middle}
   .full .inner .ptag .pd{display:none}
   .full .inner .ptag + .layer{display:inline-flex!important;vertical-align:middle;margin:0 0 8px!important}
-  .full .scene:has(.panel.tall) #cap,.full .scene:has(.panel.tall) #hint{visibility:hidden}  /* while tall, the band shows the model itself; the caption is back at half */
+  .full .scene:has(.panel.tall) #cap,.full .scene:has(.panel.tall) #hint,.full .scene:has(.panel.tall) #labels{visibility:hidden}  /* while tall, the strip shows the model itself; the caption and labels are back at half */
+  /* the pin (sheet.js, review Fix 3): at the right of the grip; pinned, the sheet stays where it is while you scroll */
+  .full .pin{display:grid;place-items:center;position:absolute;z-index:2;top:0;right:4px;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--soft);cursor:pointer}
+  .full .pin svg{width:20px;height:20px}
+  .full .pin[aria-pressed=true]{color:var(--clay)}
+  .full .pin[aria-pressed=true] svg{fill:currentColor}
+  .full .pin[aria-pressed=true] svg path:last-child{fill:none}
+  .full .pintip{position:absolute;z-index:2;top:12px;right:52px;font:700 14px/1.2 var(--tf);color:var(--head);background:var(--paper);padding:2px 6px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .full .pintip.show{opacity:1}
+  .full .panel.has-pin .inner .dots{right:56px}
+  .full .panel.min .pin,.full .panel.min .pintip{visibility:hidden}
   .full .panel.min .inner,.full .panel.min .foot{visibility:hidden}
   .full .panel.min .strip{display:flex;position:absolute;left:0;right:0;top:44px;height:44px;align-items:center;justify-content:center;gap:8px;padding:0 18px;font:700 16px/1.2 var(--hf);color:var(--head);cursor:pointer}
   .full .panel.min .strip small{font:400 14px var(--tf);color:var(--soft)}
@@ -247,9 +257,9 @@ textarea.say:focus{outline:3px solid var(--clay);outline-offset:2px;border-color
 /* a phone turned sideways: the lesson sits down the left side, full height, so the reading area isn't a sliver */
 @media(max-width:860px) and (orientation:landscape) and (max-height:520px){
   .full .panel,.full .panel.min,.full .panel.tall{left:8px;right:auto;top:8px;bottom:8px;width:min(380px,50vw);height:auto;border-radius:16px;border-width:1px;box-shadow:0 10px 28px rgba(27,36,34,.14)}
-  .full .grip,.full .strip,.full .panel.min .strip{display:none}
+  .full .grip,.full .strip,.full .panel.min .strip,.full .pin,.full .pintip{display:none}
   .full .panel.min .inner,.full .panel.min .foot{visibility:visible}
-  .full .inner{padding:12px 16px 18px}
+  .full .inner{padding:12px 16px 18px;overscroll-behavior:auto}   /* Safari's claude.ai page can be taller than the screen sideways: at the end of the text, let the swipe carry on and scroll that page (review Fix 3) */
   .full .inner .dots{position:static;height:auto;margin:0 0 12px;gap:6px}
   .full .inner .dots i{height:6px;max-width:44px}
 }
@@ -285,7 +295,17 @@ div.nudge:not(.try){border-radius:12px}
 .stop .recap,.full .inner .stop .recap{font:700 clamp(20px,2.2vw,23px)/1.3 var(--hf);color:var(--head)}
 .stop .saved,.full .inner .stop .saved{color:var(--soft)}
 .stop .row{margin-top:6px}
-.no-store .if-saved{display:none}
+.no-store .if-saved,.no-keep .if-saved{display:none}
+/* A link to your place (review Fix 3, 2026-12-15): inside claude.ai an iPhone forgets the saved place once the app or
+   Safari is closed (book.js marks that with html.no-keep), so stop screens and the contents offer a link that reopens
+   the book right there. book.js adds the box; nothing here needs markup in a chapter. */
+.placelink{display:grid;gap:8px;justify-items:start;margin-top:4px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;max-width:30em}
+.placelink p{margin:0;color:var(--soft);font-size:16px}
+.placelink .fb{color:var(--head)}
+.placelink input{width:100%;font:400 16px var(--tf);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.cont .placelink{margin-top:10px}
+.copypic{display:grid;gap:6px;justify-items:start;margin:8px 0}   /* "Copy the picture", under any picture a page makes (book.js) */
+.copypic .fb{margin:0;font-size:16px;color:var(--head)}
 
 /* ---------- The Steps list (review Fix 2, 2026-12-14): chapters/jump.js ----------
    A "Steps" button beside Words (.jbtn, styled like Words; an icon on a crowded phone, hidden if even that
@@ -337,3 +357,8 @@ div.nudge:not(.try){border-radius:12px}
   .jsteps{left:8px;right:auto;top:8px;bottom:8px;width:min(380px,50vw);height:auto;border-radius:16px;border-width:1.5px;box-shadow:0 10px 28px rgba(27,36,34,.14)}
 }
 @media (prefers-reduced-motion:reduce){.jsteps.in{animation:none}}
+
+/* Page turns between pages (review Fix 3, 2026-12-15): on Yisroel's iPhone the turn ran cleanly, then the next page
+   arrived with a small jump. Where the browser can, the new page now fades in over the turned one. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(root){animation-duration:.28s}

@@ -4,8 +4,12 @@
      strip  (.panel.min)   pulled down: the whole model shows, and the strip names the screen;
      half   (.panel)       every new screen opens here, so the reader sees what the model is doing;
      tall   (.panel.tall)  the reading position: once the reader scrolls the text, the sheet rises,
-                           and about a fifth of the screen (at least 156px) keeps the model in view.
+                           and a thin strip of the model stays in view (a tenth of the screen, at least 72px;
+                           Yisroel's real-phone test, review Fix 3, 2026-12-15).
    Scrolling back to the top of a long screen, pulling the grip down, or tapping the model lowers it to half.
+   Only the reader's own scrolling raises it: a screen scrolling itself to show a new line doesn't.
+   The pin at the right of the grip (Fix 3) keeps the sheet where it is while you scroll, so you can watch the
+   model as you tap answers; tap it again to let the sheet rise. The pin holds for the visit (sessionStorage).
    The grip drags to any height and settles on the nearest stop; a tap on it moves between strip and half
    (and from tall down to half); ArrowUp and ArrowDown on it move one stop. The sizes live in style.css.
    On a laptop, and on a phone turned sideways (the side panel in style.css), none of this applies.
@@ -25,14 +29,37 @@
   function phone() { return matchMedia('(max-width:860px)').matches && !sideways(); }
   function still() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
   var MIN = 92;                                                     /* .full .panel.min in style.css */
-  function heights(H) { return { min: MIN, half: H * 0.52, tall: H - Math.max(H * 0.2, 156) }; }
+  function heights(H) { return { min: MIN, half: H * 0.52, tall: H - Math.max(H * 0.1, 72) }; }   /* .full .panel.tall in style.css */
+  var PIN = 'uym.pin';
+  function pinned() { try { return sessionStorage.getItem(PIN) === '1'; } catch (err) { return !!Sheet.pinMem; } }
+  function setPinned(v) { Sheet.pinMem = v; try { if (v) sessionStorage.setItem(PIN, '1'); else sessionStorage.removeItem(PIN); } catch (err) {} }
+  var PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>';
   var ORDER = ['min', 'half', 'tall'];
 
   function Sheet(o) {
     var panel = o.panel, inner = o.inner, scene = o.scene, next = o.next, layout = o.layout || function () {};
     var grip = panel.querySelector('.grip'), strip = panel.querySelector('.strip');
     var state = panel.classList.contains('min') ? 'min' : 'half';
-    var lock = 0, raf = 0, timer = 0, dragging = false, lastTop = 0;
+    var lock = 0, raf = 0, timer = 0, dragging = false, lastTop = 0, userAt = 0;
+
+    /* the pin: keeps the sheet where it is while the reader scrolls (shown on an upright phone only, by style.css) */
+    var pin = document.createElement('button'), tip = document.createElement('span');
+    pin.type = 'button'; pin.className = 'pin'; pin.innerHTML = PIN_SVG;
+    tip.className = 'pintip'; tip.setAttribute('role', 'status');
+    function paintPin() {
+      var on = pinned();
+      pin.setAttribute('aria-pressed', String(on));
+      pin.setAttribute('aria-label', on ? 'Sheet pinned: it stays where it is. Tap to let it rise as you read' : 'Pin the sheet, so it stays where it is while you scroll');
+    }
+    var tipT = 0;
+    pin.addEventListener('click', function () {
+      var on = !pinned(); setPinned(on); paintPin();
+      tip.textContent = on ? 'Pinned: the sheet stays put' : 'Unpinned: it rises as you read';
+      tip.classList.add('show'); clearTimeout(tipT); tipT = setTimeout(function () { tip.classList.remove('show'); }, 1800);
+      if (on && state === 'tall') set('half');
+    });
+    paintPin();
+    panel.insertBefore(tip, inner); panel.insertBefore(pin, tip); panel.classList.add('has-pin');
 
     /* the model follows the sheet while it moves, then settles once more when it's still */
     function follow(ms) {
@@ -52,10 +79,13 @@
       follow(ms);
     }
 
-    /* grows as you read: scroll the text and the sheet rises; scroll back to the top of a long screen and it lowers */
+    /* grows as you read: scroll the text and the sheet rises; scroll back to the top of a long screen and it lowers.
+       Only the reader's own scrolling counts (a finger, a wheel, a key), not a screen scrolling itself to a new line. */
+    var mark = function (e) { if (e.type !== 'keydown' || /^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) userAt = performance.now(); };
+    ['touchmove', 'wheel', 'keydown'].forEach(function (type) { inner.addEventListener(type, mark, { passive: true }); });
     inner.addEventListener('scroll', function () {
       var t = inner.scrollTop, up = t < lastTop; lastTop = t;
-      if (!phone() || dragging || performance.now() < lock) return;
+      if (!phone() || dragging || performance.now() < lock || pinned() || performance.now() - userAt > 1500) return;
       if (state === 'half' && t > 12) set('tall');
       else if (state === 'tall' && t <= 0 && up && inner.scrollHeight > inner.clientHeight + 2) set('half');
     }, { passive: true });
@@ -141,7 +171,7 @@
         if (ctl) { var up = ctl.parentElement; target = up && up !== scr && up.getBoundingClientRect().height < inner.clientHeight * 0.6 ? up : ctl; }
       }
       if (!target) { if (phone() && state !== 'half') set('half'); return; }   /* the task is on the model */
-      if (phone() && state === 'half' && inner.scrollHeight > inner.clientHeight + 2) set('tall');
+      if (phone() && state === 'half' && !pinned() && inner.scrollHeight > inner.clientHeight + 2) set('tall');
       var top = target.getBoundingClientRect().top - inner.getBoundingClientRect().top + inner.scrollTop - 12;
       try { inner.scrollTo({ top: Math.max(0, top), behavior: still() ? 'auto' : 'smooth' }); } catch (err) { inner.scrollTop = Math.max(0, top); }
       target.classList.remove('nudge'); void target.offsetWidth; target.classList.add('nudge');
@@ -160,7 +190,8 @@
     return {
       setMin: function (m) { if (m) set('min'); else if (state === 'min') set('half'); },
       screen: function () { lastTop = 0; if (phone()) set('half'); },
-      state: function () { return state; }
+      state: function () { return state; },
+      pinned: pinned
     };
   }
   Sheet.phone = phone;
