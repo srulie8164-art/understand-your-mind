@@ -972,7 +972,7 @@ function reveal(el, top) {
 }
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight, onAny) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i];
@@ -1511,8 +1511,8 @@ S.push({ id: 'challenge', part: 4, name: 'Challenge', next: 'Back to 12:30', gat
     const start = () => {
       const m = MOM[i]; miss = false; stage = 1; setUp(m);
       ch.innerHTML = `<p class="small">Moment ${i + 1} of 5</p><p class="moment">${m.s}</p>
-       <div class="try" id="c1"><b>1. Connect: what first?</b><div class="opts">${m.c.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
-       <div class="try" id="c2" hidden><b>2. Redirect: what next?</b><div class="opts">${m.r.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+       <div class="try" id="c1"><b>1. Connect: what first?</b><div class="opts" data-mix>${m.c.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+       <div class="try" id="c2" hidden><b>2. Redirect: what next?</b><div class="opts" data-mix>${m.r.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
        <div id="c3"></div>`;
       ch.querySelectorAll('#c1 .opt').forEach((b) => (b.onclick = () => a1(b)));
       ch.querySelectorAll('#c2 .opt').forEach((b) => (b.onclick = () => a2(b)));

@@ -943,7 +943,7 @@ function reveal(el, top) {
 }
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight, onAny) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
     const o = opts[+b.dataset.i];
@@ -1255,7 +1255,7 @@ S.push({ id: 'movie', part: 2, name: 'Extra: wait till the movie ends', next: 'N
   <p class="key">Siegel’s everyday example of the map of the map.</p>
   <p>You’re watching a movie. A signal starts to climb from your bladder.</p>
   <div class="row"><button type="button" class="btn ghost" id="send">Send the signal up</button></div>
-  <div class="try" id="q" hidden><b>You notice: “I need the restroom.” Now what?</b><div class="opts"><button type="button" class="opt" data-k="go">Go now</button><button type="button" class="opt" data-k="wait">Wait till the movie ends</button></div><p class="fb" id="mfb" role="status"></p></div>
+  <div class="try" id="q" hidden><b>You notice: “I need the restroom.” Now what?</b><div class="opts" data-mix><button type="button" class="opt" data-k="go">Go now</button><button type="button" class="opt" data-k="wait">Wait till the movie ends</button></div><p class="fb" id="mfb" role="status"></p></div>
   <div class="aha" id="got" hidden><b>A boy who learned to wait</b><p>Siegel once helped a boy who kept having accidents because he couldn’t wait. They practised noticing his bladder on purpose, then going to the restroom on purpose, until noticing happened by itself and he could wait. Years later, as a tall young adult, he reminded Siegel of it.</p></div>`,
   enter() { stage({ mode: 'ride', ride: 0, sig: 'bladder', movie: 1 }); },
   bind() {

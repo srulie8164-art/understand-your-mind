@@ -894,7 +894,7 @@ function reveal(el, top) {
 }
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight, onAny) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
     const o = opts[+b.dataset.i];
@@ -1250,7 +1250,7 @@ S.push({ id: 'parrot', part: 2, name: 'Extra: parrot or partner', next: 'Next', 
   <p>From the books: a boy can’t go to the park after all. His parent says, “You feel mad you can’t go to the park.” He covers his ears and stomps off.</p>
   ${extraNote}
   <div class="try"><b>You’re seven, and the park trip is off. What does your parent say?</b>
-   <div class="opts" id="pp"><button type="button" class="opt" data-k="parrot" aria-pressed="false">“You feel mad you can’t go to the park.”</button><button type="button" class="opt" data-k="partner" aria-pressed="false">“You really wanted to go. I wish we could go too. It’s so disappointing when plans change.”</button></div>
+   <div class="opts" data-mix id="pp"><button type="button" class="opt" data-k="parrot" aria-pressed="false">“You feel mad you can’t go to the park.”</button><button type="button" class="opt" data-k="partner" aria-pressed="false">“You really wanted to go. I wish we could go too. It’s so disappointing when plans change.”</button></div>
    <p class="fb" id="pfb" role="status"></p></div>
   <div class="try" id="q2"></div>
   <p class="small">The 7:30 replies are written for this lesson.</p>`,
@@ -1573,7 +1573,7 @@ function showMom(i) {
   clearTimers(); X.clearTokens(); stage({ F: { pk: ALL(), plab: 0, ...HSET } });
   box.innerHTML = `<div class="mom"><p class="mn">Moment ${i + 1} of ${MOMS.length}</p><h3>${m.t}</h3><p class="story">${m.story}</p>
     <p class="qq">Which horseman is it?</p><div class="signs" id="hq">${HN.map((n, j) => `<button type="button" class="opt" data-j="${j}">${n}</button>`).join('')}</div><p class="fb" id="hfb" role="status"></p>
-    <div id="rpart" hidden><p class="qq">${m.rq}</p><div class="opts" id="rq">${m.r.map((o, j) => `<button type="button" class="opt" data-j="${j}">${o[0]}</button>`).join('')}</div><p class="fb" id="rfb" role="status"></p></div>
+    <div id="rpart" hidden><p class="qq">${m.rq}</p><div class="opts" data-mix id="rq">${m.r.map((o, j) => `<button type="button" class="opt" data-j="${j}">${o[0]}</button>`).join('')}</div><p class="fb" id="rfb" role="status"></p></div>
     <div class="mbook" id="mb" hidden><p><b>What the books say.</b> ${m.book}</p></div>
     <div class="row" id="mnext" hidden></div></div>`;
   box.querySelectorAll('#hq .opt').forEach((b) => (b.onclick = () => {

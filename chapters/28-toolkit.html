@@ -742,7 +742,7 @@ function reveal(el, top) {
 }
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight, onAny) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
     const o = opts[+b.dataset.i];
@@ -1337,7 +1337,7 @@ S.push({ id: 'chal', part: 5, name: 'Challenge: the referral pile', next: 'Next'
         <div class="mv"><b>1. The pulse</b><div class="segs" id="m1">${POS.map((p) => `<button type="button" data-k="${p[0]}" aria-pressed="false">${p[1]}</button>`).join('')}</div></div>
         <div class="mv"><b>2. The domain that isn’t linking</b>${domGrid('m2')}</div>
         <div class="mv"><b>3. The tool you hand across</b>${toolGrid('m3')}</div>
-        <div class="mv"><b>4. Why that tool?</b><div class="opts" id="m4">${C.why.map((w, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${w[0]}</button>`).join('')}</div></div>
+        <div class="mv"><b>4. Why that tool?</b><div class="opts" data-mix id="m4">${C.why.map((w, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${w[0]}</button>`).join('')}</div></div>
         <div class="row"><button type="button" class="btn" id="see" disabled>See what the book did</button></div>
         <div id="res"></div>`;
       const ready = () => { $('#see').disabled = !(R.pos && R.dom && R.tool && R.why >= 0); };

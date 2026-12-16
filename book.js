@@ -301,7 +301,8 @@
     const host = g.parentElement && g.parentElement.id !== 'screen' ? g.parentElement : g;
     const c = host.cloneNode(true);
     c.querySelectorAll('.fb, [role=status], [aria-live], .rv, .mstep, .scbox, .placelink, .acctnote, script, style, svg').forEach((n) => n.remove());
-    return c.textContent.replace(/\b\d+\.\s/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    const labels = [...c.querySelectorAll('button')].map((x) => { const t = x.textContent.replace(/\s+/g, ' ').trim(); x.remove(); return t; }).sort();
+    return (c.textContent + ' ' + labels.join('|')).replace(/\b\d+\.\s/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);   /* the same question in any button order */
   }
   const gkeys = new WeakMap(), waiting = new Set();
   function tally(f) {
@@ -357,6 +358,37 @@
     }, 0);
   }
   if (isChapter) document.addEventListener('click', onTry, true);
+
+  /* ---------- Answers in a mixed order (Yisroel, 2026-12-16) ----------
+     The books' answer lists were written with the right answer in a set place, so a reader could guess it by position.
+     Any option list marked data-mix (every chapter's quiz() helper, and the challenge lists that have a right answer)
+     is shown in a steady mixed order: the same every visit (seeded by its own words), different from one question to
+     the next. Choices that point at the others ("Both", "Neither", "All of these", "Not sure") stay last. The chapters
+     find answers by data-i / data-k, never by position, so moving the buttons changes nothing else. Scene choices
+     with no right answer, number-ordered steps and fixed category sets (Above, Inside, Below) aren't marked. */
+  const mixedB = new WeakSet();
+  const LAST = /^(both|neither|none of|all of|all three|not sure|something else|i don.?t know)\b/i;
+  function seeded(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
+  }
+  function mix(box) {
+    const bs = [...box.children].filter((x) => x.tagName === 'BUTTON');
+    if (bs.length < 2 || bs.every((b) => mixedB.has(b))) return;
+    const label = (b) => b.textContent.replace(/\s+/g, ' ').trim();
+    const last = bs.filter((b) => LAST.test(label(b))), free = bs.filter((b) => !last.includes(b));
+    const rnd = seeded(free.map(label).sort().join('|'));
+    const before = free.slice();
+    for (let i = free.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [free[i], free[j]] = [free[j], free[i]]; }
+    if (free.length > 2 && free.every((x, i) => x === before[i])) free.push(free.shift());   /* never left as written */
+    free.concat(last).forEach((b) => { box.append(b); mixedB.add(b); });
+  }
+  function mixAll() { document.querySelectorAll('[data-mix]').forEach(mix); }
+  if (isChapter) {
+    mixAll();
+    new MutationObserver(mixAll).observe(document.body || document.documentElement, { childList: true, subtree: true });
+  }
   function line(r, n) { return r + ' of ' + n + ' right on the first try'; }
   function scoreBox() {
     const here = window.Jump && typeof Jump.here === 'function' ? Jump.here() : null;

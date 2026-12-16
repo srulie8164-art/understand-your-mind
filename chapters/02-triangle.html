@@ -410,7 +410,7 @@ function reveal(el, top) {
 }
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight, onAny) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i];

@@ -851,7 +851,7 @@ function reveal(el, top) {
 }
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight, onAny) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
     const o = opts[+b.dataset.i];
@@ -1420,7 +1420,7 @@ S.push({ id: 'heal6', part: 5, name: 'Challenge: what helped it heal?', next: 'N
         reveal($('#f1'));
       }));
       const askHelp = () => {
-        $('#h2').innerHTML = `<p class="qq">What helped?</p><div class="opts" id="k2">${M.help.map((h, i) => `<button type="button" class="opt" data-i="${i}">${h[0]}</button>`).join('')}</div><p class="fb" role="status" id="f2"></p>`;
+        $('#h2').innerHTML = `<p class="qq">What helped?</p><div class="opts" data-mix id="k2">${M.help.map((h, i) => `<button type="button" class="opt" data-i="${i}">${h[0]}</button>`).join('')}</div><p class="fb" role="status" id="f2"></p>`;
         screenEl.querySelectorAll('#k2 .opt').forEach((b) => (b.onclick = () => {
           if (M.help[+b.dataset.i][1]) { b.classList.add('right'); screenEl.querySelectorAll('#k2 .opt').forEach((x) => (x.disabled = true)); $('#f2').textContent = ''; setF({ links: 1 }); finish(); }
           else { b.classList.add('wrong'); b.disabled = true; $('#f2').textContent = 'That’s not what helped in the book. Try again.'; wobble($('#k2')); reveal($('#f2')); }

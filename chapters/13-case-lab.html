@@ -1074,7 +1074,7 @@ const side = (f) => (/^you_/.test(f) ? 1 : -1) * (phone() ? 70 : 84);
 function wobble(el) { el.classList.remove('shake'); void el.offsetWidth; if (!RM) el.classList.add('shake'); }
 /* a checkpoint try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i]; el.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -1269,7 +1269,7 @@ function caseScreen(C, n) {
     <div class="mv" id="mC" hidden><h3><span class="n">3</span>Choose</h3><p class="q">Which tool comes first?</p><div class="row" style="margin-top:0"><button type="button" class="btn" id="sat1">Open your satchel</button></div><div class="picked" id="pk"></div><div id="sec" hidden><p class="q" style="margin-top:10px">Does a second tool come after it?</p><div class="row" style="margin-top:0"><button type="button" class="btn ghost" id="sat2">Pick a second tool</button><button type="button" class="link" id="one">Just the one</button></div></div>${hint(C.tools.hint)}</div>
     <div class="mv" id="mH" hidden><h3>How sure are you?</h3><p class="small" style="margin:0 0 8px">One hunch for this whole case. Then you’ll see how the book’s guide did it.</p><div class="chips" id="hc">${HUNCH.map((h, i) => `<button type="button" class="opt" data-i="${i}">${h}</button>`).join('')}</div></div>
     <div id="mR" hidden><h3 style="font:700 19px/1.25 var(--hf);color:var(--head);margin:16px 0 4px">How the book’s guide did it</h3><table class="cmp" id="cmp"></table><div id="softs"></div></div>
-    <div class="mv" id="mS" hidden><h3>Now say it</h3><p class="q">${C.say.q}</p><div class="opts" id="sc"></div><p class="fb" id="sfb" role="status"></p></div>
+    <div class="mv" id="mS" hidden><h3>Now say it</h3><p class="q">${C.say.q}</p><div class="opts" data-mix id="sc"></div><p class="fb" id="sfb" role="status"></p></div>
     <div id="mN" hidden>${C.news.map(([h, p]) => `<div class="aha"><b>${h}</b><p>${p}</p></div>`).join('')}</div>`,
     enter() {
       stage({ open: C.place, cam: C.place, night, people, glow: null, mood: startMood(), teacher: C.id === 'max' });

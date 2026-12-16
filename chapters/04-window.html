@@ -615,7 +615,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.h
 
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight, onAny) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i];
@@ -1108,7 +1108,7 @@ S.push({ id: 'challenge', part: 4, name: 'Challenge', next: 'Back to 9:05', gate
       const m = MOM[i]; miss = false; stage = 1; WIN[1].label = '?'; ball(1, 0);
       ch.innerHTML = `<p class="small">Moment ${i + 1} of 6</p><p class="moment">${m.s}</p>
        <div class="try" id="c1"><b>1. Where’s the ball?</b><div class="opts">${['above', 'in', 'below'].map((z) => `<button type="button" class="opt" data-z="${z}">${PL[z]}${z === 'in' ? ' the window' : ''}</button>`).join('')}</div><p class="fb" role="status"></p></div>
-       <div class="try" id="c2" hidden><b>2. Which feeling’s window?</b><div class="opts">${m.f.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+       <div class="try" id="c2" hidden><b>2. Which feeling’s window?</b><div class="opts" data-mix>${m.f.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
        <div id="c3"></div>`;
       ch.querySelectorAll('#c1 .opt').forEach((b) => (b.onclick = () => a1(b)));
       ch.querySelectorAll('#c2 .opt').forEach((b) => (b.onclick = () => a2(b)));

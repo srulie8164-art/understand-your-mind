@@ -751,7 +751,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gloss.h
 
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight, onAny) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i];
@@ -1256,7 +1256,7 @@ S.push({ id: 'challenge', part: 4, name: 'Challenge', next: 'Back to 8:30', gate
       setModel(false); hand(A, { lid: 0, alarm: 0, lamps: 1 }); X.view('front'); X.labels(['up', 'down']);
       ch.innerHTML = `<p class="small">Moment ${i + 1} of 5</p><p class="moment">${M.s}</p>
        <div class="try" id="c1"><b>1. Who’s in charge?</b><div class="opts"><button type="button" class="opt" data-w="up">Upstairs: the fingertips</button><button type="button" class="opt" data-w="down">Downstairs: the palm and thumb</button></div><p class="small">You can tap the 3D hand, too.</p><p class="fb" role="status"></p></div>
-       <div class="try" id="c2" hidden><b>2. ${M.q}</b><div class="opts">${M.o.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
+       <div class="try" id="c2" hidden><b>2. ${M.q}</b><div class="opts" data-mix>${M.o.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p></div>
        <div id="c3"></div>`;
       ch.querySelectorAll('#c1 .opt').forEach((b) => (b.onclick = () => answer1(b.dataset.w)));
       ch.querySelectorAll('#c2 .opt').forEach((b) => (b.onclick = () => answer2(b)));

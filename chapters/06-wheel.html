@@ -805,7 +805,7 @@ function reveal(el, top) {
 }
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight, onAny) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => b.onclick = () => {
     const o = opts[+b.dataset.i];
@@ -1397,7 +1397,7 @@ S.push({ id: 'challenge', part: 4, name: 'Challenge', next: 'Extra: the Wheel fo
       addExtra({ id: m.id, seg: m.seg, t: m.short || m.t, big: true }); ST.chId = m.id; ST.chFloat = 1; ST.hide[m.id] = false; dirty();
       ch.innerHTML = `<p class="small">Moment ${i + 1} of 6</p><p class="moment">${m.s}</p>
        <div class="try" id="c1"><b>1. Which part of the rim?</b><div class="segs" id="cs"></div><p class="fb" role="status"></p></div>
-       <div class="try" id="c2" hidden><b>2. Now have it. Which sentence has it, rather than being it?</b><div class="opts" id="co"></div><p class="fb" role="status"></p></div><div id="c3"></div>`;
+       <div class="try" id="c2" hidden><b>2. Now have it. Which sentence has it, rather than being it?</b><div class="opts" id="co" data-mix></div><p class="fb" role="status"></p></div><div id="c3"></div>`;
       segButtons($('#cs'), (n, b) => {
         if (stage !== 1) return; const fb = $('#c1 .fb');
         if (n !== m.seg) { miss = true; b.classList.add('wrong'); fb.textContent = m.hint[n] || 'Not that part. Try again.'; shake($('#c1')); reveal(fb); return; }

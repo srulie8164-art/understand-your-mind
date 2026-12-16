@@ -826,7 +826,7 @@ function reveal(el, top) {
 }
 /* a multiple-choice try-it; opts: [label, feedback, right?] */
 function quiz(el, q, opts, onRight, onAny) {
-  el.innerHTML = `<b>${q}</b><div class="opts">${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
+  el.innerHTML = `<b>${q}</b><div class="opts" data-mix>${opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" role="status"></p>`;
   const fb = $('.fb', el);
   el.querySelectorAll('.opt').forEach((b) => (b.onclick = () => {
     const o = opts[+b.dataset.i];
@@ -1376,7 +1376,7 @@ S.push({ id: 'back', part: 6, name: 'Back to the rain', next: 'Next', gate: fals
   html: () => { const M = firstMove !== null ? MOVES[firstMove] : null;
     return `${ptag(6)}<h2>Back to the rain</h2>
     ${M ? `<p>When the rain came, your first move was: <span class="choice">${M.t}</span></p>
-    <div class="try" id="q"><b>Now the why. Which is closer to yours?</b><div class="opts">${M.why.map((w, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${w[0]}</button>`).join('')}<button type="button" class="opt" data-i="9" aria-pressed="false">Neither of these</button></div><p class="fb" id="bfb" role="status"></p></div>`
+    <div class="try" id="q"><b>Now the why. Which is closer to yours?</b><div class="opts" data-mix>${M.why.map((w, i) => `<button type="button" class="opt" data-i="${i}" aria-pressed="false">${w[0]}</button>`).join('')}<button type="button" class="opt" data-i="9" aria-pressed="false">Neither of these</button></div><p class="fb" id="bfb" role="status"></p></div>`
       : '<p>When the rain came, everyone moved at once: someone grabbed jackets, someone took charge, someone made sure everyone was dry.</p>'}
     <div class="aha"><b>Same move, two engines</b><p>That’s this whole chapter. Your move alone can’t name your pattern; the why behind it might start to. And one moment isn’t a pattern: even Siegel’s carefully built questionnaire matched people’s real pattern only about half the time, so he never released it.</p></div>`; },
   enter() { stage({ view: 'tent', you: 1, rain: 1, names: 'none' }); },
