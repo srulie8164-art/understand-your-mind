@@ -21,7 +21,7 @@
 
    Every chapter page (chapters/NN-name.html and closing.html) is remembered on its own when it opens,
    so Continue works for chapters without parts too: it opens them at their start. Coming soon pages
-   (<body data-soon>) and the back pages (the CAT tool, the map, the glossary, Resources and Sources) are not remembered.
+   (<body data-soon>) and the back pages (the CAT tool, the Pattern-Finder, the map, the glossary, Resources and Sources) are not remembered.
 
    A chapter with parts tells book.js what happens (see the stop screen and part tag in style.css):
      Book.place.part(n, m)       part n of m starts

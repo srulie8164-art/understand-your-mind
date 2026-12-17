@@ -1478,7 +1478,7 @@ S.push({ id: 'end', part: 5, name: 'Your week', next: null, gate: false,
   <div class="picbox" id="pic" hidden><img id="picImg" alt="Your practice for this week, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
   ${softLine}
   <p class="bridge">Three needs times three directions makes nine patterns. What does each one look like, stuck and at its best?</p>
-  <div class="go2"><a class="btn" href="22-nine-patterns.html" data-turn="next" data-num="22" data-title="The Nine Patterns">Next: Chapter 22 ${ARR}</a><a class="link" href="sources.html#ch21" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  <div class="go2"><a class="btn" href="22-nine-patterns.html" data-turn="next" data-num="22" data-title="The Nine Patterns">Next: Chapter 22 ${ARR}</a><a class="link" href="pdp-tool.html" data-turn="next" data-title="The Pattern-Finder">Try the Pattern-Finder</a><a class="link" href="sources.html#ch21" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
   enter() { stage({ mode: 'party', view: 'you', doorLabs: 1, jug: 1, glow: { a: 1, b: 1, c: 1 } }); BK && BK.finish(5); },
   bind() {
     screenEl.querySelectorAll('#wl .opt').forEach((b) => (b.onclick = () => { wk = +b.dataset.i; screenEl.querySelectorAll('#wl .opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('#wrow').hidden = false; $('#pic').hidden = true; $('#wfb').textContent = ''; reveal($('#wrow')); }));

@@ -1498,7 +1498,7 @@ S.push({ id: 'end', part: 7, name: 'Your next session', next: null, gate: false,
   <p class="fb" id="wfb" role="status"></p>
   <div class="picbox" id="pic" hidden><img id="picImg" alt="Your next session: three steps, as a picture"><p class="small">Press and hold the picture to save or share it.</p></div>
   <p class="bridge">Under every pattern sits a feeling: anger, sadness or fear. What happens when you meet that feeling in the room, right brain to right brain?</p>
-  <div class="go2"><a class="btn" href="31-emotion.html" data-turn="next" data-num="31" data-title="Emotion and the Right Brain in Therapy">Next: Chapter 31 ${ARR}</a><a class="link" href="sources.html#ch30" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
+  <div class="go2"><a class="btn" href="31-emotion.html" data-turn="next" data-num="31" data-title="Emotion and the Right Brain in Therapy">Next: Chapter 31 ${ARR}</a><a class="link" href="pdp-tool.html" data-turn="next" data-title="The Pattern-Finder">Run the walk-through: the Pattern-Finder</a><a class="link" href="sources.html#ch30" data-turn="next" data-title="Sources">Sources for this chapter</a><button type="button" class="link" id="again">Start the chapter again</button></div>`,
   enter() { stage({ mode: 'room', F: { you: 'sitLean' } }); BK && BK.finish(7); },
   bind() {
     const txt = 'Your next session: personality in the room\n' + WEEK.map((w, i) => `${i + 1}. ${w}`).join('\n') + '\n\nFrom Understanding Your Mind, Chapter 30: Personality in the Therapy Room';

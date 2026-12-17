@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* the page turn (book.js): the page that opens says which way the page turned */addEventListener('pagereveal',function(e){var t;try{t=sessionStorage.getItem('uym.turn');sessionStorage.removeItem('uym.turn')}catch(x){}if(t&&e.viewTransition)try{e.viewTransition.types.add(t)}catch(x){}});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For therapists: The Pattern-Finder</title>
+<meta name="claude:search" content="Understanding Your Mind, Part 3 tool page for therapists: The Pattern-Finder. Siegel's guided walk-through for finding which of his nine personality patterns (PDPs) a client leads with and leans into: before you start, the opening, the party exercise as a first guess, the nine camping-trip stories rated lead with, lean into, doesn't fit or not sure, a check of the top three with The Mindful Therapist's interview questions and look-alike questions, and a ranked top two or three with how sure the client feels. For adults, teens, and parents describing a child. Marked Beyond the book boxes add outside research on why typing tests are shaky, the Barnum effect, self-knowledge, personality stability with age, adolescence and parent reports. Copy summary; nothing is saved.">
+<link rel="stylesheet" href="../style.css">
+<script src="../book.js" defer></script>
+<style>
+/* The Pattern-Finder: a "For therapists" tool page after the CAT tool.
+   Siegel's material sits in the page itself; research from outside his books sits only in
+   dashed "Beyond the book" boxes, with its own list on the Sources page (sources.html#pdp-beyond).
+   Nothing is stored: the answers live in this page's memory and are gone on reload. */
+:root{--na:#C2603A;--nb:#B7801C;--nc:#4F7CA8}
+@supports (color:light-dark(red,red)){:root{--nb:light-dark(#9A6A12,#E2B85A);--nc:light-dark(#3E6A94,#8DB4DA);--na:light-dark(#A54A2A,#E59A78)}}
+
+.cat{max-width:860px;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,20px) 56px}
+.cat .part{font:700 15px/1.3 var(--tf);color:var(--claytext)}
+.cat h1{font-size:clamp(36px,7vw,56px);margin-top:6px}
+.cat .lead{font-size:clamp(18px,2.4vw,21px);margin-top:14px;max-width:34em}
+.cat3{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px;max-width:38em}
+.cat3 li{padding-left:16px;border-left:3px solid var(--clay)}
+.cat3 b{display:block;font:700 20px/1.25 var(--hf);color:var(--head)}
+.cat3 span{color:var(--soft)}
+.howto{margin-top:20px;max-width:36em}
+.howto p+p{margin-top:10px}
+.cat .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.soft{color:var(--soft)}
+
+/* The live palette */
+.gauge{margin-top:34px;background:var(--band);color:#F6F1E7;border-radius:18px;padding:16px 16px 14px;scroll-margin-top:calc(var(--bar) + 12px)}
+.gauge h2{color:#F6F1E7;font-size:22px}
+.gsub{color:#DCE6E0;font-size:16px;margin:4px 0 10px}
+.lp{display:grid;grid-template-columns:5.4em repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.lp .h{font:700 15px/1.2 var(--tf);color:#DCE6E0;text-align:center;align-self:end;padding-bottom:2px}
+.lp .r{font:700 15px/1.2 var(--tf);color:#F6F1E7;display:flex;align-items:center}
+.lp .r i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;flex:none}
+.lp button{position:relative;min-height:64px;padding:8px 6px 6px;border-radius:12px;border:1.5px solid rgba(246,241,231,.35);background:rgba(246,241,231,.06);color:#F6F1E7;font:700 16px/1.15 var(--tf);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.lp button small{font:400 14px/1.1 var(--tf);color:#DCE6E0}
+.lp button.c-lead{background:#F6F1E7;color:#1E4D47;border-color:#F6F1E7}
+.lp button.c-lead small{color:#1E4D47;font-weight:700}
+.lp button.c-lean{border:2px dashed #F3D3A6;background:rgba(243,211,166,.12)}
+.lp button.c-lean small{color:#F3D3A6;font-weight:700}
+.lp button.c-no{opacity:.55}
+.lp button small.pgl{font:400 14px/1 var(--tf);color:inherit;opacity:.85;border-top:1px dashed currentColor;padding-top:3px;margin-top:1px}
+.rcap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:16px;color:#DCE6E0;margin-top:10px}
+.rcap b{color:#fff}
+#exlabel{margin-top:10px;font-size:16px;color:#F3D3A6}
+.gbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.gbtns button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #DCE6E0;background:transparent;color:#F6F1E7;font:700 16px/1 var(--tf);cursor:pointer}
+.gbtns button.solid{background:#F6F1E7;color:#1E4D47;border-color:#F6F1E7}
+@media(max-width:560px){.lp{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.lp .corner{display:none}.lp .r{grid-column:1/-1;margin-top:6px}.lp button{font-size:15px;padding:8px 3px 6px}}
+@media(max-width:380px){.lp button{font-size:14px}}
+
+/* Steps, sticky under the book bar */
+.steps{position:sticky;top:var(--bar);z-index:4;background:var(--paper);border-bottom:1px solid var(--line);margin:16px calc(-1 * max(5vw,20px)) 0;padding:8px max(5vw,20px)}
+#steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#steps::-webkit-scrollbar{display:none}
+#steps button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 16px/1 var(--tf);cursor:pointer}
+#steps button[aria-current=step]{background:var(--head);border-color:var(--head);color:var(--paper)}
+#steps .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--clay);margin-left:7px;vertical-align:1px}
+
+/* One step */
+.pane{padding-top:24px}
+.pane h2{font-size:clamp(28px,5vw,36px)}
+.pane .lead2{color:var(--soft);margin:8px 0 18px;max-width:36em}
+.box{background:var(--panel);border-radius:14px;padding:16px;margin-bottom:14px}
+.box h3{font-size:21px;margin-bottom:8px}
+.box p+p{margin-top:10px}
+.q{margin:14px 0 8px;font-weight:700}
+.q:first-child{margin-top:0}
+.hint{font-size:16px;color:var(--soft);margin:2px 0 10px}
+.seg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.seg button{min-height:46px;padding:8px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:400 16px/1.2 var(--tf);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--paper);font-weight:700}
+.seg button.ns{border-style:dashed}
+.seg button.ns[aria-pressed=true]{border-style:solid}
+.seg.four{--n:4}
+@media(max-width:560px){.seg.four{--n:2}}
+.checks{display:grid;gap:8px}
+.checks button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;min-height:48px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:400 16px/1.4 var(--tf);cursor:pointer}
+.checks button::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:5px;border:2px solid var(--soft)}
+.checks button[aria-pressed=true]{border-color:var(--head)}
+.checks button[aria-pressed=true]::before{background:var(--head);border-color:var(--head);box-shadow:inset 0 0 0 3px var(--paper)}
+.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:24px}
+.note{border-left:4px solid var(--clay);padding:10px 14px;background:var(--panel);border-radius:0 12px 12px 0;margin:12px 0}
+.note .btn{margin-top:10px}
+.script{border:2px solid var(--head);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--paper)}
+.script .sl{font:700 15px/1.2 var(--tf);color:var(--claytext);margin:0 0 8px}
+.script p{font:400 19px/1.55 var(--tf)}
+.script p+p{margin-top:12px}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0;border-top:1px dashed var(--line)}
+.vrow:first-of-type{border-top:0;padding-top:4px}
+.vrow>p{margin:0}
+.vrow b.vn{font:700 19px/1.2 var(--hf)}
+.vrow .seg{margin-top:4px}
+.vdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:0}
+
+/* A story card */
+.story{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:16px;margin-bottom:14px}
+.story .sp{font:700 15px/1.2 var(--tf);color:var(--soft);margin:0}
+.story h3{font-size:clamp(28px,5vw,34px);margin-top:4px}
+.story .code{font-size:17px;color:var(--soft);margin:2px 0 12px}
+.story .code b{font-weight:700}
+.srow{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:4px 14px;padding:11px 0;border-top:1px solid var(--line)}
+.srow>b{color:var(--head)}
+.srow p{margin:0}
+.srow.low>b{color:var(--claytext)}
+.sdots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.sdots button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:700 15px/1 var(--tf);cursor:pointer;padding:0}
+.sdots button[aria-current=true]{border-color:var(--head);box-shadow:inset 0 0 0 2px var(--head)}
+.sdots button.r-lead{background:var(--head);color:var(--paper);border-color:var(--head)}
+.sdots button.r-lean{border:2px dashed var(--head);color:var(--head)}
+.sdots button.r-no{color:var(--soft);text-decoration:line-through}
+.sdots button.r-u{border-style:dashed}
+.unsure{margin-top:12px;padding:12px 14px;background:var(--panel);border-radius:12px}
+.unsure .uh{font:700 18px/1.25 var(--hf);color:var(--head);margin:0}
+.unsure .ul{font-weight:700;margin:10px 0 2px}
+.unsure ul{margin:0;padding-left:1.2em}
+.unsure li{margin:4px 0}
+.lbrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.lbrow:first-of-type{border-top:0}
+.lbrow p{margin:0}
+.lbrow small{color:var(--soft);font-size:15px}
+
+/* Check */
+.ck{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:16px;margin-bottom:14px}
+.ck h3{font-size:clamp(24px,4vw,28px)}
+.ck .sub{color:var(--soft);margin:2px 0 8px}
+.ck ul{margin:6px 0 12px;padding-left:1.2em}
+.ck li{margin:5px 0}
+textarea.adj{width:100%;min-height:52px;font:400 17px/1.4 var(--tf);background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+
+/* Result */
+.bars{display:grid;gap:8px;margin:10px 0 4px}
+.brow{display:grid;grid-template-columns:7.6em minmax(0,1fr) 7.6em;gap:10px;align-items:center;font-size:16px}
+.brow .sc{text-align:right;color:var(--soft);font-size:15px}
+.track{height:18px;border-radius:9px;background:var(--paper);overflow:hidden;border:1px solid var(--line)}
+.track i{display:block;height:100%;background:var(--head)}
+.brow.top span:first-child{font-weight:700;color:var(--head)}
+.plan{border:2px solid var(--head);border-radius:16px;background:var(--paper);padding:16px;margin-bottom:16px}
+.plan h3{font-size:clamp(24px,4vw,28px)}
+.plan .sub{color:var(--soft);margin:4px 0 8px}
+.prow{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.prow>b{color:var(--head)}
+.prow p{margin:0}
+.banner{border-radius:14px;padding:14px 16px;margin-bottom:14px;border:2px solid var(--claytext);background:var(--paper)}
+.banner>b{color:var(--claytext)}
+
+/* Beyond the book: research from outside Siegel's books, always in a dashed clay box */
+.beyond{margin-top:14px;padding:12px 14px 4px;border:2px dashed var(--claytext);border-radius:14px;background:var(--paper)}
+.beyond .bh{display:flex;align-items:center;gap:8px;font:700 18px/1.2 var(--hf);color:var(--claytext);margin:0}
+.beyond .bh svg{width:20px;height:20px;flex:none}
+.beyond .bn{color:var(--soft);font-size:15px;margin:3px 0 6px}
+.beyond .bp{margin:0 0 10px}
+.legendbox{margin-top:36px;padding-bottom:12px}
+.legendbox p{margin:0 0 10px}
+@media(max-width:560px){.prow,.srow{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:6.6em minmax(0,1fr) 5.6em}}
+
+.endnav{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+#copyBox{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;background:var(--paper);border:2px solid var(--head);border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:720px;margin:0 auto}
+#copyBox[hidden],#toast[hidden]{display:none}
+#copyBox p{margin:0 0 8px;font-weight:700}
+#copyBox textarea{width:100%;height:40vh;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+#copyBox .btn{margin-top:10px}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--head);color:var(--paper);padding:12px 20px;border-radius:999px;font-weight:700;z-index:21;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="leaf">
+<nav class="bar" aria-label="Book">
+  <a class="home" href="../index.html#contents" data-turn="prev" data-title="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+  <p class="where"><small>For therapists</small><span>The Pattern-Finder</span></p>
+  <a class="pn" href="cat-tool.html" data-turn="prev" data-title="The CAT Assessment Tool" aria-label="Previous: The CAT Assessment Tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Previous</span></a>
+  <a class="pn" href="map.html" data-turn="next" data-title="The Map of the Book" aria-label="Next: The Map of the Book"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</nav>
+<main class="cat">
+  <p class="part">Part 3, for therapists and professionals</p>
+  <h1>The Pattern-Finder</h1>
+  <p class="lead">Which of Siegel’s nine personality patterns does your client lead with, and which do they lean into? This page walks you through his way of finding out: stories, not a score.</p>
+  <ol class="cat3">
+    <li><b>A first guess</b><span>The party exercise points to a need (agency, bonding or certainty) and a direction of attention. It’s only a start.</span></li>
+    <li><b>Nine stories</b><span>You tell each pattern’s camping-trip story, stuck and at its best. The client notices which ones feel like home.</span></li>
+    <li><b>A check, then a top two or three</b><span>Siegel’s interview questions test the leading patterns. You end with a ranking and how sure the client feels.</span></li>
+  </ol>
+  <div class="howto">
+    <p>Siegel built a careful questionnaire for these patterns. It matched people’s real pattern only about half the time, so he never released it. He finds that stories, which let people feel into what drives them, work better. All nine take about an hour. Settling on a pattern can take one session, or six months to a year.</p>
+    <p>This is a guide built on Siegel’s walk-through, not a validated test. The patterns are his working model, built on health, not a diagnosis. Nothing you mark is saved or sent anywhere.</p>
+  </div>
+  <div class="go">
+    <a class="btn" href="#tool" id="startBtn">Start</a>
+    <button class="btn ghost" type="button" id="exBtn">See an example</button>
+  </div>
+
+  <section class="gauge" id="tool" aria-labelledby="gauge-h">
+    <h2 id="gauge-h">The palette so far</h2>
+    <p class="gsub">Three needs, three directions of attention. Tap a pattern to go to its story.</p>
+    <div class="lp" id="lp"></div>
+    <p class="rcap"><span id="rlead">Leads with: —</span><span id="rlean">Leans into: —</span></p>
+    <p id="exlabel" hidden>Example: a made-up adult client, all the way to the result. Tap “New client” to start fresh.</p>
+    <div class="gbtns">
+      <button type="button" id="newBtn" class="solid">New client</button>
+      <button type="button" id="copyBtn">Copy summary</button>
+    </div>
+  </section>
+
+  <nav class="steps" aria-label="Steps of the walk-through"><div id="steps"></div></nav>
+  <div class="pane" id="view"></div>
+
+  <aside class="beyond legendbox" aria-labelledby="leg-h">
+    <p class="bh" id="leg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Beyond the book</p>
+    <p class="bn">About the dashed boxes on this page</p>
+    <p>The dashed boxes bring in research from outside Siegel’s books, so you can weigh what a result like this can and can’t tell you. Their sources have their own list on the <a href="sources.html#pdp-beyond" data-turn="next" data-title="Sources">Sources page</a>.</p>
+    <p><b>Why no single score?</b> The nine patterns grew out of the Enneagram. The largest review of Enneagram research (Hook and colleagues, 2021, 104 samples) found mixed evidence for reliability and validity.</p><p>Statistical studies usually found fewer than nine factors, none had used clustering to find nine types, and the “wings” and “arrows” had little support. PDP itself hasn’t yet been tested this way. So treat the top pattern as a working idea you keep checking.</p>
+  </aside>
+
+  <div class="endnav">
+    <a class="btn ghost" href="cat-tool.html" data-turn="prev" data-title="The CAT Assessment Tool">Previous: The CAT Assessment Tool</a>
+    <a class="btn" href="map.html" data-turn="next" data-title="The Map of the Book">Next: The Map of the Book</a>
+  </div>
+</main>
+</div>
+<div id="copyBox" hidden role="dialog" aria-label="Copy the summary"><p>Copy didn’t work here. Select the text and copy it:</p><textarea id="copyText" readonly></textarea><button class="btn" type="button" id="copyClose">Close</button></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+{
+const AGES=[["a","Adult"],["t","Teen"],["p","Parent describing a child"]];
+const STEPS=["Who","Opening","Party","Stories","Check","Result"];
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const VN={a:"Agency",b:"Bonding",c:"Certainty"};
+const VCOL={a:"var(--na)",b:"var(--nb)",c:"var(--nc)"};
+const AN={i:"inward",d:"dyadic",o:"outward"};
+const AH={i:"Inward",d:"Back and forth",o:"Outward"};
+const MODE={cc:"held in and channeled (contain and channel)",ee:"turned up and shown (experience and express)",rr:"shifted away (reframe and redirect)"};
+
+/* The nine patterns, in the palette's order. Every line comes from Siegel's books and his 2025 training
+   (see sources.html#pdp). q: The Mindful Therapist's interview questions (a: adult and teen; p: written for
+   the book in a parent's words). Nothing here is from outside research. */
+const P=[
+{k:"Ai",n:"Mapping",v:"a",at:"i",m:"cc",
+ key:"Keeps an inner map of how things should be, and works to make the world match it.",
+ life:"To get through life, they build an inner map of how things should be. Irritation and anger come quickly, but they’re held in and channeled into making the world match the map.",
+ low:"Puts “shoulds” on how meals are cooked, tents pitched and hikes done, and blocks working together, and the fun. Hardest of all on themselves.",
+ high:"Thorough, careful and full of integrity. You want them planning the trip and setting up camp.",
+ att:"right and wrong, errors and mistakes",
+ q:{a:["Do you notice what isn’t right, in the world and in other people?","Is there a gap between what you should do and what you’d like to do?","Is there more than one right way?","Is your inner critic harsh, and hard to live up to?","Do you feel responsible to fix things, then wonder why you did?"],
+    p:["Does your child notice what isn’t right, and point it out?","Do they get upset when things aren’t done the “right” way?","Are they very hard on themselves over mistakes?","Does correcting others lead to fights?","Do they take on fixing things that aren’t theirs to fix?"]},
+ edge:"My map isn’t the only map.",
+ work:"Siegel helps them notice their list of shoulds as it comes up, hold it from the hub of the Wheel without saying it, and bring kindness to their own inner harshness. Opening to the wider view of the brain’s right side helps, and “yes, and” takes the place of “no, but.”"},
+{k:"Ad",n:"Harmonizing",v:"a",at:"d",m:"rr",
+ key:"Keeps the peace, so that everyone can get along.",
+ life:"They feel their needs inside but need the world to meet them, and being too direct risks conflict. So attention shifts away from their own needs: if everyone gets along, their needs will be met.",
+ low:"So far out of their own needs that they can’t say what they want: “I don’t know” about dinner or which hike. They give the group little of themselves.",
+ high:"A wonderful companion who helps everyone get along, mediates differences and finds solutions, while knowing and saying what they want too.",
+ att:"keeping harmony with people and surroundings",
+ q:{a:["Where does your attention go when you’re with other people?","How do you deal with conflict, and how does it feel?","How easy is it to stand your ground?","How easy is it to do things for yourself?","Do you see every point of view easily?"],
+    p:["Does your child go along with others to keep the peace?","When there’s conflict, what does your child do?","Can your child say what they want, or is it “I don’t know”?","Do they stand their ground when it matters?","Do they seem to see everyone’s side?"]},
+ edge:"Notice what you actually feel and want, and say it.",
+ work:"The shift hides the big gut feelings, so the work starts with noticing what they feel, then feeling worthy of knowing it, then saying it. Wholeness asks them to be their own person first, and then link."},
+{k:"Ao",n:"Directing",v:"a",at:"o",m:"ee",
+ key:"Goes after what it needs, out loud and up front.",
+ life:"Frustration and anger come easily, and come out. Their belief: if I can direct the world to meet my needs, I’ll feel whole.",
+ low:"Bosses everyone around without listening. People who lead with this pattern often say that, though they care a lot, insight and empathy aren’t their strong suits.",
+ high:"A positive leader who organizes great meals, hikes and rafting, with an engaged, caring stance.",
+ att:"injustice, and the need for control",
+ q:{a:["How much do you value strength?","Do you feel a need to set injustices right?","Do people see you as intimidating, or as accommodating?","Do you handle conflict with anger? Do reactions ever get out of control?","How do you react to dishonesty?"],
+    p:["Does your child take charge, and push to get their way?","Does unfairness fire them up?","Do other children find them intimidating?","When there’s conflict, does anger come out fast?","How do they react when someone lies?"]},
+ edge:"Real power comes with vulnerability.",
+ work:"Growth means insight into their own feelings, owning that they need others, and empathy. Siegel says empathy can be taught: sit with the feelings your mirror neurons pick up from someone, and your own body becomes an antenna for theirs."},
+{k:"Bi",n:"Immersing",v:"b",at:"i",m:"ee",
+ key:"Lives fully in feeling, and shares it so others will feel it too.",
+ life:"Deeply immersed in feeling and sensation, and aware that something is missing. They find connection by sharing their inner world outward, so others will feel it too.",
+ low:"Wants you to see a butterfly while you’re busy cooking, and sinks into sadness or despondency when you don’t.",
+ high:"Points out butterflies, sunrises and moons with full feeling, can let it go when others are busy, and is amused by their own pattern.",
+ att:"what is missing and longed for",
+ q:{a:["Do you compare yourself to others? Does the grass look greener?","Do you sense that something is missing?","Do you feel hurt easily, or misunderstood?","How do you respond to other people’s pain?","What role does feeling not good enough play?"],
+    p:["Does your child often feel others have it better?","Do they talk about something missing, or feel misunderstood?","Are they easily hurt?","Do they feel others’ sadness deeply?","Do they want their feelings to be seen and shared?"]},
+ edge:"Express your inner world as clearly as you can, without being so fragile when the world doesn’t answer.",
+ work:"From the hub of the Wheel, despair can be felt and seen in a new way. Siegel helps them see sharing as their strategy for connection, not a matter of life or death, and draw on other patterns like producing and directing."},
+{k:"Bd",n:"Producing",v:"b",at:"d",m:"cc",
+ key:"Gets things done, and hopes to be loved for it.",
+ life:"Inside they feel the loss of connection; outside they see that connection lies with others. So they hold that need in and channel it into making things (a performance, an object, a meal) that win approval.",
+ low:"Devastated if a carefully made meal goes unnoticed.",
+ high:"Gets a great deal done for the group (meals, rafts, hikes) and enjoys appreciation without needing it.",
+ att:"tasks, goals and achievement",
+ q:{a:["What does success mean to you? And approval?","How task-focused are you?","How important is how you appear, and being competent or the best?","How important is recognition?","How easily do you adapt to wherever you are?"],
+    p:["Does your child work hard to be good at things, and to be noticed for it?","Do they light up with praise, and droop without it?","Do they care a lot about how they look to others?","Are they driven by tasks and goals?","Do they change to fit in with whoever they’re with?"]},
+ edge:"I have worth in my being, not my doing.",
+ work:"Their wholeness doesn’t have to depend on how others respond to what they make, and they stay free to create. One of Siegel’s clients, a celebrated writer, now writes for the love of language, not to impress."},
+{k:"Bo",n:"Caregiving",v:"b",at:"o",m:"rr",
+ key:"Senses what others need, and meets it.",
+ life:"Out of touch with their own need for connection, they find connection by sensing and meeting other people’s needs. Their own feelings would get in the way, so they’re shifted aside.",
+ low:"“Let me help with your tent!” Distressed when help is refused, unable to name their own needs. Makes sure everyone has water, and forgets to drink.",
+ high:"Wonderfully kind, and says “no problem” when you’d rather pitch your own tent.",
+ att:"other people’s needs and wishes",
+ q:{a:["How much time and energy go into relationships?","Do you need someone to care for?","How do you know what people need?","Do you feel unappreciated?","Do you feel other people’s feelings before your own?"],
+    p:["Is your child always helping, or looking after others?","Do they sense what others need before they’re asked?","Are they hurt when their help isn’t wanted?","Can they say what they need themselves?","Do they seem to feel others’ feelings before their own?"]},
+ edge:"I have a right to be cared for too.",
+ work:"Learning to name their needs and ask for them takes courage and feels vulnerable. Siegel uses body awareness, the Wheel and time for inner compassion, so they build a sense of their own inner life."},
+{k:"Ci",n:"Preparing",v:"c",at:"i",m:"cc",
+ key:"Meets an uncertain world by knowing a lot, and guarding its own reserves.",
+ life:"An uncertain world feels like a threat. Worry is held in and channeled into preparing: gathering knowledge and protecting their space and time. They strongly need time alone to recharge, which isn’t the same as being an introvert.",
+ low:"So busy reading about the trails, the food and the river that they can’t take part.",
+ high:"Generously shares deep knowledge of the land, the weather, the river and the rocks.",
+ att:"what might intrude on their time, space and knowledge",
+ q:{a:["How important are knowledge and skills to you?","How important is time alone in your own space?","Do other people feel intrusive, or waste your time?","Do you reflect more after an experience than during it?","Do you need to withdraw from people to restore your energy?"],
+    p:["Does your child dive deep into a subject and want to know everything about it?","Do they need time alone to recharge?","Do they guard their space and their things?","Do they watch first, and join later?","Do they seem drained after being with a lot of people?"]},
+ edge:"Lighten up, and let uncertainty in.",
+ work:"Simply understanding that the drive to prepare comes from a need for certainty in an uncertain world can let it lighten. Taking part in life’s mess can feed them rather than drain them."},
+{k:"Cd",n:"Questioning",v:"c",at:"d",m:"ee",
+ key:"Keeps watch for what could go wrong, inside and out, so it can’t be fooled.",
+ life:"Aware of dangers outside and fear inside, they put their energy into worst-case thinking and question everything, so they can’t be fooled. Siegel leads with this pattern.",
+ low:"Worried and catastrophizing, challenging the trip leader. “It’s raining, let’s not go to the airport.”",
+ high:"Brings extra water and jackets because they don’t trust the forecast, and questions received wisdom usefully.",
+ att:"hazards, worst cases, and how to deal with them",
+ q:{a:["What role does worry play for you? And doubt?","How easily does fear come up?","What role does trust play?","Do you question authority?","Do you scan for danger?"],
+    p:["Does your child worry a lot about what could go wrong?","Do they ask “what if…?” again and again?","Do they test whether adults can be trusted?","Do they question rules and authority?","Do they scan a new place for danger?"]},
+ edge:"Trust, and befriend uncertainty.",
+ work:"The “yes, and” for this pattern is relaxing out of “no, but it could be this or that.” Siegel describes the journey as learning to trust, to feel that love is real, and to find uncertainty a friend, not an enemy."},
+{k:"Co",n:"Seeking",v:"c",at:"o",m:"rr",
+ key:"Stays a step ahead of uncertainty by always having something exciting going on.",
+ life:"They shift out of anxiety by staying involved in many exciting things, so nothing takes them by surprise. A full calendar means never facing empty time.",
+ low:"Jumps to the next exciting thing and skips commitments, like finishing the tent. Unaware of their own feelings.",
+ high:"The life of the party, finding the exciting hikes, the waterfalls, the music and the play.",
+ att:"pleasant options and opportunities, with planning",
+ q:{a:["Do you need something to look forward to?","How do you feel about limits?","What is it like to be stuck without options?","How do you deal with pain and suffering?","How do you react to negative feedback?"],
+    p:["Does your child always need something to look forward to?","How do they handle limits, and the word “no”?","What happens when they’re bored or stuck?","Do they move quickly past pain or upset?","Do they jump from one exciting thing to the next?"]},
+ edge:"Learn to just be.",
+ work:"Siegel used the Wheel, body awareness and SIFT to help a client who always juggled many projects learn to just be, rather than always do. Growth means turning inward, toward the feelings and sensations that can’t be planned."}
+];
+const PK=Object.fromEntries(P.map(x=>[x.k,x]));
+
+/* Look-alikes: the same behavior, a different why (Siegel's distinctions; the questions are worded for the book) */
+const LA=[
+ {ks:["Ad","Bo"],t:"Both lose themselves in other people’s needs.",q:{a:"When you put others first, is it to stay close and be needed, or to keep the peace?",p:"When your child puts others first, is it to be close and needed, or to keep the peace?"},o:[["Bo","Close and needed"],["Ad","Keep the peace"]]},
+ {ks:["Bi","Bd"],t:"Both put things out into the world.",q:{a:"When you share something, do you most want people to feel what you feel, or to appreciate what you did?",p:"When your child shares something, do they most want you to feel what they feel, or to admire what they did?"},o:[["Bi","Feel what I feel"],["Bd","Appreciate what I did"]]},
+ {ks:["Bd","Ai"],t:"Both are about doing.",q:{a:"When you finish something, what matters most: that it’s complete and right, or that it’s noticed?",p:"When your child finishes something, what matters most to them: that it’s right, or that it’s noticed?"},o:[["Ai","Complete and right"],["Bd","Noticed"]]},
+ {ks:["Co","Bd"],t:"Both keep very busy.",q:{a:"When your calendar is full, is it so nothing takes you by surprise and there’s no empty time, or so people value what you do?",p:"When your child keeps busy, is it to avoid empty, boring time, or to be noticed for what they do?"},o:[["Co","No surprises, no empty time"],["Bd","Valued for what I do"]]},
+ {ks:["Ao","Ai"],t:"Both carry strong “shoulds.”",q:{a:"When things aren’t as they should be, do you hold it inside and judge, or say it out loud and take charge?",p:"When things aren’t as they should be, does your child go quiet and judge, or say it out loud and take charge?"},o:[["Ai","Hold it inside"],["Ao","Out loud, take charge"]]},
+ {ks:["Ci","Ai","Ad"],t:"All three can put things off, for different reasons.",q:{a:"When you put something off, why? Wanting more information first, fear of making a mistake, or avoiding a clash?",p:"When your child puts something off, why, as far as you can tell? Wanting to know more first, fear of getting it wrong, or avoiding a clash?"},o:[["Ci","More information first"],["Ai","Fear of a mistake"],["Ad","Avoiding a clash"]]}
+];
+
+const RATE={a:[["lead","I lead with this"],["lean","I lean into this"],["no","Doesn’t fit"],["u","Not sure"]],
+ p:[["lead","Most like my child"],["lean","A bit like my child"],["no","Not my child"],["u","Not sure"]]};
+const RWA={lead:"lead with",lean:"lean into",no:"doesn’t fit",u:"not sure"},RWP={lead:"most like the child",lean:"a bit like the child",no:"not the child",u:"not sure"};
+const RW=new Proxy({},{get:(o,k)=>(S&&S.age==="p"?RWP:RWA)[k]});
+const CONF=[[1,"Not at all"],[2,"A little"],[3,"Fairly"],[4,"Very"]];
+const CK=[["fit","Fits well"],["part","Partly"],["no","Doesn’t fit"]];
+
+let S;
+function blank(){return{age:"a",step:0,si:0,pre:[0,0,0,0],pv:{a:null,b:null,c:null},pa:null,r:{},c:{},la:{},adj:"",ov:null,conf:{},sens:null,inten:null,ex:false}}
+function example(){const s=blank();s.ex=true;s.step=5;s.si=9;s.pre=[1,1,1,1];s.pv={a:null,b:null,c:2};s.pa="d";
+ s.r={Ai:"no",Ad:"lean",Ao:"no",Bi:"no",Bd:"u",Bo:"no",Ci:"lean",Cd:"lead",Co:"no"};
+ s.c={Cd:"fit",Ci:"part",Ad:"part"};s.adj="careful, curious, loyal";s.ov="home";s.conf={Cd:3,Ci:2,Ad:1};return s}
+
+const $=id=>document.getElementById(id);
+const pressed=b=>b?"true":"false";
+const isP=()=>S.age==="p";
+const qa=o=>o[isP()?"p":"a"];
+function seg(act,opts,val,extra="",cls=""){return `<div class="seg ${cls}"${cls.includes("four")?"":` style="--n:${opts.length}"`} role="group">${opts.map(([v,l])=>`<button type="button" class="${v==="u"?"ns":""}" data-act="${act}" data-v="${v}"${extra} aria-pressed="${pressed(val==v)}">${l}</button>`).join("")}</div>`}
+function checks(act,labels,arr){return `<div class="checks">${labels.map((l,i)=>`<button type="button" data-act="${act}" data-i="${i}" aria-pressed="${pressed(arr[i])}">${l}</button>`).join("")}</div>`}
+function beyond(inner,lead="Outside research, not from Siegel’s books. Its sources have their own list on the Sources page."){return `<div class="beyond"><p class="bh">${ICON}Beyond the book</p><p class="bn">${lead}</p>${inner}</div>`}
+const code=x=>`${VN[x.v].toLowerCase()}, ${AN[x.at]}`;
+
+/* Scores: a story you lead with counts 3, one you lean into 1; the check adds 2 (fits well), 1 (partly) or takes 2 away (doesn't fit).
+   The party guess only breaks ties. Written for the book; Siegel gives no scoring. */
+const sStory=k=>({lead:3,lean:1})[S.r[k]]||0;
+const sCheck=k=>({fit:2,part:1,no:-2})[S.c[k]]||0;
+const party=k=>{const x=PK[k];return (S.pv[x.v]||0)+(S.pa===x.at?1:0)};
+const byStory=()=>P.map(x=>x.k).filter(k=>sStory(k)>0).sort((a,b)=>sStory(b)-sStory(a)||party(b)-party(a)).slice(0,3);
+const total=k=>sStory(k)+(byStory().includes(k)?sCheck(k):0);
+const ranked=()=>P.map(x=>x.k).sort((a,b)=>total(b)-total(a)||party(b)-party(a)||P.findIndex(x=>x.k===a)-P.findIndex(x=>x.k===b));
+const tops=()=>ranked().filter(k=>total(k)>0).slice(0,3);
+const rated=()=>P.filter(x=>S.r[x.k]).length;
+const bridges=k=>{const x=PK[k];return P.filter(y=>y.k!==k&&(y.v===x.v||y.at===x.at||y.m===x.m)).map(y=>({k:y.k,why:[y.v===x.v?"the same need":"",y.at===x.at?"the same direction of attention":"",y.m===x.m?"the same way of handling feeling":""].filter(Boolean)}))};
+
+function renderPal(){let h='<span class="corner"></span>'+["i","d","o"].map(a=>`<span class="h">${AH[a]}</span>`).join("");
+ ["a","b","c"].forEach(v=>{h+=`<span class="r"><i style="background:${VCOL[v]}"></i>${VN[v]}</span>`+["i","d","o"].map(a=>{const x=P.find(y=>y.v===v&&y.at===a),r=S.r[x.k],pg=S.pv[v]>0&&S.pa===a;
+  const lab=r==="lead"?"Lead":r==="lean"?"Lean":r==="no"?"No":r==="u"?"Not sure":"";
+  return `<button type="button" data-act="goto" data-v="${x.k}" class="${r?"c-"+r:""}${pg?" party":""}" aria-label="${x.n}, ${code(x)}${lab?": "+lab:""}${pg?", party guess":""}">${x.n}${lab||!pg?`<small>${lab||"&nbsp;"}</small>`:""}${pg?'<small class="pgl">party guess</small>':""}</button>`}).join("")});
+ $("lp").innerHTML=h;
+ const L=P.filter(x=>S.r[x.k]==="lead").map(x=>x.n),N=P.filter(x=>S.r[x.k]==="lean").map(x=>x.n);
+ $("rlead").innerHTML=`${isP()?"Most like the child":"Leads with"}: <b>${L.join(", ")||"—"}</b>`;$("rlean").innerHTML=`${isP()?"A bit like":"Leans into"}: <b>${N.join(", ")||"—"}</b>`}
+
+function renderSteps(){$("steps").innerHTML=STEPS.map((s,i)=>`<button type="button" data-act="step" data-v="${i}" ${S.step===i?'aria-current="step"':""}>${s}${i===5&&tops().length?'<span class="dot" aria-hidden="true"></span>':""}</button>`).join("")}
+
+const PRE=["I’ve explored my own pattern first. Siegel asks you to try the questions on yourself, then on friends and colleagues, before using them with clients.",
+ "Severe symptoms (thought disorders, OCD, severe anxiety or depression) are treated first. Then see what pattern was hidden beneath.",
+ "If longing or despondency looks like depression, I’ve checked for its body signs (appetite, sleep, energy) and for any risk of suicide.",
+ "The client feels safe enough with me to look inward; Siegel builds trust first. Dissociation, if it’s there, is its own adaptation, not one of the nine."];
+
+function vWho(){const ab=isP()?"your child":"the client";
+ let h=`<h2>Who are you exploring?</h2><p class="lead2">The wording of the questions changes with the age group. With a parent, you explore their child through the parent’s eyes.</p>
+ <div class="box">${seg("age",AGES,S.age)}</div>`;
+ if(S.age==="t")h+=`<div class="note"><b>With a teen.</b> Signs of a pattern can show early, since temperament is there from the start, but Siegel warns against locking anyone into a pattern, especially with all the changes adolescence brings. Some adults sense that their main and second patterns swapped places after adolescence. Used gently, the nine can help: a teenage poet who went through them with Siegel was relieved (and a little disappointed) to find she wasn’t uniquely alone.</div>`+
+  beyond(`<p class="bp">Researchers describe a temporary dip during adolescence in traits like self-control, amid big biological, psychological and social changes (Soto and Tackett, 2015, the “disruption hypothesis”). A teen may show more of a pattern’s stuck side for a while. Read the result as where they are now.</p>`);
+ if(isP())h+=`<div class="note"><b>With a parent.</b> Siegel urges care with young children: the nine are ways of being human that each of us can embody. Signs can show by six or seven, but don’t lock a child in. When he talked through three children’s temperaments with their parents, he showed them the whole grid rather than labeling a child. Here the result is called <b>early leanings to watch</b>.</div>
+ <div class="box"><h3>The child’s temperament</h3><p class="hint">Siegel narrows temperament to two features: sensitivity (how small a thing sets off a response) and intensity (how big the response is).</p>
+ <p class="q">Sensitivity</p>${seg("sens",[["low","Low"],["mid","Medium"],["high","High"]],S.sens)}
+ <p class="q">Intensity</p>${seg("inten",[["low","Low"],["mid","Medium"],["high","High"]],S.inten)}
+ <p class="hint" style="margin-top:10px">For how researchers measure these, Siegel points parents to the book <i>Parenting with Temperament in Mind</i>.</p></div>`+
+  beyond(`<p class="bp">Mary Rothbart, a leading temperament researcher, defines temperament as biologically based differences in reactivity and self-regulation. Parent reports are useful because parents see a child across many situations.</p><p class="bp">But a parent’s own state may color them: in one infant study, parent reports matched observed temperament more closely when parents had fewer depressive symptoms, though a larger study of mothers found no such bias. Ask both parents, or a teacher, when you can.</p>`);
+ h+=`<div class="box"><h3>Before you start</h3><p class="hint">Tick what’s true. Nothing here stops you; it’s Siegel’s groundwork.</p>${checks("pre",PRE,S.pre)}</div>
+ <div class="note">Some clients want to hear that you’re using a personality model; others never want the concepts, and you can hold it quietly inside you. Either way, the words are “${isP()?"my child leans toward":"I lead with"}”, never “${isP()?"my child is":"I am"}”. The aim isn’t to put ${ab} in a box, but to see the box they’re already in.</div>${nav()}`;return h}
+
+function vOpen(){const p=isP();
+ return `<h2>The opening</h2><p class="lead2">Siegel starts every walk-through the same way: from wholeness, then the work of staying alive. Read it slowly, in your own words.</p>
+ <div class="script"><p class="sl">Read aloud</p>
+ <p>${p?"Imagine your child before they were born.":"Imagine a time before you were born."} In the womb, everything ${p?"they":"you"} needed came without any effort: food, warmth, safety, air.</p>
+ <p>Then birth. Now ${p?"they have":"you have"} to work for a living: to breathe, to cry when cold, hungry or lonely. Every one of us longs to make things okay again.</p>
+ <p>Each of us leans on one main way of getting back to feeling whole. I’ll tell you nine stories, one for each way. Notice which ones feel like ${p?"your child":"you"}, especially under stress, and which don’t.</p></div>
+ <div class="note">${p?"Ask the parent to think of their child on an ordinary hard day, not their best or worst.":"Ask them to think of how they were around age 20, just leaving home, as well as now. Siegel says growing more secure can make a pattern harder to find, because it relaxes the pattern’s grip."} The pattern that leads is the default way of being, especially under stress.</div>${nav()}`}
+
+function vParty(){const p=isP();
+ const V=[["a",p?"Gets cross, pushy or bossy":"Frustration or anger","Is my body getting what it needs?"],["b",p?"Clings, looks for you, gets sad":"Separation distress or sadness","I don’t see anyone I know."],["c",p?"Hangs back, worried and watchful":"Anxiety or worry","Where are the exits? Who’s safe here?"]];
+ return `<h2>The party exercise</h2><p class="lead2">A quick first guess at the need and the direction of attention. When Siegel tested it, it matched people’s eventual pattern only about half the time. So it marks two cells on the palette, and the stories decide.</p>
+ <div class="script"><p class="sl">Read aloud</p><p>${p?"Picture your child walking into a birthday party where they don’t know anyone.":`Picture walking into a party where you don’t know anyone${S.age==="a"?", either now or around age 20":""}.`}</p></div>
+ <div class="box"><h3>1. The go-to feeling (the need)</h3><p class="hint">It may come fast, or ${p?"they":"you"} may work hard to keep it away. Both count. Most people have one; some have two.</p>
+ ${V.map(([v,l,s])=>`<div class="vrow"><p><span class="vdot" style="background:${VCOL[v]}"></span><b class="vn">${VN[v]}</b>: ${l}${p?"":` <span class="soft">(“${s}”)</span>`}</p>${seg("pv",[[2,"Lead"],[1,"Lean"],[0,"No"]],S.pv[v],` data-k="${v}"`)}</div>`).join("")}</div>
+ <div class="box"><h3>2. Where attention goes first</h3>
+ ${seg("pa",[["i",p?"Into themselves":"Inside"],["o",p?"Out to the room":"Outside"],["d","Back and forth"],["u","Not sure"]],S.pa,"","four")}
+ <p class="hint" style="margin-top:10px">${p?"Do they seem to go inside themselves, take in the whole room, or flick between the two?":"Inside: body sensations, thoughts, feelings, memories. Outside: who is doing what in the room. Back and forth: both, and they don’t blend; Siegel calls it a tension."} The direction of attention is often less clear at first than the need, and becomes clearer over time.</p></div>${nav()}`}
+
+function vStories(){if(S.si>=9)return vLook();const x=P[S.si],r=S.r[x.k],p=isP();
+ let h=`<h2>The nine stories</h2><p class="lead2">${p?"Picture your child on a family camping trip.":"Picture a camping trip."} For each pattern: what someone with it has to do to get through life, then the trip, stuck and at its best. ${p?"Ask the parent":"Ask"} what feels like home, not what ${p?"they’d like their child to be":"they’d like to be"}.</p>
+ <div class="sdots" role="group" aria-label="The nine patterns">${P.map((y,i)=>`<button type="button" data-act="si" data-v="${i}" class="${S.r[y.k]?"r-"+S.r[y.k]:""}" aria-current="${i===S.si}" aria-label="${y.n}${S.r[y.k]?": "+RW[S.r[y.k]]:""}">${i+1}</button>`).join("")}<button type="button" data-act="si" data-v="9" aria-label="Look back at all nine" style="width:auto;padding:0 14px;border-radius:999px">All</button></div>
+ <article class="story"><p class="sp">Pattern ${S.si+1} of 9</p><h3>${x.n}</h3><p class="code"><span class="vdot" style="background:${VCOL[x.v]}"></span><b>${code(x)}</b>. ${x.key}</p>
+ <div class="srow"><b>To get through life</b><p>${x.life}</p></div>
+ <div class="srow low"><b>On the trip, stuck</b><p>${x.low}</p></div>
+ <div class="srow"><b>At its best</b><p>${x.high}</p></div>
+ <div class="srow"><b>The feeling</b><p>${VN[x.v]==="Agency"?"Anger":VN[x.v]==="Bonding"?"Sadness and separation distress":"Fear and worry"}, ${MODE[x.m]}.</p></div>
+ <p class="q" style="margin-top:14px">${p?"How much is this your child?":"How much is this you?"}</p>${seg("rate",RATE[p?"p":"a"],r,` data-k="${x.k}"`,"four")}`;
+ if(r==="u"){const la=LA.filter(z=>z.ks.includes(x.k));h+=`<div class="unsure"><p class="uh">Questions to help decide</p>
+  <p class="ul">${p?"Ask the parent":"Ask the client"}</p><ul><li>${p?"Think of a hard moment for your child lately. What did they feel first, and what did they do with that feeling?":"Think of a stressful moment lately. What did you feel first, and what did you do with that feeling?"}</li><li>${p?"Where does your child’s attention go first":"Where does your attention go first"}: to ${x.att}?</li></ul>
+  ${la.length?`<p class="ul">Looks like another pattern?</p><ul>${la.map(z=>`<li>${z.t} ${qa(z.q)}</li>`).join("")}</ul>`:""}
+  <p class="ul">Ask yourself</p><ul><li>Am I reading the why, or only the behavior? Different patterns can look alike from the outside.</li><li>Is this their own temperament, or a way they had to cope?</li></ul></div>`}
+ h+=`</article><div class="next">${S.si>0?`<button type="button" class="btn ghost" data-act="si" data-v="${S.si-1}">Previous pattern</button>`:`<button type="button" class="btn ghost" data-act="step" data-v="2">Back</button>`}<button type="button" class="btn" data-act="si" data-v="${S.si+1}">${S.si<8?"Next pattern: "+P[S.si+1].n:"Look back at all nine"}</button></div>`;
+ if(S.si===0)h+=beyond(`<p class="bp">People tend to rate vague, general personality descriptions as accurate for themselves, even when everyone gets the same one (the Barnum effect). That’s why each story here shows its stuck side too, why every pattern gets its turn, and why “Doesn’t fit” is as useful an answer as “I lead with this.”</p>`);
+ return h}
+
+function vLook(){const p=isP();
+ return `<h2>Look back at all nine</h2><p class="lead2">After all nine, Siegel asks which resonated most. Change any answer. Most people lead with one pattern, and many lean into one or two more.</p>
+ <div class="sdots" role="group" aria-label="The nine patterns">${P.map((y,i)=>`<button type="button" data-act="si" data-v="${i}" class="${S.r[y.k]?"r-"+S.r[y.k]:""}" aria-label="${y.n}${S.r[y.k]?": "+RW[S.r[y.k]]:""}">${i+1}</button>`).join("")}<button type="button" data-act="si" data-v="9" aria-current="true" style="width:auto;padding:0 14px;border-radius:999px">All</button></div>
+ <div class="box">${P.map(x=>`<div class="lbrow"><p><span class="vdot" style="background:${VCOL[x.v]}"></span><b>${x.n}</b> <small>${code(x)}. ${x.key}</small></p>${seg("rate",RATE[p?"p":"a"],S.r[x.k],` data-k="${x.k}"`,"four")}</div>`).join("")}</div>
+ <div class="note">In Siegel’s informal workshop surveys, about half find one pattern they go to and about a third more find two; others resonate with three or more. He estimates 10 to 20% find no single pattern, so don’t force-fit anyone. Some find theirs six to twelve months in, some need a clearer inner lens first, and some lead with a shifting pattern that keeps the feeling out of awareness.</div>
+ <div class="next"><button type="button" class="btn ghost" data-act="si" data-v="8">Back to pattern 9</button><button type="button" class="btn" data-act="step" data-v="4">Next: Check</button></div>`}
+
+function vCheck(){const t=byStory(),p=isP();
+ let h=`<h2>Check the leading patterns</h2><p class="lead2">These are Siegel’s interview questions from <i>The Mindful Therapist</i>, for the patterns that led in the stories. They open a conversation about where attention goes; they don’t type anyone. Ask, listen for the why beneath the what, then mark how well each fits.</p>`;
+ if(!t.length)return h+`<div class="box"><p>No pattern led or leaned yet. Go back to the stories, or stay with “not sure” for now: finding a pattern can take months.</p><button type="button" class="btn ghost" data-act="step" data-v="3">Go to the stories</button></div>`+nav();
+ h+=`<div class="box"><h3>Start with three words</h3><p class="hint">Every group of Siegel’s questions begins the same way: ${p?"three adjectives that describe your child":"give three adjectives that describe you"}.</p><textarea class="adj" id="adj" aria-label="Three adjectives">${S.adj.replace(/</g,"&lt;")}</textarea></div>`;
+ h+=t.map((k,i)=>{const x=PK[k];return `<div class="ck"><h3>${x.n}</h3><p class="sub">${code(x)}. In the stories: ${RW[S.r[k]]}. Attention goes to ${x.att}.</p><ul>${qa(x.q).map(z=>`<li>${z}</li>`).join("")}</ul>
+  <p class="q">How well does ${x.n} fit, after these questions?</p>${seg("ck",CK,S.c[k],` data-k="${k}"`)}</div>`}).join("");
+ const la=LA.filter(z=>z.ks.filter(k=>t.includes(k)).length>=2);
+ if(la.length)h+=`<div class="box"><h3>Look-alikes in the top three</h3><p class="hint">Patterns can look alike from the outside. Siegel’s rule: typing by behavior alone is unreliable, so ask about the motivation beneath it.</p>${la.map((z,i)=>{const j=LA.indexOf(z);return `<div class="vrow"><p>${z.t} <b>${qa(z.q)}</b></p>${seg("la",z.o.filter(o=>t.includes(o[0])).concat([["u","Not sure"]]),S.la[j],` data-k="${j}"`)}</div>`}).join("")}</div>`;
+ const lead=t[0],x=PK[lead];
+ h+=`<div class="box"><h3>Home, or swimming upstream?</h3><p class="hint">Siegel has seen people live a pattern that isn’t their temperament’s at all, because it was how they had to cope with a hard family life. He calls this an <b>adaptive override</b>. It feels different from being stuck low in your own pattern: exhausting, like swimming upstream.</p>
+ <p class="q">${p?`Does ${x.n} seem to come naturally to your child, even on bad days, or does it look like hard work, as if they’re being someone they’re not?`:`Does living ${x.n} feel like home, even on bad days, or exhausting, like being someone you’re not?`}</p>${seg("ov",[["home",p?"Comes naturally":"Like home"],["up",p?"Looks like hard work":"Swimming upstream"],["u","Not sure"]],S.ov)}</div>`;
+ h+=beyond(`<p class="bp">People often can’t report the real causes of what they do, and fill in plausible reasons instead (Nisbett and Wilson, 1977).</p><p class="bp">Yet for inner states like anxiety, people know themselves better than friends do (Vazire, 2010). So let the client’s inner view lead, ask about specific moments, especially stressful ones, and treat a partner’s or parent’s view as extra light on what shows outside.</p>`);
+ return h+nav()}
+
+function vResult(){const t=tops(),r=ranked(),p=isP(),max=5;
+ let h=`<h2>${p?"Early leanings to watch":"The result"}</h2><p class="lead2">${AGES.find(a=>a[0]===S.age)[1]}. The ranking adds the stories and the check; the party guess only breaks ties. ${p?"Share it as a picture of the whole grid, not a label.":"It’s a working idea to keep checking, in the client’s own words: “I lead with…”"}</p>`;
+ h+=`<div class="box"><h3>All nine</h3><div class="bars">${r.map(k=>{const x=PK[k],s=Math.max(0,total(k));return `<div class="brow ${t.includes(k)?"top":""}"><span>${x.n}</span><div class="track" aria-hidden="true"><i style="width:${s/max*100}%"></i></div><span class="sc">${S.r[k]?RW[S.r[k]]:"not rated"}${S.c[k]?", "+({fit:"fits",part:"partly",no:"doesn’t fit"})[S.c[k]]:""}</span></div>`}).join("")}</div></div>`;
+ if(!t.length)return h+`<div class="box"><p>No pattern stands out yet. That’s a real answer: perhaps 10 to 20% find no single pattern, and Siegel says not to go on a crusade to fit anyone into one. Attachment work can go on regardless; everyone has an attachment stance.</p></div>`+nav();
+ if(S.ov==="up"){const b=bridges(t[0]).map(z=>PK[z.k].n);h+=`<div class="banner"><b>Possible adaptive override.</b> ${p?"The parent":"The client"} described ${PK[t[0]].n} as ${p?"hard work":"swimming upstream"}. In Siegel’s experience so far, an override has always been a bridging pattern of the true baseline, sharing its need, its direction of attention or its way of handling feeling. Explore the bridges of ${PK[t[0]].n}: ${b.join(", ")}. In his cases, abuse was involved. The work keeps the skills that were built while nurturing the high side of the true baseline.</div>`}
+ if(t.some(k=>k==="Bi"||k==="Bd"))h+=`<div class="note">Before naming longing or despondency as the low side of ${t.filter(k=>k==="Bi"||k==="Bd").map(k=>PK[k].n).join(" or ")}, Siegel checks for depression’s body signs (appetite, sleep, energy) and for suicidality. It changes the focus of treatment.</div>`;
+ h+=t.map((k,i)=>{const x=PK[k],br=bridges(k).filter(z=>t.includes(z.k));
+  return `<div class="plan"><h3>${i===0?(p?"Most like the child: ":"Leads with: "):(p?"Also like the child: ":"Also: ")}${x.n}</h3><p class="sub">${code(x)}. Stories: ${RW[S.r[k]]}${S.c[k]?`; check: ${({fit:"fits well",part:"partly",no:"doesn’t fit"})[S.c[k]]}`:""}.</p>
+  <div class="prow"><b>${p?"How sure is the parent?":"How sure is the client?"}</b><div>${seg("conf",CONF,S.conf[k],` data-k="${k}"`,"four")}</div></div>
+  <div class="prow"><b>Growth edge</b><p>“${x.edge}”</p></div>
+  <div class="prow"><b>Siegel’s work</b><p>${x.work}</p></div>
+  ${br.length?`<div class="prow"><b>Bridges</b><p>${br.map(z=>`${PK[z.k].n} (${z.why.join(" and ")})`).join("; ")}. Leaning into a bridging pattern is common: in a poll at Siegel’s 2025 training, about two in three said the patterns they lead with and lean into were bridges.</p></div>`:""}</div>`}).join("");
+ h+=`<div class="note">When a client resonates with two or three patterns, Siegel usually works on all their growth edges at once: one person, whose different situations call up different patterns. Therapy doesn’t remove a pattern; it widens the groove, so the high side of their own pattern and the gifts of the other eight come within reach.</div>
+ <div class="note"><b>Recheck.</b> Copy the summary into your notes. Next time, go back to the leading stories and ask again how sure the client feels. A pattern often comes clear over weeks or months, and the baseline shows most under stress, hunger or tiredness.</div>`;
+ h+=beyond(`<p class="bp">Personality researchers describe layers: broad traits, then “characteristic adaptations” such as goals and ways of coping, then the life story a person tells (McAdams and Pals, 2006). A pattern’s adaptive strategy and its story sit in those deeper layers, which may be one reason stories reach it better than trait questionnaires do.</p>
+ <p class="bp">Trait scores also grow steadier with age: their consistency over time rises from about .31 in childhood to .54 in the college years, .64 at 30 and about .74 between 50 and 70, and childhood temperament is less consistent than adult traits (Roberts and DelVecchio, 2000). With teens and children especially, hold the result lightly and recheck.</p>`);
+ return h+nav()}
+
+function nav(){return `<div class="next">${S.step>0?`<button type="button" class="btn ghost" data-act="step" data-v="${S.step-1}">Back</button>`:"<span></span>"}${S.step<5?`<button type="button" class="btn" data-act="step" data-v="${S.step+1}">Next: ${STEPS[S.step+1]}</button>`:""}</div>`}
+
+const VIEWS=[vWho,vOpen,vParty,vStories,vCheck,vResult];
+function render(){
+ const a=document.activeElement,keyOf=n=>["act","k","i","v"].map(z=>n.dataset[z]??"").join("|"),key=a&&a.dataset&&a.dataset.act?keyOf(a):null;
+ renderSteps();renderPal();$("view").innerHTML=VIEWS[S.step]();$("exlabel").hidden=!S.ex;
+ const ta=$("adj");if(ta)ta.addEventListener("input",()=>{S.adj=ta.value;S.ex=false;$("exlabel").hidden=true});
+ if(key){const b=[...document.querySelectorAll("[data-act]")].find(n=>keyOf(n)===key);if(b)b.focus({preventScroll:true})}}
+
+function summary(){const d=new Date(),ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,t=tops(),p=isP();
+ const pv=["a","b","c"].filter(v=>S.pv[v]).map(v=>`${VN[v]} (${S.pv[v]===2?"lead":"lean"})`).join(", ")||"not rated";
+ const L=[`Pattern-Finder summary (${AGES.find(a=>a[0]===S.age)[1]}), ${ds}`];
+ if(p)L.push(`Temperament: sensitivity ${({low:"low",mid:"medium",high:"high"})[S.sens]||"not rated"}, intensity ${({low:"low",mid:"medium",high:"high"})[S.inten]||"not rated"}`);
+ L.push(`Party guess: need ${pv}; attention ${S.pa&&S.pa!=="u"?AN[S.pa]:S.pa==="u"?"not sure":"not rated"}`,
+  `Stories: `+P.map(x=>`${x.n} ${S.r[x.k]?RW[S.r[x.k]]:"not rated"}`).join("; "));
+ if(S.adj.trim())L.push(`Three words: ${S.adj.trim()}`);
+ const ck=P.filter(x=>S.c[x.k]).map(x=>`${x.n} ${({fit:"fits well",part:"partly",no:"doesn’t fit"})[S.c[x.k]]}`);if(ck.length)L.push(`Check (The Mindful Therapist questions): ${ck.join("; ")}`);
+ Object.keys(S.la).forEach(j=>{const z=LA[j],o=z.o.find(o=>o[0]===S.la[j]);L.push(`Look-alike: ${z.ks.map(k=>PK[k].n).join(" or ")}: ${o?o[1]+" ("+PK[o[0]].n+")":"not sure"}`)});
+ if(S.ov)L.push(`Home or swimming upstream: ${({home:p?"comes naturally":"like home",up:p?"looks like hard work (possible adaptive override)":"swimming upstream (possible adaptive override)",u:"not sure"})[S.ov]}`);
+ L.push("");
+ if(!t.length)L.push("No pattern stands out yet.");
+ t.forEach((k,i)=>{const x=PK[k];L.push(`${i+1}. ${x.n} (${code(x)}): ${RW[S.r[k]]}${S.c[k]?", "+({fit:"fits well",part:"partly",no:"doesn’t fit"})[S.c[k]]:""}; ${p?"parent":"client"} feels ${S.conf[k]?CONF.find(c=>c[0]===S.conf[k])[1].toLowerCase()+" sure":"(not asked)"}`,`   Growth edge: ${x.edge}`)});
+ L.push("",`Recheck next time: ask again how sure ${p?"the parent feels":"they feel"}. Say “${p?"leans toward":"I lead with"}”, not “${p?"is":"I am"}”.`,"A guide built on Siegel’s guided walk-through, not a validated test.");
+ return L.join("\n")}
+
+function toast(m){const e=$("toast");e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
+function toView(){const g=$("tool").getBoundingClientRect().bottom+scrollY,bar=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar"))||52;window.scrollTo({top:Math.max(0,g+16-bar)})}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const a=b.dataset.act,v=b.dataset.v,k=b.dataset.k;
+ if(a==="step"){S.step=+v;render();toView();return}
+ if(a==="si"){S.step=3;S.si=Math.max(0,Math.min(9,+v));render();toView();return}
+ if(a==="goto"){S.step=3;S.si=P.findIndex(x=>x.k===v);render();toView();return}
+ S.ex=false;
+ if(a==="age")S.age=v;
+ else if(a==="sens")S.sens=S.sens===v?null:v;
+ else if(a==="inten")S.inten=S.inten===v?null:v;
+ else if(a==="pre"){const i=+b.dataset.i;S.pre[i]=S.pre[i]?0:1}
+ else if(a==="pv")S.pv[k]=S.pv[k]===+v?null:+v;
+ else if(a==="pa")S.pa=S.pa===v?null:v;
+ else if(a==="rate"){S.r[k]=S.r[k]===v?undefined:v;if(!S.r[k])delete S.r[k]}
+ else if(a==="ck"){S.c[k]=S.c[k]===v?undefined:v;if(!S.c[k])delete S.c[k]}
+ else if(a==="la"){S.la[k]=S.la[k]===v?undefined:v;if(!S.la[k])delete S.la[k]}
+ else if(a==="ov")S.ov=S.ov===v?null:v;
+ else if(a==="conf"){S.conf[k]=S.conf[k]===+v?undefined:+v;if(!S.conf[k])delete S.conf[k]}
+ const y=scrollY;render();window.scrollTo(0,y)});
+
+$("exBtn").addEventListener("click",()=>{S=example();render();$("tool").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+$("newBtn").addEventListener("click",()=>{S=blank();render();toast("Cleared. Ready for a new client.")});
+$("copyBtn").addEventListener("click",()=>{const s=summary();try{navigator.clipboard.writeText(s).then(()=>toast("Summary copied"),()=>showCopy(s))}catch(err){showCopy(s)}});
+function showCopy(s){$("copyText").value=s;$("copyBox").hidden=false;$("copyText").focus();$("copyText").select()}
+$("copyClose").addEventListener("click",()=>{$("copyBox").hidden=true;$("copyBtn").focus()});
+
+S=blank();render();
+}
+</script>
+</body>
+</html>
